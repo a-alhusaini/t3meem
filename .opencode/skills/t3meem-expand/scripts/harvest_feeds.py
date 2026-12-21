@@ -69,6 +69,8 @@ def main():
     since, until = a.since or win['since'], a.until or win['until']
     feeds = json.load(open(repo / '_data/feeds.json', encoding='utf-8')) if (repo / '_data/feeds.json').exists() else []
     items = json.load(open(repo / '_data/circulars.json', encoding='utf-8'))
+    sweeps = json.load(open(repo / '_data/sweep_log.json', encoding='utf-8')) if (repo / '_data/sweep_log.json').exists() else {}
+    dismissed = [d.get('title', '') for d in (sweeps.get('dismissed') or []) if d.get('title')]
     allrows, gaps = [], []
     for f in feeds:
         xml = fetch(f['url'])
@@ -81,6 +83,8 @@ def main():
         print(f"{f['id']:12} items={len(its):2} in-window={len(inwin):2} circular-like={len(circ)}")
         for x in circ:
             if find_archived(items, x['title']):
+                continue
+            if any(d[:30] in x['title'] for d in dismissed):
                 continue
             gaps.append(x)
     if a.save:
