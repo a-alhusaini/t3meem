@@ -114,7 +114,7 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 ## 11. Future auto-sources (leads found 2026-12-21, not automated yet)
 
 - **ZATCA customs circulars**: `https://eservices.zatca.gov.sa/sites/sc/ar/advices/Pages/Pages/LandingPage.aspx` — SharePoint page, list loaded via JS/postback; titles like «عدم فسح النظارات المزودة بكاميرات». Needs headless/API inspection. Also AEOI circulars at `zatca.gov.sa/ar/RulesRegulations/InformationExchange/Pages/circulars.aspx`.
-- **rufof.com** (`/التعاميم/الجهات/<agency>`): 1,754 circulars across SAMA 682, IA 450, MOJ 339, MOMAH 204, HRSD 79. Index is alphabetical (no dates); item pages have text/date. Useful as a **title-index diff watcher** (store seen slugs as baseline, alert on new slugs).
+- **rufof.com** (`/التعاميم/الجهات/<agency>`): 1,754 circulars across SAMA 682, IA 450, MOJ 339, MOMAH 204, HRSD 79. Index is alphabetical (no dates). **Automated**: `watch_indexes.py` keeps hashed title baselines in `_data/watch_state.json` and alerts on new titles (called by `monitor.py`; run `--update-baseline` after handling).
 - **rayhanai.com/circulars**: ~205 pages of circulars across SFDA, IA, etc.; pages are JS-rendered for the list — inspect for an API before automating.
 - **Insurance Authority** `ia.gov.sa/Regulations` tab «التعاميم»: cards load via postback (`data-categoryid=3`); reachable via browser automation, not plain curl.
 - **CHI** `chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx`: parseable HTML (docNN.pdf links + titles), but site TLS chain needs `curl -k`; last updated 2025.

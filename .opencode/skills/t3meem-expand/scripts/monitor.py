@@ -10,7 +10,8 @@ Usage:
 
 Exit codes: 0 = nothing new; 1 = new candidates pending (see INBOX.md / output).
 Sources watched: arbiter cache (refresh it first with `harvest_arbiter.py --refresh`), SAMA,
-SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, Umm Al-Qura Fridays.
+SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, Umm Al-Qura Fridays, and the
+undated rufof title indexes (baseline diff via watch_state.json; run `watch_indexes.py --update-baseline` after handling).
 NOT watched automatically: ZATCA, chambers, web search — run those per SWEEP.md.
 """
 import argparse, datetime, json, os, re, sys, html
@@ -40,6 +41,16 @@ def main():
 
     def add(src, date, title, url, action):
         news.append(dict(source=src, date=date or '', title=title, url=url or '', action=action))
+
+    # undated title-index watcher (rufof agency indexes; baseline in _data/watch_state.json)
+    try:
+        import watch_indexes as wi
+        wnews, wnotes = wi.run(repo, update=False)
+        for n in wnotes:
+            print('[NOTE]', n)
+        news.extend(wnews)
+    except Exception as e:
+        print('[WARN] watch_indexes failed:', e)
 
     def archived_id(title, paths=()):
         for it in items:

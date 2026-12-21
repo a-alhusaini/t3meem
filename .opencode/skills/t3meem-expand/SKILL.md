@@ -153,8 +153,11 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 ```
 - Read-only: writes `docs/INBOX.md`, prints `[NEW]` lines with URL + next action. Exit 1 = pending items.
 - Watches arbiter cache, SAMA, SFDA, any new CMA `CircularNNN.pdf` not archived/not dated in sweep_log,
-  CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays. ZATCA/chambers/web search remain manual.
+  CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays, plus **undated title indexes** via
+  `watch_indexes.py` (rufof.com agency lists for SAMA/IA/MOJ/MOMAH/HRSD; baseline hashes in `_data/watch_state.json`).
+- ZATCA/chambers/web search remain manual.
 - Schedule it (cron example in `docs/how-to-monitor.md`); process the inbox with the normal add-item flow.
+- After handling rufof new-title alerts, accept the new baseline: `python3 .opencode/skills/t3meem-expand/scripts/watch_indexes.py --update-baseline`.
 
 ## NEVER
 
@@ -183,6 +186,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 | uqn `api/widget/52/json` ignores `date_range`/`pdfnumber` | expected — it only supports `query` + `pgno`; scan issues via the digital pages instead |
 | uqn Arabic text is garbled | expected — render pages to PNG and read the image |
 | `pkill -f "jekyll serve"` kills your own shell | run `pkill -f "[j]ekyll serve"` in its own command, then start serve separately |
+| rufof watcher floods with old titles | baseline was missing or index shape changed — it auto-resets on >200 new; otherwise run `watch_indexes.py --update-baseline` after clearing the inbox |
 | server shows old data | it runs with `--no-watch`: `jekyll build -d _site` then restart it |
 | `coverage_audit.py` reports an ORPHAN | the item is real but no ledger source accounts for it: add it to the matching source or to `sweep_log.json` found list |
 | `coverage_audit.py` reports a CMA-circular GAP | new `CircularNNN.pdf`: render page 1 with `render_pdf.py`, read its date; archive it if in window, else add it to `sweep_log.cma_pdf_dates.checked_files` |
@@ -193,6 +197,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 
 - Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`, `_data/sweep_log.json`, `_data/authorities.json`
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
+- State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,render_pdf}.py`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,render_pdf}.py`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`

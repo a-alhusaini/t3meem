@@ -13,6 +13,7 @@ t3meem/
   _data/overrides.json         per-id corrections verified from the original PDFs (applied last by rebuild.py)
   _data/sweep_log.json         dated record of manual checks (zatca, chambers, web_search, cma_pdf_dates, authorities.<id>)
   _data/authorities.json       authority registry: auto / aggregator / manual bodies with listing URLs
+  _data/watch_state.json       baseline hashes for undated title indexes (rufof agencies) used by watch_indexes.py
   _data/coverage.json          generated candidate ledger (coverage_audit.py)
   docs/COVERAGE.md, docs/INBOX.md   generated coverage proof + monitor inbox
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
@@ -91,6 +92,7 @@ re-creates groups, and writes the public JSON export.
 | `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
 | `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
 | `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
+| `watch_indexes.py` | baseline-diff watcher for undated title indexes (rufof: SAMA/IA/MOJ/MOMAH/HRSD); `--update-baseline` accepts new baseline; called by monitor.py |
 | `render_pdf.py` | render PDF pages to PNG for visual reading (`uv run --with pypdfium2 --with pillow --with pypdf python render_pdf.py <pdf> hot --pair --top 0.8`) |
 
 Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`).

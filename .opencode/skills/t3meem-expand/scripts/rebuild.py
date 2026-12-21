@@ -80,7 +80,11 @@ def main():
 
     dump(out, '_data/circulars.json')
     dump(gl, '_data/groups.json')
-    dump(dict(window_ar=win['label_ar'], count=len(out), collected=win['collected']), '_data/meta.json')
+    auths = json.load(open(f'{repo}/_data/authorities.json', encoding='utf-8')) if os.path.exists(f'{repo}/_data/authorities.json') else []
+    dump(dict(window_ar=win['label_ar'], count=len(out), collected=win['collected'],
+              authorities_total=len(auths),
+              authorities_manual=sum(1 for x in auths if x.get('method') == 'manual')),
+         '_data/meta.json')
     os.makedirs(f'{repo}/assets/data', exist_ok=True)
     dump(out, 'assets/data/circulars.json')
 

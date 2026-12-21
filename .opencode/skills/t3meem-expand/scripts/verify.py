@@ -10,6 +10,8 @@ Checks:
   * built _site/index.html (if present) renders the same number of cards and all local links resolve
   * assets/data/circulars.json matches _data/circulars.json
   * reports unreferenced files in assets/
+  * authorities.json: unique ids, every manual authority has a fresh sweep_log.authorities entry,
+    every auto/aggregator authority references ledger sources present in coverage.json
 """
 import json, os, re, sys, argparse, glob
 from pathlib import Path
@@ -61,6 +63,34 @@ def main():
     unref = sorted(allfiles - used - {'assets/data/circulars.json'})
     if unref:
         print('WARN unreferenced assets:', unref)
+
+    # authority registry consistency
+    ap_ = repo / '_data/authorities.json'
+    if ap_.exists():
+        auths = json.load(open(ap_, encoding='utf-8'))
+        aids = [x['id'] for x in auths]
+        if len(aids) != len(set(aids)):
+            ok = False; print('FAIL duplicate authority ids')
+        sw = json.load(open(repo / '_data/sweep_log.json', encoding='utf-8')) if (repo / '_data/sweep_log.json').exists() else {}
+        swa = sw.get('authorities') or {}
+        manual = [x for x in auths if x.get('method') == 'manual' and x.get('ledger') is not False]
+        missing_sw = [x['id'] for x in manual if x['id'] not in swa]
+        if missing_sw:
+            ok = False; print('FAIL manual authorities without sweep_log.authorities entry:', missing_sw)
+        for x in manual:
+            e = swa.get(x['id'])
+            if e and e.get('checked', '') < win['collected']:
+                ok = False; print('FAIL stale manual authority sweep:', x['id'], e.get('checked'))
+        # every auto authority should name ledger sources present in coverage.json
+        cp = repo / '_data/coverage.json'
+        if cp.exists():
+            led = {s_['id'] for s_ in json.load(open(cp, encoding='utf-8')).get('sources', [])}
+            for x in auths:
+                if x.get('method') in ('auto', 'aggregator'):
+                    miss = [c for c in x.get('coverage_sources', []) if c not in led]
+                    if miss:
+                        ok = False; print('FAIL authority references unknown ledger source:', x['id'], miss)
+        print(f"authorities: {len(auths)} total | {len(manual)} manual swept | {sum(1 for x in auths if x.get('method') in ('auto','aggregator'))} auto/aggregator")
 
     print(f"{'OK' if ok else 'FAILED'}: {len(items)} items | pdf {sum(1 for i in items if i['pdf'])} | html {sum(1 for i in items if i['html'])} | recent {sum(1 for i in items if i.get('window') == win.get('recent_label_ar'))}")
     sys.exit(0 if ok else 1)
