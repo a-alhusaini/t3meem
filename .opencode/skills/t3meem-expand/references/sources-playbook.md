@@ -48,6 +48,9 @@ Dates are Gregorian; Hijri is shown when the source provides it.
   | Circular150.pdf | 2613524 | 2026-10-29 | التعامل في الأسواق المالية خارج المملكة (suitability, 50% margin) |
   | Circular151.pdf | 2613583 | 2026-11-02 | الطروحات الأولية — التعهد بتغطية الطرح |
   | Circular152.pdf | 2613974 | 2026-12-06 | التعاملات المشتبه بها / إيداعات الأطراف الثالثة |
+- **PR titles to watch:** press releases titled «تعمم على مؤسسات السوق المالية…»، «تهيب بمؤسسات السوق المالية…» or «تعتمد الأحكام التنظيمية…» are circulars/regulatory decisions even without the word تعمم. Example caught only by the coverage ledger: PR of 30 Sep 2026 «تهيب … الالتزام بالمتطلبات التنظيمية لإقراض الأوراق المالية المدرجة» (`MediaCenter/PR/Pages/Compliance_with_regulatory_requirements_ar.aspx`) → item `cma-securities-lending`.
+- **CMA NEWS cards:** classify every in-window card; circulars (e.g. 21 Dec MD&A disclosure, 2 Nov IPO-practice regulations), consultations (تستطلع) and individual decisions (ترخيص/طرح صناديق/موافقة على طلب) are not circulars except the regulatory ones. `coverage_audit.py` holds the classification table.
+- **CMA circulars listing:** parse `<h3 title=…>` + nearest `Documents/CircularNNN.pdf` link. Only capital-C 3-digit files (`Circular138.pdf`–`Circular152.pdf`) are the recent series; lowercase `circularNN.pdf` files are the old 2-digit/legacy series.
 - News/PR circulars (no numbered PDF yet):
   - 18 Nov 2026 — لقاءات مناقشة النتائج المالية (لقاءان سنويًا): `MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx`
   - 21 Dec 2026 — الإفصاح ضمن «مناقشة وتحليل الأداء المالي»: `MediaCenter/NEWS/Pages/CMA_N_4176.aspx`
@@ -59,6 +62,7 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 - Downloads need a browser UA **and** `-e "https://www.sfda.gov.sa/ar/circulars/<id>"`:
   `/sites/default/files/2026-11/...pdf`.
 - In-window تعميم/آلية:
+  - 10 Dec 2026 — آلية فرض ورفع الحظر المؤقت (PDF).
   - 10 Dec 2026 — آلية فرض ورفع الحظر المؤقت على استيراد الأغذية ذات الأصل الحيواني.
   - 24 Nov 2026 — إلزام مستوردي منتجات التبغ بالتسجيل عبر نظام «غد».
   - 10 Nov 2026 — تحديث إجراءات وضوابط المستحضرات الخاضعة للرقابة (PDF 8 pp).

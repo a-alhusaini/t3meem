@@ -10,7 +10,7 @@ python3 .opencode/skills/t3meem-expand/scripts/expand.py --since 2026-12-08 --un
 ```
 
 - يحدّث `_data/window.json` تلقائيًا (`recent_start` = `until − 13 يومًا` إن لم تحدده بـ `--recent-start`).
-- يحصد كتالوج آربيتر، ينزّل الأصول، يدمج، يعيد البناء، يبني `_site`، يشغّل `verify.py` ثم `audit_gaps.py`.
+- يحصد كتالوج آربيتر، ينزّل الأصول، يدمج، يعيد البناء، يبني `_site`، يشغّل `verify.py` ثم `audit_gaps.py` ثم `coverage_audit.py` (سجل التغطية).
 - يكتب قائمة المتابعة `/tmp/t3meem-harvest/SWEEP.md` (أيام الجمعة، روابط الجهات، عبارات البحث، وما هو مُدرج أصلًا).
 - آمن للتكرار؛ استخدم `--refresh` لتحديث كاش آربيتر، و`--skip-harvest` للاعتماد على الكاش.
 - الخيارات: `--recent-start`، `--collected`، `--label`، `--cache`، `--no-build`، `--no-audit`.
@@ -25,14 +25,28 @@ python3 .opencode/skills/t3meem-expand/scripts/expand.py --since 2026-12-08 --un
 2. امسح ما لا يفحصه المدقّق (مذكور في `SWEEP.md`): إعلانات زاتكا، الغرف، البحث العربي لكل شهر.
 3. لكل جمعة في النافذة: نزّل عدد أم القرى، افحص الصفحات **بتحويلها إلى صور** (لا تعتمد على النص المستخرج)، ثم سجّل النتيجة في `_data/uqn_issues.json`.
 4. أضف ما تجده إلى `_data/manual_items.json` (انسخ سجلًا موجودًا؛ انظر `how-to-add-one-circular.md`).
-5. أعد التحقق:
+5. سجّل الفحوص البشرية في `_data/sweep_log.json` (زاتكا، الغرف، البحث العربي، وتواريخ ملفات CMA غير المؤرشفة
+   ضمن `cma_pdf_dates.checked_files`) بتاريخ الفحص `checked`. سجل قديم أو ناقص = فراغ في سجل التغطية.
+6. أعد التحقق وأثبت التغطية:
    ```sh
    python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
    jekyll build -d _site
    python3 .opencode/skills/t3meem-expand/scripts/verify.py
    python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
+   python3 .opencode/skills/t3meem-expand/scripts/coverage_audit.py
    ```
-   النجاح: `verify.py` يطبع `OK`، و`audit_gaps.py` يطبع `RESULT: 0 gap(s)`.
+   النجاح: `verify.py` يطبع `OK`، و`audit_gaps.py` يطبع `RESULT: 0 gap(s)`، و`coverage_audit.py` يطبع
+   `CLEAN` ويكتب `docs/COVERAGE.md`. أي `[GAP]` في سجل التغطية = مرشح بلا قرار (أدرجه أو استبعده بسبب مكتوب).
+   - تنبيه تعلُّمي: في بيان هيئة السوق الصحفي قد يكون العنوان «تهيب» أو «تعتمد الأحكام التنظيمية» وليس «تعمم» — وسجل التغطية يلتقطها.
+7. أعد تشغيل الخادم إن كان يعمل (الأمران في سطرين منفصلين):
+   ```sh
+   pkill -f "[j]ekyll serve"
+   ```
+   ```sh
+   jekyll serve -H 0.0.0.0 -P 4000 --no-watch
+   ```
+8. حدّث `README.md` (العدد والجدول) و`docs/`، ثم `git add -A && git commit`.
+9. للمراقبة المستمرة: `monitor.py` يكتب الجديد في `docs/INBOX.md` — انظر `how-to-monitor.md`.
 6. أعد تشغيل الخادم إن كان يعمل (الأمران في سطرين منفصلين):
    ```sh
    pkill -f "[j]ekyll serve"

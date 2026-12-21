@@ -6,7 +6,10 @@
 | الدليل | متى تستخدمه |
 |---|---|
 | [how-to-expand.md](how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة أو تحديثه شهريًا |
+| [how-to-monitor.md](how-to-monitor.md) | إثبات التغطية (سجل المرشحين) والمراقبة المستمرة للتعاميم الجديدة |
 | [how-to-add-one-circular.md](how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند موجود |
 | [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، البحث، الوضع الليلي، تصدير JSON |
 | [sources.md](sources.md) | خريطة المصادر الرسمية وأين تجد التعاميم |
+| [COVERAGE.md](COVERAGE.md) | **تقرير التغطية المُولَّد آليًا** — كل مرشح داخل النافذة وقراره |
+| [INBOX.md](INBOX.md) | صندوق الوارد المُولَّد من `monitor.py` — تعاميم جديدة معلّقة |
 | `../.opencode/skills/t3meem-expand/references/sources-playbook.md` | التفاصيل التقنية الكاملة للمصادر (روابط، نقاط نهاية، مزالق) |

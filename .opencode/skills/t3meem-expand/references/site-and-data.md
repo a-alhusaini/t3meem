@@ -11,6 +11,9 @@ t3meem/
   _data/manual_items.json      everything else (gazette, CMA, SFDA, SAMA, ZATCA, chambers, …) ← edit by hand
   _data/uqn_issues.json        Umm Al-Qura Friday issues reviewed (date, issue no., saved pdf, found ids)
   _data/overrides.json         per-id corrections verified from the original PDFs (applied last by rebuild.py)
+  _data/sweep_log.json         dated record of manual checks (zatca, chambers, web_search, cma_pdf_dates)
+  _data/coverage.json          generated candidate ledger (coverage_audit.py)
+  docs/COVERAGE.md, docs/INBOX.md   generated coverage proof + monitor inbox
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
   _data/groups.json            same items grouped by month (with `key`: YYYY-MM)
   _data/meta.json              window label, count, collected date
@@ -84,7 +87,10 @@ re-creates groups, and writes the public JSON export.
 | `update_arbiter_data.py` | merge harvest into `_data/arbiter_items.json` |
 | `rebuild.py` | merge arbiter + manual → `_data/circulars.json`, groups, meta, `assets/data/circulars.json` |
 | `verify.py` | integrity + built-HTML link check; exits 1 on failure |
-| `audit_gaps.py` | auto-checks SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays for missing in-window candidates; exits 1 on gaps |
+| `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
+| `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
+| `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
+| `render_pdf.py` | render PDF pages to PNG for visual reading (`uv run --with pypdfium2 --with pillow --with pypdf python render_pdf.py <pdf> hot --pair --top 0.8`) |
 
 Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`).
 

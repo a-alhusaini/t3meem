@@ -14,8 +14,9 @@ What it does (in order):
   5. rebuild.py                (_data/circulars.json, groups, meta, assets/data/circulars.json)
   6. jekyll build -d _site     (unless --no-build)
   7. verify.py                 (must print OK)
-  8. audit_gaps.py             (lists remaining candidates from SAMA/SFDA/CMA/Umm Al-Qura)
+  8. audit_gaps.py             (quick gap finder) + coverage_audit.py (full candidate ledger -> docs/COVERAGE.md)
   9. writes <cache>/SWEEP.md   (checklist for the manual sweep: Fridays, URLs, search queries)
+ 10. reminder: run monitor.py on a schedule to watch for newly issued circulars (docs/how-to-monitor.md)
 """
 import argparse, datetime, json, os, shutil, subprocess, sys
 from pathlib import Path
@@ -151,13 +152,17 @@ def main():
     print('\nSWEEP checklist written to', sweep)
 
     if not a.no_audit:
-        rc = run('6/6 audit gaps', [py, SCRIPTS / 'audit_gaps.py', '--repo', repo, '--cache', a.cache], allow_fail=True)
-        if rc != 0:
+        rc = run('6/7 audit gaps', [py, SCRIPTS / 'audit_gaps.py', '--repo', repo, '--cache', a.cache], allow_fail=True)
+        rc2 = run('7/7 coverage ledger -> docs/COVERAGE.md', [py, SCRIPTS / 'coverage_audit.py', '--repo', repo, '--cache', a.cache], allow_fail=True)
+        if rc != 0 or rc2 != 0:
             print('\nNEXT: work through SWEEP.md and the GAP lines above; add finds to _data/manual_items.json,')
-            print('      then rerun: rebuild.py && jekyll build -d _site && verify.py && audit_gaps.py')
+            print('      then rerun: rebuild.py && jekyll build -d _site && verify.py && audit_gaps.py && coverage_audit.py')
+            print('      also record manual checks in _data/sweep_log.json (required by coverage_audit).')
         else:
-            print('\nAll auto-checked sources are clean. Finish the manual sweep items in SWEEP.md, then commit.')
+            print('\nAll auto-checked sources are clean and the coverage ledger is CLEAN (docs/COVERAGE.md).')
+            print('Finish the manual sweep items in SWEEP.md, record them in _data/sweep_log.json, then commit.')
     print('\nDONE. Restart the server if it is running (serve uses --no-watch).')
+    print('ONGOING: schedule monitor.py (see docs/how-to-monitor.md) so newly issued circulars show up in docs/INBOX.md.')
 
 
 if __name__ == '__main__':

@@ -547,6 +547,21 @@
     "window": "آخر 3 أشهر"
    },
    {
+    "id": "cma-securities-lending",
+    "kind": "تعميم",
+    "entity": "هيئة السوق المالية",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "تعميم على مؤسسات السوق المالية بضرورة التأكد من الالتزام بالمتطلبات التنظيمية لإقراض الأوراق المالية المدرجة",
+    "greg": "2026-09-30",
+    "pdf": null,
+    "html": "/assets/html/cma-securities-lending.html",
+    "source": "https://cma.gov.sa/MediaCenter/PR/Pages/Compliance_with_regulatory_requirements_ar.aspx",
+    "note": "عممت الهيئة على مؤسسات السوق المالية التأكد من الالتزام بمتطلبات إقراض الأوراق المالية المدرجة (الملاءمة، والموافقة الكتابية الصريحة للعميل قبل إقراض أوراقه المالية) وفقًا للائحة مؤسسات السوق المالية ولائحة إقراض الأوراق المالية المدرجة.",
+    "window": "آخر 3 أشهر"
+   },
+   {
     "id": "moj-monthly-report-v91-005",
     "kind": "تعميم",
     "entity": "وزارة العدل",

@@ -1,0 +1,1156 @@
+{
+ "generated": "2026-12-21",
+ "window": {
+  "since": "2026-09-21",
+  "until": "2026-12-21",
+  "recent_start": "2026-12-08",
+  "label_ar": "آخر 3 أشهر: 21 سبتمبر – 21 ديسمبر 2026 (مع تمييز ما صدر في آخر أسبوعين: 8 – 21 ديسمبر)",
+  "recent_label_ar": "آخر أسبوعين",
+  "collected": "2026-12-21"
+ },
+ "summary": {
+  "sources": 10,
+  "candidates": 123,
+  "archived": 58,
+  "excluded": 65,
+  "gaps": 0,
+  "orphans": 0,
+  "archived_items": 39
+ },
+ "sources": [
+  {
+   "id": "arbiter",
+   "label": "فهرس آربيتر للتعاميم والقرارات",
+   "url": "https://law.arbiter.sa/circulars",
+   "checked": "2026-12-21",
+   "notes": "يُفلتر داخل النافذة؛ الأنواع: تعميم (مُدرج)، قرار (مستبعد)، إشعارات المساهمين (مستبعدة).",
+   "counts": {
+    "candidates": 32,
+    "archived": 21,
+    "excluded": 11,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "تعميم المساهمين – شركة الكثيري القابضة",
+     "date": "2026-11-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "تعميم المساهمين - شركة رتال للتطوير العمراني",
+     "date": "2026-11-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "تحديث إجراءات وضوابط المستحضرات الخاضعة للرقابة وفق أحكام وشروط خاصة",
+     "date": "2026-11-10",
+     "disposition": "archived",
+     "ref": "sfda-circulars-17281",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تعميم المساهمين - الشركة السعودية للطباعة والتغليف",
+     "date": "2026-11-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "قائمة الدول المحظورة مؤقتاً استيراد لحوم الدواجن وبيض المائدة",
+     "date": "2026-10-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نوع «قرار» — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من ولاية (Santa Catarina) بجمهورية البرازيل الاتحادية",
+     "date": "2026-10-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نوع «قرار» — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "استثناء مكافأة المتبرع بعضو من أعضائه أو جزء منه من الحجز بموجب الأوامر القضائية",
+     "date": "2026-10-28",
+     "disposition": "archived",
+     "ref": "sama-circulars-11112",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تعميم المساهمين الشركة السعودية لإنتاج الأنابيب الفخارية",
+     "date": "2026-10-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "بشأن اعتماد جداول مؤقتة لأجور التخزين لبضائع الترانزيت والحاويات الفارغة في الموانئ السعودية (PUBLIC)",
+     "date": "2026-10-26",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0001",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "بشأن تنظيم إعادة الحاويات الفارغة إلى الساحات المحددة ومعالجة حالات تعذر الاستلام وأجور التأخير المترتبة عليها.",
+     "date": "2026-10-25",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0002",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Wielkopolskie) بجمهورية بولندا",
+     "date": "2026-10-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نوع «قرار» — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "تعميم تقديم البيانات السنوية لعام 2025م رقم3",
+     "date": "2026-10-19",
+     "disposition": "archived",
+     "ref": "socpa-circulars-024-06e60937",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تعميم الالتزام بتطبيق الأنظمة والتعليمات المنشورة على موقع الهيئة الالكتروني",
+     "date": "2026-10-13",
+     "disposition": "archived",
+     "ref": "sfda-circulars-19751",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "نشر وتحديث مخزون السكن عبر منصة «نسك مسار»، استعدادًا لموسم الحج لعام 1448هـ",
+     "date": "2026-10-11",
+     "disposition": "archived",
+     "ref": "mt-circulars-3686",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Małopolskie) بجمهورية بولندا",
+     "date": "2026-10-08",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نوع «قرار» — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "تعديل الفقرتين ) )2و) )3من البند )أواًلا ( من المرسوم الملكي رقم )م )6/بتاريخ",
+     "date": "2026-10-07",
+     "disposition": "archived",
+     "ref": "moj-monthly-report-v91-002",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تكون المساجد ومرافقها من المرافق العامة التي يطبق عليها نظام حماية المرافق العامة",
+     "date": "2026-10-07",
+     "disposition": "archived",
+     "ref": "moj-monthly-report-v91-003",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "الإفصاح عن أي نزاعات قضائية قائمة تتعلق بالعقار محل الترخيص",
+     "date": "2026-10-07",
+     "disposition": "archived",
+     "ref": "mt-circulars-3682",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "الالتزام بتوفير عقود صيانة وشهادات فحص سارية للمصاعد والسلالم والممرات المتحركة",
+     "date": "2026-10-07",
+     "disposition": "archived",
+     "ref": "mt-circulars-3684",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تعميم بشأن عدم إلزامية تصديق الطلبات (المستندات) من الغرفة التجارية الصناعية بجدة",
+     "date": "2026-10-05",
+     "disposition": "archived",
+     "ref": "amana-jeddah-engoffices-circulars-0001",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "بشأن زيادة فترة الإعفاء لأجور التخزين الترانزيت للبضائع لعامة",
+     "date": "2026-10-05",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0003",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "بشأن إطلاق تحسينات رقمية على نظام مجتمع الموانئ خدمة أجور التخزين \"الأرضيات\"",
+     "date": "2026-10-04",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0004",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "التعرّف على مجموعة من الحلول والمنصات الرقمية التي تسهم في تطوير خدمات الكونسيرج",
+     "date": "2026-10-04",
+     "disposition": "archived",
+     "ref": "mt-circulars-3680",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "الربط مع نظام الإشعارات بقرارات مجلس الأمن",
+     "date": "2026-10-01",
+     "disposition": "archived",
+     "ref": "sama-circulars-11111",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "بشأن تمديد فترة الاعفاء لأجور التخزين",
+     "date": "2026-09-30",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0005",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "الاتفاقية العامة للتعاون بين حكومة المملكة العربية السعودية وحكومة جمهورية جنوب السودان دخلت حيز النفاذ",
+     "date": "2026-09-30",
+     "disposition": "archived",
+     "ref": "moj-monthly-report-v91-006",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تعميم المساهمين – شركة تبوك للتنمية الزراعية",
+     "date": "2026-09-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "بشأن اعادة الحاويات الفارغة لساحات التخزين المحددة",
+     "date": "2026-09-28",
+     "disposition": "archived",
+     "ref": "mawani-circulars-0006",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تحديث الأحكام وإدراج عدد من المواد المخدرة والمؤثرات العقلية إلى الجداول",
+     "date": "2026-09-28",
+     "disposition": "archived",
+     "ref": "moj-monthly-report-v91-005",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "مستند العرض الموجه لمساهمي شركة المتحدة للصناعات التعدينية",
+     "date": "2026-09-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
+     "url": null
+    },
+    {
+     "title": "الموافقة على تعديل نظام القضاء",
+     "date": "2026-09-27",
+     "disposition": "archived",
+     "ref": "moj-monthly-report-v91-001",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "رفع الحظر المؤقت المفروض على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Warmińsko-Mazurskie) ومقاطعة (Wielkopolskie) ومقاطعة (Łódzkie) بجمهورية بولندا",
+     "date": "2026-09-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نوع «قرار» — ليس تعميمًا",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "sama",
+   "label": "البنك المركزي السعودي — تعاميم البنك المركزي",
+   "url": "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+   "checked": "2026-12-21",
+   "notes": "",
+   "counts": {
+    "candidates": 2,
+    "archived": 2,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "استثناء مكافأة المتبرع بعضو من أعضائه أو جزء منه من الحجز بموجب الأوامر القضائية",
+     "date": "2026-10-28",
+     "disposition": "archived",
+     "ref": "sama-circulars-11112",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "الربط مع نظام الإشعارات بقرارات مجلس الأمن",
+     "date": "2026-10-01",
+     "disposition": "archived",
+     "ref": "sama-circulars-11111",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "sfda",
+   "label": "الهيئة العامة للغذاء والدواء — القرارات والتعاميم",
+   "url": "https://www.sfda.gov.sa/ar/circulars",
+   "checked": "2026-12-21",
+   "notes": "",
+   "counts": {
+    "candidates": 12,
+    "archived": 3,
+    "excluded": 9,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "آلية فرض ورفع الحظر المؤقت على استيراد الأغذية ذات الأصل الحيواني ومنتجاتها إلى المملكة",
+     "date": "2026-12-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد أسماك السلمون المستزرعة ومنتجاتها من مقاطعة (Liège) في مملكة بلجيكا",
+     "date": "2026-12-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "قائمة الدول المحظورة مؤقتاً من استيراد منتجات الأحياء المائية",
+     "date": "2026-12-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Warmińsko-Mazurskie) بجمهورية بولندا",
+     "date": "2026-11-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "قائمة الدول المحظورة مؤقتاً استيراد لحوم الدواجن وبيض المائدة",
+     "date": "2026-11-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "إلزام مستوردي منتجات التبغ بالتسجيل عبر نظام \" غد \" الإلكتروني",
+     "date": "2026-11-24",
+     "disposition": "archived",
+     "ref": "sfda-tobacco",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "تحديث إجراءات وضوابط المستحضرات الخاضعة للرقابة وفق أحكام وشروط خاصة",
+     "date": "2026-11-10",
+     "disposition": "archived",
+     "ref": "sfda-circulars-17281",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من ولاية (Santa Catarina) بجمهورية البرازيل الاتحادية",
+     "date": "2026-10-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Wielkopolskie) بجمهورية بولندا",
+     "date": "2026-10-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "تعميم الالتزام بتطبيق الأنظمة والتعليمات المنشورة على موقع الهيئة الالكتروني",
+     "date": "2026-10-13",
+     "disposition": "archived",
+     "ref": "sfda-circulars-19751",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Małopolskie) بجمهورية بولندا",
+     "date": "2026-10-08",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    },
+    {
+     "title": "رفع الحظر المؤقت المفروض على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Warmińsko-Mazurskie) ومقاطعة (Wielkopolskie) ومقاطعة (Łódzkie) بجمهورية بولندا",
+     "date": "2026-09-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار حظر مؤقت / قائمة دول محظورة — ليس تعميمًا",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "cma_circulars",
+   "label": "هيئة السوق المالية — أحدث 15 تعميمًا (CircularNNN.pdf)",
+   "url": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+   "checked": "2026-12-21",
+   "notes": "لا تعرض الصفحة تواريخ؛ يُطابق المُدرج ويُقرأ تاريخ البقية بصريًا ويسجَّل في sweep_log.",
+   "counts": {
+    "candidates": 15,
+    "archived": 6,
+    "excluded": 9,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "تعميم - استخدام وسائل مناسبة لمعالجة التعاملات المشتبه بها",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613974",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular152.pdf"
+    },
+    {
+     "title": "تعميم الى مؤسسات السوق المالية - الأحكام التنظيمية المرتبطة بمشروع تحسين ممارسات الطروحات الأولية",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613974",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular151.pdf"
+    },
+    {
+     "title": "تعميم الهيئة رقم 2613524 إلى مؤسسات السوق المالية بشأن ممارسة نشاط التعامل في الأوراق المالية خارج المملكة",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613524",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular150.pdf"
+    },
+    {
+     "title": "تعميم الهيئة رقم&nbsp; 2613523 إلى مؤسسات السوق المالية بشأن التداولات الخوارزمية",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613523",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular149.pdf"
+    },
+    {
+     "title": "تعميم&nbsp; - إيقاف سريان بعض التعاميم المرسلة إلى مؤسسات السوق المالية",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "2026-08-31 — خارج النافذة",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular148.pdf"
+    },
+    {
+     "title": "تعميم مؤسسات السوق- إقراض الأوراق المالية",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613974",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular147.pdf"
+    },
+    {
+     "title": "تعميم صادر الى مؤسسات السوق المالية - مديري صناديق أسواق النقد العامة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "2026-09-08 — خارج النافذة",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular146.pdf"
+    },
+    {
+     "title": "تعميم صادر الى مؤسسات السوق المالية - التحديثات ذات العلاقة بنظام حماية المستثمر",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "2026-07-01 — خارج النافذة",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular145.pdf"
+    },
+    {
+     "title": "الدليل الاسترشادي للمستفيد الحقيقي",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل استرشادي (غلاف) — ليس تعميمًا",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular144.pdf"
+    },
+    {
+     "title": "الدليل الاسترشادي للتعامل مع الأشخاص السياسيين المعرضين للمخاطر",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل استرشادي (غلاف) — ليس تعميمًا",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular143.pdf"
+    },
+    {
+     "title": "تعميم صادر الى مؤسسات السوق المالية - متطلب شهادة خلو سوابق",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613523",
+     "reason": null,
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular142.pdf"
+    },
+    {
+     "title": "تعميم صادر لمؤسسات السوق المالية - آلية تعديل حسابات اتفاقيات المبادلة وفئة مستثمر أجنبي مؤهل",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "2026-01-28 — خارج النافذة",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular141.pdf"
+    },
+    {
+     "title": "الدليل الاسترشادي للعناية الواجبة المبسطة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل استرشادي (غلاف) — ليس تعميمًا",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular140.pdf"
+    },
+    {
+     "title": "تعميم الالتزام بالتدابير المتعلقة بمكافحة تمويل انتشار التسلح",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "2025-11-06 — خارج النافذة",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular139.pdf"
+    },
+    {
+     "title": "الدليل الاسترشادي لتقييم مخاطر الأعمال",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل استرشادي (غلاف) — ليس تعميمًا",
+     "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular138.pdf"
+    }
+   ]
+  },
+  {
+   "id": "cma_pr",
+   "label": "هيئة السوق المالية — البيانات الصحفية (PR)",
+   "url": "https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx",
+   "checked": "2026-12-21",
+   "notes": "كل بطاقات النافذة تُصنَّف: تعمم/تعميم/تهيب → يجب أن تكون مُدرجة، وغيرها يُستبعد بسبب معروف.",
+   "counts": {
+    "candidates": 5,
+    "archived": 4,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "المنظمة الدولية لهيئات الأوراق المالية (آيوسكو) تعيّن علي الدخيل رئيساً للجنة التثقيف المالي وسلوك المستثمرين الأفراد",
+     "date": "2026-12-03",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "خبر مؤسسي",
+     "url": "https://cma.gov.sa/MediaCenter/PR/Pages/FERC_Appointment.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تعمم على الشركات المدرجة في السوق الرئيسية بإلزامها بالأحكام التي تنظم عقد لقاءات مناقشة النتائج المالية",
+     "date": "2026-11-19",
+     "disposition": "archived",
+     "ref": "cma-results-meetings",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تعمم على مؤسسات السوق المالية ضرورة الالتزام بالمتطلبات التنظيمية عند ممارسة نشاط التعامل في الأسواق المالية خارج المملكة",
+     "date": "2026-10-29",
+     "disposition": "archived",
+     "ref": "cma-2613524",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/PR/Pages/Compliance_with_Regulatory_Requirements.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تعمم على مؤسسات السوق المالية ضرورة الالتزام بالأحكام والضوابط المنظمة للتداولات الخوارزمية",
+     "date": "2026-10-29",
+     "disposition": "archived",
+     "ref": "cma-2613523",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/PR/Pages/Algorithmic_Trading.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تهيب مؤسسات السوق المالية بضرورة الالتزام بالمتطلبات التنظيمية لإقراض الأوراق المالية المدرجة",
+     "date": "2026-09-30",
+     "disposition": "archived",
+     "ref": "cma-securities-lending",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/PR/Pages/Compliance_with_regulatory_requirements_ar.aspx"
+    }
+   ]
+  },
+  {
+   "id": "cma_news",
+   "label": "هيئة السوق المالية — الأخبار (NEWS)",
+   "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx",
+   "checked": "2026-12-21",
+   "notes": "تُصنَّف كل بطاقات النافذة؛ «تعتمد الأحكام التنظيمية» يجب أن تطابق تعميمًا مُدرجًا و«تستطلع» مستبعدة.",
+   "counts": {
+    "candidates": 30,
+    "archived": 2,
+    "excluded": 28,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "تغيير اسم شركة ديجيتال تو فايننشال",
+     "date": "2026-12-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "تغيير اسم شركة (إجراء فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4174.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق بي إس اف المرن للأسهم العالمية\" طرحاً عاماً",
+     "date": "2026-12-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4175.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تعتمد الأحكام التنظيمية المرتبطة برفع مستوى الإفصاح ضمن قسم (مناقشة وتحليل الأداء المالي والتشغيلي والمركز المالي) في تقرير مجلس الإدارة",
+     "date": "2026-12-21",
+     "disposition": "archived",
+     "ref": "cma-mdna-disclosure",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4176.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق بي إس اف الإثراء لأدوات الدين\" طرحاً عاماً",
+     "date": "2026-12-15",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4173.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تستطلع آراء العموم حيال مشروع تطوير الأحكام التنظيمية للصناديق العقارية العامة والصناديق العقارية المتداولة",
+     "date": "2026-12-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "استطلاع رأي عام على مشروع (غير ملزم)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4172.aspx"
+    },
+    {
+     "title": "الترخيص لشركة مرود كابيتال في ممارسة نشاطي إدارة الاستثمارات والترتيب في أعمال الأوراق المالية، واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-12-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4169.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق إي كيو سي إم للأسهم السعودية\" طرحاً عاماً",
+     "date": "2026-12-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4170.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق إي كيو سي إم للأسهم\" طرحاً عاماً",
+     "date": "2026-12-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4171.aspx"
+    },
+    {
+     "title": "إلغاء الترخيص الممنوح لشركة أصيلا ويلث المالية",
+     "date": "2026-12-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4168.aspx"
+    },
+    {
+     "title": "موافقة الهيئة على تقديم شركة كناوف إنترناشيونال جي إم بي إتش عرض إلزامي للمساهمين الآخرين في شركة المتحدة للصناعات التعدينية لبيع أسهمهم لها ونشر الجدول الزمني ومستند العرض الموجه إلى مساهمي شركة المتحدة للصناعات التعدينية",
+     "date": "2026-11-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على طلب شركة (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4167.aspx"
+    },
+    {
+     "title": "الهيئة توضح الفقرة (ب) من المادة الثالثة من لائحة سلوكيات السوق",
+     "date": "2026-11-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "توضيح صحفي لتعديل لائحة (التعديل نفسه لائحة — ليس تعميمًا)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4166.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق الراجحي العالمي متعدد الأصول للتوزيعات الشهرية - المتوازن\" طرحاً عاماً",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4163.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق الراجحي المتنوع\" طرحاً عاماً",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4164.aspx"
+    },
+    {
+     "title": "التصريح لتجربة التقنية المالية لشركة موني دو العربية المحدودة لتجربة خدمة توزيع صناديق الاستثمار وصناديق الاستثمار العقاري، واستيفائها لمتطلبات البدء في ممارسة العمل",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "تصريح تجربة تقنية مالية (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4165.aspx"
+    },
+    {
+     "title": "الترخيص لشركة أزيموت مينا في ممارسة نشاط إدارة الاستثمارات في أعمال الأوراق المالية، واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4159.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تستطلع آراء العموم حيال الأحكام التنظيمية للسوق الموازية \"نمو\"",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "استطلاع رأي عام على مشروع (غير ملزم)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4160.aspx"
+    },
+    {
+     "title": "الترخيص لشركة دبليو بي إل كابيتال في ممارسة نشاطي إدارة الاستثمارات وتشغيل الصناديق والترتيب في أعمال الأوراق المالية، واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4161.aspx"
+    },
+    {
+     "title": "موافقة الهيئة على طلب شركة الجوف للتنمية الزراعية زيادة رأس مالها عن طريق طرح أسهم مع وقف العمل بحق الأولوية",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على طلب شركة (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4162.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية توافق على تسجيل \"شركة الدار لتدقيق الحسابات عبدالله البصري وشركاه محاسبون قانونيون\" لممارسة عمليات المراجعة للمنشآت الخاضعة لإشرافها",
+     "date": "2026-11-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على تسجيل (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4156.aspx"
+    },
+    {
+     "title": "إعلان من هيئة السوق المالية بشأن الموافقة على طرح وحدات \"صندوق الأهلي النشط للأسهم العالمية\" طرحاً عاماً",
+     "date": "2026-11-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "إعلان طرح وحدات صندوق (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4158.aspx"
+    },
+    {
+     "title": "تغيير اسم شركة مشاركة الصفقات للاستثمار",
+     "date": "2026-11-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "تغيير اسم شركة (إجراء فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4153.aspx"
+    },
+    {
+     "title": "تغيير اسم شركة سدرة المالية",
+     "date": "2026-11-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "تغيير اسم شركة (إجراء فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4154.aspx"
+    },
+    {
+     "title": "موافقة الهيئة على طلب شركة الموارد للقوى البشرية زيادة رأس مالها عن طريق منح أسهم مجانية",
+     "date": "2026-11-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على طلب شركة (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4155.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية: قبول طلب تقييد دعوى جماعية مقامة من أحد المستثمرين ضد عدد من أعضاء مجلس الإدارة وأعضاء لجنة المراجعة في شركة الشرق الأوسط للرعاية الصحية (السعودي الألماني الصحية)",
+     "date": "2026-11-19",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قبول طلب/دعوى (إجراء فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4152.aspx"
+    },
+    {
+     "title": "الترخيص لشركة ترميز كبتل المالية في ممارسة نشاطي إدارة الاستثمارات والترتيب واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-11-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4151.aspx"
+    },
+    {
+     "title": "موافقة الهيئة على طلب شركة كير الدولية تخفيض رأس مالها",
+     "date": "2026-11-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على طلب شركة (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4150.aspx"
+    },
+    {
+     "title": "موافقة الهيئة على طلب شركة الكابلات السعودية زيادة رأس مالها عن طريق طرح أسهم حقوق أولوية",
+     "date": "2026-11-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "موافقة على طلب شركة (قرار فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4149.aspx"
+    },
+    {
+     "title": "الترخيص لشركة مشاركة الصفقات للاستثمار في ممارسة نشاط تقديم المشورة واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-11-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4148.aspx"
+    },
+    {
+     "title": "هيئة السوق المالية تعتمد الأحكام التنظيمية المرتبطة بمشروع تحسين ممارسات الطروحات الأولية",
+     "date": "2026-11-02",
+     "disposition": "archived",
+     "ref": "cma-2613583",
+     "reason": null,
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4147.aspx"
+    },
+    {
+     "title": "الترخيص لشركة باركليز كابيتال سعودي في ممارسة نشاطي الترتيب وتقديم المشورة في أعمال الأوراق المالية، واستيفائها لمتطلبات بدء ممارسة العمل",
+     "date": "2026-11-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرار ترخيص (فردي)",
+     "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4144.aspx"
+    }
+   ]
+  },
+  {
+   "id": "uqn",
+   "label": "جريدة أم القرى — أعداد النافذة (كل يوم جمعة)",
+   "url": "https://portal.uqn.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "كل جمعة إما أن تنتج سندًا مُدرجًا أو تُسجّل «لا تعاميم» في uqn_issues.json.",
+   "counts": {
+    "candidates": 13,
+    "archived": 6,
+    "excluded": 7,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "عدد 5186 — لا تعاميم",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5187 — uqn-nca-2026-10-02",
+     "date": "2026-10-02",
+     "disposition": "archived",
+     "ref": "uqn-nca-2026-10-02",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "عدد 5188 — لا تعاميم",
+     "date": "2026-10-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5190 — لا تعاميم",
+     "date": "2026-10-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5191 — لا تعاميم",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5192 — لا تعاميم",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5193 — uqn-44896",
+     "date": "2026-11-06",
+     "disposition": "archived",
+     "ref": "uqn-44896",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "عدد 5195 — لا تعاميم",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5196 — uqn-82241",
+     "date": "2026-11-20",
+     "disposition": "archived",
+     "ref": "uqn-82241",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "عدد 5198 — uqn-4002504",
+     "date": "2026-11-27",
+     "disposition": "archived",
+     "ref": "uqn-4002504",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "عدد 5199 — uqn-53156",
+     "date": "2026-12-04",
+     "disposition": "archived",
+     "ref": "uqn-53156",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "عدد 5200 — لا تعاميم",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "روجعت بصريًا ولم يُعثر على تعميم",
+     "url": null
+    },
+    {
+     "title": "عدد 5201 — uqn-4002647",
+     "date": "2026-12-18",
+     "disposition": "archived",
+     "ref": "uqn-4002647",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "zatca",
+   "label": "هيئة الزكاة والضريبة والجمارك — الإعلانات التوجيهية",
+   "url": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx, https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Government-Announcement-18-Nov-2026.aspx",
+   "checked": "2026-12-21",
+   "notes": "أُدرج الإعلانان التوجيهيان (المستودعات الحكومية 18 نوفمبر، الضريبة التكميلية 19 نوفمبر). استُبعدت تذكيرات الإقرارات الضريبية وتوسيع خدمة الأحكام الجمركية المسبقة (8 ديسمبر) لأنها لا تغيّر حكمًا.",
+   "counts": {
+    "candidates": 2,
+    "archived": 2,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "zatca-topup-tax",
+     "date": "",
+     "disposition": "archived",
+     "ref": "zatca-topup-tax",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "zatca-1118",
+     "date": "",
+     "disposition": "archived",
+     "ref": "zatca-1118",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "chambers",
+   "label": "الغرف التجارية (تعاميم منقولة عن الوزارات)",
+   "url": "https://www.chamber.org.sa/chamber-service/isc/memos, https://abhacci.org.sa/Circulars/Details/534",
+   "checked": "2026-12-21",
+   "notes": "تعميم غرفة الشرقية 20/45558372 (9 نوفمبر 2026) عن برقية وزارة التجارة 10221 (1 نوفمبر 2026) وقرار مجلس الوزراء 154 (7 صفر 1448).",
+   "counts": {
+    "candidates": 1,
+    "archived": 1,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "commerce-chemical-permits",
+     "date": "",
+     "disposition": "archived",
+     "ref": "commerce-chemical-permits",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "web_search",
+   "label": "البحث العربي على الويب (لكل شهر في النافذة)",
+   "url": "queries",
+   "checked": "2026-12-21",
+   "notes": "نتائج غير سعودية استُبعدت (أبرزها تعميم هيئة تنظيم النقل البري الأردني عن فاتورة الرحلات).",
+   "counts": {
+    "candidates": 11,
+    "archived": 11,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "cma-2613524",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613524",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "cma-2613583",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613583",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "cma-results-meetings",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-results-meetings",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "cma-mdna-disclosure",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-mdna-disclosure",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "cma-2613523",
+     "date": "",
+     "disposition": "archived",
+     "ref": "cma-2613523",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "sfda-tobacco",
+     "date": "",
+     "disposition": "archived",
+     "ref": "sfda-tobacco",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "sfda-ban-mechanism",
+     "date": "",
+     "disposition": "archived",
+     "ref": "sfda-ban-mechanism",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "commerce-chemical-permits",
+     "date": "",
+     "disposition": "archived",
+     "ref": "commerce-chemical-permits",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "zatca-topup-tax",
+     "date": "",
+     "disposition": "archived",
+     "ref": "zatca-topup-tax",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "sama-circulars-11112",
+     "date": "",
+     "disposition": "archived",
+     "ref": "sama-circulars-11112",
+     "reason": null,
+     "url": null
+    },
+    {
+     "title": "sama-circulars-11111",
+     "date": "",
+     "disposition": "archived",
+     "ref": "sama-circulars-11111",
+     "reason": null,
+     "url": null
+    }
+   ]
+  }
+ ]
+}

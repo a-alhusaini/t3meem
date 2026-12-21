@@ -33,7 +33,7 @@ python3 .opencode/skills/t3meem-expand/scripts/expand.py --since 2026-12-08 --un
 ```
 
 This runs: window.json update → arbiter harvest → originals sync → arbiter data merge → rebuild → `jekyll build`
-→ `verify.py` → `audit_gaps.py` → writes `/tmp/t3meem-harvest/SWEEP.md`.
+→ `verify.py` → `audit_gaps.py` → `coverage_audit.py` (ledger → `docs/COVERAGE.md`) → writes `/tmp/t3meem-harvest/SWEEP.md`.
 It is safe to re-run; it uses the cache unless you add `--refresh`.
 
 ## Full workflow (same as expand.py, for when you need control)
@@ -77,6 +77,8 @@ python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
   - `UmmAlQura` → process that Friday's issue (below) and record it in `_data/uqn_issues.json`.
 - Then do the manual sources that are **not** auto-checked (also listed in SWEEP.md §C):
   ZATCA announcements, chambers (Asharqia/Abha), Arabic web searches for each month in the window.
+  **Record every manual check** in `_data/sweep_log.json` (`checked` date = collection date, `found` = item ids).
+  `coverage_audit.py` treats a manual source with no entry or an old `checked` date as a GAP.
 - **Umm Al-Qura recipe (visual, never trust extracted Arabic text):**
   1. `https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD` → find `pdf-download/<id>` → download
      `https://www.uqn.gov.sa/pdf-download/<id>` → save as `assets/pdf/uqn-issue-<date>.pdf`.
@@ -101,17 +103,19 @@ python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
 - `greg` is the publication date. `id` is unique kebab-case (it is also the card anchor `#item-<id>`).
 - Every item needs at least one existing local file (`pdf` or `html`).
 
-**Step 7 — finish:**
+**Step 7 — finish + prove coverage:**
 ```sh
 python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
 jekyll build -d _site
 python3 .opencode/skills/t3meem-expand/scripts/verify.py
 python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
+python3 .opencode/skills/t3meem-expand/scripts/coverage_audit.py
 ```
 Definition of done:
 - [ ] `verify.py` prints `OK` (no WARN unreferenced assets)
-- [ ] `audit_gaps.py` prints `RESULT: 0 gap(s)` and `CLEAN`
-- [ ] every checkbox in `SWEEP.md` is done or explicitly ruled out
+- [ ] `audit_gaps.py` prints `RESULT: 0 gap(s)` / `CLEAN`
+- [ ] `coverage_audit.py` prints `CLEAN` and regenerates `docs/COVERAGE.md` (0 gaps, 0 orphans)
+- [ ] every checkbox in `SWEEP.md` is done or explicitly ruled out; manual checks recorded in `_data/sweep_log.json`
 - [ ] README count + table updated; docs updated if anything new was learned
 - [ ] server restarted if running (`serve` uses `--no-watch`), and `git commit` done
 
@@ -123,6 +127,31 @@ pkill -f "[j]ekyll serve"
 cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 ```
 
+## Proof of completeness — the coverage ledger (`coverage_audit.py`)
+
+Run: `python3 .opencode/skills/t3meem-expand/scripts/coverage_audit.py`
+
+- Every candidate visible on a canonical source listing inside the window gets exactly one disposition:
+  `archived` (with an item id) or `excluded` (with a reason). Anything else is a `GAP`; archived items no
+  source accounts for are `ORPHANS`. Exit 0 only when both are zero.
+- Auto-checked: arbiter cache, SAMA list, SFDA list, CMA latest 15 `CircularNNN.pdf` (capital-C series only),
+  CMA PR page and NEWS page (every in-window card is classified), Umm Al-Qura Fridays from `_data/uqn_issues.json`.
+- Manual sources are covered through `_data/sweep_log.json` keys `zatca`, `chambers`, `web_search`, plus
+  `cma_pdf_dates.checked_files` for unarchived recent CMA PDFs. `checked` must be >= `window.collected`.
+- Outputs: `_data/coverage.json` + `docs/COVERAGE.md`. When a GAP appears, handle it — never silence it.
+
+## Ongoing monitoring — end goal (`monitor.py`)
+
+Once a window is clean, watch for newly issued circulars:
+```sh
+python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh
+python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day after window.until .. today
+```
+- Read-only: writes `docs/INBOX.md`, prints `[NEW]` lines with URL + next action. Exit 1 = pending items.
+- Watches arbiter cache, SAMA, SFDA, any new CMA `CircularNNN.pdf` not archived/not dated in sweep_log,
+  CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays. ZATCA/chambers/web search remain manual.
+- Schedule it (cron example in `docs/how-to-monitor.md`); process the inbox with the normal add-item flow.
+
 ## NEVER
 
 - **Never hand-edit generated files**: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`,
@@ -133,6 +162,9 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 - **Never** put a live URL as the only copy of an original — always save the file under `assets/`.
 - **Never** modify items to fit the window: change the window instead.
 - If the original PDF contradicts stored metadata (number/date/title), put the correction in `_data/overrides.json` (per id) — do not edit the generated file.
+- **Never silence a GAP** in `coverage_audit.py`: either archive the candidate or record why it is excluded.
+- **Never trust extracted Arabic PDF text** for dates/titles — render pages to PNG with `render_pdf.py` and read the images.
+- CMA press releases are circulars even when the title says «تهيب» or «تعتمد الأحكام التنظيمية» (not only «تعمم»).
 
 ## Troubleshooting
 
@@ -147,11 +179,15 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | uqn Arabic text is garbled | expected — render pages to PNG and read the image |
 | `pkill -f "jekyll serve"` kills your own shell | run `pkill -f "[j]ekyll serve"` in its own command, then start serve separately |
 | server shows old data | it runs with `--no-watch`: `jekyll build -d _site` then restart it |
+| `coverage_audit.py` reports an ORPHAN | the item is real but no ledger source accounts for it: add it to the matching source or to `sweep_log.json` found list |
+| `coverage_audit.py` reports a CMA-circular GAP | new `CircularNNN.pdf`: render page 1 with `render_pdf.py`, read its date; archive it if in window, else add it to `sweep_log.cma_pdf_dates.checked_files` |
+| CMA PR/NEWS card is unclassified (GAP) | read it; if it is a circular add it (save HTML snapshot + manual_item); else add a pattern to `NON_CIRCULAR` in `coverage_audit.py` |
+| need to read a PDF page | `uv run --with pypdfium2 --with pillow --with pypdf python .opencode/skills/t3meem-expand/scripts/render_pdf.py <pdf> hot --pair --top 0.8` then read the PNGs |
 
 ## Files
 
-- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`
-- Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_site/`
+- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`, `_data/sweep_log.json`
+- Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps}.py`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,render_pdf}.py`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`
