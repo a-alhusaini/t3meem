@@ -1,6 +1,6 @@
 {
- "cycle": 42,
- "last_done": "cycle 42 [roll] window unchanged (until=2026-12-22)",
- "next": 43,
+ "cycle": 43,
+ "last_done": "cycle 43 [feeds] feeds: RESULT: 1 circular-like feed candidate(s) to review",
+ "next": 44,
  "at": "2026-12-22T00:54"
 }
