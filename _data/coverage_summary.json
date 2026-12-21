@@ -9,19 +9,19 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 65,
-  "candidates": 364,
-  "archived": 56,
-  "excluded": 294,
-  "gaps": 14,
-  "orphans": 14,
+  "sources": 64,
+  "candidates": 382,
+  "archived": 77,
+  "excluded": 305,
+  "gaps": 0,
+  "orphans": 0,
   "archived_items": 48
  },
  "sources": {
   "arbiter": {
-   "candidates": 0,
-   "archived": 0,
-   "excluded": 0,
+   "candidates": 32,
+   "archived": 21,
+   "excluded": 11,
    "gaps": 0
   },
   "sama": {
@@ -401,12 +401,6 @@
    "archived": 0,
    "excluded": 1,
    "gaps": 0
-  },
-  "orphans": {
-   "candidates": 14,
-   "archived": 0,
-   "excluded": 0,
-   "gaps": 14
   }
  }
 }
