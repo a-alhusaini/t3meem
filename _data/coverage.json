@@ -9,12 +9,12 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 64,
-  "candidates": 382,
-  "archived": 77,
-  "excluded": 305,
-  "gaps": 0,
-  "orphans": 0,
+  "sources": 65,
+  "candidates": 364,
+  "archived": 56,
+  "excluded": 294,
+  "gaps": 14,
+  "orphans": 14,
   "archived_items": 48
  },
  "sources": [
@@ -25,269 +25,12 @@
    "checked": "2026-12-22",
    "notes": "يُفلتر داخل النافذة؛ الأنواع: تعميم (مُدرج)، قرار (مستبعد)، إشعارات المساهمين (مستبعدة).",
    "counts": {
-    "candidates": 32,
-    "archived": 21,
-    "excluded": 11,
+    "candidates": 0,
+    "archived": 0,
+    "excluded": 0,
     "gaps": 0
    },
-   "candidates": [
-    {
-     "title": "تعميم المساهمين – شركة الكثيري القابضة",
-     "date": "2026-11-18",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "تعميم المساهمين - شركة رتال للتطوير العمراني",
-     "date": "2026-11-10",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "تحديث إجراءات وضوابط المستحضرات الخاضعة للرقابة وفق أحكام وشروط خاصة",
-     "date": "2026-11-10",
-     "disposition": "archived",
-     "ref": "sfda-circulars-17281",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تعميم المساهمين - الشركة السعودية للطباعة والتغليف",
-     "date": "2026-11-01",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "قائمة الدول المحظورة مؤقتاً استيراد لحوم الدواجن وبيض المائدة",
-     "date": "2026-10-29",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "نوع «قرار» — ليس تعميمًا",
-     "url": null
-    },
-    {
-     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من ولاية (Santa Catarina) بجمهورية البرازيل الاتحادية",
-     "date": "2026-10-29",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "نوع «قرار» — ليس تعميمًا",
-     "url": null
-    },
-    {
-     "title": "استثناء مكافأة المتبرع بعضو من أعضائه أو جزء منه من الحجز بموجب الأوامر القضائية",
-     "date": "2026-10-28",
-     "disposition": "archived",
-     "ref": "sama-circulars-11112",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تعميم المساهمين الشركة السعودية لإنتاج الأنابيب الفخارية",
-     "date": "2026-10-26",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "بشأن اعتماد جداول مؤقتة لأجور التخزين لبضائع الترانزيت والحاويات الفارغة في الموانئ السعودية (PUBLIC)",
-     "date": "2026-10-26",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0001",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "بشأن تنظيم إعادة الحاويات الفارغة إلى الساحات المحددة ومعالجة حالات تعذر الاستلام وأجور التأخير المترتبة عليها.",
-     "date": "2026-10-25",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0002",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Wielkopolskie) بجمهورية بولندا",
-     "date": "2026-10-25",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "نوع «قرار» — ليس تعميمًا",
-     "url": null
-    },
-    {
-     "title": "تعميم تقديم البيانات السنوية لعام 2025م رقم3",
-     "date": "2026-10-19",
-     "disposition": "archived",
-     "ref": "socpa-circulars-024-06e60937",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تعميم الالتزام بتطبيق الأنظمة والتعليمات المنشورة على موقع الهيئة الالكتروني",
-     "date": "2026-10-13",
-     "disposition": "archived",
-     "ref": "sfda-circulars-19751",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "نشر وتحديث مخزون السكن عبر منصة «نسك مسار»، استعدادًا لموسم الحج لعام 1448هـ",
-     "date": "2026-10-11",
-     "disposition": "archived",
-     "ref": "mt-circulars-3686",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "فرض حظر مؤقت على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Małopolskie) بجمهورية بولندا",
-     "date": "2026-10-08",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "نوع «قرار» — ليس تعميمًا",
-     "url": null
-    },
-    {
-     "title": "تعديل الفقرتين ) )2و) )3من البند )أواًلا ( من المرسوم الملكي رقم )م )6/بتاريخ",
-     "date": "2026-10-07",
-     "disposition": "archived",
-     "ref": "moj-monthly-report-v91-002",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تكون المساجد ومرافقها من المرافق العامة التي يطبق عليها نظام حماية المرافق العامة",
-     "date": "2026-10-07",
-     "disposition": "archived",
-     "ref": "moj-monthly-report-v91-003",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "الإفصاح عن أي نزاعات قضائية قائمة تتعلق بالعقار محل الترخيص",
-     "date": "2026-10-07",
-     "disposition": "archived",
-     "ref": "mt-circulars-3682",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "الالتزام بتوفير عقود صيانة وشهادات فحص سارية للمصاعد والسلالم والممرات المتحركة",
-     "date": "2026-10-07",
-     "disposition": "archived",
-     "ref": "mt-circulars-3684",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تعميم بشأن عدم إلزامية تصديق الطلبات (المستندات) من الغرفة التجارية الصناعية بجدة",
-     "date": "2026-10-05",
-     "disposition": "archived",
-     "ref": "amana-jeddah-engoffices-circulars-0001",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "بشأن زيادة فترة الإعفاء لأجور التخزين الترانزيت للبضائع لعامة",
-     "date": "2026-10-05",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0003",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "بشأن إطلاق تحسينات رقمية على نظام مجتمع الموانئ خدمة أجور التخزين \"الأرضيات\"",
-     "date": "2026-10-04",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0004",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "التعرّف على مجموعة من الحلول والمنصات الرقمية التي تسهم في تطوير خدمات الكونسيرج",
-     "date": "2026-10-04",
-     "disposition": "archived",
-     "ref": "mt-circulars-3680",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "الربط مع نظام الإشعارات بقرارات مجلس الأمن",
-     "date": "2026-10-01",
-     "disposition": "archived",
-     "ref": "sama-circulars-11111",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "بشأن تمديد فترة الاعفاء لأجور التخزين",
-     "date": "2026-09-30",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0005",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "الاتفاقية العامة للتعاون بين حكومة المملكة العربية السعودية وحكومة جمهورية جنوب السودان دخلت حيز النفاذ",
-     "date": "2026-09-30",
-     "disposition": "archived",
-     "ref": "moj-monthly-report-v91-006",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تعميم المساهمين – شركة تبوك للتنمية الزراعية",
-     "date": "2026-09-29",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "بشأن اعادة الحاويات الفارغة لساحات التخزين المحددة",
-     "date": "2026-09-28",
-     "disposition": "archived",
-     "ref": "mawani-circulars-0006",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "تحديث الأحكام وإدراج عدد من المواد المخدرة والمؤثرات العقلية إلى الجداول",
-     "date": "2026-09-28",
-     "disposition": "archived",
-     "ref": "moj-monthly-report-v91-005",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "مستند العرض الموجه لمساهمي شركة المتحدة للصناعات التعدينية",
-     "date": "2026-09-27",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "إشعار مساهمين خاص بشركة (ليس تعميمًا تنظيميًا)",
-     "url": null
-    },
-    {
-     "title": "الموافقة على تعديل نظام القضاء",
-     "date": "2026-09-27",
-     "disposition": "archived",
-     "ref": "moj-monthly-report-v91-001",
-     "reason": null,
-     "url": null
-    },
-    {
-     "title": "رفع الحظر المؤقت المفروض على استيراد لحوم الدواجن وبيض المائدة ومنتجاتهما من مقاطعة (Warmińsko-Mazurskie) ومقاطعة (Wielkopolskie) ومقاطعة (Łódzkie) بجمهورية بولندا",
-     "date": "2026-09-27",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "نوع «قرار» — ليس تعميمًا",
-     "url": null
-    }
-   ]
+   "candidates": []
   },
   {
    "id": "sama",
@@ -4030,6 +3773,133 @@
      "disposition": "excluded",
      "ref": null,
      "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "orphans",
+   "label": "سندات في الأرشيف لا يغطيها أي مصدر في السجل",
+   "url": "",
+   "checked": "2026-12-22",
+   "notes": "",
+   "counts": {
+    "candidates": 14,
+    "archived": 0,
+    "excluded": 0,
+    "gaps": 14
+   },
+   "candidates": [
+    {
+     "title": "amana-jeddah-engoffices-circulars-0001",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mawani-circulars-0001",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mawani-circulars-0002",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mawani-circulars-0003",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mawani-circulars-0005",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mawani-circulars-0006",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "moj-monthly-report-v91-001",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "moj-monthly-report-v91-002",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "moj-monthly-report-v91-003",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "moj-monthly-report-v91-005",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "moj-monthly-report-v91-006",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mt-circulars-3680",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "mt-circulars-3684",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
+     "url": null
+    },
+    {
+     "title": "socpa-circulars-024-06e60937",
+     "date": "",
+     "disposition": "gap",
+     "ref": null,
+     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
      "url": null
     }
    ]
