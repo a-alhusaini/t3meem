@@ -1,6 +1,6 @@
 {
- "cycle": 78,
- "last_done": "cycle 78 [arbiter] arbiter refresh + originals sync: _data/arbiter_items.json: 21 items (0 added)",
- "next": 79,
+ "cycle": 79,
+ "last_done": "cycle 79 [mt] MT auto-ingest: auto_ingest[mt]: added 0 item(s)",
+ "next": 80,
  "at": "2026-12-22T01:00"
 }
