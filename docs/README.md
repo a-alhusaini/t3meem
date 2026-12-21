@@ -11,7 +11,7 @@
 | [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، البحث، الوضع الليلي، تصدير JSON |
 | [sources.md](sources.md) | خريطة المصادر الرسمية وأين تجد التعاميم |
 | [how-to-automate.md](how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |
-| [AUTHORITIES.md](AUTHORITIES.md) | دليل الجهات المرصودة (61 جهة) — مُولَّد آليًا |
+| [AUTHORITIES.md](AUTHORITIES.md) | دليل الجهات المرصودة (96 جهة) — مُولَّد آليًا |
 | [COVERAGE.md](COVERAGE.md) | **تقرير التغطية المُولَّد آليًا** — كل مرشح داخل النافذة وقراره |
 | [INBOX.md](INBOX.md) | صندوق الوارد المُولَّد من `monitor.py` — تعاميم جديدة معلّقة |
 | `../.opencode/skills/t3meem-expand/references/sources-playbook.md` | التفاصيل التقنية الكاملة للمصادر (روابط، نقاط نهاية، مزالق) |

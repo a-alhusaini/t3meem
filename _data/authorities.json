@@ -81,28 +81,32 @@
   "name": "مجلس الضمان الصحي",
   "method": "manual",
   "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
-  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024"
+  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024",
+  "bawadir_id": "cchi"
  },
  {
   "id": "mc",
   "name": "وزارة التجارة",
   "method": "manual",
   "listing": "https://mc.gov.sa/",
-  "notes": "البرقيات والتعاميم تظهر في الأخبار وغرف التجارة"
+  "notes": "البرقيات والتعاميم تظهر في الأخبار وغرف التجارة",
+  "bawadir_id": "moci"
  },
  {
   "id": "hrsd",
   "name": "وزارة الموارد البشرية والتنمية الاجتماعية",
   "method": "manual",
   "listing": "https://www.hrsd.gov.sa/media-center/news",
-  "notes": "قرارات وتعاميم التوطين والعمل — تُراجع الأخبار وقرارات الوزير"
+  "notes": "قرارات وتعاميم التوطين والعمل — تُراجع الأخبار وقرارات الوزير",
+  "bawadir_id": "mhrsd"
  },
  {
   "id": "momah",
   "name": "وزارة البلديات والإسكان",
   "method": "manual",
   "listing": "https://momah.gov.sa/",
-  "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة"
+  "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة",
+  "bawadir_id": "momrah"
  },
  {
   "id": "moh",
@@ -144,7 +148,8 @@
   "name": "وزارة الحج والعمرة",
   "method": "manual",
   "listing": "https://haj.gov.sa/",
-  "notes": "تعاميم الحج والعمرة"
+  "notes": "تعاميم الحج والعمرة",
+  "bawadir_id": "mohu"
  },
  {
   "id": "saso",
@@ -179,7 +184,8 @@
   "name": "هيئة الاتصالات والفضاء والتقنية",
   "method": "manual",
   "listing": "https://www.cst.gov.sa/regulations-and-licenses",
-  "notes": "التعاميم التنظيمية لمقدمي الخدمة"
+  "notes": "التعاميم التنظيمية لمقدمي الخدمة",
+  "bawadir_id": "citc"
  },
  {
   "id": "scfhs",
@@ -263,7 +269,8 @@
   "name": "وزارة الصناعة والثروة المعدنية",
   "method": "manual",
   "listing": "https://mim.gov.sa/",
-  "notes": "تعاميم المصانع والتعدين"
+  "notes": "تعاميم المصانع والتعدين",
+  "bawadir_id": "moim"
  },
  {
   "id": "misa",
@@ -291,7 +298,8 @@
   "name": "الهيئة العامة لتنظيم الإعلام",
   "method": "manual",
   "listing": "https://www.gamr.gov.sa/",
-  "notes": "تعاميم وتراخيص الإعلام"
+  "notes": "تعاميم وتراخيص الإعلام",
+  "bawadir_id": "gmedia"
  },
  {
   "id": "srca",
@@ -389,7 +397,8 @@
   "name": "الهيئة العامة للأمن الغذائي",
   "method": "manual",
   "listing": "https://www.sago.gov.sa/",
-  "notes": "تعاميم الأمن الغذائي"
+  "notes": "تعاميم الأمن الغذائي",
+  "bawadir_id": "gfsa"
  },
  {
   "id": "mwan",
@@ -455,5 +464,285 @@
    "mawani"
   ],
   "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)"
+ },
+ {
+  "id": "balady",
+  "name": "منصة بلدي (BALADY)",
+  "method": "manual",
+  "listing": "https://balady.gov.sa/ar",
+  "bawadir_id": "balady",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "bkc",
+  "name": "لجنة الإفلاس (BKC)",
+  "method": "manual",
+  "listing": "https://bankruptcy.gov.sa/ar/",
+  "bawadir_id": "bkc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "boe",
+  "name": "هيئة الخبراء بمجلس الوزراء (BOE)",
+  "method": "manual",
+  "listing": "https://www.boe.gov.sa/",
+  "bawadir_id": "boe",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "dgda",
+  "name": "هيئة تطوير بوابة الدرعية (DGDA)",
+  "method": "manual",
+  "listing": "https://www.dgda.gov.sa/ar/",
+  "bawadir_id": "dgda",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "ecza",
+  "name": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+  "method": "manual",
+  "listing": "https://www.ecza.gov.sa/ar/",
+  "bawadir_id": "ecza",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "expro",
+  "name": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+  "method": "manual",
+  "listing": "https://expro.gov.sa/",
+  "bawadir_id": "expro",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gaft",
+  "name": "الهيئة العامة للتجارة الخارجية (GAFT)",
+  "method": "manual",
+  "listing": "https://gaft.gov.sa/",
+  "bawadir_id": "gaft",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gami",
+  "name": "الهيئة العامة للصناعات العسكرية (GAMI)",
+  "method": "manual",
+  "listing": "https://www.gami.gov.sa/ar/",
+  "bawadir_id": "gami",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gca",
+  "name": "الديوان العام للمحاسبة (GCA)",
+  "method": "manual",
+  "listing": "https://gca.gov.sa/",
+  "bawadir_id": "gca",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gdcd",
+  "name": "المديرية العامة للدفاع المدني (GDCD)",
+  "method": "manual",
+  "listing": "https://998.gov.sa/",
+  "bawadir_id": "gdcd",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "geosa",
+  "name": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+  "method": "manual",
+  "listing": "https://geosa.gov.sa/ar",
+  "bawadir_id": "geosa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gso",
+  "name": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+  "method": "manual",
+  "listing": "https://www.gso.org.sa/ar/",
+  "bawadir_id": "gso",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "hasi",
+  "name": "الهيئة العليا للأمن الصناعي (HASI)",
+  "method": "manual",
+  "listing": "https://sais.gov.sa/",
+  "bawadir_id": "hasi",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "infath",
+  "name": "مركز الإسناد والتصفية (إنفاذ) (INFATH)",
+  "method": "manual",
+  "listing": "https://infath.gov.sa/ar/",
+  "bawadir_id": "infath",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "kacst",
+  "name": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+  "method": "manual",
+  "listing": "https://kacst.gov.sa/",
+  "bawadir_id": "kacst",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "mcit",
+  "name": "وزارة الاتصالات وتقنية المعلومات (MCIT)",
+  "method": "manual",
+  "listing": "https://www.mcit.gov.sa/ar",
+  "bawadir_id": "mcit",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "mda",
+  "name": "هيئة تطوير منطقة المدينة المنورة (MDA)",
+  "method": "manual",
+  "listing": "https://mda.gov.sa/",
+  "bawadir_id": "mda",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "moj",
+  "name": "وزارة العدل (MOJ)",
+  "method": "manual",
+  "listing": "https://www.moj.gov.sa/ar/",
+  "bawadir_id": "moj",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "ncosh",
+  "name": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+  "method": "manual",
+  "listing": "https://ncosh.gov.sa/ar",
+  "bawadir_id": "ncosh",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "nhic",
+  "name": "المركز الوطني للتأمين الصحي (NHIC)",
+  "method": "manual",
+  "listing": "https://www.cnhi.gov.sa/ar/",
+  "bawadir_id": "nhic",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "nrrc",
+  "name": "هيئة الرقابة النووية والإشعاعية (NRRC)",
+  "method": "manual",
+  "listing": "https://nrrc.gov.sa/",
+  "bawadir_id": "nrrc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcjy",
+  "name": "الهيئة الملكية للجبيل وينبع (RCJY)",
+  "method": "manual",
+  "listing": "https://www.rcjy.gov.sa/ar/",
+  "bawadir_id": "rcjy",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcmc",
+  "name": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+  "method": "manual",
+  "listing": "https://www.rcmc.gov.sa/",
+  "bawadir_id": "rcmc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcrc",
+  "name": "الهيئة الملكية لمدينة الرياض (RCRC)",
+  "method": "manual",
+  "listing": "https://www.rcrc.gov.sa/",
+  "bawadir_id": "rcrc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcu",
+  "name": "الهيئة الملكية لمحافظة العلا (RCU)",
+  "method": "manual",
+  "listing": "https://www.rcu.gov.sa/",
+  "bawadir_id": "rcu",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rdia",
+  "name": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+  "method": "manual",
+  "listing": "https://rdia.gov.sa/",
+  "bawadir_id": "rdia",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "saac",
+  "name": "المركز السعودي للاعتماد (SAAC)",
+  "method": "manual",
+  "listing": "https://www.saac.gov.sa/ar",
+  "bawadir_id": "saac",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sce",
+  "name": "الهيئة السعودية للمهندسين (SCE)",
+  "method": "manual",
+  "listing": "https://www.saudieng.sa/Arabic/",
+  "bawadir_id": "sce",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sera",
+  "name": "الهيئة السعودية لتنظيم الكهرباء (SERA)",
+  "method": "manual",
+  "listing": "https://www.sera.gov.sa/",
+  "bawadir_id": "sera",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sgs",
+  "name": "هيئة المساحة الجيولوجية السعودية (SGS)",
+  "method": "manual",
+  "listing": "https://sgs.gov.sa/",
+  "bawadir_id": "sgs",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sjc",
+  "name": "المجلس الأعلى للقضاء (SJC)",
+  "method": "manual",
+  "listing": "https://www.scj.gov.sa/",
+  "bawadir_id": "sjc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "socpa",
+  "name": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
+  "method": "manual",
+  "listing": "https://socpa.org.sa/",
+  "bawadir_id": "socpa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "srsa",
+  "name": "الهيئة السعودية للبحر الأحمر (SRSA)",
+  "method": "manual",
+  "listing": "https://redsea.gov.sa/",
+  "bawadir_id": "srsa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "swa",
+  "name": "الهيئة السعودية للمياه (SWA)",
+  "method": "manual",
+  "listing": "https://www.swa.gov.sa/ar/",
+  "bawadir_id": "swa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "tvtc",
+  "name": "المؤسسة العامة للتدريب التقني والمهني (TVTC)",
+  "method": "manual",
+  "listing": "https://tvtc.gov.sa/ar",
+  "bawadir_id": "tvtc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
  }
 ]

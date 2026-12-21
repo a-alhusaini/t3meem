@@ -9,10 +9,10 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 64,
-  "candidates": 382,
+  "sources": 99,
+  "candidates": 432,
   "archived": 77,
-  "excluded": 305,
+  "excluded": 355,
   "gaps": 0,
   "orphans": 0,
   "archived_items": 48
@@ -883,9 +883,9 @@
    "checked": "2026-12-22",
    "notes": "يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.",
    "counts": {
-    "candidates": 194,
+    "candidates": 209,
     "archived": 2,
-    "excluded": 192,
+    "excluded": 207,
     "gaps": 0
    },
    "candidates": [
@@ -2426,6 +2426,126 @@
      "url": "https://bawadir.io/en/instruments/uqn-c4c004c70588"
     },
     {
+     "title": "Remuneration of Boards of Directors and Their Equivalents for Government Institutions, Authorities, and Agencies",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3d140db5d5b5"
+    },
+    {
+     "title": "Approval of the Import Licenses Guide",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7642830190be"
+    },
+    {
+     "title": "Implementing Regulation for the Revival of Unknown and Inactive Endowments",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c1a0d4d545eb"
+    },
+    {
+     "title": "Mosques and their facilities are subject to the Public Facilities Protection Regulation until the Endowments Regulation project comes into force",
+     "date": "2026-09-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3f939b0bcbf7"
+    },
+    {
+     "title": "Approval of Amendments to the Judiciary Law Regarding Judicial Career Grades and Their Qualification Requirements (Royal Decree M/100)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-09ede0fe81b2"
+    },
+    {
+     "title": "Approval of the Amendment to Article One Hundred and Thirteenth of the Implementing Regulation of the Government Tenders and Procurement Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-29c89665f6a5"
+    },
+    {
+     "title": "Amendment of Two Clauses of the Royal Decree Concerning the Board of Directors of the Saudi Arabian Scout Association (Cabinet Decision No. 301)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-4a8a04832335"
+    },
+    {
+     "title": "Approval of the Guide to Regulatory Controls for Camel Trading",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6aaa6b4262d1"
+    },
+    {
+     "title": "Requirements for Providing a Financial Guarantee to Obtain a General Travel and Tourism Services Category License",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6c29821bfe46"
+    },
+    {
+     "title": "Regulatory Controls for Camel Trading",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-9f7462e01fe8"
+    },
+    {
+     "title": "Approval of the Amendment to the Judiciary Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c6f364830dff"
+    },
+    {
+     "title": "Approval of the Amendment to the Rules and Arrangements Governing the Treatment of Employees and Workers in the Sectors Targeted for Transformation and Privatiz",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-d07687382f1b"
+    },
+    {
+     "title": "Royal Decree M/101, dated 3 Rabi' al-Thani 1448 AH (14 September 2026)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e036e576965e"
+    },
+    {
+     "title": "Article One Hundred and Thirteenth of the Implementing Regulation of the Government Tenders and Procurement Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e1b07e99bd00"
+    },
+    {
+     "title": "Appreciating the Role of Military and Security Sectors in Defending the Homeland",
+     "date": "2026-09-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e3eea090ff63"
+    },
+    {
      "title": "Zakat, Tax and Customs Authority Reviews Results of Engagement with the Draft Classification of Violations and Penalties for Real Estate Transaction Tax",
      "date": "2026-10-04",
      "disposition": "excluded",
@@ -2434,7 +2554,7 @@
      "url": "https://bawadir.io/en/instruments/zatca-3f995437a9fe"
     },
     {
-     "title": "أخبار وتراخيص ومخالفات أخرى — 1269 بندًا (بوادر)",
+     "title": "أخبار وتراخيص ومخالفات أخرى — 1270 بندًا (بوادر)",
      "date": "",
      "disposition": "excluded",
      "ref": null,
@@ -4030,6 +4150,811 @@
      "disposition": "excluded",
      "ref": null,
      "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:balady",
+   "label": "فحص يدوي — منصة بلدي (BALADY)",
+   "url": "https://balady.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 18 إصدارًا — other×14، regulation×2، guide×2؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 18 إصدارًا — other×14، regulation×2، guide×2؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:bkc",
+   "label": "فحص يدوي — لجنة الإفلاس (BKC)",
+   "url": "https://bankruptcy.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 8 إصدارًا — other×7، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 8 إصدارًا — other×7، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:boe",
+   "label": "فحص يدوي — هيئة الخبراء بمجلس الوزراء (BOE)",
+   "url": "https://www.boe.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:dgda",
+   "label": "فحص يدوي — هيئة تطوير بوابة الدرعية (DGDA)",
+   "url": "https://www.dgda.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 6 إصدارًا — other×5، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 6 إصدارًا — other×5، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:ecza",
+   "label": "فحص يدوي — هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+   "url": "https://www.ecza.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:expro",
+   "label": "فحص يدوي — هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+   "url": "https://expro.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gaft",
+   "label": "فحص يدوي — الهيئة العامة للتجارة الخارجية (GAFT)",
+   "url": "https://gaft.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×15، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×15، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gami",
+   "label": "فحص يدوي — الهيئة العامة للصناعات العسكرية (GAMI)",
+   "url": "https://www.gami.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×11، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×11، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gca",
+   "label": "فحص يدوي — الديوان العام للمحاسبة (GCA)",
+   "url": "https://gca.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 14 إصدارًا — other×14؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 14 إصدارًا — other×14؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gdcd",
+   "label": "فحص يدوي — المديرية العامة للدفاع المدني (GDCD)",
+   "url": "https://998.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 31 إصدارًا — other×31؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 31 إصدارًا — other×31؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:geosa",
+   "label": "فحص يدوي — الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+   "url": "https://geosa.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gso",
+   "label": "فحص يدوي — هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+   "url": "https://www.gso.org.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:hasi",
+   "label": "فحص يدوي — الهيئة العليا للأمن الصناعي (HASI)",
+   "url": "https://sais.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:infath",
+   "label": "فحص يدوي — مركز الإسناد والتصفية (إنفاذ) (INFATH)",
+   "url": "https://infath.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 8 إصدارًا — other×8؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 8 إصدارًا — other×8؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:kacst",
+   "label": "فحص يدوي — مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+   "url": "https://kacst.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mcit",
+   "label": "فحص يدوي — وزارة الاتصالات وتقنية المعلومات (MCIT)",
+   "url": "https://www.mcit.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mda",
+   "label": "فحص يدوي — هيئة تطوير منطقة المدينة المنورة (MDA)",
+   "url": "https://mda.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:moj",
+   "label": "فحص يدوي — وزارة العدل (MOJ)",
+   "url": "https://www.moj.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:ncosh",
+   "label": "فحص يدوي — المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+   "url": "https://ncosh.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 7 إصدارًا — other×7؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 7 إصدارًا — other×7؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:nhic",
+   "label": "فحص يدوي — المركز الوطني للتأمين الصحي (NHIC)",
+   "url": "https://www.cnhi.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 1 إصدارًا — regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 1 إصدارًا — regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:nrrc",
+   "label": "فحص يدوي — هيئة الرقابة النووية والإشعاعية (NRRC)",
+   "url": "https://nrrc.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 3 إصدارًا — other×3؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 3 إصدارًا — other×3؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rcjy",
+   "label": "فحص يدوي — الهيئة الملكية للجبيل وينبع (RCJY)",
+   "url": "https://www.rcjy.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rcmc",
+   "label": "فحص يدوي — الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+   "url": "https://www.rcmc.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 14 إصدارًا — other×13، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 14 إصدارًا — other×13، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rcrc",
+   "label": "فحص يدوي — الهيئة الملكية لمدينة الرياض (RCRC)",
+   "url": "https://www.rcrc.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 87 إصدارًا — other×87؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 87 إصدارًا — other×87؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rcu",
+   "label": "فحص يدوي — الهيئة الملكية لمحافظة العلا (RCU)",
+   "url": "https://www.rcu.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rdia",
+   "label": "فحص يدوي — هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+   "url": "https://rdia.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:saac",
+   "label": "فحص يدوي — المركز السعودي للاعتماد (SAAC)",
+   "url": "https://www.saac.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sce",
+   "label": "فحص يدوي — الهيئة السعودية للمهندسين (SCE)",
+   "url": "https://www.saudieng.sa/Arabic/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 4 إصدارًا — other×3، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 4 إصدارًا — other×3، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sera",
+   "label": "فحص يدوي — الهيئة السعودية لتنظيم الكهرباء (SERA)",
+   "url": "https://www.sera.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 3 إصدارًا — other×1، guide×1، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 3 إصدارًا — other×1، guide×1، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sgs",
+   "label": "فحص يدوي — هيئة المساحة الجيولوجية السعودية (SGS)",
+   "url": "https://sgs.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 7 إصدارًا — other×6، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 7 إصدارًا — other×6، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sjc",
+   "label": "فحص يدوي — المجلس الأعلى للقضاء (SJC)",
+   "url": "https://www.scj.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:socpa",
+   "label": "فحص يدوي — الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
+   "url": "https://socpa.org.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×14، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×14، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:srsa",
+   "label": "فحص يدوي — الهيئة السعودية للبحر الأحمر (SRSA)",
+   "url": "https://redsea.gov.sa/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:swa",
+   "label": "فحص يدوي — الهيئة السعودية للمياه (SWA)",
+   "url": "https://www.swa.gov.sa/ar/",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 35 إصدارًا — other×34، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 35 إصدارًا — other×34، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:tvtc",
+   "label": "فحص يدوي — المؤسسة العامة للتدريب التقني والمهني (TVTC)",
+   "url": "https://tvtc.gov.sa/ar",
+   "checked": "2026-12-22",
+   "notes": "فُحص عبر لقطة بوادر (النافذة): 22 إصدارًا — other×22؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "فُحص عبر لقطة بوادر (النافذة): 22 إصدارًا — other×22؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
      "url": null
     }
    ]

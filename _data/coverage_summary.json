@@ -9,10 +9,10 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 64,
-  "candidates": 382,
+  "sources": 99,
+  "candidates": 432,
   "archived": 77,
-  "excluded": 305,
+  "excluded": 355,
   "gaps": 0,
   "orphans": 0,
   "archived_items": 48
@@ -55,9 +55,9 @@
    "gaps": 0
   },
   "bawadir": {
-   "candidates": 194,
+   "candidates": 209,
    "archived": 2,
-   "excluded": 192,
+   "excluded": 207,
    "gaps": 0
   },
   "mt": {
@@ -397,6 +397,216 @@
    "gaps": 0
   },
   "auth:scega": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:balady": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:bkc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:boe": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:dgda": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:ecza": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:expro": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gaft": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gami": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gca": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gdcd": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:geosa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gso": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:hasi": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:infath": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:kacst": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mcit": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mda": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:moj": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:ncosh": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:nhic": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:nrrc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rcjy": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rcmc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rcrc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rcu": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rdia": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:saac": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sce": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sera": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sgs": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sjc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:socpa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:srsa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:swa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:tvtc": {
    "candidates": 1,
    "archived": 0,
    "excluded": 1,
