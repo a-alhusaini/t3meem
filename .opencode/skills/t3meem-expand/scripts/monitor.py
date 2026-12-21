@@ -181,6 +181,8 @@ def main():
                 'download the issue, render hot pages to PNG and READ them, record result in _data/uqn_issues.json')
 
     # stale manual authorities (sweep older than window.collected or missing)
+    authp = repo / '_data/authorities.json'
+    manual_auths = [x for x in json.load(open(authp, encoding='utf-8')) if x.get('method') == 'manual'] if authp.exists() else []
     stale_auths = []
     swa = sweeps.get('authorities') or {}
     for au in manual_auths:
