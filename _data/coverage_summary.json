@@ -10,11 +10,11 @@
  },
  "summary": {
   "sources": 65,
-  "candidates": 364,
-  "archived": 56,
+  "candidates": 362,
+  "archived": 48,
   "excluded": 294,
-  "gaps": 14,
-  "orphans": 14,
+  "gaps": 20,
+  "orphans": 20,
   "archived_items": 48
  },
  "sources": {
@@ -61,8 +61,8 @@
    "gaps": 0
   },
   "mt": {
-   "candidates": 8,
-   "archived": 8,
+   "candidates": 0,
+   "archived": 0,
    "excluded": 0,
    "gaps": 0
   },
@@ -403,10 +403,10 @@
    "gaps": 0
   },
   "orphans": {
-   "candidates": 14,
+   "candidates": 20,
    "archived": 0,
    "excluded": 0,
-   "gaps": 14
+   "gaps": 20
   }
  }
 }
