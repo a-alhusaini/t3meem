@@ -26,11 +26,16 @@ def fetch(url, ttl=None, force=False):
     if not force and ttl > 0 and p.exists() and time.time() - p.stat().st_mtime < ttl:
         return p.read_text(encoding='utf-8', errors='ignore')
     cmd = ['curl', '-sS', '-L', '--max-time', '35', '-A', UA] + HDRS + [url]
-    try:
-        out = subprocess.run(cmd, capture_output=True, text=True, timeout=50).stdout or ''
-    except Exception as e:
-        print(f'[WARN] fetch failed {url}: {e}')
-        out = ''
+    out = ''
+    for attempt in range(2):
+        try:
+            out = subprocess.run(cmd, capture_output=True, text=True, timeout=50).stdout or ''
+        except Exception as e:
+            print(f'[WARN] fetch failed {url}: {e}')
+            out = ''
+        if out:
+            break
+        time.sleep(1.5)
     if out:
         CACHE_DIR.mkdir(parents=True, exist_ok=True)
         p.write_text(out, encoding='utf-8')

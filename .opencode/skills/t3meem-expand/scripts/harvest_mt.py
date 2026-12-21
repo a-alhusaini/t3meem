@@ -24,9 +24,12 @@ HDRS = ['-H', 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,ima
 
 
 def fetch_mt(url=URL):
-    r = subprocess.run(['curl', '-sS', '-L', '--max-time', '40', '-A', UA] + HDRS + [url],
-                       capture_output=True, text=True)
-    return r.stdout or ''
+    for _ in range(2):
+        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '40', '-A', UA] + HDRS + [url],
+                           capture_output=True, text=True)
+        if r.stdout and 'class="doc"' in r.stdout:
+            return r.stdout
+    return (r.stdout or '')
 
 
 def parse(h):
