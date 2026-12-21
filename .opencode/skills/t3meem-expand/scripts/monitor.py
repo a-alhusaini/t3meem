@@ -10,8 +10,8 @@ Usage:
 
 Exit codes: 0 = nothing new; 1 = new candidates pending (see INBOX.md / output).
 Sources watched: arbiter cache (refresh it first with `harvest_arbiter.py --refresh`), SAMA,
-SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, Umm Al-Qura Fridays, and the
-undated rufof title indexes (baseline diff via watch_state.json; run `watch_indexes.py --update-baseline` after handling).
+SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, IA direct circular list (postback),
+Umm Al-Qura Fridays, and the undated rufof title indexes (baseline diff via watch_state.json; run `watch_indexes.py --update-baseline` after handling).
 NOT watched automatically: ZATCA, chambers, web search — run those per SWEEP.md.
 """
 import argparse, datetime, json, os, re, sys, html
@@ -171,6 +171,20 @@ def main():
             if ca.is_circularish(title, 'NEWS') or not any(k in title for k, _ in ca.NON_CIRCULAR):
                 add('CMA-NEWS', iso, title, ('https://cma.gov.sa' + path) if path else '',
                     'check whether it is a circular/regulatory decision — add manual_item or record dismissal')
+
+    # 5c) Insurance Authority direct list (postback emulation in harvest_ia.py) — page 1 only
+    if not a.no_network:
+        try:
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'harvest_ia.py'),
+                                '--repo', str(repo), '--pages', '1', '--since', since, '--until', until],
+                               capture_output=True, text=True, timeout=120)
+            for line in (r.stdout or '').splitlines():
+                if line.startswith('[GAP]'):
+                    parts = [x.strip() for x in line[6:].split('|')]
+                    add('IA-direct', parts[0] if parts else '', parts[1] if len(parts) > 1 else line,
+                        parts[2] if len(parts) > 2 else '', 'تعميم هيئة التأمين ظهر في قائمتها الرسمية وغير مُدرج — نزّل الـPDF وأضفه')
+        except Exception as e:
+            print('[WARN] harvest_ia failed:', e)
 
     # 6) Umm Al-Qura Fridays in range not yet reviewed
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []

@@ -133,3 +133,16 @@ Dates are Gregorian; Hijri is shown when the source provides it.
   → aggregated excluded). Window 2026-09-21..12-21: 1,478 items — mostly press releases; only two
   «Circular Telegram» entries (82241, 40725), both already archived. No misses found.
 - **Rule:** aggregators (arbiter, rufof, bawadir) are comparison aids only. Always archive the official original.
+
+
+## 13. Insurance Authority direct harvester (implemented)
+
+- `https://www.ia.gov.sa/ar/Regulations` is an ASP.NET page; the «التعاميم» tab = `data-categoryid=3`.
+  Switch with `__doPostBack("ctl00$ctl36$g_5f4221a9_c9f2_4a67_b580_7f432999ee85$ctl00$paginationContainer", "categoryChanged")`
+  after setting hidden `…$ctl00$hfSelectedCategoryId=3` & `…$hfResetPage=1`; keep `__VIEWSTATE`/`__EVENTVALIDATION`;
+  pages = `__doPostBack("…$ctl00$rptPager$ctlNN$lnkPagerPage", "")` (link label = page number).
+- Cards: `<div class="nds-card …" data-categoryid='3'>` with `<h3 class="…nds-card-title…">TITLE</h3>`,
+  `<span class="nds-label">DD/MM/YYYY</span>` and PDF `/Regulations/<title>.pdf`.
+- `harvest_ia.py` pages through everything (293 circulars in 33 pages, 2007-12-30 → 2026-08-13) → `<cache>/ia_catalogue.json`;
+  `monitor.py` re-checks page 1. The Nov 15 2026 reinsurance circular is NOT on the website list (latest listed = 2026-08-13) —
+  it exists only via the Saudi Exchange disclosure, which is why manual `sweep_log.authorities.ia` remains required.

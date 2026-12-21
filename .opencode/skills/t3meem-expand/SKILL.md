@@ -133,6 +133,19 @@ pkill -f "[j]ekyll serve"
 cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 ```
 
+## Direct-source harvesters (status)
+
+| Body | Direct source | Harvester |
+|---|---|---|
+| CMA | cma.gov.sa circulars PDFs + PR/NEWS | `coverage_audit.py` / `monitor.py` |
+| SAMA | rulebook.sama.gov.sa circulars table | `coverage_audit.py` / `monitor.py` |
+| SFDA | sfda.gov.sa/ar/circulars cards | `coverage_audit.py` / `monitor.py` |
+| Umm Al-Qura | weekly issue PDFs via digital?date= | `uqn_issue.py` |
+| هيئة التأمين (IA) | ia.gov.sa/ar/Regulations «التعاميم» tab (ASP.NET postback; 293 items, 33 pages, last listed 2026-08-13) | `harvest_ia.py` (page 1 checked by monitor) |
+| others (ZATCA, CHI, HRSD, MOMAH, …) | see `authorities.json` | manual sweep + aggregator cross-checks |
+
+Aggregators (arbiter, rufof via `watch_indexes.py`, bawadir via `bawadir_probe.py`) are secondary; always archive the official original.
+
 ## Proof of completeness — the coverage ledger (`coverage_audit.py`)
 
 Run: `python3 .opencode/skills/t3meem-expand/scripts/coverage_audit.py`
@@ -155,6 +168,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 ```
 - Read-only: writes `docs/INBOX.md`, prints `[NEW]` lines with URL + next action. Exit 1 = pending items.
 - Watches arbiter cache, SAMA, SFDA, any new CMA `CircularNNN.pdf` not archived/not dated in sweep_log,
+  **IA's own circular list** (direct postback via `harvest_ia.py`, page 1),
   CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays, plus **undated title indexes** via
   `watch_indexes.py` (rufof.com agency lists for SAMA/IA/MOJ/MOMAH/HRSD; baseline hashes in `_data/watch_state.json`).
 - **Cross-check aggregators are secondary**: `bawadir_probe.py` harvests bawadir.io's 78 regulators for the window
@@ -205,5 +219,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`
