@@ -84,6 +84,8 @@ python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
   New entities surface this way: IA (15 Nov 2026 reinsurance circular) and GOSI (16 Nov 2026 employer-services
   circular) were found only by this manual sweep, not by any index.
 - **Umm Al-Qura recipe (visual, never trust extracted Arabic text):**
+  0. One command does steps 1–2: `python3 .opencode/skills/t3meem-expand/scripts/uqn_issue.py YYYY-MM-DD`
+     (downloads `assets/pdf/uqn-issue-<date>.pdf` if missing and renders `hot` pages as paired PNGs under `/tmp/t3meem-png/uqn-<date>/`).
   1. `https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD` → find `pdf-download/<id>` → download
      `https://www.uqn.gov.sa/pdf-download/<id>` → save as `assets/pdf/uqn-issue-<date>.pdf`.
   2. Render candidate pages (pages whose extracted text contains تعميم/برقية/آليات), then **look at the images**:
@@ -199,5 +201,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,render_pdf}.py`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,render_pdf,uqn_issue}.py`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`

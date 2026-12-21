@@ -59,7 +59,7 @@ def write_sweep(cache, since, until, recent_start):
     for f in fr:
         st = 'reviewed: ' + reviewed[f].get('issue', '?') if f in reviewed else 'NOT REVIEWED'
         lines.append(f'- [ ] {f}  https://portal.uqn.gov.sa/digital?date={f}   ({st})')
-    lines += ['', 'Render helper (reads images with the read tool afterwards):', '```sh',
+    lines += ['', 'Quick helper for a date: `python3 .opencode/skills/t3meem-expand/scripts/uqn_issue.py YYYY-MM-DD` (downloads + renders hot pages to PNG).', '', 'Render helper (reads images with the read tool afterwards):', '```sh',
               "uv run --with pypdfium2 --with pillow python - <<'PY'",
               "import pypdfium2 as pdfium",
               "pdf = pdfium.PdfDocument('assets/pdf/uqn-issue-YYYY-MM-DD.pdf')",

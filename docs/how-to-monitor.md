@@ -62,7 +62,7 @@ python3 .opencode/skills/t3meem-expand/scripts/watch_indexes.py --update-baselin
 1. افتح `docs/INBOX.md` (أو مخرجات `[NEW]`).
 2. لكل عنصر: نزّل الأصل إلى `assets/pdf/` أو `assets/html/`، وأضف سجلًا في `_data/manual_items.json`
    (أو نفّذ أمر آربيتر المقترح).
-3. للصور/التواريخ داخل PDF: `render_pdf.py` ثم اقرأ الصورة:
+3. لعدد أم القرى الجديد: `python3 .opencode/skills/t3meem-expand/scripts/uqn_issue.py YYYY-MM-DD` (ينزّل العدد ويجهّز صور الصفحات المرشحة). ولأي PDF آخر: `render_pdf.py` ثم اقرأ الصورة:
    ```sh
    uv run --with pypdfium2 --with pillow --with pypdf \
      python .opencode/skills/t3meem-expand/scripts/render_pdf.py assets/pdf/uqn-issue-YYYY-MM-DD.pdf hot --pair --top 0.8
