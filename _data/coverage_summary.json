@@ -1,0 +1,388 @@
+{
+ "generated": "2026-12-21",
+ "window": {
+  "since": "2026-09-21",
+  "until": "2026-12-21",
+  "recent_start": "2026-12-08",
+  "label_ar": "آخر 3 أشهر: 21 سبتمبر – 21 ديسمبر 2026 (مع تمييز ما صدر في آخر أسبوعين: 8 – 21 ديسمبر)",
+  "recent_label_ar": "آخر أسبوعين",
+  "collected": "2026-12-21"
+ },
+ "summary": {
+  "sources": 61,
+  "candidates": 174,
+  "archived": 61,
+  "excluded": 113,
+  "gaps": 0,
+  "orphans": 0,
+  "archived_items": 42
+ },
+ "sources": {
+  "arbiter": {
+   "candidates": 32,
+   "archived": 21,
+   "excluded": 11,
+   "gaps": 0
+  },
+  "sama": {
+   "candidates": 2,
+   "archived": 2,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "sfda": {
+   "candidates": 12,
+   "archived": 3,
+   "excluded": 9,
+   "gaps": 0
+  },
+  "cma_circulars": {
+   "candidates": 15,
+   "archived": 6,
+   "excluded": 9,
+   "gaps": 0
+  },
+  "cma_pr": {
+   "candidates": 5,
+   "archived": 4,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "cma_news": {
+   "candidates": 30,
+   "archived": 2,
+   "excluded": 28,
+   "gaps": 0
+  },
+  "uqn": {
+   "candidates": 13,
+   "archived": 6,
+   "excluded": 7,
+   "gaps": 0
+  },
+  "zatca": {
+   "candidates": 2,
+   "archived": 2,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "chambers": {
+   "candidates": 1,
+   "archived": 1,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "web_search": {
+   "candidates": 11,
+   "archived": 11,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "auth:ia": {
+   "candidates": 1,
+   "archived": 1,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "auth:chi": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:hrsd": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:momah": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:moh": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:moe": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mot": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:tga": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mof": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:muhu": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:saso": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:rega": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gosi": {
+   "candidates": 1,
+   "archived": 1,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "auth:gaca": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:cst": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:scfhs": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gac": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:nca": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sdaia": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:saip": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:edaa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gae": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:moc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:spga": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:monshaat": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mewa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mim": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:misa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:wera": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:weqaya": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gamr": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:srca": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:awqaf": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:lcgpa": {
+   "candidates": 1,
+   "archived": 1,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "auth:taqeem": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:gastat": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:dga": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:nazaha": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:bog": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:pp": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sba": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:hrc": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:modon": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:ssa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:sago": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mwan": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mos": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:moi": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:mofa": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  },
+  "auth:scega": {
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 1,
+   "gaps": 0
+  }
+ }
+}

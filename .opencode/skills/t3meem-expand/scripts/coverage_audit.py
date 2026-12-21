@@ -78,6 +78,7 @@ def main():
     ap.add_argument('--cache', default='/tmp/t3meem-harvest')
     ap.add_argument('--no-network', action='store_true')
     ap.add_argument('--no-write', action='store_true')
+    ap.add_argument('--json', action='store_true', help='print the summary as JSON')
     a = ap.parse_args()
     repo, cache = Path(a.repo), Path(a.cache)
     win = json.load(open(repo / '_data/window.json', encoding='utf-8'))
@@ -377,9 +378,13 @@ def main():
                    gaps=gaps, orphans=len(orphans), archived_items=len(items))
     ledger = dict(generated=today, window=win, summary=summary, sources=sources)
 
+    summary_out = dict(generated=today, window=win, summary=summary,
+                       sources={s_['id']: s_['counts'] for s_ in sources})
     if not a.no_write:
         with open(repo / '_data/coverage.json', 'w', encoding='utf-8') as fh:
             json.dump(ledger, fh, ensure_ascii=False, indent=1)
+        with open(repo / '_data/coverage_summary.json', 'w', encoding='utf-8') as fh:
+            json.dump(summary_out, fh, ensure_ascii=False, indent=1)
         lines = ['# تقرير التغطية والاكتمال — t3meem', '',
                  f"النافذة: **{since} → {until}** · تاريخ التوليد: {today} · آخر جمع: {collected}", '',
                  '## الخلاصة', '',
@@ -427,6 +432,8 @@ def main():
         for cc in s['candidates']:
             if cc['disposition'] == 'gap':
                 print(f"        GAP: {cc['title'][:80]} | {cc.get('url') or ''} | {cc.get('reason') or ''}")
+    if a.json:
+        print(json.dumps(summary_out, ensure_ascii=False, indent=1))
     print(f"RESULT: candidates={summary['candidates']} archived={summary['archived']} excluded={summary['excluded']} gaps={summary['gaps']} orphans={summary['orphans']}")
     if gaps:
         print('NOT CLEAN — resolve the GAP lines above, then rerun rebuild.py + coverage_audit.py')
