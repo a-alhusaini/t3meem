@@ -156,3 +156,14 @@ and `https://www.sfda.gov.sa/ar/rss.xml` (mixed FAQ/drug-warning items — SFDA 
 Feed config lives in `_data/feeds.json`; `harvest_feeds.py` parses RSS/Atom, normalises dates, flags circular-like titles
 in the window (not matched to the archive), and `monitor.py` calls it each run. Add new feeds by appending
 `{"id","authority","url","note"}` to `_data/feeds.json` (no code change needed).
+
+
+## 15. Mawani direct API (implemented)
+
+- The site is a Vite SPA; chunk `assets/Circulars-*.js` calls Strapi: `GET https://mawani.gov.sa/api/circulars`
+  with `populate=*&locale=ar&pagination[pageSize]=100&pagination[page]=N&sort=ReleaseDate:desc` and optional
+  `filters[$and][0][ReleaseDate][$gte]=YYYY-MM-DD` / `[$lte]`. Fields: `CircularNumber`, `Description`,
+  `ReleaseDate`, `File.data.attributes.url`. URL-encode the bracketed params (or curl `-g`).
+- `harvest_mawani.py` harvests the window (or all pages) → `<cache>/mawani_catalogue.json`, matches to archive
+  by circular number/title/PDF, exits 1 on gaps. Window check: 6 circulars (28 Sep–26 Oct) all matched, 0 gaps.
+- `monitor.py` calls it each run. To find similar APIs: fetch the SPA's lazy JS chunks and grep for `/api/`.

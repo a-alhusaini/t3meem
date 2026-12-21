@@ -93,6 +93,7 @@ re-creates groups, and writes the public JSON export.
 | `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
 | `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
 | `harvest_feeds.py` | direct RSS/Atom feed harvester (_data/feeds.json) → circular-like items in range; called by monitor.py |
+| `harvest_mawani.py` | direct Mawani harvester via Strapi `https://mawani.gov.sa/api/circulars` (URL-encode the bracketed params!) |
 | `harvest_ia.py` | direct IA circular list harvester (ASP.NET postback emulation) |
 | `reconcile.py` | whole-project docs/scripts/counts consistency gate |
 | `bawadir_probe.py` | cross-regulator probe of bawadir.io (78 bodies, date filters) → `_data/bawadir_window.json`; flags circular gaps |

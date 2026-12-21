@@ -141,6 +141,7 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | SAMA | rulebook.sama.gov.sa circulars table | `coverage_audit.py` / `monitor.py` |
 | SFDA | sfda.gov.sa/ar/circulars cards | `coverage_audit.py` / `monitor.py` |
 | Umm Al-Qura | weekly issue PDFs via digital?date= | `uqn_issue.py` |
+| الموانئ (Mawani) | mawani.gov.sa Strapi `GET /api/circulars` (203 circulars, 3 pages; date filters) | `harvest_mawani.py` (called by monitor) |
 | هيئة التأمين (IA) | ia.gov.sa/ar/Regulations «التعاميم» tab (ASP.NET postback; 293 items, 33 pages, last listed 2026-08-13) | `harvest_ia.py` (page 1 checked by monitor) |
 | HRSD (news RSS) | hrsd.gov.sa/ar/rss.xml (direct RSS, 50 latest) | `harvest_feeds.py` (called by monitor) |
 | others (ZATCA, CHI, MOMAH, …) | see `authorities.json` | manual sweep + aggregator cross-checks |
@@ -221,5 +222,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_feeds,reconcile,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_mawani,harvest_feeds,reconcile,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`
