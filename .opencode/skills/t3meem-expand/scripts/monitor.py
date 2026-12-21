@@ -28,6 +28,7 @@ def main():
     ap.add_argument('--cache', default='/tmp/t3meem-harvest')
     ap.add_argument('--since'); ap.add_argument('--until')
     ap.add_argument('--no-network', action='store_true')
+    ap.add_argument('--json', action='store_true')
     a = ap.parse_args()
     repo, cache = Path(a.repo), Path(a.cache)
     win = json.load(open(repo / '_data/window.json', encoding='utf-8'))
@@ -179,6 +180,17 @@ def main():
             add('UmmAlQura', fd, f'عدد الجمعة {fd} لم يُراجع', f'https://portal.uqn.gov.sa/digital?date={fd}',
                 'download the issue, render hot pages to PNG and READ them, record result in _data/uqn_issues.json')
 
+    # stale manual authorities (sweep older than window.collected or missing)
+    stale_auths = []
+    swa = sweeps.get('authorities') or {}
+    for au in manual_auths:
+        if au.get('ledger') is False:
+            continue
+        e = swa.get(au['id'])
+        if not e or e.get('checked', '') < win['collected']:
+            stale_auths.append(dict(id=au['id'], name=au.get('name', au['id']), url=au.get('listing', ''),
+                                    checked=(e or {}).get('checked', '')))
+
     # ---------- report ----------
     lines = [f'# صندوق الوارد — تعاميم جديدة محتملة (آخر فحص: {today})', '',
              f"النطاق المفحوص: {since} → {until} · المؤرشف حاليًا: {len(items)} سندًا", '']
@@ -199,14 +211,25 @@ def main():
             for au in manual_auths:
                 lines.append(f"- [ ] {au['name']} (`{au['id']}`) — {au.get('listing', '')}")
         (repo / 'docs/INBOX.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-        print(f'RESULT: {len(news)} pending — see docs/INBOX.md')
+        if a.json:
+            print(json.dumps(dict(new=news, manual_to_recheck=stale_auths), ensure_ascii=False, indent=1))
+        else:
+            print(f'RESULT: {len(news)} pending — see docs/INBOX.md')
+            if stale_auths:
+                print('MANUAL AUTHORITIES TO RE-CHECK:', ', '.join(x['id'] for x in stale_auths))
         sys.exit(1)
     else:
         lines += ['لا توجد تعاميم جديدة معلّقة ضمن النطاق.', '',
                   'المصادر الآلية: آربيتر (الكاش)، ساما، الغذاء والدواء، ملفات هيئة السوق، PR/NEWS لهيئة السوق، أيام جمعة أم القرى.',
                   'المصادر اليدوية (زاتكا، الغرف، البحث) تتطلب SWEEP.md.']
         (repo / 'docs/INBOX.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
-        print('RESULT: 0 new candidates — inbox is empty (docs/INBOX.md)')
+        if a.json:
+            print(json.dumps(dict(new=[], manual_to_recheck=stale_auths), ensure_ascii=False, indent=1))
+        else:
+            print('RESULT: 0 new candidates — inbox is empty (docs/INBOX.md)')
+            if stale_auths:
+                print('MANUAL AUTHORITIES TO RE-CHECK:', ', '.join(x['id'] for x in stale_auths))
+                sys.exit(1)
         sys.exit(0)
 
 

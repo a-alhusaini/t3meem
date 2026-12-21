@@ -34,6 +34,23 @@ def main():
         ok = False; print('FAIL out-of-window:', out_of_window)
 
     used = set()
+    ID_RE = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
+    for i in items:
+        if not ID_RE.match(i.get('id') or ''):
+            ok = False; print('FAIL bad id (expected kebab-case):', i.get('id'))
+        if not re.match(r'^\d{4}-\d{2}-\d{2}$', i.get('greg') or ''):
+            ok = False; print('FAIL bad greg date:', i.get('id'), i.get('greg'))
+        if i.get('hijri') and not re.match(r'^\d{4}-\d{2}-\d{2}$', i['hijri']):
+            ok = False; print('FAIL bad hijri date:', i.get('id'), i.get('hijri'))
+        if not (i.get('title') or '').strip() or not (i.get('kind') or '').strip() or not (i.get('entity') or '').strip():
+            ok = False; print('FAIL missing title/kind/entity:', i.get('id'))
+        if i.get('source') and not str(i['source']).startswith(('http://', 'https://')):
+            ok = False; print('FAIL source is not a URL:', i.get('id'), i['source'])
+    ovp = repo / '_data/overrides.json'
+    if ovp.exists():
+        unknown = [k for k in json.load(open(ovp, encoding='utf-8')) if k not in ids]
+        if unknown:
+            ok = False; print('FAIL overrides.json references unknown ids:', unknown)
     for i in items:
         if not i.get('pdf') and not i.get('html'):
             ok = False; print('FAIL no local original:', i['id'])
