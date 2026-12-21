@@ -9,12 +9,12 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 65,
-  "candidates": 378,
-  "archived": 69,
+  "sources": 64,
+  "candidates": 382,
+  "archived": 77,
   "excluded": 305,
-  "gaps": 4,
-  "orphans": 4,
+  "gaps": 0,
+  "orphans": 0,
   "archived_items": 48
  },
  "sources": [
@@ -2450,12 +2450,77 @@
    "checked": "2026-12-22",
    "notes": "حصد مباشر عبر harvest_mt.py (ترويسات متصفح كاملة).",
    "counts": {
-    "candidates": 0,
-    "archived": 0,
+    "candidates": 8,
+    "archived": 8,
     "excluded": 0,
     "gaps": 0
    },
-   "candidates": []
+   "candidates": [
+    {
+     "title": "مشاركة بيانات البرامج والرحلات السياحية مع الوزارة",
+     "date": "2026-12-14",
+     "disposition": "archived",
+     "ref": "mt-2026-12-14-tourism-programs-data",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf"
+    },
+    {
+     "title": "استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني",
+     "date": "2026-12-11",
+     "disposition": "archived",
+     "ref": "mt-2026-12-11-operational-readiness-exemption",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/1711_5fbb19e04b.pdf"
+    },
+    {
+     "title": "قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية وطلبات الترخيص لمرفق الضيافة السياحي من نوع (النُزُل) خلال فترة موسم الحج.",
+     "date": "2026-12-09",
+     "disposition": "archived",
+     "ref": "mt-2026-12-09-hajj-accommodation-capacity",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf"
+    },
+    {
+     "title": "تعزيز تغطية خدمات الاتصالات داخل مرافق الضيافة السياحية في العاصمة المقدسة والمدينة المنورة.",
+     "date": "2026-11-23",
+     "disposition": "archived",
+     "ref": "mt-2026-11-23-telecom-coverage",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf"
+    },
+    {
+     "title": "إزالة الشعار السابق للهيئة العامة للسياحة والتراث الوطني، وعدم استخدام شعار الوزارة إلا بعد أخذ الموافقات اللازمة.",
+     "date": "2026-11-16",
+     "disposition": "archived",
+     "ref": "mt-2026-11-16-old-logo-removal",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png"
+    },
+    {
+     "title": "إبراز رمز الاستجابة السريعة للدليل التعريفي (QR Code) الخاص بمسار الشمال",
+     "date": "2026-11-11",
+     "disposition": "archived",
+     "ref": "mt-2026-11-11-north-route-qr",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/24362_48_a5d32d0605.pdf"
+    },
+    {
+     "title": "نشر وتحديث مخزون السكن عبر منصة «نسك مسار»، استعدادًا لموسم الحج لعام 1448هـ",
+     "date": "2026-10-11",
+     "disposition": "archived",
+     "ref": "mt-circulars-3686",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf"
+    },
+    {
+     "title": "الإفصاح عن أي نزاعات قضائية قائمة تتعلق بالعقار محل الترخيص",
+     "date": "2026-10-07",
+     "disposition": "archived",
+     "ref": "mt-circulars-3682",
+     "reason": null,
+     "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/18217_48_2291a6f4ec.webp"
+    }
+   ]
   },
   {
    "id": "mawani",
@@ -3965,53 +4030,6 @@
      "disposition": "excluded",
      "ref": null,
      "reason": "لا تعاميم داخل النافذة.",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "orphans",
-   "label": "سندات في الأرشيف لا يغطيها أي مصدر في السجل",
-   "url": "",
-   "checked": "2026-12-22",
-   "notes": "",
-   "counts": {
-    "candidates": 4,
-    "archived": 0,
-    "excluded": 0,
-    "gaps": 4
-   },
-   "candidates": [
-    {
-     "title": "mt-2026-11-16-old-logo-removal",
-     "date": "",
-     "disposition": "gap",
-     "ref": null,
-     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
-     "url": null
-    },
-    {
-     "title": "mt-2026-11-23-telecom-coverage",
-     "date": "",
-     "disposition": "gap",
-     "ref": null,
-     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
-     "url": null
-    },
-    {
-     "title": "mt-2026-12-09-hajj-accommodation-capacity",
-     "date": "",
-     "disposition": "gap",
-     "ref": null,
-     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
-     "url": null
-    },
-    {
-     "title": "mt-2026-12-11-operational-readiness-exemption",
-     "date": "",
-     "disposition": "gap",
-     "ref": null,
-     "reason": "سند بلا مصدر مُثبت — أضف المصدر/السجل المناسب",
      "url": null
     }
    ]
