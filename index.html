@@ -9,6 +9,15 @@ sitemap: false
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ site.title }}</title>
 <meta name="description" content="{{ site.description }}">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary">
+<meta name="keywords" content="تعاميم, السعودية, الجريدة الرسمية, أم القرى, هيئة السوق المالية, البنك المركزي, الغذاء والدواء, تنظيم, أنظمة">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"{{ site.title | escape }}","description":"{{ site.description | escape }}","inLanguage":"ar","temporalCoverage":"{{ site.data.window.since }}/{{ site.data.window.until }}","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"assets/data/circulars.json"}]}
+</script>
 <script>
 (function(){try{var t=localStorage.getItem('t3meem-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
 </script>
@@ -86,7 +95,7 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
 </div></header>
 <p class="meta">النافذة الزمنية: {{ site.data.meta.window_ar }} · عدد السندات: {{ site.data.meta.count }} · الجهات المرصودة: {{ site.data.meta.authorities_total }} · آخر جمع: {{ site.data.meta.collected }}</p>
 <div class="tools" role="search">
-<input id="q" type="search" placeholder="ابحث بالعنوان أو الجهة أو الرقم أو التاريخ…" aria-label="بحث">
+<input id="q" type="search" placeholder="ابحث… (اضغط / للتركيز)" aria-label="بحث">
 <select id="entity" aria-label="تصفية حسب الجهة"><option value="">كل الجهات</option></select>
 <label class="chk"><input id="recent" type="checkbox"> آخر أسبوعين فقط</label>
 <button id="reset" type="button">مسح</button>
@@ -179,7 +188,24 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
     });
     cnt.textContent = 'يعرض ' + shown + ' من ' + cards.length + ' سندًا';
     empty.classList.toggle('show', shown===0);
+    try{ var p=new URLSearchParams();
+      if(q.value.trim()) p.set('q', q.value.trim());
+      if(e) p.set('entity', e);
+      if(r) p.set('recent', '1');
+      var qs=p.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }catch(err){}
   }
+  document.addEventListener('keydown', function(ev){
+    var tag=(document.activeElement&&document.activeElement.tagName)||'';
+    if(ev.key==='/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(tag)){ ev.preventDefault(); q.focus(); q.select(); }
+    if(ev.key==='Escape' && document.activeElement===q){ q.value=''; apply(); }
+  });
+  (function(){ try{ var p=new URLSearchParams(location.search);
+    if(p.get('q')) q.value=p.get('q');
+    if(p.get('entity')){ ent.value=p.get('entity'); }
+    if(p.get('recent')==='1') rec.checked=true;
+  }catch(e){} })();
   var t; q.addEventListener('input',function(){clearTimeout(t); t=setTimeout(apply,120);});
   ent.addEventListener('change',apply); rec.addEventListener('change',apply);
   reset.addEventListener('click',function(){q.value=''; ent.value=''; rec.checked=false; apply(); q.focus();});
