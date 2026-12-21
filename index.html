@@ -67,6 +67,13 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 20px;font-s
 footer a{color:var(--link)}
 .help{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:18px 0 0;font-size:.86rem;color:var(--muted)}
 .help b{color:var(--ink)}
+details.auths{margin-top:10px;font-size:.85rem}
+details.auths summary{cursor:pointer;color:var(--link)}
+details.auths ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:4px 14px}
+details.auths li{padding:2px 0;border-bottom:1px dotted var(--line)}
+details.auths a{color:var(--link);text-decoration:none}
+details.auths a:hover{text-decoration:underline}
+details.auths .m{font-size:.72rem;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -115,6 +122,9 @@ footer a{color:var(--link)}
 <footer>
 جُمعت السندات من: جريدة أم القرى (الجريدة الرسمية) بأعدادها الكاملة، وهيئة السوق المالية (التعاميم 149–152 والبيانات الصحفية)، والهيئة العامة للغذاء والدواء، والبنك المركزي السعودي، وهيئة الزكاة والضريبة والجمارك، والهيئة العامة للموانئ، ووزارة السياحة، ووزارة العدل، والهيئة السعودية للمراجعين والمحاسبين، وأمانة محافظة جدة، وغرفة الشرقية (تعميم وزارة التجارة).
 المعيار شامل: كل سندٍ يغيّر أو يوضّح أو يوحّد تطبيق الأنظمة واللوائح دون أن يكون نظامًا في ذاته — تعاميم، برقيات تعميمية، توجيهات، آليات وإجراءات تنفيذية، وإعلانات توجيهية. القرارات الفردية وحظر الاستيراد (ليست تعاميم) مستبعدة.
+<details class="auths"><summary>الجهات المرصودة ({{ site.data.authorities | size }} جهة)</summary><ul>
+{% for a in site.data.authorities %}<li>{% if a.listing %}<a href="{{ a.listing }}" target="_blank" rel="noopener">{{ a.name }}</a>{% else %}{{ a.name }}{% endif %} <span class="m">{% if a.method == 'manual' %}يدوي{% elsif a.method == 'aggregator' %}مجمّع{% else %}آلي{% endif %}</span></li>{% endfor %}
+</ul></details>
 <div style="margin-top:8px">بيانات الأرشيف (JSON): <a href="{{ '/assets/data/circulars.json' | relative_url }}" target="_blank" rel="noopener">circulars.json</a></div>
 </footer>
 <script>
