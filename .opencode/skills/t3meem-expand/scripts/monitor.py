@@ -186,6 +186,19 @@ def main():
         except Exception as e:
             print('[WARN] harvest_ia failed:', e)
 
+    # 5d) direct RSS/Atom feeds (_data/feeds.json)
+    if not a.no_network and (repo / '_data/feeds.json').exists():
+        try:
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'harvest_feeds.py'),
+                                '--repo', str(repo), '--since', since, '--until', until],
+                               capture_output=True, text=True, timeout=90)
+            for line in (r.stdout or '').splitlines():
+                if line.startswith('[GAP]'):
+                    parts = [x.strip() for x in line[6:].split('|', 1)]
+                    add('feed', parts[0] if parts else '', parts[1] if len(parts) > 1 else line, '', 'عنصر شبيه بالتعميم في خلاصة رسمية — افتح الرابط وأضفه إن كان تعميمًا')
+        except Exception as e:
+            print('[WARN] harvest_feeds failed:', e)
+
     # 6) Umm Al-Qura Fridays in range not yet reviewed
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []
     seen = {x['date'] for x in reg}

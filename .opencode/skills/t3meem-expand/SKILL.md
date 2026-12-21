@@ -142,7 +142,8 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | SFDA | sfda.gov.sa/ar/circulars cards | `coverage_audit.py` / `monitor.py` |
 | Umm Al-Qura | weekly issue PDFs via digital?date= | `uqn_issue.py` |
 | هيئة التأمين (IA) | ia.gov.sa/ar/Regulations «التعاميم» tab (ASP.NET postback; 293 items, 33 pages, last listed 2026-08-13) | `harvest_ia.py` (page 1 checked by monitor) |
-| others (ZATCA, CHI, HRSD, MOMAH, …) | see `authorities.json` | manual sweep + aggregator cross-checks |
+| HRSD (news RSS) | hrsd.gov.sa/ar/rss.xml (direct RSS, 50 latest) | `harvest_feeds.py` (called by monitor) |
+| others (ZATCA, CHI, MOMAH, …) | see `authorities.json` | manual sweep + aggregator cross-checks |
 
 Aggregators (arbiter, rufof via `watch_indexes.py`, bawadir via `bawadir_probe.py`) are secondary; always archive the official original.
 
@@ -189,6 +190,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - **Never** modify items to fit the window: change the window instead.
 - If the original PDF contradicts stored metadata (number/date/title), put the correction in `_data/overrides.json` (per id) — do not edit the generated file.
 - **Never silence a GAP** in `coverage_audit.py`: either archive the candidate or record why it is excluded.
+- **Reconcile beyond the cycle**: after every cycle run `reconcile.py` (docs/scripts/counts consistency), `verify.py`, `coverage_audit.py`, `monitor.py` and commit.
 - **Never trust extracted Arabic PDF text** for dates/titles — render pages to PNG with `render_pdf.py` and read the images.
 - **Direct sources first**: build/maintain direct harvesters for each body (CMA/SAMA/SFDA/Umm Al-Qura are direct today). Aggregators (arbiter, rufof, bawadir) are cross-checks; if an aggregator shows a circular, archive the official original and cite the agency URL.
 - CMA press releases are circulars even when the title says «تهيب» or «تعتمد الأحكام التنظيمية» (not only «تعمم»).
@@ -219,5 +221,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_feeds,reconcile,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`

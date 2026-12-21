@@ -146,3 +146,13 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 - `harvest_ia.py` pages through everything (293 circulars in 33 pages, 2007-12-30 → 2026-08-13) → `<cache>/ia_catalogue.json`;
   `monitor.py` re-checks page 1. The Nov 15 2026 reinsurance circular is NOT on the website list (latest listed = 2026-08-13) —
   it exists only via the Saudi Exchange disclosure, which is why manual `sweep_log.authorities.ia` remains required.
+
+
+## 14. Direct RSS feeds of authorities
+
+Probed 16 authorities for `/rss.xml` (2026-12-22): working feeds found at
+`https://www.hrsd.gov.sa/ar/rss.xml` (HRSD news, 50 latest items, titles contain a real news URL, dates like `12/20/2026`)
+and `https://www.sfda.gov.sa/ar/rss.xml` (mixed FAQ/drug-warning items — SFDA circulars are covered better by its /ar/circulars listing).
+Feed config lives in `_data/feeds.json`; `harvest_feeds.py` parses RSS/Atom, normalises dates, flags circular-like titles
+in the window (not matched to the archive), and `monitor.py` calls it each run. Add new feeds by appending
+`{"id","authority","url","note"}` to `_data/feeds.json` (no code change needed).

@@ -92,9 +92,13 @@ re-creates groups, and writes the public JSON export.
 | `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
 | `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
 | `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
+| `harvest_feeds.py` | direct RSS/Atom feed harvester (_data/feeds.json) → circular-like items in range; called by monitor.py |
+| `harvest_ia.py` | direct IA circular list harvester (ASP.NET postback emulation) |
+| `reconcile.py` | whole-project docs/scripts/counts consistency gate |
 | `bawadir_probe.py` | cross-regulator probe of bawadir.io (78 bodies, date filters) → `_data/bawadir_window.json`; flags circular gaps |
 | `gen_authorities_doc.py` | generates `docs/AUTHORITIES.md` from authorities + sweep_log + items |
 | `uqn_issue.py` | download an Umm Al-Qura Friday issue + render hot pages to PNG |
+  _data/feeds.json             direct RSS/Atom feeds of authorities (e.g. HRSD news RSS) for harvest_feeds.py
 | `common.py` | shared cached HTTP fetch (TTL via `T3MEEM_HTTP_TTL`) + Arabic normalisation/matching |
 | `watch_indexes.py` | baseline-diff watcher for undated title indexes (rufof: SAMA/IA/MOJ/MOMAH/HRSD); `--update-baseline` accepts new baseline; called by monitor.py |
 | `render_pdf.py` | render PDF pages to PNG for visual reading (`uv run --with pypdfium2 --with pillow --with pypdf python render_pdf.py <pdf> hot --pair --top 0.8`) |

@@ -39,7 +39,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | [`docs/sources.md`](docs/sources.md) | خريطة المصادر الرسمية وسجل الجهات `_data/authorities.json` |
 | [`.opencode/skills/t3meem-expand/SKILL.md`](.opencode/skills/t3meem-expand/SKILL.md) | **مهارة المشروع** (خاصة بـ t3meem، غير مثبتة عالميًا): سير العمل والمزالق |
 | `.opencode/skills/t3meem-expand/references/` | دليل المصادر التفصيلي + مرجع البيانات والموقع |
-| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `harvest_ia.py` (حصد مباشر لتعاميم هيئة التأمين من ia.gov.sa) · `bawadir_probe.py` (مقارنة 78 جهة عبر بوادر) · `gen_authorities_doc.py` (دليل الجهات) · `common.py` (جلب مخبّأ ومطابقة) · `ci.sh` (فحص كامل) |
+| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `harvest_ia.py` (حصد مباشر لتعاميم هيئة التأمين من ia.gov.sa) · `harvest_feeds.py` + `_data/feeds.json` (خلاصات RSS الرسمية) · `reconcile.py` (اتساق الوثائق والسكربتات) · `bawadir_probe.py` (مقارنة 78 جهة عبر بوادر) · `gen_authorities_doc.py` (دليل الجهات) · `common.py` (جلب مخبّأ ومطابقة) · `ci.sh` (فحص كامل) |
 
 من داخل OpenCode وأنت في مجلد `t3meem` يمكن استدعاء المهارة بـ `@t3meem-expand`.
 
@@ -110,6 +110,7 @@ t3meem/
   _data/watch_state.json       خط أساس فهارس رفوف (بصمات عناوين) لمقارنة الجديد
   _data/bawadir_window.json    لقطة بوادر لمرشحي النافذة (78 جهة) للمقارنة
   _data/coverage_summary.json  ملخص التغطية (JSON) للاستخدام البرمجي
+  _data/feeds.json             خلاصات RSS/Atom الرسمية للجهات (مثل أخبار الموارد البشرية)
   docs/COVERAGE.md · docs/INBOX.md   تقرير التغطية وصندوق الوارد (مُولَّدان آليًا)
   docs/                        الأدلة (how-to)
   .opencode/skills/t3meem-expand/   مهارة المشروع: SKILL.md + references/ + scripts/
