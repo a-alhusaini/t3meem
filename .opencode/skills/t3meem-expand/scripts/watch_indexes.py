@@ -28,14 +28,9 @@ AGENCIES = [
 BASE = 'https://rufof.com/' + up.quote('التعاميم') + '/' + up.quote('الجهات') + '/'
 
 
-def fetch(url):
-    try:
-        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '35', '-A', UA, url],
-                           capture_output=True, text=True, timeout=45)
-        return r.stdout or ''
-    except Exception as e:
-        print(f'[WARN] fetch failed {url}: {e}')
-        return ''
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import fetch
 
 
 def key_of(title):

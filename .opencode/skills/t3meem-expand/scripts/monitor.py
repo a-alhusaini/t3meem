@@ -19,6 +19,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import coverage_audit as ca
+import common as cm
 
 
 def main():
@@ -77,7 +78,7 @@ def main():
 
     if not a.no_network:
         # 2) SAMA
-        h = ca.fetch(ca.SAMA_URL)
+        h = cm.fetch(ca.SAMA_URL)
         for m in re.finditer(r'<tr>\s*<td>\s*<a href="/ar/node/(\d+)">(\d+)</a></td>\s*<td>\s*<a[^>]*>([\s\S]*?)</a></td>\s*<td>([^<]*)</td>\s*<td>([^<]*)</td>', h):
             node, num, title, hij, greg = m.groups()
             title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', title))).strip()
@@ -90,7 +91,7 @@ def main():
                     'save SAMA_AR_<node>_VER1.pdf to assets/pdf/, add manual_item, rebuild')
 
         # 3) SFDA
-        h = ca.fetch(ca.SFDA_URL)
+        h = cm.fetch(ca.SFDA_URL)
         for b in h.split('data-history-node-id="')[1:]:
             nid = b.split('"', 1)[0]
             dm = re.search(r'<span class="mb-0">(\d{4}-\d{2}-\d{2})</span>', b)
@@ -109,7 +110,7 @@ def main():
 
         # 4) CMA circular PDFs: any CircularNNN.pdf among the latest 15 that is neither archived nor visually dated in sweep_log
         checked_files = (sweeps.get('cma_pdf_dates') or {}).get('checked_files') or {}
-        h = ca.fetch(ca.CMA_CIRC)
+        h = cm.fetch(ca.CMA_CIRC)
         found = []
         for p in re.split(r'(?=<h3[^>]*title=")', h)[1:]:
             tm = re.match(r'<h3[^>]*title="([^"]+)"', p)
@@ -130,7 +131,7 @@ def main():
                 f'+ add manual_item; else record it in sweep_log.json (cma_pdf_dates.checked_files)')
 
         # 5) CMA PR + NEWS cards dated in range
-        h = ca.fetch(ca.CMA_PR)
+        h = cm.fetch(ca.CMA_PR)
         for p in re.split(r'(?=<h3[^>]*title=")', h)[1:]:
             tm = re.match(r'<h3[^>]*title="([^"]+)"', p)
             if not tm:
@@ -151,7 +152,7 @@ def main():
             if ca.is_circularish(title, 'PR') or not any(k in title for k, _ in ca.NON_CIRCULAR):
                 add('CMA-PR', iso, title, 'https://cma.gov.sa' + path,
                     'circular-like press release — save snapshot to assets/html/, add manual_item, rebuild')
-        h = ca.fetch(ca.CMA_NEWS)
+        h = cm.fetch(ca.CMA_NEWS)
         for c in re.split(r'<span class="date">', h)[1:]:
             dm = re.match(r'\s*(\d{2})-([^-<]+)-(\d{4})', c)
             tm = re.search(r'<h3[^>]*>([\s\S]*?)</h3>', c)
