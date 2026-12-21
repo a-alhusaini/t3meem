@@ -250,5 +250,180 @@
   "method": "manual",
   "listing": "https://monshaat.gov.sa/",
   "notes": "تعاميم المنشآت"
+ },
+ {
+  "id": "mewa",
+  "name": "وزارة البيئة والمياه والزراعة",
+  "method": "manual",
+  "listing": "https://www.mewa.gov.sa/ar/",
+  "notes": "تعاميم الزراعة والأعلاف والصيد والبيئة"
+ },
+ {
+  "id": "mim",
+  "name": "وزارة الصناعة والثروة المعدنية",
+  "method": "manual",
+  "listing": "https://mim.gov.sa/",
+  "notes": "تعاميم المصانع والتعدين"
+ },
+ {
+  "id": "misa",
+  "name": "وزارة الاستثمار",
+  "method": "manual",
+  "listing": "https://misa.gov.sa/",
+  "notes": "تعاميم المستثمرين والتراخيص"
+ },
+ {
+  "id": "wera",
+  "name": "هيئة تنظيم المياه والكهرباء",
+  "method": "manual",
+  "listing": "https://www.wera.gov.sa/",
+  "notes": "تعاميم مقدمي خدمات المياه والكهرباء"
+ },
+ {
+  "id": "weqaya",
+  "name": "هيئة الصحة العامة (وقاية)",
+  "method": "manual",
+  "listing": "https://www.weqaya.gov.sa/",
+  "notes": "تعاميم الصحة العامة والوقاية"
+ },
+ {
+  "id": "gamr",
+  "name": "الهيئة العامة لتنظيم الإعلام",
+  "method": "manual",
+  "listing": "https://www.gamr.gov.sa/",
+  "notes": "تعاميم وتراخيص الإعلام"
+ },
+ {
+  "id": "srca",
+  "name": "هيئة الهلال الأحمر السعودي",
+  "method": "manual",
+  "listing": "https://www.srca.org.sa/",
+  "notes": "تعاميم الإسعاف والسلامة"
+ },
+ {
+  "id": "awqaf",
+  "name": "الهيئة العامة للأوقاف",
+  "method": "manual",
+  "listing": "https://www.awqaf.gov.sa/",
+  "notes": "تعاميم الأوقاف والنظار"
+ },
+ {
+  "id": "lcgpa",
+  "name": "هيئة المحتوى المحلي والمشتريات الحكومية",
+  "method": "manual",
+  "listing": "https://lcgpa.gov.sa/",
+  "notes": "تعاميم المحتوى المحلي والقوائم الإلزامية"
+ },
+ {
+  "id": "taqeem",
+  "name": "الهيئة السعودية للمقيمين المعتمدين",
+  "method": "manual",
+  "listing": "https://taqeem.gov.sa/",
+  "notes": "تعاميم التقييم العقاري"
+ },
+ {
+  "id": "gastat",
+  "name": "الهيئة العامة للإحصاء",
+  "method": "manual",
+  "listing": "https://www.stats.gov.sa/",
+  "notes": "تعاميم الإحصاءات والبيانات"
+ },
+ {
+  "id": "dga",
+  "name": "هيئة الحكومة الرقمية",
+  "method": "manual",
+  "listing": "https://dga.gov.sa/",
+  "notes": "تعاميم الحكومة الرقمية والخدمات"
+ },
+ {
+  "id": "nazaha",
+  "name": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
+  "method": "manual",
+  "listing": "https://www.nazaha.gov.sa/",
+  "notes": "تعاميم النزاهة والشفافية"
+ },
+ {
+  "id": "bog",
+  "name": "ديوان المظالم",
+  "method": "manual",
+  "listing": "https://www.bog.gov.sa/",
+  "notes": "تعاميم المحاكم الإدارية"
+ },
+ {
+  "id": "pp",
+  "name": "النيابة العامة",
+  "method": "manual",
+  "listing": "https://www.pp.gov.sa/",
+  "notes": "تعاميم النيابة العامة"
+ },
+ {
+  "id": "sba",
+  "name": "الهيئة السعودية للمحامين",
+  "method": "manual",
+  "listing": "https://sba.gov.sa/",
+  "notes": "تعاميم مهنة المحاماة"
+ },
+ {
+  "id": "hrc",
+  "name": "هيئة حقوق الإنسان",
+  "method": "manual",
+  "listing": "https://hrc.gov.sa/",
+  "notes": "تعاميم حقوق الإنسان"
+ },
+ {
+  "id": "modon",
+  "name": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+  "method": "manual",
+  "listing": "https://www.modon.gov.sa/",
+  "notes": "تعاميم المدن الصناعية"
+ },
+ {
+  "id": "ssa",
+  "name": "الهيئة السعودية للفضاء",
+  "method": "manual",
+  "listing": "https://ssa.gov.sa/",
+  "notes": "تعاميم أنشطة الفضاء"
+ },
+ {
+  "id": "sago",
+  "name": "الهيئة العامة للأمن الغذائي",
+  "method": "manual",
+  "listing": "https://www.sago.gov.sa/",
+  "notes": "تعاميم الأمن الغذائي"
+ },
+ {
+  "id": "mwan",
+  "name": "المركز الوطني لإدارة النفايات (موان)",
+  "method": "manual",
+  "listing": "https://mwan.gov.sa/",
+  "notes": "تعاميم إدارة النفايات"
+ },
+ {
+  "id": "mos",
+  "name": "وزارة الرياضة",
+  "method": "manual",
+  "listing": "https://mos.gov.sa/",
+  "notes": "تعاميم الرياضة والأندية"
+ },
+ {
+  "id": "moi",
+  "name": "وزارة الداخلية",
+  "method": "manual",
+  "listing": "https://www.moi.gov.sa/",
+  "notes": "تعاميم الأحوال المدنية والمنافذ والأمن"
+ },
+ {
+  "id": "mofa",
+  "name": "وزارة الخارجية",
+  "method": "manual",
+  "listing": "https://www.mofa.gov.sa/",
+  "notes": "تعاميم البعثات والتأشيرات"
+ },
+ {
+  "id": "scega",
+  "name": "الهيئة العامة للمعارض والمؤتمرات",
+  "method": "manual",
+  "listing": "https://scega.gov.sa/",
+  "notes": "تعاميم المعارض والمؤتمرات"
  }
 ]

@@ -9,13 +9,13 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 36,
-  "candidates": 149,
-  "archived": 60,
-  "excluded": 89,
+  "sources": 61,
+  "candidates": 174,
+  "archived": 61,
+  "excluded": 113,
   "gaps": 0,
   "orphans": 0,
-  "archived_items": 41
+  "archived_items": 42
  },
  "sources": [
   {
@@ -1731,6 +1731,581 @@
    "id": "auth:monshaat",
    "label": "فحص يدوي — الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
    "url": "https://monshaat.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mewa",
+   "label": "فحص يدوي — وزارة البيئة والمياه والزراعة",
+   "url": "https://www.mewa.gov.sa/ar/",
+   "checked": "2026-12-21",
+   "notes": "بحث نوفمبر–ديسمبر 2026: أخبار واتفاقيات ومشروع إطار تجريبي (استطلاع 8 ديسمبر) — لا تعاميم.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "بحث نوفمبر–ديسمبر 2026: أخبار واتفاقيات ومشروع إطار تجريبي (استطلاع 8 ديسمبر) — لا تعاميم.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mim",
+   "label": "فحص يدوي — وزارة الصناعة والثروة المعدنية",
+   "url": "https://mim.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة (أخبار خدمات الفسح الكيميائي).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة (أخبار خدمات الفسح الكيميائي).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:misa",
+   "label": "فحص يدوي — وزارة الاستثمار",
+   "url": "https://misa.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:wera",
+   "label": "فحص يدوي — هيئة تنظيم المياه والكهرباء",
+   "url": "https://www.wera.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم سعودية داخل النافذة (نتائج البحث أظهرت قرارات عُمانية مستبعدة).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم سعودية داخل النافذة (نتائج البحث أظهرت قرارات عُمانية مستبعدة).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:weqaya",
+   "label": "فحص يدوي — هيئة الصحة العامة (وقاية)",
+   "url": "https://www.weqaya.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gamr",
+   "label": "فحص يدوي — الهيئة العامة لتنظيم الإعلام",
+   "url": "https://www.gamr.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:srca",
+   "label": "فحص يدوي — هيئة الهلال الأحمر السعودي",
+   "url": "https://www.srca.org.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:awqaf",
+   "label": "فحص يدوي — الهيئة العامة للأوقاف",
+   "url": "https://www.awqaf.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "صدرت «قواعد الرقابة المالية على حسابات الأوقاف» في نوفمبر 2026 (قواعد/لوائح رقابية — ليست تعميمًا) بحسب الوطن 8 ديسمبر؛ لا تعاميم.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "صدرت «قواعد الرقابة المالية على حسابات الأوقاف» في نوفمبر 2026 (قواعد/لوائح رقابية — ليست تعميمًا) بحسب الوطن 8 ديسمبر؛ لا تعاميم.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:lcgpa",
+   "label": "فحص يدوي — هيئة المحتوى المحلي والمشتريات الحكومية",
+   "url": "https://lcgpa.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "أُدرج إعلان تطبيق آلية وزن المحتوى المحلي وحد 40% لمشاريع الطرق (19 نوفمبر 2026).",
+   "counts": {
+    "candidates": 1,
+    "archived": 1,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "lcgpa-local-content-roads",
+     "date": "",
+     "disposition": "archived",
+     "ref": "lcgpa-local-content-roads",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:taqeem",
+   "label": "فحص يدوي — الهيئة السعودية للمقيمين المعتمدين",
+   "url": "https://taqeem.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gastat",
+   "label": "فحص يدوي — الهيئة العامة للإحصاء",
+   "url": "https://www.stats.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:dga",
+   "label": "فحص يدوي — هيئة الحكومة الرقمية",
+   "url": "https://dga.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:nazaha",
+   "label": "فحص يدوي — هيئة الرقابة ومكافحة الفساد (نزاهة)",
+   "url": "https://www.nazaha.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:bog",
+   "label": "فحص يدوي — ديوان المظالم",
+   "url": "https://www.bog.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "ديوان المظالم: استطلاع تعديل نظام التنفيذ (9 نوفمبر–9 ديسمبر، مستبعد) وتعديل نظام الديوان (مرسوم/قرار مجلس وزراء 4 ديسمبر، مستبعد لأنه نظام)؛ لا تعاميم.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "ديوان المظالم: استطلاع تعديل نظام التنفيذ (9 نوفمبر–9 ديسمبر، مستبعد) وتعديل نظام الديوان (مرسوم/قرار مجلس وزراء 4 ديسمبر، مستبعد لأنه نظام)؛ لا تعاميم.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:pp",
+   "label": "فحص يدوي — النيابة العامة",
+   "url": "https://www.pp.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sba",
+   "label": "فحص يدوي — الهيئة السعودية للمحامين",
+   "url": "https://sba.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة (أخبار مهنة المحاماة وتعديل نظام المحاماة 4 ديسمبر — نظام مستبعد).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة (أخبار مهنة المحاماة وتعديل نظام المحاماة 4 ديسمبر — نظام مستبعد).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:hrc",
+   "label": "فحص يدوي — هيئة حقوق الإنسان",
+   "url": "https://hrc.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:modon",
+   "label": "فحص يدوي — الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+   "url": "https://www.modon.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:ssa",
+   "label": "فحص يدوي — الهيئة السعودية للفضاء",
+   "url": "https://ssa.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sago",
+   "label": "فحص يدوي — الهيئة العامة للأمن الغذائي",
+   "url": "https://www.sago.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mwan",
+   "label": "فحص يدوي — المركز الوطني لإدارة النفايات (موان)",
+   "url": "https://mwan.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mos",
+   "label": "فحص يدوي — وزارة الرياضة",
+   "url": "https://mos.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:moi",
+   "label": "فحص يدوي — وزارة الداخلية",
+   "url": "https://www.moi.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mofa",
+   "label": "فحص يدوي — وزارة الخارجية",
+   "url": "https://www.mofa.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:scega",
+   "label": "فحص يدوي — الهيئة العامة للمعارض والمؤتمرات",
+   "url": "https://scega.gov.sa/",
    "checked": "2026-12-21",
    "notes": "لا تعاميم داخل النافذة.",
    "counts": {
