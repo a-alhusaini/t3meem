@@ -1,6 +1,6 @@
 {
- "cycle": 25,
- "last_done": "cycle 25 [ia] IA auto-ingest: auto_ingest[ia]: added 0 item(s)",
- "next": 26,
+ "cycle": 26,
+ "last_done": "cycle 26 [roll] window rolled: until -> 2026-12-22 (collected stays 2026-12-21)",
+ "next": 27,
  "at": "2026-12-22T00:50"
 }

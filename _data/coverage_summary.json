@@ -2,7 +2,7 @@
  "generated": "2026-12-22",
  "window": {
   "since": "2026-09-21",
-  "until": "2026-12-21",
+  "until": "2026-12-22",
   "recent_start": "2026-12-08",
   "label_ar": "آخر 3 أشهر: 21 سبتمبر – 21 ديسمبر 2026 (مع تمييز ما صدر في آخر أسبوعين: 8 – 21 ديسمبر)",
   "recent_label_ar": "آخر أسبوعين",
@@ -10,10 +10,10 @@
  },
  "summary": {
   "sources": 64,
-  "candidates": 397,
-  "archived": 77,
-  "excluded": 320,
-  "gaps": 0,
+  "candidates": 189,
+  "archived": 75,
+  "excluded": 113,
+  "gaps": 1,
   "orphans": 0,
   "archived_items": 48
  },
@@ -55,10 +55,10 @@
    "gaps": 0
   },
   "bawadir": {
-   "candidates": 209,
-   "archived": 2,
-   "excluded": 207,
-   "gaps": 0
+   "candidates": 1,
+   "archived": 0,
+   "excluded": 0,
+   "gaps": 1
   },
   "mt": {
    "candidates": 8,
