@@ -44,7 +44,7 @@ def main():
     if a.slugs:
         want = set(a.slugs.split(','))
         rows = [r for r in rows if r['slug'] in want]
-    elif not a['all']:
+    elif not a.all:
         rows = [r for r in rows if r['kind'] == 'تعميم' and r['greg']
                 and a.since and a.until and a.since <= r['greg'] <= a.until]
 
@@ -59,23 +59,49 @@ def main():
         h = df.read_text(encoding='utf-8', errors='ignore')
         src, fil = source_links(h)
         local = None
+        tmp = cache / f'_tmp_{slug}'
+        # Try the direct-file link first, then the official-source link; detect the type by magic bytes
+        # (covers extension-less endpoints like SOCPA GetFile.aspx and MOJ ExportDocument/pdf).
         for u in (fil, src):
             if not u:
                 continue
             low = u.lower()
-            if any(x in low for x in ('.pdf', '.webp', '.png', '.jpg', '.jpeg', '.docx')):
-                ext = low.rsplit('.', 1)[1].split('?')[0][:4]
-                sub = 'img' if ext in ('webp', 'png', 'jpg', 'jpeg') else 'pdf'
-                out = repo / 'assets' / sub / f'{slug}.{ext}'
-                curl(u, out)
-                head = out.read_bytes()[:4] if out.exists() else b''
-                if head.startswith(b'%PDF') or head.startswith(b'RIFF') or head[:2] == b'\x89P':
-                    local = f'/assets/{sub}/{slug}.{ext}'
-                    break
-                elif out.exists():
-                    out.unlink()
-        (repo / 'assets' / 'html' / f'{slug}.html').write_text(h, encoding='utf-8')
-        return slug, dict(source=src, file_url=fil, local=local)
+            if any(x in low for x in ('.xlsx', '.doc', '.docx', '.zip')):
+                continue
+            curl(u, tmp)
+            head = tmp.read_bytes()[:4] if tmp.exists() else b''
+            kind = None
+            if head.startswith(b'%PDF'):
+                kind = 'pdf'
+            elif head.startswith(b'RIFF') and b'WEBP' in tmp.read_bytes()[:16]:
+                kind = 'webp'
+            elif head[:2] == b'\x89P':
+                kind = 'png'
+            elif head[:3] == b'\xff\xd8\xff':
+                kind = 'jpg'
+            if kind:
+                # MOJ: one shared monthly-report PDF for all five circulars
+                if 'laws-gateway.moj.gov.sa' in low or 'exportdocument/pdf' in low:
+                    name = 'moj-monthly-report-91'
+                    sub = 'pdf'; ext = 'pdf'
+                else:
+                    name = slug
+                    sub = 'img' if kind in ('webp', 'png', 'jpg') else 'pdf'
+                    ext = kind
+                out = repo / 'assets' / sub / f'{name}.{ext}'
+                out.write_bytes(tmp.read_bytes())
+                local = f'/assets/{sub}/{name}.{ext}'
+                break
+        if tmp.exists():
+            tmp.unlink()
+        # snapshot: MOJ shares one merged detail snapshot (no per-slug duplicates)
+        if 'laws-gateway.moj.gov.sa' in (src or '').lower() or 'exportdocument/pdf' in (src or '').lower():
+            snap = repo / 'assets/html/moj-monthly-report-91.html'
+            snap.write_text(h, encoding='utf-8')
+            return slug, dict(source=src, file_url=fil, local=local, html='/assets/html/moj-monthly-report-91.html')
+        snap = repo / 'assets/html' / f'{slug}.html'
+        snap.write_text(h, encoding='utf-8')
+        return slug, dict(source=src, file_url=fil, local=local, html='/' + str(snap.relative_to(repo)))
 
     with cf.ThreadPoolExecutor(6) as ex:
         for slug, rec in ex.map(work, rows):

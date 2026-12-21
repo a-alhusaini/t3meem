@@ -9,6 +9,7 @@ t3meem/
   _data/window.json            since / until / recent_start / labels / collected
   _data/arbiter_items.json     harvested arbiter تعميم items (in window)  ← managed by scripts
   _data/manual_items.json      everything else (gazette, CMA, SFDA, SAMA, ZATCA, chambers, …) ← edit by hand
+  _data/uqn_issues.json        Umm Al-Qura Friday issues reviewed (date, issue no., saved pdf, found ids)
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
   _data/groups.json            same items grouped by month (with `key`: YYYY-MM)
   _data/meta.json              window label, count, collected date
@@ -71,6 +72,20 @@ re-creates groups, and writes the public JSON export.
 - **Permalinks**: every card is `<div class="item" id="item-<id>">` and has a 🔗 link to its anchor; `:target` highlights it.
 - **Links**: all external/asset links use `target="_blank" rel="noopener"`. Keep this invariant.
 - **JSON export link** in the footer: `/assets/data/circulars.json`.
+
+## Scripts (in `.opencode/skills/t3meem-expand/scripts/`)
+
+| script | purpose |
+|---|---|
+| `expand.py --since --until` | one command: window.json → harvest → sync originals → merge → rebuild → jekyll build → verify → audit → writes `<cache>/SWEEP.md` |
+| `harvest_arbiter.py` | download + parse all arbiter catalogue pages → `<cache>/items.jsonl` |
+| `sync_originals.py` | detail pages + official files (magic-byte detection; handles MOJ/SOCPA) → `assets/`, `<cache>/originals.json` |
+| `update_arbiter_data.py` | merge harvest into `_data/arbiter_items.json` |
+| `rebuild.py` | merge arbiter + manual → `_data/circulars.json`, groups, meta, `assets/data/circulars.json` |
+| `verify.py` | integrity + built-HTML link check; exits 1 on failure |
+| `audit_gaps.py` | auto-checks SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays for missing in-window candidates; exits 1 on gaps |
+
+Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`).
 
 ## Running
 

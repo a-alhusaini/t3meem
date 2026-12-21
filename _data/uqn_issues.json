@@ -1,0 +1,15 @@
+[
+ {"date": "2026-09-25", "issue": "5186", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-10-02", "issue": "5187", "pdf": "/assets/pdf/uqn-issue-2026-10-02.pdf", "reviewed": "2026-12-21", "found": ["uqn-nca-2026-10-02"]},
+ {"date": "2026-10-09", "issue": "5188", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-10-16", "issue": "5190", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-10-23", "issue": "5191", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-10-30", "issue": "5192", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-11-06", "issue": "5193", "pdf": "/assets/pdf/uqn-issue-2026-11-06.pdf", "reviewed": "2026-12-21", "found": ["uqn-44896"]},
+ {"date": "2026-11-13", "issue": "5195", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-11-20", "issue": "5196", "pdf": "/assets/pdf/uqn-issue-2026-11-20.pdf", "reviewed": "2026-12-21", "found": ["uqn-82241"]},
+ {"date": "2026-11-27", "issue": "5198", "pdf": "/assets/pdf/uqn-issue-2026-11-27.pdf", "reviewed": "2026-12-21", "found": ["uqn-4002504"]},
+ {"date": "2026-12-04", "issue": "5199", "pdf": "/assets/pdf/uqn-issue-2026-12-04.pdf", "reviewed": "2026-12-21", "found": ["uqn-53156"]},
+ {"date": "2026-12-11", "issue": "5200", "pdf": null, "reviewed": "2026-12-21", "found": []},
+ {"date": "2026-12-18", "issue": "5201", "pdf": "/assets/pdf/uqn-issue-2026-12-18.pdf", "reviewed": "2026-12-21", "found": ["uqn-4002647"]}
+]

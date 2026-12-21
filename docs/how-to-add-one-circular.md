@@ -51,3 +51,8 @@ python3 .opencode/skills/t3meem-expand/scripts/verify.py
 - عدّل الحقل مباشرة في `manual_items.json` (أو `arbiter_items.json` لبنود آربيتر — لكن `update_arbiter_data.py`
   يحفظ `note` فقط من السجل القديم، فعدّل `arbiter_items.json` أو أعد التشغيل ثم أضف `note`).
 - لتغيير صورة/ملف: استبدل الملف في `assets/…` بنفس الاسم ثم أعد البناء.
+
+## ملاحظة لأعداد أم القرى
+
+بعد إضافة تعميم من عدد أم القرى، سجّل العدد في `_data/uqn_issues.json` (أضف `date`، `issue`، `pdf` إن حفظت العدد،
+`reviewed`، و`found` بمعرّفات السندات التي وجدتها). هذا يمنع `audit_gaps.py` من اعتبار ذلك الجمعة غير مُعالج لاحقًا.

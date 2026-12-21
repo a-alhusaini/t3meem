@@ -22,28 +22,39 @@ def main():
     out_path = repo / '_data/arbiter_items.json'
     existing = {i['id']: i for i in json.load(open(out_path, encoding='utf-8'))} if out_path.exists() else {}
 
+    # Company-specific shareholder notices (CMA «تعميم المساهمين», offer documents) are not
+    # regulatory instruments that change how laws are implemented -> excluded from the archive.
+    EXCLUDE_TITLE = ('تعميم المساهمين', 'تعميم مساهمي', 'مستند العرض الموجه لمساهمي')
+
+    def excluded(title):
+        return any(x in (title or '') for x in EXCLUDE_TITLE)
+
     added = 0
     for r in rows:
-        if r.get('kind') != 'تعميم' or not r.get('greg'):
+        if r.get('kind') != 'تعميم' or not r.get('greg') or excluded(r.get('title')):
             continue
         if not (win['since'] <= r['greg'] <= win['until']):
             continue
         slug = r['slug']; o = orig.get(slug, {})
-        html = f'/assets/html/{slug}.html'
+        html = o.get('html') or f'/assets/html/{slug}.html'
+        note = existing.get(slug, {}).get('note')
+        if not note and 'moj-monthly-report' in slug:
+            note = 'ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).'
         rec = dict(
             id=slug, kind='تعميم', entity=r['entity'], issuer=r.get('issuer'), num=r.get('num'),
             title=r['title'], hijri=r.get('hijri'), greg=r['greg'],
             pdf=o.get('local') if o.get('local') and (repo / o['local'].lstrip('/')).exists() else None,
             html=html if (repo / html.lstrip('/')).exists() else None,
             source=o.get('source') or f'https://law.arbiter.sa/circular/{slug}',
-            note=existing.get(slug, {}).get('note'),
+            note=note,
         )
         if slug not in existing:
             added += 1
         existing[slug] = rec
 
-    # drop entries that fell out of the window
-    existing = {k: v for k, v in existing.items() if win['since'] <= v['greg'] <= win['until']}
+    # drop entries that fell out of the window or are company shareholder notices
+    existing = {k: v for k, v in existing.items()
+                if win['since'] <= v['greg'] <= win['until'] and not excluded(v.get('title'))}
     with open(out_path, 'w', encoding='utf-8') as fh:
         json.dump(list(existing.values()), fh, ensure_ascii=False, indent=1)
     print(f'_data/arbiter_items.json: {len(existing)} items ({added} added)')

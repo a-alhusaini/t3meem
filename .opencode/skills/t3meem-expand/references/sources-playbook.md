@@ -51,7 +51,7 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 - News/PR circulars (no numbered PDF yet):
   - 18 Nov 2026 — لقاءات مناقشة النتائج المالية (لقاءان سنويًا): `MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx`
   - 21 Dec 2026 — الإفصاح ضمن «مناقشة وتحليل الأداء المالي»: `MediaCenter/NEWS/Pages/CMA_N_4176.aspx`
-- Shareholder circulars (6 in window): `cma.gov.sa/Market/Circulars/Documents/*.pdf` (ALKATHIRI, RETAL, Saudi_Printing_and_Packaging_ar, SaudiVitrifiedClayPipesCompany_ar, Tabuk_ar, knauf_ar).
+- **Excluded:** CMA «تعميم المساهمين – شركة …» and «مستند العرض الموجه لمساهمي شركة …» (`cma.gov.sa/Market/Circulars/Documents/*.pdf`: ALKATHIRI, RETAL, Saudi_Printing_and_Packaging_ar, SaudiVitrifiedClayPipesCompany_ar, Tabuk_ar, knauf_ar). These are company-specific shareholder/offer notices, not regulatory circulars; `update_arbiter_data.py` and `audit_gaps.py` skip them by title.
 
 ## 4. الهيئة العامة للغذاء والدواء (SFDA) — sfda.gov.sa
 
@@ -103,5 +103,5 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 ## 10. Exclusions & judgment calls
 
 - Exclude: SFDA import-ban قرارات; لوائح/أنظمة; royal decrees/مراسيم (except «أمر ملكي تعميمي» flagged as such);
-  service/news announcements; appointment decisions; anything non-Saudi.
+  service/news announcements; appointment decisions; company-specific shareholder notices (تعميم المساهمين / مستند العرض لمساهمي شركة); anything non-Saudi.
 - Include with a note when an instrument is borderline (e.g. برقية تعميمية, إعلان هيئة عن تطبيق ضريبي, أمر ملكي تعميمي).

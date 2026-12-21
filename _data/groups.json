@@ -160,21 +160,6 @@
     "window": "آخر 3 أشهر"
    },
    {
-    "id": "cma-shareholder-circulars-001",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-06-08",
-    "title": "تعميم المساهمين – شركة الكثيري القابضة",
-    "greg": "2026-11-18",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-001.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-001.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-    "note": null,
-    "window": "آخر 3 أشهر"
-   },
-   {
     "id": "cma-results-meetings",
     "kind": "تعميم",
     "entity": "هيئة السوق المالية",
@@ -201,21 +186,6 @@
     "pdf": "/assets/pdf/sfda-circulars-17281.pdf",
     "html": "/assets/html/sfda-circulars-17281.html",
     "source": "https://www.sfda.gov.sa/ar/circulars/17281",
-    "note": null,
-    "window": "آخر 3 أشهر"
-   },
-   {
-    "id": "cma-shareholder-circulars-002",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-05-30",
-    "title": "تعميم المساهمين - شركة رتال للتطوير العمراني",
-    "greg": "2026-11-10",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-002.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-002.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
    },
@@ -261,21 +231,6 @@
     "pdf": "/assets/pdf/cma-2613583.pdf",
     "html": null,
     "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
-    "note": null,
-    "window": "آخر 3 أشهر"
-   },
-   {
-    "id": "cma-shareholder-circulars-003",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-05-21",
-    "title": "تعميم المساهمين - الشركة السعودية للطباعة والتغليف",
-    "greg": "2026-11-01",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-003.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-003.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
    }
@@ -342,21 +297,6 @@
     "pdf": "/assets/pdf/mawani-circulars-0001.pdf",
     "html": "/assets/html/mawani-circulars-0001.html",
     "source": "https://mawani.gov.sa/regulations/circulars",
-    "note": null,
-    "window": "آخر 3 أشهر"
-   },
-   {
-    "id": "cma-shareholder-circulars-004",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-05-15",
-    "title": "تعميم المساهمين الشركة السعودية لإنتاج الأنابيب الفخارية",
-    "greg": "2026-10-26",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-004.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-004.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
    },
@@ -607,21 +547,6 @@
     "window": "آخر 3 أشهر"
    },
    {
-    "id": "cma-shareholder-circulars-005",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-04-18",
-    "title": "تعميم المساهمين – شركة تبوك للتنمية الزراعية",
-    "greg": "2026-09-29",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-005.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-005.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-    "note": null,
-    "window": "آخر 3 أشهر"
-   },
-   {
     "id": "moj-monthly-report-v91-005",
     "kind": "تعميم",
     "entity": "وزارة العدل",
@@ -664,21 +589,6 @@
     "html": "/assets/html/moj-monthly-report-91.html",
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-    "window": "آخر 3 أشهر"
-   },
-   {
-    "id": "cma-shareholder-circulars-006",
-    "kind": "تعميم",
-    "entity": "هيئة السوق المالية",
-    "issuer": null,
-    "num": null,
-    "hijri": "1448-04-16",
-    "title": "مستند العرض الموجه لمساهمي شركة المتحدة للصناعات التعدينية",
-    "greg": "2026-09-27",
-    "pdf": "/assets/pdf/cma-shareholder-circulars-006.pdf",
-    "html": "/assets/html/cma-shareholder-circulars-006.html",
-    "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-    "note": null,
     "window": "آخر 3 أشهر"
    }
   ]

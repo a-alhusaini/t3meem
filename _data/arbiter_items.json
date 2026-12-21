@@ -1,33 +1,5 @@
 [
  {
-  "id": "cma-shareholder-circulars-001",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "تعميم المساهمين – شركة الكثيري القابضة",
-  "hijri": "1448-06-08",
-  "greg": "2026-11-18",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-001.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-001.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
- },
- {
-  "id": "cma-shareholder-circulars-002",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "تعميم المساهمين - شركة رتال للتطوير العمراني",
-  "hijri": "1448-05-30",
-  "greg": "2026-11-10",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-002.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-002.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
- },
- {
   "id": "sfda-circulars-17281",
   "kind": "تعميم",
   "entity": "الهيئة العامة للغذاء والدواء",
@@ -39,21 +11,7 @@
   "pdf": "/assets/pdf/sfda-circulars-17281.pdf",
   "html": "/assets/html/sfda-circulars-17281.html",
   "source": "https://www.sfda.gov.sa/ar/circulars/17281",
-  "window": "آخر 3 أشهر"
- },
- {
-  "id": "cma-shareholder-circulars-003",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "تعميم المساهمين - الشركة السعودية للطباعة والتغليف",
-  "hijri": "1448-05-21",
-  "greg": "2026-11-01",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-003.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-003.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "sama-circulars-11112",
@@ -67,21 +25,7 @@
   "pdf": "/assets/pdf/sama-circulars-11112.pdf",
   "html": "/assets/html/sama-circulars-11112.html",
   "source": "https://rulebook.sama.gov.sa/ar/node/11112",
-  "window": "آخر 3 أشهر"
- },
- {
-  "id": "cma-shareholder-circulars-004",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "تعميم المساهمين الشركة السعودية لإنتاج الأنابيب الفخارية",
-  "hijri": "1448-05-15",
-  "greg": "2026-10-26",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-004.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-004.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mawani-circulars-0001",
@@ -95,7 +39,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0001.pdf",
   "html": "/assets/html/mawani-circulars-0001.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mawani-circulars-0002",
@@ -109,7 +53,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0002.pdf",
   "html": "/assets/html/mawani-circulars-0002.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "socpa-circulars-024-06e60937",
@@ -123,7 +67,7 @@
   "pdf": "/assets/pdf/socpa-circulars-024-06e60937.pdf",
   "html": "/assets/html/socpa-circulars-024-06e60937.html",
   "source": "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "sfda-circulars-19751",
@@ -137,7 +81,7 @@
   "pdf": "/assets/pdf/sfda-circulars-19751.pdf",
   "html": "/assets/html/sfda-circulars-19751.html",
   "source": "https://www.sfda.gov.sa/ar/circulars/19751",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mt-circulars-3686",
@@ -151,7 +95,7 @@
   "pdf": "/assets/pdf/mt-circulars-3686.pdf",
   "html": "/assets/html/mt-circulars-3686.html",
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "moj-monthly-report-v91-002",
@@ -165,8 +109,7 @@
   "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
   "html": "/assets/html/moj-monthly-report-91.html",
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-  "window": "آخر 3 أشهر"
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
  },
  {
   "id": "moj-monthly-report-v91-003",
@@ -180,8 +123,7 @@
   "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
   "html": "/assets/html/moj-monthly-report-91.html",
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-  "window": "آخر 3 أشهر"
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
  },
  {
   "id": "mt-circulars-3682",
@@ -195,7 +137,7 @@
   "pdf": "/assets/img/mt-circulars-3682.webp",
   "html": "/assets/html/mt-circulars-3682.html",
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mt-circulars-3684",
@@ -209,7 +151,7 @@
   "pdf": "/assets/pdf/mt-circulars-3684.pdf",
   "html": "/assets/html/mt-circulars-3684.html",
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "amana-jeddah-engoffices-circulars-0001",
@@ -223,7 +165,7 @@
   "pdf": "/assets/pdf/amana-jeddah-engoffices-circulars-0001.pdf",
   "html": "/assets/html/amana-jeddah-engoffices-circulars-0001.html",
   "source": "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mawani-circulars-0003",
@@ -237,7 +179,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0003.pdf",
   "html": "/assets/html/mawani-circulars-0003.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mawani-circulars-0004",
@@ -251,7 +193,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0004.pdf",
   "html": "/assets/html/mawani-circulars-0004.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mt-circulars-3680",
@@ -265,7 +207,7 @@
   "pdf": "/assets/img/mt-circulars-3680.webp",
   "html": "/assets/html/mt-circulars-3680.html",
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "sama-circulars-11111",
@@ -279,7 +221,7 @@
   "pdf": "/assets/pdf/sama-circulars-11111.pdf",
   "html": "/assets/html/sama-circulars-11111.html",
   "source": "https://rulebook.sama.gov.sa/ar/node/11111",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "mawani-circulars-0005",
@@ -293,7 +235,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0005.pdf",
   "html": "/assets/html/mawani-circulars-0005.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "moj-monthly-report-v91-006",
@@ -307,22 +249,7 @@
   "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
   "html": "/assets/html/moj-monthly-report-91.html",
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-  "window": "آخر 3 أشهر"
- },
- {
-  "id": "cma-shareholder-circulars-005",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "تعميم المساهمين – شركة تبوك للتنمية الزراعية",
-  "hijri": "1448-04-18",
-  "greg": "2026-09-29",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-005.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-005.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
  },
  {
   "id": "mawani-circulars-0006",
@@ -336,7 +263,7 @@
   "pdf": "/assets/pdf/mawani-circulars-0006.pdf",
   "html": "/assets/html/mawani-circulars-0006.html",
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "window": "آخر 3 أشهر"
+  "note": null
  },
  {
   "id": "moj-monthly-report-v91-005",
@@ -350,22 +277,7 @@
   "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
   "html": "/assets/html/moj-monthly-report-91.html",
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-  "window": "آخر 3 أشهر"
- },
- {
-  "id": "cma-shareholder-circulars-006",
-  "kind": "تعميم",
-  "entity": "هيئة السوق المالية",
-  "issuer": null,
-  "num": null,
-  "title": "مستند العرض الموجه لمساهمي شركة المتحدة للصناعات التعدينية",
-  "hijri": "1448-04-16",
-  "greg": "2026-09-27",
-  "pdf": "/assets/pdf/cma-shareholder-circulars-006.pdf",
-  "html": "/assets/html/cma-shareholder-circulars-006.html",
-  "source": "https://cma.gov.sa/Market/Circulars/Pages/default.aspx",
-  "window": "آخر 3 أشهر"
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
  },
  {
   "id": "moj-monthly-report-v91-001",
@@ -379,7 +291,6 @@
   "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
   "html": "/assets/html/moj-monthly-report-91.html",
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
-  "window": "آخر 3 أشهر"
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
  }
 ]
