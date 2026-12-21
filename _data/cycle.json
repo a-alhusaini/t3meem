@@ -1,5 +1,5 @@
 {
- "cycle": 102,
- "last_done": "cycles 101-102 — added 35 missing government bodies from bawadir 78-regulator diff (registry 96: 8 auto/aggregator + 88 manual), refreshed bawadir snapshot, generated dated sweep records for all new bodies (0 circular gaps; 47 guide/regulation-like reviewed)",
- "next": 103
+ "cycle": 105,
+ "last_done": "cycles 103-105 — probe_authorities (96 bodies: 8 auto, 7 direct-html, 62 page-no-circ, 19 fetch-failed) + 4 new official RSS feeds (ZATCA, MISA, HRC, RCRC); SOCPA direct table harvest added 2 missed circulars (30 Nov, 21 Dec) → 50 items; registry 96 (9 auto/agg + 87 manual); project complete",
+ "next": 106
 }

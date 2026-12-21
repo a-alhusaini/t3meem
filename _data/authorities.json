@@ -133,14 +133,14 @@
   "id": "tga",
   "name": "الهيئة العامة للنقل",
   "method": "manual",
-  "listing": "https://tga.gov.sa/",
+  "listing": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
   "notes": "تعاميم أنشطة النقل ووسطاء الشحن"
  },
  {
   "id": "mof",
   "name": "وزارة المالية",
   "method": "manual",
-  "listing": "https://mof.gov.sa/",
+  "listing": "https://www.mof.gov.sa/ar/announcements-and-circulars",
   "notes": "التعاميم المالية والمشتريات الحكومية + ما ينشر في أم القرى"
  },
  {
@@ -276,7 +276,7 @@
   "id": "misa",
   "name": "وزارة الاستثمار",
   "method": "manual",
-  "listing": "https://misa.gov.sa/",
+  "listing": "https://misa.gov.sa/circulars/",
   "notes": "تعاميم المستثمرين والتراخيص"
  },
  {
@@ -716,10 +716,13 @@
  {
   "id": "socpa",
   "name": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
-  "method": "manual",
-  "listing": "https://socpa.org.sa/",
+  "method": "auto",
+  "listing": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
   "bawadir_id": "socpa",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "جدول «تعاميم لمكاتب المحاسبة» الرسمي — حصد مباشر (coverage_audit) مع تحويل التاريخ الهجري.",
+  "coverage_sources": [
+   "socpa"
+  ]
  },
  {
   "id": "srsa",

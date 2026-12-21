@@ -10,12 +10,12 @@
  },
  "summary": {
   "sources": 99,
-  "candidates": 432,
-  "archived": 77,
-  "excluded": 355,
+  "candidates": 434,
+  "archived": 80,
+  "excluded": 354,
   "gaps": 0,
   "orphans": 0,
-  "archived_items": 48
+  "archived_items": 50
  },
  "sources": {
   "arbiter": {
@@ -69,6 +69,12 @@
   "mawani": {
    "candidates": 6,
    "archived": 6,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "socpa": {
+   "candidates": 3,
+   "archived": 3,
    "excluded": 0,
    "gaps": 0
   },
@@ -583,12 +589,6 @@
    "gaps": 0
   },
   "auth:sjc": {
-   "candidates": 1,
-   "archived": 0,
-   "excluded": 1,
-   "gaps": 0
-  },
-  "auth:socpa": {
    "candidates": 1,
    "archived": 0,
    "excluded": 1,

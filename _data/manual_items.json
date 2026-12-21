@@ -394,5 +394,33 @@
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
   "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24362_48_a5d32d0605.pdf"
+ },
+ {
+  "id": "socpa-residency-fees-accounting",
+  "kind": "تعميم",
+  "entity": "الهيئة السعودية للمراجعين والمحاسبين",
+  "issuer": null,
+  "num": null,
+  "title": "توضيح بشأن المحاسبة عن رسوم الإقامة ورخص العمل والمقابل المالي",
+  "hijri": "1448-06-20",
+  "greg": "2026-11-30",
+  "pdf": "/assets/pdf/socpa-residency-fees-accounting.pdf",
+  "html": null,
+  "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-06-20هـ."
+ },
+ {
+  "id": "socpa-ifrs-sme-third-edition",
+  "kind": "تعميم",
+  "entity": "الهيئة السعودية للمراجعين والمحاسبين",
+  "issuer": null,
+  "num": null,
+  "title": "الإحاطة بقرب سريان تطبيق النسخة المحدثة (الثالثة) من المعيار الدولي للتقرير المالي للمنشآت الصغيرة والمتوسطة",
+  "hijri": "1448-07-11",
+  "greg": "2026-12-21",
+  "pdf": "/assets/pdf/socpa-ifrs-sme-third-edition.pdf",
+  "html": null,
+  "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-07-11هـ."
  }
 ]

@@ -10,12 +10,12 @@
  },
  "summary": {
   "sources": 99,
-  "candidates": 432,
-  "archived": 77,
-  "excluded": 355,
+  "candidates": 434,
+  "archived": 80,
+  "excluded": 354,
   "gaps": 0,
   "orphans": 0,
-  "archived_items": 48
+  "archived_items": 50
  },
  "sources": [
   {
@@ -2706,6 +2706,45 @@
    ]
   },
   {
+   "id": "socpa",
+   "label": "الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة",
+   "url": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+   "checked": "2026-12-22",
+   "notes": "حصد مباشر للجدول الرسمي مع تحويل التاريخ الهجري.",
+   "counts": {
+    "candidates": 3,
+    "archived": 3,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "الإحاطة بقرب سريان تطبيق النسخة المحدثة (الثالثة) من المعيار الدولي للتقرير المالي للمنشآت الصغيرة والمتوسطة",
+     "date": "2026-12-21",
+     "disposition": "archived",
+     "ref": "socpa-ifrs-sme-third-edition",
+     "reason": null,
+     "url": "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=431786d9-8024-4913-bb71-9a9a6785ef11"
+    },
+    {
+     "title": "توضيح بشأن المحاسبة عن رسوم الإقامة ورخص العمل والمقابل المالي",
+     "date": "2026-12-01",
+     "disposition": "archived",
+     "ref": "socpa-residency-fees-accounting",
+     "reason": null,
+     "url": "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=3488cd39-36bf-478d-bcd1-8b22cfcef8ff"
+    },
+    {
+     "title": "تعميم تقديم البيانات السنوية لعام 2025م رقم3",
+     "date": "2026-10-20",
+     "disposition": "archived",
+     "ref": "socpa-circulars-024-06e60937",
+     "reason": null,
+     "url": "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=06e60937-cc5b-4ac6-8004-35a04c52b433"
+    }
+   ]
+  },
+  {
    "id": "uqn",
    "label": "جريدة أم القرى — أعداد النافذة (كل يوم جمعة)",
    "url": "https://portal.uqn.gov.sa/",
@@ -3168,7 +3207,7 @@
   {
    "id": "auth:tga",
    "label": "فحص يدوي — الهيئة العامة للنقل",
-   "url": "https://tga.gov.sa/",
+   "url": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
    "checked": "2026-12-21",
    "notes": "لا تعاميم داخل النافذة؛ تعميم فاتورة الرحلات المنسوب لهيئة تنظيم النقل البري أردني ومستبعد.",
    "counts": {
@@ -3191,7 +3230,7 @@
   {
    "id": "auth:mof",
    "label": "فحص يدوي — وزارة المالية",
-   "url": "https://mof.gov.sa/",
+   "url": "https://www.mof.gov.sa/ar/announcements-and-circulars",
    "checked": "2026-12-21",
    "notes": "لا تعاميم جديدة بعد آليات المادة (11) (18 ديسمبر) المُدرجة؛ لائحة المشتريات الحكومية (4 ديسمبر) لائحة مستبعدة.",
    "counts": {
@@ -3628,7 +3667,7 @@
   {
    "id": "auth:misa",
    "label": "فحص يدوي — وزارة الاستثمار",
-   "url": "https://misa.gov.sa/",
+   "url": "https://misa.gov.sa/circulars/",
    "checked": "2026-12-21",
    "notes": "لا تعاميم داخل النافذة.",
    "counts": {
@@ -4863,29 +4902,6 @@
      "disposition": "excluded",
      "ref": null,
      "reason": "فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.",
-     "url": null
-    }
-   ]
-  },
-  {
-   "id": "auth:socpa",
-   "label": "فحص يدوي — الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
-   "url": "https://socpa.org.sa/",
-   "checked": "2026-12-22",
-   "notes": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×14، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
-   "counts": {
-    "candidates": 1,
-    "archived": 0,
-    "excluded": 1,
-    "gaps": 0
-   },
-   "candidates": [
-    {
-     "title": "لا تعاميم داخل النافذة",
-     "date": "",
-     "disposition": "excluded",
-     "ref": null,
-     "reason": "فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×14، regulation×1، guide×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).",
      "url": null
     }
    ]

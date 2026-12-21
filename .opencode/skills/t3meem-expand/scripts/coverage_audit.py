@@ -48,6 +48,28 @@ NON_CIRCULAR = (
 )
 
 
+def h2g(h):
+    """Approximate Hijri (YYYY-MM-DD) -> Gregorian ISO date (Kuwaiti algorithm)."""
+    try:
+        y, m, d = map(int, h.split('-'))
+    except Exception:
+        return ''
+    jd = int((11 * y + 3) / 30) + 354 * y + 30 * m - int((m - 1) / 2) + d + 1948440 - 385
+    if jd > 2299160:
+        l_ = jd + 68569
+        n = (4 * l_) // 146097
+        l_ -= (146097 * n + 3) // 4
+        i = (4000 * (l_ + 1)) // 1461001
+        l_ = l_ - (1461 * i) // 4 + 31
+        j = (80 * l_) // 2447
+        day = l_ - (2447 * j) // 80
+        l_ = j // 11
+        month = j + 2 - 12 * l_
+        year = 100 * (n - 49) + i + l_
+        return f'{year:04d}-{month:02d}-{day:02d}'
+    return ''
+
+
 def bw_kind(x):
     txt = (x.get('title', '') + ' ' + x.get('notation', '')).lower()
     if any(k in txt for k in ('circular', 'telegram', 'تعميم')):
@@ -386,6 +408,37 @@ def main():
                        'حصد مباشر عبر harvest_mawani.py.')
         except Exception as e:
             print('[WARN] Mawani ledger check failed:', e)
+
+    # ---------- 5g) SOCPA direct table «تعاميم لمكاتب المحاسبة» ----------
+    if not a.no_network:
+        try:
+            h = fetch('https://socpa.org.sa/Socpa/LQ/2028.aspx')
+            cands = []
+            for r in re.findall(r'<tr[\s\S]*?</tr>', h):
+                t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' | ', r)))
+                cells = [c.strip() for c in t.split('|') if c.strip()]
+                hb = re.search(r'(14\d\d/\d{1,2}/\d{1,2})', t)
+                if not hb or 'تفاصيل' not in t:
+                    continue
+                title = cells[0]
+                iso = h2g(hb.group(1).replace('/', '-'))
+                if not iso or not (since <= iso <= until):
+                    continue
+                hm = re.search(r'href="([^"]+)"', r)
+                href = ('https://socpa.org.sa' + hm.group(1)) if hm and hm.group(1).startswith('/') else (hm.group(1) if hm else '')
+                aid = None
+                for it in items:
+                    blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
+                    if (href and (href in blob or href.split('guid=')[-1] in blob)) or item_matches(it, title):
+                        aid = it['id']; break
+                if aid:
+                    cands.append(cand(title[:150], iso, 'archived', ref=aid, url=href))
+                else:
+                    cands.append(cand(title[:150], iso, 'gap', url=href, reason=f'تعميم SOCPA ({hb.group(1)}هـ) غير مُدرج — نزّل الملف وأضفه'))
+            add_source('socpa', 'الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة', 'https://socpa.org.sa/Socpa/LQ/2028.aspx', today, cands,
+                       'حصد مباشر للجدول الرسمي مع تحويل التاريخ الهجري.')
+        except Exception as e:
+            print('[WARN] SOCPA ledger check failed:', e)
 
     # ---------- 6) Umm Al-Qura Fridays (registry) ----------
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []

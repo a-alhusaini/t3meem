@@ -1,0 +1,1671 @@
+{
+ "generated": "2026-12-22",
+ "count": 96,
+ "by_capability": {
+  "page-no-circ": 62,
+  "auto": 9,
+  "fetch-failed": 19,
+  "direct-html": 6
+ },
+ "authorities": [
+  {
+   "id": "cma",
+   "name": "هيئة السوق المالية",
+   "method": "auto",
+   "url": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+   "ok": true,
+   "size": 655739,
+   "title": "التعاميم | هيئة السوق المالية",
+   "kw_hits": 76,
+   "pdf_links": 128,
+   "candidates": [],
+   "feeds": [
+    "/Pages/SiteMap.aspx"
+   ],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "sama",
+   "name": "البنك المركزي السعودي",
+   "method": "auto",
+   "url": "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+   "ok": true,
+   "size": 434375,
+   "title": "تعاميم البنك المركزي | SAMA Rulebook",
+   "kw_hits": 106,
+   "pdf_links": 4,
+   "candidates": [
+    {
+     "text": "تعاميم البنك المركزي",
+     "href": "/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A"
+    },
+    {
+     "text": "تعميم بشأن تعليمات الفرز الفني للإصدار السادس من العملة الورقية السعودية",
+     "href": "/ar/node/10973"
+    },
+    {
+     "text": "تعميم بشأن تحديث الإطار الإشرافي على نظم المدفوعات ومشغليها",
+     "href": "/ar/node/10950"
+    },
+    {
+     "text": "تعميم بشأن دليل تقييم مخاطر الأعمال المرتبطة بغسل الأموال وتمويل الإرهاب وتمويل انتشار التسلح",
+     "href": "/ar/node/10911"
+    },
+    {
+     "text": "تعميم بشأن الالتزام بالمبادئ الرئيسية للحوكمة في المؤسسات المالية الخاضعة لإشراف البنك المركزي السعودي",
+     "href": "/ar/node/10910"
+    },
+    {
+     "text": "تعميم بشأن إطلاق نظام المقاصة الإلكترونية للشيكات (ECCS",
+     "href": "/ar/node/10907"
+    }
+   ],
+   "feeds": [
+    "https://www.sama.gov.sa/ar-sa/PortalServices/Pages/sitemap.aspx"
+   ],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "sfda",
+   "name": "الهيئة العامة للغذاء والدواء",
+   "method": "auto",
+   "url": "https://www.sfda.gov.sa/ar/circulars",
+   "ok": true,
+   "size": 77462,
+   "title": "القرارات و التعاميم | الهيئة العامة للغذاء والدواء",
+   "kw_hits": 6,
+   "pdf_links": 6,
+   "candidates": [
+    {
+     "text": "تعاميم السحب والاستدعاء",
+     "href": "/ar/drugs_circulars_withdrawal"
+    }
+   ],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "uqn",
+   "name": "جريدة أم القرى (الجريدة الرسمية)",
+   "method": "auto",
+   "url": "https://portal.uqn.gov.sa/",
+   "ok": true,
+   "size": 854133,
+   "title": "جريدة أم القرى | الجريدة الرسمية السعودية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/rss"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "auto"
+  },
+  {
+   "id": "arbiter",
+   "name": "فهرس آربيتر (مجمّع)",
+   "method": "aggregator",
+   "url": "https://law.arbiter.sa/circulars",
+   "ok": true,
+   "size": 56768,
+   "title": "التعاميم والقرارات — البوابة الميسرة للأنظمة",
+   "kw_hits": 52,
+   "pdf_links": 0,
+   "candidates": [
+    {
+     "text": "تعميم 4705",
+     "href": "/circulars?kind=%D8%AA%D8%B9%D9%85%D9%8A%D9%85"
+    },
+    {
+     "text": "تعميم المساهمين – شركة الكثيري القابضة",
+     "href": "/circular/cma-shareholder-circulars-001"
+    },
+    {
+     "text": "تعميم المساهمين - شركة رتال للتطوير العمراني",
+     "href": "/circular/cma-shareholder-circulars-002"
+    },
+    {
+     "text": "تعميم المساهمين - الشركة السعودية للطباعة والتغليف",
+     "href": "/circular/cma-shareholder-circulars-003"
+    },
+    {
+     "text": "تعميم المساهمين الشركة السعودية لإنتاج الأنابيب الفخارية",
+     "href": "/circular/cma-shareholder-circulars-004"
+    },
+    {
+     "text": "تعميم تقديم البيانات السنوية لعام 2025م رقم3",
+     "href": "/circular/socpa-circulars-024-06e60937"
+    }
+   ],
+   "feeds": [],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "zatca",
+   "name": "هيئة الزكاة والضريبة والجمارك",
+   "method": "manual",
+   "url": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+   "ok": true,
+   "size": 272198,
+   "title": "أخبار هيئة الزكاة والضريبة والجمارك",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "chambers",
+   "name": "الغرف التجارية (تعاميم منقولة)",
+   "method": "manual",
+   "url": "https://www.chamber.org.sa/chamber-service/isc/memos",
+   "ok": true,
+   "size": 88191,
+   "title": "التعاميم | غرفة الشرقية",
+   "kw_hits": 5,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/feedback/"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "ia",
+   "name": "هيئة التأمين",
+   "method": "manual",
+   "url": "https://www.ia.gov.sa/Regulations",
+   "ok": true,
+   "size": 160371,
+   "title": "قواعد و تعليمات هيئة التأمين | اللوائح",
+   "kw_hits": 2,
+   "pdf_links": 18,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [],
+   "capability": "direct-html"
+  },
+  {
+   "id": "chi",
+   "name": "مجلس الضمان الصحي",
+   "method": "manual",
+   "url": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "mc",
+   "name": "وزارة التجارة",
+   "method": "manual",
+   "url": "https://mc.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "hrsd",
+   "name": "وزارة الموارد البشرية والتنمية الاجتماعية",
+   "method": "manual",
+   "url": "https://www.hrsd.gov.sa/media-center/news",
+   "ok": true,
+   "size": 389330,
+   "title": "أخبار وزارة الموارد البشرية والتنمية الاجتماعية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ministry/e-participation/feedback",
+    "/rss.xml"
+   ],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "momah",
+   "name": "وزارة البلديات والإسكان",
+   "method": "manual",
+   "url": "https://momah.gov.sa/",
+   "ok": true,
+   "size": 140328,
+   "title": "وزارة البلديات والإسكان",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "moh",
+   "name": "وزارة الصحة",
+   "method": "manual",
+   "url": "https://www.moh.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "moe",
+   "name": "وزارة التعليم",
+   "method": "manual",
+   "url": "https://moe.gov.sa/",
+   "ok": true,
+   "size": 484603,
+   "title": "وزارة التعليم",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mot",
+   "name": "وزارة النقل والخدمات اللوجستية",
+   "method": "manual",
+   "url": "https://mot.gov.sa/",
+   "ok": true,
+   "size": 286954,
+   "title": "الموقع الرسمي لوزارة النقل والخدمات اللوجستية - وزارة النقل والخدمات اللوجستية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "tga",
+   "name": "الهيئة العامة للنقل",
+   "method": "manual",
+   "url": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
+   "ok": true,
+   "size": 189958,
+   "title": "",
+   "kw_hits": 7,
+   "pdf_links": 0,
+   "candidates": [
+    {
+     "text": "تعاميم النقل البحري",
+     "href": "/ar/activities-services/maritime-circulars"
+    },
+    {
+     "text": "تعاميم النقل البحري",
+     "href": "/ar/activities-services/maritime-circulars"
+    }
+   ],
+   "feeds": [],
+   "hints": [],
+   "capability": "direct-html"
+  },
+  {
+   "id": "mof",
+   "name": "وزارة المالية",
+   "method": "manual",
+   "url": "https://www.mof.gov.sa/ar/announcements-and-circulars",
+   "ok": true,
+   "size": 442363,
+   "title": "الإعلانات والتعاميم",
+   "kw_hits": 4,
+   "pdf_links": 0,
+   "candidates": [
+    {
+     "text": "الإعلانات والتعاميم",
+     "href": "https://www.mof.gov.sa/ar/announcements-and-circulars"
+    }
+   ],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "direct-html"
+  },
+  {
+   "id": "muhu",
+   "name": "وزارة الحج والعمرة",
+   "method": "manual",
+   "url": "https://haj.gov.sa/",
+   "ok": true,
+   "size": 5265,
+   "title": "Just a moment...",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "saso",
+   "name": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+   "method": "manual",
+   "url": "https://www.saso.gov.sa/",
+   "ok": true,
+   "size": 59474,
+   "title": "الصفحة الرئيسية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "maintenance.html?page=sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rega",
+   "name": "الهيئة العامة للعقار",
+   "method": "manual",
+   "url": "https://rega.gov.sa/",
+   "ok": true,
+   "size": 335312,
+   "title": "",
+   "kw_hits": 2,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "https://www.linkedin.com/company/18540975/admin/feed/posts/"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gosi",
+   "name": "المؤسسة العامة للتأمينات الاجتماعية",
+   "method": "manual",
+   "url": "https://www.gosi.gov.sa/",
+   "ok": true,
+   "size": 12776,
+   "title": "المؤسسة العامة للتأمينات الاجتماعية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gaca",
+   "name": "الهيئة العامة للطيران المدني",
+   "method": "manual",
+   "url": "https://gaca.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "cst",
+   "name": "هيئة الاتصالات والفضاء والتقنية",
+   "method": "manual",
+   "url": "https://www.cst.gov.sa/regulations-and-licenses",
+   "ok": true,
+   "size": 159957,
+   "title": "التنظيمات والتراخيص | هيئة الاتصالات والفضاء والتقنية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/about/sitemap"
+   ],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "scfhs",
+   "name": "الهيئة السعودية للتخصصات الصحية",
+   "method": "manual",
+   "url": "https://scfhs.org.sa/",
+   "ok": true,
+   "size": 109183,
+   "title": "الرئيسية | SCFHS",
+   "kw_hits": 0,
+   "pdf_links": 1,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gac",
+   "name": "الهيئة العامة للمنافسة",
+   "method": "manual",
+   "url": "https://gac.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "nca",
+   "name": "الهيئة الوطنية للأمن السيبراني",
+   "method": "manual",
+   "url": "https://nca.gov.sa/",
+   "ok": true,
+   "size": 624249,
+   "title": "الهيئة الوطنية للأمن السيبراني | NCA",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sdaia",
+   "name": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+   "method": "manual",
+   "url": "https://sdaia.gov.sa/",
+   "ok": true,
+   "size": 10717,
+   "title": "سدايا | الهيئة السعودية للبيانات والذكاء الاصطناعي",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "saip",
+   "name": "الهيئة السعودية للملكية الفكرية",
+   "method": "manual",
+   "url": "https://saip.gov.sa/",
+   "ok": true,
+   "size": 223155,
+   "title": "الهيئة السعودية للملكية الفكرية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "https://www.linkedin.com/login/?session_redirect=https%3A%2F%2Fwww.linkedin.com%2Fcompany%2Fsaipksa%2Fposts%2F%3FfeedView%3Dall",
+    "/ar/sitemap"
+   ],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "edaa",
+   "name": "مركز إيداع الأوراق المالية وتداول السعودية",
+   "method": "manual",
+   "url": "https://www.saudiexchange.sa/",
+   "ok": true,
+   "size": 374,
+   "title": "Access Denied",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gae",
+   "name": "الهيئة العامة للترفيه",
+   "method": "manual",
+   "url": "https://gea.gov.sa/",
+   "ok": true,
+   "size": 1285,
+   "title": "تعذر الوصول إلى الصفحة | Access Unavailable",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "moc",
+   "name": "وزارة الثقافة",
+   "method": "manual",
+   "url": "https://www.moc.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "spga",
+   "name": "الهيئة العامة لعقارات الدولة",
+   "method": "manual",
+   "url": "https://spga.gov.sa/",
+   "ok": true,
+   "size": 5150,
+   "title": "الهيئة العامة لعقارات الدولة | SPGA - الموقع الرسمي لعقارات الدولة في السعودية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "monshaat",
+   "name": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+   "method": "manual",
+   "url": "https://monshaat.gov.sa/",
+   "ok": true,
+   "size": 156686,
+   "title": "الهيئة العامة للمنشآت الصغيرة والمتوسطة | منشآت",
+   "kw_hits": 0,
+   "pdf_links": 2,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap-new"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mewa",
+   "name": "وزارة البيئة والمياه والزراعة",
+   "method": "manual",
+   "url": "https://www.mewa.gov.sa/ar/",
+   "ok": true,
+   "size": 230819,
+   "title": "وزارة البيئة والمياه والزراعة | MEWA",
+   "kw_hits": 0,
+   "pdf_links": 2,
+   "candidates": [],
+   "feeds": [
+    "/ar/Pages/SiteMap.aspx",
+    "/_layouts/15/MewaPortal/mewa-branding/images/svg-header.svg#SiteMap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mim",
+   "name": "وزارة الصناعة والثروة المعدنية",
+   "method": "manual",
+   "url": "https://mim.gov.sa/",
+   "ok": true,
+   "size": 344754,
+   "title": "موقع وزارة الصناعة والثروة المعدنية | المملكة العربية السعودية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "misa",
+   "name": "وزارة الاستثمار",
+   "method": "manual",
+   "url": "https://misa.gov.sa/circulars/",
+   "ok": true,
+   "size": 158578,
+   "title": "التعاميم- MISA",
+   "kw_hits": 6,
+   "pdf_links": 8,
+   "candidates": [],
+   "feeds": [
+    "https://misa.gov.sa/ar/feed/"
+   ],
+   "hints": [],
+   "capability": "direct-html",
+   "valid_feeds": [
+    "https://misa.gov.sa/ar/feed/"
+   ]
+  },
+  {
+   "id": "wera",
+   "name": "هيئة تنظيم المياه والكهرباء",
+   "method": "manual",
+   "url": "https://www.wera.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "weqaya",
+   "name": "هيئة الصحة العامة (وقاية)",
+   "method": "manual",
+   "url": "https://www.weqaya.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "gamr",
+   "name": "الهيئة العامة لتنظيم الإعلام",
+   "method": "manual",
+   "url": "https://www.gamr.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "srca",
+   "name": "هيئة الهلال الأحمر السعودي",
+   "method": "manual",
+   "url": "https://www.srca.org.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "awqaf",
+   "name": "الهيئة العامة للأوقاف",
+   "method": "manual",
+   "url": "https://www.awqaf.gov.sa/",
+   "ok": true,
+   "size": 103766,
+   "title": "الهيئة العامة للأوقاف | الصفحة الرئيسية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "lcgpa",
+   "name": "هيئة المحتوى المحلي والمشتريات الحكومية",
+   "method": "manual",
+   "url": "https://lcgpa.gov.sa/",
+   "ok": true,
+   "size": 15046,
+   "title": "Local Content & Government Procurement Authority | LCGPA",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "taqeem",
+   "name": "الهيئة السعودية للمقيمين المعتمدين",
+   "method": "manual",
+   "url": "https://taqeem.gov.sa/",
+   "ok": true,
+   "size": 140441,
+   "title": "الصفحة الرئيسية | Taqeem",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gastat",
+   "name": "الهيئة العامة للإحصاء",
+   "method": "manual",
+   "url": "https://www.stats.gov.sa/",
+   "ok": true,
+   "size": 6177,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "dga",
+   "name": "هيئة الحكومة الرقمية",
+   "method": "manual",
+   "url": "https://dga.gov.sa/",
+   "ok": true,
+   "size": 78244,
+   "title": "هيئة الحكومة الرقمية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/e-participation/UX-feedback",
+    "/ar/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "nazaha",
+   "name": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
+   "method": "manual",
+   "url": "https://www.nazaha.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "bog",
+   "name": "ديوان المظالم",
+   "method": "manual",
+   "url": "https://www.bog.gov.sa/",
+   "ok": true,
+   "size": 330773,
+   "title": "بوابة ديوان المظالم",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/e-participation/Pages/feedback.aspx",
+    "/Pages/SiteMap.aspx"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "pp",
+   "name": "النيابة العامة",
+   "method": "manual",
+   "url": "https://www.pp.gov.sa/",
+   "ok": true,
+   "size": 42852,
+   "title": "| النيابة العامة",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sba",
+   "name": "الهيئة السعودية للمحامين",
+   "method": "manual",
+   "url": "https://sba.gov.sa/",
+   "ok": true,
+   "size": 6717,
+   "title": "الهيئة السعودية للمحامين",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "hrc",
+   "name": "هيئة حقوق الإنسان",
+   "method": "manual",
+   "url": "https://hrc.gov.sa/",
+   "ok": true,
+   "size": 206612,
+   "title": "هيئة حقوق الإنسان",
+   "kw_hits": 0,
+   "pdf_links": 3,
+   "candidates": [],
+   "feeds": [
+    "https://hrc.gov.sa/website/eparticipation/feedback",
+    "https://hrc.gov.sa/website/ar/rss"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "modon",
+   "name": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+   "method": "manual",
+   "url": "https://www.modon.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "ssa",
+   "name": "الهيئة السعودية للفضاء",
+   "method": "manual",
+   "url": "https://ssa.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "sago",
+   "name": "الهيئة العامة للأمن الغذائي",
+   "method": "manual",
+   "url": "https://www.sago.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "mwan",
+   "name": "المركز الوطني لإدارة النفايات (موان)",
+   "method": "manual",
+   "url": "https://mwan.gov.sa/",
+   "ok": true,
+   "size": 121596,
+   "title": "الرئيسية | المركز الوطني لإدارة النفايات",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mos",
+   "name": "وزارة الرياضة",
+   "method": "manual",
+   "url": "https://mos.gov.sa/",
+   "ok": true,
+   "size": 139824,
+   "title": "الموقع الرسمي لوزارة الرياضة السعودية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "moi",
+   "name": "وزارة الداخلية",
+   "method": "manual",
+   "url": "https://www.moi.gov.sa/",
+   "ok": true,
+   "size": 181224,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mofa",
+   "name": "وزارة الخارجية",
+   "method": "manual",
+   "url": "https://www.mofa.gov.sa/",
+   "ok": true,
+   "size": 186512,
+   "title": "الموقع الرسمي لوزارة الخارجية | المملكة العربية السعودية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "footer.siteMapUrl"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "scega",
+   "name": "الهيئة العامة للمعارض والمؤتمرات",
+   "method": "manual",
+   "url": "https://scega.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "bawadir",
+   "name": "مجمّع بوادر (78 جهة — مقارنة)",
+   "method": "aggregator",
+   "url": "https://bawadir.io/en/regulators",
+   "ok": true,
+   "size": 53376,
+   "title": "Regulators — Bawadir",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "auto"
+  },
+  {
+   "id": "mt",
+   "name": "وزارة السياحة",
+   "method": "auto",
+   "url": "https://mt.gov.sa/ar/guidelines-and-regulations",
+   "ok": true,
+   "size": 270296,
+   "title": "MT :: Attention",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "mawani",
+   "name": "الهيئة العامة للموانئ",
+   "method": "auto",
+   "url": "https://mawani.gov.sa/regulations/circulars",
+   "ok": true,
+   "size": 9789,
+   "title": "Mawani | Saudi Ports Authority",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "balady",
+   "name": "منصة بلدي (BALADY)",
+   "method": "manual",
+   "url": "https://balady.gov.sa/ar",
+   "ok": true,
+   "size": 253552,
+   "title": "الرئيسية | منصة بلدي",
+   "kw_hits": 0,
+   "pdf_links": 2,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap",
+    "/en/rss.xml"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "bkc",
+   "name": "لجنة الإفلاس (BKC)",
+   "method": "manual",
+   "url": "https://bankruptcy.gov.sa/ar/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "boe",
+   "name": "هيئة الخبراء بمجلس الوزراء (BOE)",
+   "method": "manual",
+   "url": "https://www.boe.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "dgda",
+   "name": "هيئة تطوير بوابة الدرعية (DGDA)",
+   "method": "manual",
+   "url": "https://www.dgda.gov.sa/ar/",
+   "ok": true,
+   "size": 301376,
+   "title": "Diriyah Gate Development Authority | الصفحة الرئيسية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "ecza",
+   "name": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+   "method": "manual",
+   "url": "https://www.ecza.gov.sa/ar/",
+   "ok": true,
+   "size": 173214,
+   "title": "هيئة المدن والمناطق الاقتصادية الخاصة",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap-page"
+   ],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "expro",
+   "name": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+   "method": "manual",
+   "url": "https://expro.gov.sa/",
+   "ok": true,
+   "size": 235168,
+   "title": "هيئة كفاءة الإنفاق - الرئيسية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gaft",
+   "name": "الهيئة العامة للتجارة الخارجية (GAFT)",
+   "method": "manual",
+   "url": "https://gaft.gov.sa/",
+   "ok": true,
+   "size": 172939,
+   "title": "الرئيسية / الهيئة العامة للتجارة الخارجية",
+   "kw_hits": 1,
+   "pdf_links": 9,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "direct-html"
+  },
+  {
+   "id": "gami",
+   "name": "الهيئة العامة للصناعات العسكرية (GAMI)",
+   "method": "manual",
+   "url": "https://www.gami.gov.sa/ar/",
+   "ok": true,
+   "size": 190808,
+   "title": "الهيئة العامة للصناعات العسكرية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gca",
+   "name": "الديوان العام للمحاسبة (GCA)",
+   "method": "manual",
+   "url": "https://gca.gov.sa/",
+   "ok": true,
+   "size": 49417,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gdcd",
+   "name": "المديرية العامة للدفاع المدني (GDCD)",
+   "method": "manual",
+   "url": "https://998.gov.sa/",
+   "ok": true,
+   "size": 121010,
+   "title": "الرئيسية - الدفاع المدني السعودي",
+   "kw_hits": 0,
+   "pdf_links": 8,
+   "candidates": [],
+   "feeds": [
+    "/ar/Page/SiteMap"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "geosa",
+   "name": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+   "method": "manual",
+   "url": "https://geosa.gov.sa/ar",
+   "ok": true,
+   "size": 250205,
+   "title": "عن الهيئة العامة للمساحة والمعلومات الجيومكانية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/Pages/SiteMap.aspx"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "gso",
+   "name": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+   "method": "manual",
+   "url": "https://www.gso.org.sa/ar/",
+   "ok": true,
+   "size": 166688,
+   "title": "الرئيسية - هيئة التقييس لدول مجلس التعاون لدول الخليج العربية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "https://www.gso.org.sa/ar/contact-gso/sitemap/",
+    "/ar/contact-gso/sitemap/"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "hasi",
+   "name": "الهيئة العليا للأمن الصناعي (HASI)",
+   "method": "manual",
+   "url": "https://sais.gov.sa/",
+   "ok": true,
+   "size": 140979,
+   "title": "الهيئة العليا للأمن الصناعي",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "./sitemap-ar.html"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "infath",
+   "name": "مركز الإسناد والتصفية (إنفاذ) (INFATH)",
+   "method": "manual",
+   "url": "https://infath.gov.sa/ar/",
+   "ok": true,
+   "size": 236372,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "kacst",
+   "name": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+   "method": "manual",
+   "url": "https://kacst.gov.sa/",
+   "ok": true,
+   "size": 1558,
+   "title": "كاكست",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mcit",
+   "name": "وزارة الاتصالات وتقنية المعلومات (MCIT)",
+   "method": "manual",
+   "url": "https://www.mcit.gov.sa/ar",
+   "ok": true,
+   "size": 43835,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "mda",
+   "name": "هيئة تطوير منطقة المدينة المنورة (MDA)",
+   "method": "manual",
+   "url": "https://mda.gov.sa/",
+   "ok": true,
+   "size": 62484,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 1,
+   "candidates": [],
+   "feeds": [
+    "/ar/home/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "moj",
+   "name": "وزارة العدل (MOJ)",
+   "method": "manual",
+   "url": "https://www.moj.gov.sa/ar/",
+   "ok": true,
+   "size": 185305,
+   "title": "المملكة العربية السعودية | وزارة العدل",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "ncosh",
+   "name": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+   "method": "manual",
+   "url": "https://ncosh.gov.sa/ar",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "nhic",
+   "name": "المركز الوطني للتأمين الصحي (NHIC)",
+   "method": "manual",
+   "url": "https://www.cnhi.gov.sa/ar/",
+   "ok": true,
+   "size": 408664,
+   "title": "مركز التأمين الصحي الوطني",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "nrrc",
+   "name": "هيئة الرقابة النووية والإشعاعية (NRRC)",
+   "method": "manual",
+   "url": "https://nrrc.gov.sa/",
+   "ok": true,
+   "size": 269862,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 4,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rcjy",
+   "name": "الهيئة الملكية للجبيل وينبع (RCJY)",
+   "method": "manual",
+   "url": "https://www.rcjy.gov.sa/ar/",
+   "ok": true,
+   "size": 217566,
+   "title": "الرئيسية - الهيئة الملكية للجبيل وينبع - الهيئة الملكية للجبيل و ينبع",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rcmc",
+   "name": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+   "method": "manual",
+   "url": "https://www.rcmc.gov.sa/",
+   "ok": true,
+   "size": 95630,
+   "title": "الصفحة الرئيسية",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/pages/sitemap"
+   ],
+   "hints": [
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rcrc",
+   "name": "الهيئة الملكية لمدينة الرياض (RCRC)",
+   "method": "manual",
+   "url": "https://www.rcrc.gov.sa/",
+   "ok": true,
+   "size": 268793,
+   "title": "الهيئة الملكية لمدينة الرياض | الموقع الرسمي",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "https://www.rcrc.gov.sa/feed/",
+    "https://www.rcrc.gov.sa/comments/feed/",
+    "https://www.rcrc.gov.sa/sitemap/"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rcu",
+   "name": "الهيئة الملكية لمحافظة العلا (RCU)",
+   "method": "manual",
+   "url": "https://www.rcu.gov.sa/",
+   "ok": true,
+   "size": 349158,
+   "title": "الهيئة الملكية لمحافظة العلا | RCU",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/sitemap"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "rdia",
+   "name": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+   "method": "manual",
+   "url": "https://rdia.gov.sa/",
+   "ok": true,
+   "size": 101280,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 1,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "saac",
+   "name": "المركز السعودي للاعتماد (SAAC)",
+   "method": "manual",
+   "url": "https://www.saac.gov.sa/ar",
+   "ok": true,
+   "size": 147900,
+   "title": "المركز السعودي للاعتماد المملكة العربية السعودية - saac.gov.sa",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sce",
+   "name": "الهيئة السعودية للمهندسين (SCE)",
+   "method": "manual",
+   "url": "https://www.saudieng.sa/Arabic/",
+   "ok": true,
+   "size": 255580,
+   "title": "الهيئة السعودية للمهندسين",
+   "kw_hits": 0,
+   "pdf_links": 3,
+   "candidates": [],
+   "feeds": [
+    "/Arabic/Inquiry/Pages/MembersSearch.aspx",
+    "/English/Inquiry/Pages/MembersSearch.aspx",
+    "/Arabic/HelpandSupport/SiteInfo/Pages/SiteMap.aspx"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sera",
+   "name": "الهيئة السعودية لتنظيم الكهرباء (SERA)",
+   "method": "manual",
+   "url": "https://www.sera.gov.sa/",
+   "ok": true,
+   "size": 256948,
+   "title": "الصفحة الرئيسية | الهيئة السعودية لتنظيم الكهرباء",
+   "kw_hits": 0,
+   "pdf_links": 10,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sgs",
+   "name": "هيئة المساحة الجيولوجية السعودية (SGS)",
+   "method": "manual",
+   "url": "https://sgs.gov.sa/",
+   "ok": true,
+   "size": 172720,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "sjc",
+   "name": "المجلس الأعلى للقضاء (SJC)",
+   "method": "manual",
+   "url": "https://www.scj.gov.sa/",
+   "ok": true,
+   "size": 103726,
+   "title": "الرئيسية - المجلس الأعلى للقضاء",
+   "kw_hits": 4,
+   "pdf_links": 1,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "direct-html"
+  },
+  {
+   "id": "socpa",
+   "name": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
+   "method": "auto",
+   "url": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+   "ok": true,
+   "size": 85642,
+   "title": "تعاميم لمكاتب المحاسبة - الهيئة السعودية للمراجعين والمحاسبين",
+   "kw_hits": 12,
+   "pdf_links": 0,
+   "candidates": [
+    {
+     "text": "تعاميم لمكاتب المحاسبة",
+     "href": "/Socpa/LQ/2028.aspx"
+    }
+   ],
+   "feeds": [
+    "/Socpa/SiteMap.aspx"
+   ],
+   "hints": [],
+   "capability": "auto"
+  },
+  {
+   "id": "srsa",
+   "name": "الهيئة السعودية للبحر الأحمر (SRSA)",
+   "method": "manual",
+   "url": "https://redsea.gov.sa/",
+   "ok": false,
+   "size": 0,
+   "title": "",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [],
+   "hints": [],
+   "capability": "fetch-failed"
+  },
+  {
+   "id": "swa",
+   "name": "الهيئة السعودية للمياه (SWA)",
+   "method": "manual",
+   "url": "https://www.swa.gov.sa/ar/",
+   "ok": true,
+   "size": 173372,
+   "title": "الهيئة السعودية للمياه",
+   "kw_hits": 0,
+   "pdf_links": 1,
+   "candidates": [],
+   "feeds": [],
+   "hints": [
+    "js-app",
+    "api-hint"
+   ],
+   "capability": "page-no-circ"
+  },
+  {
+   "id": "tvtc",
+   "name": "المؤسسة العامة للتدريب التقني والمهني (TVTC)",
+   "method": "manual",
+   "url": "https://tvtc.gov.sa/ar",
+   "ok": true,
+   "size": 33595,
+   "title": "المؤسسة العامة للتدريب التقني والمهني",
+   "kw_hits": 0,
+   "pdf_links": 0,
+   "candidates": [],
+   "feeds": [
+    "/ar/ContactUS/Pages/SiteMap.aspx"
+   ],
+   "hints": [],
+   "capability": "page-no-circ"
+  }
+ ]
+}

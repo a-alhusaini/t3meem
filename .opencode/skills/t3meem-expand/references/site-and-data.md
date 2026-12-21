@@ -92,6 +92,7 @@ re-creates groups, and writes the public JSON export.
 | `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
 | `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
 | `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
+| `probe_authorities.py` | probes all registry listing URLs for harvesting capability (keywords/PDF/candidates/RSS) → `_data/authority_probe.json` + `docs/SOURCE_HEALTH.md`; `--update-feeds` auto-adds valid RSS |
 | `auto_ingest.py` | auto-download + add gaps found by direct harvesters (--source mt|mawani|ia), then rebuild |
 | `harvest_feeds.py` | direct RSS/Atom feed harvester (_data/feeds.json) → circular-like items in range; called by monitor.py |
 | `harvest_mt.py` | direct Tourism page harvester (full browser headers; li.doc list → title/date/url; matches archive) |

@@ -1,3 +1,38 @@
 [
- {"id": "hrsd_news", "authority": "hrsd", "url": "https://www.hrsd.gov.sa/ar/rss.xml", "note": "خلاصة RSS الرسمية لأخبار وزارة الموارد البشرية والتنمية الاجتماعية (50 أحدث خبرًا)"}
+ {
+  "id": "hrsd_news",
+  "authority": "hrsd",
+  "url": "https://www.hrsd.gov.sa/ar/rss.xml",
+  "note": "خلاصة RSS الرسمية لأخبار وزارة الموارد البشرية والتنمية الاجتماعية (50 أحدث خبرًا)"
+ },
+ {
+  "id": "zatca_rss",
+  "authority": "zatca",
+  "url": "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx",
+  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx"
+ },
+ {
+  "id": "misa_rss",
+  "authority": "misa",
+  "url": "https://misa.gov.sa/feed/",
+  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://misa.gov.sa/"
+ },
+ {
+  "id": "hrc_rss",
+  "authority": "hrc",
+  "url": "https://hrc.gov.sa/website/ar/rss",
+  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://hrc.gov.sa/"
+ },
+ {
+  "id": "rcrc_rss",
+  "authority": "rcrc",
+  "url": "https://www.rcrc.gov.sa/feed/",
+  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://www.rcrc.gov.sa/"
+ },
+ {
+  "id": "misa_rss",
+  "authority": "misa",
+  "url": "https://misa.gov.sa/ar/feed/",
+  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://misa.gov.sa/circulars/"
+ }
 ]

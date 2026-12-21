@@ -1,5 +1,21 @@
 [
  {
+  "id": "socpa-ifrs-sme-third-edition",
+  "kind": "تعميم",
+  "entity": "الهيئة السعودية للمراجعين والمحاسبين",
+  "issuer": null,
+  "num": null,
+  "hijri": "1448-07-11",
+  "title": "الإحاطة بقرب سريان تطبيق النسخة المحدثة (الثالثة) من المعيار الدولي للتقرير المالي للمنشآت الصغيرة والمتوسطة",
+  "greg": "2026-12-21",
+  "pdf": "/assets/pdf/socpa-ifrs-sme-third-edition.pdf",
+  "html": null,
+  "img": null,
+  "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-07-11هـ.",
+  "window": "آخر أسبوعين"
+ },
+ {
   "id": "cma-mdna-disclosure",
   "kind": "تعميم",
   "entity": "هيئة السوق المالية",
@@ -125,6 +141,22 @@
   "img": null,
   "source": "https://portal.uqn.gov.sa/digital?date=2026-12-04",
   "note": "أداة أعلى من التعميم الإداري (أمر ملكي) وردت بعنوان «أمر ملكي تعميمي»؛ منشور في صفحة 8 من عدد أم القرى 5199 (4 ديسمبر 2026).",
+  "window": "آخر 3 أشهر"
+ },
+ {
+  "id": "socpa-residency-fees-accounting",
+  "kind": "تعميم",
+  "entity": "الهيئة السعودية للمراجعين والمحاسبين",
+  "issuer": null,
+  "num": null,
+  "hijri": "1448-06-20",
+  "title": "توضيح بشأن المحاسبة عن رسوم الإقامة ورخص العمل والمقابل المالي",
+  "greg": "2026-11-30",
+  "pdf": "/assets/pdf/socpa-residency-fees-accounting.pdf",
+  "html": null,
+  "img": null,
+  "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-06-20هـ.",
   "window": "آخر 3 أشهر"
  },
  {
