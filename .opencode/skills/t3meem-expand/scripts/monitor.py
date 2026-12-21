@@ -14,7 +14,7 @@ SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, IA direct circular
 Umm Al-Qura Fridays, and the undated rufof title indexes (baseline diff via watch_state.json; run `watch_indexes.py --update-baseline` after handling).
 NOT watched automatically: ZATCA, chambers, web search — run those per SWEEP.md.
 """
-import argparse, datetime, json, os, re, sys, html
+import argparse, datetime, json, os, re, subprocess, sys, html
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
