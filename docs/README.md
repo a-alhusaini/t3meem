@@ -1,0 +1,12 @@
+# أدلة الاستخدام — t3meem
+
+هذه الأدلة موجّهة للبشر (وللوكيل عند تنفيذ مهام التوسعة). المهارة البرمجية للمشروع موجودة في
+`.opencode/skills/t3meem-expand/` وتحتوي السكربتات والمراجع التفصيلية.
+
+| الدليل | متى تستخدمه |
+|---|---|
+| [how-to-expand.md](how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة أو تحديثه شهريًا |
+| [how-to-add-one-circular.md](how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند موجود |
+| [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، البحث، الوضع الليلي، تصدير JSON |
+| [sources.md](sources.md) | خريطة المصادر الرسمية وأين تجد التعاميم |
+| `../.opencode/skills/t3meem-expand/references/sources-playbook.md` | التفاصيل التقنية الكاملة للمصادر (روابط، نقاط نهاية، مزالق) |

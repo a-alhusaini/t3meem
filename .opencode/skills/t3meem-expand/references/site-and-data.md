@@ -1,0 +1,96 @@
+# Site & data reference — t3meem
+
+## Files
+
+```
+t3meem/
+  _config.yml                  Jekyll config (Arabic RTL, no plugins)
+  index.html                   single-page index: cards, search, filters, dark mode, JSON link
+  _data/window.json            since / until / recent_start / labels / collected
+  _data/arbiter_items.json     harvested arbiter تعميم items (in window)  ← managed by scripts
+  _data/manual_items.json      everything else (gazette, CMA, SFDA, SAMA, ZATCA, chambers, …) ← edit by hand
+  _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
+  _data/groups.json            same items grouped by month (with `key`: YYYY-MM)
+  _data/meta.json              window label, count, collected date
+  assets/pdf/                  official PDFs (incl. full Umm Al-Qura issues for gazette items)
+  assets/html/                 saved source pages (arbiter detail pages, agency pages)
+  assets/img/                  image originals (e.g. ministry of tourism webp)
+  assets/data/circulars.json   public JSON export (same as _data/circulars.json)
+  _site/                       Jekyll build output (served by `jekyll serve`)
+  docs/                        human how-to guides
+  .opencode/skills/t3meem-expand/   this project skill (scripts + references)
+```
+
+## Item schema (`_data/*_items.json`, `_data/circulars.json`)
+
+```json
+{
+  "id": "cma-2613524",                 // kebab-case, stable, also the card anchor id: #item-cma-2613524
+  "kind": "تعميم",                      // تعميم | برقية تعميمية | أمر ملكي تعميمي | آليات تنفيذية (قرار وزاري) | إعلان …
+  "entity": "هيئة السوق المالية",       // issuing body shown as a chip and used by the entity filter
+  "issuer": null,                       // optional signatory
+  "num": "2613524",                     // optional instrument/circular number
+  "title": "…",
+  "hijri": "1448-05-18",                // optional
+  "greg": "2026-10-29",                 // REQUIRED: publication date (YYYY-MM-DD) — the window filter uses this
+  "pdf": "/assets/pdf/cma-2613524.pdf", // optional local original
+  "html": "/assets/html/…​.html",        // optional saved source page
+  "source": "https://cma.gov.sa/…",     // official URL (opens in new tab)
+  "note": "…",                          // optional context (issue number, page, decision number)
+  "window": "آخر 3 أشهر"                // computed by rebuild.py: "آخر أسبوعين" if greg >= recent_start
+}
+```
+
+`rebuild.py` drops items outside `[since, until]`, nulls file paths that do not exist on disk,
+dedupes ids (arbiter file wins order, first occurrence kept), computes `window`, sorts newest first,
+re-creates groups, and writes the public JSON export.
+
+## Adding one manual circular (recipe)
+
+1. Save the original under `assets/pdf/<id>.pdf` (or `assets/html/<id>.html` snapshot) — keep the real file
+   from the agency; never link only to a live URL.
+2. Append a record to `_data/manual_items.json` (copy an existing one). Use `greg` = publication date.
+3. Run:
+   ```sh
+   python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
+   jekyll build -d _site
+   python3 .opencode/skills/t3meem-expand/scripts/verify.py
+   ```
+4. Restart the running server (`jekyll serve` runs with `--no-watch`).
+
+## Site features (`index.html`)
+
+- **Dark mode**: inline head script sets `data-theme` from `localStorage['t3meem-theme']`, falling back to
+  `prefers-color-scheme: dark`; the header button toggles and persists. CSS variables are under `:root` and
+  `[data-theme="dark"]` — add new colours there, not inline.
+- **Search**: `#q` filters cards client-side on `data-q` (title, entity, num, kind, dates, note, issuer, source)
+  after normalising Arabic (tashkeel/tatweel removed; أإآ→ا; ى→ي; ة→ه; ؤ→و; ئ→ي). 120 ms debounce.
+- **Entity filter**: `#entity` options are built from cards, sorted by frequency, with counts.
+- **Recent filter**: `#recent` checkbox keeps only cards whose `data-window` is `آخر أسبوعين`.
+- **Counts**: month heading chips and `#count` update live; an empty-state message appears when nothing matches.
+- **Permalinks**: every card is `<div class="item" id="item-<id>">` and has a 🔗 link to its anchor; `:target` highlights it.
+- **Links**: all external/asset links use `target="_blank" rel="noopener"`. Keep this invariant.
+- **JSON export link** in the footer: `/assets/data/circulars.json`.
+
+## Running
+
+```sh
+cd t3meem
+jekyll serve -H 0.0.0.0 -P 4000 --no-watch     # or: jekyll build -d _site
+```
+`--no-watch` means edits need `jekyll build` + restart. To restart:
+`pkill -f "[j]ekyll serve"; jekyll serve -H 0.0.0.0 -P 4000 --no-watch &`
+
+## Checks (`verify.py`)
+
+- every item inside `[since, until]`, unique ids;
+- every item has at least one existing local original;
+- `assets/data/circulars.json` equals `_data/circulars.json`;
+- `_site/index.html` renders the same card count and every `/assets/…` link resolves;
+- warns about unreferenced files in `assets/`.
+
+## Python tooling notes
+
+- No system pip: use `uv run --with pypdfium2 --with pillow python …` for PDF rendering,
+  `uv run --with pypdf …` for page counts/page text heuristics. Nothing needs installing into the repo.
+- Harvest cache defaults to `/tmp/t3meem-harvest` (not committed).

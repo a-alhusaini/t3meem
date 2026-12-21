@@ -1,0 +1,12 @@
+title: "تعاميم المملكة العربية السعودية"
+description: "أرشيف التعاميم والتعليمات والتوجيهات وسندات تنفيذ الأنظمة — ما يغيّر تطبيق الأنظمة وليس نظامًا في ذاته — من مصادر رسمية سعودية"
+lang: ar
+dir: rtl
+encoding: utf-8
+baseurl: ""
+url: ""
+collections: []
+plugins: []
+exclude:
+  - README.md
+  - build_site.py

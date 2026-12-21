@@ -1,0 +1,188 @@
+---
+layout: null
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<script>
+(function(){try{var t=localStorage.getItem('t3meem-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+:root{
+  --ink:#1c2333;--muted:#5a6270;--faint:#7a8290;
+  --bg:#faf9f6;--card:#ffffff;--line:#e3e0d8;--chip:#f1efe8;
+  --gold:#a97b2f;--brand:#01311f;--link:#0b62a6;
+  --header-ink:#ffffff;--shadow:0 1px 2px rgba(20,25,35,.04);
+  --field:#ffffff;--hl:#fff3c4;
+}
+[data-theme="dark"]{
+  --ink:#e9ece8;--muted:#a7b0a9;--faint:#8b958e;
+  --bg:#0e1411;--card:#161f1a;--line:#27342d;--chip:#1e2a24;
+  --gold:#d2a559;--brand:#0f4a33;--link:#7cc0ff;
+  --header-ink:#f2f5f2;--shadow:none;
+  --field:#111915;--hl:#3a3418;
+}
+*{box-sizing:border-box}
+html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.7;transition:background .2s,color .2s}
+header{background:var(--brand);color:var(--header-ink);padding:26px 20px}
+header .wrap{max-width:1000px;margin:auto;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+header h1{margin:0 0 6px;font-size:1.6rem}
+header p{margin:0;opacity:.85;font-size:.95rem;max-width:620px}
+#theme-toggle{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+#theme-toggle:hover{background:rgba(255,255,255,.22)}
+.meta{max-width:1000px;margin:14px auto 0;padding:0 20px;font-size:.9rem;color:var(--muted)}
+.tools{max-width:1000px;margin:14px auto 0;padding:0 20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tools input[type="search"],.tools select{font:inherit;font-size:.9rem;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
+.tools input[type="search"]{flex:1 1 260px;min-width:200px}
+.tools label.chk{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;cursor:pointer;background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:40px}
+.tools button{font:inherit;font-size:.88rem;color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tools button:hover{border-color:var(--gold)}
+#count{font-size:.88rem;color:var(--muted);margin-inline-start:auto}
+main{max-width:1000px;margin:auto;padding:10px 20px 60px}
+h2.month{margin:34px 0 10px;font-size:1.15rem;border-bottom:2px solid var(--gold);padding-bottom:6px;scroll-margin-top:12px}
+h2.month .chip{font-weight:400}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;box-shadow:var(--shadow);scroll-margin-top:12px}
+.item:target{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.item h3{margin:0 0 8px;font-size:1.05rem;line-height:1.6}
+.perm{color:var(--faint);text-decoration:none;font-size:.85rem;margin-inline-start:6px;white-space:nowrap}
+.perm:hover{color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:2px 10px;font-size:.78rem;color:var(--ink)}
+.chip.kind{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip.win{background:var(--gold);color:#fff;border-color:var(--gold)}
+.links a{color:var(--link);text-decoration:none;margin-left:14px;font-size:.9rem}
+.links a:hover{text-decoration:underline}
+.note{font-size:.85rem;color:var(--muted);margin-top:8px;border-right:3px solid var(--gold);padding-right:10px}
+.src{font-size:.82rem;color:var(--faint);margin-top:6px;word-break:break-all}
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 0}
+.empty.show{display:block}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:18px 20px;font-size:.85rem;color:var(--muted);max-width:1000px;margin-left:auto;margin-right:auto}
+footer a{color:var(--link)}
+.help{background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:12px 16px;margin:18px 0 0;font-size:.86rem;color:var(--muted)}
+.help b{color:var(--ink)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div>
+<h1>{{ site.title }}</h1>
+<p>{{ site.description }}</p>
+</div>
+<button id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي">🌙 الوضع الليلي</button>
+</div></header>
+<p class="meta">النافذة الزمنية: {{ site.data.meta.window_ar }} · عدد السندات: {{ site.data.meta.count }} · آخر جمع: {{ site.data.meta.collected }}</p>
+<div class="tools" role="search">
+<input id="q" type="search" placeholder="ابحث بالعنوان أو الجهة أو الرقم أو التاريخ…" aria-label="بحث">
+<select id="entity" aria-label="تصفية حسب الجهة"><option value="">كل الجهات</option></select>
+<label class="chk"><input id="recent" type="checkbox"> آخر أسبوعين فقط</label>
+<button id="reset" type="button">مسح</button>
+<span id="count" aria-live="polite"></span>
+</div>
+<main>
+<p class="help" id="help"><b>كيف تجد ما تريد؟</b> اكتب كلمة في البحث (مثل «الموانئ» أو «تعميم» أو «2613524» أو «ديسمبر»)، أو اختر الجهة، أو فعّل «آخر أسبوعين فقط». كل سند له رابط دائم بالضغط على أيقونة 🔗 بجانب عنوانه. البيانات متاحة أيضًا بصيغة JSON من الرابط أسفل الصفحة.</p>
+<div class="empty" id="empty">لا توجد نتائج مطابقة — جرّب كلمة أخرى أو امسح عوامل التصفية.</div>
+{% for group in site.data.groups %}
+<h2 class="month" id="m-{{ group.key }}" data-month="{{ group.name }}">{{ group.name }} <span class="chip">{{ group.items | size }} سندًا</span></h2>
+{% for c in group.items %}
+<div class="item" id="item-{{ c.id }}" data-id="{{ c.id }}" data-entity="{{ c.entity }}" data-kind="{{ c.kind }}" data-window="{{ c.window }}" data-month="{{ group.name }}" data-q="{{ c.title }} {{ c.entity }} {{ c.num }} {{ c.kind }} {{ c.greg }} {{ c.hijri }} {{ c.note }} {{ c.issuer }} {{ c.source }}">
+<h3><a class="perm" href="#item-{{ c.id }}" title="رابط دائم لهذا السند" aria-label="رابط دائم">🔗</a> <span class="ttl">{{ c.title }}</span></h3>
+<div class="chips">
+<span class="chip kind">{{ c.kind }}</span>
+{% if c.num %}<span class="chip">رقم {{ c.num }}</span>{% endif %}
+{% if c.entity %}<span class="chip">{{ c.entity }}</span>{% endif %}
+{% if c.issuer %}<span class="chip">المُصدِر: {{ c.issuer }}</span>{% endif %}
+{% if c.greg %}<span class="chip">{{ c.greg }} م{% if c.hijri %} · {{ c.hijri }} هـ{% endif %}</span>{% endif %}
+{% if c.window %}<span class="chip win">{{ c.window }}</span>{% endif %}
+</div>
+<div class="links">
+{% if c.pdf %}<a href="{{ c.pdf | relative_url }}" target="_blank" rel="noopener">الأصل (PDF)</a>{% endif %}
+{% if c.html %}<a href="{{ c.html | relative_url }}" target="_blank" rel="noopener">صفحة المصدر المحفوظة</a>{% endif %}
+{% if c.source %}<a href="{{ c.source }}" target="_blank" rel="noopener">المصدر الرسمي</a>{% endif %}
+</div>
+{% if c.note %}<div class="note">{{ c.note }}</div>{% endif %}
+{% if c.source %}<div class="src">{{ c.source }}</div>{% endif %}
+</div>
+{% endfor %}
+{% endfor %}
+</main>
+<footer>
+جُمعت السندات من: جريدة أم القرى (الجريدة الرسمية) بأعدادها الكاملة، وهيئة السوق المالية (التعاميم 149–152 والبيانات الصحفية)، والهيئة العامة للغذاء والدواء، والبنك المركزي السعودي، وهيئة الزكاة والضريبة والجمارك، والهيئة العامة للموانئ، ووزارة السياحة، ووزارة العدل، والهيئة السعودية للمراجعين والمحاسبين، وأمانة محافظة جدة، وغرفة الشرقية (تعميم وزارة التجارة).
+المعيار شامل: كل سندٍ يغيّر أو يوضّح أو يوحّد تطبيق الأنظمة واللوائح دون أن يكون نظامًا في ذاته — تعاميم، برقيات تعميمية، توجيهات، آليات وإجراءات تنفيذية، وإعلانات توجيهية. القرارات الفردية وحظر الاستيراد (ليست تعاميم) مستبعدة.
+<div style="margin-top:8px">بيانات الأرشيف (JSON): <a href="{{ '/assets/data/circulars.json' | relative_url }}" target="_blank" rel="noopener">circulars.json</a></div>
+</footer>
+<script>
+(function(){
+  // ---------- dark mode ----------
+  var b=document.getElementById('theme-toggle');
+  function label(){
+    var d=document.documentElement.getAttribute('data-theme')==='dark';
+    b.textContent = d ? '☀ الوضع النهاري' : '🌙 الوضع الليلي';
+  }
+  label();
+  b.addEventListener('click',function(){
+    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',next);
+    try{localStorage.setItem('t3meem-theme',next)}catch(e){}
+    label();
+  });
+
+  // ---------- search / filter ----------
+  var norm=function(s){
+    return (s||'')
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,'')      // tashkeel + tatweel
+      .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+      .replace(/ؤ/g,'و').replace(/ئ/g,'ي')
+      .replace(/\s+/g,' ').trim().toLowerCase();
+  };
+  var cards=[].slice.call(document.querySelectorAll('.item'));
+  var months=[].slice.call(document.querySelectorAll('h2.month'));
+  cards.forEach(function(c){ c._hay=norm(c.getAttribute('data-q')); });
+  var q=document.getElementById('q'), ent=document.getElementById('entity'),
+      rec=document.getElementById('recent'), reset=document.getElementById('reset'),
+      cnt=document.getElementById('count'), empty=document.getElementById('empty');
+  // populate entity select (most frequent first)
+  var freq={};
+  cards.forEach(function(c){var e=c.getAttribute('data-entity')||''; if(e) freq[e]=(freq[e]||0)+1;});
+  Object.keys(freq).sort(function(a,b){return freq[b]-freq[a] || a.localeCompare(b,'ar');})
+    .forEach(function(e){var o=document.createElement('option');o.value=e;o.textContent=e+' ('+freq[e]+')';ent.appendChild(o);});
+
+  function apply(){
+    var term=norm(q.value), e=ent.value, r=rec.checked, shown=0, perMonth={};
+    cards.forEach(function(c){
+      var ok = (!term || c._hay.indexOf(term)!==-1) &&
+               (!e || c.getAttribute('data-entity')===e) &&
+               (!r || c.getAttribute('data-window')==='آخر أسبوعين');
+      c.style.display = ok ? '' : 'none';
+      if(ok){ shown++; var m=c.getAttribute('data-month'); perMonth[m]=(perMonth[m]||0)+1; }
+    });
+    months.forEach(function(h){
+      var n=perMonth[h.getAttribute('data-month')]||0;
+      h.style.display = n ? '' : 'none';
+      var chip=h.querySelector('.chip'); if(chip) chip.textContent = n + ' سندًا';
+    });
+    cnt.textContent = 'يعرض ' + shown + ' من ' + cards.length + ' سندًا';
+    empty.classList.toggle('show', shown===0);
+  }
+  var t; q.addEventListener('input',function(){clearTimeout(t); t=setTimeout(apply,120);});
+  ent.addEventListener('change',apply); rec.addEventListener('change',apply);
+  reset.addEventListener('click',function(){q.value=''; ent.value=''; rec.checked=false; apply(); q.focus();});
+  apply();
+
+  // highlight a target card opened via permalink
+  function focusHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el=document.getElementById(id); if(!el) return;
+    if(el.classList.contains('item')){ el.scrollIntoView({block:'center'}); }
+  }
+  window.addEventListener('hashchange',focusHash); focusHash();
+})();
+</script>
+</body>
+</html>
