@@ -28,6 +28,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 
 | الملف | الغرض |
 |---|---|
+| [`docs/README.md`](docs/README.md) | فهرس كل الأدلة |
 | [`docs/how-to-expand.md`](docs/how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة (سير العمل الكامل بالأوامر) |
 | [`docs/how-to-monitor.md`](docs/how-to-monitor.md) | إثبات التغطية (سجل المرشحين) والمراقبة المستمرة (`monitor.py`) والطريق نحو الثقة الكاملة |
 | [`docs/how-to-automate.md`](docs/how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |

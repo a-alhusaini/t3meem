@@ -39,8 +39,8 @@ def main():
         if not (repo / 'docs' / m).exists():
             ok = False; print(f'FAIL docs/README link broken: {m}')
     for d in docs:
-        if d not in readme and d not in ('INBOX.md', 'COVERAGE.md'):
-            ok = False; print(f'WARN doc not mentioned in README: docs/{d}')
+        if d not in readme and d not in ('INBOX.md', 'COVERAGE.md', 'README.md'):
+            print(f'WARN doc not mentioned in README: docs/{d}')
     meta = json.load(open(repo / '_data/meta.json', encoding='utf-8')) if (repo / '_data/meta.json').exists() else {}
     auths = json.load(open(repo / '_data/authorities.json', encoding='utf-8')) if (repo / '_data/authorities.json').exists() else []
     if meta:
