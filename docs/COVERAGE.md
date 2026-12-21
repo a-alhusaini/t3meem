@@ -4,10 +4,10 @@
 
 ## الخلاصة
 
-- السندات المؤرشفة: **42**
-- المصادر المفحوصة في هذا السجل: **62**
-- المرشحون داخل النافذة (كل المصادر): **383**
-- مُدرج في الأرشيف: **63** · مستبعد بسبب: **320** · فراغات: **0**
+- السندات المؤرشفة: **48**
+- المصادر المفحوصة في هذا السجل: **64**
+- المرشحون داخل النافذة (كل المصادر): **397**
+- مُدرج في الأرشيف: **77** · مستبعد بسبب: **320** · فراغات: **0**
 - سندات بلا مصدر مُثبت (orphans): **0**
 
 **كيف يُقرأ هذا التقرير؟** لكل مصدر قائمة قانونية (فهرس/صفحة/سجل) تُسرد منها كل المرشحين داخل النافذة؛
@@ -24,6 +24,8 @@
 | هيئة السوق المالية — البيانات الصحفية (PR) | 5 | 4 | 1 | 0 | 2026-12-22 |
 | هيئة السوق المالية — الأخبار (NEWS) | 30 | 2 | 28 | 0 | 2026-12-22 |
 | مجمّع بوادر — 78 جهة (لقطة النافذة) | 209 | 2 | 207 | 0 | 2026-12-22 |
+| وزارة السياحة — صفحة الأطر التنظيمية (تعاميم) | 8 | 8 | 0 | 0 | 2026-12-22 |
+| الهيئة العامة للموانئ — واجهة Strapi /api/circulars | 6 | 6 | 0 | 0 | 2026-12-22 |
 | جريدة أم القرى — أعداد النافذة (كل يوم جمعة) | 13 | 6 | 7 | 0 | 2026-12-22 |
 | هيئة الزكاة والضريبة والجمارك — الإعلانات التوجيهية | 2 | 2 | 0 | 0 | 2026-12-21 |
 | الغرف التجارية (تعاميم منقولة عن الوزارات) | 1 | 1 | 0 | 0 | 2026-12-21 |
@@ -433,6 +435,34 @@
 - ➖ مستبعد | 2026-09-22 | Appreciating the Role of Military and Security Sectors in Defending the Homeland — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-e3eea090ff63
 - ➖ مستبعد | 2026-10-04 | Zakat, Tax and Customs Authority Reviews Results of Engagement with the Draft Classification of Violations and Penalties for Real Estate Transaction Tax — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/zatca-3f995437a9fe
 - ➖ مستبعد | — | أخبار وتراخيص ومخالفات أخرى — 1270 بندًا (بوادر) — Press releases / licensing / violations — ليست تعاميم — https://bawadir.io/en/regulators
+
+### وزارة السياحة — صفحة الأطر التنظيمية (تعاميم) (`mt`)
+
+- المصدر: https://mt.gov.sa/ar/guidelines-and-regulations
+- آخر فحص: 2026-12-22
+- ملاحظة: حصد مباشر عبر harvest_mt.py (ترويسات متصفح كاملة).
+
+- ✅ مُدرج | 2026-12-14 | مشاركة بيانات البرامج والرحلات السياحية مع الوزارة → `mt-2026-12-14-tourism-programs-data` — https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf
+- ✅ مُدرج | 2026-12-11 | استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني → `mt-2026-12-11-operational-readiness-exemption` — https://cdn.mt.gov.sa/mtweb/prod/uploads/1711_5fbb19e04b.pdf
+- ✅ مُدرج | 2026-12-09 | قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية وطلبات الترخيص لمرفق الضيافة السياحي من نوع (النُزُل) خلال فترة موسم الحج. → `mt-2026-12-09-hajj-accommodation-capacity` — https://cdn.mt.gov.sa/mtweb/prod/uploads/qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf
+- ✅ مُدرج | 2026-11-23 | تعزيز تغطية خدمات الاتصالات داخل مرافق الضيافة السياحية في العاصمة المقدسة والمدينة المنورة. → `mt-2026-11-23-telecom-coverage` — https://cdn.mt.gov.sa/mtweb/prod/uploads/Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf
+- ✅ مُدرج | 2026-11-16 | إزالة الشعار السابق للهيئة العامة للسياحة والتراث الوطني، وعدم استخدام شعار الوزارة إلا بعد أخذ الموافقات اللازمة. → `mt-2026-11-16-old-logo-removal` — https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png
+- ✅ مُدرج | 2026-11-11 | إبراز رمز الاستجابة السريعة للدليل التعريفي (QR Code) الخاص بمسار الشمال → `mt-2026-11-11-north-route-qr` — https://cdn.mt.gov.sa/mtweb/prod/uploads/24362_48_a5d32d0605.pdf
+- ✅ مُدرج | 2026-10-11 | نشر وتحديث مخزون السكن عبر منصة «نسك مسار»، استعدادًا لموسم الحج لعام 1448هـ → `mt-circulars-3686` — https://cdn.mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf
+- ✅ مُدرج | 2026-10-07 | الإفصاح عن أي نزاعات قضائية قائمة تتعلق بالعقار محل الترخيص → `mt-circulars-3682` — https://cdn.mt.gov.sa/mtweb/prod/uploads/18217_48_2291a6f4ec.webp
+
+### الهيئة العامة للموانئ — واجهة Strapi /api/circulars (`mawani`)
+
+- المصدر: https://mawani.gov.sa/regulations/circulars
+- آخر فحص: 2026-12-22
+- ملاحظة: حصد مباشر عبر harvest_mawani.py.
+
+- ✅ مُدرج | 2026-10-26 | تعميم 41 — بشأن اعتماد جداول مؤقتة لأجور التخزين لبضائع الترانزيت والحاويات الفارغة في الموانئ السعودية (PUBLIC) → `cma-mdna-disclosure` — https://mawani.gov.sa/uploads/temym_rqm_41_27dee6752c.pdf
+- ✅ مُدرج | 2026-10-25 | تعميم 40 — بشأن تنظيم إعادة الحاويات الفارغة إلى الساحات المحددة ومعالجة حالات تعذر الاستلام وأجور التأخير المترتبة عليها. → `uqn-4002647` — https://mawani.gov.sa/uploads/temym_rqm_40_leam_2026m_ca4016028b.pdf
+- ✅ مُدرج | 2026-10-05 | تعميم 39 — بشأن زيادة فترة الإعفاء لأجور التخزين الترانزيت للبضائع لعامة → `cma-2613974` — https://mawani.gov.sa/uploads/temym_rqm_39_0476_04111d91e5.pdf
+- ✅ مُدرج | 2026-10-04 | تعميم 38 — بشأن إطلاق تحسينات رقمية على نظام مجتمع الموانئ خدمة أجور التخزين "الأرضيات" → `mawani-circulars-0004` — https://mawani.gov.sa/uploads/temym_38_itlaq_thsynat_rqmyt_ela_nzam_ajwr_alardyat_0850_bf45a6e639.pdf
+- ✅ مُدرج | 2026-09-30 | تعميم 37 — بشأن تمديد فترة الاعفاء لأجور التخزين → `mt-2026-12-14-tourism-programs-data` — https://mawani.gov.sa/uploads/temym_37_leam_2026m_e761277e24.pdf
+- ✅ مُدرج | 2026-09-28 | تعميم 36 — بشأن اعادة الحاويات الفارغة لساحات التخزين المحددة → `mt-2026-11-11-north-route-qr` — https://mawani.gov.sa/uploads/temym_rqm_36_b312d0ef9a.pdf
 
 ### جريدة أم القرى — أعداد النافذة (كل يوم جمعة) (`uqn`)
 

@@ -1,5 +1,5 @@
 {
- "cycle": 20,
- "last_done": "cycle 20 — direct Mawani Strapi API harvester (6 in-window, 0 gaps), monitor wired",
- "next": 21
+ "cycle": 21,
+ "last_done": "cycle 21 — direct MT harvester found 6 missed circulars (Nov-Dec 2026) and added them; img originals supported; MT+Mawani in ledger; 48 items, 397 candidates, 0 gaps",
+ "next": 22
 }

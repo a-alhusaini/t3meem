@@ -10,7 +10,7 @@ Usage:
 
 Exit codes: 0 = nothing new; 1 = new candidates pending (see INBOX.md / output).
 Sources watched: arbiter cache (refresh it first with `harvest_arbiter.py --refresh`), SAMA,
-SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, IA direct circular list (postback), Mawani direct API,
+SFDA, CMA circular PDFs (new CircularNNN.pdf), CMA PR + NEWS, IA direct circular list (postback), Mawani direct API, Tourism direct page (harvest_mt),
 Umm Al-Qura Fridays, and the undated rufof title indexes (baseline diff via watch_state.json; run `watch_indexes.py --update-baseline` after handling).
 NOT watched automatically: ZATCA, chambers, web search — run those per SWEEP.md.
 """
@@ -212,6 +212,20 @@ def main():
                         parts[3] if len(parts) > 3 else '', 'تعميم موانئ في واجهتها الرسمية غير مُدرج — نزّل الـPDF وأضفه')
         except Exception as e:
             print('[WARN] harvest_mawani failed:', e)
+
+    # 5f) MT direct page (guidelines-and-regulations)
+    if not a.no_network:
+        try:
+            r = subprocess.run([sys.executable, str(Path(__file__).resolve().parent / 'harvest_mt.py'),
+                                '--repo', str(repo), '--since', since, '--until', until],
+                               capture_output=True, text=True, timeout=90)
+            for line in (r.stdout or '').splitlines():
+                if line.startswith('[GAP]'):
+                    parts = [x.strip() for x in line[6:].split('|')]
+                    add('MT', parts[0] if parts else '', parts[1] if len(parts) > 1 else line,
+                        parts[2] if len(parts) > 2 else '', 'تعميم سياحة في صفحتها الرسمية غير مُدرج — نزّل الأصل وأضفه')
+        except Exception as e:
+            print('[WARN] harvest_mt failed:', e)
 
     # 6) Umm Al-Qura Fridays in range not yet reviewed
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []

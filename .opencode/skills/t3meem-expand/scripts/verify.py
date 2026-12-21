@@ -52,9 +52,9 @@ def main():
         if unknown:
             ok = False; print('FAIL overrides.json references unknown ids:', unknown)
     for i in items:
-        if not i.get('pdf') and not i.get('html'):
+        if not i.get('pdf') and not i.get('html') and not i.get('img'):
             ok = False; print('FAIL no local original:', i['id'])
-        for k in ('pdf', 'html'):
+        for k in ('pdf', 'html', 'img'):
             p = i.get(k)
             if p:
                 used.add(p.lstrip('/'))
@@ -109,7 +109,7 @@ def main():
                         ok = False; print('FAIL authority references unknown ledger source:', x['id'], miss)
         print(f"authorities: {len(auths)} total | {len(manual)} manual swept | {sum(1 for x in auths if x.get('method') in ('auto','aggregator'))} auto/aggregator")
 
-    print(f"{'OK' if ok else 'FAILED'}: {len(items)} items | pdf {sum(1 for i in items if i['pdf'])} | html {sum(1 for i in items if i['html'])} | recent {sum(1 for i in items if i.get('window') == win.get('recent_label_ar'))}")
+    print(f"{'OK' if ok else 'FAILED'}: {len(items)} items | pdf {sum(1 for i in items if i['pdf'])} | html {sum(1 for i in items if i['html'])} | img {sum(1 for i in items if i.get('img'))} | recent {sum(1 for i in items if i.get('window') == win.get('recent_label_ar'))}")
     sys.exit(0 if ok else 1)
 
 

@@ -340,6 +340,53 @@ def main():
         add_source('bawadir', 'مجمّع بوادر — 78 جهة (لقطة النافذة)', 'https://bawadir.io/en/regulators', today, cands,
                    'يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.')
 
+    # ---------- 5f) MT + Mawani direct harvesters (official pages/APIs) ----------
+    if not a.no_network:
+        try:
+            import harvest_mt as hm
+            docs = hm.parse(hm.fetch_mt())
+            cands = []
+            for x in docs:
+                if not ('تعاميم' in x.get('category', '') or 'تعميم' in x.get('category', '')):
+                    continue
+                if not (x['date'] and since <= x['date'] <= until):
+                    continue
+                fn = x['url'].rsplit('/', 1)[-1]
+                aid = None
+                for it in items:
+                    blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
+                    if x['url'] in blob or (fn and fn in blob) or item_matches(it, x['title']):
+                        aid = it['id']; break
+                if aid:
+                    cands.append(cand(x['title'], x['date'], 'archived', ref=aid, url=x['url']))
+                else:
+                    cands.append(cand(x['title'], x['date'], 'gap', url=x['url'], reason='تعميم سياحة في صفحتها الرسمية غير مُدرج'))
+            add_source('mt', 'وزارة السياحة — صفحة الأطر التنظيمية (تعاميم)', 'https://mt.gov.sa/ar/guidelines-and-regulations', today, cands,
+                       'حصد مباشر عبر harvest_mt.py (ترويسات متصفح كاملة).')
+        except Exception as e:
+            print('[WARN] MT ledger check failed:', e)
+        try:
+            import harvest_mawani as hw
+            cands = []
+            for x in hw.collect(since, until):
+                if not (x['date'] and since <= x['date'] <= until):
+                    continue
+                nums = [x['num']] if x['num'] else []
+                aid = find_archived(items, x['title'], extra_nums=nums)
+                if not aid and x.get('pdf'):
+                    fn = x['pdf'].rsplit('/', 1)[-1]
+                    for it in items:
+                        if fn in (it.get('source') or '') + ' ' + (it.get('note') or ''):
+                            aid = it['id']; break
+                if aid:
+                    cands.append(cand(f"تعميم {x['num']} — {x['title']}", x['date'], 'archived', ref=aid, url=x['pdf']))
+                else:
+                    cands.append(cand(f"تعميم {x['num']} — {x['title']}", x['date'], 'gap', url=x['pdf'], reason='تعميم موانئ في الواجهة الرسمية غير مُدرج'))
+            add_source('mawani', 'الهيئة العامة للموانئ — واجهة Strapi /api/circulars', 'https://mawani.gov.sa/regulations/circulars', today, cands,
+                       'حصد مباشر عبر harvest_mawani.py.')
+        except Exception as e:
+            print('[WARN] Mawani ledger check failed:', e)
+
     # ---------- 6) Umm Al-Qura Fridays (registry) ----------
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []
     regd = {x['date']: x for x in reg}

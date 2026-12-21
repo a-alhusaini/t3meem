@@ -14,6 +14,7 @@
     "greg": "2026-12-21",
     "pdf": null,
     "html": "/assets/html/cma-mdna-disclosure.html",
+    "img": null,
     "source": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4176.aspx",
     "note": "نُشر في 21 ديسمبر 2026.",
     "window": "آخر أسبوعين"
@@ -29,8 +30,41 @@
     "greg": "2026-12-18",
     "pdf": "/assets/pdf/uqn-issue-2026-12-18.pdf",
     "html": "/assets/html/uqn-4002647.html",
+    "img": null,
     "source": "https://www.uqn.gov.sa/decisions-and-regulations/4002647",
     "note": "صدر بقرار وزير المالية رقم (409) وتاريخ 1448/06/08هـ؛ نُشرت في عدد أم القرى 5201 (18 ديسمبر 2026).",
+    "window": "آخر أسبوعين"
+   },
+   {
+    "id": "mt-2026-12-14-tourism-programs-data",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "مشاركة بيانات البرامج والرحلات السياحية مع الوزارة",
+    "greg": "2026-12-14",
+    "pdf": "/assets/pdf/mt-2026-12-14-tourism-programs-data.pdf",
+    "html": null,
+    "img": null,
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf",
+    "window": "آخر أسبوعين"
+   },
+   {
+    "id": "mt-2026-12-11-operational-readiness-exemption",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني",
+    "greg": "2026-12-11",
+    "pdf": "/assets/pdf/mt-2026-12-11-operational-readiness-exemption.pdf",
+    "html": null,
+    "img": null,
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 1711_5fbb19e04b.pdf",
     "window": "آخر أسبوعين"
    },
    {
@@ -44,8 +78,25 @@
     "greg": "2026-12-10",
     "pdf": "/assets/pdf/sfda-ban-mechanism.pdf",
     "html": null,
+    "img": null,
     "source": "https://www.sfda.gov.sa/ar/circulars",
     "note": null,
+    "window": "آخر أسبوعين"
+   },
+   {
+    "id": "mt-2026-12-09-hajj-accommodation-capacity",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية وطلبات الترخيص لمرفق الضيافة السياحي من نوع (النُزُل) خلال فترة موسم الحج.",
+    "greg": "2026-12-09",
+    "pdf": "/assets/pdf/mt-2026-12-09-hajj-accommodation-capacity.pdf",
+    "html": null,
+    "img": null,
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf",
     "window": "آخر أسبوعين"
    },
    {
@@ -59,6 +110,7 @@
     "greg": "2026-12-06",
     "pdf": "/assets/pdf/cma-2613974.pdf",
     "html": null,
+    "img": null,
     "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -74,6 +126,7 @@
     "greg": "2026-12-04",
     "pdf": "/assets/pdf/uqn-issue-2026-12-04.pdf",
     "html": null,
+    "img": null,
     "source": "https://portal.uqn.gov.sa/digital?date=2026-12-04",
     "note": "أداة أعلى من التعميم الإداري (أمر ملكي) وردت بعنوان «أمر ملكي تعميمي»؛ منشور في صفحة 8 من عدد أم القرى 5199 (4 ديسمبر 2026).",
     "window": "آخر 3 أشهر"
@@ -95,6 +148,7 @@
     "greg": "2026-11-27",
     "pdf": "/assets/pdf/uqn-issue-2026-11-27.pdf",
     "html": "/assets/html/uqn-4002504.html",
+    "img": null,
     "source": "https://www.uqn.gov.sa/decisions-and-regulations/4002504",
     "note": "نُشرت في عدد أم القرى 5198 (27 نوفمبر 2026) ضمن قرارات مجلس الوزراء.",
     "window": "آخر 3 أشهر"
@@ -110,8 +164,25 @@
     "greg": "2026-11-24",
     "pdf": "/assets/pdf/sfda-tobacco-registration.pdf",
     "html": "/assets/html/sfda-tobacco-registration.html",
+    "img": null,
     "source": "https://www.sfda.gov.sa/ar/circulars/20209",
     "note": null,
+    "window": "آخر 3 أشهر"
+   },
+   {
+    "id": "mt-2026-11-23-telecom-coverage",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "تعزيز تغطية خدمات الاتصالات داخل مرافق الضيافة السياحية في العاصمة المقدسة والمدينة المنورة.",
+    "greg": "2026-11-23",
+    "pdf": "/assets/pdf/mt-2026-11-23-telecom-coverage.pdf",
+    "html": null,
+    "img": null,
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf",
     "window": "آخر 3 أشهر"
    },
    {
@@ -125,6 +196,7 @@
     "greg": "2026-11-20",
     "pdf": "/assets/pdf/uqn-issue-2026-11-20.pdf",
     "html": null,
+    "img": null,
     "source": "https://portal.uqn.gov.sa/digital?date=2026-11-20",
     "note": "منشورة في صفحة 4 من عدد أم القرى 5196 (20 نوفمبر 2026).",
     "window": "آخر 3 أشهر"
@@ -140,6 +212,7 @@
     "greg": "2026-11-19",
     "pdf": null,
     "html": "/assets/html/zatca-topup-tax.html",
+    "img": null,
     "source": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -155,6 +228,7 @@
     "greg": "2026-11-19",
     "pdf": null,
     "html": "/assets/html/lcgpa-local-content-roads.html",
+    "img": null,
     "source": "https://www.alwatan.com.sa/article/1189643",
     "note": "بحسب الوطن (19 نوفمبر 2026) نقلًا عن الهيئة؛ يشمل اشتراط شهادة المحتوى المحلي واستكمال متطلباتها قبل موعد التطبيق.",
     "window": "آخر 3 أشهر"
@@ -170,6 +244,7 @@
     "greg": "2026-11-18",
     "pdf": null,
     "html": "/assets/html/zatca-1118.html",
+    "img": null,
     "source": "https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Government-Announcement-18-Nov-2026.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -185,8 +260,25 @@
     "greg": "2026-11-18",
     "pdf": null,
     "html": "/assets/html/cma-results-meetings.html",
+    "img": null,
     "source": "https://cma.gov.sa/MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx",
     "note": "استنادًا إلى قرار مجلس الهيئة رقم (2026-128-1) وتاريخ 9 نوفمبر 2026؛ نُشر البيان في 19 نوفمبر 2026.",
+    "window": "آخر 3 أشهر"
+   },
+   {
+    "id": "mt-2026-11-16-old-logo-removal",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "إزالة الشعار السابق للهيئة العامة للسياحة والتراث الوطني، وعدم استخدام شعار الوزارة إلا بعد أخذ الموافقات اللازمة.",
+    "greg": "2026-11-16",
+    "pdf": null,
+    "html": null,
+    "img": "/assets/img/mt-2026-11-16-old-logo-removal.png",
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24939_0a1f5c23c2.png — أصل مصوّر (PNG) بدل PDF",
     "window": "آخر 3 أشهر"
    },
    {
@@ -200,6 +292,7 @@
     "greg": "2026-11-16",
     "pdf": null,
     "html": "/assets/html/gosi-service-improvements.html",
+    "img": null,
     "source": "https://www.okaz.com.sa/economy/na/2275795",
     "note": "تعميم اطلعت عليه صحيفة عكاظ ونشرت تفاصيله في 16 نوفمبر 2026؛ لم يُنشر النص الكامل على موقع التأمينات الاجتماعية. يشمل: إعفاء المنشآت الخارجة من السوق 100% وفق الضوابط، وتقسيط المستحقات فوق 30 ألف ريال عبر «GOSI أعمال»، وإعادة تصميم تعديل بيانات الاشتراك.",
     "window": "آخر 3 أشهر"
@@ -215,8 +308,25 @@
     "greg": "2026-11-15",
     "pdf": null,
     "html": "/assets/html/ia-reinsurance-cession.html",
+    "img": null,
     "source": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
     "note": "وثيقة التعميم لم تُنشر علنًا على موقع هيئة التأمين؛ التفاصيل من إفصاح الشركة السعودية لإعادة التأمين على تداول السعودية (16 نوفمبر 2026) نقلًا عن تعميم الهيئة بتاريخ 15/11/2026، مع حق الأولوية لشركات إعادة التأمين المحلية في القبول أو الرفض. النسخة المحفوظة من تغطية أرقام (الرابط الرسمي يحجب الوصول الآلي).",
+    "window": "آخر 3 أشهر"
+   },
+   {
+    "id": "mt-2026-11-11-north-route-qr",
+    "kind": "تعميم",
+    "entity": "وزارة السياحة",
+    "issuer": null,
+    "num": null,
+    "hijri": null,
+    "title": "إبراز رمز الاستجابة السريعة للدليل التعريفي (QR Code) الخاص بمسار الشمال",
+    "greg": "2026-11-11",
+    "pdf": "/assets/pdf/mt-2026-11-11-north-route-qr.pdf",
+    "html": null,
+    "img": null,
+    "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+    "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24362_48_a5d32d0605.pdf",
     "window": "آخر 3 أشهر"
    },
    {
@@ -230,6 +340,7 @@
     "greg": "2026-11-10",
     "pdf": "/assets/pdf/sfda-circulars-17281.pdf",
     "html": "/assets/html/sfda-circulars-17281.html",
+    "img": null,
     "source": "https://www.sfda.gov.sa/ar/circulars/17281",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -245,6 +356,7 @@
     "greg": "2026-11-09",
     "pdf": "/assets/pdf/commerce-chemical-permits.pdf",
     "html": "/assets/html/commerce-chemical-permits.html",
+    "img": null,
     "source": "https://www.chamber.org.sa/chamber-service/isc/memos/",
     "note": "تعميم غرفة الشرقية رقم (20/45558372) وتاريخ 1448/05/24هـ (9 نوفمبر 2026) نقلًا عن برقية وزارة التجارة رقم (10221) وتاريخ 1448/05/21هـ (1 نوفمبر 2026) وقرار مجلس الوزراء رقم (154) وتاريخ 1448/02/07هـ.",
     "window": "آخر 3 أشهر"
@@ -260,6 +372,7 @@
     "greg": "2026-11-06",
     "pdf": "/assets/pdf/uqn-issue-2026-11-06.pdf",
     "html": null,
+    "img": null,
     "source": "https://portal.uqn.gov.sa/digital?date=2026-11-06",
     "note": "منشورة في صفحة 4 من عدد أم القرى 5193 (6 نوفمبر 2026).",
     "window": "آخر 3 أشهر"
@@ -275,6 +388,7 @@
     "greg": "2026-11-02",
     "pdf": "/assets/pdf/cma-2613583.pdf",
     "html": null,
+    "img": null,
     "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -296,6 +410,7 @@
     "greg": "2026-10-29",
     "pdf": "/assets/pdf/cma-2613524.pdf",
     "html": null,
+    "img": null,
     "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -311,6 +426,7 @@
     "greg": "2026-10-29",
     "pdf": "/assets/pdf/cma-2613523.pdf",
     "html": "/assets/html/cma-alg.html",
+    "img": null,
     "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
     "note": "البيان الصحفي: cma.gov.sa/MediaCenter/PR/Pages/Algorithmic_Trading.aspx",
     "window": "آخر 3 أشهر"
@@ -326,6 +442,7 @@
     "greg": "2026-10-28",
     "pdf": "/assets/pdf/sama-circulars-11112.pdf",
     "html": "/assets/html/sama-circulars-11112.html",
+    "img": null,
     "source": "https://rulebook.sama.gov.sa/ar/node/11112",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -341,6 +458,7 @@
     "greg": "2026-10-26",
     "pdf": "/assets/pdf/mawani-circulars-0001.pdf",
     "html": "/assets/html/mawani-circulars-0001.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -356,6 +474,7 @@
     "greg": "2026-10-25",
     "pdf": "/assets/pdf/mawani-circulars-0002.pdf",
     "html": "/assets/html/mawani-circulars-0002.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -371,6 +490,7 @@
     "greg": "2026-10-19",
     "pdf": "/assets/pdf/socpa-circulars-024-06e60937.pdf",
     "html": "/assets/html/socpa-circulars-024-06e60937.html",
+    "img": null,
     "source": "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -386,6 +506,7 @@
     "greg": "2026-10-13",
     "pdf": "/assets/pdf/sfda-circulars-19751.pdf",
     "html": "/assets/html/sfda-circulars-19751.html",
+    "img": null,
     "source": "https://www.sfda.gov.sa/ar/circulars/19751",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -401,6 +522,7 @@
     "greg": "2026-10-11",
     "pdf": "/assets/pdf/mt-circulars-3686.pdf",
     "html": "/assets/html/mt-circulars-3686.html",
+    "img": null,
     "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -416,6 +538,7 @@
     "greg": "2026-10-07",
     "pdf": "/assets/pdf/mt-circulars-3684.pdf",
     "html": "/assets/html/mt-circulars-3684.html",
+    "img": null,
     "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -431,6 +554,7 @@
     "greg": "2026-10-07",
     "pdf": "/assets/img/mt-circulars-3682.webp",
     "html": "/assets/html/mt-circulars-3682.html",
+    "img": null,
     "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -446,6 +570,7 @@
     "greg": "2026-10-07",
     "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
     "html": "/assets/html/moj-monthly-report-91.html",
+    "img": null,
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
     "window": "آخر 3 أشهر"
@@ -461,6 +586,7 @@
     "greg": "2026-10-07",
     "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
     "html": "/assets/html/moj-monthly-report-91.html",
+    "img": null,
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
     "window": "آخر 3 أشهر"
@@ -476,6 +602,7 @@
     "greg": "2026-10-05",
     "pdf": "/assets/pdf/mawani-circulars-0003.pdf",
     "html": "/assets/html/mawani-circulars-0003.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -491,6 +618,7 @@
     "greg": "2026-10-05",
     "pdf": "/assets/pdf/amana-jeddah-engoffices-circulars-0001.pdf",
     "html": "/assets/html/amana-jeddah-engoffices-circulars-0001.html",
+    "img": null,
     "source": "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -506,6 +634,7 @@
     "greg": "2026-10-04",
     "pdf": "/assets/img/mt-circulars-3680.webp",
     "html": "/assets/html/mt-circulars-3680.html",
+    "img": null,
     "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -521,6 +650,7 @@
     "greg": "2026-10-04",
     "pdf": "/assets/pdf/mawani-circulars-0004.pdf",
     "html": "/assets/html/mawani-circulars-0004.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -536,6 +666,7 @@
     "greg": "2026-10-02",
     "pdf": "/assets/pdf/uqn-issue-2026-10-02.pdf",
     "html": null,
+    "img": null,
     "source": "https://portal.uqn.gov.sa/digital?date=2026-10-02",
     "note": "منشور في صفحة 36 من عدد أم القرى 5187 (2 أكتوبر 2026) — قسم الإعلانات.",
     "window": "آخر 3 أشهر"
@@ -551,6 +682,7 @@
     "greg": "2026-10-01",
     "pdf": "/assets/pdf/sama-circulars-11111.pdf",
     "html": "/assets/html/sama-circulars-11111.html",
+    "img": null,
     "source": "https://rulebook.sama.gov.sa/ar/node/11111",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -572,6 +704,7 @@
     "greg": "2026-09-30",
     "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
     "html": "/assets/html/moj-monthly-report-91.html",
+    "img": null,
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
     "window": "آخر 3 أشهر"
@@ -587,6 +720,7 @@
     "greg": "2026-09-30",
     "pdf": "/assets/pdf/mawani-circulars-0005.pdf",
     "html": "/assets/html/mawani-circulars-0005.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -602,6 +736,7 @@
     "greg": "2026-09-30",
     "pdf": null,
     "html": "/assets/html/cma-securities-lending.html",
+    "img": null,
     "source": "https://cma.gov.sa/MediaCenter/PR/Pages/Compliance_with_regulatory_requirements_ar.aspx",
     "note": "عممت الهيئة على مؤسسات السوق المالية التأكد من الالتزام بمتطلبات إقراض الأوراق المالية المدرجة (الملاءمة، والموافقة الكتابية الصريحة للعميل قبل إقراض أوراقه المالية) وفقًا للائحة مؤسسات السوق المالية ولائحة إقراض الأوراق المالية المدرجة.",
     "window": "آخر 3 أشهر"
@@ -617,6 +752,7 @@
     "greg": "2026-09-28",
     "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
     "html": "/assets/html/moj-monthly-report-91.html",
+    "img": null,
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
     "window": "آخر 3 أشهر"
@@ -632,6 +768,7 @@
     "greg": "2026-09-28",
     "pdf": "/assets/pdf/mawani-circulars-0006.pdf",
     "html": "/assets/html/mawani-circulars-0006.html",
+    "img": null,
     "source": "https://mawani.gov.sa/regulations/circulars",
     "note": null,
     "window": "آخر 3 أشهر"
@@ -647,6 +784,7 @@
     "greg": "2026-09-27",
     "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
     "html": "/assets/html/moj-monthly-report-91.html",
+    "img": null,
     "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
     "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
     "window": "آخر 3 أشهر"

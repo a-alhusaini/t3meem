@@ -119,6 +119,7 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
 </div>
 <div class="links">
 {% if c.pdf %}<a href="{{ c.pdf | relative_url }}" target="_blank" rel="noopener">الأصل (PDF)</a>{% endif %}
+{% if c.img %}<a href="{{ c.img | relative_url }}" target="_blank" rel="noopener">الأصل (صورة)</a>{% endif %}
 {% if c.html %}<a href="{{ c.html | relative_url }}" target="_blank" rel="noopener">صفحة المصدر المحفوظة</a>{% endif %}
 {% if c.source %}<a href="{{ c.source }}" target="_blank" rel="noopener">المصدر الرسمي</a>{% endif %}
 </div>

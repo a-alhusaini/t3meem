@@ -9,13 +9,13 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 62,
-  "candidates": 383,
-  "archived": 63,
+  "sources": 64,
+  "candidates": 397,
+  "archived": 77,
   "excluded": 320,
   "gaps": 0,
   "orphans": 0,
-  "archived_items": 42
+  "archived_items": 48
  },
  "sources": {
   "arbiter": {
@@ -58,6 +58,18 @@
    "candidates": 209,
    "archived": 2,
    "excluded": 207,
+   "gaps": 0
+  },
+  "mt": {
+   "candidates": 8,
+   "archived": 8,
+   "excluded": 0,
+   "gaps": 0
+  },
+  "mawani": {
+   "candidates": 6,
+   "archived": 6,
+   "excluded": 0,
    "gaps": 0
   },
   "uqn": {

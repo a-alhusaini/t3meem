@@ -18,7 +18,7 @@ AR_MONTH = {'01': 'يناير', '02': 'فبراير', '03': 'مارس', '04': '�
 
 DEFAULTS = dict(
     id=None, kind='تعميم', entity=None, issuer=None, num=None, hijri=None,
-    title=None, greg=None, pdf=None, html=None, source=None, note=None,
+    title=None, greg=None, pdf=None, html=None, img=None, source=None, note=None,
 )
 
 
@@ -26,7 +26,7 @@ def norm(it, repo):
     out = dict(DEFAULTS)
     out.update({k: v for k, v in it.items() if v is not None or k in it})
     # keep only files that actually exist
-    for k in ('pdf', 'html'):
+    for k in ('pdf', 'html', 'img'):
         p = out.get(k)
         if p:
             if not os.path.exists(os.path.join(repo, p.lstrip('/'))):

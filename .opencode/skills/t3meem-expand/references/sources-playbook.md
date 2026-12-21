@@ -167,3 +167,15 @@ in the window (not matched to the archive), and `monitor.py` calls it each run. 
 - `harvest_mawani.py` harvests the window (or all pages) → `<cache>/mawani_catalogue.json`, matches to archive
   by circular number/title/PDF, exits 1 on gaps. Window check: 6 circulars (28 Sep–26 Oct) all matched, 0 gaps.
 - `monitor.py` calls it each run. To find similar APIs: fetch the SPA's lazy JS chunks and grep for `/api/`.
+
+
+## 16. Ministry of Tourism (MT) direct page (implemented)
+
+- `https://mt.gov.sa/ar/guidelines-and-regulations` returns **403 to plain curl** — send full browser headers
+  (Accept, Accept-Language, Upgrade-Insecure-Requests, sec-ch-ua, sec-fetch-*) as `harvest_mt.py` does.
+- Angular page; each document is `<li class="doc"><h3>title</h3><p><time datetime="YYYY-MM-DD">…</time> · التعاميم</p><a href="https://cdn.mt.gov.sa/mtweb/prod/uploads/...">`.
+  Filter `التعاميم` = circulars. The page reported 171 documents total, 10 rendered docs (8 circulars in window).
+- `harvest_mt.py` found **6 in-window circulars that arbiter missed** (11/16/23 Nov; 9/11/14 Dec 2026) — all
+  archived (`mt-2026-*` items; one is a PNG `img` original). `monitor.py` runs it each check; the coverage
+  ledger has an `mt` source fed by it directly.
+- Lesson: a single authority can be indexed only partially by aggregators — always hit the authority's own list.

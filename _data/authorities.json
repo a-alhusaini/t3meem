@@ -435,5 +435,25 @@
    "bawadir"
   ],
   "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py."
+ },
+ {
+  "id": "mt",
+  "name": "وزارة السياحة",
+  "method": "auto",
+  "listing": "https://mt.gov.sa/ar/guidelines-and-regulations",
+  "coverage_sources": [
+   "mt"
+  ],
+  "notes": "صفحة الأطر التنظيمية — قسم التعاميم (حصد مباشر harvest_mt.py؛ ترويسات متصفح كاملة)"
+ },
+ {
+  "id": "mawani",
+  "name": "الهيئة العامة للموانئ",
+  "method": "auto",
+  "listing": "https://mawani.gov.sa/regulations/circulars",
+  "coverage_sources": [
+   "mawani"
+  ],
+  "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)"
  }
 ]
