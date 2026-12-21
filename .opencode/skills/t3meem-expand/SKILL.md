@@ -132,6 +132,7 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 - **Never** drop the `target="_blank" rel="noopener"` on outbound links; never remove the dark-mode toggle.
 - **Never** put a live URL as the only copy of an original — always save the file under `assets/`.
 - **Never** modify items to fit the window: change the window instead.
+- If the original PDF contradicts stored metadata (number/date/title), put the correction in `_data/overrides.json` (per id) — do not edit the generated file.
 
 ## Troubleshooting
 
@@ -149,7 +150,7 @@ cd <repo> && jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 
 ## Files
 
-- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`
+- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_site/`
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
 - Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps}.py`

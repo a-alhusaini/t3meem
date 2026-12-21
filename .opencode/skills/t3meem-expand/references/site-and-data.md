@@ -10,6 +10,7 @@ t3meem/
   _data/arbiter_items.json     harvested arbiter تعميم items (in window)  ← managed by scripts
   _data/manual_items.json      everything else (gazette, CMA, SFDA, SAMA, ZATCA, chambers, …) ← edit by hand
   _data/uqn_issues.json        Umm Al-Qura Friday issues reviewed (date, issue no., saved pdf, found ids)
+  _data/overrides.json         per-id corrections verified from the original PDFs (applied last by rebuild.py)
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
   _data/groups.json            same items grouped by month (with `key`: YYYY-MM)
   _data/meta.json              window label, count, collected date

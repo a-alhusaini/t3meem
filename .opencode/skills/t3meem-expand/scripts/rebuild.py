@@ -46,6 +46,13 @@ def main():
         p = f'{repo}/_data/{fname}'
         if os.path.exists(p):
             rows.extend(json.load(open(p, encoding='utf-8')))
+    # corrections verified against the original PDFs (survive harvest re-syncs)
+    ovp = f'{repo}/_data/overrides.json'
+    if os.path.exists(ovp):
+        ov = json.load(open(ovp, encoding='utf-8'))
+        for r in rows:
+            if r.get('id') in ov:
+                r.update(ov[r['id']])
 
     seen, out = set(), []
     for r in rows:
