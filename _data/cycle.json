@@ -1,6 +1,6 @@
 {
- "cycle": 43,
- "last_done": "cycle 43 [feeds] feeds: RESULT: 1 circular-like feed candidate(s) to review",
- "next": 44,
+ "cycle": 44,
+ "last_done": "cycle 44 [bawadir] bawadir probe: RESULT: 0 circular gap(s) | 42 guide(s) for review | 1462 in-window items checked",
+ "next": 45,
  "at": "2026-12-22T00:54"
 }
