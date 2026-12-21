@@ -381,6 +381,35 @@ def main():
                 cands.append(cand(iid, '', 'gap', reason='معرّف في sweep_log غير موجود في الأرشيف'))
         add_source(sid, e.get('label', sid), ', '.join(e.get('urls', [])) or 'queries', e.get('checked', ''), cands, e.get('notes', ''))
 
+    # ---------- 7b) manual authorities from authorities.json (sweep_log.authorities) ----------
+    authp = repo / '_data/authorities.json'
+    if authp.exists():
+        auths = json.load(open(authp, encoding='utf-8'))
+        swept = sweeps.get('authorities') or {}
+        for au in auths:
+            if au.get('method') != 'manual' or au.get('ledger') is False:
+                continue
+            aid = au['id']
+            e = swept.get(aid)
+            label = f"فحص يدوي — {au.get('name', aid)}"
+            cands = []
+            if not e:
+                cands.append(cand(f"({au.get('name')}) لم يُفحص", collected, 'gap', url=au.get('listing'),
+                                  reason=f'أضف سجل الفحص في _data/sweep_log.json → authorities.{aid}'))
+                add_source(f'auth:{aid}', label, au.get('listing', ''), '', cands)
+                continue
+            if e.get('checked', '') < collected:
+                cands.append(cand('فحص قديم', e.get('checked', ''), 'gap', url=au.get('listing'),
+                                  reason=f"الفحص أقدم من تاريخ الجمع {collected} — أعد الفحص"))
+            for iid in e.get('found', []):
+                if iid in ids:
+                    cands.append(cand(iid, '', 'archived', ref=iid))
+                else:
+                    cands.append(cand(iid, '', 'gap', reason='معرّف في sweep_log.authorities غير موجود في الأرشيف'))
+            if not e.get('found'):
+                cands.append(cand('لا تعاميم داخل النافذة', '', 'excluded', reason=e.get('notes', 'فُحص: لا جديد')))
+            add_source(f'auth:{aid}', label, au.get('listing', ''), e.get('checked', ''), cands, e.get('notes', ''))
+
     # ---------- 8) orphans ----------
     seen_refs = {c['ref'] for s in sources for c in s['candidates'] if c['disposition'] == 'archived' and c.get('ref')}
     orphans = sorted(ids - seen_refs)

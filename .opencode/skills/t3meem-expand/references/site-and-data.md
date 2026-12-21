@@ -11,7 +11,8 @@ t3meem/
   _data/manual_items.json      everything else (gazette, CMA, SFDA, SAMA, ZATCA, chambers, …) ← edit by hand
   _data/uqn_issues.json        Umm Al-Qura Friday issues reviewed (date, issue no., saved pdf, found ids)
   _data/overrides.json         per-id corrections verified from the original PDFs (applied last by rebuild.py)
-  _data/sweep_log.json         dated record of manual checks (zatca, chambers, web_search, cma_pdf_dates)
+  _data/sweep_log.json         dated record of manual checks (zatca, chambers, web_search, cma_pdf_dates, authorities.<id>)
+  _data/authorities.json       authority registry: auto / aggregator / manual bodies with listing URLs
   _data/coverage.json          generated candidate ledger (coverage_audit.py)
   docs/COVERAGE.md, docs/INBOX.md   generated coverage proof + monitor inbox
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)

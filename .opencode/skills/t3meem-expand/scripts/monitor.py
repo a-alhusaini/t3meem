@@ -170,6 +170,8 @@ def main():
     # ---------- report ----------
     lines = [f'# صندوق الوارد — تعاميم جديدة محتملة (آخر فحص: {today})', '',
              f"النطاق المفحوص: {since} → {until} · المؤرشف حاليًا: {len(items)} سندًا", '']
+    authp = repo / '_data/authorities.json'
+    manual_auths = [x for x in json.load(open(authp, encoding='utf-8')) if x.get('method') == 'manual'] if authp.exists() else []
     if news:
         print(f'NEW CANDIDATES: {len(news)}')
         for i, n in enumerate(news, 1):
@@ -180,6 +182,10 @@ def main():
                       f"- المصدر: `{n['source']}` · التاريخ: {n['date'] or '—'}",
                       f"- الرابط: {n['url']}", f"- الخطوة: {n['action']}", '']
         lines += ['', 'بعد المعالجة: أضف السند إلى `_data/manual_items.json` (أو `arbiter_items`)، شغّل `rebuild.py` ثم `coverage_audit.py`.']
+        if manual_auths:
+            lines += ['', '## جهات يدوية يجب إعادة فحصها وتحديث `sweep_log.authorities`', '']
+            for au in manual_auths:
+                lines.append(f"- [ ] {au['name']} (`{au['id']}`) — {au.get('listing', '')}")
         (repo / 'docs/INBOX.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
         print(f'RESULT: {len(news)} pending — see docs/INBOX.md')
         sys.exit(1)

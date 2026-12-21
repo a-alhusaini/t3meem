@@ -79,6 +79,10 @@ python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
   ZATCA announcements, chambers (Asharqia/Abha), Arabic web searches for each month in the window.
   **Record every manual check** in `_data/sweep_log.json` (`checked` date = collection date, `found` = item ids).
   `coverage_audit.py` treats a manual source with no entry or an old `checked` date as a GAP.
+  **Manual authorities:** `_data/authorities.json` lists every body (auto / aggregator / manual). For each
+  `method: manual` authority, add `sweep_log.authorities.<id> = {checked, found, notes}` — omitted or stale ones are GAPs.
+  New entities surface this way: IA (15 Nov 2026 reinsurance circular) and GOSI (16 Nov 2026 employer-services
+  circular) were found only by this manual sweep, not by any index.
 - **Umm Al-Qura recipe (visual, never trust extracted Arabic text):**
   1. `https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD` → find `pdf-download/<id>` → download
      `https://www.uqn.gov.sa/pdf-download/<id>` → save as `assets/pdf/uqn-issue-<date>.pdf`.
@@ -165,6 +169,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - **Never silence a GAP** in `coverage_audit.py`: either archive the candidate or record why it is excluded.
 - **Never trust extracted Arabic PDF text** for dates/titles — render pages to PNG with `render_pdf.py` and read the images.
 - CMA press releases are circulars even when the title says «تهيب» or «تعتمد الأحكام التنظيمية» (not only «تعمم»).
+- Some bodies (هيئة التأمين، التأمينات الاجتماعية، وزارات…) publish circulars only via news/disclosures and have no machine-readable index. They live in `authorities.json` as `manual`, and every cycle needs a dated `sweep_log.authorities.<id>` entry. Never claim coverage of a body that isn't in `authorities.json` — add it there first.
 
 ## Troubleshooting
 
@@ -186,7 +191,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 
 ## Files
 
-- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`, `_data/sweep_log.json`
+- Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`, `_data/sweep_log.json`, `_data/authorities.json`
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
 - Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,render_pdf}.py`

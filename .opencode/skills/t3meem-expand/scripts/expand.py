@@ -75,6 +75,13 @@ def write_sweep(cache, since, until, recent_start):
               '- ZATCA announcements: https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/default.aspx  and  /ar/MediaCenter/News/Pages/default.aspx',
               '- Chambers (ministerial telegrams): https://www.chamber.org.sa/chamber-service/isc/memos  |  https://abhacci.org.sa/Circulars',
               '']
+    authp = REPO / '_data/authorities.json'
+    if authp.exists():
+        auths = [x for x in json.load(open(authp, encoding='utf-8')) if x.get('method') == 'manual' and x.get('ledger') is not False]
+        lines += ['## B2. Manual authorities — check each, record in _data/sweep_log.json -> authorities.<id>', '']
+        for au in auths:
+            lines.append(f"- [ ] {au['name']} (`{au['id']}`) — {au.get('listing', '')} — {au.get('notes', '')}")
+        lines.append('')
     lines += ['## C. Arabic web searches (run each)', '']
     for m in months:
         y, mo = m.split('-')

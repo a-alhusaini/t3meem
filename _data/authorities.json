@@ -1,0 +1,254 @@
+[
+ {
+  "id": "cma",
+  "name": "هيئة السوق المالية",
+  "method": "auto",
+  "listing": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+  "coverage_sources": [
+   "cma_circulars",
+   "cma_pr",
+   "cma_news"
+  ],
+  "notes": "تعاميم مرقّمة CircularNNN.pdf + بيانات صحفية PR + أخبار NEWS"
+ },
+ {
+  "id": "sama",
+  "name": "البنك المركزي السعودي",
+  "method": "auto",
+  "listing": "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+  "coverage_sources": [
+   "sama"
+  ],
+  "notes": "كتيب القواعد — تعاميم البنك المركزي"
+ },
+ {
+  "id": "sfda",
+  "name": "الهيئة العامة للغذاء والدواء",
+  "method": "auto",
+  "listing": "https://www.sfda.gov.sa/ar/circulars",
+  "coverage_sources": [
+   "sfda"
+  ],
+  "notes": "القرارات والتعاميم — يُدرج «تعميم/آلية» وتُستبعد قرارات الحظر"
+ },
+ {
+  "id": "uqn",
+  "name": "جريدة أم القرى (الجريدة الرسمية)",
+  "method": "auto",
+  "listing": "https://portal.uqn.gov.sa/",
+  "coverage_sources": [
+   "uqn"
+  ],
+  "notes": "أعداد الجمعة — التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات"
+ },
+ {
+  "id": "arbiter",
+  "name": "فهرس آربيتر (مجمّع)",
+  "method": "aggregator",
+  "listing": "https://law.arbiter.sa/circulars",
+  "coverage_sources": [
+   "arbiter"
+  ],
+  "notes": "يغطي وزارة العدل، الموانئ، السياحة، الغذاء والدواء، ساما، هيئة السوق، المراجعين والمحاسبين، أمانة جدة؛ آخر تحديث له 2026-11-18"
+ },
+ {
+  "id": "zatca",
+  "name": "هيئة الزكاة والضريبة والجمارك",
+  "method": "manual",
+  "ledger": false,
+  "sweep_key": "zatca",
+  "listing": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+  "notes": "الإعلانات التوجيهية في News وElan؛ لا توجد صفحة تعاميم قابلة للحصر الآلي"
+ },
+ {
+  "id": "chambers",
+  "name": "الغرف التجارية (تعاميم منقولة)",
+  "method": "manual",
+  "ledger": false,
+  "sweep_key": "chambers",
+  "listing": "https://www.chamber.org.sa/chamber-service/isc/memos",
+  "notes": "تعاميم الوزارات المنقولة للقطاع الخاص (مثل وزارة التجارة)"
+ },
+ {
+  "id": "ia",
+  "name": "هيئة التأمين",
+  "method": "manual",
+  "listing": "https://www.ia.gov.sa/Regulations",
+  "notes": "تبويب «التعاميم» في صفحة اللوائح (يُحمَّل ديناميكيًا) + إفصاحات تداول السعودية + مجمّعا رفوف/ريحان"
+ },
+ {
+  "id": "chi",
+  "name": "مجلس الضمان الصحي",
+  "method": "manual",
+  "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024"
+ },
+ {
+  "id": "mc",
+  "name": "وزارة التجارة",
+  "method": "manual",
+  "listing": "https://mc.gov.sa/",
+  "notes": "البرقيات والتعاميم تظهر في الأخبار وغرف التجارة"
+ },
+ {
+  "id": "hrsd",
+  "name": "وزارة الموارد البشرية والتنمية الاجتماعية",
+  "method": "manual",
+  "listing": "https://www.hrsd.gov.sa/media-center/news",
+  "notes": "قرارات وتعاميم التوطين والعمل — تُراجع الأخبار وقرارات الوزير"
+ },
+ {
+  "id": "momah",
+  "name": "وزارة البلديات والإسكان",
+  "method": "manual",
+  "listing": "https://momah.gov.sa/",
+  "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة"
+ },
+ {
+  "id": "moh",
+  "name": "وزارة الصحة",
+  "method": "manual",
+  "listing": "https://www.moh.gov.sa/",
+  "notes": "تعاميم الوزارة للمنشآت الصحية"
+ },
+ {
+  "id": "moe",
+  "name": "وزارة التعليم",
+  "method": "manual",
+  "listing": "https://moe.gov.sa/",
+  "notes": "تعاميم الوزارة للجامعات والتعليم العام"
+ },
+ {
+  "id": "mot",
+  "name": "وزارة النقل والخدمات اللوجستية",
+  "method": "manual",
+  "listing": "https://mot.gov.sa/",
+  "notes": "تعاميم النقل البري والبحري والسككي"
+ },
+ {
+  "id": "tga",
+  "name": "الهيئة العامة للنقل",
+  "method": "manual",
+  "listing": "https://tga.gov.sa/",
+  "notes": "تعاميم أنشطة النقل ووسطاء الشحن"
+ },
+ {
+  "id": "mof",
+  "name": "وزارة المالية",
+  "method": "manual",
+  "listing": "https://mof.gov.sa/",
+  "notes": "التعاميم المالية والمشتريات الحكومية + ما ينشر في أم القرى"
+ },
+ {
+  "id": "muhu",
+  "name": "وزارة الحج والعمرة",
+  "method": "manual",
+  "listing": "https://haj.gov.sa/",
+  "notes": "تعاميم الحج والعمرة"
+ },
+ {
+  "id": "saso",
+  "name": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+  "method": "manual",
+  "listing": "https://www.saso.gov.sa/",
+  "notes": "التعاميم الفنية واللوائح الفنية"
+ },
+ {
+  "id": "rega",
+  "name": "الهيئة العامة للعقار",
+  "method": "manual",
+  "listing": "https://rega.gov.sa/",
+  "notes": "تعاميم الأنشطة العقارية"
+ },
+ {
+  "id": "gosi",
+  "name": "المؤسسة العامة للتأمينات الاجتماعية",
+  "method": "manual",
+  "listing": "https://www.gosi.gov.sa/",
+  "notes": "تعاميم التأمينات للمنشآت"
+ },
+ {
+  "id": "gaca",
+  "name": "الهيئة العامة للطيران المدني",
+  "method": "manual",
+  "listing": "https://gaca.gov.sa/",
+  "notes": "تعاميم الطيران المدني والناقلين"
+ },
+ {
+  "id": "cst",
+  "name": "هيئة الاتصالات والفضاء والتقنية",
+  "method": "manual",
+  "listing": "https://www.cst.gov.sa/regulations-and-licenses",
+  "notes": "التعاميم التنظيمية لمقدمي الخدمة"
+ },
+ {
+  "id": "scfhs",
+  "name": "الهيئة السعودية للتخصصات الصحية",
+  "method": "manual",
+  "listing": "https://scfhs.org.sa/",
+  "notes": "تعاميم الممارسين الصحيين"
+ },
+ {
+  "id": "gac",
+  "name": "الهيئة العامة للمنافسة",
+  "method": "manual",
+  "listing": "https://gac.gov.sa/",
+  "notes": "تعاميم المنافسة والامتثال"
+ },
+ {
+  "id": "nca",
+  "name": "الهيئة الوطنية للأمن السيبراني",
+  "method": "manual",
+  "listing": "https://nca.gov.sa/",
+  "notes": "تعاميم وضوابط الأمن السيبراني (نُشر أحدها في أم القرى 2 أكتوبر 2026)"
+ },
+ {
+  "id": "sdaia",
+  "name": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+  "method": "manual",
+  "listing": "https://sdaia.gov.sa/",
+  "notes": "تعاميم حماية البيانات والذكاء الاصطناعي"
+ },
+ {
+  "id": "saip",
+  "name": "الهيئة السعودية للملكية الفكرية",
+  "method": "manual",
+  "listing": "https://saip.gov.sa/",
+  "notes": "تعاميم الملكية الفكرية"
+ },
+ {
+  "id": "edaa",
+  "name": "مركز إيداع الأوراق المالية وتداول السعودية",
+  "method": "manual",
+  "listing": "https://www.saudiexchange.sa/",
+  "notes": "تعاميم السوق وإيداع للشركات المدرجة"
+ },
+ {
+  "id": "gae",
+  "name": "الهيئة العامة للترفيه",
+  "method": "manual",
+  "listing": "https://gea.gov.sa/",
+  "notes": "تعاميم الترفيه"
+ },
+ {
+  "id": "moc",
+  "name": "وزارة الثقافة",
+  "method": "manual",
+  "listing": "https://www.moc.gov.sa/",
+  "notes": "تعاميم القطاع الثقافي"
+ },
+ {
+  "id": "spga",
+  "name": "الهيئة العامة لعقارات الدولة",
+  "method": "manual",
+  "listing": "https://spga.gov.sa/",
+  "notes": "تعاميم عقارات الدولة"
+ },
+ {
+  "id": "monshaat",
+  "name": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+  "method": "manual",
+  "listing": "https://monshaat.gov.sa/",
+  "notes": "تعاميم المنشآت"
+ }
+]

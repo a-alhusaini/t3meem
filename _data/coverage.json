@@ -9,13 +9,13 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 10,
-  "candidates": 123,
-  "archived": 58,
-  "excluded": 65,
+  "sources": 36,
+  "candidates": 149,
+  "archived": 60,
+  "excluded": 89,
   "gaps": 0,
   "orphans": 0,
-  "archived_items": 39
+  "archived_items": 41
  },
  "sources": [
   {
@@ -1148,6 +1148,604 @@
      "disposition": "archived",
      "ref": "sama-circulars-11111",
      "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:ia",
+   "label": "فحص يدوي — هيئة التأمين",
+   "url": "https://www.ia.gov.sa/Regulations",
+   "checked": "2026-12-21",
+   "notes": "فُحص تبويب اللوائح/التعاميم (تحميل ديناميكي) وإفصاحات تداول السعودية والصحافة: أُدرج تعميم إعادة التأمين (15 نوفمبر 2026). مشروع لائحة الاستثمار (استطلاع 13 ديسمبر) مستبعد.",
+   "counts": {
+    "candidates": 1,
+    "archived": 1,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "ia-reinsurance-cession",
+     "date": "",
+     "disposition": "archived",
+     "ref": "ia-reinsurance-cession",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:chi",
+   "label": "فحص يدوي — مجلس الضمان الصحي",
+   "url": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+   "checked": "2026-12-21",
+   "notes": "القرارات والتعاميم على chi.gov.sa — آخر تحديث 2025؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين (2024). لا جديد داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "القرارات والتعاميم على chi.gov.sa — آخر تحديث 2025؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين (2024). لا جديد داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mc",
+   "label": "فحص يدوي — وزارة التجارة",
+   "url": "https://mc.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "برقية نقل أذون المواد الكيميائية (1 نوفمبر) أُدرجت عبر الغرف. لا تعاميم أخرى داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "برقية نقل أذون المواد الكيميائية (1 نوفمبر) أُدرجت عبر الغرف. لا تعاميم أخرى داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:hrsd",
+   "label": "فحص يدوي — وزارة الموارد البشرية والتنمية الاجتماعية",
+   "url": "https://www.hrsd.gov.sa/media-center/news",
+   "checked": "2026-12-21",
+   "notes": "قرارات التوطين (94 مهنة هندسية 8 نوفمبر، 17 مهنة مالية 22 نوفمبر، 16 مهنة نقل 17 ديسمبر) قرارات وزارية/لوائح تنظيمية لا تعاميم؛ تعديل لائحة العمالة المنزلية (9 ديسمبر) لائحة. لا تعاميم بالمعنى الدقيق.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "قرارات التوطين (94 مهنة هندسية 8 نوفمبر، 17 مهنة مالية 22 نوفمبر، 16 مهنة نقل 17 ديسمبر) قرارات وزارية/لوائح تنظيمية لا تعاميم؛ تعديل لائحة العمالة المنزلية (9 ديسمبر) لائحة. لا تعاميم بالمعنى الدقيق.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:momah",
+   "label": "فحص يدوي — وزارة البلديات والإسكان",
+   "url": "https://momah.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ مشروع جدول مخالفات المواقف التجارية استطلاع (3 ديسمبر) مستبعد.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ مشروع جدول مخالفات المواقف التجارية استطلاع (3 ديسمبر) مستبعد.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:moh",
+   "label": "فحص يدوي — وزارة الصحة",
+   "url": "https://www.moh.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "بحث «تعميم وزارة الصحة» أظهر تعميم وزارة الصحة الكويتية عن اشتراطات الحج (30 نوفمبر) — غير سعودي ومستبعد. لا تعاميم سعودية داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "بحث «تعميم وزارة الصحة» أظهر تعميم وزارة الصحة الكويتية عن اشتراطات الحج (30 نوفمبر) — غير سعودي ومستبعد. لا تعاميم سعودية داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:moe",
+   "label": "فحص يدوي — وزارة التعليم",
+   "url": "https://moe.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "ضوابط الشراكة مع القطاع الخاص (20 نوفمبر) وضوابط تخفيض النصاب (13 ديسمبر) ضوابط تنظيمية لمجلس/وزارة التعليم وليست تعاميم؛ لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "ضوابط الشراكة مع القطاع الخاص (20 نوفمبر) وضوابط تخفيض النصاب (13 ديسمبر) ضوابط تنظيمية لمجلس/وزارة التعليم وليست تعاميم؛ لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mot",
+   "label": "فحص يدوي — وزارة النقل والخدمات اللوجستية",
+   "url": "https://mot.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة (أخبار رقابية فقط).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة (أخبار رقابية فقط).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:tga",
+   "label": "فحص يدوي — الهيئة العامة للنقل",
+   "url": "https://tga.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ تعميم فاتورة الرحلات المنسوب لهيئة تنظيم النقل البري أردني ومستبعد.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ تعميم فاتورة الرحلات المنسوب لهيئة تنظيم النقل البري أردني ومستبعد.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:mof",
+   "label": "فحص يدوي — وزارة المالية",
+   "url": "https://mof.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم جديدة بعد آليات المادة (11) (18 ديسمبر) المُدرجة؛ لائحة المشتريات الحكومية (4 ديسمبر) لائحة مستبعدة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم جديدة بعد آليات المادة (11) (18 ديسمبر) المُدرجة؛ لائحة المشتريات الحكومية (4 ديسمبر) لائحة مستبعدة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:muhu",
+   "label": "فحص يدوي — وزارة الحج والعمرة",
+   "url": "https://haj.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة (أخبار ومذكرات تفاهم فقط).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة (أخبار ومذكرات تفاهم فقط).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:saso",
+   "label": "فحص يدوي — الهيئة السعودية للمواصفات والمقاييس والجودة",
+   "url": "https://www.saso.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:rega",
+   "label": "فحص يدوي — الهيئة العامة للعقار",
+   "url": "https://rega.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة (أخبار ومنافسات فقط).",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة (أخبار ومنافسات فقط).",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gosi",
+   "label": "فحص يدوي — المؤسسة العامة للتأمينات الاجتماعية",
+   "url": "https://www.gosi.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "أُدرج تعميم التأمينات الاجتماعية (16 نوفمبر 2026) عن 10 تحسينات لأصحاب العمل (إعفاء المنشآت الخارجة من السوق، تقسيط فوق 30 ألف ريال).",
+   "counts": {
+    "candidates": 1,
+    "archived": 1,
+    "excluded": 0,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "gosi-service-improvements",
+     "date": "",
+     "disposition": "archived",
+     "ref": "gosi-service-improvements",
+     "reason": null,
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gaca",
+   "label": "فحص يدوي — الهيئة العامة للطيران المدني",
+   "url": "https://gaca.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ اللائحة الاقتصادية لخدمات المناولة (قرار مجلس إدارة، 11 ديسمبر) لائحة مستبعدة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ اللائحة الاقتصادية لخدمات المناولة (قرار مجلس إدارة، 11 ديسمبر) لائحة مستبعدة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:cst",
+   "label": "فحص يدوي — هيئة الاتصالات والفضاء والتقنية",
+   "url": "https://www.cst.gov.sa/regulations-and-licenses",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ استطلاعات (نطاقات ترددية) مستبعدة؛ تعديل لائحة الاتصالات (19 ديسمبر) لائحة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ استطلاعات (نطاقات ترددية) مستبعدة؛ تعديل لائحة الاتصالات (19 ديسمبر) لائحة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:scfhs",
+   "label": "فحص يدوي — الهيئة السعودية للتخصصات الصحية",
+   "url": "https://scfhs.org.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gac",
+   "label": "فحص يدوي — الهيئة العامة للمنافسة",
+   "url": "https://gac.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ مسودة الدليل الإرشادي لقطاع المركبات (استطلاع 10 ديسمبر) مستبعدة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ مسودة الدليل الإرشادي لقطاع المركبات (استطلاع 10 ديسمبر) مستبعدة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:nca",
+   "label": "فحص يدوي — الهيئة الوطنية للأمن السيبراني",
+   "url": "https://nca.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم جديدة داخل النافذة بعد تعميم 2 أكتوبر المُدرج من أم القرى.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم جديدة داخل النافذة بعد تعميم 2 أكتوبر المُدرج من أم القرى.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:sdaia",
+   "label": "فحص يدوي — الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+   "url": "https://sdaia.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:saip",
+   "label": "فحص يدوي — الهيئة السعودية للملكية الفكرية",
+   "url": "https://saip.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:edaa",
+   "label": "فحص يدوي — مركز إيداع الأوراق المالية وتداول السعودية",
+   "url": "https://www.saudiexchange.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:gae",
+   "label": "فحص يدوي — الهيئة العامة للترفيه",
+   "url": "https://gea.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة؛ مشروع اللائحة التنفيذية لنظام الأنشطة الترفيهية استطلاع (29 نوفمبر) مستبعد.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة؛ مشروع اللائحة التنفيذية لنظام الأنشطة الترفيهية استطلاع (29 نوفمبر) مستبعد.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:moc",
+   "label": "فحص يدوي — وزارة الثقافة",
+   "url": "https://www.moc.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:spga",
+   "label": "فحص يدوي — الهيئة العامة لعقارات الدولة",
+   "url": "https://spga.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
+     "url": null
+    }
+   ]
+  },
+  {
+   "id": "auth:monshaat",
+   "label": "فحص يدوي — الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+   "url": "https://monshaat.gov.sa/",
+   "checked": "2026-12-21",
+   "notes": "لا تعاميم داخل النافذة.",
+   "counts": {
+    "candidates": 1,
+    "archived": 0,
+    "excluded": 1,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "لا تعاميم داخل النافذة",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "لا تعاميم داخل النافذة.",
      "url": null
     }
    ]
