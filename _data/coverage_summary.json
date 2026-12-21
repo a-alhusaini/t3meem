@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "window": {
   "since": "2026-09-21",
   "until": "2026-12-21",
@@ -9,10 +9,10 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 61,
-  "candidates": 174,
-  "archived": 61,
-  "excluded": 113,
+  "sources": 62,
+  "candidates": 383,
+  "archived": 63,
+  "excluded": 320,
   "gaps": 0,
   "orphans": 0,
   "archived_items": 42
@@ -52,6 +52,12 @@
    "candidates": 30,
    "archived": 2,
    "excluded": 28,
+   "gaps": 0
+  },
+  "bawadir": {
+   "candidates": 209,
+   "archived": 2,
+   "excluded": 207,
    "gaps": 0
   },
   "uqn": {

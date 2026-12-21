@@ -20,12 +20,18 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 - **تصدير JSON**: `/assets/data/circulars.json` (رابط في تذييل الصفحة).
 - كل روابط الأصول والمصادر تفتح في تبويب جديد.
 
+## المبدأ: المصدر الرسمي أولًا
+
+الأرشيف يُبنى من مصادر الجهات الرسمية مباشرةً (هيئة السوق، ساما، الغذاء والدواء، أم القرى…). المجمّعات (آربيتر، رفوف، بوادر) تُستخدم **للمقارنة وكشف ما فات** فقط، ثم يُؤرشف أصل الجهة الرسمي ويوضع رابطه في `source`. عدد المرشحين في سجل التغطية: 383 عبر 59 جهة/مصدرًا.
+
 ## الأدلة والمهارة
 
 | الملف | الغرض |
 |---|---|
 | [`docs/how-to-expand.md`](docs/how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة (سير العمل الكامل بالأوامر) |
 | [`docs/how-to-monitor.md`](docs/how-to-monitor.md) | إثبات التغطية (سجل المرشحين) والمراقبة المستمرة (`monitor.py`) والطريق نحو الثقة الكاملة |
+| [`docs/how-to-automate.md`](docs/how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |
+| [`docs/AUTHORITIES.md`](docs/AUTHORITIES.md) | دليل الجهات المرصودة (59 جهة) — مُولَّد آليًا |
 | [`docs/COVERAGE.md`](docs/COVERAGE.md) | **تقرير التغطية المُولَّد آليًا**: كل مرشح داخل النافذة وقراره (مُدرج/مستبعد بسبب) — 0 فراغات |
 | [`docs/INBOX.md`](docs/INBOX.md) | صندوق وارد التعاميم الجديدة المُولَّد من `monitor.py` |
 | [`docs/how-to-add-one-circular.md`](docs/how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند |
@@ -33,7 +39,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | [`docs/sources.md`](docs/sources.md) | خريطة المصادر الرسمية وسجل الجهات `_data/authorities.json` |
 | [`.opencode/skills/t3meem-expand/SKILL.md`](.opencode/skills/t3meem-expand/SKILL.md) | **مهارة المشروع** (خاصة بـ t3meem، غير مثبتة عالميًا): سير العمل والمزالق |
 | `.opencode/skills/t3meem-expand/references/` | دليل المصادر التفصيلي + مرجع البيانات والموقع |
-| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `render_pdf.py` (PDF→PNG للقراءة البصرية) |
+| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `bawadir_probe.py` (مقارنة 78 جهة عبر بوادر) · `gen_authorities_doc.py` (دليل الجهات) · `common.py` (جلب مخبّأ ومطابقة) · `ci.sh` (فحص كامل) |
 
 من داخل OpenCode وأنت في مجلد `t3meem` يمكن استدعاء المهارة بـ `@t3meem-expand`.
 
@@ -102,6 +108,8 @@ t3meem/
   _data/overrides.json         تصحيحات موثّقة من الأصول (الرقم/التاريخ/العنوان)
   _data/authorities.json       سجل الجهات (58 جهة: auto/aggregator/manual) + روابط صفحات التعاميم
   _data/watch_state.json       خط أساس فهارس رفوف (بصمات عناوين) لمقارنة الجديد
+  _data/bawadir_window.json    لقطة بوادر لمرشحي النافذة (78 جهة) للمقارنة
+  _data/coverage_summary.json  ملخص التغطية (JSON) للاستخدام البرمجي
   docs/COVERAGE.md · docs/INBOX.md   تقرير التغطية وصندوق الوارد (مُولَّدان آليًا)
   docs/                        الأدلة (how-to)
   .opencode/skills/t3meem-expand/   مهارة المشروع: SKILL.md + references/ + scripts/
@@ -134,7 +142,7 @@ python3 .opencode/skills/t3meem-expand/scripts/verify.py
 - `expand.py` يكتب `_data/window.json` وقائمة المتابعة `/tmp/t3meem-harvest/SWEEP.md`.
 - `audit_gaps.py` يطبع `[GAP]` لكل مرشح داخل النافذة غير مُدرج بعد (مع الرابط والخطوة التالية).
 - `coverage_audit.py` يثبت أن كل مرشح ظاهر في المصادر القانونية داخل النافذة له قرار: مُدرج أو مستبعد بسبب — وإلا `GAP`/orphan.
-- **سجل الجهات** `_data/authorities.json` (58 جهة: 5 آلية/مجمّعة + 53 جهة يدوية تغطي الوزارات والهيئات والمراكز) — كل جهة يدوية يجب تسجيل فحصها بتاريخه في `sweep_log.authorities`، وإلا فهي فراغ.
+- **سجل الجهات** `_data/authorities.json` (59 جهة: 6 آلية/مجمّعة + 53 جهة يدوية تغطي الوزارات والهيئات والمراكز) — كل جهة يدوية يجب تسجيل فحصها بتاريخه في `sweep_log.authorities`، وإلا فهي فراغ.
 - وجد سجل التغطية والبحث اليدوي تعاميم خارج الفهارس الآلية: **هيئة التأمين** (15 نوفمبر) و**التأمينات الاجتماعية** (16 نوفمبر) و**هيئة السوق** (30 سبتمبر) — لهذا سجل الجهات اليدوية جزء من الإثبات.
 - `monitor.py` يراقب ما بعد آخر جمع (ويستدعي `watch_indexes.py` لمقارنة فهارس رفوف بخط الأساس في `_data/watch_state.json`); اضبطه على cron (مثال في `docs/how-to-monitor.md`).
 - تعاميم المساهمين ومستندات العرض الخاصة بشركة بعينها تُستبعد تلقائيًا في السكربتات.

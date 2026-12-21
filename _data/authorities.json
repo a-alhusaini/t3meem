@@ -425,5 +425,15 @@
   "method": "manual",
   "listing": "https://scega.gov.sa/",
   "notes": "تعاميم المعارض والمؤتمرات"
+ },
+ {
+  "id": "bawadir",
+  "name": "مجمّع بوادر (78 جهة — مقارنة)",
+  "method": "aggregator",
+  "listing": "https://bawadir.io/en/regulators",
+  "coverage_sources": [
+   "bawadir"
+  ],
+  "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py."
  }
 ]

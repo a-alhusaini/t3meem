@@ -120,3 +120,16 @@ Dates are Gregorian; Hijri is shown when the source provides it.
 - **CHI** `chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx`: parseable HTML (docNN.pdf links + titles), but site TLS chain needs `curl -k`; last updated 2025.
 - **Saudi Exchange / Edaa / Tadawul**: Akamai 403 on curl; manual + news mirrors (argaam, maaal) currently.
 - **GOSI / IA 2026 circulars** were found only via news/disclosures and have no public circular text; keep them in `authorities.json` as manual and record the source of record in `note`.
+
+
+## 12. Bawadir.io (cross-regulator cross-check)
+
+- `https://bawadir.io/en/regulators` lists 78 Saudi regulators. Regulator pages are **server-rendered** with
+  `?from=YYYY-MM-DD&to=YYYY-MM-DD&sort=newest&page=N`; each item is `<article class="item">` with title,
+  notation (`SAMA · Press Release`, `IA · Regulations`, `UQN · Regulation`, …), `Published on Month DD, YYYY`,
+  instrument URL and an original `Source` link. `type=guidance` filter exists but is nearly empty.
+- `bawadir_probe.py` harvests the whole window into `_data/bawadir_window.json`; `coverage_audit.py` dispositions
+  every item (circular → must be archived; guide/controls & regulation/law → excluded; news/licensing/violations
+  → aggregated excluded). Window 2026-09-21..12-21: 1,478 items — mostly press releases; only two
+  «Circular Telegram» entries (82241, 40725), both already archived. No misses found.
+- **Rule:** aggregators (arbiter, rufof, bawadir) are comparison aids only. Always archive the official original.

@@ -48,6 +48,18 @@ NON_CIRCULAR = (
 )
 
 
+def bw_kind(x):
+    txt = (x.get('title', '') + ' ' + x.get('notation', '')).lower()
+    if any(k in txt for k in ('circular', 'telegram', 'تعميم')):
+        return 'circular'
+    if any(k in txt for k in ('guide', 'guideline', 'controls', 'requirements', 'framework', 'policy', 'manual')):
+        return 'guide'
+    if any(k in txt for k in ('regulation', 'law', 'rules', 'decree', 'ministerial decision', 'council decision',
+                              'royal order', 'consultation', 'technical regulation', 'implementing', 'violation')):
+        return 'regulation'
+    return 'other'
+
+
 def is_circularish(title, kind):
     if any(k in title for k in ('تعمم', 'تعميم')):
         return True
@@ -293,6 +305,40 @@ def main():
                     cands.append(cand(title, iso, 'gap', url=full, reason='بطاقة NEWS غير مصنفة — راجعها يدويًا'))
         add_source('cma_news', 'هيئة السوق المالية — الأخبار (NEWS)', CMA_NEWS, today, cands,
                    'تُصنَّف كل بطاقات النافذة؛ «تعتمد الأحكام التنظيمية» يجب أن تطابق تعميمًا مُدرجًا و«تستطلع» مستبعدة.')
+
+    # ---------- 5b) Bawadir cross-regulator snapshot (optional cross-check, never the only source) ----------
+    bwp = repo / '_data/bawadir_window.json'
+    if bwp.exists():
+        bw = json.load(open(bwp, encoding='utf-8'))
+        cands = []
+        if bw.get('since') == since and bw.get('until') == until:
+            other = 0
+            for x in bw.get('items', []):
+                k = bw_kind(x)
+                if k == 'circular':
+                    nums = re.findall(r'\b\d{5}\b', x.get('title', ''))
+                    aid = None
+                    for it in items:
+                        if (x.get('source') and x['source'] in (it.get('source') or '')) or item_matches(it, x.get('title', ''), nums):
+                            aid = it['id']; break
+                    if aid:
+                        cands.append(cand(x['title'], x.get('date', ''), 'archived', ref=aid, url=x.get('url')))
+                    else:
+                        cands.append(cand(x['title'], x.get('date', ''), 'gap', url=x.get('source') or x.get('url'),
+                                          reason='بيان تعميم في بوادر غير مُدرج — تحقق من المصدر الرسمي وأدرجه'))
+                elif k in ('guide', 'regulation'):
+                    cands.append(cand(x['title'][:160], x.get('date', ''), 'excluded',
+                                      reason=('دليل/ضوابط — ليس تعميمًا' if k == 'guide' else 'نظام/لائحة/قرار — ليس تعميمًا'),
+                                      url=x.get('url')))
+                else:
+                    other += 1
+            if other:
+                cands.append(cand(f'أخبار وتراخيص ومخالفات أخرى — {other} بندًا (بوادر)', '', 'excluded',
+                                  reason='Press releases / licensing / violations — ليست تعاميم', url='https://bawadir.io/en/regulators'))
+        else:
+            cands.append(cand('(لقطة بوادر لا تطابق النافذة الحالية)', '', 'gap', reason='أعد تشغيل bawadir_probe.py لهذه النافذة'))
+        add_source('bawadir', 'مجمّع بوادر — 78 جهة (لقطة النافذة)', 'https://bawadir.io/en/regulators', today, cands,
+                   'يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.')
 
     # ---------- 6) Umm Al-Qura Fridays (registry) ----------
     reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []

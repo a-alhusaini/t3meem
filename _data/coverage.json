@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21",
+ "generated": "2026-12-22",
  "window": {
   "since": "2026-09-21",
   "until": "2026-12-21",
@@ -9,10 +9,10 @@
   "collected": "2026-12-21"
  },
  "summary": {
-  "sources": 61,
-  "candidates": 174,
-  "archived": 61,
-  "excluded": 113,
+  "sources": 62,
+  "candidates": 383,
+  "archived": 63,
+  "excluded": 320,
   "gaps": 0,
   "orphans": 0,
   "archived_items": 42
@@ -22,7 +22,7 @@
    "id": "arbiter",
    "label": "فهرس آربيتر للتعاميم والقرارات",
    "url": "https://law.arbiter.sa/circulars",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "يُفلتر داخل النافذة؛ الأنواع: تعميم (مُدرج)، قرار (مستبعد)، إشعارات المساهمين (مستبعدة).",
    "counts": {
     "candidates": 32,
@@ -293,7 +293,7 @@
    "id": "sama",
    "label": "البنك المركزي السعودي — تعاميم البنك المركزي",
    "url": "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "",
    "counts": {
     "candidates": 2,
@@ -324,7 +324,7 @@
    "id": "sfda",
    "label": "الهيئة العامة للغذاء والدواء — القرارات والتعاميم",
    "url": "https://www.sfda.gov.sa/ar/circulars",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "",
    "counts": {
     "candidates": 12,
@@ -435,7 +435,7 @@
    "id": "cma_circulars",
    "label": "هيئة السوق المالية — أحدث 15 تعميمًا (CircularNNN.pdf)",
    "url": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "لا تعرض الصفحة تواريخ؛ يُطابق المُدرج ويُقرأ تاريخ البقية بصريًا ويسجَّل في sweep_log.",
    "counts": {
     "candidates": 15,
@@ -570,7 +570,7 @@
    "id": "cma_pr",
    "label": "هيئة السوق المالية — البيانات الصحفية (PR)",
    "url": "https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "كل بطاقات النافذة تُصنَّف: تعمم/تعميم/تهيب → يجب أن تكون مُدرجة، وغيرها يُستبعد بسبب معروف.",
    "counts": {
     "candidates": 5,
@@ -625,7 +625,7 @@
    "id": "cma_news",
    "label": "هيئة السوق المالية — الأخبار (NEWS)",
    "url": "https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "تُصنَّف كل بطاقات النافذة؛ «تعتمد الأحكام التنظيمية» يجب أن تطابق تعميمًا مُدرجًا و«تستطلع» مستبعدة.",
    "counts": {
     "candidates": 30,
@@ -877,10 +877,1697 @@
    ]
   },
   {
+   "id": "bawadir",
+   "label": "مجمّع بوادر — 78 جهة (لقطة النافذة)",
+   "url": "https://bawadir.io/en/regulators",
+   "checked": "2026-12-22",
+   "notes": "يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.",
+   "counts": {
+    "candidates": 209,
+    "archived": 2,
+    "excluded": 207,
+    "gaps": 0
+   },
+   "candidates": [
+    {
+     "title": "\"Municipalities and Housing\" Reinforces the Prohibition on Selling and Offering Tobacco to Those Under 18 Years of Age.. with a Violation Fine of Up to SAR 5,00",
+     "date": "2026-11-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/balady-bd57177e4d23"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Requirements for Tailoring Shops Take into Account the Needs of the Investor and Beneficiary and Maintain the Safety of ",
+     "date": "2026-11-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/balady-477337c46f1c"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Regulation of Transportation Repair Workshops Raises Service Quality and Improves the Urban Environment",
+     "date": "2026-10-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/balady-e936f684bb74"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Compliance with Men's Barbershop Requirements Protects Beneficiaries' Health and Raises Service Quality",
+     "date": "2026-10-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/balady-2bd5084840ee"
+    },
+    {
+     "title": "\"Eiaar\" Issues the Third Part of the Guidance Guides for Bankruptcy Trustees Titled \"Building the Proposal\"",
+     "date": "2026-10-07",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bkc-21bc6bb18e62"
+    },
+    {
+     "title": "The Custodian of the Two Holy Mosques Issues a Royal Order Promoting 22 Judges at the Board of Grievances",
+     "date": "2026-12-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-80a67b5d955a"
+    },
+    {
+     "title": "H.E. Dr. Al-Uhaidib Launches the Set of Principles for Cancellation of Violations and Administrative Penalties",
+     "date": "2026-12-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-e71deb5f59cd"
+    },
+    {
+     "title": "The President of the Board of Grievances Expresses Gratitude to the Leadership on the Occasion of Approving the Amendment of the Board of Grievances Regulation",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-e9d3340ab457"
+    },
+    {
+     "title": "The Board of Grievances Seeks Opinions on Amending the Enforcement Law before the Board of Grievances and Its Implementing Regulation",
+     "date": "2026-11-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-d8941cac5517"
+    },
+    {
+     "title": "The Board of Grievances Concludes Its Participation in the Global Summit on Artificial Intelligence Regulation in London",
+     "date": "2026-11-07",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-e38008b4c950"
+    },
+    {
+     "title": "Custodian of the Two Holy Mosques Issues a Royal Order Promoting and Appointing 26 Judges at the Board of Grievances",
+     "date": "2026-10-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-ee2199406412"
+    },
+    {
+     "title": "The Board of Grievances Solicits Opinions on Amending the Implementing Regulation of the Pleadings Law",
+     "date": "2026-10-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/bog-8b64a9ff30d1"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on the Proposed Development of Regulatory Provisions for Public Real Estate Funds and Traded Real Estate Fund",
+     "date": "2026-12-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-9405268e2667"
+    },
+    {
+     "title": "Licensing Marwood Capital to Conduct Investment Management and Arranging in Securities Business Activities, and Its Fulfillment of the Requirements for Commenci",
+     "date": "2026-12-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-757e0cd0229f"
+    },
+    {
+     "title": "The Authority Clarifies Paragraph (B) of Article Three of the Market Conduct Regulation",
+     "date": "2026-11-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-647b410c2a93"
+    },
+    {
+     "title": "Authorization for the FinTech Experimentation of Moneydoo Arabia Limited to Trial the Distribution of Investment Funds and Real Estate Investment Funds Service,",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-d3444deaeb6e"
+    },
+    {
+     "title": "Licensing Azimut MENA to conduct investment management activity in securities business, and its fulfillment of the requirements for commencing operations",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-0dc7c88e52ba"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on the Regulatory Provisions for the Parallel Market \"Nomu\"",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-44c800c4a310"
+    },
+    {
+     "title": "Licensing WPL Capital to Conduct Investment Management and Fund Operating Activities and Arranging in Securities Business, and Its Fulfillment of the Requiremen",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-6ae4281b95ee"
+    },
+    {
+     "title": "Capital Market Authority: Acceptance of a Request to Register a Class Action Lawsuit Filed by an Investor Against a Number of Board Members and Audit Committee ",
+     "date": "2026-11-19",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-21b7ee2da168"
+    },
+    {
+     "title": "Licensing Tarmiz Capital Financial Company to Conduct Investment Management and Arranging Activities and Its Fulfillment of Business Commencement Requirements",
+     "date": "2026-11-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-09039ce2cc01"
+    },
+    {
+     "title": "Licensing of Musharakat Al-Safaqat for Investment Company to Practice Advisory Activity and Its Fulfillment of Business Commencement Requirements",
+     "date": "2026-11-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-034cc0333956"
+    },
+    {
+     "title": "Licensing Sukuk Al-Maliyah Company to conduct investment management and fund operation activities in securities business, and its fulfillment of the requirement",
+     "date": "2026-11-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-0942828da527"
+    },
+    {
+     "title": "Licensing Barclays Capital Saudi Arabia to Conduct the Activities of Arranging and Advising in Securities Business, and Its Fulfillment of the Requirements for ",
+     "date": "2026-11-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-b557e79bea49"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on the Proposed Project to Enhance Disclosure within the Management Discussion of Financial Performance Secti",
+     "date": "2026-10-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-61fbae386ba1"
+    },
+    {
+     "title": "Licensing State Street Saudi Arabia Financial Solutions to conduct investment management and fund operations activities in securities business, and its fulfillm",
+     "date": "2026-10-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-956f063b828f"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on Developing Disclosure Requirements for Investment Funds",
+     "date": "2026-10-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-288b3ea34ccf"
+    },
+    {
+     "title": "Licensing Al-Khwarizmi Financial Company to Conduct the Activity of Providing Advice on Securities Business, and Its Fulfillment of the Requirements for Commenc",
+     "date": "2026-10-15",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-f2d1e3b39c37"
+    },
+    {
+     "title": "Licensing of Saden Investment to Conduct the Activity of Advising on Securities Business, and Its Fulfillment of the Requirements for Commencing Operations",
+     "date": "2026-10-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-3ade5f9da296"
+    },
+    {
+     "title": "Licensing of EQCM Company to conduct investment management activity and its fulfillment of the requirements for commencing business",
+     "date": "2026-10-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-d6ca6e120922"
+    },
+    {
+     "title": "Licensing of Digital Two Financial to conduct investment management activity in securities business, and its fulfillment of the requirements for commencing oper",
+     "date": "2026-10-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-2e05f171b968"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on the Draft Regulatory Provisions for Earnings Discussion Meetings",
+     "date": "2026-09-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-71fa2b2c50e1"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on Regulatory Provisions Related to the Draft Rules for Conducting Securities Business in Financial Markets O",
+     "date": "2026-09-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-fae71548b023"
+    },
+    {
+     "title": "Capital Market Authority Seeks Public Consultation on Regulatory Provisions Relating to the Draft Controls on Algorithmic Trading",
+     "date": "2026-09-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/cma-768689648706"
+    },
+    {
+     "title": "Royal Order Renames Diriyah Gate Development Authority as Diriyah Development Authority",
+     "date": "2026-11-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/dgda-3167df29de69"
+    },
+    {
+     "title": "The General Authority of Foreign Trade Holds an Introductory Workshop on the Commercial Processing System and Its Implementing Regulation for the Private Sector",
+     "date": "2026-12-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/gaft-7556213b7655"
+    },
+    {
+     "title": "The Authority publishes a draft update of the \"Regulatory Regulation for Practicing Military Industries Activities\" on the Istitla platform",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/gami-6e11a77e3a4f"
+    },
+    {
+     "title": "The General Authority for Military Industries launches an Advisory Guide for Business Continuity Management in the Military Industries Sector",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/gami-b721ea34ed85"
+    },
+    {
+     "title": "The Authority Renews its Business Continuity Management System Certificate (ISO 22301)",
+     "date": "2026-10-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/gfsa-3ce2ff8e58f6"
+    },
+    {
+     "title": "Minister of Finance, Chairman of the Board of Directors of the General Organization for Social Insurance, Expresses Gratitude to the Leadership on the Occasion ",
+     "date": "2026-11-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/gosi-240a29a7acf2"
+    },
+    {
+     "title": "Human Rights Commission Invites Interested Parties to Review the Results Report of the Consultation on the Quality of Electronic Services Provided by the HRC",
+     "date": "2026-11-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/hrc-f03568f35165"
+    },
+    {
+     "title": "Human Rights Commission Invites Interested Parties to Review the Results Report of the Consultation on the Quality of Electronic Services Provided by the HRC",
+     "date": "2026-11-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/hrc-4623b39d4ff9"
+    },
+    {
+     "title": "Human Rights Commission Holds Panel Discussion to Strengthen the Framework for the Rights of Persons with Intellectual Disabilities",
+     "date": "2026-09-28",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/hrc-07b8f8187cd3"
+    },
+    {
+     "title": "Insurance Authority Suspends ASIG from Issuing Comprehensive Vehicle Insurance Policies, Excluding Renewals, Effective 24/09/2026, for Violating Supervisory and",
+     "date": "2026-09-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/ia-89710f5ee749"
+    },
+    {
+     "title": "The Insurance Authority announces the suspension of United Cooperative Assurance Company from issuing or renewing insurance policies for all insurance products,",
+     "date": "2026-09-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/ia-b98b564a9e63"
+    },
+    {
+     "title": "Ministry of Environment, Water and Agriculture Announces the Start of Implementing the Decision to Halt Perennial Fodder Cultivation Effective Today",
+     "date": "2026-11-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/mewa-ff7e9a71505c"
+    },
+    {
+     "title": "Ministry of Environment, Water and Agriculture Opens Public Consultation on the Participatory Budget",
+     "date": "2026-10-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/mewa-3ceb1e4b9bf7"
+    },
+    {
+     "title": "Ministry of Environment, Water and Agriculture Approves the Regulatory Controls for Camel Trading to Develop the Sector, Protect the Rights of Dealers, and Prom",
+     "date": "2026-09-28",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/mewa-dd9ae85e2c59"
+    },
+    {
+     "title": "The Ministry of Human Resources and Social Development introduces amendments to the \"Domestic Labor and Those in a Similar Status Regulation\"",
+     "date": "2026-12-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/mhrsd-7626afcb6ad1"
+    },
+    {
+     "title": "Ministry of Human Resources and Social Development Penalizes 67 Recruitment Offices for Violating the Rules of Practicing Recruitment and Providing Labor Servic",
+     "date": "2026-11-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/mhrsd-1abdc2abf8bc"
+    },
+    {
+     "title": "Ministry of Energy Conducts 14,991 Inspections, Detects 727 Violations in October",
+     "date": "2026-11-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moe-b06b64a6d109"
+    },
+    {
+     "title": "Ministry of Health Monitors Sick Leave Violations and Takes Action Against Violators",
+     "date": "2026-11-28",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moh-abae68bb9e5d"
+    },
+    {
+     "title": "\"Health\" summons a health practitioner for investigation into a violation of beneficiaries' privacy",
+     "date": "2026-10-07",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moh-6667f7391904"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (8,038) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week",
+     "date": "2026-12-19",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-f81d0759c67e"
+    },
+    {
+     "title": "Ministry of Interior: Fine, Imprisonment, and Deportation — Penalty for the Expatriate Who Works for His Own Account",
+     "date": "2026-12-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-8b0ebba14d5e"
+    },
+    {
+     "title": "8,797 Violators of Residency, Labor, and Border Security Regulations Apprehended in One Week",
+     "date": "2026-12-12",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-1f7145b532fb"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (8,871) Violators of Residency, Labor, and Border Security Regulations Across the Kingdom's Regions in One Week",
+     "date": "2026-12-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-2b6fbeae38dc"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (9,169) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week",
+     "date": "2026-11-28",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-c9fe306cbbc5"
+    },
+    {
+     "title": "Saudi-Omani Security Cooperation Dismantles Criminal Network and Thwarts Attempt to Smuggle 500,000 Tablets Subject to Medical Circulation Regulation",
+     "date": "2026-11-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-91726f550b10"
+    },
+    {
+     "title": "Within a Week.. 10,783 Violators of Residency, Work, and Border Security Regulations Apprehended",
+     "date": "2026-11-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-3540fa0e9a78"
+    },
+    {
+     "title": "Ministry of Interior: Imprisonment, Fine, and Ban on Recruitment Sponsorship for the Individual Employer Who Enables His Workers to Work for Others or on Their ",
+     "date": "2026-11-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-f1816ffad456"
+    },
+    {
+     "title": "Apprehension of 11,952 Violators of Residency, Work, and Border Security Regulations Across All Regions of the Kingdom Within One Week",
+     "date": "2026-11-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-29353f8f27be"
+    },
+    {
+     "title": "11,587 Violators of Residency, Work, and Border Security Regulations Apprehended in One Week",
+     "date": "2026-11-07",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-0b49c0d43486"
+    },
+    {
+     "title": "Ministry of Interior: Fine, Imprisonment, and Deportation for Those Who Transport, Employ, Shelter, or Conceal Violators of the Residency and Work Regulations",
+     "date": "2026-11-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-e6e3989f9a5d"
+    },
+    {
+     "title": "13,357 Violators of Residency, Work, and Border Security Regulations Apprehended in One Week",
+     "date": "2026-10-31",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-e310d9a6357f"
+    },
+    {
+     "title": "Apprehension of 13,905 Violators of Residency, Work, and Border Security Regulations Within One Week",
+     "date": "2026-10-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-7f9d1d126dd9"
+    },
+    {
+     "title": "Within a Week.. 13,822 Violators of Residency, Work, and Border Security Regulations Apprehended",
+     "date": "2026-10-17",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-6786393ae4c0"
+    },
+    {
+     "title": "Within a Week.. 13,822 Violators of Residency, Work, and Border Security Regulations Apprehended",
+     "date": "2026-10-17",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-ac03dfeada8a"
+    },
+    {
+     "title": "Based on the Directives of the Custodian of the Two Holy Mosques in Response to the Request of the Chairman of the Presidential Leadership Council of Yemen.. Mi",
+     "date": "2026-10-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-7fc0e1fd97f5"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (11,819) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions Within One Week",
+     "date": "2026-10-03",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-7714b659c6eb"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (11,819) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions Within One Week",
+     "date": "2026-10-03",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-f725175312b4"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (13,628) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week",
+     "date": "2026-09-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-787b09abdec6"
+    },
+    {
+     "title": "Joint Field Campaigns Apprehend (13,628) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week",
+     "date": "2026-09-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-dc22c92b55ec"
+    },
+    {
+     "title": "Ministry of Interior: Financial fine of up to SAR 100,000 for establishments employing expatriates in violation of regulations",
+     "date": "2026-09-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-6d45402d2925"
+    },
+    {
+     "title": "Ministry of Interior: Financial fine of up to SAR 100,000 for establishments employing expatriates in violation of regulations",
+     "date": "2026-09-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/moi-895e57c49ca2"
+    },
+    {
+     "title": "The Ministry of Municipalities and Housing Calls on Beneficiaries to Come Forward and Submit Their Objections to Outstanding Unpaid Municipal Violations That Ha",
+     "date": "2026-12-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-410c94fb4f9f"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing Affirms the Necessity of Compliance with Communications Antenna Installation Requirements",
+     "date": "2026-11-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-bbb4b9d47b1c"
+    },
+    {
+     "title": "\"Municipalities and Housing\" Reinforces the Prohibition on Selling and Offering Tobacco to Those Under 18 Years of Age.. with a Violation Fine of Up to SAR 5,00",
+     "date": "2026-11-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-6d76b7e13cbb"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Requirements for Tailoring Shops Take into Account the Needs of the Investor and Beneficiary and Maintain the Safety of ",
+     "date": "2026-11-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-40a0b3f6cf95"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing announces the adoption of Controls for regulating real estate dispositions on lands subject to White Land Fees",
+     "date": "2026-11-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-7e9995687e37"
+    },
+    {
+     "title": "The Ministers of 'Municipalities and Housing' and 'Education' Witness the Launch of the Partnership Framework with the Non-Profit Sector in Municipal Real Estat",
+     "date": "2026-10-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-dbfab6902646"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Regulation of Transportation Repair Workshops Raises Service Quality and Improves the Urban Environment",
+     "date": "2026-10-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-06bacb1bb2ea"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing: Compliance with Men's Barbershop Requirements Protects Beneficiaries' Health and Raises Service Quality",
+     "date": "2026-10-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-737488a860d6"
+    },
+    {
+     "title": "Ministry of Municipalities and Housing Issues Updated Requirements for Ice Cream Shops.. to Regulate the Activity and Control Food Safety Requirements",
+     "date": "2026-10-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/momrah-298ec24f6d2e"
+    },
+    {
+     "title": "National Health Insurance Center Launches a Public Consultation on Two Mechanisms for Developing Healthcare Service Purchasing",
+     "date": "2026-10-05",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/nhic-3830636c515d"
+    },
+    {
+     "title": "His Excellency the Attorney General Extends Gratitude to the Leadership on the Occasion of the Issuance of the Royal Order Approving the Regulation on the Profe",
+     "date": "2026-10-21",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/pp-35b4ec44047d"
+    },
+    {
+     "title": "The Royal Commission organizes a training workshop on design guidelines for the architecture of Makkah Al-Mukarramah and the Holy Sites",
+     "date": "2026-09-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/rcmc-2968f64aeccc"
+    },
+    {
+     "title": "The Saudi Council of Engineers Develops Controls for the Practice of Engineering Expertise Work to Enhance the Quality and Reliability of Reports",
+     "date": "2026-11-15",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/sce-a649f27ca574"
+    },
+    {
+     "title": "SERA Issues the District Cooling Service Provision Guide to Regulate the Relation Between Beneficiaries and Service Providers and Clarify the Rights of Both Par",
+     "date": "2026-11-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/sera-7686b76ef279"
+    },
+    {
+     "title": "SERA Issues Updated Self-Consumption Renewable Energy Regulations",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/sera-98cc0ff92c14"
+    },
+    {
+     "title": "Saudi Geological Survey Invites Feedback on the Draft Rules Governing the Practice of the Geological Consulting Profession",
+     "date": "2026-11-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/sgs-bdedda83c67a"
+    },
+    {
+     "title": "On a Saudi Initiative.. the International Accounting Standards Board Proposes an Amendment to an International Accounting Standard Addressing the Presentation o",
+     "date": "2026-12-15",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/socpa-178114afe4f1"
+    },
+    {
+     "title": "The Authority Completes the Translation of the Industry-Based Guidance Accompanying the International Sustainability Standard (IFRS S2)",
+     "date": "2026-12-08",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/socpa-42bb4cbe2133"
+    },
+    {
+     "title": "Closure of 45 Water Filling Stations and Suspension of 11 Violating Tankers in Riyadh to Protect Public Health and the Safety of Beneficiaries",
+     "date": "2026-12-10",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/swa-50c4fc58c75d"
+    },
+    {
+     "title": "Taqeem issues the \"Comprehensive Professional Guide for Valuation Works\"",
+     "date": "2026-10-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/taqeem-a10dacf41de3"
+    },
+    {
+     "title": "Approval of the Implementing Regulation for Domestic Workers and Those of Similar Status",
+     "date": "2026-12-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-1c2a4bbacf6c"
+    },
+    {
+     "title": "Approval of the Mechanisms, Arrangements, and Procedures Required to Enforce Article Eleven of the Regulation for the Management of Seized and Confiscated Funds",
+     "date": "2026-12-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-8293e6647772"
+    },
+    {
+     "title": "Implementing Regulation for Domestic Workers and Those in a Similar Status",
+     "date": "2026-12-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-83099818cede"
+    },
+    {
+     "title": "Amendment of Article Thirteen of the Implementing Regulation of the Communications and Information Technology Law",
+     "date": "2026-12-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-92071db46e9d"
+    },
+    {
+     "title": "Mechanisms, Arrangements, and Procedures Required to Enforce Article Eleven of the System for Managing Seized and Confiscated Funds in Money Laundering Crimes, ",
+     "date": "2026-12-18",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-be1575c93871"
+    },
+    {
+     "title": "Approval of the Agreement Establishing the Saudi-Sudanese Coordination Council",
+     "date": "2026-12-15",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-14212465e7b8"
+    },
+    {
+     "title": "Implementing Regulation of the Deposit Law",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-159258f06130"
+    },
+    {
+     "title": "Implementing Regulation of the Cooperatives Law",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3b3e9889f971"
+    },
+    {
+     "title": "Approval of the Implementing Regulation of the Cooperatives Law",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-67026187e8cd"
+    },
+    {
+     "title": "Rules for Applying the Violations and Penalties Schedule for Tourist Hospitality Facility Activity in the Cities of Makkah Al-Mukarramah and Madinah Al-Munawwar",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-8372da522b56"
+    },
+    {
+     "title": "Addition of a Paragraph to the Rules and Violations Schedule for Tourist Hospitality Facility Activity in the Cities of Makkah Al-Mukarramah and Madinah Al-Muna",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-af5dbfc55e35"
+    },
+    {
+     "title": "The Economic Regulation for Ground Handling Services, Air Cargo Services, and Aircraft Maintenance Services",
+     "date": "2026-12-11",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e7ac824d4af6"
+    },
+    {
+     "title": "Extension of the Period Stipulated in Article Eight of the Regulatory Arrangements of the National Center for Palms and Dates",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-0cd87b245e52"
+    },
+    {
+     "title": "The Statute of King Abdulaziz Foundation for Research and Archives (Darah) Non-Profit Institution",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3e86c839f7a7"
+    },
+    {
+     "title": "Approval of the State General Budget for Fiscal Year 1448/1449 AH (2027) (Royal Decree M/153)",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-55a40fe25444"
+    },
+    {
+     "title": "Approval of the Amendment to the Advocacy Law",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-577902975ebb"
+    },
+    {
+     "title": "Conversion of Darah King Abdulaziz Fund into an Establishment to Be Named the Darah King Abdulaziz Non-Profit Establishment",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-67e267b77890"
+    },
+    {
+     "title": "Amendment of the Board of Grievances Law",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-72eb7943cee7"
+    },
+    {
+     "title": "Amendment of the Name of the Diriyah Gate Development Authority to \"Diriyah Development Authority\"",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7bd9c869f05d"
+    },
+    {
+     "title": "Approval of Amendments to the Law of Advocacy (Royal Decree M/152)",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7ea1098ed5b3"
+    },
+    {
+     "title": "Deletion of a Paragraph from Article One Hundred and Sixty-Four of the Implementing Regulation of the Code of Criminal Procedure",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-a1c4f22ee2dd"
+    },
+    {
+     "title": "Amendment of the Board of Grievances Law (Royal Decree M/151)",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-a7f707accc3b"
+    },
+    {
+     "title": "Estimation and Approval of State Revenues and Expenditures for Fiscal Year 2027",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-b6a1f16c9643"
+    },
+    {
+     "title": "Approval of the Regulation of the National Curriculum Center",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c175f6fa6056"
+    },
+    {
+     "title": "Approval of the Implementing Regulation of the Government Tenders and Procurement Law",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c4317759bf60"
+    },
+    {
+     "title": "Amendment to a Paragraph in Article Three of the Market Conduct Regulation",
+     "date": "2026-12-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-ca1bdc2a843c"
+    },
+    {
+     "title": "Approval of the Consumer Protection Law",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-b3fb7de93c8c"
+    },
+    {
+     "title": "Integrated Circuit Layout-Designs Law",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-2e222d79864a"
+    },
+    {
+     "title": "Circular Telegram No. 40725 dated 8 Jumada al-Ula 1448 AH (30 October 2026)",
+     "date": "2026-11-27",
+     "disposition": "archived",
+     "ref": "uqn-4002504",
+     "reason": null,
+     "url": "https://bawadir.io/en/instruments/uqn-56de2ac2b0eb"
+    },
+    {
+     "title": "Establishment of an institution named the Darin and Tarout Island Development Authority",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6b3b581a9f6f"
+    },
+    {
+     "title": "Amendment of a Paragraph in the Implementing Regulation for White Land Fees",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6dc84b32bdf5"
+    },
+    {
+     "title": "Regulation of Judges' Employment Affairs",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-79ed08612b25"
+    },
+    {
+     "title": "Approval of the Patents and Utility Models Law (Royal Decree M/124)",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-87fe7e308f0d"
+    },
+    {
+     "title": "Designs Law",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-91ddaf6331f1"
+    },
+    {
+     "title": "Regulation of Darin Island and Tarout Development Authority",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-93a3075c1eab"
+    },
+    {
+     "title": "Approval of the Consumer Protection Law (Royal Decree M/143)",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-b351823e7fae"
+    },
+    {
+     "title": "Decision No. 482, dated 7 Jumada al-Thani 1448 AH (17 November 2026)",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c3bcea663c4f"
+    },
+    {
+     "title": "New Plant Varieties System",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-ce5073bf7d4e"
+    },
+    {
+     "title": "Approval of the Patents, Utility Models, New Plant Varieties, Layout Designs of Integrated Circuits, and Industrial Designs Regulations",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e62225344bcc"
+    },
+    {
+     "title": "Patents and Utility Models Law",
+     "date": "2026-11-27",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-f27d153840c0"
+    },
+    {
+     "title": "Economic Participation Policy",
+     "date": "2026-11-26",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-edb4f1f003c7"
+    },
+    {
+     "title": "Approval of the State General Budget 2027",
+     "date": "2026-11-24",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-646f3fd92115"
+    },
+    {
+     "title": "Controls for Recreation in King Abdulaziz Royal Reserve",
+     "date": "2026-11-20",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-1af2d0f61de6"
+    },
+    {
+     "title": "Approval of the Controls for Recreation in King Abdulaziz Royal Reserve",
+     "date": "2026-11-20",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-48365ca770db"
+    },
+    {
+     "title": "Controls for Outsourcing in Partnership with the Private and Non-Profit Sectors in General Education",
+     "date": "2026-11-20",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7de24a3a6a6e"
+    },
+    {
+     "title": "Update and Addition of Specifications in Annex No. (1) of the General Technical Regulation for Energy Efficiency and Addition of a Specification in Annex No. (1",
+     "date": "2026-11-20",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-8a844f91661e"
+    },
+    {
+     "title": "Circular Telegram No. 82241 dated 16/10/1447 AH",
+     "date": "2026-11-20",
+     "disposition": "archived",
+     "ref": "uqn-82241",
+     "reason": null,
+     "url": "https://bawadir.io/en/instruments/uqn-8b3c0f0de0c0"
+    },
+    {
+     "title": "Amendment to the Advocacy Law",
+     "date": "2026-11-17",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-287e577bd23a"
+    },
+    {
+     "title": "Royal Order Appointing General Fayyad al-Ruwayli as Acting Commander of the Joint Forces",
+     "date": "2026-11-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-94a9364a372f"
+    },
+    {
+     "title": "Approval of the Commercial Transactions Law",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-33f11ddd48ad"
+    },
+    {
+     "title": "Approval of the Commercial Transactions Law (Royal Decree M/132)",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-0eb56e79d73c"
+    },
+    {
+     "title": "Approval of the Renewable Energy for Self-Consumption Implementing Regulation Document",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-1452a5424294"
+    },
+    {
+     "title": "Guide for Providing District Cooling Services",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-1d77c0830d72"
+    },
+    {
+     "title": "Transfer of Competencies and Mandates from the General Authority for Exhibitions and Conferences to the National Events Center and the Saudi Investment Promotio",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6532ad881358"
+    },
+    {
+     "title": "Approval of the Rules for Financial Oversight of Endowment Accounts Supervised or Managed by a Government Entity",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-a28fdc9cc7b9"
+    },
+    {
+     "title": "Amendment to the Decision Support Center Regulation",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-ae086d14ef6f"
+    },
+    {
+     "title": "Implementing Regulation for Renewable Energy for Self-Consumption",
+     "date": "2026-11-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-db95338ee8cf"
+    },
+    {
+     "title": "Approval of the District Cooling Service Provision Guide Document",
+     "date": "2026-11-12",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-76766e97857b"
+    },
+    {
+     "title": "Amendment of Clause Seven of the Regulatory Arrangements of the Saudi Esports Federation",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-132ef62d0bea"
+    },
+    {
+     "title": "Basic Statute of Riyadh Health City Corporation",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-22ea0887812e"
+    },
+    {
+     "title": "Approval of the Establishment of Riyadh Health City Institution",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-392d24161d73"
+    },
+    {
+     "title": "Approval of Amendments to the Implementing Regulation for Educational Transportation Activity",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7ab244896eb9"
+    },
+    {
+     "title": "Approval of the Implementing Regulation for the Activity of Passenger Transport by Autonomous Vehicles",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-9e75a815b670"
+    },
+    {
+     "title": "Amendment of a Sub-Paragraph in the Rules Governing and Regulating the Oversight of Government Entities Receiving Gifts and Donations",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-bfc6b7aeaf39"
+    },
+    {
+     "title": "Implementing Regulation for the Activity of Passenger Transport by Autonomous Vehicles",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-d04efbd1eecd"
+    },
+    {
+     "title": "Approval of the Regulatory Arrangements for the Royal Institute of Anthropology and Cultural Studies",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e4f6a524b40b"
+    },
+    {
+     "title": "Amendments to the Provisions of the Implementing Regulation for Educational Transportation Activity",
+     "date": "2026-11-06",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-ee105878fc71"
+    },
+    {
+     "title": "Approval of the National Space Policy",
+     "date": "2026-11-03",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-595a8e9e6c64"
+    },
+    {
+     "title": "Custodian of the Two Holy Mosques Issues Two Royal Orders Promoting (172) Members of the Public Prosecution",
+     "date": "2026-11-01",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-b71ceaf5e110"
+    },
+    {
+     "title": "تعديل المادة الثانية عشرة من الترتيبات التنظيمية لبرنامج التنمية الريفية الزراعية المستدامة",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-1093f4e21d93"
+    },
+    {
+     "title": "المقابل المالي السنوي عن السعة المحجوزة تعاقديًّا وغير المستغلة",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-33c1c739c536"
+    },
+    {
+     "title": "الموافقة على اللائحة التنفيذية لضوابط إعداد واعتماد وتنفيذ خطط إعادة تأهيل الأوساط البيئية",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3b9d77f0f71d"
+    },
+    {
+     "title": "إلغاء اللجنة الوطنية للبرمجيات الحكومية الحرة ومفتوحة المصدر",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-883f0212413d"
+    },
+    {
+     "title": "اللائحة المنظمة للمؤسسات التعليمية الخاصة",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-9dc4609c938e"
+    },
+    {
+     "title": "تعديل اللائحة التنفيذية لنظام التسجيل العيني للعقار",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-abdc426f4833"
+    },
+    {
+     "title": "جدول تصنيف مخالفات الأمن السيبراني وما يقابلها من العقوبات",
+     "date": "2026-10-30",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-bfad91ac2717"
+    },
+    {
+     "title": "Decision No. 343, dated 18 Rabi' al-Thani 1448 AH (29 September 2026)",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-01ddcdc0e8ab"
+    },
+    {
+     "title": "Amendment to Article Six of the Regulations of the General Authority for Defense Development",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-201b3bb12444"
+    },
+    {
+     "title": "Amendment of the Regulations of the General Authority for Foreign Trade",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-4c48094fc12f"
+    },
+    {
+     "title": "Appointment of His Royal Highness the Minister of Defense as Chairman of the Board of Directors of the General Authority for Defense Development",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-4eec8f6e2c61"
+    },
+    {
+     "title": "Approval of the Implementing Regulation of the Enforcement Law",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7829535846cc"
+    },
+    {
+     "title": "Amendment of membership-continuity provisions in the Judiciary Law, the Board of Grievances Law, the Public Prosecution Law, and the Oversight and Anti-Corrupti",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-a1703303855f"
+    },
+    {
+     "title": "Rules for Auditors of Entities Subject to the Supervision of the Capital Market Authority",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c01b3af184bb"
+    },
+    {
+     "title": "Approval of the Governance of Studying Transformation Requests",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c6f4a90c4fab"
+    },
+    {
+     "title": "Approval of the Merger of the General Authority for Foreign Trade and the Saudi Export Development Authority into a Single Authority under the Name of the Gener",
+     "date": "2026-10-23",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-ca884d98fb65"
+    },
+    {
+     "title": "Approval of the Patents and Utility Models Law",
+     "date": "2026-10-20",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-8172ea6b45e3"
+    },
+    {
+     "title": "Approval of the Higher Education Fund Regulation",
+     "date": "2026-10-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-95f08d6d23c0"
+    },
+    {
+     "title": "Cancellation of Council of Ministers Resolution No. 106 dated 14/02/1440 AH",
+     "date": "2026-10-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-406f17cbdf9c"
+    },
+    {
+     "title": "Requirements and Conditions for Pleasure Boat Rental Activity",
+     "date": "2026-10-16",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-cf6c05a957e3"
+    },
+    {
+     "title": "Approval of the Schedule of Penalties for Municipal Violations Related to the Competencies of the Ministry of Commerce",
+     "date": "2026-10-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7b82c469afc5"
+    },
+    {
+     "title": "Schedule of Penalties for Municipal Violations 1444 AH (2023) Related to the Competence of the Ministry of Commerce",
+     "date": "2026-10-14",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c4241a545778"
+    },
+    {
+     "title": "Mechanisms and Procedures Required for the Implementation of Royal Order No. 54152 dated 05/07/1447 AH",
+     "date": "2026-10-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-61170391caf7"
+    },
+    {
+     "title": "Approval of the Mechanisms and Procedures Required for the Implementation of the Provisions of Royal Order No. 54152 dated 5/7/1447 AH",
+     "date": "2026-10-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-8f00e217b2d2"
+    },
+    {
+     "title": "Approval of the Kingdom's Accession to the Humanitarian Funds of the Organisation of Islamic Cooperation",
+     "date": "2026-10-13",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-9c40c4c0c7a3"
+    },
+    {
+     "title": "Approval of the Guide for Transporting Livestock and Their Products",
+     "date": "2026-10-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-055e31465706"
+    },
+    {
+     "title": "Mosques and their facilities shall be among the public facilities to which the Public Facilities Protection Regulation applies",
+     "date": "2026-10-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-0a9af353aa1d"
+    },
+    {
+     "title": "Guide for Transporting Livestock and Their Products",
+     "date": "2026-10-09",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c4c004c70588"
+    },
+    {
+     "title": "Remuneration of Boards of Directors and Their Equivalents for Government Institutions, Authorities, and Agencies",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3d140db5d5b5"
+    },
+    {
+     "title": "Approval of the Import Licenses Guide",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-7642830190be"
+    },
+    {
+     "title": "Implementing Regulation for the Revival of Unknown and Inactive Endowments",
+     "date": "2026-10-02",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c1a0d4d545eb"
+    },
+    {
+     "title": "Mosques and their facilities are subject to the Public Facilities Protection Regulation until the Endowments Regulation project comes into force",
+     "date": "2026-09-29",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-3f939b0bcbf7"
+    },
+    {
+     "title": "Approval of Amendments to the Judiciary Law Regarding Judicial Career Grades and Their Qualification Requirements (Royal Decree M/100)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-09ede0fe81b2"
+    },
+    {
+     "title": "Approval of the Amendment to Article One Hundred and Thirteenth of the Implementing Regulation of the Government Tenders and Procurement Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-29c89665f6a5"
+    },
+    {
+     "title": "Amendment of Two Clauses of the Royal Decree Concerning the Board of Directors of the Saudi Arabian Scout Association (Cabinet Decision No. 301)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-4a8a04832335"
+    },
+    {
+     "title": "Approval of the Guide to Regulatory Controls for Camel Trading",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6aaa6b4262d1"
+    },
+    {
+     "title": "Requirements for Providing a Financial Guarantee to Obtain a General Travel and Tourism Services Category License",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-6c29821bfe46"
+    },
+    {
+     "title": "Regulatory Controls for Camel Trading",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "دليل/ضوابط — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-9f7462e01fe8"
+    },
+    {
+     "title": "Approval of the Amendment to the Judiciary Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-c6f364830dff"
+    },
+    {
+     "title": "Approval of the Amendment to the Rules and Arrangements Governing the Treatment of Employees and Workers in the Sectors Targeted for Transformation and Privatiz",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-d07687382f1b"
+    },
+    {
+     "title": "Royal Decree M/101, dated 3 Rabi' al-Thani 1448 AH (14 September 2026)",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e036e576965e"
+    },
+    {
+     "title": "Article One Hundred and Thirteenth of the Implementing Regulation of the Government Tenders and Procurement Law",
+     "date": "2026-09-25",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e1b07e99bd00"
+    },
+    {
+     "title": "Appreciating the Role of Military and Security Sectors in Defending the Homeland",
+     "date": "2026-09-22",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/uqn-e3eea090ff63"
+    },
+    {
+     "title": "Zakat, Tax and Customs Authority Reviews Results of Engagement with the Draft Classification of Violations and Penalties for Real Estate Transaction Tax",
+     "date": "2026-10-04",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "نظام/لائحة/قرار — ليس تعميمًا",
+     "url": "https://bawadir.io/en/instruments/zatca-3f995437a9fe"
+    },
+    {
+     "title": "أخبار وتراخيص ومخالفات أخرى — 1270 بندًا (بوادر)",
+     "date": "",
+     "disposition": "excluded",
+     "ref": null,
+     "reason": "Press releases / licensing / violations — ليست تعاميم",
+     "url": "https://bawadir.io/en/regulators"
+    }
+   ]
+  },
+  {
    "id": "uqn",
    "label": "جريدة أم القرى — أعداد النافذة (كل يوم جمعة)",
    "url": "https://portal.uqn.gov.sa/",
-   "checked": "2026-12-21",
+   "checked": "2026-12-22",
    "notes": "كل جمعة إما أن تنتج سندًا مُدرجًا أو تُسجّل «لا تعاميم» في uqn_issues.json.",
    "counts": {
     "candidates": 13,

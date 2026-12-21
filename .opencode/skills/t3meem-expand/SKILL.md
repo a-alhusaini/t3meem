@@ -157,6 +157,9 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Watches arbiter cache, SAMA, SFDA, any new CMA `CircularNNN.pdf` not archived/not dated in sweep_log,
   CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays, plus **undated title indexes** via
   `watch_indexes.py` (rufof.com agency lists for SAMA/IA/MOJ/MOMAH/HRSD; baseline hashes in `_data/watch_state.json`).
+- **Cross-check aggregators are secondary**: `bawadir_probe.py` harvests bawadir.io's 78 regulators for the window
+  into `_data/bawadir_window.json` (fed to the ledger); rufof via `watch_indexes.py`; arbiter. They never replace
+  the official source — always archive the agency original and put the direct URL in `source`.
 - ZATCA/chambers/web search remain manual.
 - Schedule it (cron example in `docs/how-to-monitor.md`); process the inbox with the normal add-item flow.
 - After handling rufof new-title alerts, accept the new baseline: `python3 .opencode/skills/t3meem-expand/scripts/watch_indexes.py --update-baseline`.
@@ -173,6 +176,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - If the original PDF contradicts stored metadata (number/date/title), put the correction in `_data/overrides.json` (per id) — do not edit the generated file.
 - **Never silence a GAP** in `coverage_audit.py`: either archive the candidate or record why it is excluded.
 - **Never trust extracted Arabic PDF text** for dates/titles — render pages to PNG with `render_pdf.py` and read the images.
+- **Direct sources first**: build/maintain direct harvesters for each body (CMA/SAMA/SFDA/Umm Al-Qura are direct today). Aggregators (arbiter, rufof, bawadir) are cross-checks; if an aggregator shows a circular, archive the official original and cite the agency URL.
 - CMA press releases are circulars even when the title says «تهيب» or «تعتمد الأحكام التنظيمية» (not only «تعمم»).
 - Some bodies (هيئة التأمين، التأمينات الاجتماعية، وزارات…) publish circulars only via news/disclosures and have no machine-readable index. They live in `authorities.json` as `manual`, and every cycle needs a dated `sweep_log.authorities.<id>` entry. Never claim coverage of a body that isn't in `authorities.json` — add it there first.
 
@@ -201,5 +205,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,render_pdf,uqn_issue}.py`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`
