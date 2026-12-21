@@ -6,8 +6,8 @@
 
 - السندات المؤرشفة: **48**
 - المصادر المفحوصة في هذا السجل: **64**
-- المرشحون داخل النافذة (كل المصادر): **189**
-- مُدرج في الأرشيف: **75** · مستبعد بسبب: **113** · فراغات: **1**
+- المرشحون داخل النافذة (كل المصادر): **382**
+- مُدرج في الأرشيف: **77** · مستبعد بسبب: **305** · فراغات: **0**
 - سندات بلا مصدر مُثبت (orphans): **0**
 
 **كيف يُقرأ هذا التقرير؟** لكل مصدر قائمة قانونية (فهرس/صفحة/سجل) تُسرد منها كل المرشحين داخل النافذة؛
@@ -23,7 +23,7 @@
 | هيئة السوق المالية — أحدث 15 تعميمًا (CircularNNN.pdf) | 15 | 6 | 9 | 0 | 2026-12-22 |
 | هيئة السوق المالية — البيانات الصحفية (PR) | 5 | 4 | 1 | 0 | 2026-12-22 |
 | هيئة السوق المالية — الأخبار (NEWS) | 30 | 2 | 28 | 0 | 2026-12-22 |
-| مجمّع بوادر — 78 جهة (لقطة النافذة) | 1 | 0 | 0 | 1 | 2026-12-22 |
+| مجمّع بوادر — 78 جهة (لقطة النافذة) | 194 | 2 | 192 | 0 | 2026-12-22 |
 | وزارة السياحة — صفحة الأطر التنظيمية (تعاميم) | 8 | 8 | 0 | 0 | 2026-12-22 |
 | الهيئة العامة للموانئ — واجهة Strapi /api/circulars | 6 | 6 | 0 | 0 | 2026-12-22 |
 | جريدة أم القرى — أعداد النافذة (كل يوم جمعة) | 13 | 6 | 7 | 0 | 2026-12-22 |
@@ -226,7 +226,200 @@
 - آخر فحص: 2026-12-22
 - ملاحظة: يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.
 
-- ⛔ فراغ | — | (لقطة بوادر لا تطابق النافذة الحالية) — أعد تشغيل bawadir_probe.py لهذه النافذة
+- ➖ مستبعد | 2026-11-10 | "Municipalities and Housing" Reinforces the Prohibition on Selling and Offering Tobacco to Those Under 18 Years of Age.. with a Violation Fine of Up to SAR 5,00 — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/balady-bd57177e4d23
+- ➖ مستبعد | 2026-11-05 | Ministry of Municipalities and Housing: Requirements for Tailoring Shops Take into Account the Needs of the Investor and Beneficiary and Maintain the Safety of  — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/balady-477337c46f1c
+- ➖ مستبعد | 2026-10-21 | Ministry of Municipalities and Housing: Regulation of Transportation Repair Workshops Raises Service Quality and Improves the Urban Environment — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/balady-e936f684bb74
+- ➖ مستبعد | 2026-10-13 | Ministry of Municipalities and Housing: Compliance with Men's Barbershop Requirements Protects Beneficiaries' Health and Raises Service Quality — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/balady-2bd5084840ee
+- ➖ مستبعد | 2026-10-07 | "Eiaar" Issues the Third Part of the Guidance Guides for Bankruptcy Trustees Titled "Building the Proposal" — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/bkc-21bc6bb18e62
+- ➖ مستبعد | 2026-12-13 | The Custodian of the Two Holy Mosques Issues a Royal Order Promoting 22 Judges at the Board of Grievances — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-80a67b5d955a
+- ➖ مستبعد | 2026-12-06 | H.E. Dr. Al-Uhaidib Launches the Set of Principles for Cancellation of Violations and Administrative Penalties — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-e71deb5f59cd
+- ➖ مستبعد | 2026-12-04 | The President of the Board of Grievances Expresses Gratitude to the Leadership on the Occasion of Approving the Amendment of the Board of Grievances Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-e9d3340ab457
+- ➖ مستبعد | 2026-11-11 | The Board of Grievances Seeks Opinions on Amending the Enforcement Law before the Board of Grievances and Its Implementing Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-d8941cac5517
+- ➖ مستبعد | 2026-11-07 | The Board of Grievances Concludes Its Participation in the Global Summit on Artificial Intelligence Regulation in London — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-e38008b4c950
+- ➖ مستبعد | 2026-10-16 | Custodian of the Two Holy Mosques Issues a Royal Order Promoting and Appointing 26 Judges at the Board of Grievances — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-ee2199406412
+- ➖ مستبعد | 2026-10-11 | The Board of Grievances Solicits Opinions on Amending the Implementing Regulation of the Pleadings Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/bog-8b64a9ff30d1
+- ➖ مستبعد | 2026-12-14 | Capital Market Authority Seeks Public Consultation on the Proposed Development of Regulatory Provisions for Public Real Estate Funds and Traded Real Estate Fund — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-9405268e2667
+- ➖ مستبعد | 2026-12-09 | Licensing Marwood Capital to Conduct Investment Management and Arranging in Securities Business Activities, and Its Fulfillment of the Requirements for Commenci — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-757e0cd0229f
+- ➖ مستبعد | 2026-11-29 | The Authority Clarifies Paragraph (B) of Article Three of the Market Conduct Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-647b410c2a93
+- ➖ مستبعد | 2026-11-26 | Authorization for the FinTech Experimentation of Moneydoo Arabia Limited to Trial the Distribution of Investment Funds and Real Estate Investment Funds Service, — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-d3444deaeb6e
+- ➖ مستبعد | 2026-11-25 | Licensing Azimut MENA to conduct investment management activity in securities business, and its fulfillment of the requirements for commencing operations — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-0dc7c88e52ba
+- ➖ مستبعد | 2026-11-25 | Capital Market Authority Seeks Public Consultation on the Regulatory Provisions for the Parallel Market "Nomu" — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-44c800c4a310
+- ➖ مستبعد | 2026-11-25 | Licensing WPL Capital to Conduct Investment Management and Fund Operating Activities and Arranging in Securities Business, and Its Fulfillment of the Requiremen — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-6ae4281b95ee
+- ➖ مستبعد | 2026-11-19 | Capital Market Authority: Acceptance of a Request to Register a Class Action Lawsuit Filed by an Investor Against a Number of Board Members and Audit Committee  — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-21b7ee2da168
+- ➖ مستبعد | 2026-11-16 | Licensing Tarmiz Capital Financial Company to Conduct Investment Management and Arranging Activities and Its Fulfillment of Business Commencement Requirements — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-09039ce2cc01
+- ➖ مستبعد | 2026-11-09 | Licensing of Musharakat Al-Safaqat for Investment Company to Practice Advisory Activity and Its Fulfillment of Business Commencement Requirements — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-034cc0333956
+- ➖ مستبعد | 2026-11-01 | Licensing Sukuk Al-Maliyah Company to conduct investment management and fund operation activities in securities business, and its fulfillment of the requirement — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-0942828da527
+- ➖ مستبعد | 2026-11-01 | Licensing Barclays Capital Saudi Arabia to Conduct the Activities of Arranging and Advising in Securities Business, and Its Fulfillment of the Requirements for  — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-b557e79bea49
+- ➖ مستبعد | 2026-10-21 | Capital Market Authority Seeks Public Consultation on the Proposed Project to Enhance Disclosure within the Management Discussion of Financial Performance Secti — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-61fbae386ba1
+- ➖ مستبعد | 2026-10-21 | Licensing State Street Saudi Arabia Financial Solutions to conduct investment management and fund operations activities in securities business, and its fulfillm — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-956f063b828f
+- ➖ مستبعد | 2026-10-18 | Capital Market Authority Seeks Public Consultation on Developing Disclosure Requirements for Investment Funds — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-288b3ea34ccf
+- ➖ مستبعد | 2026-10-15 | Licensing Al-Khwarizmi Financial Company to Conduct the Activity of Providing Advice on Securities Business, and Its Fulfillment of the Requirements for Commenc — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-f2d1e3b39c37
+- ➖ مستبعد | 2026-10-05 | Licensing of Saden Investment to Conduct the Activity of Advising on Securities Business, and Its Fulfillment of the Requirements for Commencing Operations — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-3ade5f9da296
+- ➖ مستبعد | 2026-10-05 | Licensing of EQCM Company to conduct investment management activity and its fulfillment of the requirements for commencing business — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-d6ca6e120922
+- ➖ مستبعد | 2026-10-01 | Licensing of Digital Two Financial to conduct investment management activity in securities business, and its fulfillment of the requirements for commencing oper — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-2e05f171b968
+- ➖ مستبعد | 2026-09-29 | Capital Market Authority Seeks Public Consultation on the Draft Regulatory Provisions for Earnings Discussion Meetings — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-71fa2b2c50e1
+- ➖ مستبعد | 2026-09-27 | Capital Market Authority Seeks Public Consultation on Regulatory Provisions Related to the Draft Rules for Conducting Securities Business in Financial Markets O — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/cma-fae71548b023
+- ➖ مستبعد | 2026-09-24 | Capital Market Authority Seeks Public Consultation on Regulatory Provisions Relating to the Draft Controls on Algorithmic Trading — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/cma-768689648706
+- ➖ مستبعد | 2026-11-29 | Royal Order Renames Diriyah Gate Development Authority as Diriyah Development Authority — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/dgda-3167df29de69
+- ➖ مستبعد | 2026-12-16 | The General Authority of Foreign Trade Holds an Introductory Workshop on the Commercial Processing System and Its Implementing Regulation for the Private Sector — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/gaft-7556213b7655
+- ➖ مستبعد | 2026-11-26 | The Authority publishes a draft update of the "Regulatory Regulation for Practicing Military Industries Activities" on the Istitla platform — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/gami-6e11a77e3a4f
+- ➖ مستبعد | 2026-10-23 | The General Authority for Military Industries launches an Advisory Guide for Business Continuity Management in the Military Industries Sector — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/gami-b721ea34ed85
+- ➖ مستبعد | 2026-10-26 | The Authority Renews its Business Continuity Management System Certificate (ISO 22301) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/gfsa-3ce2ff8e58f6
+- ➖ مستبعد | 2026-11-24 | Minister of Finance, Chairman of the Board of Directors of the General Organization for Social Insurance, Expresses Gratitude to the Leadership on the Occasion  — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/gosi-240a29a7acf2
+- ➖ مستبعد | 2026-11-05 | Human Rights Commission Invites Interested Parties to Review the Results Report of the Consultation on the Quality of Electronic Services Provided by the HRC — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/hrc-f03568f35165
+- ➖ مستبعد | 2026-11-05 | Human Rights Commission Invites Interested Parties to Review the Results Report of the Consultation on the Quality of Electronic Services Provided by the HRC — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/hrc-4623b39d4ff9
+- ➖ مستبعد | 2026-09-28 | Human Rights Commission Holds Panel Discussion to Strengthen the Framework for the Rights of Persons with Intellectual Disabilities — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/hrc-07b8f8187cd3
+- ➖ مستبعد | 2026-09-24 | Insurance Authority Suspends ASIG from Issuing Comprehensive Vehicle Insurance Policies, Excluding Renewals, Effective 24/09/2026, for Violating Supervisory and — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/ia-89710f5ee749
+- ➖ مستبعد | 2026-09-22 | The Insurance Authority announces the suspension of United Cooperative Assurance Company from issuing or renewing insurance policies for all insurance products, — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/ia-b98b564a9e63
+- ➖ مستبعد | 2026-11-16 | Ministry of Environment, Water and Agriculture Announces the Start of Implementing the Decision to Halt Perennial Fodder Cultivation Effective Today — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/mewa-ff7e9a71505c
+- ➖ مستبعد | 2026-10-24 | Ministry of Environment, Water and Agriculture Opens Public Consultation on the Participatory Budget — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/mewa-3ceb1e4b9bf7
+- ➖ مستبعد | 2026-09-28 | Ministry of Environment, Water and Agriculture Approves the Regulatory Controls for Camel Trading to Develop the Sector, Protect the Rights of Dealers, and Prom — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/mewa-dd9ae85e2c59
+- ➖ مستبعد | 2026-12-09 | The Ministry of Human Resources and Social Development introduces amendments to the "Domestic Labor and Those in a Similar Status Regulation" — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/mhrsd-7626afcb6ad1
+- ➖ مستبعد | 2026-11-04 | Ministry of Human Resources and Social Development Penalizes 67 Recruitment Offices for Violating the Rules of Practicing Recruitment and Providing Labor Servic — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/mhrsd-1abdc2abf8bc
+- ➖ مستبعد | 2026-11-09 | Ministry of Energy Conducts 14,991 Inspections, Detects 727 Violations in October — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moe-b06b64a6d109
+- ➖ مستبعد | 2026-11-28 | Ministry of Health Monitors Sick Leave Violations and Takes Action Against Violators — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moh-abae68bb9e5d
+- ➖ مستبعد | 2026-10-07 | "Health" summons a health practitioner for investigation into a violation of beneficiaries' privacy — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moh-6667f7391904
+- ➖ مستبعد | 2026-12-19 | Joint Field Campaigns Apprehend (8,038) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-f81d0759c67e
+- ➖ مستبعد | 2026-12-14 | Ministry of Interior: Fine, Imprisonment, and Deportation — Penalty for the Expatriate Who Works for His Own Account — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-8b0ebba14d5e
+- ➖ مستبعد | 2026-12-12 | 8,797 Violators of Residency, Labor, and Border Security Regulations Apprehended in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-1f7145b532fb
+- ➖ مستبعد | 2026-12-05 | Joint Field Campaigns Apprehend (8,871) Violators of Residency, Labor, and Border Security Regulations Across the Kingdom's Regions in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-2b6fbeae38dc
+- ➖ مستبعد | 2026-11-28 | Joint Field Campaigns Apprehend (9,169) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-c9fe306cbbc5
+- ➖ مستبعد | 2026-11-24 | Saudi-Omani Security Cooperation Dismantles Criminal Network and Thwarts Attempt to Smuggle 500,000 Tablets Subject to Medical Circulation Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-91726f550b10
+- ➖ مستبعد | 2026-11-21 | Within a Week.. 10,783 Violators of Residency, Work, and Border Security Regulations Apprehended — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-3540fa0e9a78
+- ➖ مستبعد | 2026-11-16 | Ministry of Interior: Imprisonment, Fine, and Ban on Recruitment Sponsorship for the Individual Employer Who Enables His Workers to Work for Others or on Their  — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-f1816ffad456
+- ➖ مستبعد | 2026-11-14 | Apprehension of 11,952 Violators of Residency, Work, and Border Security Regulations Across All Regions of the Kingdom Within One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-29353f8f27be
+- ➖ مستبعد | 2026-11-07 | 11,587 Violators of Residency, Work, and Border Security Regulations Apprehended in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-0b49c0d43486
+- ➖ مستبعد | 2026-11-02 | Ministry of Interior: Fine, Imprisonment, and Deportation for Those Who Transport, Employ, Shelter, or Conceal Violators of the Residency and Work Regulations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-e6e3989f9a5d
+- ➖ مستبعد | 2026-10-31 | 13,357 Violators of Residency, Work, and Border Security Regulations Apprehended in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-e310d9a6357f
+- ➖ مستبعد | 2026-10-24 | Apprehension of 13,905 Violators of Residency, Work, and Border Security Regulations Within One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-7f9d1d126dd9
+- ➖ مستبعد | 2026-10-17 | Within a Week.. 13,822 Violators of Residency, Work, and Border Security Regulations Apprehended — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-6786393ae4c0
+- ➖ مستبعد | 2026-10-17 | Within a Week.. 13,822 Violators of Residency, Work, and Border Security Regulations Apprehended — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-ac03dfeada8a
+- ➖ مستبعد | 2026-10-05 | Based on the Directives of the Custodian of the Two Holy Mosques in Response to the Request of the Chairman of the Presidential Leadership Council of Yemen.. Mi — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-7fc0e1fd97f5
+- ➖ مستبعد | 2026-10-03 | Joint Field Campaigns Apprehend (11,819) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions Within One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-7714b659c6eb
+- ➖ مستبعد | 2026-10-03 | Joint Field Campaigns Apprehend (11,819) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions Within One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-f725175312b4
+- ➖ مستبعد | 2026-09-26 | Joint Field Campaigns Apprehend (13,628) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-787b09abdec6
+- ➖ مستبعد | 2026-09-26 | Joint Field Campaigns Apprehend (13,628) Violators of Residency, Work, and Border Security Regulations Across the Kingdom's Regions in One Week — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-dc22c92b55ec
+- ➖ مستبعد | 2026-09-21 | Ministry of Interior: Financial fine of up to SAR 100,000 for establishments employing expatriates in violation of regulations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-6d45402d2925
+- ➖ مستبعد | 2026-09-21 | Ministry of Interior: Financial fine of up to SAR 100,000 for establishments employing expatriates in violation of regulations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/moi-895e57c49ca2
+- ➖ مستبعد | 2026-12-14 | The Ministry of Municipalities and Housing Calls on Beneficiaries to Come Forward and Submit Their Objections to Outstanding Unpaid Municipal Violations That Ha — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-410c94fb4f9f
+- ➖ مستبعد | 2026-11-25 | Ministry of Municipalities and Housing Affirms the Necessity of Compliance with Communications Antenna Installation Requirements — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-bbb4b9d47b1c
+- ➖ مستبعد | 2026-11-10 | "Municipalities and Housing" Reinforces the Prohibition on Selling and Offering Tobacco to Those Under 18 Years of Age.. with a Violation Fine of Up to SAR 5,00 — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-6d76b7e13cbb
+- ➖ مستبعد | 2026-11-05 | Ministry of Municipalities and Housing: Requirements for Tailoring Shops Take into Account the Needs of the Investor and Beneficiary and Maintain the Safety of  — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-40a0b3f6cf95
+- ➖ مستبعد | 2026-11-04 | Ministry of Municipalities and Housing announces the adoption of Controls for regulating real estate dispositions on lands subject to White Land Fees — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-7e9995687e37
+- ➖ مستبعد | 2026-10-22 | The Ministers of 'Municipalities and Housing' and 'Education' Witness the Launch of the Partnership Framework with the Non-Profit Sector in Municipal Real Estat — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-dbfab6902646
+- ➖ مستبعد | 2026-10-21 | Ministry of Municipalities and Housing: Regulation of Transportation Repair Workshops Raises Service Quality and Improves the Urban Environment — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-06bacb1bb2ea
+- ➖ مستبعد | 2026-10-13 | Ministry of Municipalities and Housing: Compliance with Men's Barbershop Requirements Protects Beneficiaries' Health and Raises Service Quality — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-737488a860d6
+- ➖ مستبعد | 2026-10-05 | Ministry of Municipalities and Housing Issues Updated Requirements for Ice Cream Shops.. to Regulate the Activity and Control Food Safety Requirements — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/momrah-298ec24f6d2e
+- ➖ مستبعد | 2026-10-05 | National Health Insurance Center Launches a Public Consultation on Two Mechanisms for Developing Healthcare Service Purchasing — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/nhic-3830636c515d
+- ➖ مستبعد | 2026-10-21 | His Excellency the Attorney General Extends Gratitude to the Leadership on the Occasion of the Issuance of the Royal Order Approving the Regulation on the Profe — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/pp-35b4ec44047d
+- ➖ مستبعد | 2026-09-22 | The Royal Commission organizes a training workshop on design guidelines for the architecture of Makkah Al-Mukarramah and the Holy Sites — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/rcmc-2968f64aeccc
+- ➖ مستبعد | 2026-11-15 | The Saudi Council of Engineers Develops Controls for the Practice of Engineering Expertise Work to Enhance the Quality and Reliability of Reports — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/sce-a649f27ca574
+- ➖ مستبعد | 2026-11-14 | SERA Issues the District Cooling Service Provision Guide to Regulate the Relation Between Beneficiaries and Service Providers and Clarify the Rights of Both Par — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/sera-7686b76ef279
+- ➖ مستبعد | 2026-11-13 | SERA Issues Updated Self-Consumption Renewable Energy Regulations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/sera-98cc0ff92c14
+- ➖ مستبعد | 2026-11-11 | Saudi Geological Survey Invites Feedback on the Draft Rules Governing the Practice of the Geological Consulting Profession — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/sgs-bdedda83c67a
+- ➖ مستبعد | 2026-12-15 | On a Saudi Initiative.. the International Accounting Standards Board Proposes an Amendment to an International Accounting Standard Addressing the Presentation o — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/socpa-178114afe4f1
+- ➖ مستبعد | 2026-12-08 | The Authority Completes the Translation of the Industry-Based Guidance Accompanying the International Sustainability Standard (IFRS S2) — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/socpa-42bb4cbe2133
+- ➖ مستبعد | 2026-12-10 | Closure of 45 Water Filling Stations and Suspension of 11 Violating Tankers in Riyadh to Protect Public Health and the Safety of Beneficiaries — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/swa-50c4fc58c75d
+- ➖ مستبعد | 2026-10-04 | Taqeem issues the "Comprehensive Professional Guide for Valuation Works" — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/taqeem-a10dacf41de3
+- ➖ مستبعد | 2026-12-18 | Approval of the Implementing Regulation for Domestic Workers and Those of Similar Status — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-1c2a4bbacf6c
+- ➖ مستبعد | 2026-12-18 | Approval of the Mechanisms, Arrangements, and Procedures Required to Enforce Article Eleven of the Regulation for the Management of Seized and Confiscated Funds — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-8293e6647772
+- ➖ مستبعد | 2026-12-18 | Implementing Regulation for Domestic Workers and Those in a Similar Status — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-83099818cede
+- ➖ مستبعد | 2026-12-18 | Amendment of Article Thirteen of the Implementing Regulation of the Communications and Information Technology Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-92071db46e9d
+- ➖ مستبعد | 2026-12-18 | Mechanisms, Arrangements, and Procedures Required to Enforce Article Eleven of the System for Managing Seized and Confiscated Funds in Money Laundering Crimes,  — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-be1575c93871
+- ➖ مستبعد | 2026-12-15 | Approval of the Agreement Establishing the Saudi-Sudanese Coordination Council — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-14212465e7b8
+- ➖ مستبعد | 2026-12-11 | Implementing Regulation of the Deposit Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-159258f06130
+- ➖ مستبعد | 2026-12-11 | Implementing Regulation of the Cooperatives Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-3b3e9889f971
+- ➖ مستبعد | 2026-12-11 | Approval of the Implementing Regulation of the Cooperatives Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-67026187e8cd
+- ➖ مستبعد | 2026-12-11 | Rules for Applying the Violations and Penalties Schedule for Tourist Hospitality Facility Activity in the Cities of Makkah Al-Mukarramah and Madinah Al-Munawwar — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-8372da522b56
+- ➖ مستبعد | 2026-12-11 | Addition of a Paragraph to the Rules and Violations Schedule for Tourist Hospitality Facility Activity in the Cities of Makkah Al-Mukarramah and Madinah Al-Muna — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-af5dbfc55e35
+- ➖ مستبعد | 2026-12-11 | The Economic Regulation for Ground Handling Services, Air Cargo Services, and Aircraft Maintenance Services — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-e7ac824d4af6
+- ➖ مستبعد | 2026-12-04 | Extension of the Period Stipulated in Article Eight of the Regulatory Arrangements of the National Center for Palms and Dates — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-0cd87b245e52
+- ➖ مستبعد | 2026-12-04 | The Statute of King Abdulaziz Foundation for Research and Archives (Darah) Non-Profit Institution — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-3e86c839f7a7
+- ➖ مستبعد | 2026-12-04 | Approval of the State General Budget for Fiscal Year 1448/1449 AH (2027) (Royal Decree M/153) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-55a40fe25444
+- ➖ مستبعد | 2026-12-04 | Approval of the Amendment to the Advocacy Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-577902975ebb
+- ➖ مستبعد | 2026-12-04 | Conversion of Darah King Abdulaziz Fund into an Establishment to Be Named the Darah King Abdulaziz Non-Profit Establishment — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-67e267b77890
+- ➖ مستبعد | 2026-12-04 | Amendment of the Board of Grievances Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-72eb7943cee7
+- ➖ مستبعد | 2026-12-04 | Amendment of the Name of the Diriyah Gate Development Authority to "Diriyah Development Authority" — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7bd9c869f05d
+- ➖ مستبعد | 2026-12-04 | Approval of Amendments to the Law of Advocacy (Royal Decree M/152) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7ea1098ed5b3
+- ➖ مستبعد | 2026-12-04 | Deletion of a Paragraph from Article One Hundred and Sixty-Four of the Implementing Regulation of the Code of Criminal Procedure — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-a1c4f22ee2dd
+- ➖ مستبعد | 2026-12-04 | Amendment of the Board of Grievances Law (Royal Decree M/151) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-a7f707accc3b
+- ➖ مستبعد | 2026-12-04 | Estimation and Approval of State Revenues and Expenditures for Fiscal Year 2027 — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-b6a1f16c9643
+- ➖ مستبعد | 2026-12-04 | Approval of the Regulation of the National Curriculum Center — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c175f6fa6056
+- ➖ مستبعد | 2026-12-04 | Approval of the Implementing Regulation of the Government Tenders and Procurement Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c4317759bf60
+- ➖ مستبعد | 2026-12-04 | Amendment to a Paragraph in Article Three of the Market Conduct Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-ca1bdc2a843c
+- ➖ مستبعد | 2026-11-27 | Approval of the Consumer Protection Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-b3fb7de93c8c
+- ➖ مستبعد | 2026-11-27 | Integrated Circuit Layout-Designs Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-2e222d79864a
+- ✅ مُدرج | 2026-11-27 | Circular Telegram No. 40725 dated 8 Jumada al-Ula 1448 AH (30 October 2026) → `uqn-4002504` — https://bawadir.io/en/instruments/uqn-56de2ac2b0eb
+- ➖ مستبعد | 2026-11-27 | Establishment of an institution named the Darin and Tarout Island Development Authority — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-6b3b581a9f6f
+- ➖ مستبعد | 2026-11-27 | Amendment of a Paragraph in the Implementing Regulation for White Land Fees — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-6dc84b32bdf5
+- ➖ مستبعد | 2026-11-27 | Regulation of Judges' Employment Affairs — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-79ed08612b25
+- ➖ مستبعد | 2026-11-27 | Approval of the Patents and Utility Models Law (Royal Decree M/124) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-87fe7e308f0d
+- ➖ مستبعد | 2026-11-27 | Designs Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-91ddaf6331f1
+- ➖ مستبعد | 2026-11-27 | Regulation of Darin Island and Tarout Development Authority — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-93a3075c1eab
+- ➖ مستبعد | 2026-11-27 | Approval of the Consumer Protection Law (Royal Decree M/143) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-b351823e7fae
+- ➖ مستبعد | 2026-11-27 | Decision No. 482, dated 7 Jumada al-Thani 1448 AH (17 November 2026) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c3bcea663c4f
+- ➖ مستبعد | 2026-11-27 | New Plant Varieties System — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-ce5073bf7d4e
+- ➖ مستبعد | 2026-11-27 | Approval of the Patents, Utility Models, New Plant Varieties, Layout Designs of Integrated Circuits, and Industrial Designs Regulations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-e62225344bcc
+- ➖ مستبعد | 2026-11-27 | Patents and Utility Models Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-f27d153840c0
+- ➖ مستبعد | 2026-11-26 | Economic Participation Policy — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-edb4f1f003c7
+- ➖ مستبعد | 2026-11-24 | Approval of the State General Budget 2027 — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-646f3fd92115
+- ➖ مستبعد | 2026-11-20 | Controls for Recreation in King Abdulaziz Royal Reserve — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-1af2d0f61de6
+- ➖ مستبعد | 2026-11-20 | Approval of the Controls for Recreation in King Abdulaziz Royal Reserve — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-48365ca770db
+- ➖ مستبعد | 2026-11-20 | Controls for Outsourcing in Partnership with the Private and Non-Profit Sectors in General Education — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7de24a3a6a6e
+- ➖ مستبعد | 2026-11-20 | Update and Addition of Specifications in Annex No. (1) of the General Technical Regulation for Energy Efficiency and Addition of a Specification in Annex No. (1 — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-8a844f91661e
+- ✅ مُدرج | 2026-11-20 | Circular Telegram No. 82241 dated 16/10/1447 AH → `uqn-82241` — https://bawadir.io/en/instruments/uqn-8b3c0f0de0c0
+- ➖ مستبعد | 2026-11-17 | Amendment to the Advocacy Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-287e577bd23a
+- ➖ مستبعد | 2026-11-16 | Royal Order Appointing General Fayyad al-Ruwayli as Acting Commander of the Joint Forces — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-94a9364a372f
+- ➖ مستبعد | 2026-11-13 | Approval of the Commercial Transactions Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-33f11ddd48ad
+- ➖ مستبعد | 2026-11-13 | Approval of the Commercial Transactions Law (Royal Decree M/132) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-0eb56e79d73c
+- ➖ مستبعد | 2026-11-13 | Approval of the Renewable Energy for Self-Consumption Implementing Regulation Document — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-1452a5424294
+- ➖ مستبعد | 2026-11-13 | Guide for Providing District Cooling Services — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-1d77c0830d72
+- ➖ مستبعد | 2026-11-13 | Transfer of Competencies and Mandates from the General Authority for Exhibitions and Conferences to the National Events Center and the Saudi Investment Promotio — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-6532ad881358
+- ➖ مستبعد | 2026-11-13 | Approval of the Rules for Financial Oversight of Endowment Accounts Supervised or Managed by a Government Entity — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-a28fdc9cc7b9
+- ➖ مستبعد | 2026-11-13 | Amendment to the Decision Support Center Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-ae086d14ef6f
+- ➖ مستبعد | 2026-11-13 | Implementing Regulation for Renewable Energy for Self-Consumption — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-db95338ee8cf
+- ➖ مستبعد | 2026-11-12 | Approval of the District Cooling Service Provision Guide Document — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-76766e97857b
+- ➖ مستبعد | 2026-11-06 | Amendment of Clause Seven of the Regulatory Arrangements of the Saudi Esports Federation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-132ef62d0bea
+- ➖ مستبعد | 2026-11-06 | Basic Statute of Riyadh Health City Corporation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-22ea0887812e
+- ➖ مستبعد | 2026-11-06 | Approval of the Establishment of Riyadh Health City Institution — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-392d24161d73
+- ➖ مستبعد | 2026-11-06 | Approval of Amendments to the Implementing Regulation for Educational Transportation Activity — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7ab244896eb9
+- ➖ مستبعد | 2026-11-06 | Approval of the Implementing Regulation for the Activity of Passenger Transport by Autonomous Vehicles — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-9e75a815b670
+- ➖ مستبعد | 2026-11-06 | Amendment of a Sub-Paragraph in the Rules Governing and Regulating the Oversight of Government Entities Receiving Gifts and Donations — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-bfc6b7aeaf39
+- ➖ مستبعد | 2026-11-06 | Implementing Regulation for the Activity of Passenger Transport by Autonomous Vehicles — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-d04efbd1eecd
+- ➖ مستبعد | 2026-11-06 | Approval of the Regulatory Arrangements for the Royal Institute of Anthropology and Cultural Studies — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-e4f6a524b40b
+- ➖ مستبعد | 2026-11-06 | Amendments to the Provisions of the Implementing Regulation for Educational Transportation Activity — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-ee105878fc71
+- ➖ مستبعد | 2026-11-03 | Approval of the National Space Policy — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-595a8e9e6c64
+- ➖ مستبعد | 2026-11-01 | Custodian of the Two Holy Mosques Issues Two Royal Orders Promoting (172) Members of the Public Prosecution — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-b71ceaf5e110
+- ➖ مستبعد | 2026-10-30 | تعديل المادة الثانية عشرة من الترتيبات التنظيمية لبرنامج التنمية الريفية الزراعية المستدامة — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-1093f4e21d93
+- ➖ مستبعد | 2026-10-30 | المقابل المالي السنوي عن السعة المحجوزة تعاقديًّا وغير المستغلة — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-33c1c739c536
+- ➖ مستبعد | 2026-10-30 | الموافقة على اللائحة التنفيذية لضوابط إعداد واعتماد وتنفيذ خطط إعادة تأهيل الأوساط البيئية — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-3b9d77f0f71d
+- ➖ مستبعد | 2026-10-30 | إلغاء اللجنة الوطنية للبرمجيات الحكومية الحرة ومفتوحة المصدر — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-883f0212413d
+- ➖ مستبعد | 2026-10-30 | اللائحة المنظمة للمؤسسات التعليمية الخاصة — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-9dc4609c938e
+- ➖ مستبعد | 2026-10-30 | تعديل اللائحة التنفيذية لنظام التسجيل العيني للعقار — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-abdc426f4833
+- ➖ مستبعد | 2026-10-30 | جدول تصنيف مخالفات الأمن السيبراني وما يقابلها من العقوبات — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-bfad91ac2717
+- ➖ مستبعد | 2026-10-23 | Decision No. 343, dated 18 Rabi' al-Thani 1448 AH (29 September 2026) — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-01ddcdc0e8ab
+- ➖ مستبعد | 2026-10-23 | Amendment to Article Six of the Regulations of the General Authority for Defense Development — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-201b3bb12444
+- ➖ مستبعد | 2026-10-23 | Amendment of the Regulations of the General Authority for Foreign Trade — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-4c48094fc12f
+- ➖ مستبعد | 2026-10-23 | Appointment of His Royal Highness the Minister of Defense as Chairman of the Board of Directors of the General Authority for Defense Development — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-4eec8f6e2c61
+- ➖ مستبعد | 2026-10-23 | Approval of the Implementing Regulation of the Enforcement Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7829535846cc
+- ➖ مستبعد | 2026-10-23 | Amendment of membership-continuity provisions in the Judiciary Law, the Board of Grievances Law, the Public Prosecution Law, and the Oversight and Anti-Corrupti — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-a1703303855f
+- ➖ مستبعد | 2026-10-23 | Rules for Auditors of Entities Subject to the Supervision of the Capital Market Authority — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c01b3af184bb
+- ➖ مستبعد | 2026-10-23 | Approval of the Governance of Studying Transformation Requests — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c6f4a90c4fab
+- ➖ مستبعد | 2026-10-23 | Approval of the Merger of the General Authority for Foreign Trade and the Saudi Export Development Authority into a Single Authority under the Name of the Gener — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-ca884d98fb65
+- ➖ مستبعد | 2026-10-20 | Approval of the Patents and Utility Models Law — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-8172ea6b45e3
+- ➖ مستبعد | 2026-10-16 | Approval of the Higher Education Fund Regulation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-95f08d6d23c0
+- ➖ مستبعد | 2026-10-16 | Cancellation of Council of Ministers Resolution No. 106 dated 14/02/1440 AH — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-406f17cbdf9c
+- ➖ مستبعد | 2026-10-16 | Requirements and Conditions for Pleasure Boat Rental Activity — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-cf6c05a957e3
+- ➖ مستبعد | 2026-10-14 | Approval of the Schedule of Penalties for Municipal Violations Related to the Competencies of the Ministry of Commerce — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-7b82c469afc5
+- ➖ مستبعد | 2026-10-14 | Schedule of Penalties for Municipal Violations 1444 AH (2023) Related to the Competence of the Ministry of Commerce — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c4241a545778
+- ➖ مستبعد | 2026-10-13 | Mechanisms and Procedures Required for the Implementation of Royal Order No. 54152 dated 05/07/1447 AH — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-61170391caf7
+- ➖ مستبعد | 2026-10-13 | Approval of the Mechanisms and Procedures Required for the Implementation of the Provisions of Royal Order No. 54152 dated 5/7/1447 AH — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-8f00e217b2d2
+- ➖ مستبعد | 2026-10-13 | Approval of the Kingdom's Accession to the Humanitarian Funds of the Organisation of Islamic Cooperation — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-9c40c4c0c7a3
+- ➖ مستبعد | 2026-10-09 | Approval of the Guide for Transporting Livestock and Their Products — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-055e31465706
+- ➖ مستبعد | 2026-10-09 | Mosques and their facilities shall be among the public facilities to which the Public Facilities Protection Regulation applies — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-0a9af353aa1d
+- ➖ مستبعد | 2026-10-09 | Guide for Transporting Livestock and Their Products — دليل/ضوابط — ليس تعميمًا — https://bawadir.io/en/instruments/uqn-c4c004c70588
+- ➖ مستبعد | 2026-10-04 | Zakat, Tax and Customs Authority Reviews Results of Engagement with the Draft Classification of Violations and Penalties for Real Estate Transaction Tax — نظام/لائحة/قرار — ليس تعميمًا — https://bawadir.io/en/instruments/zatca-3f995437a9fe
+- ➖ مستبعد | — | أخبار وتراخيص ومخالفات أخرى — 1269 بندًا (بوادر) — Press releases / licensing / violations — ليست تعاميم — https://bawadir.io/en/regulators
 
 ### وزارة السياحة — صفحة الأطر التنظيمية (تعاميم) (`mt`)
 

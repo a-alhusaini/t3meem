@@ -10,10 +10,10 @@
  },
  "summary": {
   "sources": 64,
-  "candidates": 189,
-  "archived": 75,
-  "excluded": 113,
-  "gaps": 1,
+  "candidates": 382,
+  "archived": 77,
+  "excluded": 305,
+  "gaps": 0,
   "orphans": 0,
   "archived_items": 48
  },
@@ -55,10 +55,10 @@
    "gaps": 0
   },
   "bawadir": {
-   "candidates": 1,
-   "archived": 0,
-   "excluded": 0,
-   "gaps": 1
+   "candidates": 194,
+   "archived": 2,
+   "excluded": 192,
+   "gaps": 0
   },
   "mt": {
    "candidates": 8,
