@@ -1,5 +1,6 @@
 {
- "cycle": 21,
- "last_done": "cycle 21 — direct MT harvester found 6 missed circulars (Nov-Dec 2026) and added them; img originals supported; MT+Mawani in ledger; 48 items, 397 candidates, 0 gaps",
- "next": 22
+ "cycle": 22,
+ "last_done": "cycle 22 [arbiter] arbiter refresh + originals sync: _data/arbiter_items.json: 21 items (0 added)",
+ "next": 23,
+ "at": "2026-12-22T00:48"
 }

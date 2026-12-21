@@ -33,7 +33,7 @@ def main():
         if sc not in skill and sc not in ref:
             ok = False; print(f'FAIL script not documented: {sc}')
     for name in sorted(set(re.findall(r'scripts/([a-z_0-9]+\.py)', skill + ref + readme))):
-        if not (S / 'scripts' / name).exists():
+        if not (S / 'scripts' / name).exists() and not list((repo / '.opencode/skills').glob(f'*/scripts/{name}')):
             ok = False; print(f'FAIL documented script missing on disk: {name}')
     for m in re.findall(r'\]\(([A-Za-z0-9_.-]+\.md)\)', (repo / 'docs/README.md').read_text(encoding='utf-8')):
         if not (repo / 'docs' / m).exists():

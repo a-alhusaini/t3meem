@@ -31,6 +31,18 @@ This skill encodes the **cycle laws and logic** the owner set. Follow them liter
 Do not pause for permission between cycles, and do not stop before **cycle 100**
 unless the owner says stop or the stop condition below is literally met.
 
+### Auto-triggering (owner's law, 2026-12-22)
+
+At the end of a cycle a new one must trigger **automatically, without approval**. The mechanism is
+`scripts/cycle_runner.py` in this skill:
+- loop until cycle 100 / `ops/STOP` exists / `--max-cycles`: pick job from the rotation
+  (`arbiter → mt → mawani → ia → roll → feeds → bawadir → rufof`), run it (includes `auto_ingest.py`
+  so newly discovered direct-source circulars are downloaded and added automatically), reconcile the
+  whole project (rebuild → gen_authorities_doc → verify → coverage_audit → reconcile → jekyll → monitor),
+  update `_data/cycle.json`, `git commit`, then **immediately trigger the next cycle**.
+- start: `python3 .opencode/skills/t3meem-cycles/scripts/cycle_runner.py --sleep 3 &` (log `/tmp/t3meem-cycle-runner.log`);
+  stop gracefully: `touch ops/STOP`.
+
 ## Cycle laws (from the owner — do not drift)
 
 1. **Focus = data sources, harvesting, inspection, correctness.** Cycles must uncover new KSA

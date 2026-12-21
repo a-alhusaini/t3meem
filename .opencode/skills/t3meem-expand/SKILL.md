@@ -223,5 +223,5 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`)
 - Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
-- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_mawani,harvest_mt,harvest_feeds,reconcile,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
+- Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_mawani,harvest_mt,harvest_feeds,auto_ingest,reconcile,render_pdf,uqn_issue,gen_authorities_doc}.py` + `common.py` (cached fetch + matching) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`
