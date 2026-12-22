@@ -7,8 +7,10 @@ cd t3meem
 jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 ```
 
-- محليًا: <http://localhost:4000/>
-- من الشبكة: `http://<IP-الجهاز>:4000/`
+- محليًا: <http://localhost:4000/t3meem/>
+- من الشبكة: `http://<IP-الجهاز>:4000/t3meem/`
+
+(المسار `/t3meem/` يأتي من `baseurl: "/t3meem"` في `_config.yml` لأن الموقع صفحة مشروع على GitHub Pages.)
 
 `--no-watch` يعني أن أي تعديل يحتاج `jekyll build -d _site` وإعادة تشغيل الخادم:
 
@@ -37,7 +39,7 @@ pkill -f "[j]ekyll serve"; jekyll build -d _site -q && jekyll serve -H 0.0.0.0 -
 ## البيانات للاستخدام البرمجي
 
 - `assets/data/circulars.json` — نسخة عامة من `_data/circulars.json` (مصفوفة سجلات، الحقول كما في
-  `site-and-data.md`). متاحة على الموقع عبر `/assets/data/circulars.json`.
+  `site-and-data.md`). متاحة على الموقع عبر `/t3meem/assets/data/circulars.json`.
 - `_data/groups.json` — نفس السندات مجمّعة شهريًا.
 - `_data/circulars.json` — المصدر الذي تبني عليه الصفحة (ينتجه `rebuild.py`).
 

@@ -16,7 +16,7 @@ sitemap: false
 <meta name="twitter:card" content="summary">
 <meta name="keywords" content="تعاميم, السعودية, الجريدة الرسمية, أم القرى, هيئة السوق المالية, البنك المركزي, الغذاء والدواء, تنظيم, أنظمة">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"{{ site.title | escape }}","description":"{{ site.description | escape }}","inLanguage":"ar","temporalCoverage":"{{ site.data.window.since }}/{{ site.data.window.until }}","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"assets/data/circulars.json"}]}
+{"@context":"https://schema.org","@type":"Dataset","name":"{{ site.title | escape }}","description":"{{ site.description | escape }}","inLanguage":"ar","temporalCoverage":"{{ site.data.window.since }}/{{ site.data.window.until }}","isAccessibleForFree":true,"distribution":[{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"{{ '/assets/data/circulars.json' | relative_url }}"}]}
 </script>
 <script>
 (function(){try{var t=localStorage.getItem('t3meem-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();

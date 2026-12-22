@@ -120,8 +120,11 @@ def main():
         if cards != len(items):
             ok = False
             print(f'FAIL built page has {cards} cards, expected {len(items)}')
-        for link in set(re.findall(r'href="(/assets/[^"]+)"', h)):
-            if not (repo / '_site' / link.lstrip('/')).exists():
+        cfg = (repo / '_config.yml').read_text(encoding='utf-8')
+        m = re.search(r'^baseurl:\s*["\']?([^"\'\s#]*)', cfg, re.M)
+        baseurl = (m.group(1).rstrip('/') if m else '')
+        for link in set(re.findall(r'href="(' + re.escape(baseurl) + r'/assets/[^"]+)"', h)):
+            if not (repo / '_site' / link[len(baseurl):].lstrip('/')).exists():
                 ok = False
                 print('FAIL broken built link:', link)
 

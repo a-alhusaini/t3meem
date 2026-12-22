@@ -3,8 +3,8 @@ description: "أرشيف التعاميم والتعليمات والتوجيه�
 lang: ar
 dir: rtl
 encoding: utf-8
-baseurl: ""
-url: ""
+baseurl: "/t3meem"
+url: "https://a-alhusaini.github.io"
 collections: []
 plugins: []
 exclude:
