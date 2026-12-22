@@ -283,22 +283,22 @@
   "id": "wera",
   "name": "هيئة تنظيم المياه والكهرباء",
   "method": "manual",
-  "listing": "https://www.wera.gov.sa/",
-  "notes": "تعاميم مقدمي خدمات المياه والكهرباء"
+  "listing": "https://www.sera.gov.sa/ar/",
+  "notes": "تعاميم مقدمي خدمات المياه والكهرباء — أُعيدت تسميتها إلى الهيئة السعودية لتنظيم الكهرباء (سيرا) — البوابة الرسمية sera.gov.sa (مكررة وظيفيًا مع sera؛ تُفحص آليًا معها)."
  },
  {
   "id": "weqaya",
   "name": "هيئة الصحة العامة (وقاية)",
   "method": "manual",
-  "listing": "https://www.weqaya.gov.sa/",
-  "notes": "تعاميم الصحة العامة والوقاية"
+  "listing": "https://pha.gov.sa/",
+  "notes": "تعاميم الصحة العامة والوقاية — أُعيدت تسميتها إلى هيئة الصحة العامة (PHA) — البوابة الرسمية pha.gov.sa بدل النطاق القديم weqaya.gov.sa."
  },
  {
   "id": "gamr",
   "name": "الهيئة العامة لتنظيم الإعلام",
   "method": "manual",
-  "listing": "https://www.gamr.gov.sa/",
-  "notes": "تعاميم وتراخيص الإعلام",
+  "listing": "https://gmedia.gov.sa/",
+  "notes": "تعاميم وتراخيص الإعلام — الهيئة العامة لتنظيم الإعلام — البوابة الرسمية gmedia.gov.sa بدل النطاق القديم gamr.gov.sa.",
   "bawadir_id": "gmedia"
  },
  {
@@ -306,7 +306,7 @@
   "name": "هيئة الهلال الأحمر السعودي",
   "method": "manual",
   "listing": "https://www.srca.org.sa/",
-  "notes": "تعاميم الإسعاف والسلامة"
+  "notes": "تعاميم الإسعاف والسلامة — نطاق srca.org.sa يحلّ لكن الخادم لا يستجيب حاليًا — يبقى فحص يدوي مؤرّخ في sweep_log حتى يعود."
  },
  {
   "id": "awqaf",
@@ -396,8 +396,8 @@
   "id": "sago",
   "name": "الهيئة العامة للأمن الغذائي",
   "method": "manual",
-  "listing": "https://www.sago.gov.sa/",
-  "notes": "تعاميم الأمن الغذائي",
+  "listing": "https://www.gfsa.gov.sa/",
+  "notes": "تعاميم الأمن الغذائي — أُعيدت تسميتها إلى الهيئة العامة للأمن الغذائي (GFSA) — البوابة الرسمية gfsa.gov.sa بدل النطاق القديم sago.gov.sa.",
   "bawadir_id": "gfsa"
  },
  {
@@ -432,8 +432,8 @@
   "id": "scega",
   "name": "الهيئة العامة للمعارض والمؤتمرات",
   "method": "manual",
-  "listing": "https://scega.gov.sa/",
-  "notes": "تعاميم المعارض والمؤتمرات"
+  "listing": "https://www.scega.gov.sa/",
+  "notes": "تعاميم المعارض والمؤتمرات — تصحيح المضيف إلى www.scega.gov.sa (شهادة النطاق القديم scega.gov.sa غير مطابقة)."
  },
  {
   "id": "bawadir",

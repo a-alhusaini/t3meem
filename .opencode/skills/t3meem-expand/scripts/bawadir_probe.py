@@ -92,6 +92,8 @@ def main():
         while True:
             u = f'https://bawadir.io/en/regulators/{rid}?from={since}&to={until}&sort=newest' + (f'&page={page}' if page > 1 else '')
             h = fetch(u)
+            if not h:
+                raise RuntimeError(f'fetch failed: {u}')
             its, pages = parse_page(h)
             out.extend(its)
             if page >= pages or page >= 4:
@@ -101,16 +103,27 @@ def main():
             x['regulator'] = rid
         return out
 
-    all_items = []
+    all_items, failed = [], []
     with cf.ThreadPoolExecutor(a.threads) as ex:
-        for res in ex.map(grab, regs):
-            all_items.extend(res)
+        futs = {ex.submit(grab, rid): rid for rid in regs}
+        for fut in cf.as_completed(futs):
+            rid = futs[fut]
+            try:
+                all_items.extend(fut.result())
+            except Exception as e:
+                failed.append((rid, str(e)))
+    if failed:
+        print(f'[ERROR] bawadir: {len(failed)} regulator page(s) failed: {failed[:5]}')
+        if not a.no_save:
+            print('keeping previous _data/bawadir_window.json (not overwriting with a partial snapshot)')
+        sys.exit(1)
     all_items = [x for x in all_items if not x['date'] or (since <= x['date'] <= until)]
     print('in-window items total:', len(all_items))
     print('by notation:', dict(Counter(re.sub(r'\s+', ' ', x['notation']).strip() for x in all_items).most_common(12)))
     if not a.no_save:
-        json.dump(dict(since=since, until=until, count=len(all_items), items=all_items),
-                  open(repo / '_data/bawadir_window.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+        with open(repo / '_data/bawadir_window.json', 'w', encoding='utf-8') as fh:
+            json.dump(dict(since=since, until=until, count=len(all_items), items=all_items),
+                      fh, ensure_ascii=False, indent=1)
 
     # classify every in-window item; only unmatched "circular" items are hard gaps
     gaps, guides = [], []

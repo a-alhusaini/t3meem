@@ -76,7 +76,8 @@ At the end of a cycle a new one must trigger **automatically, without approval**
   (`watch_indexes.py`), bawadir snapshot (`bawadir_probe.py`).
 - Undated indexes need a hashed baseline (`_data/watch_state.json`) and `--update-baseline`.
 - Manual bodies are tracked in `_data/authorities.json`; a missing/stale `sweep_log.authorities.<id>`
-  is a GAP.
+  AND a missing/failed/stale automated website inspection (`_data/inspection_state.json`) is a GAP.
+  `inspect_websites.py` runs in `monitor.py` and `ci.sh`; failed sites still need a dated manual fallback.
 - Cached HTTP lives in `common.py` (`T3MEEM_HTTP_TTL`, default 900s); use it for new harvesters.
 - Never edit generated files (`_data/circulars.json`, `groups.json`, `meta.json`, `coverage.json`,
   `assets/data/*`, `_site/`); edit sources/overrides and re-run `rebuild.py`.

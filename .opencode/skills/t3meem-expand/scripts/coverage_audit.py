@@ -1,73 +1,47 @@
 #!/usr/bin/env python3
 """Coverage / completeness ledger for t3meem.
 
-Idea: every candidate visible on any canonical source listing inside the window must have a
-disposition — archived (with its item id) or excluded (with a reason). Anything else is a GAP.
-Archived items that no source accounts for are ORPHANS. The result is written to
-  _data/coverage.json   (machine-readable ledger)
-  docs/COVERAGE.md      (human-readable proof report)
-and the script exits 1 if GAPs or ORPHANS remain, 0 if the archive is fully accounted for.
+Every candidate visible on a canonical source inside the window gets exactly one
+disposition: ``archived`` (with item id) or ``excluded`` (with reason).  Anything
+else is a GAP; archived items no source accounts for are ORPHANS.  Outputs:
+
+  _data/coverage.json          machine-readable ledger
+  _data/coverage_summary.json  compact per-source counts
+  docs/COVERAGE.md             human-readable proof report
+
+Exit code 0 only when GAPs and ORPHANS are both zero.
+
+Freshness of manual authorities / manual sources (zatca, chambers) is satisfied
+either by a dated ``_data/sweep_log.json`` entry or by a healthy automated
+website inspection in ``_data/inspection_state.json`` recorded on/after
+``window.collected`` with no pending new candidates.
 
 Usage:
     python3 coverage_audit.py [--repo PATH] [--cache /tmp/t3meem-harvest] [--no-network]
 """
-import argparse, datetime, json, os, re, sys, html, subprocess
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sys
 from pathlib import Path
 
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
-HDRS = ['-H', 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        '-H', 'Accept-Language: ar,en;q=0.9', '-H', 'Upgrade-Insecure-Requests: 1']
-SAMA_URL = 'https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A'
-SFDA_URL = 'https://www.sfda.gov.sa/ar/circulars'
-CMA_CIRC = 'https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx'
-CMA_PR = 'https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx'
-CMA_NEWS = 'https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx'
-AR_MONTHS = {'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6, 'يوليو': 7,
-             'أغسطس': 8, 'اغسطس': 8, 'سبتمبر': 9, 'أكتوبر': 10, 'اكتوبر': 10, 'نوفمبر': 11, 'ديسمبر': 12}
-SHAREHOLDER = ('تعميم المساهمين', 'تعميم مساهمي', 'مستند العرض الموجه لمساهمي')
-MANUAL_SOURCES = ['zatca', 'chambers', 'web_search']
-NON_CIRCULAR = (
-    ('تستطلع', 'استطلاع رأي عام على مشروع (غير ملزم)'),
-    ('إعلان من هيئة السوق المالية بشأن الموافقة على طرح', 'إعلان طرح وحدات صندوق (قرار فردي)'),
-    ('إلغاء الترخيص', 'قرار ترخيص (فردي)'),
-    ('الترخيص', 'قرار ترخيص (فردي)'),
-    ('التصريح', 'تصريح تجربة تقنية مالية (فردي)'),
-    ('تغيير اسم', 'تغيير اسم شركة (إجراء فردي)'),
-    ('موافقة الهيئة على', 'موافقة على طلب شركة (قرار فردي)'),
-    ('توافق على تسجيل', 'موافقة على تسجيل (قرار فردي)'),
-    ('قبول طلب', 'قبول طلب/دعوى (إجراء فردي)'),
-    ('تتويج', 'خبر مؤسسي'),
-    ('المنظمة الدولية', 'خبر مؤسسي'),
-    ('تطلق', 'خبر/خدمة'),
-    ('تفعّل', 'خبر/خدمة'),
-    ('تصدر تقريرها', 'خبر مؤسسي'),
-    ('تبدأ استقبال', 'خبر'),
-    ('انضمام سوق', 'خبر'),
-    ('السديري يرفع', 'خبر'),
-    ('توضح', 'توضيح صحفي لتعديل لائحة (التعديل نفسه لائحة — ليس تعميمًا)'),
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (
+    AR_MONTHS, NON_CIRCULAR, SHAREHOLDER, fetch, find_archived, fridays, h2g,
+    inspection_fresh, is_circularish, item_matches, load_json,
 )
+import sources as src
 
-
-def h2g(h):
-    """Approximate Hijri (YYYY-MM-DD) -> Gregorian ISO date (Kuwaiti algorithm)."""
-    try:
-        y, m, d = map(int, h.split('-'))
-    except Exception:
-        return ''
-    jd = int((11 * y + 3) / 30) + 354 * y + 30 * m - int((m - 1) / 2) + d + 1948440 - 385
-    if jd > 2299160:
-        l_ = jd + 68569
-        n = (4 * l_) // 146097
-        l_ -= (146097 * n + 3) // 4
-        i = (4000 * (l_ + 1)) // 1461001
-        l_ = l_ - (1461 * i) // 4 + 31
-        j = (80 * l_) // 2447
-        day = l_ - (2447 * j) // 80
-        l_ = j // 11
-        month = j + 2 - 12 * l_
-        year = 100 * (n - 49) + i + l_
-        return f'{year:04d}-{month:02d}-{day:02d}'
-    return ''
+SAMA_URL = src.SAMA_URL
+SFDA_URL = src.SFDA_URL
+CMA_CIRC = src.CMA_CIRC
+CMA_PR = src.CMA_PR
+CMA_NEWS = src.CMA_NEWS
+MANUAL_SOURCES = ['zatca', 'chambers', 'web_search']
+REPO_DEFAULT = str(Path(__file__).resolve().parents[4])
 
 
 def bw_kind(x):
@@ -82,45 +56,24 @@ def bw_kind(x):
     return 'other'
 
 
-def is_circularish(title, kind):
-    if any(k in title for k in ('تعمم', 'تعميم')):
-        return True
-    if kind == 'PR' and 'تهيب' in title:
-        return True
-    if 'تعتمد الأحكام التنظيمية' in title:
-        return True
-    return False
-
-
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import norm, item_hay, item_matches, find_archived, fetch
-
-
-def fridays(since, until):
-    d0, d1 = datetime.date.fromisoformat(since), datetime.date.fromisoformat(until)
-    out, d = [], d0
-    while d <= d1:
-        if d.weekday() == 4:
-            out.append(d.isoformat())
-        d += datetime.timedelta(days=1)
-    return out
-
-
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--repo', default=os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..')))
+    ap.add_argument('--repo', default=REPO_DEFAULT)
     ap.add_argument('--cache', default='/tmp/t3meem-harvest')
     ap.add_argument('--no-network', action='store_true')
     ap.add_argument('--no-write', action='store_true')
     ap.add_argument('--json', action='store_true', help='print the summary as JSON')
     a = ap.parse_args()
     repo, cache = Path(a.repo), Path(a.cache)
-    win = json.load(open(repo / '_data/window.json', encoding='utf-8'))
+    win = load_json(repo / '_data/window.json', {})
     since, until, collected = win['since'], win['until'], win['collected']
-    items = json.load(open(repo / '_data/circulars.json', encoding='utf-8'))
+    items = load_json(repo / '_data/circulars.json', [])
     ids = {i['id'] for i in items}
     today = datetime.date.today().isoformat()
-    sweeps = json.load(open(repo / '_data/sweep_log.json', encoding='utf-8')) if (repo / '_data/sweep_log.json').exists() else {}
+    sweeps = load_json(repo / '_data/sweep_log.json', {}) or {}
+    ins_state = (load_json(repo / '_data/inspection_state.json', {}) or {}).get('authorities') or {}
+    auths = load_json(repo / '_data/authorities.json', []) or []
+    auth_by_id = {x['id']: x for x in auths}
     sources = []
 
     def add_source(sid, label, url, checked, cands, notes=''):
@@ -128,16 +81,21 @@ def main():
                       archived=sum(1 for c in cands if c['disposition'] == 'archived'),
                       excluded=sum(1 for c in cands if c['disposition'] == 'excluded'),
                       gaps=sum(1 for c in cands if c['disposition'] == 'gap'))
-        sources.append(dict(id=sid, label=label, url=url, checked=checked, notes=notes, counts=counts, candidates=cands))
+        sources.append(dict(id=sid, label=label, url=url, checked=checked, notes=notes,
+                            counts=counts, candidates=cands))
 
     def cand(title, date, disp, ref=None, reason=None, url=None):
         return dict(title=title, date=date, disposition=disp, ref=ref, reason=reason, url=url)
+
+    def fail_source(sid, label, url, message):
+        add_source(sid, label, url, today,
+                   [cand(message, '', 'gap', url=url, reason='تعذّر جلب المصدر أو تغيّرت بنيته — أعد المحاولة أو حدّث المحلل')])
 
     # ---------- 1) arbiter (harvest cache) ----------
     ij = cache / 'items.jsonl'
     cands = []
     if ij.exists():
-        for r in (json.loads(l) for l in open(ij, encoding='utf-8')):
+        for r in (json.loads(l) for l in ij.open(encoding='utf-8') if l.strip()):
             if not r.get('greg') or not (since <= r['greg'] <= until):
                 continue
             title = r['title']
@@ -162,20 +120,14 @@ def main():
         cands = []
         if not h:
             cands.append(cand('(تعذّر جلب صفحة ساما)', '', 'gap', url=SAMA_URL, reason='أعد المحاولة'))
-        for m in re.finditer(r'<tr>\s*<td>\s*<a href="/ar/node/(\d+)">(\d+)</a></td>\s*<td>\s*<a[^>]*>([\s\S]*?)</a></td>\s*<td>([^<]*)</td>\s*<td>([^<]*)</td>', h):
-            node, num, title, hij, greg = m.groups()
-            title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', title))).strip()
-            dm = re.match(r'(\d{2})/(\d{2})/(\d{4})', greg.strip())
-            if not dm:
+        for it in src.parse_sama(h):
+            if not (since <= it['iso'] <= until):
                 continue
-            iso = f'{dm.group(3)}-{dm.group(2)}-{dm.group(1)}'
-            if not (since <= iso <= until):
-                continue
-            aid = find_archived(items, f'{num} {title}', extra_nums=[num])
+            aid = find_archived(items, f"{it['num']} {it['title']}", extra_nums=[it['num']])
             if aid:
-                cands.append(cand(title, iso, 'archived', ref=aid))
+                cands.append(cand(it['title'], it['iso'], 'archived', ref=aid))
             else:
-                cands.append(cand(f'{num} — {title}', iso, 'gap', url=f'https://rulebook.sama.gov.sa/ar/node/{node}',
+                cands.append(cand(f"{it['num']} — {it['title']}", it['iso'], 'gap', url=it['url'],
                                   reason='تعميم ساما داخل النافذة غير مُدرج'))
         add_source('sama', 'البنك المركزي السعودي — تعاميم البنك المركزي', SAMA_URL, today, cands)
 
@@ -184,14 +136,8 @@ def main():
         cands = []
         if not h:
             cands.append(cand('(تعذّر جلب صفحة الغذاء والدواء)', '', 'gap', url=SFDA_URL, reason='أعد المحاولة'))
-        for b in h.split('data-history-node-id="')[1:]:
-            nid = b.split('"', 1)[0]
-            dm = re.search(r'<span class="mb-0">(\d{4}-\d{2}-\d{2})</span>', b)
-            tm = re.search(r'head-subtitle[^>]*>([\s\S]*?)</p>', b)
-            if not dm or not tm:
-                continue
-            date = dm.group(1)
-            title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', tm.group(1)))).strip()
+        for it in src.parse_sfda(h):
+            date, title, nid = it['date'], it['title'], it['nid']
             if not (since <= date <= until):
                 continue
             if any(x in title for x in ('حظر', 'قائمة الدول', 'المحظورة')):
@@ -199,13 +145,14 @@ def main():
                 continue
             aid = find_archived(items, title)
             if not aid:
-                for it in items:
-                    if f'/circulars/{nid}' in (it.get('source') or ''):
-                        aid = it['id']; break
+                for archived in items:
+                    if f'/circulars/{nid}' in (archived.get('source') or ''):
+                        aid = archived['id']
+                        break
             if aid:
                 cands.append(cand(title, date, 'archived', ref=aid))
             else:
-                cands.append(cand(title, date, 'gap', url=f'https://www.sfda.gov.sa/ar/circulars/{nid}',
+                cands.append(cand(title, date, 'gap', url=it['url'],
                                   reason='تعميم غذاء ودواء داخل النافذة غير مُدرج'))
         add_source('sfda', 'الهيئة العامة للغذاء والدواء — القرارات والتعاميم', SFDA_URL, today, cands)
 
@@ -215,29 +162,16 @@ def main():
         if not h:
             cands.append(cand('(تعذّر جلب صفحة تعاميم هيئة السوق)', '', 'gap', url=CMA_CIRC, reason='أعد المحاولة'))
         checked_files = (sweeps.get('cma_pdf_dates') or {}).get('checked_files') or {}
-        found = []
-        for p in re.split(r'(?=<h3[^>]*title=")', h)[1:]:
-            tm = re.match(r'<h3[^>]*title="([^"]+)"', p)
-            if not tm:
-                continue
-            title = html.unescape(tm.group(1)).replace('\xa0', ' ').strip()
-            lm = re.search(r'href="([^"]*/Documents/(Circular\d+\.pdf))"', p[:9000])
-            if not lm:
-                continue
-            href, fname = lm.group(1), lm.group(2)
-            n = int(re.search(r'(\d+)', fname).group(1))
-            found.append((n, fname, title, href))
-        found.sort(reverse=True)
-        for n, fname, title, href in found[:15]:
+        for it in src.parse_cma_circulars(h)[:15]:
+            fname, title, url = it['fname'], it['title'], it['url']
             tnums = re.findall(r'\b(26\d{5})\b', title)
             aid = find_archived(items, title, extra_nums=tnums)
             if aid:
-                cands.append(cand(title or fname, '', 'archived', ref=aid, url='https://cma.gov.sa' + href if href.startswith('/') else href))
+                cands.append(cand(title or fname, '', 'archived', ref=aid, url=url))
             elif fname in checked_files:
-                cands.append(cand(title or fname, '', 'excluded', reason=checked_files[fname],
-                                  url='https://cma.gov.sa' + href if href.startswith('/') else href))
+                cands.append(cand(title or fname, '', 'excluded', reason=checked_files[fname], url=url))
             else:
-                cands.append(cand(title or fname, '', 'gap', url='https://cma.gov.sa' + href if href.startswith('/') else href,
+                cands.append(cand(title or fname, '', 'gap', url=url,
                                   reason=f'لم يُحدَّد تاريخ {fname} — حوّل الصفحة الأولى إلى PNG واقرأ التاريخ ثم سجّله في sweep_log.json (cma_pdf_dates.checked_files)'))
         add_source('cma_circulars', 'هيئة السوق المالية — أحدث 15 تعميمًا (CircularNNN.pdf)', CMA_CIRC, today, cands,
                    'لا تعرض الصفحة تواريخ؛ يُطابق المُدرج ويُقرأ تاريخ البقية بصريًا ويسجَّل في sweep_log.')
@@ -249,89 +183,44 @@ def main():
                     return r
             return None
 
-        # PR page
-        h = fetch(CMA_PR)
-        cands = []
-        if not h:
-            cands.append(cand('(تعذّر جلب الصفحة)', '', 'gap', url=CMA_PR, reason='أعد المحاولة'))
-        for p in re.split(r'(?=<h3[^>]*title=")', h)[1:]:
-            tm = re.match(r'<h3[^>]*title="([^"]+)"', p)
-            if not tm:
-                continue
-            title = html.unescape(tm.group(1)).strip()
-            seg = p[:9000]
-            lm = re.search(r'href="(/MediaCenter/PR/Pages/[^"]+\.aspx)"', seg)
-            dm = re.search(r'class="text">\s*(\d{2})-([^-<]+)-(\d{4})', seg)
-            if not lm or not dm:
-                continue
-            mon = AR_MONTHS.get(dm.group(2).strip())
-            if not mon:
-                continue
-            iso = f'{dm.group(3)}-{mon:02d}-{int(dm.group(1)):02d}'
-            if not (since <= iso <= until):
-                continue
-            path = lm.group(1)
-            full = 'https://cma.gov.sa' + path
-            aid = None
-            for it in items:
-                blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
-                if path in blob or full in blob or item_matches(it, title):
-                    aid = it['id']; break
-            if aid:
-                cands.append(cand(title, iso, 'archived', ref=aid, url=full))
-            elif is_circularish(title, 'PR'):
-                cands.append(cand(title, iso, 'gap', url=full, reason='بيان تعميم/تهيب داخل النافذة غير مُدرج'))
-            else:
-                reason = classify_non_circular(title)
-                if reason:
-                    cands.append(cand(title, iso, 'excluded', reason=reason, url=full))
-                else:
-                    cands.append(cand(title, iso, 'gap', url=full, reason='بطاقة PR غير مصنفة — راجعها يدويًا'))
-        add_source('cma_pr', 'هيئة السوق المالية — البيانات الصحفية (PR)', CMA_PR, today, cands,
-                   'كل بطاقات النافذة تُصنَّف: تعمم/تعميم/تهيب → يجب أن تكون مُدرجة، وغيرها يُستبعد بسبب معروف.')
-
-        # NEWS page
-        h = fetch(CMA_NEWS)
-        cands = []
-        if not h:
-            cands.append(cand('(تعذّر جلب الصفحة)', '', 'gap', url=CMA_NEWS, reason='أعد المحاولة'))
-        for c in re.split(r'<span class="date">', h)[1:]:
-            dm = re.match(r'\s*(\d{2})-([^-<]+)-(\d{4})', c)
-            tm = re.search(r'<h3[^>]*>([\s\S]*?)</h3>', c)
-            hm = re.search(r'href="(/MediaCenter/NEWS/Pages/[^"]+)"', c)
-            if not dm or not tm:
-                continue
-            mon = AR_MONTHS.get(dm.group(2).strip())
-            if not mon:
-                continue
-            iso = f'{dm.group(3)}-{mon:02d}-{int(dm.group(1)):02d}'
-            if not (since <= iso <= until):
-                continue
-            title = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', tm.group(1)))).strip()
-            path = hm.group(1) if hm else None
-            full = 'https://cma.gov.sa' + path if path else None
-            aid = None
+        def archived_by_blob(title, path, full):
             for it in items:
                 blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
                 if (path and path in blob) or (full and full in blob) or item_matches(it, title):
-                    aid = it['id']; break
-            if aid:
-                cands.append(cand(title, iso, 'archived', ref=aid, url=full))
-            elif is_circularish(title, 'NEWS'):
-                cands.append(cand(title, iso, 'gap', url=full, reason='خبر أحكام تنظيمية/تعميم داخل النافذة غير مُدرج'))
-            else:
-                reason = classify_non_circular(title)
-                if reason:
-                    cands.append(cand(title, iso, 'excluded', reason=reason, url=full))
-                else:
-                    cands.append(cand(title, iso, 'gap', url=full, reason='بطاقة NEWS غير مصنفة — راجعها يدويًا'))
-        add_source('cma_news', 'هيئة السوق المالية — الأخبار (NEWS)', CMA_NEWS, today, cands,
-                   'تُصنَّف كل بطاقات النافذة؛ «تعتمد الأحكام التنظيمية» يجب أن تطابق تعميمًا مُدرجًا و«تستطلع» مستبعدة.')
+                    return it['id']
+            return None
 
-    # ---------- 5b) Bawadir cross-regulator snapshot (optional cross-check, never the only source) ----------
+        for sid, label, url, parser, kind in (
+            ('cma_pr', 'هيئة السوق المالية — البيانات الصحفية (PR)', CMA_PR, src.parse_cma_pr, 'PR'),
+            ('cma_news', 'هيئة السوق المالية — الأخبار (NEWS)', CMA_NEWS, src.parse_cma_news, 'NEWS'),
+        ):
+            h = fetch(url)
+            cands = []
+            if not h:
+                cands.append(cand('(تعذّر جلب الصفحة)', '', 'gap', url=url, reason='أعد المحاولة'))
+            for it in parser(h):
+                if not (since <= it['iso'] <= until):
+                    continue
+                title, iso, path = it['title'], it['iso'], it.get('path')
+                full = it.get('url') or None
+                aid = archived_by_blob(title, path, full)
+                if aid:
+                    cands.append(cand(title, iso, 'archived', ref=aid, url=full))
+                elif is_circularish(title, kind):
+                    cands.append(cand(title, iso, 'gap', url=full, reason='بطاقة تعميم/تهيب داخل النافذة غير مُدرجة'))
+                else:
+                    reason = classify_non_circular(title)
+                    if reason:
+                        cands.append(cand(title, iso, 'excluded', reason=reason, url=full))
+                    else:
+                        cands.append(cand(title, iso, 'gap', url=full, reason='بطاقة غير مصنفة — راجعها يدويًا'))
+            add_source(sid, label, url, today, cands,
+                       'كل بطاقات النافذة تُصنَّف: تعمم/تعميم/تهيب/تعتمد الأحكام التنظيمية → يجب أن تكون مُدرجة، وغيرها يُستبعد بسبب معروف.')
+
+    # ---------- 5b) Bawadir cross-regulator snapshot ----------
     bwp = repo / '_data/bawadir_window.json'
     if bwp.exists():
-        bw = json.load(open(bwp, encoding='utf-8'))
+        bw = load_json(bwp, {})
         cands = []
         if bw.get('since') == since and bw.get('until') == until:
             other = 0
@@ -342,7 +231,8 @@ def main():
                     aid = None
                     for it in items:
                         if (x.get('source') and x['source'] in (it.get('source') or '')) or item_matches(it, x.get('title', ''), nums):
-                            aid = it['id']; break
+                            aid = it['id']
+                            break
                     if aid:
                         cands.append(cand(x['title'], x.get('date', ''), 'archived', ref=aid, url=x.get('url')))
                     else:
@@ -362,31 +252,39 @@ def main():
         add_source('bawadir', 'مجمّع بوادر — 78 جهة (لقطة النافذة)', 'https://bawadir.io/en/regulators', today, cands,
                    'يُستخدم كمقارنة عبر الجهات فقط؛ الأولوية دائمًا للمصدر الرسمي.')
 
-    # ---------- 5f) MT + Mawani direct harvesters (official pages/APIs) ----------
+    # ---------- 5f) MT + Mawani direct harvesters ----------
     if not a.no_network:
         try:
             import harvest_mt as hm
-            docs = hm.parse(hm.fetch_mt())
-            cands = []
-            for x in docs:
-                if not ('تعاميم' in x.get('category', '') or 'تعميم' in x.get('category', '')):
-                    continue
-                if not (x['date'] and since <= x['date'] <= until):
-                    continue
-                fn = x['url'].rsplit('/', 1)[-1]
-                aid = None
-                for it in items:
-                    blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
-                    if x['url'] in blob or (fn and fn in blob) or item_matches(it, x['title']):
-                        aid = it['id']; break
-                if aid:
-                    cands.append(cand(x['title'], x['date'], 'archived', ref=aid, url=x['url']))
-                else:
-                    cands.append(cand(x['title'], x['date'], 'gap', url=x['url'], reason='تعميم سياحة في صفحتها الرسمية غير مُدرج'))
-            add_source('mt', 'وزارة السياحة — صفحة الأطر التنظيمية (تعاميم)', 'https://mt.gov.sa/ar/guidelines-and-regulations', today, cands,
-                       'حصد مباشر عبر harvest_mt.py (ترويسات متصفح كاملة).')
+            page = hm.fetch_mt()
+            if 'class="doc"' not in page:
+                fail_source('mt', 'وزارة السياحة — صفحة الأطر التنظيمية (تعاميم)',
+                            'https://mt.gov.sa/ar/guidelines-and-regulations', '(تعذّر جلب صفحة السياحة أو تغيّرت بنيتها)')
+            else:
+                cands = []
+                for x in hm.parse(page):
+                    if not ('تعاميم' in x.get('category', '') or 'تعميم' in x.get('category', '')):
+                        continue
+                    if not (x['date'] and since <= x['date'] <= until):
+                        continue
+                    fn = x['url'].rsplit('/', 1)[-1]
+                    aid = None
+                    for it in items:
+                        blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
+                        if x['url'] in blob or (fn and fn in blob) or item_matches(it, x['title']):
+                            aid = it['id']
+                            break
+                    if aid:
+                        cands.append(cand(x['title'], x['date'], 'archived', ref=aid, url=x['url']))
+                    else:
+                        cands.append(cand(x['title'], x['date'], 'gap', url=x['url'], reason='تعميم سياحة في صفحتها الرسمية غير مُدرج'))
+                add_source('mt', 'وزارة السياحة — صفحة الأطر التنظيمية (تعاميم)',
+                           'https://mt.gov.sa/ar/guidelines-and-regulations', today, cands,
+                           'حصد مباشر عبر harvest_mt.py (ترويسات متصفح كاملة).')
         except Exception as e:
             print('[WARN] MT ledger check failed:', e)
+            fail_source('mt', 'وزارة السياحة — صفحة الأطر التنظيمية (تعاميم)',
+                        'https://mt.gov.sa/ar/guidelines-and-regulations', f'(فشل فحص السياحة: {e})')
         try:
             import harvest_mawani as hw
             cands = []
@@ -399,49 +297,53 @@ def main():
                     fn = x['pdf'].rsplit('/', 1)[-1]
                     for it in items:
                         if fn in (it.get('source') or '') + ' ' + (it.get('note') or ''):
-                            aid = it['id']; break
+                            aid = it['id']
+                            break
                 if aid:
                     cands.append(cand(f"تعميم {x['num']} — {x['title']}", x['date'], 'archived', ref=aid, url=x['pdf']))
                 else:
-                    cands.append(cand(f"تعميم {x['num']} — {x['title']}", x['date'], 'gap', url=x['pdf'], reason='تعميم موانئ في الواجهة الرسمية غير مُدرج'))
-            add_source('mawani', 'الهيئة العامة للموانئ — واجهة Strapi /api/circulars', 'https://mawani.gov.sa/regulations/circulars', today, cands,
+                    cands.append(cand(f"تعميم {x['num']} — {x['title']}", x['date'], 'gap', url=x['pdf'],
+                                      reason='تعميم موانئ في الواجهة الرسمية غير مُدرج'))
+            add_source('mawani', 'الهيئة العامة للموانئ — واجهة Strapi /api/circulars',
+                       'https://mawani.gov.sa/regulations/circulars', today, cands,
                        'حصد مباشر عبر harvest_mawani.py.')
         except Exception as e:
             print('[WARN] Mawani ledger check failed:', e)
+            fail_source('mawani', 'الهيئة العامة للموانئ — واجهة Strapi /api/circulars',
+                        'https://mawani.gov.sa/regulations/circulars', f'(فشل فحص واجهة الموانئ: {e})')
 
-    # ---------- 5g) SOCPA direct table «تعاميم لمكاتب المحاسبة» ----------
-    if not a.no_network:
+        # ---------- 5g) SOCPA direct table ----------
         try:
-            h = fetch('https://socpa.org.sa/Socpa/LQ/2028.aspx')
-            cands = []
-            for r in re.findall(r'<tr[\s\S]*?</tr>', h):
-                t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' | ', r)))
-                cells = [c.strip() for c in t.split('|') if c.strip()]
-                hb = re.search(r'(14\d\d/\d{1,2}/\d{1,2})', t)
-                if not hb or 'تفاصيل' not in t:
-                    continue
-                title = cells[0]
-                iso = h2g(hb.group(1).replace('/', '-'))
-                if not iso or not (since <= iso <= until):
-                    continue
-                hm = re.search(r'href="([^"]+)"', r)
-                href = ('https://socpa.org.sa' + hm.group(1)) if hm and hm.group(1).startswith('/') else (hm.group(1) if hm else '')
-                aid = None
-                for it in items:
-                    blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
-                    if (href and (href in blob or href.split('guid=')[-1] in blob)) or item_matches(it, title):
-                        aid = it['id']; break
-                if aid:
-                    cands.append(cand(title[:150], iso, 'archived', ref=aid, url=href))
-                else:
-                    cands.append(cand(title[:150], iso, 'gap', url=href, reason=f'تعميم SOCPA ({hb.group(1)}هـ) غير مُدرج — نزّل الملف وأضفه'))
-            add_source('socpa', 'الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة', 'https://socpa.org.sa/Socpa/LQ/2028.aspx', today, cands,
-                       'حصد مباشر للجدول الرسمي مع تحويل التاريخ الهجري.')
+            h = fetch(src.SOCPA_URL)
+            if not h:
+                fail_source('socpa', 'الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة',
+                            src.SOCPA_URL, '(تعذّر جلب جدول تعاميم SOCPA)')
+            else:
+                cands = []
+                for it in src.parse_socpa(h):
+                    if not (since <= it['iso'] <= until):
+                        continue
+                    href = it['href']
+                    aid = None
+                    for archived in items:
+                        blob = (archived.get('source') or '') + ' ' + (archived.get('note') or '')
+                        if (href and (href in blob or href.split('guid=')[-1] in blob)) or item_matches(archived, it['title']):
+                            aid = archived['id']
+                            break
+                    if aid:
+                        cands.append(cand(it['title'][:150], it['iso'], 'archived', ref=aid, url=href))
+                    else:
+                        cands.append(cand(it['title'][:150], it['iso'], 'gap', url=href,
+                                          reason=f"تعميم SOCPA ({it['hijri']}هـ) غير مُدرج — نزّل الملف وأضفه"))
+                add_source('socpa', 'الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة',
+                           src.SOCPA_URL, today, cands, 'حصد مباشر للجدول الرسمي مع تحويل التاريخ الهجري.')
         except Exception as e:
             print('[WARN] SOCPA ledger check failed:', e)
+            fail_source('socpa', 'الهيئة السعودية للمراجعين والمحاسبين — تعاميم لمكاتب المحاسبة',
+                        src.SOCPA_URL, f'(فشل فحص SOCPA: {e})')
 
     # ---------- 6) Umm Al-Qura Fridays (registry) ----------
-    reg = json.load(open(repo / '_data/uqn_issues.json', encoding='utf-8')) if (repo / '_data/uqn_issues.json').exists() else []
+    reg = load_json(repo / '_data/uqn_issues.json', []) or []
     regd = {x['date']: x for x in reg}
     cands = []
     for fd in fridays(since, until):
@@ -463,53 +365,89 @@ def main():
     add_source('uqn', 'جريدة أم القرى — أعداد النافذة (كل يوم جمعة)', 'https://portal.uqn.gov.sa/', today, cands,
                'كل جمعة إما أن تنتج سندًا مُدرجًا أو تُسجّل «لا تعاميم» في uqn_issues.json.')
 
-    # ---------- 7) manual sweep sources (sweep_log.json) ----------
+    # ---------- 7) manual sweep sources (sweep_log.json + automated website check) ----------
+    def authority_for_sweep_key(sid):
+        for au in auths:
+            if au.get('sweep_key') == sid or au.get('id') == sid:
+                return au
+        return None
+
     for sid in MANUAL_SOURCES:
-        e = sweeps.get(sid)
+        e = sweeps.get(sid) or {}
+        au = authority_for_sweep_key(sid)
+        ins = ins_state.get(au['id']) if au else None
+        ins_ok = bool(ins and inspection_fresh(ins, collected))
+        e_fresh = bool(e and e.get('checked', '') >= collected)
         cands = []
-        if not e:
-            cands.append(cand(f'({sid}) لم يُسجَّل', collected, 'gap', reason='أضف سجل الفحص في _data/sweep_log.json'))
-            add_source(sid, f'فحص يدوي — {sid}', '', '', cands); continue
-        if e.get('checked', '') < collected:
-            cands.append(cand('فحص قديم', e.get('checked', ''), 'gap', reason=f"الفحص بتاريخ {e.get('checked')} أقدم من تاريخ الجمع {collected} — أعد الفحص وحدّث sweep_log"))
+        label = e.get('label') or (au.get('name') if au else sid)
+        urls = e.get('urls') or ([au.get('listing')] if au and au.get('listing') else ([e.get('url')] if e.get('url') else []))
+        url_txt = ', '.join(x for x in urls if x) or 'queries'
+        notes = e.get('notes', '')
+        checked = e.get('checked', '')
+        valid = e_fresh or (sid != 'web_search' and ins_ok)
+        if not e and not valid:
+            cands.append(cand(f'({sid}) لم يُسجَّل', collected, 'gap',
+                              reason='أضف سجل الفحص في _data/sweep_log.json أو شغّل فحص المواقع الآلي'))
+        elif e and not e_fresh and not valid:
+            cands.append(cand('فحص قديم', e.get('checked', ''), 'gap',
+                              reason=f"الفحص بتاريخ {e.get('checked')} أقدم من تاريخ الجمع {collected} — أعد الفحص وحدّث sweep_log أو شغّل inspect_websites.py"))
+        if ins_ok and not e_fresh:
+            checked = ins.get('date') or checked
+            notes = ((notes + ' — ') if notes else '') + f"فحص آلي ناجح لموقع الجهة بتاريخ {ins.get('date')} (HTTP {ins.get('http_status')})."
         for iid in e.get('found', []):
             if iid in ids:
                 cands.append(cand(iid, '', 'archived', ref=iid))
             else:
                 cands.append(cand(iid, '', 'gap', reason='معرّف في sweep_log غير موجود في الأرشيف'))
-        add_source(sid, e.get('label', sid), ', '.join(e.get('urls', [])) or 'queries', e.get('checked', ''), cands, e.get('notes', ''))
+        add_source(sid, label, url_txt, checked, cands, notes)
 
-    # ---------- 7b) manual authorities from authorities.json (sweep_log.authorities) ----------
-    authp = repo / '_data/authorities.json'
-    if authp.exists():
-        auths = json.load(open(authp, encoding='utf-8'))
-        swept = sweeps.get('authorities') or {}
-        for au in auths:
-            if au.get('method') != 'manual' or au.get('ledger') is False:
-                continue
-            aid = au['id']
-            e = swept.get(aid)
-            label = f"فحص يدوي — {au.get('name', aid)}"
-            cands = []
-            if not e:
-                cands.append(cand(f"({au.get('name')}) لم يُفحص", collected, 'gap', url=au.get('listing'),
-                                  reason=f'أضف سجل الفحص في _data/sweep_log.json → authorities.{aid}'))
-                add_source(f'auth:{aid}', label, au.get('listing', ''), '', cands)
-                continue
-            if e.get('checked', '') < collected:
-                cands.append(cand('فحص قديم', e.get('checked', ''), 'gap', url=au.get('listing'),
-                                  reason=f"الفحص أقدم من تاريخ الجمع {collected} — أعد الفحص"))
-            for iid in e.get('found', []):
-                if iid in ids:
-                    cands.append(cand(iid, '', 'archived', ref=iid))
-                else:
-                    cands.append(cand(iid, '', 'gap', reason='معرّف في sweep_log.authorities غير موجود في الأرشيف'))
-            if not e.get('found'):
-                cands.append(cand('لا تعاميم داخل النافذة', '', 'excluded', reason=e.get('notes', 'فُحص: لا جديد')))
-            add_source(f'auth:{aid}', label, au.get('listing', ''), e.get('checked', ''), cands, e.get('notes', ''))
+    # ---------- 7b) manual authorities from authorities.json ----------
+    swept = sweeps.get('authorities') or {}
+    for au in auths:
+        if au.get('method') != 'manual' or au.get('ledger') is False:
+            continue
+        aid = au['id']
+        e = swept.get(aid)
+        ins = ins_state.get(aid)
+        e_fresh = bool(e and e.get('checked', '') >= collected)
+        ins_ok = bool(ins and inspection_fresh(ins, collected))
+        label = f"فحص يدوي — {au.get('name', aid)}"
+        cands = []
+        found = (e or {}).get('found') or []
+        for iid in found:
+            if iid in ids:
+                cands.append(cand(iid, '', 'archived', ref=iid))
+            else:
+                cands.append(cand(iid, '', 'gap', reason='معرّف في sweep_log.authorities غير موجود في الأرشيف'))
+        checked = (e or {}).get('checked', '')
+        notes = (e or {}).get('notes', '')
+        if not e and not ins_ok:
+            err = f" — آخر فحص آلي: {ins.get('error')}" if ins and ins.get('error') else ''
+            cands.insert(0, cand(f"({au.get('name')}) لم يُفحص", collected, 'gap', url=au.get('listing'),
+                                 reason=f'أضف سجل الفحص في _data/sweep_log.json → authorities.{aid} أو أصلح الفحص الآلي{err}'))
+        elif not (e_fresh or ins_ok):
+            err = f" — آخر فحص آلي: {ins.get('error')}" if ins and ins.get('error') else ''
+            cands.insert(0, cand('فحص قديم', (e or {}).get('checked', ''), 'gap', url=au.get('listing'),
+                                 reason=f"الفحص أقدم من تاريخ الجمع {collected} — أعد الفحص أو شغّل inspect_websites.py{err}"))
+        elif not found:
+            if e_fresh:
+                cands.append(cand('لا تعاميم داخل النافذة', '', 'excluded',
+                                  reason=(e or {}).get('notes', 'فُحص: لا جديد')))
+            else:
+                checked = ins.get('date') or checked
+                auto_note = (f"فحص آلي ناجح للصفحة الرسمية بتاريخ {ins.get('date')} "
+                             f"(HTTP {ins.get('http_status')}، {len(ins.get('pages') or [])} صفحة) — لا مرشحين جدد.")
+                cands.append(cand('لا تعاميم داخل النافذة', '', 'excluded',
+                                  reason=(notes + ' — ' + auto_note) if notes else auto_note))
+        if ins_ok and not e_fresh:
+            checked = ins.get('date') or checked
+            auto_note = f"فحص آلي ناجح بتاريخ {ins.get('date')}."
+            notes = ((notes + ' — ') if notes else '') + auto_note
+        add_source(f'auth:{aid}', label, au.get('listing', ''), checked, cands, notes)
 
     # ---------- 8) orphans ----------
-    seen_refs = {c['ref'] for s in sources for c in s['candidates'] if c['disposition'] == 'archived' and c.get('ref')}
+    seen_refs = {c['ref'] for s in sources for c in s['candidates']
+                 if c['disposition'] == 'archived' and c.get('ref')}
     orphans = sorted(ids - seen_refs)
     if orphans:
         add_source('orphans', 'سندات في الأرشيف لا يغطيها أي مصدر في السجل', '', today,
@@ -523,7 +461,6 @@ def main():
                    excluded=sum(s['counts']['excluded'] for s in sources),
                    gaps=gaps, orphans=len(orphans), archived_items=len(items))
     ledger = dict(generated=today, window=win, summary=summary, sources=sources)
-
     summary_out = dict(generated=today, window=win, summary=summary,
                        sources={s_['id']: s_['counts'] for s_ in sources})
     if not a.no_write:
@@ -542,7 +479,8 @@ def main():
                  '**كيف يُقرأ هذا التقرير؟** لكل مصدر قائمة قانونية (فهرس/صفحة/سجل) تُسرد منها كل المرشحين داخل النافذة؛',
                  'كل مرشح له قرار واحد: إمّا `archived` (مع معرّف السند) أو `excluded` (مع السبب).',
                  'لا يوجد مرشح بلا قرار. توليد التقرير آلي عبر `coverage_audit.py`، والفحوص التي تتطلب عينًا بشرية',
-                 '(زاتكا، الغرف، البحث، تواريخ ملفات CMA) مسجّلة بتاريخ فحصها في `_data/sweep_log.json`.', '',
+                 'أو فحص مواقع الجهات تُسجَّل في `_data/sweep_log.json` أو تُثبت آليًا عبر `inspect_websites.py` '
+                 '(الحالة في `_data/inspection_state.json` والتقرير في `docs/WEBSITE_INSPECTIONS.md`).', '',
                  '| المصدر | مرشحو النافذة | مُدرج | مستبعد | فراغات | آخر فحص |', '|---|---:|---:|---:|---:|---|']
         for s in sources:
             c = s['counts']
@@ -565,8 +503,9 @@ def main():
             lines.append('')
         lines += ['## حدود الضمان', '',
                   '- ما يثبته التقرير: كل مرشح ظاهر في القوائم القانونية المذكورة أعلاه داخل النافذة تمّت تسويته (مُدرج أو مستبعد بسبب).',
-                  '- ما لا يثبته: جهة تنشر تعاميمها دون فهرس قابل للحصر الآلي ولم تُذكر في `sweep_log.json` (مثل إعلانات صحفية غير مفهرسة) —',
-                  '  لذلك يُسجَّل كل فحص يدوي (بحث ويب/غرف/زاتكا) بتاريخه في `sweep_log.json`، وأي مصدر يدوي بلا سجل أو بسجل قديم يُعدّ فراغًا.',
+                  '- فحص مواقع الجهات: `inspect_websites.py` يزور الصفحة الرسمية المدرجة لكل جهة (وصفحات داخلية ذات صلة) ويقارن روابط التعاميم بخط أساس؛',
+                  '  الفحص الناجح بلا مرشحين جدد يثبت أن الصفحة لم يتغيّر فيها مرشح تعميم منذ خط الأساس. المواقع الفاشلة (DNS/HTTP/JS) تحتاج فحصًا يدويًا في `sweep_log`.',
+                  '- ما لا يثبته: جهة تنشر تعاميمها دون فهرس قابل للحصر الآلي ولم تُذكر في `authorities.json` أو لم تُفحص بصريًا (مثل البحث العربي على الويب — سجل يدوي).',
                   '- فهرس آربيتر آخر تحديث له 2026-11-18؛ ما بعده يُغطّى من صفحات الجهات مباشرةً (CMA/SFDA/SAMA) ومن أعداد أم القرى.']
         (repo / 'docs/COVERAGE.md').write_text('\n'.join(lines) + '\n', encoding='utf-8')
 

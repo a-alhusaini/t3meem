@@ -22,7 +22,6 @@ def parse_page(path):
     h = open(path, encoding='utf-8', errors='ignore').read()
     out = []
     for b in re.split(r'<div class="item">', h)[1:]:
-        b = b.split('<div class="item">')[0]
         m = re.search(r'<h3><a href="(/circular/[^"]+)"[^>]*>([\s\S]*?)</a></h3>', b)
         if not m:
             continue
@@ -58,8 +57,20 @@ def parse_page(path):
 
 
 def fetch(url, dest):
-    subprocess.run(['curl', '-sS', '-L', '--max-time', '30', '-A', UA, url, '-o', dest],
-                   check=False, capture_output=True)
+    """Download a page to ``dest`` atomically; keep any existing copy on failure."""
+    dest = Path(dest)
+    tmp = dest.with_suffix(dest.suffix + '.tmp')
+    try:
+        r = subprocess.run(['curl', '-sS', '-L', '--compressed', '--max-time', '40',
+                            '--connect-timeout', '12', '-A', UA, url, '-o', str(tmp)],
+                           check=False, capture_output=True, timeout=60)
+        if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 500:
+            os.replace(tmp, dest)
+            return True
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    return False
 
 
 def main():
@@ -72,8 +83,14 @@ def main():
 
     p1 = pages / 'p1.html'
     if a.refresh or not p1.exists():
-        fetch(f'{BASE}/circulars', str(p1))
+        if not fetch(f'{BASE}/circulars', p1):
+            sys.stderr.write('[ERROR] arbiter: could not download page 1 (keeping existing cache)\n')
+            if not p1.exists():
+                sys.exit(1)
     h1 = p1.read_text(encoding='utf-8', errors='ignore')
+    if 'class="item"' not in h1 and '<div class="item">' not in h1:
+        sys.stderr.write('[ERROR] arbiter: page structure changed or page is blocked — aborting\n')
+        sys.exit(1)
     maxp = max([int(x) for x in re.findall(r'\?page=(\d+)', h1)] or [1])
 
     todo = [n for n in range(1, maxp + 1) if a.refresh or not (pages / f'p{n}.html').exists()]
@@ -92,9 +109,15 @@ def main():
                 continue
             seen.add(r['slug']); rows.append(r)
 
-    with open(cache / 'items.jsonl', 'w', encoding='utf-8') as fh:
+    if not rows:
+        sys.stderr.write('[ERROR] arbiter: parsed 0 items — keeping previous items.jsonl\n')
+        sys.exit(1)
+    out = cache / 'items.jsonl'
+    tmp = out.with_suffix('.jsonl.tmp')
+    with tmp.open('w', encoding='utf-8') as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False) + '\n')
+    os.replace(tmp, out)
     gd = [r['greg'] for r in rows if r['greg']]
     print(f'items: {len(rows)} | pages: {maxp} | greg range: {min(gd)} .. {max(gd)}')
     from collections import Counter

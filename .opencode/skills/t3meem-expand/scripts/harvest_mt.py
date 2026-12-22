@@ -9,27 +9,25 @@ Usage:
     python3 harvest_mt.py [--repo PATH] [--cache /tmp/t3meem-harvest] [--since] [--until] [--save]
 Exits 1 when an in-window «التعاميم» entry is not matched by any archived item.
 """
-import argparse, html, json, os, re, subprocess, sys
+import argparse, html, json, os, re, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import find_archived
+from common import fetch_page, find_archived
 
 URL = 'https://mt.gov.sa/ar/guidelines-and-regulations'
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
-HDRS = ['-H', 'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-        '-H', 'Accept-Language: ar,en;q=0.9', '-H', 'Upgrade-Insecure-Requests: 1',
-        '-H', 'sec-ch-ua: "Chromium";v="122"', '-H', 'sec-fetch-mode: navigate',
-        '-H', 'sec-fetch-site: none', '-H', 'sec-fetch-user: ?1', '-H', 'sec-fetch-dest: document']
+MT_HEADERS = [
+    'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+    'Accept-Language: ar,en;q=0.9', 'Upgrade-Insecure-Requests: 1',
+    'sec-ch-ua: "Chromium";v="122"', 'sec-fetch-mode: navigate',
+    'sec-fetch-site: none', 'sec-fetch-user: ?1', 'sec-fetch-dest: document',
+]
 
 
 def fetch_mt(url=URL):
-    for _ in range(2):
-        r = subprocess.run(['curl', '-sS', '-L', '--max-time', '40', '-A', UA] + HDRS + [url],
-                           capture_output=True, text=True)
-        if r.stdout and 'class="doc"' in r.stdout:
-            return r.stdout
-    return (r.stdout or '')
+    """Fetch the Tourism listing page with full browser headers and retries."""
+    page = fetch_page(url, timeout=40, headers=MT_HEADERS, allow_stale=False)
+    return page.get('body') or ''
 
 
 def parse(h):

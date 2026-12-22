@@ -3,20 +3,25 @@ on:
   schedule:
     - cron: '0 3 * * *'   # daily 06:00 Riyadh
   workflow_dispatch:
+concurrency:
+  group: t3meem-monitor
+  cancel-in-progress: false
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
-      - run: gem install jekyll -v 4.3.4 --no-document
+      - name: Install Jekyll
+        run: gem install jekyll -v 4.3.4 --no-document
       - name: Refresh arbiter catalogue
         run: python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh
-      - name: Run t3meem CI gate (rebuild, verify, coverage, monitor)
+      - name: Run t3meem CI gate (selftest, rebuild, verify, inspect websites, coverage, monitor)
         run: ./ci.sh
-      - name: Upload inbox/coverage report
+      - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
@@ -24,4 +29,7 @@ jobs:
           path: |
             docs/INBOX.md
             docs/COVERAGE.md
+            docs/WEBSITE_INSPECTIONS.md
+            docs/SOURCE_HEALTH.md
             _data/coverage_summary.json
+            _data/inspection_state.json

@@ -12,10 +12,11 @@ t3meem/
   _data/uqn_issues.json        Umm Al-Qura Friday issues reviewed (date, issue no., saved pdf, found ids)
   _data/overrides.json         per-id corrections verified from the original PDFs (applied last by rebuild.py)
   _data/sweep_log.json         dated record of manual checks (zatca, chambers, web_search, cma_pdf_dates, authorities.<id>)
-  _data/authorities.json       authority registry: auto / aggregator / manual bodies with listing URLs
+  _data/authorities.json       authority registry: 7 auto / 2 aggregator / 87 manual bodies with listing URLs
+  _data/inspection_state.json  website inspection baselines + reachability (inspect_websites.py)
   _data/watch_state.json       baseline hashes for undated title indexes (rufof agencies) used by watch_indexes.py
   _data/coverage.json          generated candidate ledger (coverage_audit.py)
-  docs/COVERAGE.md, docs/INBOX.md   generated coverage proof + monitor inbox
+  docs/COVERAGE.md, docs/INBOX.md, docs/WEBSITE_INSPECTIONS.md   generated coverage proof, monitor inbox, website inspection report
   _data/circulars.json         merged + filtered + sorted output of rebuild.py (all items)
   _data/groups.json            same items grouped by month (with `key`: YYYY-MM)
   _data/meta.json              window label, count, collected date
@@ -90,9 +91,10 @@ re-creates groups, and writes the public JSON export.
 | `rebuild.py` | merge arbiter + manual → `_data/circulars.json`, groups, meta, `assets/data/circulars.json` |
 | `verify.py` | integrity + built-HTML link check; exits 1 on failure |
 | `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
-| `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans |
-| `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); writes `docs/INBOX.md`; exit 1 if pending |
-| `probe_authorities.py` | probes all registry listing URLs for harvesting capability (keywords/PDF/candidates/RSS) → `_data/authority_probe.json` + `docs/SOURCE_HEALTH.md`; `--update-feeds` auto-adds valid RSS |
+| `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans; accepts fresh healthy automated inspections for manual authorities/zatca/chambers |
+| `inspect_websites.py` | **automated inspection of every authority website**: fetches listing + up to 2 relevant internal pages, diffs circular-like links vs `_data/inspection_state.json`, writes `docs/WEBSITE_INSPECTIONS.md`, flags new candidates; `--update-baseline`, `--only`, `--follow`, `--no-network`, `--strict` |
+| `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); runs `inspect_websites.py` + `watch_indexes.py`, writes `docs/INBOX.md`; exit 1 if pending or stale/failed authority |
+| `probe_authorities.py` | probes all registry listing URLs for harvesting capability (keywords/PDF/candidates/RSS/HTTP status/TLS fallback) → `_data/authority_probe.json` + `docs/SOURCE_HEALTH.md`; `--update-feeds` auto-adds valid RSS |
 | `auto_ingest.py` | auto-download + add gaps found by direct harvesters (--source mt|mawani|ia), then rebuild |
 | `harvest_feeds.py` | direct RSS/Atom feed harvester (_data/feeds.json) → circular-like items in range; called by monitor.py |
 | `harvest_mt.py` | direct Tourism page harvester (full browser headers; li.doc list → title/date/url; matches archive) |
@@ -100,14 +102,16 @@ re-creates groups, and writes the public JSON export.
 | `harvest_ia.py` | direct IA circular list harvester (ASP.NET postback emulation) |
 | `reconcile.py` | whole-project docs/scripts/counts consistency gate |
 | `bawadir_probe.py` | cross-regulator probe of bawadir.io (78 bodies, date filters) → `_data/bawadir_window.json`; flags circular gaps |
-| `gen_authorities_doc.py` | generates `docs/AUTHORITIES.md` from authorities + sweep_log + items |
+| `gen_authorities_doc.py` | generates `docs/AUTHORITIES.md` from authorities + sweep_log + inspection_state + items |
 | `uqn_issue.py` | download an Umm Al-Qura Friday issue + render hot pages to PNG |
-  _data/feeds.json             direct RSS/Atom feeds of authorities (e.g. HRSD news RSS) for harvest_feeds.py
-| `common.py` | shared cached HTTP fetch (TTL via `T3MEEM_HTTP_TTL`) + Arabic normalisation/matching |
+| `common.py` | shared cached HTTP fetch (`T3MEEM_HTTP_TTL`), retries, HTTP status, insecure-TLS fallback for public pages, atomic JSON + Arabic normalisation/matching/date helpers |
+| `sources.py` | canonical parsers for SAMA, SFDA, CMA (circulars/PR/NEWS) and SOCPA pages, shared by ledger/audit/monitor/tests |
+| `selftest.py` | fast stdlib self-tests (Arabic normalisation, dates/Hijri, source parsers, website extraction/diff, cached fetch against local HTTP server) |
 | `watch_indexes.py` | baseline-diff watcher for undated title indexes (rufof: SAMA/IA/MOJ/MOMAH/HRSD); `--update-baseline` accepts new baseline; called by monitor.py |
 | `render_pdf.py` | render PDF pages to PNG for visual reading (`uv run --with pypdfium2 --with pillow --with pypdf python render_pdf.py <pdf> hot --pair --top 0.8`) |
 
-Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`).
+Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`, `http/`).
+`_data/feeds.json` stores direct RSS/Atom feeds of authorities (e.g. HRSD news RSS) for `harvest_feeds.py`.
 
 ## Running
 
@@ -120,11 +124,15 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch     # or: jekyll build -d _site
 
 ## Checks (`verify.py`)
 
-- every item inside `[since, until]`, unique ids;
-- every item has at least one existing local original;
+- all JSON files under `_data/` and `assets/data/` parse; window dates and item dates are valid ISO dates;
+- every item inside `[since, until]`, unique kebab-case ids, required fields, window label;
+- every item has at least one existing local original; overrides reference known ids;
 - `assets/data/circulars.json` equals `_data/circulars.json`;
 - `_site/index.html` renders the same card count and every `/assets/…` link resolves;
-- warns about unreferenced files in `assets/`.
+- authorities: unique ids; every manual authority has a fresh `sweep_log.authorities` entry **or** a fresh
+  healthy automated inspection in `inspection_state.json` with no pending candidates; auto/aggregator
+  authorities reference ledger sources in `coverage.json`; inspection state only references known authorities;
+- warnings about unreferenced files in `assets/`.
 
 ## Python tooling notes
 

@@ -16,10 +16,26 @@ UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.3
 
 
 def curl(url, dest, referer=None, timeout=60):
-    cmd = ['curl', '-sS', '-L', '--max-time', str(timeout), '-A', UA, url, '-o', str(dest)]
+    """Download ``url`` to ``dest`` atomically; keep any previous file on failure."""
+    dest = Path(dest)
+    tmp = dest.with_name(dest.name + '.tmp')
+    cmd = ['curl', '-sS', '-L', '--compressed', '--max-time', str(timeout),
+           '--connect-timeout', '12', '-A', UA, url, '-o', str(tmp)]
     if referer:
         cmd[1:1] = ['-e', referer]
-    subprocess.run(cmd, capture_output=True)
+    try:
+        for _ in range(2):
+            try:
+                r = subprocess.run(cmd, capture_output=True, timeout=timeout + 15)
+            except Exception:
+                continue
+            if r.returncode == 0 and tmp.exists() and tmp.stat().st_size > 200:
+                os.replace(tmp, dest)
+                return True
+    finally:
+        if tmp.exists():
+            tmp.unlink()
+    return False
 
 
 def source_links(h):
@@ -54,8 +70,13 @@ def main():
     def work(r):
         slug = r['slug']
         df = det / f'{slug}.html'
-        if not df.exists():
-            curl(f'{BASE}/circular/{slug}', df, timeout=30)
+        if not df.exists() or df.stat().st_size < 200:
+            if not curl(f'{BASE}/circular/{slug}', df, timeout=30):
+                prev = orig.get(slug)
+                if prev:
+                    return slug, prev
+                return slug, dict(source=None, file_url=None, local=None, html=None,
+                                  error='detail-fetch-failed')
         h = df.read_text(encoding='utf-8', errors='ignore')
         src, fil = source_links(h)
         local = None
@@ -68,12 +89,14 @@ def main():
             low = u.lower()
             if any(x in low for x in ('.xlsx', '.doc', '.docx', '.zip')):
                 continue
-            curl(u, tmp)
-            head = tmp.read_bytes()[:4] if tmp.exists() else b''
+            if not curl(u, tmp):
+                continue
+            data = tmp.read_bytes() if tmp.exists() else b''
+            head = data[:4]
             kind = None
             if head.startswith(b'%PDF'):
                 kind = 'pdf'
-            elif head.startswith(b'RIFF') and b'WEBP' in tmp.read_bytes()[:16]:
+            elif head.startswith(b'RIFF') and b'WEBP' in data[:16]:
                 kind = 'webp'
             elif head[:2] == b'\x89P':
                 kind = 'png'
@@ -89,7 +112,7 @@ def main():
                     sub = 'img' if kind in ('webp', 'png', 'jpg') else 'pdf'
                     ext = kind
                 out = repo / 'assets' / sub / f'{name}.{ext}'
-                out.write_bytes(tmp.read_bytes())
+                out.write_bytes(data)
                 local = f'/assets/{sub}/{name}.{ext}'
                 break
         if tmp.exists():

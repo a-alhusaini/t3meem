@@ -20,6 +20,10 @@ from common import fetch, find_archived
 API = 'https://mawani.gov.sa/api/circulars'
 
 
+class HarvestError(RuntimeError):
+    """Raised when the official API cannot be reached or returns invalid data."""
+
+
 def media_url(f):
     try:
         a = f['data']['attributes']
@@ -39,7 +43,13 @@ def collect(since=None, until=None, max_pages=0):
         h = fetch(API + '?' + urlencode(q))
         try:
             d = json.loads(h)
-        except Exception:
+        except Exception as e:
+            if page == 1 and not items:
+                raise HarvestError(f'Mawani API returned invalid JSON for page {page}: {e}') from e
+            break
+        if not isinstance(d, dict):
+            if page == 1 and not items:
+                raise HarvestError('Mawani API returned unexpected payload')
             break
         data = d.get('data') or []
         page_count = int(((d.get('meta') or {}).get('pagination') or {}).get('pageCount') or 1)

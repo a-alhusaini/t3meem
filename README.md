@@ -3,7 +3,7 @@
 أرشيف Jekyll للسندات السعودية التي **تغيّر أو توضّح أو توحّد تطبيق الأنظمة واللوائح دون أن تكون نظامًا في ذاتها**:
 تعاميم، برقيات تعميمية، توجيهات، آليات وإجراءات تنفيذية، وإعلانات توجيهية للجهات الحكومية.
 
-**50 سندًا** | النافذة: 21 سبتمبر – 22 ديسمبر 2026 | **6 سندات** موسومة «آخر أسبوعين» (8 – 22 ديسمبر) | 39 ملف PDF + 34 صفحة مصدر + صورة أصلية | **تغطية موثّقة: 434 مرشحًا عبر 96 جهة/مصدرًا (87 جهة يدوية + 9 آلية/مجمّعة)، 0 فراغات** ([docs/COVERAGE.md](docs/COVERAGE.md)).
+**50 سندًا** | النافذة: 21 سبتمبر – 22 ديسمبر 2026 | **7 سندات** موسومة «آخر أسبوعين» (8 – 22 ديسمبر) | 41 ملف PDF + 34 صفحة مصدر + صورة أصلية | **تغطية موثّقة: 434 مرشحًا عبر 96 جهة/مصدرًا (87 جهة يدوية + 9 آلية/مجمّعة)، 0 فراغات** ([docs/COVERAGE.md](docs/COVERAGE.md)) | **فحص آلي لمواقع الجهات** ([docs/WEBSITE_INSPECTIONS.md](docs/WEBSITE_INSPECTIONS.md)).
 
 ## التشغيل السريع
 
@@ -22,7 +22,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 
 ## المبدأ: المصدر الرسمي أولًا
 
-الأرشيف يُبنى من مصادر الجهات الرسمية مباشرةً (هيئة السوق، ساما، الغذاء والدواء، أم القرى…). المجمّعات (آربيتر، رفوف، بوادر) تُستخدم **للمقارنة وكشف ما فات** فقط، ثم يُؤرشف أصل الجهة الرسمي ويوضع رابطه في `source`. عدد المرشحين في سجل التغطية: 383 عبر 59 جهة/مصدرًا.
+الأرشيف يُبنى من مصادر الجهات الرسمية مباشرةً (هيئة السوق، ساما، الغذاء والدواء، أم القرى…). المجمّعات (آربيتر، رفوف، بوادر) تُستخدم **للمقارنة وكشف ما فات** فقط، ثم يُؤرشف أصل الجهة الرسمي ويوضع رابطه في `source`. عدد المرشحين في سجل التغطية: 434 عبر 99 مصدرًا (منها 96 جهة مسجّلة). مواقع الجهات تُفحص آليًا عبر `inspect_websites.py` مع خط أساس في `_data/inspection_state.json`؛ أي رابط تعميم جديد غير مؤرشف يظهر في `docs/INBOX.md`.
 
 ## الأدلة والمهارة
 
@@ -32,8 +32,9 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | [`docs/how-to-expand.md`](docs/how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة (سير العمل الكامل بالأوامر) |
 | [`docs/how-to-monitor.md`](docs/how-to-monitor.md) | إثبات التغطية (سجل المرشحين) والمراقبة المستمرة (`monitor.py`) والطريق نحو الثقة الكاملة |
 | [`docs/how-to-automate.md`](docs/how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |
-| [`docs/AUTHORITIES.md`](docs/AUTHORITIES.md) | دليل الجهات المرصودة (59 جهة) — مُولَّد آليًا |
+| [`docs/AUTHORITIES.md`](docs/AUTHORITIES.md) | دليل الجهات المرصودة (96 جهة) — مُولَّد آليًا |
 | [`docs/SOURCE_HEALTH.md`](docs/SOURCE_HEALTH.md) | فحص قدرة الحصد المباشر لكل الجهات (96) + الخلاصات المكتشفة |
+| [`docs/WEBSITE_INSPECTIONS.md`](docs/WEBSITE_INSPECTIONS.md) | **الفحص الآلي لمواقع الجهات**: حالة كل موقع، الصفحات المفحوصة، المرشحات الجديدة، والمواقع التي تحتاج فحصًا يدويًا — مُولَّد بواسطة `inspect_websites.py` |
 | [`docs/COVERAGE.md`](docs/COVERAGE.md) | **تقرير التغطية المُولَّد آليًا**: كل مرشح داخل النافذة وقراره (مُدرج/مستبعد بسبب) — 0 فراغات |
 | [`docs/INBOX.md`](docs/INBOX.md) | صندوق وارد التعاميم الجديدة المُولَّد من `monitor.py` |
 | [`docs/how-to-add-one-circular.md`](docs/how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند |
@@ -41,7 +42,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | [`docs/sources.md`](docs/sources.md) | خريطة المصادر الرسمية وسجل الجهات `_data/authorities.json` |
 | [`.opencode/skills/t3meem-expand/SKILL.md`](.opencode/skills/t3meem-expand/SKILL.md) | **مهارة المشروع** (خاصة بـ t3meem، غير مثبتة عالميًا): سير العمل والمزالق |
 | `.opencode/skills/t3meem-expand/references/` | دليل المصادر التفصيلي + مرجع البيانات والموقع |
-| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `harvest_ia.py` (حصد مباشر لتعاميم هيئة التأمين من ia.gov.sa) · `harvest_mawani.py` (حصد مباشر لواجهة الموانئ `/api/circulars`) · `harvest_mt.py` (حصد مباشر لتعاميم وزارة السياحة) · `auto_ingest.py` (إضافة آلية لما يكتشفه الحصد المباشر) · `probe_authorities.py` (فاحص قدرة الحصد لكل الجهات → docs/SOURCE_HEALTH.md) · مشغّل الدورات التلقائي `.opencode/skills/t3meem-cycles/scripts/cycle_runner.py` · `harvest_feeds.py` + `_data/feeds.json` (خلاصات RSS الرسمية) · `reconcile.py` (اتساق الوثائق والسكربتات) · `bawadir_probe.py` (مقارنة 78 جهة عبر بوادر) · `gen_authorities_doc.py` (دليل الجهات) · `common.py` (جلب مخبّأ ومطابقة) · `ci.sh` (فحص كامل) |
+| `.opencode/skills/t3meem-expand/scripts/` | `expand.py` (أمر واحد) · `harvest_arbiter.py` · `sync_originals.py` · `update_arbiter_data.py` · `rebuild.py` · `verify.py` · `audit_gaps.py` · `coverage_audit.py` (سجل التغطية) · `inspect_websites.py` (**فحص آلي لمواقع كل الجهات + خط أساس + كشف الجديد** → docs/WEBSITE_INSPECTIONS.md) · `monitor.py` (مراقبة مستمرة) · `watch_indexes.py` (مقارنة خط أساس لفهارس رفوف بلا تواريخ) · `uqn_issue.py` (تنزيل عدد أم القرى + تجهيز صور الصفحات المرشحة) · `harvest_ia.py` (حصد مباشر لتعاميم هيئة التأمين من ia.gov.sa) · `harvest_mawani.py` (حصد مباشر لواجهة الموانئ `/api/circulars`) · `harvest_mt.py` (حصد مباشر لتعاميم وزارة السياحة) · `auto_ingest.py` (إضافة آلية لما يكتشفه الحصد المباشر) · `probe_authorities.py` (فاحص قدرة الحصد لكل الجهات → docs/SOURCE_HEALTH.md) · مشغّل الدورات التلقائي `.opencode/skills/t3meem-cycles/scripts/cycle_runner.py` · `harvest_feeds.py` + `_data/feeds.json` (خلاصات RSS الرسمية) · `reconcile.py` (اتساق الوثائق والسكربتات) · `bawadir_probe.py` (مقارنة 78 جهة عبر بوادر) · `gen_authorities_doc.py` (دليل الجهات) · `sources.py` (محللات مشتركة لساما/الغذاء والدواء/هيئة السوق/SOCPA) · `common.py` (جلب مخبّأ مع TLS/حالة HTTP ومطابقة عربية) · `selftest.py` (اختبارات ذاتية) · `ci.sh` (فحص كامل) |
 
 من داخل OpenCode وأنت في مجلد `t3meem` يمكن استدعاء المهارة بـ `@t3meem-expand`.
 
@@ -105,15 +106,16 @@ t3meem/
   assets/html/                 صفحات المصدر المحفوظة
   assets/img/                  أصول مصوّرة (webp)
   assets/data/circulars.json   تصدير JSON عام
-  _data/sweep_log.json         سجل الفحوص البشرية المؤرّخ (زاتكا، الغرف، البحث، تواريخ ملفات CMA)
+  _data/sweep_log.json         سجل الفحوص البشرية المؤرّخ (زاتكا، الغرف، البحث، تواريخ ملفات CMA) + بديل يدوي عند فشل الفحص الآلي
   _data/coverage.json          سجل المرشحين الآلي (ينتجه coverage_audit.py)
   _data/overrides.json         تصحيحات موثّقة من الأصول (الرقم/التاريخ/العنوان)
-  _data/authorities.json       سجل الجهات (58 جهة: auto/aggregator/manual) + روابط صفحات التعاميم
+  _data/authorities.json       سجل الجهات (96 جهة: 7 آلية + 2 مجمّع + 87 يدوية) + روابط صفحات التعاميم
+  _data/inspection_state.json  حالة الفحص الآلي لمواقع الجهات + خط أساس روابط التعاميم (ينتجه inspect_websites.py)
   _data/watch_state.json       خط أساس فهارس رفوف (بصمات عناوين) لمقارنة الجديد
   _data/bawadir_window.json    لقطة بوادر لمرشحي النافذة (78 جهة) للمقارنة
   _data/coverage_summary.json  ملخص التغطية (JSON) للاستخدام البرمجي
   _data/feeds.json             خلاصات RSS/Atom الرسمية للجهات (مثل أخبار الموارد البشرية)
-  docs/COVERAGE.md · docs/INBOX.md   تقرير التغطية وصندوق الوارد (مُولَّدان آليًا)
+  docs/COVERAGE.md · docs/INBOX.md · docs/WEBSITE_INSPECTIONS.md   تقرير التغطية وصندوق الوارد وتقرير فحص المواقع (مُولَّدة آليًا)
   docs/                        الأدلة (how-to)
   .opencode/skills/t3meem-expand/   مهارة المشروع: SKILL.md + references/ + scripts/
   _site/                       مخرج Jekyll الجاهز للعرض
@@ -127,26 +129,32 @@ python3 .opencode/skills/t3meem-expand/scripts/expand.py --since 2026-12-08 --un
 
 # أكمل الحصاد اليدوي من /tmp/t3meem-harvest/SWEEP.md ثم أضف اللقطات إلى _data/manual_items.json
 
+# الفحص الآلي لمواقع كل الجهات (يحدّث _data/inspection_state.json + docs/WEBSITE_INSPECTIONS.md)
+python3 .opencode/skills/t3meem-expand/scripts/inspect_websites.py
+
 # المدقّق التلقائي (ساما، الغذاء والدواء، هيئة السوق، أم القرى، آربيتر) — يجب أن ينتهي بـ 0 gap(s)
 python3 .opencode/skills/t3meem-expand/scripts/audit_gaps.py
 
 # إثبات التغطية (سجل المرشحين → docs/COVERAGE.md) — يجب أن ينتهي بـ CLEAN
 python3 .opencode/skills/t3meem-expand/scripts/coverage_audit.py
 
-# مراقبة التعاميم الجديدة (يكتب docs/INBOX.md)
+# مراقبة التعاميم الجديدة (يشغّل inspect_websites.py + watch_indexes.py ويكتب docs/INBOX.md)
 python3 .opencode/skills/t3meem-expand/scripts/monitor.py
 
 # التحقق النهائي
 python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
 jekyll build -d _site
 python3 .opencode/skills/t3meem-expand/scripts/verify.py
+./ci.sh   # يشغّل الاختبارات الذاتية وكل الفحوص أعلاه
 ```
 
 - `expand.py` يكتب `_data/window.json` وقائمة المتابعة `/tmp/t3meem-harvest/SWEEP.md`.
+- `inspect_websites.py` يفحص الصفحة الرسمية لكل جهة (ويتبع حتى صفحتين داخليتين ذات صلة) ويقارن روابط التعاميم بخط أساس محفوظ؛ الجديد غير المؤرشف يظهر في `INBOX.md`، والمواقع التي تفشل (DNS/HTTP/WAF) تظهر في `docs/WEBSITE_INSPECTIONS.md` وتحتاج فحصًا يدويًا مؤرّخًا في `sweep_log.authorities`. أعِد اعتماد الخط الأساس بعد المعالجة بـ `--update-baseline`.
 - `audit_gaps.py` يطبع `[GAP]` لكل مرشح داخل النافذة غير مُدرج بعد (مع الرابط والخطوة التالية).
 - `coverage_audit.py` يثبت أن كل مرشح ظاهر في المصادر القانونية داخل النافذة له قرار: مُدرج أو مستبعد بسبب — وإلا `GAP`/orphan.
-- **سجل الجهات** `_data/authorities.json` (96 جهة: 9 آلية/مجمّعة + 87 جهة يدوية تغطي الوزارات والهيئات والمراكز) — كل جهة يدوية يجب تسجيل فحصها بتاريخه في `sweep_log.authorities`، وإلا فهي فراغ.
-- وجد سجل التغطية والبحث اليدوي تعاميم خارج الفهارس الآلية: **هيئة التأمين** (15 نوفمبر) و**التأمينات الاجتماعية** (16 نوفمبر) و**هيئة السوق** (30 سبتمبر) — لهذا سجل الجهات اليدوية جزء من الإثبات.
-- `monitor.py` يراقب ما بعد آخر جمع (ويستدعي `watch_indexes.py` لمقارنة فهارس رفوف بخط الأساس في `_data/watch_state.json`); اضبطه على cron (مثال في `docs/how-to-monitor.md`).
+- **سجل الجهات** `_data/authorities.json` (96 جهة: 9 آلية/مجمّعة + 87 جهة يدوية تغطي الوزارات والهيئات والمراكز) — كل جهة يدوية تُعدّ مغطّاة بفحص آلي ناجح حديث بلا مرشحين جدد، أو بفحص يدوي مؤرّخ في `sweep_log.authorities` عند فشل الفحص الآلي.
+- وجد سجل التغطية والبحث اليدوي تعاميم خارج الفهارس الآلية: **هيئة التأمين** (15 نوفمبر) و**التأمينات الاجتماعية** (16 نوفمبر) و**هيئة السوق** (30 سبتمبر) — لهذا سجل الجهات وبوابتا الفحص الآلي واليدوي جزء من الإثبات.
+- `monitor.py` يراقب ما بعد آخر جمع (ويستدعي `inspect_websites.py` و`watch_indexes.py` تلقائيًا)؛ اضبطه على cron (مثال في `docs/how-to-monitor.md`).
+- `selftest.py` اختبارات ذاتية سريعة (تطبيع عربي، تواريخ/هجري، محللات المصادر، استخراج الروابط وفرق خط الأساس، الجلب المخبّأ).
 - تعاميم المساهمين ومستندات العرض الخاصة بشركة بعينها تُستبعد تلقائيًا في السكربتات.
 - المهارة الكاملة خطوة بخطوة: `.opencode/skills/t3meem-expand/SKILL.md`.
