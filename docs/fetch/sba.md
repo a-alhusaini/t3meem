@@ -83,8 +83,33 @@ Absent/other methods checked:
 - `/api/news/search` requires `q` and returns `400` without it; it searches text
   and is useful for targeted lookups but not as a complete listing.
 - The regulations page is a static list of `/docs/*.pdf` files baked into the JS
-  bundle (no API); the PDFs themselves are directly fetchable.
+  bundle (no API). Per site ToS these files must be treated as **link-only**:
+  record the official `https://sba.gov.sa/docs/*.pdf` URLs as source links with
+  attribution; do not download or re-host them.
 - The main site's HTML pages are empty SPA shells; always use `api.sba.gov.sa`.
+
+## Compliance (audit 2026-12-26 — conditional, mitigated link-only)
+
+- **Link-only archive.** Every future sba record is stored as descriptive
+  metadata (title, date, short snippet) with the official source link and
+  attribution «الهيئة السعودية للمحامين» (`pdf/html/img = null`,
+  `link_only=true`). No public re-hosting of PDF/HTML/images or full-text
+  republication without prior written permission; the site's usage policy bans
+  copying/distribution/public or commercial display, encourages personal use,
+  and requires permission before creating links to the portal (follow up via
+  DMO@sba.gov.sa before publishing any sba content).
+- **Honest UA.** All requests go through `common.fetch_page` with the
+  descriptive agent `t3meem-archive/1.0
+  (+https://github.com/a-alhusaini/t3meem)`; no browser spoofing.
+- **robots + rate.** `robots.txt` is checked programmatically (RFC 9309)
+  before fetching: `sba.gov.sa` allows all (`Allow: /`, no Disallow or
+  Crawl-delay); `api.sba.gov.sa/robots.txt` returns 404 (no rules). Low volume
+  only: `pageSize=100` (≤13 pages), 900 s cache, `retries=1`, no repeated
+  harvesting of sba.
+- **Strict TLS.** The certificate is valid; `curl -k` / `insecure_fallback`
+  stays disabled for sba.
+- **Official API only.** Rely solely on `api.sba.gov.sa`; no internal paths or
+  workarounds.
 
 ## Proof command
 
