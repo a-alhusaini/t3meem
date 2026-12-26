@@ -1,0 +1,188 @@
+{
+  "id": "cma",
+  "authority": "هيئة السوق المالية",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت مواقع هيئة السوق المالية (cma.gov.sa) المستخدمة في البروفايل والسكربتات: robots.txt يعيد 200 بسياسة User-agent: * بلا أي Disallow أو Crawl-delay، وكل المسارات الرسمية (صفحتا التعاميم وPR وNEWS وملفات PDF) مسموحة ولا تستخدم واجهات SharePoint الداخلية المحجوبة. لا توجد في شروط الاستخدام أو سياسة الاستخدام والخصوصية عبارة تمنع الحصد الآلي صراحةً، لكن بند حقوق النشر والملكية الفكرية يمنع نسخ/طباعة/تحميل محتوى الموقع إلا للاستعمال الشخصي أو داخل الجهة التابع لها المستخدم مع حفظ إشعار حقوق النشر. الأرشيف العام (GitHub Pages) يعيد استضافة ملفات PDF كاملة ولقطات HTML لسندات CMA المحفوظة في assets/، وهذا يتجاوز الاستعمال الشخصي/الداخلي المسموح به، لذا الحكم noncompliant مع وجوب إزالة إعادة الاستضافة العامة أو الحصول على إذن. كما يُسجّل خرق شروط bawadir.io (البند 8(b)) كمسألة GLOBAL/SHARED لا تستند إليها نتيجة هذا الموقع لأن له مكشطة رسمية مباشرة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/cma.json — البروفايل الرسمي (صفحات HTML الثلاث + PDFs)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx",
+        "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular152.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://cma.gov.sa/robots.txt يعيد HTTP 200 text/plain (173 bytes): «User-agent: *\\n\\n\\nSitemap: https://cma.gov.sa:443/sitemap.xml». لا توجد قواعد Disallow ولا Crawl-delay؛ وفق RFC 9309 longest-match فإن عدم وجود Disallow يعني السماح بكل المسارات المستخدمة لكلٍّ من common.UA و«Mozilla/5.0» (مجموعة *). الصفحات الثلاث أعادت 200 HTML (68KB/83KB/57KB)، وCircular152.pdf أعاد 200 application/pdf بحجم 745,028 بايت يبدأ بـ %PDF-1.6، وTLS يتحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://cma.gov.sa/pages/terms.aspx",
+        "https://cma.gov.sa/en/pages/terms.aspx",
+        "https://cma.gov.sa/pages/privacy.aspx",
+        "https://cma.gov.sa/pages/opendata.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (آخر تعديل 11/02/2018) في «حقوق النشر والملكية الفكرية»: «لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتويات هذا الموقع، إلا للاستعمال الشخصي أو للاستعمال داخل الجهة أو المنظمة التي يكون المستخدم تابع لها، مع المحافظة على حقوق النشر والملكية الفكرية بذات الشكل والطريقة الموجودة في الأصل». النسخة الإنجليزية تؤكد: «The user doesn't have the right to copy, print or download any of the content from this website other than for personal use or for use within your company or organization.» سياسة الاستخدام والخصوصية (آخر تعديل 29/11/2026) تمنع الوصول غير المصرح به للخدمات/الأنظمة والتحايل على إجراءات الأمان لكنها لا تمنع الحصد الآلي للصفحات العامة صراحةً. شروط استخدام البيانات المفتوحة (آخر تعديل 03/01/2023) تخص الملفات الإحصائية XLS/XML وتسمح بالتحميل والاحتفاظ مع حفظ حقوق النشر، ولا تغطي ملفات التعاميم PDF.",
+      "issues": [
+        "الأرشيف العام يعيد استضافة ملفات PDF كاملة ولقطات HTML (مثل /assets/pdf/cma-2613974.pdf و/assets/html/cma-mdna-disclosure.html) بينما الشروط تسمح بالنسخ/التخزين للاستعمال الشخصي أو داخل الجهة فقط",
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» وكيل متصفح مزيف غير وصفي بدل معرّف مثل t3meem-archive/1.0",
+        "لا يفحص common.fetch_page أو inspect_websites.py robots.txt/Crawl-delay برمجيًا (السماح الحالي صدفةً)",
+        "بعض بطاقات PR/NEWS تحفظ لقطة HTML كاملة من الصفحة الرسمية؛ إعادة نشرها علنًا تخضع لنفس قيد حقوق النشر"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "sources.py / audit_gaps.py / monitor.py / coverage_audit.py — كاشفات ومراقبات قائمة CMA",
+      "strategy": "html-parser",
+      "urls": [
+        "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: User-agent: * بلا Disallow؛ المسارات الثلاثة مطابقة لقاعدة السماح الضمنية ولا يوجد Crawl-delay. الطلبات الحية أعادت 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://cma.gov.sa/pages/terms.aspx",
+        "https://cma.gov.sa/pages/privacy.aspx"
+      ],
+      "terms_findings": "هذه السكربتات تقرأ صفحات القوائم العامة فقط ولا تتجاوز حماية أو تسجيل دخول؛ لا يوجد بند يمنع القراءة الآلية الصفحات العامة، لكن أي أرشفة/إعادة نشر للأصل الكامل تقع تحت قيد حقوق النشر أعلاه.",
+      "issues": [
+        "لا تفحص robots.txt ولا تلتزم Crawl-delay برمجيًا",
+        "تستخدم common.UA (متصفح Chrome مزيف) بدل وكيل وصفي",
+        "تستدعي fetch() على ثلاثة روابط رسمية فقط بلا endpoints داخلية أو SharePoint API"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/PR/Pages/default.aspx",
+        "https://cma.gov.sa/MediaCenter/NEWS/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات cma.gov.sa المستخدمة عبر common.fetch_page مسموحة في robots.txt (User-agent: * بلا Disallow)؛ لا Crawl-delay. الطلبات تستخدم TLS موثّقًا على cma ولا تحتاج فعليًا إلى -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://cma.gov.sa/pages/terms.aspx",
+        "https://cma.gov.sa/pages/privacy.aspx"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة: 3 صفحات HTML لكل دورة مع كاش 900 ثانية وretries=1 وtimeout=20-35 ثانية، فلا تخالف بند التحميل غير المعقول؛ لكن insecure_fallback=True يسقط إلى curl -k عند أي خطأ شهادة (مخاطرة عامة)، وUser-Agent غير وصفي، وغياب فحص robots مخاطرة مستقبلية.",
+      "issues": [
+        "insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء TLS بلا تقييد خاص بـ cma",
+        "User-Agent غير وصفي/مزيف (Chrome 122) ولا يذكر t3meem",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "الأصول العامة المُعاد استضافتها — assets/pdf وassets/html (إعادة نشر علنية على GitHub Pages)",
+      "strategy": "archive-republish",
+      "urls": [
+        "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular152.pdf",
+        "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4176.aspx",
+        "https://cma.gov.sa/MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "مسارات المصدر الرسمية مسموحة في robots.txt؛ المشكلة هنا ليست robots بل حقوق إعادة النشر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://cma.gov.sa/pages/terms.aspx",
+        "https://cma.gov.sa/en/pages/terms.aspx"
+      ],
+      "terms_findings": "شروط CMA تمنع «نسخ أو طباعة أو تحميل» أي محتوى إلا للاستعمال الشخصي أو داخل الجهة التابع لها المستخدم، مع حفظ إشعار حقوق النشر؛ والأرشيف المنشور على GitHub Pages يعرض للعموم نسخًا كاملة من PDFs ولقطات HTML، وهو استعمال يتجاوز النطاق المسموح ما لم يوجد إذن كتابي.",
+      "issues": [
+        "إعادة نشر علنية كاملة لملفات PDF ولقطات HTML رسمية رغم قصر الترخيص على الاستعمال الشخصي/الداخلي",
+        "حتى مع وجود حقل source الرسمي وإسناد الجهة، لا يكفي ذلك لتحويل النسخ الكامل إلى استخدام مسموح علنًا"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io، يظهر CMA في اللقطة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/cma?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد 200 text/plain (283 bytes): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/browse? ومسارات مشابهة؛ مسار /en/regulators/cma?... مسموح في robots.txt. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (HTTP 200، 7,742 bytes) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure...» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بما فيه CMA (54 عنصر CMA في اللقطة) وشروط الخدمة البند 8(b) تمنع scrape/crawl/automated means صراحةً",
+        "لا يُستخدم هذا الخرق وحده لتحديد حكم cma لأن للموقع مكشطة رسمية مباشرة، لكنه مخالفة مشتركة يجب معالجتها على مستوى المشروع"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ cma.gov.sa يعيد 200 بسياسة User-agent: * بلا أي Disallow أو Crawl-delay؛ كل مسارات القوائم وPDFs المستخدمة مسموحة وفق RFC 9309.",
+    "لم يُعثر على بند يمنع الحصد/الزحف الآلي صراحةً في شروط الاستخدام أو سياسة الاستخدام والخصوصية أو شروط البيانات المفتوحة.",
+    "بند حقوق النشر والملكية الفكرية في شروط CMA يقصر النسخ/الطباعة/التحميل على الاستعمال الشخصي أو داخل الجهة مع حفظ إشعار حقوق النشر، والأرشيف العام يعيد نشر PDFs ولقطات HTML كاملة علنًا — تعارض فعلي مع الشروط (noncompliant).",
+    "المكشطة تستخدم HTML listings الرسمية فقط ولا تستخدم SharePoint _api أو _next/data أو Strapi أو search proxies أو تجاوز CAPTCHA/WAF؛ TLS يتحقق دون -k.",
+    "User-Agent في البروفايل «Mozilla/5.0» وفي common.UA متصفح Chrome مزيف غير وصفي، ولا يوجد فحص برمجي لـ robots.txt أو Crawl-delay.",
+    "السلوك خفيف (3 طلبات HTML لكل دورة، كاش 900 ثانية، retries=1، PDFs لا تُنزَّل تلقائيًا في inspect_websites بسبب EXCLUDE_EXT).",
+    "كل سند CMA في الأرشيف يحمل حقل source الرسمي وإسناد الجهة، لكن ذلك لا يعالج إعادة الاستضافة الكاملة.",
+    "GLOBAL/SHARED: bawadir.io يمنع الحصد الآلي في البند 8(b) من شروطه بينما bawadir_probe.py يسحب لقطته، وتظهر 54 عنصر CMA في _data/bawadir_window.json؛ تُسجَّل كمسألة مشتركة منفصلة."
+  ],
+  "required_changes": [
+    "إزالة إعادة الاستضافة العلنية الكاملة لملفات PDF ولقطات HTML الخاصة بـ CMA من assets/ (أو جعلها داخلية غير منشورة)، والاكتفاء بالربط المباشر إلى المصدر الرسمي مع الإسناد وحفظ إشعار حقوق النشر، أو الحصول على إذن كتابي مسبق من الهيئة.",
+    "مراجعة السندات السبع المدرجة لـ CMA (ومنها cma-2613974 وcma-2613524 وcma-mdna-disclosure) واستبدال نسخ PDF/HTML المحلية بروابط المصدر الرسمية أو الحصول على ترخيص.",
+    "إزالة/توقيف استخدام bawadir_probe.py لسحب bawadir.io (أو إيقاف مصادره المشتركة) التزامًا بالبند 8(b) من شروط bawadir.io."
+  ],
+  "mitigations": [
+    "تغيير User-Agent إلى وكيل وصفي مثل t3meem-archive/1.0 (+contact) بدل Mozilla/5.0/Chrome.",
+    "إضافة فحص برمجي لـ robots.txt وCrawl-delay قبل الطلبات في common.fetch_page واحترام CSP/4xx.",
+    "تقييد insecure_fallback أو تسجيل سبب استخدام curl -k لكل مضيف بدل السقوط التلقائي.",
+    "الاستمرار في الاعتماد على صفحات HTML الرسمية فقط وعدم استدعاء SharePoint _api/owssvr المحجوب.",
+    "الإبقاء على وتيرة الطلبات المنخفضة والكاش (900 ثانية) وعدم تنزيل PDFs آليًا أثناء الفحص."
+  ],
+  "evidence": [
+    {
+      "url": "https://cma.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\n\nSitemap: https://cma.gov.sa:443/sitemap.xml",
+      "note": "HTTP 200 text/plain 173 bytes؛ لا Disallow ولا Crawl-delay؛ كل المسارات المستخدمة مسموحة."
+    },
+    {
+      "url": "https://cma.gov.sa/pages/terms.aspx",
+      "quote": "لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتويات هذا الموقع، إلا للاستعمال الشخصي أو للاستعمال داخل الجهة أو المنظمة التي يكون المستخدم تابع لها، مع المحافظة على حقوق النشر والملكية الفكرية بذات الشكل والطريقة الموجودة في الأصل الذي نسخت أو طبعت أو حملت منه (هيئة السوق المالية ©)",
+      "note": "HTTP 200 HTML 40,806 bytes؛ آخر تعديل 11/02/2018؛ بند حقوق النشر والملكية الفكرية."
+    },
+    {
+      "url": "https://cma.gov.sa/en/pages/terms.aspx",
+      "quote": "The user doesn't have the right to copy, print or download any of the content from this website other than for personal use or for use within your company or organization. Any copies made for this purpose must retain all copyright and other proprietary notices in the same form and manner as displayed on the original (i.e. © The Capital Market Authority).",
+      "note": "النسخة الإنجليزية HTTP 200 تؤكد قصر النسخ على الاستعمال الشخصي أو داخل الجهة."
+    },
+    {
+      "url": "https://cma.gov.sa/pages/privacy.aspx",
+      "quote": "يوافق المستخدم على عدم استخدام أو تشجيع أو تعزيز أو تسهيل أو إرشاد الآخرين لاستخدام الخدمات على النحو التالي: ... الوصول إلى أي خدمة أو نظام أو التحقيق فيه دون تصريح ... تعطيل أي جانب من جوانب الخدمة أو التدخل فيه أو التحايل عليه",
+      "note": "HTTP 200 HTML 46,364 bytes؛ آخر تعديل 29/11/2026؛ يمنع الوصول غير المصرح به والتحايل لكنه لا يمنع حصد الصفحات العامة صراحةً."
+    },
+    {
+      "url": "https://cma.gov.sa/pages/opendata.aspx",
+      "quote": "يمكن استعراضها والاطلاع عليها وتحميلها والاحتفاظ بها بذات الشكل والطريقة الموجودة في الأصل الذي نسخت أو طبعت أو حملت منه، مع مراعاة المحافظة على حقوق النشر والملكية الفكرية في جميع الأحوال.(هيئة السوق المالية ©)",
+      "note": "HTTP 200 HTML 40,555 bytes؛ شروط البيانات المفتوحة تخص التقارير الإحصائية XLS/XML ولا ترخص إعادة نشر ملفات التعاميم PDF."
+    },
+    {
+      "url": "https://cma.gov.sa/RulesRegulations/circulars/Documents/Circular152.pdf",
+      "quote": "%PDF-1.6",
+      "note": "HTTP 200 application/pdf 745,028 bytes؛ ملف تعميم رسمي يُحفظ محليًا في الأرشيف كنسخة كاملة (/assets/pdf)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; ...",
+      "note": "HTTP 200 HTML 7,742 bytes؛ مخالفة GLOBAL/SHARED لباوادر المستخدم في bawadir_probe.py ولا تحدد حكم cma."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/",
+      "note": "HTTP 200 text/plain 283 bytes؛ مسار /en/regulators/cma مسموح في robots لكنه ممنوع تعاقديًا في شروط bawadir."
+    }
+  ]
+}
