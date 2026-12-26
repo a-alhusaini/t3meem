@@ -1,0 +1,265 @@
+{
+  "id": "scega",
+  "authority": "الهيئة العامة للمعارض والمؤتمرات",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحص الموقع الرسمي https://www.scega.gov.sa/ حيًا بتاريخ 2026-12-26: البروفايل _data/fetch_profiles/scega.json (استراتيجية json-api؛ خمسة مصادر fetch_urls: /api/News و/api/News/GetActiveOrHomeShownServicesAsync و/api/file-configuration و/instructions-for-services و/assets/i18n/ar.json)، والإدراج https://www.scega.gov.sa/ في _data/authorities.json، وdocs/fetch/scega.md، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، وملف feeds.json. robots.txt غير مهيأ: يعيد HTTP 200 text/html بحجم 30,743 بايت (قوقعة Angular SPA، Content-Length مضغوط 4,865، آخر تعديل 2026-12-20) لكل الوكلاء (common.UA وcurl/8.0 وt3meem-archive/1.0) ولا يحتوي أي قواعد Allow/Disallow ولا Crawl-delay، و/api/robots.txt يعيد 404؛ لذلك لا يوجد مسار مستخدم محظور في robots وفق RFC 9309. لكن الموقع ينشر شروطًا رسمية صريحة: صفحة /terms-condition تعرض بيانات GET /api/terms-and-conditions/GetActiveTermsAndCondition (HTTP 200 JSON 9,825 بايت، 6 بنود) والبند «حقوق النشر والملكية الفكرية» (11) ينص: «يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الهيئة العامة للمعارض والمؤتمرات»، والبند 11/2 يقصر النسخ/الطباعة/التحميل على الاستعمال الشخصي أو داخل جهة المستخدم مع حفظ إشعارات حقوق النشر؛ كما تنص «سياسة الاستخدام الآمن» (SAFE_USAGE_POLICY في /assets/i18n/ar.json المعروضة في /secure-usage-policy) في 5.3.1 على «يُمنع نسخ أو نقل محتويات الموقع» وفي 5.2.1/ب4 على منع «أي تصرف يضع حملاً غير مناسب أو مفرط على الموقع». هذا منع صريح لاستخلاص البيانات/حفظ المحتوى في نظام إلكتروني دون إذن كتابي مسبق، بينما يقوم inspect_websites.py (ويستدعيه monitor.py) وverify_site_profile.py --live بجلب المصادر الخمسة آليًا وحفظ أجسامها في الكاش المحلي واستخلاص روابط/عناوين منها في كل دورة دون إذن موثق، ويستخدم common.UA وكيل متصفح مزيف Chrome/122 مع أن وكيلًا صادقًا t3meem-archive/1.0 يعمل 200، ولا يوجد فحص برمجي لـ robots/Crawl-delay. الأرشيف الحالي لا يحتوي أي عنصر أو أصل من scega.gov.sa (صفر نتائج في circulars.json/manual_items.json ولا مجلد assets)، فلا توجد إعادة استضافة علنية حالية، لكن البروفايل وdocs/fetch يوجهان إلى حصد الأخبار وتتبّع الصفحات وتنزيل PDF رسمي (منها تقرير 49.9MB) مما يخالف بند حقوق النشر إذا أُعيد نشره. لا توجد مكوّنات مجمّعة (bawadir/arbiter/rufof) لهذه الجهة. الحكم noncompliant لوجود بند شروط صريح يحظر نسخ/حفظ/استخلاص البيانات دون موافقة خطية مسبقة ينطبق على السلوك الآلي القائم، مع وجوب إيقاف الحصد الآلي أو الحصول على إذن كتابي مسبق وإبقاء الأرشيف link-only.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/scega.json — fetch_urls JSON APIs + /assets/i18n/ar.json",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.scega.gov.sa/api/News",
+        "https://www.scega.gov.sa/api/News/GetActiveOrHomeShownServicesAsync?IsActive=true&IsHomeShow=true",
+        "https://www.scega.gov.sa/api/file-configuration",
+        "https://www.scega.gov.sa/assets/i18n/ar.json"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.scega.gov.sa/robots.txt يعيد HTTP 200 Content-Type: text/html بحجم 30,743 بايت مفكوك (Content-Length 4,865 مضغوط، Last-Modified Sun, 20 Dec 2026 15:46:27 GMT، sha256 656e2f108b4469c52467f96dae3a4edf6a52e62679390a021f9c5f6c7edb0b70) وهو قوقعة Angular SPA «<!DOCTYPE html> ... <title>الهيئه العامه للمعارض و المؤتمرات</title>» وليس ملف robots.txt صالحًا؛ النتيجة نفسها لكل من common.UA (Chrome/122) وcurl/8.0 وt3meem-archive/1.0، و/en/robots.txt و/sitemap.xml و/rss.xml و/feed تعيد القوقعة نفسها، بينما /api/robots.txt يعيد HTTP 404. لا توجد قواعد Allow/Disallow ولا Crawl-delay، ووفق RFC 9309 لا توجد قاعدة تحظر أيًا من المسارات الأربعة (كلها HTTP 200 application/json حيًا).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scega.gov.sa/terms-condition",
+        "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+        "https://www.scega.gov.sa/secure-usage-policy",
+        "https://www.scega.gov.sa/privacy",
+        "https://www.scega.gov.sa/data-usage-policy"
+      ],
+      "terms_findings": "الشروط الرسمية متاحة عبر GET https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition (HTTP 200 application/json 9,825 بايت، 6 بنود؛ تعرضها صفحة /terms-condition) وتشمل بند 11 «حقوق النشر والملكية الفكرية»: «3- يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الهيئة العامة للمعارض والمؤتمرات» (بالإنجليزية: 'The site user is prohibited from copying or saving any part of this site or its contents on any other site or saving it in any public or private electronic system to extract data without prior written approval from the General Authority for Exhibitions and Conferences.'), و«2- لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتويات هذا الموقع إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم، ويجب أن تحتفظ أي نسخ تتم لهذا الغرض بجميع علامات وإشعارات حقوق النشر والملكية للهيئة». كما أن سياسة الاستخدام الآمن (SAFE_USAGE_POLICY في /assets/i18n/ar.json، صفحة /secure-usage-policy) تنص في 5.3.1 على «يُمنع نسخ أو نقل محتويات الموقع»، وفي 5.2.1/ب4 على منع «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع»، وفي المقدمة على أن «الموقع الإلكتروني متاح لاستخدامك الشخصي». لا يوجد نص يذكر bots/crawling حرفيًا، لكن منع «الحفظ في أي نظام إلكتروني ... لاستخلاص البيانات» ومنع «نسخ أو نقل محتويات الموقع» يغطيان صراحةً الحصد الآلي والتخزين/الاستخلاص دون موافقة خطية مسبقة. سياسة استخدام البيانات (POLICY) تخص البيانات المفتوحة وتشترط الإشارة للهيئة وعدم التحريف ولا ترخص الأخبار أو PDF/الشروط.",
+      "issues": [
+        "بند الشروط 11/3 يمنع صراحةً نسخ/حفظ أي جزء من الموقع أو محتوياته في نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة؛ والبروفايل/السكربتات تجلب هذه الواجهات وتخزن أجسامها وتستخلص بياناتها آليًا دون إذن موثق",
+        "سياسة الاستخدام الآمن 5.3.1 «يُمنع نسخ أو نقل محتويات الموقع» و5.2.1/ب4 تمنع الحمل غير المناسب أو المفرط",
+        "الواجهات /api/* واجهات تطبيق Angular داخلية غير موثقة علنًا ولا توجد لها شروط API منشورة",
+        "common.UA مزيف (Chrome/122) والبروفايل headers=[]؛ لا حاجة له لأن UA صادق t3meem-archive/1.0 يعمل 200",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay؛ الكاش يحتفظ بنسخ كاملة من الاستجابات"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/scega.json — fetch_urls[3] /instructions-for-services (SPA shell)",
+      "strategy": "section",
+      "urls": [
+        "https://www.scega.gov.sa/instructions-for-services"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "لا توجد قواعد robots صالحة: /robots.txt يعيد HTTP 200 text/html 30,743 بايت قوقعة SPA (وليس robots.txt) بلا Disallow أو Crawl-delay، و/api/robots.txt يعيد 404؛ المسار /instructions-for-services لا يطابق أي Disallow وهو HTTP 200 text/html 30,743 بايت (مضغوط 4,865) لجميع الوكلاء. وفق RFC 9309 لا قيود مطبقة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scega.gov.sa/terms-condition",
+        "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+        "https://www.scega.gov.sa/secure-usage-policy"
+      ],
+      "terms_findings": "تنطبق الشروط نفسها: البند 11/3 يحظر نسخ أو حفظ أي جزء من الموقع/محتوياته في نظام إلكتروني لاستخلاص البيانات دون موافقة خطية مسبقة، والبند 11/2 يقصر النسخ/التحميل على الاستخدام الشخصي أو داخل الجهة مع حفظ إشعارات حقوق النشر، وسياسة الاستخدام الآمن 5.3.1 تمنع نسخ أو نقل محتويات الموقع. صفحة /instructions-for-services قوقعة SPA لا تعرض المحتوى في HTML الأولي وإنما تُحمّل النصوص من /assets/i18n/ar.json وحِزم JS؛ استخلاص تلك النصوص آليًا يقع تحت المنع.",
+      "issues": [
+        "الصفحة قوقعة Angular SPA (30,743 بايت) بلا محتوى في HTML؛ المحتوى في ar.json/JS",
+        "استخلاص نصوص القواعد والإجراءات آليًا من ar.json/JS دون إذن خطي مسبق يتعارض مع بند حقوق النشر 11/3 وسياسة الاستخدام الآمن 5.3.1",
+        "common.UA مزيف ولا فحص robots/Crawl-delay"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/scega.json — discovered.circular_urls HTML pages (news details + instruction pages)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.scega.gov.sa/h-news-details/47",
+        "https://www.scega.gov.sa/h-news-details/40",
+        "https://www.scega.gov.sa/h-news-details/46",
+        "https://www.scega.gov.sa/instructions-for-services",
+        "https://www.scega.gov.sa/instruction-details",
+        "https://www.scega.gov.sa/instruction-details2",
+        "https://www.scega.gov.sa/instruction-details3",
+        "https://www.scega.gov.sa/instruction-details4",
+        "https://www.scega.gov.sa/instruction-details5",
+        "https://www.scega.gov.sa/instruction-details6",
+        "https://www.scega.gov.sa/instruction-details7"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "/robots.txt يعيد HTTP 200 text/html 30,743 بايت قوقعة SPA بلا أي قواعد Allow/Disallow وبلا Crawl-delay، و/api/robots.txt يعيد 404؛ كل الصفحات المذكورة أعادت HTTP 200 text/html 30,743 بايت (قوقعة SPA، مضغوط 4,865) ولا يطابق أي منها Disallow (لا يوجد Disallow أصلًا). وفق RFC 9309 لا حظر robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scega.gov.sa/terms-condition",
+        "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+        "https://www.scega.gov.sa/secure-usage-policy"
+      ],
+      "terms_findings": "البند 11/3 من الشروط يحظر نسخ أو حفظ أي جزء من الموقع أو محتوياته في موقع آخر أو نظام إلكتروني عام/خاص لاستخلاص البيانات دون موافقة خطية مسبقة، والبند 11/2 يسمح بالنسخ/التحميل للاستخدام الشخصي أو داخل الجهة فقط مع إشعارات حقوق النشر، وسياسة الاستخدام الآمن 5.3.1 تمنع نسخ أو نقل محتويات الموقع. صفحات التفاصيل/التعليمات قوقعة SPA لكن محتواها يُستخرج من ar.json/JS/API، وأي حفظ أو نشر لها يخضع للمنع.",
+      "issues": [
+        "جميع الصفحات قوقعة Angular SPA بلا محتوى في HTML (30,743 بايت) وتتطلب JS/ar.json",
+        "المحتوى الرسمي (أخبار/قواعد وإجراءات) محمي ببند حقوق النشر 11/2-3؛ لا يجوز نسخه أو حفظه في الأرشيف/نظام عام دون إذن خطي مسبق",
+        "قائمة discovered تتضمن /instruction-details3 في docs/fetch وsummary بينما لا تدرجها discovered.circular_urls في البروفايل (تفاوت توثيقي)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/scega.json — POST /api/News/GetWithPaging + detail/file APIs + PDF downloads",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.scega.gov.sa/api/News/GetWithPaging?pageNumber=1&pageSize=100&orderBy=NewsDate&sortDir=DESC",
+        "https://www.scega.gov.sa/api/News/47",
+        "https://www.scega.gov.sa/api/News/40",
+        "https://www.scega.gov.sa/api/News/46",
+        "https://www.scega.gov.sa/api/open-data-libarary",
+        "https://www.scega.gov.sa/api/mainservice/GetAllMainServiceWithItsSubService",
+        "https://www.scega.gov.sa/api/about-us",
+        "https://www.scega.gov.sa/api/events",
+        "https://www.scega.gov.sa/api/faqs/GetActiveServicesAsync?isActive=true",
+        "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=OWRmMTEyNTktYWE2Yi00YWM2LWFjNGEtOTYzZDNmMmExMWM4LnBkZg==",
+        "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=NTBjZDQ4ZmUtODU2ZC00YWJlLWEwZjctYjI4YjE5YjYxMDcxLnBkZg==",
+        "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=ZWY1OWY0M2QtZmRjYi00NGI1LWJjMGQtZmZjMzI4MWE0NTZmLnBkZg=="
+      ],
+      "robots": "allowed",
+      "robots_evidence": "/robots.txt يعيد HTTP 200 text/html قوقعة SPA 30,743 بايت بلا قواعد Disallow/Allow وبلا Crawl-delay، و/api/robots.txt يعيد 404؛ لا مسار محظور. الفحوص الحية: POST /api/News/GetWithPaging (Content-Type: application/json، جسم {\"isActive\":true}) أعاد 200 application/json 12,216 بايت (3 عناصر، totalItems=3)؛ GET /api/News/{47,40,46} و/api/open-data-libarary و/api/mainservice/GetAllMainServiceWithItsSubService و/api/about-us و/api/events و/api/faqs/GetActiveServicesAsync?isActive=true أعادت 200 application/json؛ وروابط /api/fileupload/Download أعادت 200 application/pdf بأحجام 184,660 و703,669 و49,876,126 بايت. وفق RFC 9309 لا حظر robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scega.gov.sa/terms-condition",
+        "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+        "https://www.scega.gov.sa/secure-usage-policy",
+        "https://www.scega.gov.sa/data-usage-policy"
+      ],
+      "terms_findings": "بند حقوق النشر 11/2 يقصر نسخ/طباعة/تحميل أي من محتويات الموقع على الاستعمال الشخصي أو داخل الشركة/الجهة مع حفظ جميع إشعارات حقوق النشر، والبند 11/3 يحظر نسخ أو حفظ أي جزء من الموقع أو محتوياته في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة؛ وسياسة الاستخدام الآمن 5.3.1 «يُمنع نسخ أو نقل محتويات الموقع». تحميل PDF/نماذج/تقارير كاملة (بما فيها التقرير 49,876,126 بايت) وإعادة نشرها أو أرشفتها علنًا يتعارض مباشرةً مع البندين 11/2 و11/3؛ سياسة البيانات المفتوحة POLICY لا ترخص هذه الملفات/الأخبار. هذه الواجهات ليست في fetch_urls ولا يجلبها أي سكربت آليًا حاليًا (باستثناء إدراجها كـ discovered/doc)، لكنها موثقة في البروفايل وdocs/fetch.",
+      "issues": [
+        "واجهات /api/News/GetWithPaging و/api/fileupload/Download و/api/News/{id} وغيرها واجهات تطبيق داخلية غير موثقة علنًا وبلا شروط API منشورة",
+        "روابط تنزيل PDF كاملة (184,660 و703,669 و49,876,126 بايت) موثقة في discovered.circular_urls وdocs/fetch؛ إعادة نشرها أو حفظها العلني يخالف بند حقوق النشر 11/2-3",
+        "docs/fetch يوجه إلى تنزيل الملفات وقراءة ar.json/JS لاستخراج النصوص دون إذن خطي مسبق",
+        "التقرير الكبير 49.9MB مذكور في discovered رغم تنبيه limits بعدم جلبه دوريًا"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — authority listing and shared fetch pipeline",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.scega.gov.sa/",
+        "https://www.scega.gov.sa/api/News",
+        "https://www.scega.gov.sa/api/News/GetActiveOrHomeShownServicesAsync?IsActive=true&IsHomeShow=true",
+        "https://www.scega.gov.sa/api/file-configuration",
+        "https://www.scega.gov.sa/instructions-for-services",
+        "https://www.scega.gov.sa/assets/i18n/ar.json"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "/robots.txt على المضيف الوحيد www.scega.gov.sa يعيد HTTP 200 text/html 30,743 بايت (قوقعة SPA، sha256 656e2f108b4469c52467f96dae3a4edf6a52e62679390a021f9c5f6c7edb0b70) بلا أي قواعد Allow/Disallow وبلا Crawl-delay، و/api/robots.txt يعيد 404؛ الإدراج https://www.scega.gov.sa/ يعيد 200 text/html 30,743 بايت، والمصادر الخمسة في fetch_urls تعيد 200. وفق RFC 9309 لا مسار مستخدم محظور. المضيف القديم scega.gov.sa غير مستخدم (فشل TLS: curl rc 60 no alternative certificate subject name، ومع -k rc 56 unexpected eof) وeservices.scega.gov.sa نطاق خدمات منفصل غير مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scega.gov.sa/terms-condition",
+        "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+        "https://www.scega.gov.sa/secure-usage-policy",
+        "https://www.scega.gov.sa/privacy",
+        "https://www.scega.gov.sa/data-usage-policy"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية (بند 11/2 و11/3) وسياسة الاستخدام الآمن (5.3.1 و5.2.1/ب4) تنطبق على كل استخدام للموقع بغض النظر عن User-Agent، وتمنع صراحةً نسخ/حفظ أي جزء من الموقع أو محتوياته في نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة. السلوك الحالي: common.fetch_page لا يقرأ robots.txt ولا يفرض Crawl-delay؛ UA = Chrome/122 مزيف مع ترويسات Accept-Language وUpgrade-Insecure-Requests؛ insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS (رغم أن www يتحقق بـ ssl_verify_result=0 بلا -k وinspection_state يسجل tls_insecure=false)؛ الكاش TTL=900s، retries=1، timeout 20–35s، thread pool 12 على مستوى الجهات مع معالجة متسلسلة لكل جهة؛ لا تجاوز CAPTCHA/login/paywall/WAF ولا ترويسات خفية. inspect_websites.py يجلب جميع مصادر fetch_urls الخمسة كل دورة (ثم يتبع حتى صفحتين مكتشفتين إن وجدتا) ويحفظها في الكاش ويستخلص الروابط/العناوين؛ verify_site_profile.py --live يجلب sources[:6] أي المصادر الخمسة كلها؛ monitor.py يستدعي inspect_websites.py؛ coverage_audit.py لا يجلب الموقع (يقرأ inspection_state/sweep_log)؛ probe_authorities.py يجلب الإدراج https://www.scega.gov.sa/ فقط. هذا الحصد الآلي والاستخلاص يخالف المنع الصريح دون إذن خطي مسبق.",
+      "issues": [
+        "inspect_websites.py يجلب المصادر الخمسة لـ scega آليًا في كل دورة (يستدعيه monitor.py وci.sh) ويخزن أجسامها ويستخلص بياناتها دون إذن خطي مسبق يخالف بند الشروط 11/3",
+        "verify_site_profile.py --live يجلب جميع المصادر الخمسة force=True بلا فحص robots/ToS (تحقق حي 2026-12-26: http=200 bytes=11726)",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 longest-match ولا Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/probe_authorities.py",
+        "common.UA = Mozilla/5.0 ... Chrome/122 (وكيل متصفح مزيف غير وصفي) والبروفايل headers=[] وdocs/fetch يوصي بـ«User-Agent متصفح عادي»؛ الفحص الحي أثبت أن t3meem-archive/1.0 يعيد 200 على API/terms/instructions/robots",
+        "insecure_fallback=True في common.fetch_page يسقط صامتًا إلى curl -k عند أخطاء TLS؛ www.scega.gov.sa يتحقق حاليًا دون -k (ssl_verify_result=0) لكن السلوك غير مقيد",
+        "coverage_audit.py لا يجلب الموقع؛ probe_authorities.py يجلب الإدراج فقط؛ لا RSS/Atom/sitemap (probes تعيد SPA shell و/api/rss 404) ولا مدخل scega في feeds.json"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على www.scega.gov.sa غير مهيأ: GET https://www.scega.gov.sa/robots.txt يعيد HTTP 200 Content-Type: text/html بحجم 30,743 بايت مفكوك (Content-Length 4,865 مضغوط، Last-Modified Sun, 20 Dec 2026 15:46:27 GMT، sha256 656e2f108b4469c52467f96dae3a4edf6a52e62679390a021f9c5f6c7edb0b70) وهو قوقعة Angular SPA وليس robots.txt صالحًا؛ النتيجة مطابقة لـ common.UA (Chrome/122) وcurl/8.0 وt3meem-archive/1.0، و/en/robots.txt و/sitemap.xml و/rss.xml و/feed و/sitemap_index.xml تعيد القوقعة نفسها، و/api/robots.txt يعيد 404. لا توجد أي قواعد Disallow/Allow ولا Crawl-delay، فلا يوجد مسار مستخدم محظور وفق RFC 9309؛ لكن غياب robots الصالح ليس ترخيصًا يتجاوز الشروط.",
+    "المضيف القديم scega.gov.sa غير مستخدم (البروفايل والإدراج يصححان إلى www): curl يفشل بشهادة غير مطابقة (rc 60: no alternative certificate subject name matches target hostname 'scega.gov.sa')، وحتى مع -k يفشل TLS (rc 56: OpenSSL SSL_read unexpected eof)؛ www.scega.gov.sa يتحقق دون -k (ssl_verify_result=0، HTTP 200). eservices.scega.gov.sa نطاق خدمات منفصل يعيد 200 HTML (1,681 بايت) وغير مستخدم في أي مصدر/سكربت.",
+    "الشروط الرسمية موجودة فعليًا رغم أن مساراتها SPA: /terms-condition (HTTP 200 text/html 30,743 بايت قوقعة) تعرض GET /api/terms-and-conditions/GetActiveTermsAndCondition (HTTP 200 application/json 9,825 بايت، 6 بنود)؛ /privacy يعرض GET /api/privacy-policy/GetActiveAsync?isActive=true (HTTP 200 application/json 17,483 بايت، 10 أقسام)؛ /secure-usage-policy يعرض SAFE_USAGE_POLICY من /assets/i18n/ar.json (HTTP 200 application/json 225,361 بايت، 506 مفاتيح)؛ /data-usage-policy يعرض POLICY؛ والنسخة الإنجليزية /assets/i18n/en.json (HTTP 200 174,277 بايت) تؤكد النصوص. روابط الفوتر في main-5EJLFTZT.js: goToTerms()→/terms-condition وgoToPrivacy()→/privacy وgoToSecureUsagePolicy()→/secure-usage-policy.",
+    "بند صريح يحظر استخلاص البيانات/نسخ المحتوى: بند 11 «حقوق النشر والملكية الفكرية» في الشروط يقول: «2- لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتويات هذا الموقع إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم، ويجب أن تحتفظ أي نسخ تتم لهذا الغرض بجميع علامات وإشعارات حقوق النشر والملكية للهيئة. 3- يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الهيئة العامة للمعارض والمؤتمرات ... وتعد العلامات التجارية والشعارات المعروضة على هذا الموقع ملكًا للهيئة ... ولا يحق للمستخدم نسخ أو استخدام هذه العلامات بدون موافقة خطية مسبقة من الهيئة». النسخة الإنجليزية: 'The site user is prohibited from copying or saving any part of this site or its contents on any other site or saving it in any public or private electronic system to extract data without prior written approval from the General Authority for Exhibitions and Conferences.' هذا منع صريح لنسخ/حفظ المحتوى لأغراض استخلاص البيانات (data extraction) دون موافقة كتابية مسبقة.",
+    "سياسة الاستخدام الآمن (SAFE_USAGE_POLICY المعروضة في /secure-usage-policy) تقول: «الموقع الإلكتروني متاح لاستخدامك الشخصي»، و5.2.1/ب4 «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع»، و5.2.1/ب5 «استخدام الموقع للوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح»، و5.3.1 «يُمنع نسخ أو نقل محتويات الموقع»، و5.3.2 «يُسمح بوضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها»، و5.9.1 «تُحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة». لا يرد لفظ bots/crawling/scraping حرفيًا، لكن منع «استخلاص البيانات» وحفظ المحتوى في نظام إلكتروني (البند 11/3) ومنع «نسخ أو نقل محتويات الموقع» (5.3.1) ينطبقان صراحةً على الحصد الآلي.",
+    "سياسة استخدام البيانات (POLICY في ar.json وصفحة /data-usage-policy) خاصة بالبيانات المفتوحة: «يكون مستخدم البيانات المفتوحة مسؤولاً عن إعادة استخدام البيانات...»، «يجب على المستخدم عدم تحريف أو تعديل هذه البيانات أو مصدرها»، «يجب ‌ألا تستخدم هذه البيانات في أغراض سياسية أو لدعم نشاط غير مشروع...»، «يجب الإشارة للهيئة العامة للمعارض والمؤتمرات عند استخدام بياناتها في قسم المراجع أو بتضمين رابط للمصدر، للمحافظة على الملكية الفكرية للهيئة». لا ترخص الأخبار/التعاميم/القواعد/PDF/الشعارات ولا تلغي بند حقوق النشر.",
+    "سلوك السكربتات الفعلي: البروفايل fetch_urls = [/api/News، /api/News/GetActiveOrHomeShownServicesAsync?IsActive=true&IsHomeShow=true، /api/file-configuration، /instructions-for-services، /assets/i18n/ar.json]؛ inspect_websites.py يجلب المصادر الخمسة كلها في كل دورة (main ثم حلقة المصادر) ويحفظ الاستجابات في الكاش المحلي TTL=900s ويستخلص العناوين/الروابط؛ verify_site_profile.py --live يجلب sources[:6] أي الخمسة كلها force=True (التحقق الحي 2026-12-26: [OK ] scega ... http=200 bytes=11726)؛ monitor.py يستدعي inspect_websites.py؛ coverage_audit.py يقرأ الحالة المحلية فقط ولا يجلب الموقع؛ probe_authorities.py يجلب الإدراج https://www.scega.gov.sa/ فقط. لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.fetch_page ولا في السكربتات.",
+    "User-Agent وTLS: common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 (متصفح مزيف غير وصفي) والبروفايل headers=[] فيستخدمه تلقائيًا، وdocs/fetch يوصي بـ«يكفي User-Agent متصفح عادي». الفحص الحي أثبت أن t3meem-archive/1.0 (+compliance-audit) يعيد 200 على /api/News (11,726 بايت) و/api/terms-and-conditions/GetActiveTermsAndCondition (9,825 بايت) و/instructions-for-services و/robots.txt، فلا حاجة لانتحال متصفح. TLS لـ www.scega.gov.sa سليم (ssl_verify_result=0 دون -k، inspection_state/authority_probe يسجلان tls_insecure=false) لكن common.fetch_page يحتفظ بـ insecure_fallback=True (سقوط صامت إلى curl -k عند أخطاء TLS). الوتيرة منخفضة نسبيًا (كاش 900s، retries=1، timeout 20–35s، معالجة متسلسلة لكل جهة داخل thread pool 12 على مستوى الجهات، منع PDF آليًا) ولا يوجد تجاوز CAPTCHA/login/paywall/WAF أو ترويسات خفية.",
+    "واجهات API داخلية غير موثقة علنًا: ENVIRONMENTS_URLS='/api' في chunk-YYPD5NSQ.js، وقائمة chunk-I4QZDVBU.js تضم terms-and-conditions/GetActiveTermsAndCondition وprivacy-policy/GetActiveAsync وNews/GetActiveOrHomeShownServicesAsync وmainservice/GetAllMainServiceWithItsSubService وabout-us/GetActiveAboutUs وfaqs/GetActiveServicesAsync وfile-configuration/download وغيرها. الفحوص الحية: GET /api/News (200 JSON 11,726 بايت، 3 عناصر ids 47/40/46)، GET /api/News/47 (200 3,174)، GET /api/News/GetActiveOrHomeShownServicesAsync (200 11,726)، GET /api/file-configuration (200 1,872، 14 عنصرًا)، POST /api/News/GetWithPaging?pageNumber=1&pageSize=100&orderBy=NewsDate&sortDir=DESC بجسم {\"isActive\":true} (200 JSON 12,216، totalItems=3)، GET /api/News/{40,46} (200)، /api/open-data-libarary (200 364)، /api/mainservice/GetAllMainServiceWithItsSubService (200 28,330)، /api/about-us (200 5,338)، /api/events (200 88,640)، /api/faqs/GetActiveServicesAsync?isActive=true (200 11,772). لا توجد شروط API عامة منشورة، ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا RSS/Atom/sitemap (/api/rss و/api/feed و/api/atom و/api/sitemap.xml كلها 404؛ /rss.xml و/feed و/sitemap.xml تعيد قوقعة SPA 200 text/html). لا مدخل scega في _data/feeds.json.",
+    "إعادة النشر والأرشيف: لا توجد حاليًا أي عناصر أو أصول من scega.gov.sa في _data/circulars.json أو _data/manual_items.json (0 نتائج لـ scega أو «المعارض والمؤتمرات») ولا يوجد مجلد assets في المستودع؛ فالأرشيف link-only فعليًا ولا توجد مخالفة إعادة توزيع علنية قائمة الآن. لكن البروفايل وdocs/fetch يوثقان روابط PDF كاملة (/api/fileupload/Download?AttachmentsId=... بأحجام 184,660 و703,669 و49,876,126 بايت) وتوجيهات لحصد الأخبار/القواعد/الملفات؛ أي حفظ أو إعادة نشر علنية لـ PDF/HTML/نصوص مستنسخة/نماذج أو استخدام تجاري أو تعديل أو شعارات سيخالف البندين 11/2 و11/3 وسياسة الاستخدام الآمن 5.3.1 دون موافقة خطية مسبقة من الهيئة.",
+    "المجمّعات: لا يظهر scega أو scega.gov.sa في _data/bawadir_window.json ولا _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json، ومدخل authorities.scega لا يحمل bawadir_id؛ لذلك لا توجد مكوّنات aggregator ولا مسألة GLOBAL/SHARED لهذه الجهة."
+  ],
+  "required_changes": [
+    "الحصول على موافقة خطية مسبقة من الهيئة العامة للمعارض والمؤتمرات (info@scega.gov.sa) قبل أي حصد/نسخ/حفظ آلي لمحتويات الموقع أو استخلاص بياناتها، تماشيًا مع بند حقوق النشر 11/3 وسياسة الاستخدام الآمن 5.3.1؛ وحتى الحصول عليها يجب إيقاف الجلب الآلي لـ scega (تعطيل/تخطي المصادر الخمسة في inspect_websites.py وverify_site_profile.py --live ومعالجة الإدراج يدويًا link-only أو profile strategy=blocked بلا استخلاص محتوى).",
+    "إبقاء الأرشيف link-only لـ scega: عدم إعادة نشر أو استضافة ملفات PDF (بما فيها التقرير 49.9MB والنماذج) أو لقطات HTML كاملة أو نصوص ar.json/JS مستنسخة أو أعمال مشتقة علنًا أو تجاريًا دون إذن خطي مسبق؛ الاكتفاء بالبيانات الوصفية القصيرة ورابط المصدر الرسمي والإسناد الصريح «الهيئة العامة للمعارض والمتمرات» وعدم استخدام الشعارات/العلامات أو تعديل المحتوى، وعدم اعتبار سياسة البيانات المفتوحة ترخيصًا للأخبار/القواعد/PDF.",
+    "إزالة التوجيهات في البروفايل وdocs/fetch التي تدعو إلى حصد الأخبار وتنزيل الملفات/قراءة ar.json وJS لاستخلاص النصوص دون إذن؛ وتحديث الوصف/الحدود لتسجيل المنع التعاقدي وحالة الموافقة المطلوبة، وإزالة /instruction-details3 من التفاوت التوثيقي أو توحيد القائمة.",
+    "إضافة قراءة robots.txt وتخزينه مؤقتًا وتطبيق RFC 9309 longest-match وCrawl-delay قبل كل طلب في common.fetch_page واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، مع تسجيل أن robots.txt لـ scega يعيد قوقعة SPA (200 text/html) فلا قواعد صالحة، وتخطي أي مسار Disallow مستقبلًا.",
+    "استبدال common.UA المزيف (Chrome/122) بوكيل وصفي صادق مثل t3meem-archive/1.0 (+بريد/رابط تواصل)، وإزالة توصية «User-Agent متصفح عادي» من docs/fetch/scega.md؛ الفحص الحي أثبت أن الوكيل الصادق يعيد 200.",
+    "جعل insecure_fallback/curl -k قرارًا صريحًا اختياريًا مسجلًا لكل مضيف بدل السقوط الصامت عند أخطاء TLS، مع إبقاء التحقق الصارم (www.scega.gov.sa يتحقق حاليًا دون -k) ومراقبة tls_insecure.",
+    "اعتبار واجهات /api/* (News وNews/GetWithPaging وfile-configuration وfileupload/Download وterms-and-conditions وprivacy-policy وغيرها) واجهات تطبيق Angular داخلية غير موثقة بلا شروط API عامة: عدم توسيع الحمولات/الوتيرة أو محاولة تجاوز الحماية، وتجنب POST GetWithPaging وتنزيل PDF غير الضروري، وطلب قناة/إذن رسمي قبل أي حصد موسّع."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة المنخفضة الحالية إن سُمح بالوصول: كاش 900 ثانية، retries=1، timeout 20–35s، معالجة متسلسلة لكل جهة، وعدم جلب ملف التقرير الكبير 49,876,126 بايت أو ملفات PDF آليًا.",
+    "الاحتفاظ بالتحقق الصارم من TLS (ssl_verify_result=0 دون -k) وعدم تفعيل -k لموقع scega، ومراقبة tls_insecure في inspection_state.",
+    "الإسناد الصريح لـ«الهيئة العامة للمعارض والمؤتمرات» ورابط المصدر الرسمي في أي عرض مستقبلي، وعدم الإيحاء برعاية رسمية أو استخدام تجاري، وعدم استخدام الشعارات/العلامات أو تعديل المحتوى.",
+    "الاكتفاء بالروابط للمصدر الرسمي (link-only) وعدم حفظ نسخ كاملة من الاستجابات/الملفات في الأرشيف العام؛ عند الحصول على إذن كتابي، الالتزام بنطاقه وشروطه وحفظ إشعارات حقوق النشر.",
+    "مراجعة robots.txt والشروط (/terms-condition و/api/terms-and-conditions/GetActiveTermsAndCondition) وسياسة الاستخدام الآمن (/secure-usage-policy) وسياسة البيانات المفتوحة (/data-usage-policy) دوريًا وتسجيل الفحص في _data/sweep_log.json قبل أي توسيع."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.scega.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Encoding: gzip\nLast-Modified: Sun, 20 Dec 2026 15:46:27 GMT\nContent-Length: 4865\n<!DOCTYPE html>\n<html lang=\"ar\" dir=\"rtl\" ...>\n<title>الهيئه العامه للمعارض و المؤتمرات</title>",
+      "note": "الجسم المفكوك 30,743 بايت (sha256 656e2f108b4469c52467f96dae3a4edf6a52e62679390a021f9c5f6c7edb0b70) وهو قوقعة SPA وليس robots.txt صالحًا؛ النتيجة نفسها لـ common.UA وcurl/8.0 وt3meem-archive/1.0؛ لا قواعد Allow/Disallow ولا Crawl-delay؛ /api/robots.txt يعيد 404؛ /en/robots.txt و/sitemap.xml و/rss.xml و/feed تعيد القوقعة نفسها."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/terms-and-conditions/GetActiveTermsAndCondition",
+      "quote": "HTTP/1.1 200 OK\nContent-Type: application/json; charset=utf-8\nContent-Length: 9825\n{\"status\":200,\"message\":\"Success\",\"data\":[...]}",
+      "note": "يعيد 6 بنود للشروط والأحكام (ids 7-12) وتعرضها صفحة /terms-condition؛ البند id=11 «حقوق النشر والملكية الفكرية» يتضمن المنع الصريح للنسخ/الحفظ لاستخلاص البيانات؛ الوصول بـ t3meem-archive/1.0 يعيد 200 أيضًا."
+    },
+    {
+      "url": "https://www.scega.gov.sa/terms-condition",
+      "quote": "3- يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الهيئة العامة للمعارض والمؤتمرات",
+      "note": "البند 11/3 من الشروط الرسمية؛ النسخة الإنجليزية: 'The site user is prohibited from copying or saving any part of this site or its contents on any other site or saving it in any public or private electronic system to extract data without prior written approval from the General Authority for Exhibitions and Conferences.' صفحة /terms-condition نفسها قوقعة SPA 200 text/html 30,743 بايت وتُحمّل هذا النص من API."
+    },
+    {
+      "url": "https://www.scega.gov.sa/terms-condition",
+      "quote": "2- لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتويات هذا الموقع إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم، ويجب أن تحتفظ أي نسخ تتم لهذا الغرض بجميع علامات وإشعارات حقوق النشر والملكية للهيئة.",
+      "note": "البند 11/2: يقصر النسخ/الطباعة/التحميل على الاستعمال الشخصي أو داخل الجهة مع حفظ إشعارات حقوق النشر؛ لا يمنح ترخيص أرشفة علنية."
+    },
+    {
+      "url": "https://www.scega.gov.sa/secure-usage-policy",
+      "quote": "5.3.1 يُمنع نسخ أو نقل محتويات الموقع.\n5.2.1 يجب على المستخدمين الامتناع عن: ... تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع.\nالموقع الإلكتروني متاح لاستخدامك الشخصي، ويخضع دخولك واستخدامك له لبنود وشروط الاستخدام هذه...",
+      "note": "نصوص SAFE_USAGE_POLICY من /assets/i18n/ar.json (HTTP 200 JSON 225,361 بايت) وتعرضها /secure-usage-policy (HTTP 200 text/html قوقعة)؛ 5.3.2 يسمح بوضع روابط للمواقع التابعة للهيئة؛ 5.9.1 يحظر أي تعديلات دون إذن خطي مسبق."
+    },
+    {
+      "url": "https://www.scega.gov.sa/assets/i18n/ar.json",
+      "quote": "SAFE_USAGE_POLICY.T3_1 = \"يُمنع نسخ أو نقل محتويات الموقع.\" ; SAFE_USAGE_POLICY.T9_1 = \"تُحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة.\" ; FOOTER_COPYRIGHT = \"جميع الحقوق محفوظة للهيئة العامة للمعارض والمؤتمرات © 2025\"",
+      "note": "HTTP 200 application/json 225,361 بايت، 506 مفاتيح؛ يحتوي نصوص RULES_PAGE وDETAILS3-7 وSAFE_USAGE_POLICY وPOLICY وFOOTER_COPYRIGHT؛ وهو مصدر fetch_urls[4] في البروفايل."
+    },
+    {
+      "url": "https://www.scega.gov.sa/data-usage-policy",
+      "quote": "يجب على المستخدم عدم تحريف أو تعديل هذه البيانات أو مصدرها. ... يجب الإشارة للهيئة العامة للمعارض والمؤتمرات عند استخدام بياناتها في قسم المراجع أو بتضمين رابط للمصدر، للمحافظة على الملكية الفكرية للهيئة.",
+      "note": "سياسة استخدام البيانات المفتوحة (POLICY) تشترط عدم التحريف ومنع الاستخدام السياسي/غير المشروع والإشارة للمصدر؛ تخص البيانات المفتوحة ولا ترخص الأخبار/التعاميم/القواعد/PDF."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/News",
+      "quote": "HTTP 200 application/json; charset=utf-8 11,726 bytes — {\"status\":200,\"message\":\"Success\",\"data\":[... 3 items ids 47, 40, 46 ...]}",
+      "note": "مصدر fetch_urls[0]؛ أحدث الأخبار 2025-11-05 (id=47) و2025-10-27 (id=40) و2025-10-15 (id=46)؛ لا تعاميم صريحة؛ يعمل 200 مع common.UA ومع t3meem-archive/1.0."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/News/GetWithPaging?pageNumber=1&pageSize=100&orderBy=NewsDate&sortDir=DESC",
+      "quote": "POST Content-Type: application/json {\"isActive\":true} -> HTTP 200 application/json 12,216 bytes — {\"status\":200,\"message\":\"Success\",\"data\":{\"items\":{\"item1\":[...3 items...],\"item2\":[{\"totalPages\":1.0,\"currentPage\":1,\"pageSize\":100,\"totalItems\":3.0}]}}}",
+      "note": "واجهة ترقيم موثقة في البروفايل وdocs/fetch لكنها ليست في fetch_urls ولا يجلبها أي سكربت (verify_site_profile يجلب GET فقط)؛ واجهة تطبيق داخلية بلا شروط API."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/file-configuration",
+      "quote": "HTTP 200 application/json; charset=utf-8 1,872 bytes — 14 entries: ACCOUNT_UPDATE_FORM_EN/AR, SPEAKERS_FORM_EN/AR, CIVIL_DEFENSE_FORM_EN/AR, CYBERSECURITY_FORM_EN/AR, EXHIBITION_AND_CONFERENCE_AR/EN, GUIDE_BUILD_OPERATE_AR/EN, ANNUAL_REPORT_2025_AR/EN",
+      "note": "مصدر fetch_urls[2]؛ قيم value Base64 لأسماء ملفات GUID وتنزيلها عبر /api/fileupload/Download?AttachmentsId=<value>؛ واجهة داخلية غير موثقة."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=OWRmMTEyNTktYWE2Yi00YWM2LWFjNGEtOTYzZDNmMmExMWM4LnBkZg==",
+      "quote": "HTTP 200 application/pdf 184,660 bytes — PDF document, version 1.7, 2 page(s)؛ والرابطان الآخران: 703,669 bytes (PDF 1.5, 5 pages) و49,876,126 bytes (PDF 1.4)",
+      "note": "روابط PDF كاملة مدرجة في discovered.circular_urls وdocs/fetch؛ لا يجلبها أي سكربت آليًا حاليًا؛ إعادة نشرها/أرشفتها علنًا تخالف بند حقوق النشر 11/2-3."
+    },
+    {
+      "url": "https://www.scega.gov.sa/instructions-for-services",
+      "quote": "HTTP 200 text/html 30,743 bytes — <!DOCTYPE html> ... <title>الهيئه العامه للمعارض و المؤتمرات</title> (Angular SPA shell)",
+      "note": "مصدر fetch_urls[3]؛ لا محتوى في HTML الأولي؛ المحتوى في /assets/i18n/ar.json وحِزم JS؛ نفس القوقعة لكل مسارات /instruction-details* و/h-news-details/*."
+    },
+    {
+      "url": "https://www.scega.gov.sa/",
+      "quote": "HTTP 200 text/html 30,743 bytes — ssl_verify_result=0 (بدون -k)؛ title الهيئه العامه للمعارض و المؤتمرات",
+      "note": "الإدراج الرسمي في authorities.json؛ يجلبه probe_authorities.py فقط وليس inspect_websites.py (الذي يستخدم fetch_urls). TLS سليم؛ legacy host scega.gov.sa يعطي curl (60) no alternative certificate subject name ومع -k (56) unexpected eof."
+    },
+    {
+      "url": "https://www.scega.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/html 4,865 bytes (30,743 bytes decompressed) — SPA shell؛ /api/rss -> HTTP 404، /api/feed -> 404، /api/atom -> 404، /api/sitemap.xml -> 404",
+      "note": "لا توجد خلاصة RSS/Atom ولا sitemap.xml ولا مدخل scega في _data/feeds.json؛ /rss.xml و/feed و/sitemap_index.xml تعيد قوقعة SPA."
+    },
+    {
+      "url": "https://www.scega.gov.sa/privacy",
+      "quote": "HTTP 200 text/html 30,743 bytes (SPA shell)؛ واجهته /api/privacy-policy/GetActiveAsync?isActive=true تعيد HTTP 200 application/json 17,483 bytes و10 أقسام تبدأ «أولاً: مقدمة»",
+      "note": "سياسة الخصوصية لا تمنع الحصد الآلي صراحةً لكنها تؤكد أن استخدام الموقع يعني الموافقة على السياسة؛ بند 11/3 من الشروط هو الأساس التعاقدي."
+    }
+  ]
+}
