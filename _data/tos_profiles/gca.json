@@ -1,0 +1,237 @@
+{
+  "id": "gca",
+  "authority": "الديوان العام للمحاسبة (GCA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر الديوان العام للمحاسبة: البروفايل _data/fetch_profiles/gca.json (أربع واجهات SharePoint REST JSON على gca.gov.sa فقط)، الإدراج https://gca.gov.sa/ في _data/authorities.json (method=manual، bawadir_id=gca)، وسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، ولا يوجد مدخل gca في _data/feeds.json ولا خلاصات RSS/Atom. robots.txt على gca.gov.sa وwww.gca.gov.sa يعيد HTTP 200 (136 بايت) ويسمح بجميع المسارات النشطة (User-agent: * مع Disallow فقط لـ /_layouts/ و/_vti_bin/ و/_catalogs/) ولا يوجد Crawl-delay؛ لذلك كل مسارات /_api/web/lists/getbytitle(...)/items و/Pages/... و/List/.../Attachments مسموحة وفق RFC 9309 longest-match. لا توجد شروط API منفصلة، وصفحتا التذييل «الشروط والأحكام» /Pages/TermsAndConditions.aspx و«سياسة الخصوصية» /Pages/privacy.aspx تعملان HTTP 200 لكن محتواهما يُحمّل عبر JavaScript من قائمتي AboutDewan وTabs؛ نص الشروط الحي يمنع «نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن رسمي مسبق» ويشترط ذكر الديوان كمصدر في الاستخدام النظامي، ولا يمنع الحصد/الزحف الآلي صراحةً، كما أن بند حقوق الطبع للمجلة يمنع إعادة إنتاج الأعمال العلمية دون موافقة مسبقة إلا للاقتباس المحدود مع ذكر المرجع. الأرشيف الحالي لا يحوي أي عنصر أو PDF مصدره gca.gov.sa، والبروفايل يجلب بيانات JSON وصفية وروابط فقط ولا ينزّل ملفات PDF. المخاطر القابلة للإدارة: UA متصفح مزيف Chrome/122، غياب فحص robots/Crawl-delay برمجيًا، بند ملكية فكرية يشترط الإذن/الإسناد لأي إعادة نشر مستقبلية، ومخالفة مجمّع بوادر المشترك (GLOBAL/SHARED، تدقيق منفصل id=bawadir) لا تحدد حكم gca لوجود جالب رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gca.json — fetch_urls (4 واجهات SharePoint REST JSON على gca.gov.sa)",
+      "strategy": "json-api",
+      "urls": [
+        "https://gca.gov.sa/_api/web/lists/getbytitle('News')/items?$select=Id,NameAR,NameEN,DescriptionAR,DescriptionEN,publishingDateEN,ThumbnailImageURL,IsActive&$filter=IsActive%20eq%201&$orderby=publishingDateEN%20desc&$top=20",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('Issuances')/items?$select=Id,Title,TitleAR,IssuanceDate,IsActive,Category/Title,Category/TitleAR,Category/CategoryNumber,AttachmentFiles&$filter=IsActive%20eq%201%20or%20IsActive%20eq%20null&$expand=Category,AttachmentFiles&$orderby=Id%20desc&$top=50",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('Announcement')/items?$select=Id,Title,TitleAR,AnnouncementDate,DescriptionAR,DescriptionEN&$orderby=AnnouncementDate%20desc&$top=20",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('StandardsAndPronouncements')/items?$select=Id,Title,TitleAR,ItemOrder,AttachmentFiles&$expand=AttachmentFiles&$top=20"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gca.gov.sa/robots.txt عبر curl (TLS متحقق ssl_verify_result=0) أعاد HTTP 200 text/plain بطول 136 بايت ونصه: «User-agent: *\\n\\nDisallow: /_layouts/\\nDisallow: /_vti_bin/\\nDisallow: /_catalogs/\\n\\nSitemap: https://www.gca.gov.sa:443/sitemap.xml». لا توجد مجموعة UA خاصة ولا Crawl-delay. وفق RFC 9309 longest-match، مسارات /_api/web/lists/getbytitle('...')/items لا تبدأ بأي بادئة Disallow الثلاث، فلا يوجد أي match محظور وتُعامل كـ Allowed (قاعدة السماح الضمنية Allow: /) لكل UA مطابق لـ *، ومنه common.UA (Chrome/122) وcurl. الجلب الحي الأربع واجهات أعاد HTTP 200 application/json;odata=verbose:charset=utf-8: News 266,011 بايت (20 عنصرًا في الصفحة)، Issuances 32,591 بايت (11)، Announcement 16,963 بايت (4)، StandardsAndPronouncements 6,291 بايت (2). مضيف www.gca.gov.sa يعيد نفس robots.txt (HTTP 200، 136 بايت).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gca.gov.sa/Pages/TermsAndConditions.aspx",
+        "https://gca.gov.sa/Pages/privacy.aspx"
+      ],
+      "terms_findings": "صفحتا التذييل الرسميتان «الشروط والأحكام» /Pages/TermsAndConditions.aspx (HTTP 200، 69,365 بايت) و«سياسة الخصوصية» /Pages/privacy.aspx (HTTP 200، 69,068 بايت) تعيدان HTML بقشرة SharePoint بينما المحتوى يُحمّل عبر JavaScript من القائمتين الرسميتين /Lists/AboutDewan و/Lists/Tabs (قرأتا حيًا عبر /_api/web/lists/getbytitle('AboutDewan')/items وTabs/items). تبويب «حقوق الملكية» (Tabs Id=17) ينص: «إن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على موقع الديوان العام للمحاسبة هي أصول تعود ملكيتها للديوان، ويمنع منعًا باتًا نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن رسمي مسبق من الديوان، وفي حالات الإستخدام النظامي؛ يجب الإشارة إلى الديوان العام للمحاسبة كمصدر لتلك المعلومات». تبويب «حماية الموقع» (Id=16) يحظر «محاولات الوصول غير المصرح بها إلى هذا الموقع» ويلاحق المتسببين بموجب نظام مكافحة الجرائم المعلوماتية. تبويب «الشروط والأحكام العامة للاستخدام» (Id=21) يجعل الدخول إلى أي صفحة موافقةً غير مشروطة على الشروط وسياسة الخصوصية. لا يرد أي منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling، ولا توجد شروط API أو بيانات مفتوحة منفصلة؛ واجهات /_api عامة ومجهولة وتستخدمها واجهة الموقع نفسها. بند «حقوق الطبع والنشر» الخاص بالمجلة (Tabs Id=39) يمنع إعادة طبع أو نسخ أي جزء من الأعمال العلمية المنشورة إلا بموافقة مسبقة من الديوان أو في حالات الاقتباس المحدود للدراسة والبحث مع ذكر المرجع.",
+      "issues": [
+        "بند «حقوق الملكية» يشترط إذنًا رسميًا مسبقًا لأي نسخ/نشر يخالف الغرض المنشور أو يستغل لأهداف شخصية، ويشترط الإسناد إلى الديوان في الاستخدام النظامي؛ أي إعادة نشر كاملة للبيانات/المرفقات مستقبلًا قد تتجاوزه",
+        "بند حقوق الطبع للمجلة يحظر إعادة إنتاج الأعمال العلمية/أعداد المجلة دون موافقة مسبقة إلا للاقتباس المحدود مع ذكر المرجع",
+        "common.fetch_page لا يفحص robots.txt ولا Crawl-delay برمجيًا؛ السماح حاليًا بسبب عدم وجود قاعدة Disallow مطابقة للمسارات المستخدمة",
+        "common.UA متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/gca.json + docs/fetch/gca.md — discovered.circular_urls (روابط تفصيل ومرفقات PDF رسمية غير محمّلة آليًا)",
+      "strategy": "html-detail-and-static-pdf",
+      "urls": [
+        "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1143",
+        "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1142",
+        "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1141",
+        "https://gca.gov.sa/Lists/Issuances/Attachments/15/Nashra46.pdf",
+        "https://gca.gov.sa/Lists/Issuances/Attachments/14/GCA_Majalah_45.pdf",
+        "https://gca.gov.sa/Lists/StandardsAndPronouncements/Attachments/3/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%84%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 136 بايت) مع Disallow فقط لـ /_layouts/ و/_vti_bin/ و/_catalogs/ وبدون Crawl-delay. مسارات /Pages/ViewNewsDetails.aspx و/Lists/Issuances/Attachments/... و/Lists/StandardsAndPronouncements/Attachments/... لا تطابق أي Disallow وأطول قاعدة مطابقة ضمنية Allow: / فهي Allowed لكل UA مطابق لـ *. الجلب الحي: ViewNewsDetails.aspx?newsId=1143 أعاد HTTP 200 text/html 50,806 بايت، وNashra46.pdf أعاد HTTP 200 application/pdf 15,966,923 بايت، وGCA_Majalah_45.pdf أعاد HTTP 200 application/pdf 22,459,198 بايت. هذه الروابط في discovered فقط؛ inspect_websites.py يستبعد امتداد .pdf عبر EXCLUDE_EXT ولا ينزّل المرفقات تلقائيًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gca.gov.sa/Pages/TermsAndConditions.aspx",
+        "https://gca.gov.sa/Pages/PublicationTermsAndProcedures.aspx"
+      ],
+      "terms_findings": "صفحة تفاصيل الخبر ومرفقات PDF تابعة لمحتوى الديوان الرسمي وتشملها شروط «حقوق الملكية» (Tabs Id=17) التي تمنع النسخ/النشر/الاستخدام المخالف للغرض أو لأهداف شخصية دون إذن رسمي مسبق وتوجب ذكر الديوان كمصدر في الاستخدام النظامي. ملفات المجلة العلمية/الإصدارات تشملها أيضًا شروط النشر وحقوق الطبع (Tabs Id=33 و39: «جميع حقوق الطبع والنشر محفوظة للديوان العام للمحاسبة ... ولا يجوز إعادة طبع أي جزءٍ من الأعمال العلمية المقبولة للنشر في المجلة ... دون موافقةٍ مسبقةٍ من الديوان، إلا في حالات الاقتباس المحدود بهدف الدراسة والبحث العلمي، مع وجوب ذكر المرجع وفق المنهجية العلمية للاقتباس»).",
+      "issues": [
+        "ملفات PDF كبيرة (15.9MB و22.4MB) ولا يجوز إعادة استضافتها كاملة علنًا دون إذن/مراجعة بند حقوق الملكية وبند حقوق طبع المجلة",
+        "الروابط في discovered فقط ولا تنزلها السكربتات تلقائيًا حاليًا؛ يجب الإبقاء على الاكتفاء بالبيانات الوصفية والرابط الرسمي والإسناد"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة الجلب والإدراج والفحص الدوري لـ gca",
+      "strategy": "http-client",
+      "urls": [
+        "https://gca.gov.sa/",
+        "https://gca.gov.sa/Pages/homePage.aspx",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('News')/items?$select=Id,NameAR,NameEN,DescriptionAR,DescriptionEN,publishingDateEN,ThumbnailImageURL,IsActive&$filter=IsActive%20eq%201&$orderby=publishingDateEN%20desc&$top=20",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('Issuances')/items?$select=Id,Title,TitleAR,IssuanceDate,IsActive,Category/Title,Category/TitleAR,Category/CategoryNumber,AttachmentFiles&$filter=IsActive%20eq%201%20or%20IsActive%20eq%20null&$expand=Category,AttachmentFiles&$orderby=Id%20desc&$top=50",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('Announcement')/items?$select=Id,Title,TitleAR,AnnouncementDate,DescriptionAR,DescriptionEN&$orderby=AnnouncementDate%20desc&$top=20",
+        "https://gca.gov.sa/_api/web/lists/getbytitle('StandardsAndPronouncements')/items?$select=Id,Title,TitleAR,ItemOrder,AttachmentFiles&$expand=AttachmentFiles&$top=20"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على https://gca.gov.sa/robots.txt (HTTP 200 text/plain، 136 بايت) وhttps://www.gca.gov.sa/robots.txt (HTTP 200، 136 بايت) يتضمن User-agent: * مع Disallow لـ /_layouts/ و/_vti_bin/ و/_catalogs/ وSitemap https://www.gca.gov.sa:443/sitemap.xml ولا Crawl-delay. الإدراج https://gca.gov.sa/ (يعيد 200 final=https://gca.gov.sa/Pages/homePage.aspx text/html 50,473 بايت) وصفحة homePage والمسارات الأربعة /_api/... و/Pages/... و/List/... كلها لا تطابق أي Disallow؛ أطول قاعدة مطابقة Allow: / الضمنية فجميعها Allowed لكل UA مطابق لـ * (common.UA وcurl). sitemap.xml يعيد HTTP 200 text/xml 355 بايت كفهرس لـ https://www.gca.gov.sa:443/sitemap0.xml وsitemap_mobile0.xml وكلاهما urlset فارغ (161 بايت) ومسموح؛ /rss.xml و/feed يعيدان 404. لا توجد أي مسارات /_layouts/ أو /_vti_bin/ أو /_catalogs/ ضمن الطلبات البرمجية.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gca.gov.sa/Pages/TermsAndConditions.aspx",
+        "https://gca.gov.sa/Pages/privacy.aspx"
+      ],
+      "terms_findings": "تنطبق شروط الموقع نفسها على الإدراج والفحص الدوري: «الشروط والأحكام» (Tabs Id=21) تلزم كل زائر بالشروط عند الوصول إلى أي صفحة، و«حقوق الملكية» (Id=17) تمنع النسخ/النشر/الاستخدام المخالف للغرض أو لأهداف شخصية دون إذن رسمي مسبق وتوجب ذكر الديوان كمصدر في الاستخدام النظامي، و«حماية الموقع» (Id=16) تحظر محاولات الوصول غير المصرح بها. لا يوجد منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling، ولا شروط API منفصلة؛ الطلبات الحالية GET مجهولة لعناوين /_api عامة تحمل Accept: application/json; odata=verbose فقط.",
+      "issues": [
+        "غياب فحص robots.txt/Crawl-delay برمجيًا في common.fetch_page وinspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+        "User-Agent غير وصفي/مزيف في common.UA (Chrome/122) مع BROWSER_HEADERS تحاكي المتصفح (Accept-Language وUpgrade-Insecure-Requests)",
+        "common.fetch_page يستخدم insecure_fallback=True افتراضيًا وقد يسقط إلى curl -k عند خطأ TLS، لكن gca.gov.sa يجتاز التحقق الطبيعي (ssl_verify_result=0 وinspection_state tls_insecure=false) ولم يُستخدم -k فعليًا",
+        "coverage_audit.py لا يجري طلبًا شبكيًا لـ gca (فحص يدوي auth:gca يعتمد لقطة بوادر)، بينما inspect_websites.py (يستدعيه monitor.py وci.sh) يجلب واجهات البروفايل الأربع دوريًا",
+        "الأرشيف لا يحوي عناصر gca.gov.sa حاليًا؛ يجب إبقاء الاكتفاء بالبيانات الوصفية/الروابط مع الإسناد وعدم إعادة استضافة PDF/HTML كاملة دون إذن"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مجمّع بوادر المشترك (gca يظهر بـ14 عنصرًا في اللقطة) [GLOBAL/SHARED]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gca?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/gca",
+        "https://bawadir.io/en/instruments/gca-bbd889d944e2",
+        "https://gca.gov.sa/Pages/NewsListing.aspx?id=1143"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (4,099 بايت) بقاعدة User-agent: * وAllow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= وبدون Crawl-delay. مسار /en/regulators وصفحات /en/regulators/gca?from=...&to=...&sort=newest و/en/instruments/... لا تطابق أي Disallow، وأطول قاعدة مطابقة Allow: / فهي Allowed وفق RFC 9309 لكل UA مطابق لـ * (common.UA). الجلب الحي لـ https://bawadir.io/en/regulators/gca أعاد HTTP 200 text/html 75,258 بايت، ولقطة _data/bawadir_window.json (2026-09-21..2026-12-22) تضم 14 عنصرًا regulator=gca.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» كما أن النسخة العربية /ar/terms تحظر «(ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة». تشغيل bawadir_probe.py (سحب 78 جهة منها gca) يخالف البند 8(b) صراحةً، وحفظ اللقطة _data/bawadir_window.json (14 عنصر gca) ونشرها في مستودع عام يلامس 8(a). هذا خلل مشترك GLOBAL/SHARED مسجل هنا ولا يحدد حكم gca لأن للديوان جالبًا رسميًا مباشرًا في _data/fetch_profiles/gca.json ولا يعتمد حصريًا على المجمّع (ولدى بوادر تدقيق منفصل id=bawadir حكمه noncompliant).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) من شروط بوادر بسحب الجهات آليًا ومنها gca؛ يُصحح ضمن تدقيق bawadir ولا يغير حكم gca",
+        "GLOBAL/SHARED: لقطة _data/bawadir_window.json تحوي 14 عنصرًا لـ gca وتُعرض مشتقاتها في docs/COVERAGE.md داخل مستودع عام، بما يلامس البند 8(a) لبوادر",
+        "ظهور gca في لقطة بوادر ليس مصدر أرشفة gca؛ الأرشيف الرسمي (_data/circulars.json وmanual_items.json وarbiter_items.json) لا يحوي أي عنصر gca حاليًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المضيفين والـURLs الحية: المضيف الرسمي النشط هو gca.gov.sa فقط، ومضيف www.gca.gov.sa يعيد نفس robots.txt/sitemap.xml (إشارة robots إلى Sitemap: https://www.gca.gov.sa:443/sitemap.xml) ولا يجلب بأي سكربت. _data/authorities.json يحوي id=gca، method=manual، listing=https://gca.gov.sa/، bawadir_id=gca؛ probe_authorities.py يجلب الإدراج (يحوّل 200 إلى /Pages/homePage.aspx)، وinspect_websites.py (ضمن monitor.py وci.sh) وverify_site_profile.py --live يجلبان fetch_urls الأربعة عبر common.fetch_page. _data/feeds.json لا يحوي أي مدخل gca؛ /rss.xml و/feed يعيدان 404؛ sitemap.xml يعيد 200 (355 بايت) كفهرس لـ sitemap0.xml وsitemap_mobile0.xml وكلاهما urlset فارغ (161 بايت). لا توجد SharePoint _next/data أو Strapi أو search proxy أو نقاط JSON أخرى مستخدمة. الروابط المكتشفة في profile.discovered (تفاصيل أخبار ومرفقات PDF) غير محمّلة آليًا؛ inspect_websites.py يستبعد .pdf عبر EXCLUDE_EXT، وverify_site_profile يفحص fetch_urls فقط.",
+    "robots.txt الحي على https://gca.gov.sa/robots.txt: HTTP 200 text/plain بطول 136 بايت وTLS متحقق (ssl_verify_result=0) ونصه الحرفي: «User-agent: *\\n\\nDisallow: /_layouts/\\nDisallow: /_vti_bin/\\nDisallow: /_catalogs/\\n\\nSitemap: https://www.gca.gov.sa:443/sitemap.xml». لا Crawl-delay ولا قواعد UA خاصة. وفق RFC 9309 longest-match تُطبق مجموعة * على common.UA (Chrome/122) وcurl؛ كل المسارات النشطة (/_api/web/lists/getbytitle('News'|'Issuances'|'Announcement'|'StandardsAndPronouncements')/items، /، /Pages/homePage.aspx، /Pages/ViewNewsDetails.aspx، /Lists/.../Attachments/...، /sitemap.xml) لا تطابق أي Disallow وأطول قاعدة مطابقة هي السماح الضمني Allow: / لذلك جميعها Allowed، ولا يوجد أي مسار نشط Disallowed. نفس النتيجة على www.gca.gov.sa/robots.txt (HTTP 200، 136 بايت).",
+    "الشروط الرسمية: صفحة https://gca.gov.sa/Pages/TermsAndConditions.aspx (HTTP 200 text/html 69,365 بايت) وصفحة https://gca.gov.sa/Pages/privacy.aspx (HTTP 200 69,068 بايت) قشرة SharePoint ومحتواهما يُحمّل عبر JavaScript من /Lists/AboutDewan (ComponentName='Terms and Conditions' Tabs 21-27، و'Privacy Policy' Tabs 15-20 و46) و/Lists/Tabs، وقرأتا حيًا عبر SharePoint REST. لا يرد منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling/data mining، ولا توجد شروط API عامة أو صفحة بيانات مفتوحة مرخصة (InfoRights.aspx حرية المعلومات فقط). تبويب «حقوق الملكية» (Tabs Id=17) ينص: «إن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على موقع الديوان العام للمحاسبة هي أصول تعود ملكيتها للديوان، ويمنع منعًا باتًا نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن رسمي مسبق من الديوان، وفي حالات الإستخدام النظامي؛ يجب الإشارة إلى الديوان العام للمحاسبة كمصدر لتلك المعلومات». تبويب «حماية الموقع» (Id=16) يحظر «محاولات الوصول غير المصرح بها إلى هذا الموقع، أو أي من مكوناته وأنظمته»؛ الطلبات الحالية GET مجهولة لعناوين عامة تستخدمها واجهة الموقع فلا تشكل وصولًا غير مصرح به. تبويب «الشروط والأحكام العامة للاستخدام» (Id=21) يعتبر الدخول إلى أي صفحة موافقةً غير مشروطة على الشروط. بند «حقوق الطبع والنشر» للمجلة (Id=39) يمنع إعادة طبع/نسخ أعمال المجلة إلا بموافقة مسبقة أو في «حالات الاقتباس المحدود بهدف الدراسة والبحث العلمي، مع وجوب ذكر المرجع».",
+    "سلوك السكربتات: common.py يستخدم UA ثابتًا مزيفًا «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» مع BROWSER_HEADERS «Accept-Language: ar,en;q=0.9» و«Upgrade-Insecure-Requests: 1»، والبروفايل يضيف فقط «Accept: application/json; odata=verbose» ولا يعرّف UA خاصًا. لا يوجد تجاوز CAPTCHA/تسجيل دخول/WAF/paywall ولا ترويسات خفية. واجهات /_api/web/lists/getbytitle(...)/items هي SharePoint REST الرسمية التي تعتمد عليها واجهة الموقع نفسها، تعمل anonymous GET بـ HTTP 200 دون رموز أو ترويسات Origin/Referer؛ وليست /_layouts/ أو /_vti_bin/ أو /_catalogs/ المحظورة. TLS يتحقق عاديًا دون -k (curl ssl_verify_result=0 وinspection_state tls_insecure=false)؛ insecure_fallback موجود في common.fetch_page عمومًا لكنه لم يُفعّل لهذا الموقع. لا يوجد احترام برمجي لـ robots.txt/Crawl-delay (لا توجد Crawl-delay في robots.txt).",
+    "الوتيرة والحجم: inspect_websites.py يستخدم ThreadPoolExecutor بسعة 12 على مستوى جميع الجهات (وليس لكل جهة) ويعالج مصادر الجهة تسلسليًا، وverify_site_profile.py --live يجلب fetch_urls الأربعة مرة واحدة (timeout ~25s)، وprobe_authorities.py يجلب الإدراج فقط، وكاش common TTL=900 ثانية وretries=1. استعلامات $top محدودة (20/50/20/20) ولا تنزيل لملفات PDF. الوتيرة منخفضة ومهذبة عمليًا.",
+    "الملكية الفكرية وإعادة النشر: الأرشيف الحالي (_data/circulars.json، _data/manual_items.json، _data/arbiter_items.json، ومجلدات assets غير موجودة أصلًا) لا يحوي أي عنصر أو PDF/HTML مصدره gca.gov.sa، والبروفايل يجلب فقط بيانات JSON وصفية وروابط (بما فيها ServerRelativeUrl لمرفقات PDF) ولا ينزّل المستندات. عند إضافة أي عنصر مستقبلي يجب إبقاء رابط المصدر الرسمي والإسناد إلى الديوان العام للمحاسبة والاكتفاء بمقتطف/بيانات وصفية؛ إعادة نشر PDF كاملة (خاصة أعداد المجلة/النشرات) أو صفحات HTML كاملة تتطلب مراجعة/إذنًا وفق بنود حقوق الملكية وحقوق طبع المجلة.",
+    "المجمّعات (GLOBAL/SHARED): gca يظهر في _data/bawadir_window.json (14 عنصرًا regulator=gca بين 2026-09-23 و2026-12-20) وفي docs/COVERAGE.md (auth:gca) وصفحة https://bawadir.io/en/regulators/gca الحية (HTTP 200). bawadir_probe.py المجمّع المشترك يجلب /en/regulators ثم صفحات الجهات ومنها gca، وشروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع copy/republish/redistribute خارج الاستخدام الداخلي. هذه مخالفة GLOBAL/SHARED مسجلة ولا تحدد حكم gca لأن الموقع له جالب رسمي مباشر في fetch_profile (ولبوادر تدقيق منفصل id=bawadir بحكم noncompliant). لا وجود لـ gca في _data/arbiter_items.json أو _data/watch_state.json (rufof) أو _data/feeds.json."
+  ],
+  "required_changes": [
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (مطابقة UA ومجموعة * + longest-match ودعم wildcards) قبل الطلبات في common.fetch_page، وتخطي/تسجيل أي مسار محظور، واحترام Crawl-delay إن وجد، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+    "استبدال User-Agent المزيف Chrome/122 في common.py بوكيل وصفي مثل t3meem-archive/1.0 (+رابط/بريد تواصل) بدل انتحال متصفح، وإبقاء الترويسات في الحد الأدنى المطلوب",
+    "إبقاء insecure_fallback صريحًا ومسجلًا لكل مضيف بدل السقوط الصامت إلى curl -k (رغم أن gca.gov.sa يجتاز TLS طبيعيًا حاليًا)",
+    "عدم نشر أو إعادة استضافة ملفات PDF (خاصة أعداد مجلة الديوان والنشرات والمعايير) أو صفحات HTML كاملة من gca.gov.sa علنًا دون الحصول على إذن رسمي مسبق من الديوان أو الاكتفاء بالبيانات الوصفية/مقتطف قصير مع ذكر «الديوان العام للمحاسبة (GCA)» ورابط المصدر الرسمي",
+    "تسجيل مخالفة بوادر 8(b)/8(a) كمسألة GLOBAL/SHARED ضمن تدقيق id=bawadir وإيقاف/تصحيح bawadir_probe.py ونشر لقطة _data/bawadir_window.json وفق تدقيق بوادر (لا تؤثر في حكم gca)"
+  ],
+  "mitigations": [
+    "إبقاء الحصد على واجهات SharePoint REST الأربع المسموحة في robots.txt فقط، بلا طلبات إلى /_layouts/ أو /_vti_bin/ أو /_catalogs/، وعدم تفعيل أي endpoint غير مستخدم",
+    "الاكتفاء حاليًا بالبيانات الوصفية/الروابط من JSON وعدم تنزيل PDF أو تخزين HTML كامل (EXCLUDE_EXT في inspect_websites.py وdiscovered فقط)، وإسناد الديوان العام للمحاسبة ورابط المصدر الرسمي في أي استخدام مستقبلي",
+    "الوتيرة منخفضة: كاش 900 ثانية، retries=1، استعلامات $top محدودة (20/50/20/20)، معالجة متسلسلة لمصادر الجهة، وعدم وجود CAPTCHA/تسجيل دخول/تجاوز WAF أو TLS غير متحقق",
+    "تجنب الإيحاء برعاية رسمية أو استخدام تجاري، والامتناع عن استخدام شعار/محتوى الديوان خارج حدود الاستخدام النظامي والإسناد؛ الرجوع إلى الديوان رسميًا قبل أي أرشفة كاملة أو نشر لأعمال المجلة",
+    "الإبقاء على سلوك gca مستقلًا عن مجمّع بوادر وعدم الاعتماد على لقطة بوادر كمصدر نشر لمحتوى الديوان"
+  ],
+  "evidence": [
+    {
+      "url": "https://gca.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /_layouts/\nDisallow: /_vti_bin/\nDisallow: /_catalogs/\n\nSitemap: https://www.gca.gov.sa:443/sitemap.xml",
+      "note": "HTTP 200 text/plain 136 بايت، TLS متحقق (ssl_verify_result=0). لا Crawl-delay ولا قواعد UA خاصة؛ جميع مسارات /_api و/Pages و/List/Attachments المستخدمة مسموحة."
+    },
+    {
+      "url": "https://www.gca.gov.sa/robots.txt",
+      "quote": "HTTP 200 text/plain 136 بايت — نفس قواعد User-agent: * مع Disallow: /_layouts/ و/_vti_bin/ و/_catalogs/ وSitemap",
+      "note": "المضيف البديل www.gca.gov.sa يعيد نفس robots.txt؛ sitemap.xml يشير إلى www.gca.gov.sa:443/sitemap0.xml وsitemap_mobile0.xml وكلاهما فارغ."
+    },
+    {
+      "url": "https://gca.gov.sa/Pages/TermsAndConditions.aspx",
+      "quote": "HTTP 200 text/html 69,365 بايت — صفحة «الشروط والأحكام» من تذييل الموقع؛ المحتوى يُحمّل عبر TermsAndConditions.js من /Lists/AboutDewan (ComponentName='Terms and Conditions') و/Lists/Tabs (Tabs 21-27)",
+      "note": "الصفحة تعمل وتُقرأ حيًا؛ نصها الفعلي مخزّن في القوائم وقرئ عبر /_api/web/lists/getbytitle('Tabs')/items."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Tabs')/items?$select=Id,Title,TitleAR,DescriptionAR,DescriptionEN&$top=100",
+      "quote": "Id=17 «حقوق الملكية / Property Rights»: «إن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على موقع الديوان العام للمحاسبة هي أصول تعود ملكيتها للديوان، ويمنع منعًا باتًا نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن رسمي مسبق من الديوان، وفي حالات الإستخدام النظامي؛ يجب الإشارة إلى الديوان العام للمحاسبة كمصدر لتلك المعلومات». EN: «The copyrights, information, and materials presented on GCA website are assets owned by GCA. It is strictly prohibited to copy, publish, or use them in any way that contradicts their intended purpose or for personal gain without prior official permission from GCA. In cases of legitimate use, GCA must be cited as the source of this information.»",
+      "note": "HTTP 200 application/json;odata=verbose؛ تبويب حقوق الملكية ضمن شروط الاستخدام الرسمية."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Tabs')/items?$select=Id,Title,TitleAR,DescriptionAR,DescriptionEN&$top=100",
+      "quote": "Id=16 «حماية الموقع / Protection of the Site»: «ويمنع منعًا باتًا إجراء محاولات الوصول غير المصرح بها إلى هذا الموقع، أو أي من مكوناته وأنظمته، أو محاولات تغيير محتوياته، أو تعطيل الوصول إليها ... ويحتفظ الديوان بحقه القانوني في ملاحقة المتسببين في ذلك بموجب قانون (نظام مكافحة الجرائم المعلوماتية ... )». EN: «It ... strictly prohibits any unauthorized attempts to access the site, its components, or systems, as well as any efforts to disrupt access or cause harm. GCA reserves the right to take necessary measures against misuse of the site...»",
+      "note": "HTTP 200 JSON؛ لا يرد فيه ذكر الزحف/الحصد الآلي لكنه يحظر الوصول غير المصرح به."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Tabs')/items?$select=Id,Title,TitleAR,DescriptionAR,DescriptionEN&$top=100",
+      "quote": "Id=21 «الشروط والأحكام العامة للاستخدام»: «يخضع كل مستخدم أو زائر إلى موقع من مواقع الديوان العام للمحاسبة لبنود وشروط الإستخدام هذه، ولسياسة الخصوصية المعتمدة لدى الديوان ... حيث يعد وصولك ودخولك إلى صفحة من مواقع الديوان بمثابة الإقرار بالإطلاع والفهم والموافقة دون قيد أو شرط ...»",
+      "note": "HTTP 200 JSON؛ لا توجد عبارة scraping/crawling/bots أو منع صريح للوصول الآلي."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Tabs')/items?$select=Id,Title,TitleAR,DescriptionAR,DescriptionEN&$top=100",
+      "quote": "Id=39 «حقوق الطبع والنشر / Copyright»: «جميع حقوق الطبع والنشر محفوظة للديوان العام للمحاسبة في المملكة العربية السعودية، ولا يجوز إعادة طبع أي جزءٍ من الأعمال العلمية المقبولة للنشر في المجلة، أو ترجمته لأي لغة، أو نقله، أو تصويره، أو تسجيله، أو حفظه، أو نسخه بأية صيغة كانت؛ إلكترونية، أو آلية، دون موافقةٍ مسبقةٍ من الديوان، إلا في حالات الاقتباس المحدود بهدف الدراسة والبحث العلمي، مع وجوب ذكر المرجع وفق المنهجية العلمية للاقتباس.»",
+      "note": "HTTP 200 JSON؛ بند خاص بأعمال المجلة العلمية المنشورة عبر الديوان."
+    },
+    {
+      "url": "https://gca.gov.sa/Pages/privacy.aspx",
+      "quote": "HTTP 200 text/html 69,068 بايت — صفحة «سياسة الخصوصية / Privacy Policy» من التذييل؛ المحتوى يُحمّل عبر Privacy/privacy.js من /Lists/AboutDewan (ComponentName='Privacy Policy') و/Lists/Tabs (Tabs 15-20 و46) ولا يمنع الحصد الآلي",
+      "note": "سياسة الخصوصية للبيانات الشخصية وحقوق أصحاب البيانات؛ ليست شروط استخدام منفصلة تمنع الزحف."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('News')/items?$select=Id,NameAR,NameEN,DescriptionAR,DescriptionEN,publishingDateEN,ThumbnailImageURL,IsActive&$filter=IsActive%20eq%201&$orderby=publishingDateEN%20desc&$top=20",
+      "quote": "HTTP 200 application/json;odata=verbose;charset=utf-8 266,011 بايت (d.results 20 عنصرًا) مع Accept: application/json; odata=verbose",
+      "note": "fetch_url[0] الأساسي؛ مسار /_api/web/lists/getbytitle('News')/items مسموح في robots.txt."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Issuances')/items?$select=Id,Title,TitleAR,IssuanceDate,IsActive,Category/Title,Category/TitleAR,Category/CategoryNumber,AttachmentFiles&$filter=IsActive%20eq%201%20or%20IsActive%20eq%20null&$expand=Category,AttachmentFiles&$orderby=Id%20desc&$top=50",
+      "quote": "HTTP 200 application/json;odata=verbose;charset=utf-8 32,591 بايت (11 عنصرًا تشمل مجلة/نشرات وروابط PDF في AttachmentFiles)",
+      "note": "fetch_url[1]؛ مسار /_api مسموح؛ روابط PDF لا تنزلها السكربتات (discovered فقط)."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Announcement')/items?$select=Id,Title,TitleAR,AnnouncementDate,DescriptionAR,DescriptionEN&$orderby=AnnouncementDate%20desc&$top=20",
+      "quote": "HTTP 200 application/json;odata=verbose;charset=utf-8 16,963 بايت (4 عناصر)",
+      "note": "fetch_url[2]؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('StandardsAndPronouncements')/items?$select=Id,Title,TitleAR,ItemOrder,AttachmentFiles&$expand=AttachmentFiles&$top=20",
+      "quote": "HTTP 200 application/json;odata=verbose;charset=utf-8 6,291 بايت (عنصران مع AttachmentFiles)",
+      "note": "fetch_url[3]؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gca.gov.sa/",
+      "quote": "HTTP 200 final=https://gca.gov.sa/Pages/homePage.aspx text/html; charset=utf-8 50,473 بايت",
+      "note": "الإدراج في authorities.json؛ صفحة homepage.aspx قشرة SharePoint. TLS متحقق (ssl_verify_result=0)."
+    },
+    {
+      "url": "https://gca.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?><sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://www.gca.gov.sa:443/sitemap0.xml</loc></sitemap><sitemap><loc>https://www.gca.gov.sa:443/sitemap_mobile0.xml</loc></sitemap></sitemapindex>",
+      "note": "HTTP 200 text/xml 355 بايت؛ sitemap0.xml وsitemap_mobile0.xml كلاهما urlset فارغ (161 بايت) ولا توجد روابط فيهما."
+    },
+    {
+      "url": "https://gca.gov.sa/rss.xml",
+      "quote": "HTTP 404 text/html 635 بايت؛ https://gca.gov.sa/feed يعيد HTTP 404 text/html 632 بايت",
+      "note": "لا توجد خلاصات RSS/Atom ولا يوجد مدخل gca في _data/feeds.json."
+    },
+    {
+      "url": "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1143",
+      "quote": "HTTP 200 text/html; charset=utf-8 50,806 بايت",
+      "note": "رابط تفصيل من profile.discovered؛ مسار /Pages مسموح في robots.txt ولا يتبعه أي سكربت آليًا."
+    },
+    {
+      "url": "https://gca.gov.sa/Lists/Issuances/Attachments/15/Nashra46.pdf",
+      "quote": "HTTP 200 application/pdf 15,966,923 بايت (Content-Type application/pdf)",
+      "note": "مرفق PDF في profile.discovered؛ مسار /Lists/.../Attachments مسموح في robots.txt لكن لا تنزله السكربتات."
+    },
+    {
+      "url": "https://gca.gov.sa/Lists/Issuances/Attachments/14/GCA_Majalah_45.pdf",
+      "quote": "HTTP 200 application/pdf 22,459,198 بايت",
+      "note": "عدد مجلة في profile.discovered؛ أي إعادة استضافة كاملة تحتاج مراجعة بند حقوق الطبع للمجلة (Tabs Id=39)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت (Effective 29 August 2026)؛ مخالفة GLOBAL/SHARED لـ bawadir_probe.py الذي يسحب أيضاً regulator=gca، ولا تحدد حكم gca."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gca",
+      "quote": "HTTP 200 text/html 75,258 بايت؛ ولقطة _data/bawadir_window.json تضم 14 عنصرًا regulator=gca (2026-09-23..2026-12-20) منها https://bawadir.io/en/instruments/gca-bbd889d944e2",
+      "note": "إثبات ظهور gca في تغطية بوادر؛ لهذا أدرج المكوّن المجمّع كـ GLOBAL/SHARED فقط دون التأثير في حكم gca."
+    }
+  ]
+}
