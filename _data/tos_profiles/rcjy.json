@@ -1,0 +1,282 @@
+{
+  "id": "rcjy",
+  "authority": "الهيئة الملكية للجبيل وينبع (RCJY)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر الهيئة الملكية للجبيل وينبع (rcjy) الرسمية: البروفايل _data/fetch_profiles/rcjy.json (صفحتا HTML /ar/rules-and-regulations و/ar/news)، الإدراج https://www.rcjy.gov.sa/ar/ في authorities.json، وسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. الموقع أعاد HTTP 503 (Service Unavailable، صفحة خطأ 752 بايت) لكل الطلبات الحية أثناء التدقيق بما فيها robots.txt والشروط، لذا استُند إلى آخر لقطة أرشيفية رسمية (Wayback 2026-05-01) وإلى فهرس البحث للصفحات الرسمية، مع توثيق حالة 503. robots.txt المؤرشف (ثابت من 2026-02-01 إلى 2026-05-01) يمنع /documents/* و/w/* و/web/rcjy-internet/* وبوابات Liferay، ولا يوجد Crawl-delay؛ مسارات الجلب النشطة (/ar/, /ar/rules-and-regulations, /ar/news, /ar/w/news/<slug>) مسموحة، لكن ملف PDF المدرج في discovered.circular_urls تحت /documents/... محظور. لا يجلب أي سكربت هذا الـPDF ولا يوجد أي عنصر rcjy مؤرشف أو مُعاد نشره، لذلك لا توجد مخالفة robots قائمة الآن. الشروط الرسمية لا تمنع الحصد الآلي صراحةً، لكنها تقصر الخدمات على الاستخدام الشخصي وتمنع «نقل أو نسخ المحتويات» و«إعادة نشرها» دون إذن، مع تحذير من UA متصفح مزيف وغياب فحص robots/Crawl-delay برمجيًا وسقوط TLS -k المحتمل. الحكم conditional مع تغييرات/توصيات واضحة، إضافة إلى GLOBAL/SHARED لسكربت بوادر الذي يخالف شروط bawadir.io.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/rcjy.json — fetch_urls (html-section) وروابط الأخبار المكتشفة",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/rules-and-regulations",
+        "https://www.rcjy.gov.sa/ar/news",
+        "https://www.rcjy.gov.sa/ar/w/news/the-rcjy-participates-in-the-world-defence-exhibition-2026",
+        "https://www.rcjy.gov.sa/ar/w/news/his-excellency-the-president-of-the-rcjy-extends-his-gratitude-to-the-leadership-on-the-occasion-of-the-extension-of-his-service-for-four-years",
+        "https://www.rcjy.gov.sa/ar/w/news/industrial-deals-multi-sector-milestones-shape-rcjy-q1-performance",
+        "https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries",
+        "https://www.rcjy.gov.sa/ar/w/news/royal-commission-wins-awards-at-the-nidlp-awards-2025",
+        "https://www.rcjy.gov.sa/ar/w/news/minister-of-industry-and-mineral-resources-sponsors-investment-agreements-in-rc-cities",
+        "https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الجلب الحي لـ https://www.rcjy.gov.sa/robots.txt في 2026-12-26 أعاد HTTP/2 503 text/html (752 بايت): «503 Service Unavailable ... The service is temporarily unavailable» مع tls_verify_result=0. آخر نسخة أرشيفية رسمية (https://web.archive.org/web/20260501104422id_/https://www.rcjy.gov.sa/robots.txt، HTTP 200، 557 بايت، وهي نفس بصمة Digest 7DYAIFAV... لنسخ 2026-02-01 حتى 2026-05-01) تنص: «User-Agent: *» ثم Disallow لـ /c/portal/... و/o/* و/delegate/* و/group/control_panel و/group/guest/control_panel و/documents/* و/w/* و/web/rcjy-internet/*، و«Sitemap: https://www.rcjy.gov.sa/sitemap.xml»، بلا Allow وبلا Crawl-delay. وفق RFC 9309 longest-match، common.UA (Chrome/122) يطابق مجموعة *؛ المسارات /ar/rules-and-regulations و/ar/news و/ar/w/news/<slug> لا تطابق أي بادئة Disallow (لاحظ أن /w/* لا يطابق /ar/w/news لأن المطابقة من جذر المسار) ⇒ Allowed. لا Disallowed ضمن fetch_urls النشطة. يوجد عدم يقين لأن robots الحي غير متاح حاليًا (503) ووصف البروفايل لـ robots ناقص/قديم (يذكر فقط /c/ و/delegate/ و/group/ وSitemap بروتوكول http).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions",
+        "https://www.rcjy.gov.sa/en/terms-and-conditions",
+        "https://www.rcjy.gov.sa/privacy-policy",
+        "https://www.rcjy.gov.sa/e-participation-policy"
+      ],
+      "terms_findings": "صفحة الشروط الرسمية https://www.rcjy.gov.sa/terms-and-conditions (العنوان «الشروط والأحكام»، آخر تحديث 20 Apr 2026 في النسخة المؤرشفة؛ الجلب الحي 2026-12-26 أعاد HTTP 503 752 بايت) وhttps://www.rcjy.gov.sa/en/terms-and-conditions (آخر تحديث 30 Dec 2025) لا تذكر عبارات صريحة مثل scraping/crawling/bots/data mining، لكنها تنص: «استخدام الروابط إلى بوابة الهيئة الملكية للجبيل وينبع باستثناء ما هو منصوص عليه أدناه يمنع أي عمليات نقل أو نسخ المحتويات بوابة الهيئة الملكية للجبيل وينبع، كما يحظر إنشاءروابط إلكترونية خاصة بها أو عرض محتوياتها في إطار» (English: «Users shall not copy or transfer contents of RC Portal and shall not create links or frame its contents»)، ويسمح فقط بتضمين روابط «بشرط أن تتوافق مع أهداف الهيئة وتوجهاتها العامة». وتقول: «تُقدم بوابة الهيئة الملكية للجبيل وينبع خدماتها ومعلوماتها ومواردها المتاحة لالاستخدام الشخصي \"كما هي\" و\"كما هي متاحة\"» (English: «for personal use \"as is\" and \"as available\"»). كما تنص على أن «العقوبات المنصوص عليها في نظام مكافحة الجرائم المعلوماتية وسياسات الهيئة الملكية» تطبق في حال «الدخول غير المشروع لمنصات الهيئة الملكية أو ... تغييرها أو إعادة نشرها»، وتمنع «التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات». لا توجد شروط API منفصلة ولا ترخيص بيانات مفتوحة لأخبار/تعاميم الموقع؛ رابط البيانات المفتوحة يشير إلى eservices.rcjy.gov.sa. تذييل الصفحة: «جميع الحقوق محفوظة للهيئة الملكية للجبيل وينبع © 2025».",
+      "issues": [
+        "الشروط تقصر الخدمات على الاستخدام الشخصي وتمنع صراحة «نقل أو نسخ المحتويات» و«إعادة نشرها»، مما يجعل أي أرشفة/إعادة استضافة مستقبلية كاملة عالية المخاطر",
+        "الجلب الحي للموقع وrobots.txt والشروط أعاد HTTP 503 أثناء التدقيق؛ تم الاعتماد على لقطة أرشيفية رسمية 2026-05-01 وفهرس البحث ويجب إعادة التحقق عند عودة الموقع",
+        "وصف robots.txt في البروفايل والتوثيق ناقص/قديم: يذكر فقط /c/ و/delegate/ و/group/ بينما النسخة المؤرشفة 2026 تمنع أيضًا /documents/* و/w/* و/web/rcjy-internet/*",
+        "لا يوجد فحص برمجي لـ robots.txt/Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py",
+        "User-Agent في common.UA هو متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/rcjy.json — discovered.circular_urls: ملف PDF تحت /documents/ (غير مستخدم في fetch_urls ولا يجلبها أي سكربت)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcjy.gov.sa/documents/5272171/5276821/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%202024%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20(1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "وفق آخر robots.txt رسمي مؤرشف (https://web.archive.org/web/20260501104422id_/https://www.rcjy.gov.sa/robots.txt، HTTP 200، 557 بايت، Digest 7DYAIFAV... ثابت 2026-02-01→2026-05-01)، توجد قاعدة «Disallow: /documents/*» ضمن مجموعة «User-Agent: *». مسار الـPDF أعلاه يبدأ بـ /documents/5272171/... فلا توجد قاعدة Allow أطول، وأطول قاعدة مطابقة هي Disallow: /documents/* (مع دعم wildcard في RFC 9309) ⇒ Disallowed لكل من common.UA وأي وكيل مطابق لـ *. الجلب الحي لـ robots.txt في 2026-12-26 أعاد HTTP 503 (752 بايت)، فالتقييم مبني على أحدث نسخة Archived رسمية؛ حتى نسخة 2025-12-01 لم تكن تمنع /documents/ بينما نسخة 2026-02-01 أضافته. لا يوجد Crawl-delay. هذا المسار مدرج في discovered.circular_urls وdocs/fetch/rcjy.md توصي بزرّي «تحميل/معاينة» ووصف الحصد عبر Liferay Documents، لكنه ليس في fetch_urls ولا يستدعيه أي سكربت (inspect_websites.py يستبعد .pdf عبر EXCLUDE_EXT ولا يتبع discovered.circular_urls؛ verify_site_profile.py يجلب fetch_urls فقط).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions",
+        "https://www.rcjy.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "الشروط الرسمية لا تمنح ترخيصًا لإعادة نشر ملفات اللائحة؛ تنص على أن المحتوى «لللاستخدام الشخصي» وتمنع «نقل أو نسخ المحتويات» (English: «Users shall not copy or transfer contents of RC Portal») وتذكر تطبيق عقوبات عند «إعادة نشرها» دون تصريح. المخالفة الحاسمة هنا هي robots.txt الذي يمنع /documents/*؛ وأي تنزيل أو أرشفة لهذا الـPDF عبرها سيخالف robots والشروط معًا.",
+      "issues": [
+        "رابط PDF في discovered.circular_urls وdocs/fetch/rcjy.md يقع تحت /documents/ المحظور بـ Disallow: /documents/* في أحدث robots.txt مؤرشف (2026-02-01→2026-05-01)",
+        "docs/fetch/rcjy.md يصف زرّي «تحميل» و«معاينة» ويوصي بالحصد عبر Liferay Documents دون تنبيه أن /documents/* محظور؛ تنفيذ ذلك يدويًا أو مستقبلًا يخالف robots.txt",
+        "البروفايل يذكر أن robots يمنع فقط /c/ و/delegate/ و/group/ وهي معلومات قديمة (قبل 2026-02-01) ومضللة",
+        "لا يجلب أي سكربت حاليًا هذا الـPDF ولا توجد عناصر rcjy في الأرشيف، لذا لا توجد مخالفة robots نشطة الآن، لكن يجب إزالته/وسمه كـ disallowed"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/",
+        "https://www.rcjy.gov.sa/ar/rules-and-regulations",
+        "https://www.rcjy.gov.sa/ar/news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (المؤرشف 2026-05-01: User-agent: * مع Disallow /c/portal/... و/o/* و/delegate/* و/group/... و/documents/* و/w/* و/web/rcjy-internet/*؛ بلا Crawl-delay). المسارات الثلاثة /ar/ و/ar/rules-and-regulations و/ar/news لا تطابق أي Disallow ⇒ Allowed وفق RFC 9309 لكلٍّ من common.UA (Chrome/122) وcurl الافتراضي. الفحص الحي للمسارات أعاد HTTP 503 صفحة خطأ Liferay (752 بايت) مع TLS verify=0، وليس حجب WAF/403.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions",
+        "https://www.rcjy.gov.sa/en/terms-and-conditions",
+        "https://www.rcjy.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "common.fetch_page لا يتجاوز CAPTCHA/تسجيل دخول/WAF ولا يرسل ترويسات سرية؛ يرسل BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1) وUA متصفح Chrome/122، ويستخدم كاش 900s وretries=1 وtimeout 20-35s، وهي وتيرة مهذبة نسبيًا. لكن UA مزيف غير وصفي، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء TLS (لم يُستخدم هنا لأن tls_verify_result=0 في استجابات 503)، ولا يقرأ robots.txt أو يطبق Crawl-delay. الشروط تقيد النسخ/النقل وإعادة النشر والاستخدام الشخصي، فلا يجوز حفظ/نشر المحتوى الكامل علنًا.",
+      "issues": [
+        "User-Agent = Mozilla/5.0 ... Chrome/122 مزيف غير وصفي؛ قد يلامس بند «عدم التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات»",
+        "common.fetch_page لا يفحص robots.txt/Crawl-delay برمجيًا ويعتمد على السماح الوقائعي",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS على مستوى كل المضيفات (غير مستخدم حاليًا مع rcjy)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py + ci.sh — الفحص الدوري اليومي (threads=12, follow=2)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/rules-and-regulations",
+        "https://www.rcjy.gov.sa/ar/news",
+        "https://www.rcjy.gov.sa/ar/",
+        "https://www.rcjy.gov.sa/ar/w/news/the-rcjy-participates-in-the-world-defence-exhibition-2026",
+        "https://www.rcjy.gov.sa/ar/w/news/industrial-deals-multi-sector-milestones-shape-rcjy-q1-performance",
+        "https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries",
+        "https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "inspect_websites.py يقرأ _data/fetch_profiles/rcjy.json ويبني sources من fetch_urls: /ar/rules-and-regulations ثم /ar/news (كلاهما Allowed وفق robots.txt المؤرشف 2026-05-01)، ثم يتبع حتى صفحتين داخليتين مناسبتين (select_discovery_links) ويستبعد .pdf عبر EXCLUDE_EXT. لا يصل إلى /documents/* ولا يجلب الـPDF. حالة 2026-12-22 في _data/inspection_state.json سجلت 3 صفحات ناجحة: /ar/ (221,925 بايت)، /ar/rules-and-regulations (223,942 بايت)، /ar/news (242,641 بايت) بلا رابط تعاميم أو feeds؛ ملف البروفايل الأحدث يعني أن الجولة القادمة ستجلب المصدرين الأولين مباشرة. لا Crawl-delay في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions",
+        "https://www.rcjy.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "الفحص الدوري خفيف: مصدرا البروفايل + حتى رابطين مكتشفين لكل جهة، معالجة متسلسلة لكل جهة داخل ThreadPoolExecutor(12) على مستوى جميع الجهات، كاش 900s، retries=1، timeout 20s. لا تنزيل PDF آلي ولا حفظ للجسم في المستودع (يُخزن hash وبيانات وصفية فقط في inspection_state.json). لا يخالف بند الحمل الكبير/التعطيل، لكنه لا يفحص robots برمجيًا ويستخدم UA المزيف المشترك، وأي أرشفة مستقبلية لمحتوى rcjy تقع تحت قيد النسخ/النشر في الشروط.",
+      "issues": [
+        "غياب فحص robots.txt/Crawl-delay قبل الطلبات؛ يعتمد على أن fetch_urls الحالية مسموحة",
+        "سجل 2026-12-22 أظهر جلب /ar/ مع أن البروفايل الحالي لا يحتويها في fetch_urls (يبقى مسموحًا)",
+        "لا توجد إعادة نشر حالية: _data/circulars.json و_data/manual_items.json وassets/ لا تحوي أي عنصر أو ملف من rcjy"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/rules-and-regulations",
+        "https://www.rcjy.gov.sa/ar/news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "verify_site_profile.py --live يجلب مصادر البروفايل فقط (sources[:6]) إلى كاش مؤقت، أي /ar/rules-and-regulations و/ar/news، وكلاهما مسموح في robots.txt المؤرشف (User-agent: * بلا قاعدة مطابقة لهما). لا يجلب discovered.circular_urls ولا ملف /documents/ المحظور ولا feeds (feeds.json لا يحوي rcjy).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions",
+        "https://www.rcjy.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "الإثبات يطلب مصدرين فقط بـ force=True (بلا كاش) لكل تشغيل يدوي/تحقق، وهو حجم صغير ومهذب؛ يستخدم common.UA المزيف ولا يفحص robots أو Crawl-delay. لا يحفظ محتوى في المستودع.",
+      "issues": [
+        "لا يفحص robots.txt/Crawl-delay قبل الجلب",
+        "يعتمد على common.UA المزيف"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py + _data/authorities.json + _data/authority_probe.json — فحص الإدراج",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "probe_authorities.py يجلب listing=https://www.rcjy.gov.sa/ar/ فقط (GET مع common.fetch_page)، ومسار /ar/ لا يطابق أي Disallow في robots.txt المؤرشف 2026-05-01 ⇒ Allowed لـ common.UA. سجل _data/authority_probe.json يوثق HTTP 200 سابقًا (221,925 بايت، capability=page-no-circ، pdf_links=0، feeds=[])، بينما الجلب الحي 2026-12-26 أعاد 503.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "طلب واحد لصفحة الإدراج العامة ضمن فحص دوري/يدوي؛ لا يتجاوز حماية ولا ينزّل ملفات. ينطبق عليه نفس خطر UA المزيف وغياب فحص robots برمجيًا، ولا يخالف قيد النسخ ما دام لا يحفظ/ينشر المحتوى.",
+      "issues": [
+        "لا يفحص robots.txt/Crawl-delay",
+        "يستخدم common.UA المزيف"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/coverage.json + _data/sweep_log.json — سجل التغطية (بلا جلب شبكي لموقع rcjy)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcjy.gov.sa/ar/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجلب www.rcjy.gov.sa عبر الشبكة؛ يعامل rcjy كجهة method=manual ويقرأ _data/inspection_state.json و_data/sweep_log.json/_data/coverage.json المحلية. لذلك لا ينطبق عليه robots.txt الخاص بالموقع؛ الإدراج /ar/ نفسه مسموح على أي حال.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcjy.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "لا يوجد وصول آلي إضافي للموقع من هذا السكربت. مدخل auth:rcjy في coverage.json يستشهد بفحص يدوي 2026-12-22 عبر لقطة بوادر مع «لا إصدارات داخل النافذة»، ولا توجد عناصر rcjy في circulars.json أو manual_items.json أو assets/.",
+      "issues": [
+        "ملاحظة السجل اليدوي تعتمد على لقطة بوادر رغم عدم وجود أي عنصر rcjy فيها؛ مجرد فحص مقارنة وليس مصدر إعادة نشر"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json + _data/authorities.json (bawadir_id=rcjy، 0 عناصر في اللقطة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/rcjy?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 ويعلن User-agent: * / Allow: / مع Disallow لمسارات /api/ و/en/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/*?*partial= و/*?*count= وبلا Crawl-delay؛ المساران /en/regulators و/en/regulators/rcjy?... لا يطابقان أي Disallow ⇒ Allowed وفق RFC 9309. الفحص الحي لـ https://bawadir.io/en/regulators/rcjy?from=2026-09-21&to=2026-12-22&sort=newest أعاد HTTP 200 HTML 6,479 بايت بعنوان «Royal Commission for Jubail and Yanbu (RCJY): latest circulars, regulations & decisions | Bawadir».",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، 7,741 بايت) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» تشغيل bawadir_probe.py الآلي على /en/regulators ثم صفحات 78 جهة (منها rcjy) يخالف 8(b) صراحةً، وحفظ/عرض اللقطة يلامس 8(a). هذه مخالفة مشتركة GLOBAL/SHARED مسجلة في تدقيق bawadir ولا تُستخدم وحدها لتحديد حكم rcjy لأن لها جالبًا رسميًا مباشرًا.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب bawadir.io آليًا رغم أن البند 8(b) من شروط خدمة بوادر يحظر «scrape, crawl, or use any robot or automated means to access the Service»",
+        "البند 8(a) يحظر نسخ/إعادة نشر/توزيع المحتوى خارج الاستخدام الداخلي؛ اللقطة المحلية تُشتق منها مخرجات تغطية",
+        "لا توجد عناصر rcjy في _data/bawadir_window.json (0 عنصر) ولا في arbiter_items.json/watch_state (rufof)، لكن صفحة regulator=rcjy تُجلب ضمن الزحف الدوري"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الروابط والمضيفين: المضيف الرسمي الوحيد المستخدم للجلب المباشر هو www.rcjy.gov.sa. البروفايل يحدد fetch_urls اثنين: https://www.rcjy.gov.sa/ar/rules-and-regulations وhttps://www.rcjy.gov.sa/ar/news (strategy=html-section، headers=[]). discovered.circular_urls يحوي ملف PDF واحدًا تحت /documents/5272171/5276821/...pdf/<uuid> و7 روابط أخبار /ar/w/news/<slug>. _data/authorities.json يحوي listing=https://www.rcjy.gov.sa/ar/ وmethod=manual وbawadir_id=rcjy. _data/feeds.json لا يحوي أي خلاصة rcjy. لا تُستخدم RSS/Atom ولا sitemap.xml (المعلن في robots وغير مستخدم) ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا PDF في أي سكربت نشط.",
+    "جرد سلوك السكربتات: inspect_websites.py يحمّل بروفايل الجهة ويجلب fetch_urls ثم يتبع حتى رابطين داخليين (follow=2) ويستبعد ملفات .pdf عبر EXCLUDE_EXT؛ حالة 2026-12-22 سجلت 3 صفحات ناجحة (/ar/ و/ar/rules-and-regulations و/ar/news) بلا مرشحات دائرة. monitor.py وci.sh يشغلان inspect_websites.py دوريًا. verify_site_profile.py --live يجلب fetch_urls فقط. probe_authorities.py يجلب listing /ar/ فقط. coverage_audit.py لا يتصل بالموقع ويقرأ الحالة المحلية. لا توجد إعادة نشر: _data/circulars.json و_data/manual_items.json وassets/ لا تحوي أي عنصر أو ملف من rcjy.",
+    "robots.txt الحي في 2026-12-26 أعاد HTTP/2 503 text/html (752 بايت، «503 Service Unavailable ... The service is temporarily unavailable»، TLS verify=0) لكل الطلبات بما فيها robots.txt. آخر لقطة أرشيفية رسمية https://web.archive.org/web/20260501104422id_/https://www.rcjy.gov.sa/robots.txt (HTTP 200، 557 بايت، Digest 7DYAIFAVZK3ZSJDQWXBL2BGHEBKPOWYS الثابت من 2026-02-01 إلى 2026-05-01) تنص على: User-Agent: *؛ Disallow: /c/portal/login، logout، protected، render_portlet، layout، extend_session، session_tree_js_click، json_service، license، spring_security_check؛ Disallow: /o/*؛ Disallow: /delegate/*؛ Disallow: /group/control_panel؛ Disallow: /group/guest/control_panel؛ Disallow: /documents/*؛ Disallow: /w/*؛ Disallow: /web/rcjy-internet/*؛ Sitemap: https://www.rcjy.gov.sa/sitemap.xml. لا توجد Allow ولا Crawl-delay.",
+    "تقييم robots وفق RFC 9309 longest-match لـ common.UA (Mozilla/5.0 ... Chrome/122، يطابق User-agent: *): المسارات النشطة /ar/ و/ar/rules-and-regulations و/ar/news و/ar/w/news/<slug> لا تطابق أي بادئة Disallow ⇒ مسموحة؛ أما الرابط المكتشف /documents/... فيطابقه Disallow: /documents/* (wildcard) ⇒ محظور. المسار /ar/w/news لا يطابقه /w/*. وصف البروفايل (only /c/, /delegate/, /group/) وSitemap http قديم/ناقص مقارنة بنسخة 2026 المؤرشفة. لا يوجد Crawl-delay.",
+    "الشروط الرسمية: https://www.rcjy.gov.sa/terms-and-conditions («الشروط والأحكام»، آخر تحديث 20 Apr 2026) وhttps://www.rcjy.gov.sa/en/terms-and-conditions (آخر تحديث 30 Dec 2025) وhttps://www.rcjy.gov.sa/privacy-policy («سياسة الخصوصية»، آخر تحديث 30 Dec 2025). الجلب الحي في 2026-12-26 أعاد HTTP 503 (752 بايت) لكل منها؛ تم توثيق المحتوى من الفهرس الرسمي ولقطات Wayback الرسمية (2026-05-01 و2026-02-08). لا يوجد ذكر صريح لـ scraping/crawling/bots/data mining ولا شروط API منفصلة، لكن الشروط تنص على منع «نقل أو نسخ المحتويات» و«إنشاء روابط إلكترونية خاصة بها أو عرض محتوياتها في إطار» (English: «Users shall not copy or transfer contents of RC Portal and shall not create links or frame its contents»)، وتقصر الموارد على الاستخدام الشخصي «كما هي»، وتمنع التلاعب بالمعرّفات لإخفاء مصدر المحتوى، وتذكر تطبيق عقوبات نظام مكافحة الجرائم المعلوماتية عند الدخول غير المشروع أو تغيير/إعادة نشر البيانات، مع تذييل «جميع الحقوق محفوظة للهيئة الملكية للجبيل وينبع © 2025».",
+    "سلوك الجالب: الوتيرة مهذبة نسبيًا (مصدران + حتى صفحتان، كاش 900s، retries=1، timeout 20-35s، بلا تنزيل PDF آلي، بلا تجاوز CAPTCHA/تسجيل دخول/WAF/paywall، بلا ترويسات سرية). المخاطر: User-Agent متصفح Chrome/122 مزيف غير وصفي؛ عدم فحص robots/Crawl-delay برمجيًا؛ insecure_fallback=True في common.py يسقط إلى curl -k عند أخطاء TLS (غير مستخدم مع rcjy لأن TLS verify=0)؛ الشروط تقيد النسخ/النقل وإعادة النشر والاستخدام الشخصي؛ ورابط PDF المكتشف محظور robots.",
+    "المجمّعات: rcjy لا يظهر في _data/bawadir_window.json (0 عنصر من 1,478) ولا في _data/arbiter_items.json ولا _data/watch_state.json (rufof)، لكنه مدرج في كتالوج بوادر (bawadir_id=rcjy) وcoverage.json يسجل auth:rcjy كفحص يدوي عبر لقطة بوادر. صفحة https://bawadir.io/en/regulators/rcjy?from=2026-09-21&to=2026-12-22&sort=newest أعادت HTTP 200 HTML 6,479 بايت بلا عناصر. GLOBAL/SHARED: شروط bawadir.io البند 8(b) تحظر scrape/crawl/automated means و8(a) تحظر النسخ/إعادة النشر؛ bawadir_probe.py يخالفها ولا يؤثر ذلك وحده على حكم rcjy.",
+    "قيود التدقيق: الموقع الرسمي أعاد HTTP 503 في جميع محاولات الفحص الحي أثناء هذه المراجعة (robots.txt، الشروط، الصفحات، الصفحة الرئيسية)، مع TLS سليم (verify=0) وصفحة خطأ Liferay 752 بايت. تم استخدام لقطة بوادر والبروفايل والسجلات المحدثة 2026-12-26 وأرشيف Wayback الرسمي وفهرس البحث؛ يجب إعادة فحص robots.txt والشروط عند عودة الموقع للتأكد من عدم تغييرهما."
+  ],
+  "required_changes": [
+    "عدم جلب أو تنزيل الرابط https://www.rcjy.gov.sa/documents/...pdf/... أو أي مسار يبدأ بـ /documents/ أو /w/ أو /web/rcjy-internet/ لأنه محظور في robots.txt المؤرشف (Disallow: /documents/*، /w/*، /web/rcjy-internet/*)؛ إزالة الرابط من discovered.circular_urls أو وسمه صراحةً بأنه disallowed ومحظور الجلب، وتحديث docs/fetch/rcjy.md لتحذير المستخدم من زرّي «تحميل/معاينة» ومن عدم اتباع رابط الـPDF آليًا/يدويًا عبر /documents/.",
+    "تصحيح وصف robots.txt في _data/fetch_profiles/rcjy.json وdocs/fetch/rcjy.md ليشمل Disallow: /documents/* و/w/* و/web/rcjy-internet/* وSitemap https، وإعادة جلب robots.txt الحي وتحديث الوصف بعد زوال HTTP 503.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (مطابقة UA، longest-match، wildcards) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، مع تخطي/تسجيل أي مسار Disallowed.",
+    "استبدال User-Agent المزيف Chrome/122 في common.py بوكيل وصفي يذكر t3meem والغرض وجهة اتصال/رابطًا للمشروع بدل انتحال متصفح.",
+    "جعل insecure_fallback صريحًا ومسجلًا لكل مضيف (أو تعطيله لـ rcjy) بدل السقوط التلقائي الصامت إلى curl -k عند أخطاء TLS.",
+    "عدم إعادة نشر أو استضافة ملفات PDF أو لقطات HTML كاملة من rcjy علنًا دون إذن كتابي مسبق من الهيئة؛ الاكتفاء بالبيانات الوصفية/المقتطفات القصيرة ورابط المصدر الرسمي والإسناد وعدم الإيحاء برعاية رسمية أو عرض المحتوى في إطار (framing) بسبب بند «منع نقل أو نسخ المحتويات».",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io (hello@bawadir.io) قبل أي زحف آلي، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي."
+  ],
+  "mitigations": [
+    "الإبقاء على حجم الجلب الحالي المنخفض (مصدرا البروفايل فقط + حتى رابطين مكتشفين، كاش 900s، retries=1، timeout 20-35s) وعدم توسيع الزحف إلى sitemap أو PDFs أو صفحات الأخبار التفصيلية.",
+    "عدم تجاوز CAPTCHA/تسجيل الدخول/WAF/paywall أو استخدام ترويسات سرية؛ الاكتفاء بـ GET عام وترويسات مقبولة (Accept-Language) دون محاكاة متصفح كاملة.",
+    "الاكتفاء حالياً بعدم إضافة أي عنصر من rcjy أو نسخ أصوله إلى assets/ حتى تصحيح مسار الـPDF ومراجعة الشروط؛ وأي إضافة مستقبلية تكون برابط رسمي وإسناد ومقتطف قصير فقط.",
+    "إعادة التحقق يدويًا من robots.txt والشروط عند عودة الموقع من HTTP 503 وتحديث ملف التدقيق إن ظهرت قاعدة أو بند جديد."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.rcjy.gov.sa/robots.txt",
+      "quote": "HTTP/2 503 Service Unavailable — <title>503 Service Unavailable</title> ... The service is temporarily unavailable.",
+      "note": "جلب حي 2026-12-26 بـ common.UA: 752 بايت text/html، TLS verify=0؛ robots.txt الحي غير متاح حاليًا."
+    },
+    {
+      "url": "https://web.archive.org/web/20260501104422id_/https://www.rcjy.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nDisallow: /c/portal/login\n...\nDisallow: /o/*\nDisallow: /delegate/*\nDisallow: /group/control_panel\nDisallow: /group/guest/control_panel\nDisallow: /documents/*\nDisallow: /w/*\nDisallow: /web/rcjy-internet/*\nSitemap: https://www.rcjy.gov.sa/sitemap.xml",
+      "note": "لقطة أرشيفية رسمية 2026-05-01 (HTTP 200، 557 بايت، Digest 7DYAIFAV... ثابت 2026-02-01→2026-05-01)، بلا Crawl-delay؛ تحظر /documents/* و/w/*."
+    },
+    {
+      "url": "https://www.rcjy.gov.sa/terms-and-conditions",
+      "quote": "HTTP 503 Service Unavailable (752 bytes) live on 2026-12-26",
+      "note": "الجلب الحي للشروط أعاد 503؛ المحتوى أدناه موثق من اللقطة الأرشيفية الرسمية وفهرس البحث."
+    },
+    {
+      "url": "https://web.archive.org/web/20260501104617id_/https://www.rcjy.gov.sa/terms-and-conditions",
+      "quote": "استخدام الروابط إلى بوابة الهيئة الملكية للجبيل وينبع باستثناء ما هو منصوص عليه أدناه يمنع أي عمليات نقل أو نسخ المحتويات بوابة الهيئة الملكية للجبيل وينبع، كما يحظر إنشاءروابط إلكترونية خاصة بها أو عرض محتوياتها في إطار.",
+      "note": "الشروط والأحكام (آخر تحديث 20 Apr 2026)؛ لقطة 2026-05-01 HTTP 200 79,402 بايت."
+    },
+    {
+      "url": "https://web.archive.org/web/20260208223453id_/https://www.rcjy.gov.sa/en/terms-and-conditions",
+      "quote": "Users shall not copy or transfer contents of RC Portal and shall not create links or frame its contents.",
+      "note": "English Terms and Conditions (last updated 30 Dec 2025)؛ يليها السماح بتضمين الروابط بما يتوافق مع أهداف الهيئة."
+    },
+    {
+      "url": "https://web.archive.org/web/20260501104617id_/https://www.rcjy.gov.sa/terms-and-conditions",
+      "quote": "تُقدم بوابة الهيئة الملكية للجبيل وينبع خدماتها ومعلوماتها ومواردها المتاحة لالاستخدام الشخصي \"كما هي\" و\"كما هي متاحة\"، دون أي ضمانات أو تعهدات من أي نوع.",
+      "note": "قيد الاستخدام الشخصي في بند التنازل عن المطالبات؛ تذييل الصفحة «جميع الحقوق محفوظة للهيئة الملكية للجبيل وينبع © 2025»."
+    },
+    {
+      "url": "https://web.archive.org/web/20260501104617id_/https://www.rcjy.gov.sa/terms-and-conditions",
+      "quote": "تطبق العقوبات المنصوص عليها في نظام مكافحة الجرائم المعلوماتية وسياسات الهيئة الملكية في حال الدخول غير المشروع لمنصات الهيئة الملكية أو إلغاء البيانات منها، أو حذفها أو تدميرها أو تسريبها أو إتلافها أو تغييرها أو إعادة نشرها.",
+      "note": "بند حقوق الهيئة الملكية؛ يشمل إعادة النشر."
+    },
+    {
+      "url": "https://web.archive.org/web/20260501104729id_/https://www.rcjy.gov.sa/privacy-policy",
+      "quote": "الخصوصية وسرية المعلومات الموضحة ادناه جزءاً من شروط استخدام البوابة الإلكترونية للهيئة الملكية للجبيل وينبع وأحكامها.",
+      "note": "سياسة الخصوصية (آخر تحديث 30 Dec 2025) لا تمنع الحصد الآلي، ومرتبطة بالشروط."
+    },
+    {
+      "url": "https://www.rcjy.gov.sa/documents/5272171/5276821/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%202024%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20(1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da",
+      "quote": "Disallow: /documents/*",
+      "note": "رابط PDF مدرج في discovered.circular_urls وdocs/fetch/rcjy.md؛ مساره تحت /documents/ المحظور، ولا يجلب أي سكربت هذا الرابط."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "شروط خدمة بوادر (HTTP 200، 7,741 بايت) البند 8؛ مخالفة مشتركة GLOBAL/SHARED لـ bawadir_probe.py وليست سبب حكم rcjy."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/rcjy?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "Royal Commission for Jubail and Yanbu (RCJY): latest circulars, regulations & decisions | Bawadir",
+      "note": "فحص حي HTTP 200 HTML 6,479 بايت؛ لا عناصر rcjy في _data/bawadir_window.json (0) ولا في arbiter_items/watch_state."
+    },
+    {
+      "url": "https://eservices.rcjy.gov.sa/RCJYExternalPortal/OpenData?tab=section-0",
+      "quote": "HTTP 200 text/html 2,523 bytes",
+      "note": "رابط البيانات المفتوحة من تذييل الشروط؛ خارج نطاق الجلب/الأرشفة الحالية ولا يمنح ترخيصًا لأخبار/تعليمات الموقع."
+    }
+  ]
+}
