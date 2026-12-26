@@ -1,0 +1,231 @@
+{
+  "id": "infath",
+  "authority": "مركز الإسناد والتصفية (إنفاذ)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "robots.txt على infath.gov.sa يعيد HTTP 200 بقاعدة User-agent: * / Allow: / وبلا Disallow أو Crawl-delay، وجميع المسارات المستخدمة (صفحات الأخبار والأنظمة واللوائح وsitemap.xml وملفات PDF المكتشفة) مسموحة وفق RFC 9309 longest-match. لا تمنع شروط الاستخدام الآمن صراحةً scraping/crawling/robots، لكنها تقيّد النسخ/إعادة الإنتاج/إعادة البيع، والاستخدام التجاري بلا ترخيص، والربط بغير الصفحة الرئيسية دون مراجعة/تواصل، وتحميل كميات كبيرة، واتفاقية مستوى الخدمة تمنع نسخ أو استخدام محتوى الموقع لأغراض تجارية أو شخصية دون إذن. لا يوجد حاليًا أي عنصر infath مؤرشف أو معاد استضافته في الأرشيف (0 في circulars.json/manual_items/assets)، والاستدعاء الفعلي محدود بفحص inspect_websites/probe_authorities/verify_site_profile عبر common.py (كاش 900s، retries=1) مع UA متصفح مزيف وترويسة البروفايل User-Agent: Mozilla/5.0، وبلا فرض برمجي لـ robots/Crawl-delay، مع insecure_fallback (-k) غير مستخدم فعليًا لأن TLS متحقق. تظهر infath أيضًا في لقطة بوادر (8 عناصر) وفي شروط بوادر 8(b) مخالفة GLOBAL/SHARED مسجلة في تدقيق bawadir ولا تحدد حكم infath.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/infath.json — بروفايل الجلب الرسمي (html-section) وdocs/fetch/infath.md",
+      "strategy": "html-section",
+      "urls": [
+        "https://infath.gov.sa/ar/",
+        "https://infath.gov.sa/ar/media-center/news/",
+        "https://infath.gov.sa/ar/media-center/news/?searchAbout=&sort=&pageNo=0..7",
+        "https://infath.gov.sa/ar/about/rules-and-regulations/",
+        "https://infath.gov.sa/ar/about/rules-and-regulations/?pageNo=0..2",
+        "https://infath.gov.sa/sitemap.xml",
+        "https://infath.gov.sa/ar/media-center/news/11072/",
+        "https://infath.gov.sa/ar/media-center/news/11071/",
+        "https://infath.gov.sa/ar/media-center/news/221133/",
+        "https://infath.gov.sa/ar/media-center/news/6754/",
+        "https://infath.gov.sa/ar/media-center/news/1014/",
+        "https://infath.gov.sa/ar/media-center/news/5423/",
+        "https://infath.gov.sa/ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/",
+        "https://infath.gov.sa/media/4yoiuika/%D9%88%D8%AB%D9%8A%D9%82%D8%A9-%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%A5%D8%B3%D9%86%D8%A7%D8%AF-%D9%84%D9%88%D9%83%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.pdf",
+        "https://infath.gov.sa/media/l42cugbb/%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2.pdf",
+        "https://infath.gov.sa/media/tsupziam/%D8%AF%D9%84%D9%8A%D9%84-%D8%A3%D8%B9%D9%85%D8%A7%D9%84-%D9%88%D9%83%D9%8A%D9%84-%D8%A7%D9%84%D8%A8%D9%8A%D8%B9-%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A_%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB_30122025-1.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://infath.gov.sa/robots.txt أعاد HTTP 200 text/plain (ssl_verify_result=0) بالمحتوى: User-agent: * / Allow: / / Sitemap: https://infath.gov.sa/sitemap.xml. لا توجد أي Disallow ولا Crawl-delay. وفق RFC 9309 longest-match تنطبق مجموعة * على common.UA (Chrome/122) وعلى ترويسة البروفايل User-Agent: Mozilla/5.0 وعلى أي وكيل وصفي؛ كل المسارات /ar/ و/ar/media-center/news/ و/ar/media-center/news/<id>/ و/ar/about/rules-and-regulations/ و/ar/about/rules-and-regulations/<slug>/ و/sitemap.xml و/media/<token>/*.pdf تطابق Allow: / (طول 1) ولا تطابق أي Disallow، لذا كلها Allowed. https://www.infath.gov.sa/robots.txt أعاد HTTP 400 «Invalid Host header.» والنطاق المستخدم فعليًا هو infath.gov.sa فقط. لا يوجد أي مسار Disallowed ولا Crawl-delay (null).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://infath.gov.sa/ar/terms-of-use/",
+        "https://infath.gov.sa/en/terms-of-use/",
+        "https://infath.gov.sa/ar/sla/",
+        "https://infath.gov.sa/en/sla/",
+        "https://infath.gov.sa/ar/privacy-and-policy/",
+        "https://infath.gov.sa/en/privacy-and-policy/",
+        "https://infath.gov.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9/",
+        "https://infath.gov.sa/en/information-access-and-digital-services-policy/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الآمن والمقبول للموقع الإلكتروني (https://infath.gov.sa/ar/terms-of-use/ و/en/terms-of-use/، HTTP 200، آخر تعديل 21/06/2026 02:44 PM) لا تذكر صراحةً scraping/crawling/robot/bot/data mining (بحث نصي: scrape/crawl/robot/automated = 0 في النسخة الإنجليزية)، لكنها تقيد: (1) حقوق الملكية الفكرية: «You may print one copy or download excerpts of any page from the website for personal use... You must not modify... It must always be acknowledged that Infath ... is the owner of the intellectual property rights. No part of the website’s content may be used for commercial purposes without obtaining a license from Infath.»؛ (2) الاستخدام المحظور: «Not to reproduce, duplicate, copy, or resell any part of the website in violation of the Terms of Use» و«you agree not to use the website in any manner intended to damage, disable, overburden, or impair any server or network...» و«You must not attempt to obtain any materials or information stored on the website... through any means not intentionally made available through the website» و«You also agree not to delete or download large quantities of content from the website»؛ (3) الربط: «You are allowed to create a hyperlink to the website’s homepage... no part of the website other than the homepage may be linked... For using any website content not mentioned above, please contact info@infath.gov.sa». اتفاقية مستوى الخدمة (ar/sla وen/sla، آخر تعديل 22/10/2026) تنص: «Beneficiaries must not copy or use website content for commercial or personal purposes without permission» / «على المستفيدين الالتزام بعدم نسخ أو استخدام محتوى الموقع لأغراض تجارية أو شخصية دون إذن». سياسة الخصوصية (09/09/2026) وسياسة الوصول إلى المعلومات (09/09/2026) لا تمنحان ترخيص زحف آلي أو إعادة نشر؛ لا توجد صفحة بيانات مفتوحة أو شروط API منفصلة (لا RSS /ar/rss → 404 ولا JSON API).",
+      "issues": [
+        "ترويسة البروفايل User-Agent: Mozilla/5.0 وcommon.UA متصفح Chrome/122 مزيف وليس وكيلًا وصفيًا؛ common.fetch_page يمرر -A UA ثم -H User-Agent من البروفايل فيستبدله بـ Mozilla/5.0",
+        "common.py وinspect_websites.py وverify_site_profile.py لا تقرأ robots.txt ولا تطبق Disallow/Crawl-delay برمجيًا (لا ذكر لـ robots/Crawl-delay في أي سكربت عدا مدقق المخرجات verify_tos_profile.py)",
+        "common.fetch_page يفعّل insecure_fallback=True ويسقط صامتًا إلى curl -k عند أخطاء TLS؛ لم يُستخدم فعليًا لأن TLS متحقق (ssl_verify_result=0، tls_insecure=false) لكنه خطر سلوكي",
+        "الشروط تقيد النسخ/إعادة الإنتاج/إعادة البيع والاستخدام التجاري بلا ترخيص وتشترط الإسناد، وتقيد الربط بالصفحة الرئيسية فقط وتطلب التواصل مع info@infath.gov.sa لاستخدام أي محتوى آخر؛ والأرشيف الحالي لا يعيد استضافة أي PDF/HTML من infath (0 عنصر) لكن أي أرشفة مستقبلية كاملة أو نشر مقتطفات واسعة يحتاج مراجعة/إذنًا",
+        "بند تحميل كميات كبيرة وعدم إثقال الخوادم يستلزم إبقاء الوتيرة منخفضة وعدم تشغيل حاصد متزامن/ضخم على infath.gov.sa",
+        "البروفايل يستخدم مسارات أقسام فرعية وملفات PDF تحت /media/<token>/ ويذكر 8 ملفات PDF فريدة؛ نشر روابط عميقة أو إعادة استضافة الملفات يلامس قيود الربط/النسخ"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py — طبقة الجلب والفحص المشتركة لـ infath.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://infath.gov.sa/ar/",
+        "https://infath.gov.sa/ar/media-center/news/",
+        "https://infath.gov.sa/ar/about/rules-and-regulations/",
+        "https://infath.gov.sa/sitemap.xml",
+        "https://infath.gov.sa/ar/media-center/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://infath.gov.sa/robots.txt (HTTP 200 text/plain): User-agent: * / Allow: / / Sitemap: https://infath.gov.sa/sitemap.xml، بلا Disallow وبلا Crawl-delay. كل المسارات التي يجلبها common.fetch_page لـ infath — /ar/ (probe_authorities.py وinspect_websites.py عند غياب بروفايل) و/ar/media-center/news/ و/ar/about/rules-and-regulations/ و/sitemap.xml و/ar/media-center/ (رابط مكتشف محفوظ في inspection_state) — مسموحة وفق RFC 9309 longest-match. اختبار حي عبر common.fetch_page أعاد ok=True وHTTP 200 وtls_insecure=False لـ robots.txt و/ar/media-center/news/ دون -k. لا Disallowed ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://infath.gov.sa/ar/terms-of-use/",
+        "https://infath.gov.sa/en/terms-of-use/",
+        "https://infath.gov.sa/ar/sla/",
+        "https://infath.gov.sa/en/sla/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام (ar/en terms-of-use) على أي استخدام للموقع: لا منع صريح لـ scraping/crawling لكن «Not to reproduce, duplicate, copy, or resell any part of the website in violation of the Terms of Use» و«not to ... download large quantities of content» و«not to ... overburden ... any server or network» وقيود الربط بالصفحة الرئيسية فقط. اتفاقية مستوى الخدمة تمنع نسخ/استخدام محتوى الموقع تجاريًا أو شخصيًا دون إذن. الفحص الآلي عبر inspect_websites.py (يوميًا عبر monitor.py/ci.sh) وprobe_authorities.py (فحص كل الجهات) وverify_site_profile.py --live يجلب صفحات HTML عامة فقط دون تسجيل دخول أو CAPTCHA/paywall أو ترويسات سرية أو API داخلي؛ الوتيرة مهذبة: 3 مصادر بروفايل + حتى رابطين مكتشفين (follow=2) لكل تشغيل، كاش 900s، retries=1، timeout 20-35s، وThreadPoolExecutor(12) مشترك بين كل الجهات وليس 12 اتصالًا متزامنًا على infath. لا يوجد حاصد مخصص لـ infath.",
+      "issues": [
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) يوهم الموقع بمتصفح حقيقي",
+        "لا فحص برمجي لـ robots.txt/Crawl-delay قبل الطلب في common.py أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py",
+        "insecure_fallback=True مع SSL_RCS يعيد المحاولة بـ curl -k صامتًا؛ لم يُستخدم حيًا لأن TLS يتحقق (ssl_verify_result=0، tls_insecure=false) لكن يجب تقييده",
+        "inspect_websites.py يتبع حتى رابطين داخليين مكتشفين (follow=2) وقد يصل إلى صفحات أخبار/أقسام إضافية؛ يلزم الالتزام بعدم تحميل كميات كبيرة وبعدم إثقال الخادم",
+        "لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات API داخلية أو نقاط SharePoint _api/_next/data/Strapi؛ الاعتراض الأساسي على UA/robots/TLS fallback وقيود النسخ/الربط"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — إدراج infath في مجمّع بوادر (GLOBAL/SHARED؛ لا يحدد حكم infath)",
+      "strategy": "aggregator-snapshot",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/infath?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/infath-15167f0e9cb4",
+        "https://bawadir.io/en/instruments/infath-f427287cfc5c",
+        "https://bawadir.io/en/instruments/infath-06e1d31ff19b",
+        "https://bawadir.io/en/instruments/infath-b482c20c5c68",
+        "https://bawadir.io/en/instruments/infath-ea89b7cfd9ae",
+        "https://bawadir.io/en/instruments/infath-e577783f94a8",
+        "https://bawadir.io/en/instruments/infath-a9bf529bd130",
+        "https://bawadir.io/en/instruments/infath-aba246feaa0d",
+        "https://infath.gov.sa/ar/media-center/news/11071/",
+        "https://infath.gov.sa/ar/media-center/news/221133/",
+        "https://infath.gov.sa/ar/media-center/news/6754/",
+        "https://infath.gov.sa/ar/media-center/news/1014/",
+        "https://infath.gov.sa/ar/media-center/news/5423/",
+        "https://infath.gov.sa/ar/media-center/news/1112/",
+        "https://infath.gov.sa/ar/media-center/news/1111/",
+        "https://infath.gov.sa/ar/media-center/news/1009/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain (4,099 بايت): User-agent: * / Allow: / ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=، بلا Crawl-delay. مسارات /en/regulators و/en/regulators/infath?from=2026-09-21&to=2026-12-22&sort=newest و/en/instruments/infath-* مسموحة وفق RFC 9309 longest-match (تطابق Allow: / ولا تطابق أي Disallow)؛ الاختبار الحي لصفحة /en/regulators/infath?from=2026-09-21&to=2026-12-22&sort=newest أعاد HTTP 200 text/html (16 رابط infath-*، data-pages=\"1\"). المخالفة هنا في شروط الخدمة لا robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» هذا وصول آلي يخالف 8(b) وإعادة نشر اللقطة/المخرجات العامة تلامس 8(a)؛ المخالفة مسجلة في تدقيق id=bawadir. تظهر infath في _data/bawadir_window.json بـ8 عناصر (regulator=infath، جميعها Press Release وsource رسمي إلى infath.gov.sa، action=\"No action needed\") وفي _data/coverage.json/docs/COVERAGE.md ضمن مصدر bawadir/فحص auth:infath (candidates=1 excluded=1 gaps=0)؛ ولا تظهر في arbiter أو rufof أو feeds.json (0 ذكر). وفق نطاق التدقيق تُسجَّل هنا كمسألة GLOBAL/SHARED ولا تُستخدم لتحديد حكم infath لأن للجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators ثم 78 صفحة جهة آليًا (منها /en/regulators/infath?from=...&to=...&sort=newest) وشروط بوادر 8(b) تحظر scrape/crawl/robot/automated means؛ المخالفة تخص تدقيق bawadir ولا تحدد حكم infath",
+        "GLOBAL/SHARED: _data/bawadir_window.json (8 عناصر infath ضمن 1,478) وdocs/COVERAGE.md في مستودع عام؛ البيانات وصفية وكل العناصر تحمل source رسميًا إلى infath.gov.sa ولا تعيد استضافة PDF/HTML، لكنها تلامس 8(a) الخاصة ببوادر",
+        "لا يوجد استخدام لأي محتوى infath من لقطة بوادر في الأرشيف (0 عنصر infath في circulars.json/manual_items/assets)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المستندات/الإعداد: _data/authorities.json يحتوي id=infath بالاسم «مركز الإسناد والتصفية (إنفاذ) (INFATH)» وmethod=manual وlisting=https://infath.gov.sa/ar/ وbawadir_id=infath. يوجد بروفايل _data/fetch_profiles/infath.json وشرح docs/fetch/infath.md (strategy=html-section). _data/feeds.json لا يحتوي أي خلاصة لـ infath (6 خلاصات لجهات أخرى). لا توجد أي إشارة مباشرة إلى infath في سكربتات .opencode/skills سوى مدقق مخرجات التدقيق؛ الجلب يتم عبر common.py عبر inspect_websites.py (يستدعيه monitor.py/ci.sh يوميًا) وverify_site_profile.py --live وprobe_authorities.py، بينما يقرأ coverage_audit.py لقطة بوادر المحلية. لا يوجد حاصد مخصص infath ولا manual_items/circulars infath.",
+    "جرد الـendpoints الحية المستخدمة:\n(1) البروفايل: GET https://infath.gov.sa/ar/media-center/news/ (HTTP 200 HTML 209,037 بايت، 6 بطاقات: 11072، 11071، 221133، 6754، 1014، 5423) وترقيم ?searchAbout=&sort=&pageNo=0..7 (pageNo=7 أعاد 200 HTML 191,944 بايت)؛ GET https://infath.gov.sa/ar/about/rules-and-regulations/ (HTTP 200 HTML 211,425 بايت، 8 ملفات PDF فريدة تحت /media/<token>/<اسم>.pdf) وترقيم ?pageNo=0..2 (pageNo=2 أعاد 200 HTML 209,973 بايت)؛ GET https://infath.gov.sa/sitemap.xml (HTTP 200 application/xml 84,294 بايت، 353 <loc> كلها بصيغة http://infath.gov.sa وبلا مضيف آخر).\n(2) الروابط المكتشفة: 6 صفحات أخبار /ar/media-center/news/<id>/ (كلها 200 HTML ~184-189KB؛ عينة 11072 = 184,509 بايت)، صفحة اللوائح المشفّرة /ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/ (200 HTML 192,690 بايت)، و8 PDFs (ثلاثة مذكورة في discovered: /media/4yoiuika/وثيقة-ضوابط-الإسناد-لوكلاء-البيع-العقاري.pdf و/media/l42cugbb/قواعد-أعمال-المركز.pdf و/media/tsupziam/دليل-أعمال-وكيل-البيع-العقاري_تحديث-الإصدار-الثالث_30122025-1.pdf؛ اختبار HEAD لثلاثتها أعاد 200 application/pdf).\n(3) الإدراج/التحقق: GET https://infath.gov.sa/ar/ (HTTP 200 HTML 242,581 بايت؛ 99 رابطًا) وGET https://infath.gov.sa/ar/media-center/ (الحالة المحفوظة 2026-12-22: 200 HTML 173,051 بايت) و/ar/about/rules-and-regulations/.\n(4) لا RSS/Atom (/ar/rss → 404) ولا JSON API ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy. رابط تسجيل الدخول https://apirp.infath.gov.sa/IAM/_iam/IAMLogin.aspx موجود في الترويسة لكنه غير مستخدم ولا يُجلب. www.infath.gov.sa يعيد HTTP 400 «Invalid Host header.» للصفحة وrobots، فلا يُستخدم. المضيف الوحيد المستخدم فعليًا للجلب هو infath.gov.sa (إضافة إلى bawadir.io للمجمّع GLOBAL/SHARED).",
+    "robots.txt الحي: https://infath.gov.sa/robots.txt أعاد HTTP 200 text/plain (ssl_verify_result=0) بالمحتوى الدقيق: «User-agent: *\\r\\nAllow: /\\r\\nSitemap: https://infath.gov.sa/sitemap.xml\\r\\n». لا Disallow ولا Crawl-delay. مجموعة * تسري على common.UA (Chrome/122 المزيف) وترويسة البروفايل User-Agent: Mozilla/5.0 وعلى أي وكيل وصفي. وفق RFC 9309 longest-match كل المسارات المستخدمة (/ar/، /ar/media-center/news/، /ar/media-center/news/<id>/، /ar/about/rules-and-regulations/، /ar/about/rules-and-regulations/<slug>/، /ar/media-center/، /sitemap.xml، /media/<token>/*.pdf) تطابق Allow: / (طول 1) ولا تطابق أي Disallow → كلها Allowed. https://www.infath.gov.sa/robots.txt أعاد HTTP 400 «Invalid Host header.» (نفس سلوك الصفحة الرئيسية) فلا robots على النطاق www. لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay (null).",
+    "الشروط الرسمية: صفحة شروط الاستخدام موجودة على https://infath.gov.sa/ar/terms-of-use/ (HTTP 200 HTML 205,814 بايت) وhttps://infath.gov.sa/en/terms-of-use/ (HTTP 200 HTML 188,843 بايت)، آخر تعديل 21/06/2026 02:44 PM. لا يوجد منع صريح لـ scraping/crawling/robots/bot/data mining (البحث الإنجليزي: scrape=0، crawl=0، robot=0، automated=0؛ «mining» ورد فقط في password mining). لكن الشروط تقيد:\n- حقوق الملكية الفكرية: «You may print one copy or download excerpts of any page from the website for personal use and may share information about the website with others. You must not modify the paper or digital copies... It must always be acknowledged that Infath (or any other relevant party) is the owner of the intellectual property rights. No part of the website’s content may be used for commercial purposes without obtaining a license from Infath. If you print, copy, or download any part of the website in violation of these Terms of Use, your right to use the website will be immediately revoked...».\n- الاستخدام المحظور: «Not to reproduce, duplicate, copy, or resell any part of the website in violation of the Terms of Use.» و«you agree not to use the website in any manner intended to damage, disable, overburden, or impair any server or network connected to the website’s server» و«You must not attempt to obtain any materials or information stored on the website, its servers, or connected computers through any means not intentionally made available through the website.» و«You also agree not to delete or download large quantities of content from the website — including, but not limited to, user directories, e-books, user posts, or user information — and to refrain from misrepresenting or attempting to misrepresent your identity while using the website.».\n- الربط بالموقع: «You are allowed to create a hyperlink to the website’s homepage, provided it is done legally, properly, and in a manner that does not harm Infath’s reputation or exploit the website... Framing the website on another website is prohibited, and no part of the website other than the homepage may be linked... For using any website content not mentioned above, please contact [info@infath.gov.sa].».\n- اتفاقية مستوى الخدمة https://infath.gov.sa/ar/sla/ و/en/sla/ (HTTP 200، آخر تعديل 22/10/2026 10:49 AM): «Beneficiaries must not copy or use website content for commercial or personal purposes without permission» / «على المستفيدين الالتزام بعدم نسخ أو استخدام محتوى الموقع لأغراض تجارية أو شخصية دون إذن».\n- سياسة الخصوصية https://infath.gov.sa/ar/privacy-and-policy/ و/en/privacy-and-policy/ (HTTP 200، آخر تعديل 09/09/2026 12:34 PM) للبيانات الشخصية/الكوكيز ولا تمنح ترخيص حصد/إعادة نشر؛ سياسة الوصول إلى المعلومات https://infath.gov.sa/ar/سياسة-الوصول-إلى-المعلومات-والخدمات-الرقمية/ و/en/information-access-and-digital-services-policy/ (HTTP 200، آخر تعديل 09/09/2026 11:19 AM) تنظم طلبات الوصول والنشر الاستباقي ولا تمنح ترخيص زحف/إعادة نشر. لا توجد صفحة بيانات مفتوحة أو شروط API منفصلة في التذييل/خريطة الموقع.",
+    "سلوك السكربتات الحقيقي: لا يوجد harvester مخصص لـ infath. inspect_websites.py (يُشغّله monitor.py وci.sh يوميًا) يقرأ البروفايل ويجلب أول مصدر ناجح (/ar/media-center/news/) ثم بقية مصادر البروفايل (/ar/about/rules-and-regulations/ و/sitemap.xml) ثم يتبع حتى رابطين داخليين مكتشفين (follow=2) عبر common.fetch_page؛ probe_authorities.py يجلب listing /ar/ فقط؛ verify_site_profile.py --live يجلب مصادر البروفايل للتحقق. common.fetch_page يجلب GET عامًا بـ UA متصفح Chrome/122 مزيف وBROWSER_HEADERS، والبروفايل يضيف -H «User-Agent: Mozilla/5.0» فيستبدل الوكيل؛ كاش 900s، retries=1، timeout 20-35s، وThreadPoolExecutor(12) مشترك بين كل الجهات وليس 12 اتصالًا متزامنًا على infath. لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو API keys أو نقاط داخلية. لا يوجد أي فحص برمجي لـ robots.txt/Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/coverage_audit.py/probe_authorities.py (بحث نصي: لا ذكر لـ robots/Crawl-delay عدا verify_tos_profile.py). common.fetch_page يملك insecure_fallback=True ويسقط صامتًا إلى curl -k عند أخطاء TLS لكن الاختبار الحي أظهر TLS متحقق (ssl_verify_result=0، tls_insecure=false) ولم يُستخدم -k.",
+    "إعادة النشر/حقوق النشر: الأرشيف الحالي لا يعيد استضافة أي PDF أو HTML من infath.gov.sa: 0 عنصر infath في _data/circulars.json و_data/manual_items.json وassets/data/circulars.json (git show HEAD) و0 ملف infath في assets/pdf أو assets/html أو git ls-files. الموجود فقط مراجع وصفية/فحص في _data/inspection_state.json و_data/sweep_log.json و_data/coverage.json/docs/COVERAGE.md (auth:infath: candidates=1 excluded=1 gaps=0، والمرشح المستبعد «لا تعاميم داخل النافذة» بلا رابط محتوى) وdocs/fetch/infath.md (يوثق الروابط العميقة وملفات PDF). لذلك لا توجد إعادة توزيع فعلية لمحتوى infath الآن؛ لكن قيود الشروط على النسخ/إعادة النشر/الاستخدام التجاري/الربط بغير الرئيسية تستلزم الاكتفاء بالبيانات الوصفية والرابط الرسمي مع الإسناد وعدم نشر PDF/HTML كامل أو مقتطفات واسعة مستقبلًا دون مراجعة/إذن info@infath.gov.sa.",
+    "المجمّعات (GLOBAL/SHARED): infath تظهر في _data/bawadir_window.json بـ8 عناصر (regulator=infath، كلها Press Release، تواريخ 2026-09-28..2026-12-07، كل عنصر source رسمي إلى infath.gov.sa/ar/media-center/news/<id>/، action=No action needed) وفي _data/coverage.json/docs/COVERAGE.md ضمن مصدر bawadir/الفحص اليدوي auth:infath. تم التحقق الحي أن https://bawadir.io/en/regulators/infath?from=2026-09-21&to=2026-12-22&sort=newest يعيد HTTP 200 text/html (16 رابط infath-*، data-pages=\"1\"). شروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» و8(a) تمنع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي؛ هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق bawadir (noncompliant) ولا تحدد حكم infath لوجود بروفايل رسمي مباشر. لا تظهر infath في _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json (0 ذكر)، ولا توجد مكوّنات arbiter/rufof.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json (infath، checked 2026-12-22، status=ok، HTTP 200، 3 صفحات: /ar/ و/ar/about/rules-and-regulations/ و/ar/media-center/، tls_insecure=false، new=[]) و_data/authority_probe.json (ok=true، HTTP 200، 238,189 بايت، capability=page-no-circ، hints=[]) و_data/coverage_summary.json (auth:infath candidates=1 archived=0 excluded=1 gaps=0) و_data/sweep_log.json authorities.infath («فُحص عبر لقطة بوادر (النافذة): 8 إصدارًا — other×8؛ لا تعاميم/Circular») متسقة مع السلوك أعلاه. الفحص الحي في 2026-12-26 أعاد HTTP 200 لكل robots/terms/privacy/sla/info-access/news/rules/sitemap/PDF عينة مع TLS متحقق (ssl_verify_result=0) دون -k."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS وإزالة ترويسة «User-Agent: Mozilla/5.0» من _data/fetch_profiles/infath.json بوكيل وصفي مثل «t3meem-archive/1.0 (+URL/contact)»؛ الموقع يستجيب HTTP 200 لوكيل التدقيق الوصفي t3meem-tos-audit/1.0 ولا يبدو أنه يشترط UA متصفح.",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا في common.fetch_page أو جعله صريحًا اختياريًا بعد تسجيل الخطأ؛ الاختبار الحي يثبت TLS سليم (ssl_verify_result=0، tls_insecure=false) فلا حاجة لأي -k لـ infath.gov.sa.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة يستدعيها inspect_websites.py/verify_site_profile.py/probe_authorities.py قبل أي جلب؛ حاليًا لا يوجد أي فحص برمجي. robots الحالي Allow: / بلا Crawl-delay لكن يجب ألا يعتمد السماح على فحص يدوي.",
+    "عدم إعادة استضافة ملفات PDF/HTML كاملة من infath.gov.sa أو نشر كميات كبيرة/مقتطفات واسعة في الأرشيف العام دون ترخيص/إذن من إنفاذ؛ الالتزام بقيود شروط الاستخدام واتفاقية مستوى الخدمة (النسخ/إعادة الإنتاج/إعادة البيع/الاستخدام التجاري/الربط بغير الصفحة الرئيسية) والاكتفاء بالبيانات الوصفية والرابط الرسمي مع إسناد واضح عند إضافة أي عنصر infath مستقبلي، والتواصل مع info@infath.gov.sa لأي استخدام للمحتوى غير الربط بالصفحة الرئيسية."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة المنخفضة الحالية: لا حاصد مخصص لـ infath، 3 مصادر بروفايل + حتى رابطين مكتشفين لكل تشغيل يومي، كاش 900s، retries=1، timeout 20-35s، وThreadPoolExecutor(12) مشترك بين كل الجهات؛ تجنب أي حاصد متزامن/ضخم أو تنزيل كميات كبيرة التزامًا ببند عدم إثقال الخادم وبند عدم تحميل كميات كبيرة.",
+    "الاكتفاء حاليًا بالبيانات الوصفية/الروابط وعدم وجود أي PDF/HTML من infath في الأرشيف (0 عنصر)؛ عند أي أرشفة مستقبلية إبقاء رابط المصدر الرسمي وإسناد «مركز الإسناد والتصفية (إنفاذ)» وعدم تعديل المحتوى أو استخدامه تجاريًا.",
+    "توثيق أن الجلب الحالي يقتصر على صفحات HTML عامة وsitemap.xml الرسمي المعلن في robots ولا يستخدم تسجيل دخول apirp.infath.gov.sa ولا CAPTCHA/paywall/WAF bypass ولا نقاط API داخلية (_api/_next/data/Strapi/search proxy)، مع مراقبة أي تغيير في robots.txt أو الشروط.",
+    "تسجيل مخالفة شروط bawadir.io (البند 8(b) و8(a)) كمسألة GLOBAL/SHARED ومتابعة إصلاح bawadir_probe/lقطتها ضمن تدقيق id=bawadir؛ لا تُستخدم لتحديد حكم infath الحالي.",
+    "إعادة تدقيق هذا الملف عند أي تغيير في robots.txt أو شروط الاستخدام/اتفاقية مستوى الخدمة أو عند إضافة عناصر infath إلى الأرشيف العام."
+  ],
+  "evidence": [
+    {
+      "url": "https://infath.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nSitemap: https://infath.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (2026-12-26، ssl_verify_result=0)، بلا Disallow وبلا Crawl-delay. جميع المسارات المستخدمة /ar/ و/ar/media-center/news/ و/ar/about/rules-and-regulations/ و/sitemap.xml و/media/<token>/*.pdf مسموحة وفق RFC 9309 longest-match. www.infath.gov.sa/robots.txt أعاد HTTP 400 «Invalid Host header.»."
+    },
+    {
+      "url": "https://www.infath.gov.sa/robots.txt",
+      "quote": "Invalid Host header.",
+      "note": "HTTP 400 (20 بايت)؛ النطاق www غير مستخدم في البروفايل/السكربتات ولا يقدم robots.txt. النطاق الرسمي المستخدم هو infath.gov.sa فقط."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/terms-of-use/",
+      "quote": "You may print one copy or download excerpts of any page from the website for personal use and may share information about the website with others. You must not modify the paper or digital copies of any materials you have printed or downloaded in any way... It must always be acknowledged that Infath (or any other relevant party) is the owner of the intellectual property rights. No part of the website’s content may be used for commercial purposes without obtaining a license from Infath. If you print, copy, or download any part of the website in violation of these Terms of Use, your right to use the website will be immediately revoked, and you must return or destroy any copies of the materials obtained.",
+      "note": "HTTP 200 HTML 205,814 بايت، آخر تعديل 21/06/2026 02:44 PM (النسخة الإنجليزية /en/terms-of-use/ HTTP 200 HTML 188,843 بايت). قسم حقوق الملكية الفكرية: استخدام شخصي محدود مع إلزام الإسناد ومنع التعديل والاستخدام التجاري دون ترخيص."
+    },
+    {
+      "url": "https://infath.gov.sa/en/terms-of-use/",
+      "quote": "Not to reproduce, duplicate, copy, or resell any part of the website in violation of the Terms of Use. ... you agree not to use the website in any manner intended to damage, disable, overburden, or impair any server or network connected to the website’s server ... You must not attempt to obtain any materials or information stored on the website, its servers, or connected computers through any means not intentionally made available through the website. You also agree not to delete or download large quantities of content from the website ... and to refrain from misrepresenting or attempting to misrepresent your identity while using the website.",
+      "note": "HTTP 200 HTML 188,843 بايت. قسم Prohibited Use؛ لا ذكر صريح لـ scrape/crawl/robot/data mining لكن يمنع النسخ/إعادة الإنتاج/إعادة البيع وإثقال الخوادم وتحميل كميات كبيرة وانتحال الهوية."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/terms-of-use/",
+      "quote": "عدم إعادة إنتاج أو تكرار أو نسخ أو إعادة بيع أيّ جزء من الموقع بطريقة مخالفة لأحكام شروط الاستخدام. ... وتوافق كذلك على عدم حذف أو تحميل أيّ محتوى من الموقع بكميات كبيرة ... ويجب أن توضح أن إنفاذ (أو أي شخص آخر ذي علاقة) هو مالك الحقوق الفكرية لا يحق استخدام أي جزء من محتوى الموقع لأغراض تجارية دون الحصول على ترخيص بذلك من مركز الإسناد والتصفية «إنفاذ».",
+      "note": "HTTP 200 HTML 205,814 بايت. النسخة العربية تطابق الإنجليزية: منع إعادة الإنتاج/النسخ/إعادة البيع وتحميل كميات كبيرة، وإلزام الإسناد ومنع الاستخدام التجاري دون ترخيص."
+    },
+    {
+      "url": "https://infath.gov.sa/en/terms-of-use/",
+      "quote": "You are allowed to create a hyperlink to the website’s homepage, provided it is done legally, properly, and in a manner that does not harm Infath’s reputation or exploit the website. ... Framing the website on another website is prohibited, and no part of the website other than the homepage may be linked. ... For using any website content not mentioned above, please contact [info@infath.gov.sa].",
+      "note": "قسم Linking to the Website؛ يقيد الربط بالصفحة الرئيسية فقط ويمنع التأطير ويطلب التواصل مع info@infath.gov.sa لاستخدام أي محتوى آخر. docs/fetch/infath.md والبروفايل يعرضان روابط عميقة لصفحات الأخبار واللوائح وPDF."
+    },
+    {
+      "url": "https://infath.gov.sa/en/sla/",
+      "quote": "Beneficiaries must not copy or use website content for commercial or personal purposes without permission.",
+      "note": "HTTP 200 HTML 190,730 بايت، آخر تعديل 22/10/2026 10:49 AM. النسخة العربية /ar/sla/ تنص: «على المستفيدين الالتزام بعدم نسخ أو استخدام محتوى الموقع لأغراض تجارية أو شخصية دون إذن.» قيد أوسع على النسخ/الاستخدام حتى للأغراض الشخصية دون إذن."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/privacy-and-policy/",
+      "quote": "HTTP 200 HTML 205,384 bytes; Privacy and Information Confidentiality policy; Date of last modification 09/09/2026 12:34 PM",
+      "note": "سياسة خصوصية/بيانات شخصية وكوكيز؛ لا تمنح ترخيص حصد آلي أو إعادة نشر. النسخة الإنجليزية /en/privacy-and-policy/ HTTP 200 HTML 185,095 بايت."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9/",
+      "quote": "HTTP 200 HTML 205,322 bytes; Information Access Policy; Date of last modification 09/09/2026 11:19 AM",
+      "note": "تنظم الوصول إلى المعلومات والنشر الاستباقي وطلبات المعلومات؛ لا تمنح ترخيص زحف آلي أو إعادة نشر. النسخة الإنجليزية /en/information-access-and-digital-services-policy/ HTTP 200 HTML 169,947 بايت."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/media-center/news/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 209,037 bytes; 6 news cards (11072, 11071, 221133, 6754, 1014, 5423); pagination ?pageNo=0..7 (pageNo=7 -> HTTP 200 191,944 bytes)",
+      "note": "أحد المصدرين الأساسيين في البروفايل. مساره مسموح في robots؛ لا RSS/Atom (/ar/rss -> HTTP 404)."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/about/rules-and-regulations/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 211,425 bytes; 8 unique PDF links under /media/<token>/<name>.pdf; pagination ?pageNo=0..2 (pageNo=2 -> HTTP 200 209,973 bytes)",
+      "note": "المصدر الثاني في البروفايل. عينة HEAD لملفات PDF الثلاثة المذكورة في discovered أعادت HTTP 200 application/pdf مع TLS متحقق."
+    },
+    {
+      "url": "https://infath.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml; charset=utf-8; 84,294 bytes; 353 <loc> entries; all http://infath.gov.sa; no other host",
+      "note": "sitemap رسمي معلن في robots.txt؛ يستخدم كمساعد اكتشاف فقط حسب البروفايل. مساره مسموح ولا يحتوي مضيفًا غير infath.gov.sa."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/media-center/news/11072/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 184,509 bytes",
+      "note": "عينة من صفحات الأخبار المكتشفة (وبقية المعرفات 11071، 221133، 6754، 1014، 5423 أعادت 200 HTML 185,870-188,826 بايت). لا إعادة استضافة لها في الأرشيف (0 عنصر infath في circulars.json/manual_items/assets)."
+    },
+    {
+      "url": "https://infath.gov.sa/ar/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 242,581 bytes; footer links to /ar/terms-of-use/, /ar/privacy-and-policy/, /ar/sla/, /ar/سياسة-الوصول-إلى-المعلومات-والخدمات-الرقمية/; login link https://apirp.infath.gov.sa/IAM/_iam/IAMLogin.aspx (not used)",
+      "note": "صفحة الإدراج/التحقق. الفحص الحي عبر common.fetch_page أعاد ok=True HTTP 200 tls_insecure=False. لا يُجلب رابط تسجيل الدخول apirp.infath.gov.sa ولا تُستخدم أي واجهة API."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML. البند 8 Acceptable use؛ مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir. infath تظهر في _data/bawadir_window.json بـ8 عناصر وفي /en/regulators/infath (HTTP 200 HTML، 16 رابط infath-*، data-pages=\"1\")؛ لا تحدد حكم infath لوجود بروفايل رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain (4,099 بايت)، بلا Crawl-delay. مسارات /en/regulators و/en/regulators/infath?... و/en/instruments/infath-* مسموحة وفق RFC 9309 longest-match؛ المخالفة شروطية لا robots."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/infath?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html; 32,409 bytes (decompressed); 16 infath-* links; data-pages=\"1\"",
+      "note": "عينة حية لمسار bawadir_probe.py الخاص بجهة infath؛ مسار مسموح robots لكنه محظور بشروط بوادر 8(b) (GLOBAL/SHARED)."
+    }
+  ]
+}
