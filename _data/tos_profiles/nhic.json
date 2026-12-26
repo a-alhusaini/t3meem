@@ -1,0 +1,204 @@
+{
+  "id": "nhic",
+  "authority": "المركز الوطني للتأمين الصحي (NHIC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع المركز الوطني للتأمين الصحي (www.cnhi.gov.sa) عبر البروفايل الرسمي html-section والإدراج والسكربتات المشتركة، مع تحقق حي في 2026-12-26. robots.txt يعيد HTTP 200 (154 بايت) بـ User-agent: * و Disallow: /_layouts/ و/_vti_bin/ و/_catalogs/ و Crawl-Delay: 10 و Sitemap: https://www.cnhi.gov.sa:443/sitemap.xml؛ جميع مسارات البروفايل المستخدمة فعليًا (الصفحتان الرسميتان وصفحات الأخبار وملفات PDF وsitemap.xml) مسموحة وفق RFC 9309 longest-match ولا يوجد Crawl-delay ملتزم به برمجيًا. لا توجد صفحة «شروط الاستخدام»؛ صفحات Terms البديلة 404، وصفحة «سياسة الخصوصية» الرسمية عربي/إنجليزي (HTTP 200) لا تمنع الحصد/الزحف/البوتات صراحةً لكنها تنص «يقدم المركز موقعه وخدماته للاستخدام الشخصي» وتذييل الموقع «جميع الحقوق محفوظة - مركز التأمين الصحي الوطني © 2026»، وصفحة البيانات المفتوحة تحيل إلى رخصة البيانات المفتوحة لمنصة البيانات الوطنية لا لمحتوى التعاميم. واجهة CNHI.ashx الموثقة للاستكشاف تقع تحت /_layouts/ المحظور في robots لكن لا يستدعيها أي سكربت حاليًا. الأرشيف الحالي لا يحتوي أي سند أو ملف من nhic فلا إعادة نشر قائمة. الحكم conditional بسبب غموض الشروط/الاستخدام الشخصي وحقوق النشر، وUA متصفح مزيف، وغياب فحص robots/Crawl-delay برمجيًا مع Crawl-Delay=10، وinsecure_fallback (curl -k) الافتراضي رغم سلامة TLS، وتوثيق endpoint محظور للاستكشاف، إضافة إلى مخالفة شروط bawadir.io المسجلة GLOBAL/SHARED لأن nhic يظهر في لقطة/تغطية بوادر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/nhic.json + _data/authorities.json + docs/fetch/nhic.md — البروفايل الرسمي (html-section) والإدراج",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.cnhi.gov.sa/ar/",
+        "https://www.cnhi.gov.sa/ar/Pages/default.aspx",
+        "https://www.cnhi.gov.sa/ar/Pages/Policies-And-Regulations.aspx",
+        "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/default.aspx",
+        "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/News8.aspx",
+        "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/News12.aspx",
+        "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/News14.aspx",
+        "https://www.cnhi.gov.sa/RegulationsLegislation/RegulationsLegislation-File1.pdf",
+        "https://www.cnhi.gov.sa/RegulationsLegislation/RegulationsLegislation-File2.pdf",
+        "https://www.cnhi.gov.sa/Documents/ummalqura_pdf-20260319-1.pdf",
+        "https://www.cnhi.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.cnhi.gov.sa/robots.txt يعيد HTTP 200 text/plain 154 بايت: «User-agent: *» ثم «Disallow: /_layouts/» و«Disallow: /_vti_bin/» و«Disallow: /_catalogs/» و«Crawl-Delay: 10» و«Sitemap: https://www.cnhi.gov.sa:443/sitemap.xml». وفق RFC 9309 longest-match تنطبق مجموعة User-agent: * على common.UA (Chrome/122 المزيف) وعلى أي وكيل وصفي. كل المسارات المستخدمة في البروفايل والإدراج الروابط أعلاه لا تبدأ بـ /_layouts/ أو /_vti_bin/ أو /_catalogs/ فهي مسموحة: /ar/ (يحوّل 302 إلى /ar/Pages/default.aspx، HTTP 200 HTML 418,521 بايت)، /ar/Pages/Policies-And-Regulations.aspx (HTTP 200 HTML 178,351 بايت)، /ar/mediacenter/news/Pages/default.aspx (HTTP 200 HTML 186,725 بايت)، صفحات News8/News12/News14.aspx (HTTP 200 HTML ~166–170KB)، ملفات PDF الثلاثة (HTTP 200 application/pdf بأحجام 566,427 و401,783 و369,431 بايت)، وsitemap.xml (HTTP 200 text/xml 357 بايت فهرس يشير إلى sitemap0.xml وsitemap_mobile0.xml وكلاهما يحوّل إلى الرئيسية فلا sitemap فعّال). لا مسار Disallowed في fetch_urls؛ لكن CNHI.ashx الموثق في notes/docs يقع تحت /_layouts/ فهو محظور (مكوّن منفصل أدناه) ولا يستدعيه أي سكربت. Crawl-Delay = 10 ثوان.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.cnhi.gov.sa/ar/Pages/privacy.aspx",
+        "https://www.cnhi.gov.sa/en/Pages/privacy.aspx",
+        "https://www.cnhi.gov.sa/ar/Pages/OpenData.aspx",
+        "https://www.cnhi.gov.sa/en/Pages/OpenData.aspx",
+        "https://www.cnhi.gov.sa/ar/Pages/FOIA.aspx"
+      ],
+      "terms_findings": "لا توجد صفحة شروط استخدام/الأحكام منشورة: /ar/Pages/Terms.aspx و/ar/Pages/terms.aspx و/ar/Pages/TermsAndConditions.aspx و/ar/Pages/UsagePolicy.aspx و/ar/Pages/Disclaimer.aspx و/ar/Pages/Copyright.aspx و/ar/Pages/TermsOfUse.aspx كلها HTTP 404 (و/en/Pages/terms.aspx يحوّل إلى الصفحة الرئيسية /ar/Pages/default.aspx HTTP 200 وليس شروطًا). الصفحة الرسمية الوحيدة ذات الصلة هي «سياسة الخصوصية» /ar/Pages/privacy.aspx و/en/Pages/privacy.aspx (HTTP 200) ولا ترد فيها عبارة تحظر scraping/crawling/bots/data mining أو تمنع الوصول الآلي صراحةً. البند «خامساً: إخلاء المسؤولية» ينص: «يقدم المركز موقعه وخدماته للاستخدام الشخصي. يعني الوصول إلى هذه الخدمات واستخدامها الموافقة غير المشروطة على سياسة الخصوصية. لا يتحمل المركز المسؤولية عن أي أضرار مباشرة أو غير مباشرة أو عرضية أو تبعية ناتجة عن استخدام الموقع أو منصاته وتطبيقاته أو عدم القدرة على استخدامها.» والإنجليزية: «CNHI provides its website and services for personal use. Accessing and using these services implies unconditional agreement to the Privacy Policy. CNHI is not liable...». التذييل: «جميع الحقوق محفوظة - مركز التأمين الصحي الوطني © 2026» / «All Rights Reserved - Center For National Insurance © 2026». صفحة البيانات المفتوحة تعرّف البيانات المفتوحة بأنها «بيانات يمكن لأي شخص استخدامها بحرية دون قيود تقنية أو مالية أو قانونية... يمكن إعادة استخدامها وإعادة توزيعها وفقاً لمتطلبات رخصة البيانات المفتوحة» لكنها تخص مجموعات منصة البيانات الوطنية المفتوحة لا صفحات/PDF التعاميم؛ صفحة حرية المعلومات تنظم طلبات الوصول للمعلومات ولا تمنع الحصد الآلي. الخلاصة: لا منع صريح للزحف الآلي، لكن «الاستخدام الشخصي» و«جميع الحقوق محفوظة» يجعلان إعادة النشر الكامل للمحتوى/PDF مستقبلاً محفوفة بمخاطر حقوق النشر.",
+      "issues": [
+        "لا توجد صفحة شروط استخدام منشورة (كل مسارات Terms/Disclaimer/UsagePolicy/Copyright 404)؛ سياسة الخصوصية تنص على أن الموقع وخدماته «للاستخدام الشخصي» وتحتفظ بحقوق النشر «جميع الحقوق محفوظة © 2026» دون منع صريح للحصد الآلي، فأي إعادة نشر كامل للمحتوى أو PDF مستقبلاً قد تتطلب إذنًا أو تقتصر على الربط والإسناد",
+        "البروفايل يوثق في notes/docs واجهة الاستكشاف /_layouts/15/External/CNHI.ashx وهي تحت /_layouts/ المحظور في robots.txt؛ لا يستدعيها أي سكربت حاليًا لكن يجب عدم استخدامها آليًا/توثيقها كطريقة استكشاف",
+        "sitemap.xml فهرس معلن في robots لكن أبناءه sitemap0.xml وsitemap_mobile0.xml يحوّلان إلى الصفحة الرئيسية (لا sitemap فعّال)؛ لا يعتمد عليه البروفايل",
+        "روابط PDF وصفحات NewsN.aspx واردة في discovered/الأدلة ولا يجلبها inspect_websites.py أو verify_site_profile.py؛ إبقاؤها link-only الآن، وأي تنزيل/إعادة استضافة لاحقًا يحتاج مراعاة حقوق النشر والإسناد"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_layouts/15/External/CNHI.ashx — واجهة استكشاف القائمة (موثقة في البروفايل/الدليل، غير مستدعاة من السكربتات)",
+      "strategy": "documented-discovery-endpoint",
+      "urls": [
+        "https://www.cnhi.gov.sa/_layouts/15/External/CNHI.ashx?listname=Menu&viewname=Public",
+        "https://www.cnhi.gov.sa/_layouts/15/External/CNHI.ashx?listname=SubMenu&viewname=Public"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "كلا الرابطين تحت المسار /_layouts/15/External/CNHI.ashx، ويطابق البادئة «Disallow: /_layouts/» في robots.txt (HTTP 200، 154 بايت) لـ User-agent: * بلا قاعدة Allow أطول، فهو Disallowed وفق RFC 9309 لكل من common.UA وأي وكيل وصفي. الطلب الحي أعاد HTTP 200 application/json (2,058 و3,216 بايت) لكن robots يمنع الزحف إليه. لا يوجد أي سكربت في scripts/ يستدعيه؛ ذكره فقط في notes البروفايل وdocs/fetch/nhic.md كطريقة اكتشاف تاريخية للقائمة.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.cnhi.gov.sa/robots.txt"
+      ],
+      "terms_findings": "لا شروط استخدام منشورة تحكم هذه الواجهة؛ الحظر هنا من robots.txt (/ _layouts/) وليس من بند تعاقدي. الواجهة غير معلنة كـ API عام ولا تظهر في أي سكربت، لذا لا يوجد خرق فعلي قائم طالما بقيت غير مستدعاة، لكن يجب إزالة الاعتماد عليها في التوثيق/الاستكشاف.",
+      "issues": [
+        "المسار /_layouts/15/External/CNHI.ashx محظور صراحةً في robots.txt (Disallow: /_layouts/)؛ لا يجوز استدعاؤه آليًا ولا توثيقه كطريقة اكتشاف",
+        "الواجهة غير معلنة كواجهة برمجية عامة؛ الاعتماد على الموقع/الصفحة الرئيسية أو القائمة المعلنة يكفي للوصول إلى الصفحتين"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py — طبقة HTTP والفحص الدوري لـ nhic",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.cnhi.gov.sa/ar/",
+        "https://www.cnhi.gov.sa/ar/Pages/default.aspx",
+        "https://www.cnhi.gov.sa/ar/Pages/Policies-And-Regulations.aspx",
+        "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "مسارات الفحص (/ar/ → /ar/Pages/default.aspx، /ar/Pages/Policies-And-Regulations.aspx، /ar/mediacenter/news/Pages/default.aspx) لا تطابق أي Disallow في robots.txt الصالح على www.cnhi.gov.sa (Disallow: /_layouts/ و/_vti_bin/ و/_catalogs/ فقط) حسب RFC 9309 longest-match، فهي allowed لـ common.UA ولأي وكيل وصفي. robots يعلن Crawl-Delay: 10 ثوانٍ. common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-Delay/Retry-After برمجيًا؛ الطلبات الحالية قليلة (مصدرا البروفايل لكل دورة inspect، وverify_site_profile --live يجلب المصدرين، وprobe_authorities يجلب /ar/ مرة) لكن لا يوجد التزام آلي بفاصل 10 ثوانٍ. TLS يتحقق بنجاح دون -k (tls_insecure=false في فحوص 2026-12-22 والتدقيق الحي).",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.cnhi.gov.sa/ar/Pages/privacy.aspx",
+        "https://www.cnhi.gov.sa/en/Pages/privacy.aspx"
+      ],
+      "terms_findings": "طبقة common.py تجلب الصفحات بـ GET عام مع ترويسات متصفح وUA مزيف، بلا CAPTCHA/تسجيل دخول/paywall/تجاوز WAF. الشروط الرسمية (سياسة الخصوصية فقط) لا تحظر الحصد الآلي صراحةً لكنها تقصر الموقع على الاستخدام الشخصي وتذكر «جميع الحقوق محفوظة © 2026». لا يستخدم أي سكربت SharePoint _api (الذي يعيد الصفحة الرئيسية HTML بدل JSON) ولا _next/data ولا Strapi ولا search proxy ولا RSS؛ coverage_audit.py يقرأ الحالة المحفوظة/اللقطات المحلية ولا يجلب nhic مباشرة.",
+      "issues": [
+        "common.UA مزيف (Mozilla/5.0 Windows Chrome/122.0) مع BROWSER_HEADERS متصفحية ولا يذكر t3meem أو جهة اتصال؛ البروفايل لا يضيف UA وصفيًا",
+        "common.fetch_page لا يقرأ robots.txt ولا يلتزم بـ Crawl-Delay: 10 ثوانٍ المعلن في robots.txt؛ inspect_websites.py يشغل 12 خيطًا على مستوى الجهات بطلبات متسلسلة لكل جهة وبلا فاصل زمني",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة رغم أن www.cnhi.gov.sa يتحقق بنجاح دون -k",
+        "لا يوجد توقف مبكر/احترام Retry-After عند 429/403 ولا تقييد معدل لكل مضيف؛ الوتيرة منخفضة حاليًا (مصدران فقط لكل دورة، كاش 900s، retries=1، timeout 20–35s) ولا تُنزّل PDFs أثناء الفحص",
+        "_data/inspection_state.json يحفظ صفحات /ar/Pages/default.aspx وE1.aspx وE2.aspx (فحص 2026-12-22) بينما البروفايل الحالي يحدد صفحتي الأنظمة والأخبار فقط؛ الالتزام الحالي يعتمد على صلاحية robots وليس فحصًا برمجيًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json / coverage_audit.py (bawadir.io؛ nhic ضمن التغطية واللقطة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/nhic?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/nhic-3830636c515d"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain 4,099 بايت: User-agent: * مع Allow: / و Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتكررها مجموعات بوتات محددة)؛ لا Crawl-delay. المسارات /en/regulators و/en/regulators/nhic?from=...&to=...&sort=newest لا تطابق أي Disallow فهي allowed وفق RFC 9309، لكن شروط bawadir.io تحظر الحصد الآلي. الصفحة الحية /en/regulators/nhic أعادت HTTP 200 HTML 25,556 بايت مع data-pages=\"1\" وروابط nhic-3830636c515d وnhic-862d529c4382.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار. bawadir_probe.py (المجمّع المشترك) يجلب bawadir.io آليًا ضمن 78 جهة منها nhic، و_data/bawadir_window.json يضم عنصر nhic واحدًا (nhic-3830636c515d) وdocs/COVERAGE.md يعرضه مستبعدًا.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا رغم أن البند 8(b) من شروط bawadir.io يمنع «scrape, crawl, or use any robot or automated means to access the Service» و8(a) يمنع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي و8(c) يمنع استخدام المحتوى لتدريب النماذج",
+        "nhic يظهر فعلًا في تغطية بوادر: عنصر واحد في _data/bawadir_window.json (regulator=nhic، nhic-3830636c515d، مستبعد في docs/COVERAGE.md)، والصفحة الحية /en/regulators/nhic تعرض عنصرين (nhic-3830636c515d وnhic-862d529c4382) مع data-pages=\"1\"",
+        "هذه المخالفة مشتركة ولا تحدد حكم nhic لأن له بروفايل/موقعًا رسميًا مباشرًا (id ليس arbiter/bawadir/rufof)، وتُترك للتدقيق المخصص لمجمّع bawadir"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المضيف/المصادر الحية: المضيف الرسمي الوحيد هو www.cnhi.gov.sa (لا cnhi.gov.sa في أي بروفايل/سكربت). _data/fetch_profiles/nhic.json يستخدم strategy=html-section وheaders=[] ويحدد fetch_urls: https://www.cnhi.gov.sa/ar/Pages/Policies-And-Regulations.aspx (HTTP 200 HTML 178,351 بايت، بطاقتا regulation مع PDF) وhttps://www.cnhi.gov.sa/ar/mediacenter/news/Pages/default.aspx (HTTP 200 HTML 186,725 بايت، 14 خبرًا/إعلانًا). الإدراج https://www.cnhi.gov.sa/ar/ يحوّل 302 إلى /ar/Pages/default.aspx (HTTP 200 HTML 418,521 بايت).",
+    "روابط discovered.circular_urls (مكتشفة فقط، لا يجلبها inspect_websites.py ولا verify_site_profile.py): ملفات PDF الثلاثة https://www.cnhi.gov.sa/RegulationsLegislation/RegulationsLegislation-File1.pdf (HTTP 200 application/pdf 566,427 بايت)، RegulationsLegislation-File2.pdf (HTTP 200 401,783 بايت)، https://www.cnhi.gov.sa/Documents/ummalqura_pdf-20260319-1.pdf (HTTP 200 369,431 بايت)، وصفحات التفاصيل News8/News12/News14.aspx (HTTP 200 HTML ~166–170KB). لا توجد خلاصات RSS/Atom في _data/feeds.json ولا في الصفحات.",
+    "endpoints مفحوصة وغير مستخدمة: SharePoint REST /ar/_api/web/lists يعيد HTTP 200 لكنه يحوّل إلى /ar/Pages/default.aspx HTML وليس JSON؛ RssGenerator غير صالح (يعيد الرئيسية)؛ sitemap.xml (HTTP 200 text/xml 357 بايت) فهرس إلى sitemap0.xml وsitemap_mobile0.xml وكلاهما يحوّل إلى الرئيسية فلا sitemap فعّال؛ CNHI.ashx?listname=Menu/SubMenu يعيد HTTP 200 application/json (2,058/3,216 بايت) لكنه تحت /_layouts/ المحظور في robots ولا يستدعيه أي سكربت؛ لا _next/data ولا Strapi ولا search proxy ولا PDF fetcher آلي.",
+    "robots.txt: https://www.cnhi.gov.sa/robots.txt يعيد HTTP 200 text/plain 154 بايت مع User-agent: * وDisallow: /_layouts/ و/_vti_bin/ و/_catalogs/ وCrawl-Delay: 10 وSitemap: https://www.cnhi.gov.sa:443/sitemap.xml. وفق RFC 9309 longest-match كل مسارات البروفايل/الفحص (/ar/، /ar/Pages/default.aspx، /ar/Pages/Policies-And-Regulations.aspx، /ar/mediacenter/news/Pages/default.aspx، NewsN.aspx، /RegulationsLegislation/*.pdf، /Documents/*.pdf، /sitemap.xml) مسموحة؛ المسار الموثق للاستكشاف /_layouts/15/External/CNHI.ashx محظور (غير مستدعى في السكربتات). Crawl-delay=10s معلن ولا يطبقه common.fetch_page برمجيًا.",
+    "الشروط: لا توجد صفحة شروط استخدام/أحكام (Terms.aspx/TermsAndConditions.aspx/UsagePolicy.aspx/Disclaimer.aspx/Copyright.aspx/TermsOfUse.aspx كلها 404؛ /en/Pages/terms.aspx يعيد الصفحة الرئيسية). صفحة سياسة الخصوصية الرسمية /ar/Pages/privacy.aspx و/en/Pages/privacy.aspx (HTTP 200) لا تحظر scraping/crawling/bots/data mining صراحةً، لكن البند «خامساً: إخلاء المسؤولية» يقول «يقدم المركز موقعه وخدماته للاستخدام الشخصي» و«الوصول إلى هذه الخدمات واستخدامها الموافقة غير المشروطة على سياسة الخصوصية»، والتذييل «جميع الحقوق محفوظة - مركز التأمين الصحي الوطني © 2026».",
+    "صفحة البيانات المفتوحة https://www.cnhi.gov.sa/ar/Pages/OpenData.aspx (HTTP 200) تنص أن البيانات المفتوحة «يمكن لأي شخص استخدامها بحرية دون قيود تقنية أو مالية أو قانونية... يمكن إعادة استخدامها وإعادة توزيعها وفقاً لمتطلبات رخصة البيانات المفتوحة» لكنها تشير إلى مجموعات منصة البيانات الوطنية المفتوحة ولا تمنح ترخيصًا مفتوحًا لصفحات/PDF الموقع؛ صفحة حرية المعلومات https://www.cnhi.gov.sa/ar/Pages/FOIA.aspx تنظم طلبات الوصول للمعلومات ولا تمنع الحشد الآلي.",
+    "سلوك السكربتات: inspect_websites.py يستدعي common.fetch_page لمصدري البروفايل فقط (لا PDFs)، monitor.py يشغّل inspect_websites بـ ThreadPoolExecutor(12) على مستوى الجهات مع طلبات متسلسلة لكل جهة، verify_site_profile.py --live يجلب fetch_urls، probe_authorities.py يجلب /ar/، وcoverage_audit.py يقرأ الحالة المحفوظة/اللقطة/سجل sweep محليًا بلا جلب nhic. common.UA مزيف Chrome/122 مع BROWSER_HEADERS متصفحية، ولا قراءة برمجية لـ robots/Crawl-delay، وinsecure_fallback=True قد يسقط إلى curl -k رغم أن TLS سليم دون -k. لا CAPTCHA/تسجيل دخول/paywall/تجاوز WAF.",
+    "حقوق النشر/إعادة النشر: لا يوجد حاليًا أي سند أو ملف لـ nhic في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json أو _data/feeds.json أو watch_state.json ولا مجلد assets/ (غير موجود في المستودع)، وsweep_log nhic found=[]؛ فلا إعادة نشر فعلية لمحتوى NHIC. أي إضافة مستقبلية تربط PDF/HTML كاملًا إلى مستودع عام يجب أن تراعي «الاستخدام الشخصي» و«جميع الحقوق محفوظة © 2026» وتفضّل الربط الرسمي والإسناد وعدم التعديل.",
+    "GLOBAL/SHARED — bawadir.io: nhic موجود ضمن 78 جهة في bawadir_probe.py ولقطعة _data/bawadir_window.json عنصر واحد nhic-3830636c515d (مستبعد في docs/COVERAGE.md)، والصفحة الحية /en/regulators/nhic تعرض عنصرين مع data-pages=\"1\". شروط bawadir.io البند 8(b) تحظر scrape/crawl/robot/automated means صراحةً؛ تُسجَّل كمسألة مشتركة GLOBAL/SHARED ولا تحدد حكم nhic لوجود بروفايل رسمي مباشر."
+  ],
+  "required_changes": [
+    "عدم استدعاء /_layouts/15/External/CNHI.ashx آليًا أو الاعتماد عليه في الاستكشاف/التوثيق لأنه يقع تحت «Disallow: /_layouts/» في robots.txt؛ إزالة الإشارة إليه كطريقة اكتشاف والاكتفاء بروابط القائمة/الصفحات الرسمية المعلنة.",
+    "تطبيق قراءة robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-Delay=10 ثوانٍ وRetry-After/التوقف عند 429/403 برمجيًا في common.fetch_page وتعيميمه على inspect_websites.py وverify_site_profile.py قبل أي جلب لـ www.cnhi.gov.sa.",
+    "استبدال common.UA المزيف (Chrome/122) بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) وإزالة ترويسات محاكاة المتصفح غير الضرورية.",
+    "تعطيل/تقييد insecure_fallback (curl -k) لمضيف www.cnhi.gov.sa لأنه يتحقق بنجاح دون -k، وعدم السقوط الصامت إلى -k عالميًا.",
+    "إبقاء أي محتوى NHIC مستقبلي link-only أو مقتبسًا مع إسناد «المركز الوطني للتأمين الصحي» ورابط المصدر الرسمي ودون تعديل؛ عدم إعادة استضافة PDF/HTML كامل علنًا دون إذن كتابي أو توضيح من المركز احترامًا لـ«الاستخدام الشخصي» و«جميع الحقوق محفوظة © 2026»."
+  ],
+  "mitigations": [
+    "الإبقاء على جلب صفحتي الأنظمة والتشريعات والأخبار الرسميتين فقط (ولا PDFs) في الفحص الدوري، مع كاش 900 ثانية وretries=1 وtimeout 20–35 ثانية ووتيرة منخفضة/مهلة 10 ثوانٍ لكل مضيف.",
+    "عدم استدعاء SharePoint REST/_api أو RssGenerator أو CNHI.ashx (المحظور في robots) وعدم إضافة أي endpoint غير معلن.",
+    "تسجيل نتيجة/مصدر أي تحقق TLS في السجل والامتناع عن -k على www.cnhi.gov.sa.",
+    "عند إضافة سندات NHIC مستقبلًا: حفظ العنوان والتاريخ ورابط المصدر الرسمي وإسناد الجهة، وعدم تعديل النص، وتفضيل الاقتباس/الربط الرسمي على إعادة نشر الملفات كاملة إلى أن يتضح الإذن.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io التزامًا بالبند 8(b) من شروطها، وعدم إعادة توزيع محتواها خارج الاستخدام الداخلي؛ يُعالج في تدقيق bawadir ولا يغيّر حكم nhic."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.cnhi.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /_layouts/\nDisallow: /_vti_bin/\nDisallow: /_catalogs/\nCrawl-Delay: 10\n\n\nSitemap: https://www.cnhi.gov.sa:443/sitemap.xml",
+      "note": "HTTP 200 text/plain 154 بايت؛ يمنع /_layouts/ و/_vti_bin/ و/_catalogs/ ويعلن Crawl-Delay 10 ثوانٍ. كل مسارات البروفايل المستخدمة مسموحة؛ CNHI.ashx تحت /_layouts/ محظور وغير مستدعى من السكربتات."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/Pages/privacy.aspx",
+      "quote": "خامساً: إخلاء المسؤولية\nيقدم المركز موقعه وخدماته للاستخدام الشخصي. يعني الوصول إلى هذه الخدمات واستخدامها الموافقة غير المشروطة على سياسة الخصوصية. لا يتحمل المركز المسؤولية عن أي أضرار مباشرة أو غير مباشرة أو عرضية أو تبعية ناتجة عن استخدام الموقع أو منصاته وتطبيقاته أو عدم القدرة على استخدامها.",
+      "note": "HTTP 200 HTML 263,275 بايت؛ سياسة الخصوصية الوحيدة المنشورة (لا صفحة شروط استخدام). لا ترد فيها عبارة scraping/crawling/bots؛ تقيد الموقع بالاستخدام الشخصي."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/en/Pages/privacy.aspx",
+      "quote": "Fifth: Disclaimer\nCNHI provides its website and services for personal use. Accessing and using these services implies unconditional agreement to the Privacy Policy. CNHI is not liable for any direct, indirect, incidental, or consequential damages resulting from the use or inability to use the website or its platforms and applications.",
+      "note": "HTTP 200 HTML 218,434 بايت؛ النسخة الإنجليزية تطابق النص العربي. تذييل الصفحة: «All Rights Reserved - Center For National Insurance © 2026»."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/Pages/OpenData.aspx",
+      "quote": "البيانات المفتوحة هي بيانات يمكن لأي شخص استخدامها بحرية دون قيود تقنية أو مالية أو قانونية. كما يمكن إعادة استخدامها وإعادة توزيعها وفقاً لمتطلبات رخصة البيانات المفتوحة التي تُنشر بموجبها ( رخصة البيانات المفتوحة ).",
+      "note": "HTTP 200 HTML 181,927 بايت؛ يتعلق ببيانات منصة البيانات الوطنية المفتوحة ولا يمنح ترخيصًا مفتوحًا لصفحات/PDF تعاميم الموقع."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/Pages/FOIA.aspx",
+      "quote": "حرية المعلومات ... لكل فرد الحق في الوصول إلى المعلومات العامة (غير المحمية) دون اشتراط إثبات صفة أو مصلحة محددة",
+      "note": "HTTP 200 HTML 178,604 بايت؛ ينظم طلبات الوصول للمعلومات العامة ولا يتضمن منعًا للحصد الآلي."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/Pages/Terms.aspx",
+      "quote": "HTTP 404 text/html 695 bytes",
+      "note": "صفحات Terms.aspx/terms.aspx/TermsAndConditions.aspx/UsagePolicy.aspx/Disclaimer.aspx/Copyright.aspx/TermsOfUse.aspx كلها 404؛ /en/Pages/terms.aspx يحوّل إلى الصفحة الرئيسية /ar/Pages/default.aspx (HTTP 200) وليس شروط استخدام."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/Pages/Policies-And-Regulations.aspx",
+      "quote": "HTTP 200 text/html 178,351 bytes — shared-card--regulation",
+      "note": "أحد مصدري fetch_urls في البروفايل؛ يعرض بطاقتي اللوائح وروابط PDF مباشرة؛ المسار مسموح في robots.txt ولا Crawl-delay مطبق برمجيًا."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/ar/mediacenter/news/Pages/default.aspx",
+      "quote": "HTTP 200 text/html 186,725 bytes",
+      "note": "ثاني مصدري fetch_urls؛ صفحة الأخبار/الإعلانات الرسمية (14 عنصرًا)؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/RegulationsLegislation/RegulationsLegislation-File1.pdf",
+      "quote": "%PDF-1.7 — HTTP 200 application/pdf 566,427 bytes",
+      "note": "مدرج في discovered.circular_urls فقط ولا يجلبها أي سكربت؛ إلى جانب File2.pdf (401,783 بايت) و/Documents/ummalqura_pdf-20260319-1.pdf (369,431 بايت)، كلها مسموحة في robots ولا يوجد لها أثر في الأرشيف/إعادة النشر حاليًا."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/_layouts/15/External/CNHI.ashx?listname=Menu&viewname=Public",
+      "quote": "HTTP 200 application/json 2,058 bytes — [{\"LinkTitle\":\"Home\",\"TitleAR\":\"الرئيسية\",\"URL\":\"/Pages/default.aspx\",...}]",
+      "note": "موثق في notes البروفايل/docs كواجهة اكتشاف للقائمة، لكنه يقع تحت Disallow: /_layouts/ ولا يستدعيه أي سكربت؛ يجب عدم استخدامه آليًا."
+    },
+    {
+      "url": "https://www.cnhi.gov.sa/sitemap.xml",
+      "quote": "<sitemapindex ...><sitemap><loc>https://www.cnhi.gov.sa:443/sitemap0.xml</loc></sitemap><sitemap><loc>https://www.cnhi.gov.sa:443/sitemap_mobile0.xml</loc></sitemap></sitemapindex>",
+      "note": "HTTP 200 text/xml 357 بايت؛ sitemap0.xml وsitemap_mobile0.xml يحوّلان إلى الصفحة الرئيسية /ar/Pages/default.aspx فلا sitemap فعّال ولا يعتمد عليه البروفايل."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 بايت؛ مسار /en/regulators/nhic مسموح في robots وبلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت؛ يمنع الحصد الآلي صراحةً. nhic يظهر في _data/bawadir_window.json (عنصر nhic-3830636c515d) وفي الصفحة الحية /en/regulators/nhic (عنصران، data-pages=\"1\") — مسألة GLOBAL/SHARED لا تحدد حكم nhic."
+    }
+  ]
+}
