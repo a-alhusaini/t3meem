@@ -31,7 +31,14 @@
 - لا يوجد قسم تعاميم/لوائح مستقل: `/ar/circulars` و`/ar/announcements` و`/ar/ministry/circulars` و`/ar/updates-and-media/announcements` كلها 404؛ وصفحات `lawhat` و`rules-list` و`decisionwork` مقالات/محتوى ثابت وليست قوائم.
 - مكتبة الوثائق الموحدة (`/ar/reference-and-support/unified-document-library/documentcenter`) تصف نظام «عين الوثائق» الذي يبحث في أنواع (نظام – لائحة – تعميم – قرار – تعليمات)، لكن رابطها الخارجي `https://ienarch.t4edu.com/` لا يُحل عبر DNS حاليًا (غير متاح).
 - لا توجد خلاصات أو API: `/rss.xml` و`/feed` و`/atom.xml` و`/ar/rss` و`/ar/updates-and-media/updates/rss` و`/ar/updates-and-media/updates/feed` و`/ar/updates-and-media/rss` و`/sitemap_index.xml` و`/api` و`/api/news` و`/api/updates` كلها 404، و`?format=rss` يعيد HTML نفسه.
-- TLS عادي يعمل دون `-k`، ولا توجد ترويسات إلزامية؛ نستخدم `User-Agent: Mozilla/5.0` فقط.
+- TLS عادي يعمل دون `-k` (TLS صارم دائمًا؛ لا `insecure_fallback` ولا `curl -k` لهذا المضيف — التفعيل يتطلب `T3MEEM_ALLOW_INSECURE_TLS=1`استثناءً موثقًا ولن يُستخدم مع moe.gov.sa). لا توجد ترويسات إلزامية؛ الطلب يمر عبر `common.fetch_page` بالوكيل الوصفي `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` فقط، ولا يجوز إرسال `Mozilla/5.0` أو أي انتحال متصفح.
+
+## الامتثال والأرشيف (لا يتغير إلا بدليل جديد)
+- يُجلب `robots.txt` ويُقيَّم برمجيًا وفق RFC 9309 longest-match قبل كل طلب عبر `common.fetch_page` مع كاش وسياسة حالية `User-agent: * / Allow: /` (كل المسارات المستخدمة مسموحة) واحترام Crawl-delay إن أُضيف مستقبلًا؛ إن تعذر قراءة robots يُعامل كمنع حتى التحقق.
+- الوتيرة منخفضة ولا تُوسَّع: ثلاثة مصادر معلنة في البروفايل فقط + حد أقصى صفحتين مكتشفتين لكل دورة، كاش 900 ثانية، `retries=1`، timeout 20-35 ثانية، تأخير مهذب وحد معدل عند أي اجتياز لـ `?page=` (225 صفحة) أو `sitemap.xml` أو صفحات العناصر. لا نقاط API داخلية ولا بحث غير معلن ولا تجاوز WAF/TLS/CAPTCHA.
+- الأرشيف رابط-فقط: لا إعادة استضافة لنصوص الأخبار/الإعلانات/التعاميم أو ملفات PDF/HTML/صور كاملة (لا لقطات منشورة)؛ كل سجل/بطاقة مستقبلية = بيانات وصفية + رابط المصدر الرسمي canonical لصفحة العنصر (لا القائمة العامة) + إسناد «وزارة التعليم» مع إشعار الحقوق، وأي لقطة داخلية للتوثيق تبقى غير منشورة أو بمقتطف مشروع مع إشعار الحقوق. حقول pdf/html/img تبقى null ولا تُضاف دون إذن كتابي.
+- تطبيع الروابط: كل روابط `sitemap.xml` من `portal-new.moe.gov.sa` تُعاد كتابتها إلى `https://moe.gov.sa` مع ترميز المسارات العربية (URL-encode)، وتُوجَّه حقول `source` في أي سند إلى صفحة العنصر الرسمية.
+- مراجعة دورية (وتُسجَّل النتيجة في `_data/sweep_log.json`) لـ robots.txt وصفحات `/ar/terms-and-conditions` و`/ar/privacy-policy` و`/ar/services/data-and-statistics-center/opendata` قبل أي توسيع.
 
 ## القيود
 - لا يوجد في `moe.gov.sa` قسم مهيكل للتعاميم بأرقامها ونطاقها (جامعات/تعليم عام)؛ القائمة الرسمية أخبار وإعلانات مختلطة بأخبار الصحافة، والتعاميم القديمة قليلة ومتناثرة وظهورها في البحث مرتبط بوجود كلمة «تعميم» في العنوان (قد يفوت البحث تعاميم بلا هذه الكلمة).
