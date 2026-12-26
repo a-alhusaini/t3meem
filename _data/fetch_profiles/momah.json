@@ -1,0 +1,35 @@
+{
+  "id": "momah",
+  "authority": "وزارة البلديات والإسكان",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (Drupal) لا يوفر صفحة تعاميم مستقلة ولا RSS/Atom ولا JSON API فعّالًا. أفضل طريقة رسمية هي حصد قسم «الأنظمة واللوائح» /ar/regulations (21 صفحة عبر pageNumber=1..21، 10 عناصر لكل صفحة) لأن كل صف يحتوي عنوان التصنيف ورابط PDF مباشر تحت /sites/default/files/YYYY-MM/ ويشمل الاشتراطات والأدلة واللوائح والأنظمة وقرارات مجلس الوزراء، مع متابعة قسم «الإعلانات» /ar/announcements (3 صفحات عبر pageNumber=1..3) لروابط الإعلانات وتواريخها. لا حاجة لترويسات خاصة؛ الصفحات تعمل بـ HTTP 200 مع وكيل المتصفح الافتراضي.",
+  "listing": "https://momah.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://momah.gov.sa/ar/regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "الأنظمة واللوائح: جدول رسمي من 206 عنصرًا على 21 صفحة (pageNumber=1 هي الأولى ثم 2..21؛ الصفحة الأخيرة 6 صفوف). كل صف يحمل العنوان والنوع (الاشتراطات/الأدلة/اللوائح/الأنظمة/قواعد/أخرى) ورابط PDF مباشر. تشمل الصفحات أمثلة قرارات وزارة ومجلس وزراء (صفحات 15 و17 و21)."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/announcements",
+      "kind": "listing",
+      "headers": [],
+      "note": "الإعلانات: 33 إعلانًا على 3 صفحات (pageNumber=1..3 بواقع 12/12/9 بطاقات). كل بطاقة تحمل عنوانًا وتاريخًا بصيغة يوم, DD/MM/YYYY - HH:MM ورابط تفصيل /ar/announcements/<slug>. معظمها مناقصات/تأهيل مسبق وقديمة (2021-2024) لكنها القسم الرسمي للإعلانات."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://momah.gov.sa/sites/default/files/2026-08/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20v3%2009.01.25.pdf",
+      "https://momah.gov.sa/sites/default/files/2025-04/alashtratat%20albldyt%20llmkhtbrat%20ghyr%20tbyt%20alghdhayytV10%20%282%29.pdf",
+      "https://momah.gov.sa/sites/default/files/2022-02/%D9%82%D8%B1%D8%A7%D8%B1%20%D9%85%D8%AC%D9%84%D8%B3%20%D8%A7%D9%84%D9%88%D8%B2%D8%B1%D8%A7%D8%A1%20%D8%B1%D9%82%D9%85%20%28%20131%20%29%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A5%D9%86%D8%B4%D8%A7%D8%A1%20%D8%A7%D9%84%D8%B4%D8%A8%D9%83%D8%A9%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9%20%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A5%D9%8A%D8%AC%D8%A7%D8%B1.pdf",
+      "https://momah.gov.sa/sites/default/files/2022-04/qrar-mjls-alwzra-rqm-550-alqady-balmwafqt-ly-jdwl-tsnyf-mkhalfat-astkhdam-almwaqf-fy-almwaq-altjaryt-walamakn-alamt_0.pdf",
+      "https://momah.gov.sa/ar/announcements/antaj-alkhrayt-alqaryt-llntaq",
+      "https://momah.gov.sa/ar/announcements/frs-astthmaryt-lsyf-albaht-2021m"
+    ],
+    "feeds": [],
+    "notes": "الصفحة الرئيسية تعيد 301 إلى /ar ثم 200 (~147KB). /ar/regulations تعيد 200 (~150KB) وبها 10 روابط PDF مباشرة في الصفحة الأولى و21 صفحة (pageNumber=1..21) بمجموع 206 صفوف؛ الأنواع: الاشتراطات 94، الأدلة 44، اللوائح 23، أخرى 22، الأنظمة 11، قواعد 9، النظافة 1. من أمثلة القرارات: «قرار مجلس الوزراء رقم (131) بشأن إنشاء الشبكة الإلكترونية لخدمات إيجار» (صفحة 17) و«قرار مجلس الوزراء رقم 550 ... جدول تصنيف مخالفات استخدام المواقف» (صفحة 21). /ar/announcements تعيد 200 (~151KB) و33 بطاقة على 3 صفحات بأمثلة: «إنتاج الخرائط العقارية للنطاق العمراني» (2024-02-08) و«فرص استثمارية لصيف الباحة 2021م» (2021-06-16). لا توجد صفحة تعاميم مستقلة: /ar/circulars و/ar/decisions و/ar/laws تعيد 404. لا توجد خلاصات: /rss.xml و/ar/rss.xml (404) و/ar/regulations.rss و/ar/announcements.rss و/feed (404). لا JSON API: /jsonapi و/jsonapi/node/* و/ar/views/ajax و?_format=json تُرجع صفحة HTML أو صفحة WAF «Request Rejected» (246 بايت)؛ لا يعتمد الحصد عليها. sitemap.xml يعمل (200 application/xml، 2424 عنوانًا) لكنه لا يحتوي أي مسار /regulations أو /announcements (يغطي الأخبار/العقد/الخدمات فقط) فلا يفيد كفهرس للقسمين. البحث /ar/content-search?combine=تعميم لا يعيد تعاميم بهذا الاسم لأن التصنيف الرسمي في الموقع هو «الاشتراطات/اللوائح/الأنظمة/قرارات»."
+  },
+  "limits": "لا يوجد قسم تعاميم مخصص ولا RSS/Atom/JSON API فعّال؛ يجب حصد HTML وتصفية العناصر وفق ملاحظات الجهة (تعاميم الأمانات/البلديات وقرارات الوزارة) لأن القسم يخلط الأدلة والاشتراطات والقواعد مع القرارات. الترقيم يستخدم pageNumber لا page (?page=1 يُتجاهل ويعيد الصفحة نفسها): /ar/regulations?pageNumber=2..21 و/ar/announcements?pageNumber=2..3. روابط PDF تحت /sites/default/files/YYYY-MM/ ومسارات عربية بنسبة ترميز (وأحيانًا مسافات أو %20) تحتاج فك ترميز عند المقارنة. جدار F5 WAF يرفض المعاملات المشبوهة مثل _format=json وAccept: application/json بصفحة 246 بايت «Request Rejected»، لكن صفحات HTML العادية تعمل بدون ترويسات خاصة. بعض الإعلانات مناقصات/تأهيل مسبق وليست تعاميمًا، وأحدث الإعلانات قديمة نسبيًا؛ اعتمد /ar/regulations للقرارات واللوائح والاشتراطات و/ar/announcements للإعلانات فقط. لا توجد تواريخ ظاهرة في جدول الأنظمة واللوائح (المعلومات: العنوان، النوع، رابط PDF)؛ تاريخ الملف يُستنتج من مسار YYYY-MM عند الحاجة. فشل TLS غير متوقع حاليًا، وأداة الجلب تدعم الرجوع إلى --insecure عند غياب سلسلة الشهادات."
+}
