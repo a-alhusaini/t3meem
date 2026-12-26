@@ -1,0 +1,269 @@
+{
+  "id": "uqn",
+  "authority": "جريدة أم القرى (الجريدة الرسمية)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت مصادر جريدة أم القرى المستخدمة في البروفايل والسكربتات. robots.txt على www.uqn.gov.sa (وportal يعيد 301 إليه) يعيد 200 ويحظر صراحةً /pdf-download/ و/cdn/*url=uploads/pdf/*.pdf ضمن مجموعة User-agent: *، ومع ذلك يحمّل البروفايل وuqn_issue.py وinspect_websites.py/verify_site_profile.py الرابط /pdf-download/163 مباشرةً (HTTP 200 application/pdf 5,614,982 bytes). كما أن الشروط والأحكام (https://www.uqn.gov.sa/terms-and-conditions) تمنع صراحةً «استخدام عملية آلية لمعالجة، مراقبة، نسخ، استخراج أي صفحات... دون الحصول على الموافقة الخطية المسبقة» وتمنع النسخ/التحميل/إعادة النشر/العرض العام إلا للاستخدامات الشخصية غير التجارية، وسياسة الخصوصية تحظر النسخ/النشر دون إذن خطي. البروفايل يستخدم UA متصفح مزيفًا وcommon.py يسقط إلى TLS غير متحقق (-k). كما يستخدم bawadir_probe.py مجمّع bawadir.io (الذي يمنع الحصد الآلي في البند 8(b)) وفيه 116 عنصرًا مصدرها uqn. لذلك الحكم noncompliant مع تغييرات إلزامية.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/uqn.json — البروفايل الرسمي (RSS + صفحة العدد + PDF + قرارات)",
+      "strategy": "alternate-listing",
+      "urls": [
+        "https://www.uqn.gov.sa/rssFeed/pdf",
+        "https://www.uqn.gov.sa/digital?date=2026-12-25",
+        "https://www.uqn.gov.sa/pdf-download/163",
+        "https://www.uqn.gov.sa/rssFeed/21",
+        "https://www.uqn.gov.sa/decisions",
+        "https://www.uqn.gov.sa/cdn/?url=uploads/pdf/2026/12/25/ummalqura_pdf-20261225-1.pdf&ts=122312",
+        "https://www.uqn.gov.sa/decisions-and-regulations/4002647",
+        "https://www.uqn.gov.sa/decisions-and-regulations/4002504",
+        "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002698"
+      ],
+      "robots": "partial",
+      "robots_evidence": "curl -L لـ https://www.uqn.gov.sa/robots.txt أعاد HTTP 200 text/plain 556 bytes (portal.uqn.gov.sa/robots.txt يعيد 301 إلى www ثم نفس المحتوى). مجموعة User-agent: * فيها: Disallow: /*page= ، Disallow: /*redirect= ، Disallow: /ajax/ ، Disallow: /pdf-download/ ، Disallow: /cdn/*url=uploads/pdf/*.pdf ، Disallow: /cdn/*url=uploads%2Fpdf%2F*.pdf. وفق RFC 9309 longest-match: /rssFeed/pdf و/rssFeed/21 و/digital?date=... و/decisions و/decisions-and-regulations/... مسموحة (لا قاعدة Disallow مطابقة)، بينما /pdf-download/163 محظور بقاعدة /pdf-download/، ورابط /cdn/?url=uploads/pdf/... محظور بقاعدة /cdn/*url=uploads/pdf/*.pdf. لا Crawl-delay في مجموعة * (Crawl-delay: 25 موجود فقط لمجموعة Twitterbot).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions",
+        "https://www.uqn.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "الشروط والأحكام (HTTP 200، 794,376 bytes) تنص في «الاستخدام الغير المشروع» على منع «استخدام عملية آلية لمعالجة، مراقبة، نسخ، استخراج أي صفحات موجودة على موقع جريدة أم القرى أو أي معلومات أو محتوى أو بيانات يحتويها... دون الحصول على الموافقة الخطية المسبقة من قبلنا»، و«استخدام عملية آلية لتجميع أو دمج المعلومات...»، و«إقامة عرض عام، لأي جزء من محتوى موقع جريدة أم القرى دون الموافقة الخطية المسبقة من قبلنا». وفي «الاستخدام المشروع»: «تلتزم بعدم نسخ، تحميل، إعادة إنتاج، إعادة نشر، تأطير، بث، أو إرسال بأي شكل من الأشكال أي من المواد التي يوفرها موقع جريدة أم القرى باستثناء استخداماتك الشخصية غير التجارية فقط». سياسة الخصوصية تؤكد أن حقوق الطبع والنشر للمواد أصول للجريدة و«يمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله... دون إذن خطي مسبق من جريدة أم القرى» مع وجوب الإشارة للجريدة كمصدر.",
+      "issues": [
+        "البروفايل يستخدم رابط /pdf-download/163 وهو محظور صراحةً في robots.txt (Disallow: /pdf-download/) لمجموعة *",
+        "البروفايل يتضمن رابط CDN للـ PDF (/cdn/?url=uploads/pdf/...pdf) وهو محظور أيضاً في robots.txt",
+        "البروفايل يستخدم ترويسة «User-Agent: Mozilla/5.0» وهي متصفح مزيف غير وصفي بدل معرّف t3meem",
+        "الشروط تمنع صراحةً أي عملية آلية لمعالجة/مراقبة/نسخ/استخراج الصفحات أو البيانات دون موافقة خطية مسبقة",
+        "الشروط تقيّد النسخ/التحميل/إعادة النشر/العرض العام للاستخدام الشخصي غير التجاري فقط، والمشروع ينشر أعداداً/لقطات"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/uqn_issue.py — تنزيل عدد الجمعة وتصييره",
+      "strategy": "alternate-listing",
+      "urls": [
+        "https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD",
+        "https://www.uqn.gov.sa/pdf-download/<id>"
+      ],
+      "robots": "partial",
+      "robots_evidence": "portal.uqn.gov.sa/robots.txt يعيد 301 إلى https://www.uqn.gov.sa/robots.txt (HTTP 200). مسار /digital?date=... يقع تحت User-agent: * ولا يطابقه أي Disallow (مطابق لقواعد /*page= و/*redirect= و/ajax/) فهو مسموح. أما /pdf-download/<id> فيطابقه Disallow: /pdf-download/ (أطول قاعدة مطابقة) فهو محظور لـ UA السكربت (Chrome 122 الكامل، ينتمي لمجموعة *). الطلب الحي لـ https://www.uqn.gov.sa/pdf-download/163 أعاد HTTP 200 application/pdf بحجم 5,614,982 bytes وبدأ بـ %PDF-1.6. لا Crawl-delay لمجموعة *.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions",
+        "https://www.uqn.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "السكربت ينفّذ حرفياً «عملية آلية... نسخ، استخراج» لصفحة العدد وملف PDF كامل ويحفظه محلياً في assets/pdf/uqn-issue-DATE.pdf، بينما الشروط تمنع العملية الآلية دون موافقة خطية مسبقة، وتسمح بالتحميل/النسخ للاستخدام الشخصي غير التجاري فقط؛ كما أن «إقامة عرض عام، لأي جزء من محتوى موقع جريدة أم القرى دون الموافقة الخطية المسبقة» ممنوعة. لا يفحص السكربت robots.txt ولا يطبّق أي فاصل زمني.",
+      "issues": [
+        "ينزّل من /pdf-download/<id> المحظور في robots.txt ثم يحفظ نسخة كاملة محلياً في assets/pdf/uqn-issue-DATE.pdf",
+        "يستخدم User-Agent متصفح Chrome مزيفاً وغير وصفي",
+        "لا يفحص robots.txt ولا يطبّق Crawl-delay/تأخيراً بين الطلبات",
+        "حفظ الـ PDF الكامل وإعادة استضافته قد يخالف شرط منع النسخ/التحميل/النشر إلا للاستخدام الشخصي غير التجاري"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.uqn.gov.sa/rssFeed/pdf",
+        "https://www.uqn.gov.sa/rssFeed/21",
+        "https://www.uqn.gov.sa/digital?date=2026-12-25",
+        "https://www.uqn.gov.sa/pdf-download/163",
+        "https://www.uqn.gov.sa/decisions",
+        "https://portal.uqn.gov.sa/"
+      ],
+      "robots": "partial",
+      "robots_evidence": "common.fetch_page يطلب المصادر نيابةً عن البروفايل/الفحص. المسارات المسموحة وفق robots.txt (مجموعة *): /rssFeed/pdf، /rssFeed/21، /digital?date=...، /decisions، و/ (portal يعيد 301 إلى www). المسار المطلوب /pdf-download/163 يطابقه Disallow: /pdf-download/ فهو محظور. الـ UA المستخدم هو common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (متداخل مع *). لا Crawl-delay لمجموعة *؛ القيمة 25 خاصة بـ Twitterbot فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "الطبقة لا تقرأ robots.txt ولا تتحقق من Crawl-delay، وتستخدم UA متصفحاً مزيفاً، وتعتمد insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ TLS (لم يُرصد tls_insecure=true لحالة uqn الأخيرة لكن السلوك قائم). الشروط تمنع أي عملية آلية دون موافقة خطية مسبقة؛ لذا حتى الطلبات المسموحة robots.txt تحتاج إذناً تعاقدياً.",
+      "issues": [
+        "لا يوجد فحص برمجي لـ robots.txt ولا التزام بـ Crawl-delay",
+        "User-Agent متصفح مزيف غير وصفي (Chrome 122) بلا هوية t3meem أو جهة اتصال",
+        "insecure_fallback=True يتيح curl -k صامتاً عند فشل TLS",
+        "الكاش TTL=900s وretries=1 يخففان الحمل لكن لا يزيلان مخالفة الشروط التعاقدية"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي للجهة",
+      "strategy": "alternate-listing",
+      "urls": [
+        "https://www.uqn.gov.sa/rssFeed/pdf",
+        "https://www.uqn.gov.sa/digital?date=2026-12-25",
+        "https://www.uqn.gov.sa/pdf-download/163",
+        "https://www.uqn.gov.sa/rssFeed/21",
+        "https://www.uqn.gov.sa/decisions",
+        "https://portal.uqn.gov.sa/"
+      ],
+      "robots": "partial",
+      "robots_evidence": "inspect_websites._profile_sources يقرأ fetch_urls الخمسة في البروفايل ويجلبها جميعاً عبر common.fetch_page، بما فيها https://www.uqn.gov.sa/pdf-download/163 المحظور بـ Disallow: /pdf-download/. portal.uqn.gov.sa/ هو قائمة الجهة (يعيد 301 إلى www.uqn.gov.sa/، مسموح)؛ حالة الفحص المسجلة في _data/inspection_state.json جلبت portal→www و/official-access و/decisions/rules-and-regulations (مسموحة). monitor.py ينادي iw.run(threads=12, follow=2) لكن الطلبات لكل جهة متسلسلة مع كاش 900s.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions",
+        "https://www.uqn.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "الفحص الآلي الدوري (معالجة/مراقبة/استخراج) وفحص الروابط يندرج تحت منع «استخدام عملية آلية لمعالجة، مراقبة، نسخ، استخراج أي صفحات... دون الحصول على الموافقة الخطية المسبقة». كما أن مصدر البروفايل /pdf-download/163 محظور robots.txt. monitor.py يضيف روابط Fridays إلى INBOX دون جلبها بنفسه لكن inspect_websites هو المنفّذ الفعلي.",
+      "issues": [
+        "يجلب جميع مصادر البروفايل بما فيها /pdf-download/163 المحظور robots.txt",
+        "ينفّذ زحفاً/مراقبة آلية دون إذن خطي مسبق وفق الشروط",
+        "12 خيطاً على مستوى جميع الجهات (لكن طلبات uqn متسلسلة) مع follow=2 وقد يكتشف صفحات إضافية"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "alternate-listing",
+      "urls": [
+        "https://www.uqn.gov.sa/rssFeed/pdf",
+        "https://www.uqn.gov.sa/digital?date=2026-12-25",
+        "https://www.uqn.gov.sa/pdf-download/163",
+        "https://www.uqn.gov.sa/rssFeed/21",
+        "https://www.uqn.gov.sa/decisions"
+      ],
+      "robots": "partial",
+      "robots_evidence": "live_proof يجلب أول 6 مصادر من البروفايل force=True عبر common.fetch_page؛ تشمل /pdf-download/163 المحظور بقاعدة Disallow: /pdf-download/ (RC 9309 longest-match لمجموعة *). باقي المسارات /rssFeed/pdf و/digital?date=... و/rssFeed/21 و/decisions مسموحة. robots.txt HTTP 200؛ لا Crawl-delay لمجموعة *.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "الإثبات الحي يكرر جلب الروابط آلياً بما فيها PDF محظور، وهو «استخدام عملية آلية... نسخ، استخراج» دون موافقة خطية مسبقة؛ كما يستخدم UA مزيفاً/سقوط TLS -k من common.py.",
+      "issues": [
+        "يجلب /pdf-download/163 المحظور robots.txt ضمن قائمة البروفايل",
+        "طلبات force=True بلا فحص robots.txt ولا تأخير"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "coverage_audit.py + monitor.py + audit_gaps.py + expand.py — روابط الأم القرى المرجعية (لا تجلب الموقع)",
+      "strategy": "alternate-listing",
+      "urls": [
+        "https://portal.uqn.gov.sa/",
+        "https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "هذه السكربتات تقرأ _data/uqn_issues.json محلياً وتبني روابط https://portal.uqn.gov.sa/digital?date=... للعرض/التنبيه فقط دون تنفيذ طلب HTTP. portal.uqn.gov.sa/robots.txt يعيد 301 إلى www.uqn.gov.sa/robots.txt (HTTP 200) والمسار /digital?date=... مسموح في مجموعة *.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.uqn.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "لا تقوم بجلب آلي؛ تكتفي بتسجيل/عرض روابط المصدر الرسمي وإسناد الجهة. لا إعادة نشر محتوى بذاتها.",
+      "issues": [
+        "لا تجلب الموقع؛ لكنها تعتمد على سجل _data/uqn_issues.json الذي يُملأ عبر uqn_issue.py الذي ينزّل PDF محظوراً"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json — مجمّع bawadir.io (مكوّن مشترك؛ يظهر فيه regulator=uqn)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/uqn?from=YYYY-MM-DD&to=YYYY-MM-DD&sort=newest",
+        "https://bawadir.io/en/instruments/uqn-1c2a4bbacf6c"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 ويسمح بالمسار /en/regulators/... ضمن User-agent: * مع Disallow لـ /api/ و/signin و/browse? و/*?*partial= و/*?*count= وغيرها؛ لا Crawl-delay. الطلب الحي لصفحة /en/terms أعاد 200. لكن الشروط التعاقدية (البند 8) تمنع الزحف الآلي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "البند 8 «Acceptable use» ينص حرفياً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» — منع صريح للحصد الآلي. _data/bawadir_window.json يحتوي 116 عنصراً مصدرها uqn.gov.sa وregulator=uqn،يقرأها coverage_audit.py.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آلياً عبر common.fetch مع ThreadPoolExecutor(8) بما فيه regulator=uqn، وهذا يخالف البند 8(b) من شروط bawadir.io",
+        "البند 8(a) يمنع نسخ/إعادة نشر/توزيع محتوى bawadir خارج الاستخدام الداخلي؛ اللقطة تعرض/normalized summaries وروابط",
+        "uqn ليس مقيّداً بهذا المجمّع فقط (لها سكربت رسمي مباشر)؛ يُسجّل كمكوّن مشترك/عام ولا يُغيّر وحده سبب الحكم لكنه يضيف مخالفة قائمة"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي (www.uqn.gov.sa/robots.txt، وportal يعيد 301 إليه) HTTP 200؛ يسمح بمسارات RSS و/digital?date=... و/decisions و/decisions-and-regulations/...، لكنه يحظر /pdf-download/ و/cdn/*url=uploads/pdf/*.pdf ضمن User-agent: *.",
+    "رابط /pdf-download/163 المستخدم في البروفايل وuqn_issue.py وinspect_websites.py/verify_site_profile.py محظور صراحةً بـ Disallow: /pdf-download/؛ الطلب الحي أعاد HTTP 200 application/pdf 5,614,982 bytes (%PDF-1.6).",
+    "رابط CDN للـ PDF المذكور في discovered محظور أيضاً بقاعدة /cdn/*url=uploads/pdf/*.pdf.",
+    "Crawl-delay: 25 في robots.txt يخص مجموعة User-agent: Twitterbot فقط؛ لا Crawl-delay لمجموعة * التي ينطبق عليها UA المشروع (common.UA وChrome 122 وMozilla/5.0).",
+    "الشروط والأحكام تنص صراحةً على منع «استخدام عملية آلية لمعالجة، مراقبة، نسخ، استخراج أي صفحات... دون الحصول على الموافقة الخطية المسبقة من قبلنا» وعلى منع «استخدام عملية آلية لتجميع أو دمج المعلومات...» و«إقامة عرض عام، لأي جزء من محتوى... دون الموافقة الخطية المسبقة».",
+    "الاستخدام المشروع في الشروط يقيّد النسخ/التحميل/إعادة الإنتاج/إعادة النشر بالاستخدامات الشخصية غير التجارية فقط، وسياسة الخصوصية تمنع النسخ/النشر دون إذن خطي وتشترط الإشارة لجريدة أم القرى كمصدر في الاستخدام النظامي.",
+    "أرشيف المشروع يشير إلى إعادة استضافة كاملة لملفات PDF للأعداد (/assets/pdf/uqn-issue-*.pdf) ولقطات HTML (/assets/html/uqn-*.html) في _data/circulars.json و_data/manual_items.json؛ رغم وجود حقل source الرابط الرسمي، فإن النشر العام الكامل يخالف قيود النسخ/النشر/العرض العام.",
+    "السكربتات لا تحترم robots.txt برمجياً ولا تطبّق Crawl-delay، وتستخدم UA متصفحاً مزيفاً (Chrome 122 وMozilla/5.0)، وcommon.py يوفّر سقوط TLS إلى curl -k؛ لا WAF/CAPTCHA/login/paywall bypass ولا endpoints داخلية مثل SharePoint _api أو _next/data أو Strapi في المسار المستخدم.",
+    "المسارات الرسمية RSS وHTML وsitemap و/decisions لم تُرصد فيها تسريبات/طلبات عالية الحجم: inspect_websites يعمل threads=12 عبر الجهات لكنه متسلسل لكل جهة مع كاش TTL=900s وretries=1 وfollow=2.",
+    "_data/feeds.json لا يحتوي خلاصة uqn (6 خلاصات فقط) ولذلك harvest_feeds.py لا يستخدم uqn؛ مواصفة الـ RSS موجودة في البروفايل فقط.",
+    "GLOBAL/SHARED: bawadir_probe.py يزحف bawadir.io آلياً بما فيه regulator=uqn (116 عنصراً مصدرها uqn.gov.sa في _data/bawadir_window.json)، وشروط bawadir.io البند 8(b) تمنع scrape/crawl/automated means صراحةً — يُعالج أيضاً ضمن تدقيق bawadir.",
+    "لا عناصر uqn في arbiter_items أو مكوّنات rufof/watch_indexes؛ لا ينطبق تدقيق arbiter/rufof على هذه الجهة."
+  ],
+  "required_changes": [
+    "إزالة /pdf-download/<id> (و/cdn/?url=uploads/pdf/...) من البروفايل وجميع مسارات الجلب الفعلية (uqn_issue.py، inspect_websites.py، verify_site_profile.py) أو الحصول على موافقة خطية مسبقة من جريدة أم القرى؛ لا يجوز الاستمرار في جلب مسار محظور بـ robots.txt.",
+    "إيقاف أي عملية آلية لمعالجة/مراقبة/نسخ/استخراج صفحات أو بيانات uqn.gov.sa (RSS، /digital، /decisions، فحص HTML) حتى الحصول على موافقة خطية مسبقة من الجريدة وفق «الاستخدام الغير المشروع»، أو إزالة هذا المصدر من الحصة الآلية والاعتماد على مصدر مسموح/اتفاق موقّع.",
+    "إيقاف إعادة الاستضافة العامة الكاملة لملفات PDF/لقطات HTML الخاصة بأعداد أم القرى في assets/pdf/uqn-issue-*.pdf وassets/html/uqn-*.html (المشار إليها في circulars/manual_items) ما لم يوجد إذن خطي؛ في حال الاستمرار بالاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع إسناد «جريدة أم القرى» وعدم الاستخدام التجاري.",
+    "إيقاف bawadir_probe.py عن الزحف الآلي لـ bawadir.io (أو إزالة regulator=uqn وعدم الاعتماد على _data/bawadir_window.json لـ uqn) التزاماً بالبند 8(b) و8(a) من شروط bawadir.io.",
+    "استبدال UA المزيف (Mozilla/5.0/Chrome 122) بمعرّف وصفي مثل t3meem-archive/1.0 مع جهة اتصال، وإضافة فحص robots.txt والتزام Crawl-delay/تأخير مهذب في common.fetch_page قبل أي طلب مستقبلي."
+  ],
+  "mitigations": [
+    "توثيق أن Crawl-delay: 25 خاص بـ Twitterbot فقط (لا ينطبق على UA المشروع) وعدم افتراض عقوبة تأخير غير موجودة لمجموعة *.",
+    "تعطيل السقوط الصامت إلى curl -k (insecure_fallback) لموقع uqn، وتثبيت سلسلة الشهادات بدل تعطيل التحقق.",
+    "الإبقاء على الكاش TTL=900s وretries=1 وطلب متسلسل لكل جهة لتقليل الحمل عند أي إذن مستقبلي، مع حد أقصى لعدد الصفحات.",
+    "الإبقاء على رابط المصدر الرسمي وإسناد الجهة في كل سند وعدم الإيحاء برعاية رسمية أو تعديل المحتوى؛ الامتناع عن أي استخدام تجاري.",
+    "في حال الحصول على إذن خطي من جريدة أم القرى، تسجيل نص الإذن وتاريخه في ملف التدقيق وتحديث هذا البروفايل والحكم."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.uqn.gov.sa/robots.txt",
+      "quote": "User-agent: Twitterbot\nCrawl-delay: 25\n\nUser-agent: *\nDisallow: /*page=\nDisallow: /*redirect=\nDisallow: /ajax/\n# Gazette issue PDFs - temporarily excluded from search (Dec 2026) \nDisallow: /pdf-download/ \nDisallow: /cdn/*url=uploads/pdf/*.pdf \nDisallow: /cdn/*url=uploads%2Fpdf%2F*.pdf\n\nSitemap: https://www.uqn.gov.sa/sitemap_0.xml",
+      "note": "HTTP 200 text/plain 556 bytes (portal.uqn.gov.sa/robots.txt يعيد 301 إلى هذا الملف). مجموعة * تحظر /pdf-download/ و/cdn...pdf؛ Crawl-delay:25 لمجموعة Twitterbot فقط ولا يوجد Crawl-delay لمجموعة *."
+    },
+    {
+      "url": "https://portal.uqn.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 301 Moved Permanently\nLocation: https://www.uqn.gov.sa/robots.txt",
+      "note": "المضيف portal يعيد توجيه robots.txt إلى www.uqn.gov.sa/robots.txt الذي يعيد 200."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/terms-and-conditions",
+      "quote": "الاستخدام الغير المشروع\nيقر الزائر بعدم استخدام موقع جريدة أم القرى أو الخدمات التابعة له التالية سواء قام بها الزائر / المستخدم شخصياً أو من خلال طرف ثالث.\nاستخدام عملية آلية لمعالجة، مراقبة، نسخ، استخراج أي صفحات موجودة على موقع جريدة أم القرى أو أي معلومات أو محتوى أو بيانات يحتويها أو يتم الوصول إليها عن طريق جريدة أم القرى أو الخدمات التابعة له، دون الحصول على الموافقة الخطية المسبقة من قبلنا.\nاستخدام عملية آلية لتجميع أو دمج المعلومات، أو المحتوى أو البيانات التي يحتويها أو يمكن الوصول إليها عن طريق جريدة أم القرى...\nإقامة عرض عام، لأي جزء من محتوى موقع جريدة أم القرى دون الموافقة الخطية المسبقة من قبلنا.",
+      "note": "HTTP 200 text/html 794,376 bytes؛ منع صريح للوصول/المعالجة/الاستخراج الآلي دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/terms-and-conditions",
+      "quote": "الاستخدام المشروع\n...\nتلتزم بعدم نسخ، تحميل، إعادة إنتاج، إعادة نشر، تأطير، بث، أو إرسال بأي شكل من الأشكال أي من المواد التي يوفرها موقع جريدة أم القرى باستثناء استخداماتك الشخصية غير التجارية فقط.",
+      "note": "HTTP 200؛ استخدام شخصي غير تجاري فقط، ما يمنع الأرشفة/إعادة النشر العامة الكاملة."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/privacy-policy",
+      "quote": "حقوق الملكية\nإن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على جريدة أم القرى هي أصول تعود ملكيتها للجريدة.\nيمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من جريدة أم القرى، لذا في أي من حالات الاستخدام النظامي؛ يجب الإشارة إلى جريدة أم القرى كمصدر لتلك المعلومات.",
+      "note": "HTTP 200 text/html 789,377 bytes؛ حقوق ملكية للجريدة ومنع النسخ/النشر دون إذن خطي مع اشتراط الإسناد."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/pdf-download/163",
+      "quote": "HTTP 200 final=https://www.uqn.gov.sa/pdf-download/163 type=application/pdf size=5614982; first bytes %PDF-1.6",
+      "note": "رابط مستخدم فعلياً في البروفايل/السكربتات ومحظور robots.txt؛ الطلب الحي (Range 0-7) أثبت أنه يعيد PDF كامل الحجم. نفس النتيجة لرابط CDN المحظور /cdn/?url=uploads/pdf/2026/12/25/ummalqura_pdf-20261225-1.pdf&ts=122312."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/rssFeed/pdf",
+      "quote": "HTTP 200 final=https://www.uqn.gov.sa/rssFeed/pdf type=text/xml; charset=UTF-8 size=15673",
+      "note": "خلاصة RSS رسمية مسموحة robots.txt؛ وكذلك https://www.uqn.gov.sa/rssFeed/21 (HTTP 200، 1,178,618 bytes) وhttps://www.uqn.gov.sa/digital?date=2026-12-25 (HTTP 200، 798,172 bytes) وhttps://www.uqn.gov.sa/decisions (HTTP 200، 816,232 bytes) مسموحة robots لكنها خاضعة لمنع العملية الآلية في الشروط."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/",
+      "quote": "HTTP 200 final=https://www.uqn.gov.sa/ type=text/html; charset=UTF-8 size=856846",
+      "note": "portal.uqn.gov.sa/ يعيد 301 إلى https://www.uqn.gov.sa/ (HTTP 200). sitemap_0.xml يعيد 200 text/xml 24,359 bytes؛ /api/widget/52/json يعيد 200 application/json 1,322 bytes (غير مستخدم في السكربتات/البروفايل)."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/terms-and-conditions",
+      "quote": "جميع الحقوق محفوظة لجريدة أم القرى © 2026",
+      "note": "تذييل صفحة الشروط (المصدر المعلن في تذييل الموقع) يؤكد حقوق النشر."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use\nYou agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes؛ GLOBAL/SHARED: bawadir_probe.py يزحف bawadir.io بما فيه regulator=uqn (116 عنصراً في _data/bawadir_window.json). https://bawadir.io/robots.txt HTTP 200 ويسمح بمسار /en/regulators/ لكن الشروط تمنع الحصد الآلي صراحة."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/news/official-statements",
+      "quote": "HTTP 200 final=https://www.uqn.gov.sa/news/official-statements type=text/html; charset=UTF-8 size=815638",
+      "note": "صفحة «بيانات رسمية» المرشحة من الفحص المسبق تعمل (200) ولا تحتوي شروط استخدام إضافية؛ لم تُستخدم في الجلب."
+    },
+    {
+      "url": "https://portal.uqn.gov.sa/digital?date=2026-12-25",
+      "quote": "HTTP 200 final=https://www.uqn.gov.sa/digital?date=2026-12-25 type=text/html; charset=UTF-8 size=798172",
+      "note": "صفحة العدد تعمل وتُستخدم لاكتشاف pdf-download/<id>؛ المسار نفسه مسموح robots.txt."
+    }
+  ]
+}
