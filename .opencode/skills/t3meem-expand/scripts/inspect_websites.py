@@ -69,7 +69,8 @@ DISCOVERY_RULES = [
 EXCLUDE_EXT = ('.pdf', '.jpg', '.jpeg', '.png', '.gif', '.webp', '.doc', '.docx', '.xls', '.xlsx',
                '.zip', '.rar', '.mp4', '.mp3', '.svg')
 EXCLUDE_PATH_RE = re.compile(
-    r'/(login|logout|signin|sign-in|signup|register|search|wp-admin|print|feed)(/|$)', re.I)
+    r'/(login|logout|signin|sign-in|signup|register|search|wp-admin|print|feed'
+    r'|_layouts|_vti_bin|_catalogs)(/|$)', re.I)
 DATE_SCAN = re.compile(
     r'\b\d{4}[-/]\d{1,2}[-/]\d{1,2}\b|\b\d{1,2}[/-]\d{1,2}[/-]\d{4}\b|'
     r'\b\d{1,2}\s+(?:' + '|'.join(map(re.escape, cm.AR_MONTHS)) + r')\s+\d{4}\b'
@@ -333,6 +334,12 @@ def select_discovery_links(extracted: dict[str, Any], base_url: str, limit: int 
             continue
         parsed = up.urlparse(full)
         if parsed.scheme not in ('http', 'https'):
+            continue
+        # Compliance: query-string links are pagination/session URLs that are often
+        # robots-disallowed (e.g. mot.gov.sa Disallow: /ar/news? catches
+        # /ar/news?delta=4). Never use them for discovery; deep links come from
+        # sitemaps and robots-allowed pages instead.
+        if parsed.query:
             continue
         path_low = up.unquote(parsed.path).lower()
         if any(path_low.endswith(ext) for ext in EXCLUDE_EXT):
