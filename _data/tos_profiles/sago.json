@@ -1,0 +1,213 @@
+{
+  "id": "sago",
+  "authority": "الهيئة العامة للأمن الغذائي",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي الجديد gfsa.gov.sa (الهيئة العامة للأمن الغذائي / GFSA، النطاق القديم sago.gov.sa لم يعد يُحلّ DNS) عبر البروفايل _data/fetch_profiles/sago.json وطبقة common.py/Scripts الفحص. robots.txt يعيد HTTP 200 بسياسة User-agent: * وAllow: / وبلا Crawl-delay؛ وبمطابقة RFC 9309 (longest-match) فإن كل المسارات المستخدمة (خلاصة Atom، /regulations، /announcements، /blog/khbr-lhyy-1 وصفحاته /page/2..، /web/content/10882 PDF، /ln، sitemap.xml) مسموحة، ولا يوجد مسار Disallow. لا تمنع سياسة الخصوصية أو سياسة الاستخدام الآمن الحصد الآلي للصفحات العامة صراحةً، لكنهما تحظران «نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة» وتوجبان الإشارة إلى الهيئة كمصدر؛ والأرشيف الحالي لا يحتوي أي سند لـ sago (لا PDF/HTML مُعاد استضافته)، لذا الحكم conditional بسبب: User-Agent متصفح مزيف (Chrome 122)، غياب فحص برمجي لـ robots/Crawl-delay، وسقوط common.fetch_page إلى curl -k (سُجّل tls_insecure=true في inspection_state 2026-12-22) رغم أن TLS يتحقق حاليًا دون -k، مع وجوب الاكتفاء بالروابط والإسناد وعدم إعادة نشر PDF/HTML كاملًا إلا بإذن. كما تُسجّل مخالفة GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io رغم البند 8(b) الذي يمنع الحشد الآلي، وتظهر 16 عنصر GFSA في _data/bawadir_window.json، دون أن تحدد وحدها حكم sago.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sago.json — البروفايل الرسمي (خلاصة Atom + صفحات الأنظمة والإعلانات والأخبار + PDF وإعلان)",
+      "strategy": "atom",
+      "urls": [
+        "https://www.gfsa.gov.sa/",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/feed?limit=50",
+        "https://www.gfsa.gov.sa/regulations",
+        "https://www.gfsa.gov.sa/announcements",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/page/2",
+        "https://www.gfsa.gov.sa/web/content/10882",
+        "https://www.gfsa.gov.sa/ln",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/t-ln-lhyy-l-m-llmn-lgdhyy-n-yq-qwb-l-shrk-lmthn-lthny-lmkhlfth-hkm-nzm-mthn-ntj-ldqyq-wlyhth-ltnfydhy-68",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/t-ln-lhyy-l-m-llmn-lgdhyy-n-yq-qwb-l-shrk-lmthn-lwl-lmkhlfth-hkm-nzm-mthn-ntj-ldqyq-wlyhth-ltnfydhy-31",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/lhyy-l-m-llmn-lgdhyy-trsy-ldf-lthmn-mn-lqmh-lmstwrd-hdh-l-m-926",
+        "https://www.gfsa.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gfsa.gov.sa/robots.txt يعيد HTTP 200 text/plain (1,528 bytes): «User-agent: * / Sitemap: https://www.gfsa.gov.sa/sitemap.xml / Allow: /» ثم 53 قاعدة Disallow (منها /my/*, */page/*/*, *?*search=*, */web/login*, /web?*, */finance...). لا توجد قاعدة Disallow ولا Crawl-delay تطابق أي مسار مستخدم وفق RFC 9309 longest-match لمجموعة User-agent: * التي يقع تحتها common.UA (Chrome 122)؛ قاعدة */page/*/* لا تطابق /blog/khbr-lhyy-1/page/2 (مقطع واحد بعد page) وقد جُلب حيًا بـ 200. الاستثناءات مثل /web/content/10882 (200 application/pdf 306,401 bytes), /blog/khbr-lhyy-1/feed?limit=50 (200 application/atom+xml 46,915 bytes), /regulations و/announcements (200 HTML), /ln (200 HTML), sitemap.xml (200 application/xml). جرس gfsa.gov.sa يحوّل 200 إلى www.gfsa.gov.sa. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gfsa.gov.sa/privacy-policy",
+        "https://www.gfsa.gov.sa/safe-use-policy",
+        "https://www.gfsa.gov.sa/freedom-of-information-policy",
+        "https://www.gfsa.gov.sa/service-level-agreement",
+        "https://www.gfsa.gov.sa/cookie-policy",
+        "https://www.gfsa.gov.sa/terms",
+        "https://www.gfsa.gov.sa/en/terms"
+      ],
+      "terms_findings": "صفحة /terms (200) هي قالب Odoo افتراضي غير مكتمل: «STANDARD TERMS AND CONDITIONS OF SALE ... You should update this document to reflect your T&C. Below text serves as a suggestion». الشروط الفعلية واردة في سياسة الخصوصية (200، آخر تعديل 02/09/2026) وسياسة الاستخدام الآمن (200، آخر تعديل 16/01/2026): «إن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على موقع الهيئة العامة للأمن الغذائي هي أصول تعود ملكيتها للهيئة. يمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. لذا في أي من حالات الاستخدام النظامي؛ يجب الإشارة إلى الهيئة العامة للأمن الغذائي كمصدر لتلك المعلومات.» وسياسة الاستخدام الآمن تضيف: «وفي حال موافقة الهيئة الخطية، تجب الإشارة إلى الهيئة كمصدر لتلك المعلومات خلال الاستخدام» و«لا يجوز استخدام هذه البيانات أو المعلومات لغرض آخر غير الاستخدام العام». لا يوجد بند يمنع صراحة الحصد/الزحف الآلي أو bots أو scraping؛ ويمنع الوصول غير المصرح به والتحايل/التعطيل فقط. لا توجد شروط بيانات مفتوحة/API خاصة بـ GFSA؛ منصة البيانات المفتوحة الوطنية https://data.gov.sa/ تعيد 200 ولا تحتوي شروط استخدام لـ GFSA، وبيان المشاركة الإلكترونية على https://my.gov.sa/ar/content/e-participation يعيد 403 مع وكيل المتصفح القياسي.",
+      "issues": [
+        "الخلاصة Atom وصفحات HTML الرسمية فقط؛ لا SharePoint _api ولا _next/data ولا Strapi ولا JSON-RPC (POST /web/dataset/call_kw يعيد Odoo Session Expired) ولا search proxy",
+        "الأرشيف الحالي (circulars.json / manual_items.json) لا يحوي أي سند sago ولا PDF/HTML مُعاد استضافة، لكن أي نسخ كامل مستقبلي لـ PDF /web/content/10882 أو HTML يتعارض مع بند حقوق الملكية الذي يشترط ألا يكون الاستخدام مخالفًا لما نُشر لأجله وإذنًا خطيًا للاستخدام غير العام",
+        "سكربت الجلب يستخدم common.UA متصفح Chrome 122 مزيفًا بدل وكيل وصفي يحمل t3meem",
+        "لا يفحص common.fetch_page ولا inspect_websites.py robots.txt/Crawl-delay برمجيًا؛ السماح الحالي متوافق صدفةً",
+        "صفحة /terms قالب Odoo غير مستكمل، لذا الاعتماد على privacy-policy وsafe-use-policy"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py / inspect_websites.py / verify_site_profile.py / monitor.py / coverage_audit.py — طبقة الجلب والفحص والمراقبة (لا كود خاص بـ sago)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.gfsa.gov.sa/",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/feed?limit=50",
+        "https://www.gfsa.gov.sa/regulations",
+        "https://www.gfsa.gov.sa/announcements",
+        "https://www.gfsa.gov.sa/blog/khbr-lhyy-1"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الطلبات عبر common.fetch_page إلى www.gfsa.gov.sa تستخدم UA من common.UA (Chrome 122) وتطابق User-agent: * في robots.txt؛ كل مسارات البروفايل مسموحة بلا Crawl-delay. تحقق curl الصارم (بدون -k) يعيد 200 وتحقّق شهادة DigiCert لـ *.gfsa.gov.sa ناجحًا، لكن inspection_state.json يحفظ tls_insecure=true لـ sago بتاريخ 2026-12-22 ما يعني أن السقوط التلقائي إلى curl -k استُخدم سابقًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gfsa.gov.sa/privacy-policy",
+        "https://www.gfsa.gov.sa/safe-use-policy"
+      ],
+      "terms_findings": "الطلبات خفيفة: inspect_websites.py يجلب مصادر البروفايل (4 عناصر) ثم حتى صفحتين استكشافيتين لكل جهة، مع timeout=20s، threads=12 على مستوى الجهات (تسلسلي لكل جهة)، كاش 900 ثانية وretries=1، وverify_site_profile.py يطلب المصادر فقط. verify_site_profile --id sago --live ينجح (http=200, bytes=46915, candidates=0). لا تجاوز CAPTCHA/تسجيل دخول/WAF ولا endpoints داخلية؛ لكن common.UA مزيف، ولا قراءة برمجية لـ robots.txt/Crawl-delay، وinsecure_fallback=True يسقط صامتًا إلى curl -k عند خطأ شهادة. coverage_audit.py يقرأ inspection_state/sweep_log فقط ولا يطلب gfsa مباشرةً، وfeeds.json لا يحتوي sago.",
+      "issues": [
+        "User-Agent غير وصفي/مزيف (Mozilla/5.0 Chrome 122) ولا يذكر t3meem",
+        "insecure_fallback=True في common.fetch_page يسقط إلى curl -k عند أخطاء TLS؛ سُجّل tls_insecure=true لـ sago في inspection_state 2026-12-22",
+        "لا فحص برمجي لـ robots.txt أو Crawl-delay قبل الطلبات",
+        "لا SharePoint _api أو _next/data أو Strapi أو search proxy أو تجاوز حماية في المسار الحالي"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io، يظهر GFSA في اللقطة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gfsa?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (283 bytes): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/browse? ومسارات مشابهة؛ مسار /en/regulators/gfsa?... مسموح في robots.txt. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (200 HTML، 7,740 bytes) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بما فيه GFSA (16 عنصرًا بوسم regulator=gfsa في _data/bawadir_window.json ضمن النافذة 2026-09-21..2026-12-22) وشروط الخدمة البند 8(b) تمنع scrape/crawl/automated means صراحةً",
+        "لا يُستخدم هذا الخرق وحده لتحديد حكم sago لأن للموقع مكشطة رسمية مباشرة (البروفايل/Atom)، لكنه مخالفة مشتركة يجب معالجتها على مستوى المشروع"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ www.gfsa.gov.sa (وgfsa.gov.sa المحوّل إليه) يعيد 200 بسياسة User-agent: * وAllow: / بلا Crawl-delay؛ وفق RFC 9309 كل المسارات المستخدمة مسموحة ولا يوجد مسار مستخدم محظور (قاعدة */page/*/* لا تطابق /page/2).",
+    "النطاق القديم sago.gov.sa وwww.sago.gov.sa لا يُحلّان (curl exit 6: Could not resolve host)؛ لا مسار قديم مستخدم.",
+    "لا يوجد بند في سياسة الخصوصية أو سياسة الاستخدام الآمن يمنع صراحةً الحصد/الزحف الآلي للصفحات العامة؛ الممنوع هو الوصول غير المصرح به وتغيير المحتوى/تعطيله والتحايل.",
+    "بند حقوق الملكية في السياستين يمنع «نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة» ويوجب الإشارة إلى الهيئة كمصدر؛ الأرشيف الحالي لا يعيد نشر أي PDF/HTML لـ sago (0 سندات في circulars.json وmanual_items.json)، فالمخاطرة كامنة إن أُضيفت سندات مستقبلًا.",
+    "البروفايل والكود يستخدمان Atom feed الرسمي وصفحات HTML الثابتة فقط؛ لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy، وPOST /web/dataset/call_kw مرفوض (Odoo Session Expired) وغير مستخدم. لا تجاوز CAPTCHA/login/WAF.",
+    "User-Agent في common.UA هو متصفح Chrome 122 مزيف غير وصفي، ولا يوجد فحص برمجي لـ robots.txt/Crawl-delay.",
+    "common.fetch_page لديه insecure_fallback=True يسقط إلى curl -k؛ inspection_state.json يحفظ tls_insecure=true لسجلات sago في 2026-12-22 رغم أن TLS يتحقق حاليًا دون -k.",
+    "السلوك خفيف: 4 مصادر بروفايل + حتى صفحتين استكشافيتين لكل جهة، timeout 20s، threads 12 على مستوى الجهات (تسلسلي للجهة)، كاش 900 ثانية وretries=1؛ verify_site_profile --id sago --live ناجح (200، 46,915 bytes).",
+    "feeds.json لا يحتوي أي رابط لـ sago. صفحات كشف /rss و/rss.xml و/feed و/atom.xml تعيد 404، و/terms قالب Odoo افتراضي غير مستكمل.",
+    "my.gov.sa/ar/content/e-participation (بيان المشاركة الإلكترونية المرتبط من التذييل) يعيد 403 مع وكيل المتصفح القياسي؛ data.gov.sa يعيد 200 ولا يحوي شروطًا خاصة بـ GFSA.",
+    "GLOBAL/SHARED: bawadir.io يمنع الحصد الآلي في البند 8(b) بينما bawadir_probe.py يسحب لقطته، وتظهر 16 عنصر GFSA في _data/bawadir_window.json؛ تُسجَّل كمسألة مشتركة منفصلة ولا تحدد حكم sago."
+  ],
+  "required_changes": [
+    "تغيير User-Agent إلى وكيل وصفي مثل t3meem-archive/1.0 (+contact) بدل متصفح Chrome 122 المزيف في common.UA/البروفايل.",
+    "إضافة فحص برمجي لـ robots.txt وفق RFC 9309 واحترام أي Crawl-delay قبل الطلبات في common.fetch_page/inspect_websites.py.",
+    "تقييد/تعطيل السقوط الصامت إلى curl -k لمضيف gfsa (إزالة tls_insecure في سجلات sago) وعدم استخدام TLS غير متحقق إلا بتبرير مسجل.",
+    "الاكتفاء بروابط المصدر الرسمية وإسناد «الهيئة العامة للأمن الغذائي ©» في أي سند sago مستقبلي، وعدم إعادة استضافة PDF /web/content/10882 أو لقطات HTML كاملة علنًا دون إذن خطي مسبق.",
+    "إيقاف/تقييد استخدام bawadir_probe.py لسحب bawadir.io التزامًا بالبند 8(b) من شروطه (مسألة GLOBAL/SHARED)."
+  ],
+  "mitigations": [
+    "الاعتماد على خلاصة Atom الرسمية وصفحات HTML الثابتة فقط، وعدم استخدام JSON-RPC الداخلي (يتطلب جلسة) أو أي API غير معلن.",
+    "الإبقاء على وتيرة الطلبات المنخفضة والكاش (900 ثانية) وretries=1 وعدم تنزيل PDFs تلقائيًا أثناء الفحص.",
+    "مراجعة سياسة الخصوصية وسياسة الاستخدام الآمن دوريًا لأن صفحة /terms الحالية قالب Odoo غير مستكمل.",
+    "عدم إعادة نشر محتوى gfsa الكامل علنًا إلا بإذن خطي مع الإسناد، لأن الأرشيف الحالي لا يحتوي سندات sago بعد.",
+    "معالجة مخالفة bawadir.io على مستوى المشروع بشكل منفصل عن حكم sago."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gfsa.gov.sa/robots.txt",
+      "quote": "User-agent: *\nSitemap: https://www.gfsa.gov.sa/sitemap.xml\n\nAllow: /\nDisallow: /my/*\n...\nDisallow: */page/*/*\n...",
+      "note": "HTTP 200 text/plain 1,528 bytes؛ 53 قاعدة Disallow ولا Crawl-delay؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match لمجموعة *."
+    },
+    {
+      "url": "https://gfsa.gov.sa/robots.txt",
+      "quote": "HTTP 200 → https://www.gfsa.gov.sa/robots.txt (1,528 bytes)",
+      "note": "المضيف بلا www يحوّل إلى www.gfsa.gov.sa ويعيد نفس robots.txt."
+    },
+    {
+      "url": "https://sago.gov.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: sago.gov.sa",
+      "note": "النطاق القديم sago.gov.sa (وwww.sago.gov.sa) لا يُحلّ DNS؛ غير مستخدم."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/privacy-policy",
+      "quote": "إن حقوق الطبع والنشر والمعلومات والمواد المتوفرة والموجودة على موقع الهيئة العامة للأمن الغذائي هي أصول تعود ملكيتها للهيئة. يمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. لذا في أي من حالات الاستخدام النظامي؛ يجب الإشارة إلى الهيئة العامة للأمن الغذائي كمصدر لتلك المعلومات.",
+      "note": "HTTP 200 HTML 60,504 bytes؛ آخر تعديل 02/09/2026؛ بند حقوق الملكية."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/privacy-policy",
+      "quote": "كما يمنع منعاً باتاً إجراء محاولات الوصول غير المصرح بها إلى هذا الموقع، أو أي من أنظمته، أو محاولات تغيير محتوياته، أو تعطيل الوصول إليه، أو محاولات إلحاق الضرر بالموقع بأي شكل من الأشكال.",
+      "note": "يمنع الوصول غير المصرح به والتعطيل فقط، ولا يمنع صراحةً حصد الصفحات العامة."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/safe-use-policy",
+      "quote": "إن حقوق الطبع والنشر والمعلومات والمواد وكافة حقوق الملكية الفكرية المتوفرة والموجودة على الموقع وصفحات الخدمات فيه هي أصول تعود ملكيتها للهيئة أو جهات أخرى تابعة أو تتعامل مع الهيئة ويمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. وفي حال موافقة الهيئة الخطية، تجب الإشارة إلى الهيئة كمصدر لتلك المعلومات خلال الاستخدام.",
+      "note": "HTTP 200 HTML 46,975 bytes؛ آخر تعديل 16/01/2026؛ بند حقوق الملكية."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/safe-use-policy",
+      "quote": "حيث لا يجوز استخدام هذه البيانات أو المعلومات لغرض آخر غير الاستخدام العام.",
+      "note": "قسم إخلاء المسؤولية في سياسة الاستخدام الآمن يقيّد الاستخدام بغير الاستخدام العام."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/terms",
+      "quote": "STANDARD TERMS AND CONDITIONS OF SALE ... You should update this document to reflect your T&C. Below text serves as a suggestion and doesn’t engage Odoo S.A. responsibility.",
+      "note": "HTTP 200 HTML 44,465 bytes؛ قالب Odoo افتراضي غير مكتمل وليس شروط استخدام فعلية؛ /terms-of-use و/terms-and-conditions و/disclaimer تعيد 404."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/feed?limit=50",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<feed xmlns=\"http://www.w3.org/2005/Atom\">",
+      "note": "HTTP 200 application/atom+xml 46,915 bytes؛ خلاصة Atom الرسمية المستخدمة في البروفايل (50 عنصرًا)؛ بدون Accept-Language يعيد 303 إلى /en."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/web/content/10882",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf 306,401 bytes؛ ملف PDF تنظيمي مذكور في البروفايل، غير مُعاد استضافته في الأرشيف (0 سندات sago)."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/page/2",
+      "quote": "HTTP 200 text/html; charset=utf-8 49,861 bytes",
+      "note": "الترقيم المستخدم للأرشيف يعيد 200 ولا تحجبه قاعدة robots */page/*/* (مقطع واحد بعد page)."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/web/dataset/call_kw",
+      "quote": "{\"jsonrpc\": \"2.0\", \"id\": null, \"error\": {\"code\": 100, \"message\": \"Odoo Session Expired\"...}}",
+      "note": "POST JSON-RPC يعيد 200 JSON بخطأ جلسة Odoo؛ غير مستخدم في السكربتات."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/rss",
+      "quote": "HTTP 404 text/html",
+      "note": "/rss و/rss.xml و/feed و/atom.xml كلها 404؛ لا خلاصة RSS."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/",
+      "quote": "SSL certificate verify ok — subject: C=SA; L=Riyadh; O=General Food Security Authority; CN=*.gfsa.gov.sa; issuer: DigiCert",
+      "note": "curl الصارم دون -k يعيد 200 وتحقّق TLS ناجح حاليًا؛ لكن _data/inspection_state.json يحفظ tls_insecure=true لسجلات sago بتاريخ 2026-12-22."
+    },
+    {
+      "url": "https://my.gov.sa/ar/content/e-participation",
+      "quote": "HTTP 403 text/html 2,920 bytes",
+      "note": "بيان المشاركة الإلكترونية المرتبط من تذييل gfsa يُعيد 403 مع وكيل المتصفح القياسي؛ ليس شرطًا لـ GFSA."
+    },
+    {
+      "url": "https://data.gov.sa/",
+      "quote": "HTTP 200 text/html 85,021 bytes → https://data.gov.sa/ar",
+      "note": "منصة البيانات المفتوحة الوطنية تفتح، لكنها لا تتضمن شروط استخدام خاصة بـ GFSA."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 7,740 bytes؛ مخالفة GLOBAL/SHARED لباوادر المستخدم في bawadir_probe.py ولا تحدد حكم sago."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...",
+      "note": "HTTP 200 text/plain 283 bytes؛ مسار /en/regulators/gfsa مسموح في robots لكنه ممنوع تعاقديًا في شروط bawadir."
+    }
+  ]
+}
