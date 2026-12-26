@@ -1,0 +1,58 @@
+{
+  "id": "rcmc",
+  "authority": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (Kentico) لا يضم قسم تعاميم أو أنظمة ولوائح منفصلًا، لكنه يوفّر قسم «التواصل الإعلامي / الأخبار» على /news بصفحات HTML ثابتة من جهة الخادم (?page=1..23، 6 بطاقات/صفحة، 133 خبرًا/إعلانًا) تحمل العنوان والتاريخ الهجري/الميلادي ورابط الخبر، مع نقطة POST رسمية /news/getnews تعيد شريحة HTML مع ترويسات X-Total-Count/X-Current-Page/X-Page-Size. وهناك قسم «الأدلة الإرشادية» /media-center/guidelines (10 ملفات PDF مباشرة منها الميثاق وأدلة الوصول) وقسم «المنافسات والعقود» /e-services/tnc (?page=1..4، نحو 35 إعلان منافسة/فرصة). ويوفّر sitemap.xml الرسمي قائمة كاملة بـ260 عنوانًا تشمل كل أخبار /news وإعلانات /e-services/tnc. لا توجد خلاصة RSS/Atom ولا JSON API ولا WAF blocker، ويكفي User-Agent متصفح مع TLS متحقق.",
+  "listing": "https://www.rcmc.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.rcmc.gov.sa/news",
+      "kind": "listing",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "القسم الرسمي للأخبار والإعلانات: HTML ثابت من الخادم بـ6 بطاقات/صفحة (h3 عنوان + p تاريخ هجري وميلادي + رابط /news/<slug>). الترقيم عبر ?page=1..23 (X-Total-Count=133، الصفحة 23 فيها عنصر واحد، pages 24+ تعيد صفحة فارغة). يمكن تمرير keyword/category/date في GET، وتعود النتائج مرسومة من الخادم. تشمل إعلانات مثل «إعلان تطوير موقع جرهم الشمالية بجبل الشراشف» و«موافقة سامية على إصدار ٤ صكوك»."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/media-center/guidelines",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "قسم الأدلة الإرشادية الرسمي: صفحة HTML ثابتة تضم 10 ملفات PDF مباشرة (روابط /RCMC/media/RCMCGallery/Guides/*.pdf و/getattachment/<uuid>/*.pdf) منها «ميثاق الهيئة الملكية» و«دليل الوصول في رمضان» و«دليلك للوصول للمسجد»؛ تعتبر أقرب محتوى تنظيمي/إرشادي عام على الموقع."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/e-services/tnc",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "قسم المنافسات والعقود (TNC): صفحة HTML ثابتة بترقيم ?page=1..4 (نحو 35 إعلانًا/عنصرًا) تعرض إعلانات المنافسات والفرص الاستثمارية وطلبات التأهيل مع روابط /e-services/tnc/<slug>؛ تُستخدم لالتقاط الإعلانات الإجرائية/التجارية."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "sitemap رسمي (HTTP 200 application/xml) فيه 260 عنوانًا مع lastmod: 133 رابط /news/ (يطابق إجمالي الأخبار) و35 رابط /e-services/tnc/ وروابط الصفحات الثابتة؛ يُستخدم لاكتشاف أي خبر/إعلان جديد والتحقق من التغطية الكاملة دون تخطي الترقيم."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.rcmc.gov.sa/news/اعلان-تطوير-موقع-جرهم-الشمالية-بجبل-الشراشف",
+      "https://www.rcmc.gov.sa/news/موافقة-سامية-على-اصدار-٤-صكوك-لمشروع-طريق-الملك-عبد-العزيز-الموازي",
+      "https://www.rcmc.gov.sa/news/ورشة-عمل-لمناقشة-نظام-حق-التصرف-في-منفعة-العقار",
+      "https://www.rcmc.gov.sa/RCMC/media/RCMCGallery/files/ميثاق-الهيئة-الملكية-لمدينة-مكة-المكرمة-والمشاعر-المقدسة.pdf",
+      "https://www.rcmc.gov.sa/RCMC/media/RCMCGallery/Guides/دليل-الوصول-في-رمضان.pdf",
+      "https://www.rcmc.gov.sa/e-services/tnc/بيع-السكراب-في-المواقيت-ومساجد-الحل-بالية-المزايدة-العكسية",
+      "https://www.rcmc.gov.sa/e-services/tnc/مشروع-تشغيل-وصيانة-ونظافة-المواقيت-(التنعيم-السيل-الكبير-الجحفة-يلملم-وادي-محرم)"
+    ],
+    "feeds": [],
+    "notes": "فحص حي 2026-12-26: الصفحة الرئيسية / تعيد 200 (~100KB) ولا توجد فيها روابط تعاميم/أنظمة/لوائح؛ مسارات /circulars و/announcements و/news/rss و/rss و/rss.xml و/feed كلها تعيد HTTP 500 بصفحة فارغة، و/regulations يعيد 404 (صفحة خطأ عربية). /news يعيد 200 (~126KB) بـ133 عنصرًا موزعة على 23 صفحة (6/صفحة) والصفحة 23 فيها عنصر واحد؛ بطاقات الأخبار تحمل عنوانًا في h3 وتاريخًا هجريًا وميلاديًا ورابط /news/<slug>. نقطة رسمية إضافية: POST https://www.rcmc.gov.sa/news/getnews بالحقول page/date/category/keyword تعيد شريحة HTML فقط (6 بطاقات) مع ترويسات X-Total-Count: 133 وX-Current-Page وX-Page-Size: 6؛ GET عليها يعيد 500 لذا لا تُستخدم في fetch_urls. /e-services/tnc يعيد 200 (~124KB) بترقيم 1..4 (الصفحة 4 فيها عناصر أخيرة) وروابط عناصر /e-services/tnc/<slug>. /media-center/guidelines يعيد 200 (~104KB) و10 ملفات PDF فريدة. /sitemap.xml يعيد 200 ويضم 260 loc (133 /news/ + 35 /e-services/tnc/ + صفحات ثابتة)؛ robots.txt يمنع /search فقط ويشير إلى sitemap.xml. TLS سليم (Sectigo DV R36، صالح حتى 2027-03-09) دون -k؛ ترويسات الاستجابة تتضمن Set-Cookie (C_CurrentCulture=ar-sa وcookiesession1 من FortiWeb) لكن لا يلزم حفظ كوكيز. صفحة البحث /search تعيد 500 حاليًا فلا تُعتمد، ويُستخدم بدلها /news?keyword=... أو POST /news/getnews."
+  },
+  "limits": "لا يوجد قسم تعاميم إداري ولا صفحة أنظمة ولوائح ولا خلاصة RSS/Atom ولا JSON API للقوائم؛ المحتوى المتاح هو الأخبار/الإعلانات (133) والأدلة الإرشادية (10 PDFs) والمنافسات والعقود (~35). عناوين الأخبار عامة (أخبار مشاريع/مبادرات) ولا تتضمن كلمة «تعميم» غالبًا، فيلزم تصفية العناوين بالكلمات (إعلان/قرار/موافقة/نظام/لائحة/دليل/ميثاق/ضوابط) ومراجعة صفحة الخبر لتاريخه ونصه. الترقيم في /news يتم من جهة الخادم عبر ?page=1..23 (6 لكل صفحة) و/e-services/tnc عبر ?page=1..4؛ الصفحات بعد الأخيرة تعيد 200 بمحتوى فارغ/متكرر فيجب إيقاف الحصد عند X-Total-Count أو أول صفحة بلا بطاقات جديدة. بعض ملفات PDF في الأدلة الإرشادية تحتوي أسماء عربية مشفرة/أقواس وتمديدات مختلطة (/getattachment/<uuid>/ و/RCMC/media/...) فيلزم فك ترميز URL عند المقارنة. /search يعيد 500 ولا يُعتمد؛ نقطة /news/getnews تعمل بـPOST فقط (GET=500) وتتطلب multipart/form-data، لذا استُخدم GET /news?page=N في الملف الشخصي. لا حاجة لسقوط TLS غير المتحقق ولا لترويسات خاصة عدا User-Agent متصفح."
+}
