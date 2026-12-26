@@ -27,9 +27,17 @@ announcements). Use them instead of scraping the HTML shells:
   `https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/default.aspx`
   Lists the latest 50 news items with Arabic dates and `/Pages/P<id>.aspx` links.
 
-No custom headers or API keys are needed. The server omits part of its TLS chain, so a
-verified curl fails with `SSL certificate problem` (rc 60); `common.fetch_page` retries
-insecurely automatically (`tls_insecure=true`), or use `curl -k` manually.
+No custom headers or API keys are needed. Requests go through `common.fetch_page` with the
+honest descriptive UA `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)`
+(programmatic robots.txt enforcement per RFC 9309 — UA match, longest-match, wildcards —
+plus Crawl-delay/polite per-host delay). Do not add browser-spoofing headers.
+
+**TLS:** the server omits part of its chain, so a fully verified curl fails with
+`SSL certificate problem` (rc 60). Verification is strict by default: **never use
+`curl -k` or `insecure_fallback` to bypass a WAF or any block.** The insecure fallback is
+only an explicit, documented exception (opt-in via `insecure_fallback=True` **and**
+`T3MEEM_ALLOW_INSECURE_TLS=1`); prefer verifying the chain or pinning/installing the
+intermediate CA when possible.
 
 ## Evidence / discovered
 
@@ -75,13 +83,30 @@ insecurely automatically (`tls_insecure=true`), or use `curl -k` manually.
   `/ar/KnowledgeCenter/News/_api/...` and `/ar/BankruptcyLaw/Decisions/_api/...`;
   root `/ar/_api/web/lists` and `/ar/Announcements/_api/...` return **401**. Use list GUIDs
   rather than Arabic list titles in URLs.
-- Full REST responses are large (`~348 KB` for 50 news items); add
-  `$select=Id,Title,ArticleStartDate,Created,FileRef,Summary` for polling. `PublishingPageContent`
-  holds the full HTML body when needed.
-- TLS certificate chain is incomplete: use `curl -k` / `insecure_fallback` (`tls_insecure=true`).
+- Full REST responses are large (`~348 KB` for 50 news items); always add
+  `$select=Id,Title,ArticleStartDate,Created,FileRef,Summary` (or the equivalent minimal
+  field set per list) for polling. Do **not** request `PublishingPageContent`.
+- TLS certificate chain is incomplete: strict verification by default; the insecure
+  fallback is an explicit documented exception only (see Approach), never a WAF/block bypass.
 - `robots.txt` disallows root paths `/_api/`, `/_layouts/`, `/_catalogs/`; the subsite
-  REST paths under `/ar/.../_api/` are not matched by the root `/_api/` prefix, but poll
-  politely and respect site load.
+  REST paths under `/ar/.../_api/` are not matched by the root `/_api/` prefix under
+  RFC 9309 longest-match. Never fetch `/_layouts/`, `/_vti_bin/`, `/_catalogs/` paths;
+  poll politely and respect site load.
+
+## Compliance (audit 2026-12-26 — conditional)
+
+- The subsite SharePoint REST endpoints and `AnnouncementNewDataPagedAPI` are **public
+  read-only, undocumented interfaces**. Do not expand announcement pagination to all 236
+  pages; prefer the official HTML news page when possible. No auth/CAPTCHA/WAF bypass,
+  no impersonating headers.
+- **Link-only archive:** before any public re-hosting of bkc content (PublishingPageContent,
+  full HTML, or PDF), obtain prior written permission from لجنة الإفلاس; otherwise keep only
+  metadata/short excerpts plus the official source link, attributed to «لجنة الإفلاس (إيسار)»
+  without modification or any suggestion of endorsement. Archive records stay link-only
+  (no pdf/html/img fields); no automatic PDF download/rehost pipelines.
+- Keep the low-volume posture: 5 profile sources + few HTML pages, 900 s cache, retries=1.
+- Re-check terms and robots.txt periodically (last audit 2026-12-26) before any path or
+  host change; ensure future edits do not touch Terms clauses (10) or (2).
 
 ## Exact proof command
 
