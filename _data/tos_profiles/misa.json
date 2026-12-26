@@ -1,0 +1,211 @@
+{
+  "id": "misa",
+  "authority": "وزارة الاستثمار",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر وزارة الاستثمار المستخدمة: البروفايل _data/fetch_profiles/misa.json (صفحتا /circulars/ و/ar/circulars/ وروابط PDF المكتشفة)، مدخل misa في _data/authorities.json (https://misa.gov.sa/circulars/)، خلاصتا _data/feeds.json (misa_rss: /feed/ و/ar/feed/)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وharvest_feeds.py وprobe_authorities.py. robots.txt على https://misa.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 83 bytes، آخر تعديل 2026-10-18) ويتضمن User-agent: * وCrawl-delay: 30 وDisallow: /wp-admin/ مع Allow: /wp-admin/admin-ajax.php؛ جميع المسارات المستخدمة (الصفحات، ملفات PDF، الخلاصات، sitemap، WP REST) مسموحة وفق RFC 9309 longest-match لكل UA، ولا يوجد أي مسار Disallowed. لكن السكربتات لا تفحص robots.txt ولا تفرض Crawl-delay: 30، وتصدر عدة طلبات متتالية للصفحة والصفحتين المكتشفتين والخلاصتين في التشغيل نفسه دون انتظار 30 ثانية. شروط الاستخدام الرسمية (PDF، Terms and Conditions الإصدار الثامن 2026 بالعربية والإنجليزية، ورابطها في تذييل الموقع) لا تذكر الزحف/الحصد/الروبوتات/data mining صراحةً، لكنها تقصر البوابة على الاستخدام الشخصي وتمنع اعتراض التشغيل والحمل غير المعقول وتمنع نقل/نسخ محتويات البوابة وبيع/نسخ/استنساخ/إعادة طبع/تحميل/نشر/توزيع/عرض علني أو إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة. صفحة البيانات المفتوحة /resources/open-data/ ترخص البيانات المفتوحة فقط (CSV/XLS/JSON/XML) بإسناد وعدم تحريف، وسياسة الخصوصية تخص البيانات الشخصية. الأرشيف لا يحوي أي عنصر أو أصل من misa.gov.sa حاليًا، فلا توجد إعادة استضافة عامة. الحكم conditional بسبب عدم احترام Crawl-delay، وUser-Agent غير الوصفي (مع أن UA وصفيًا يعيد 200)، وقيود الشروط على النسخ/إعادة النشر؛ يمكن إدارة المخاطر بالبقاء link-only/بيانات وصفية والالتزام بفاصل 30 ثانية واستخدام وكيل وصفي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/misa.json — fetch_urls (circulars AR/EN) + discovered PDF URLs",
+      "strategy": "html-with-headers",
+      "urls": [
+        "https://misa.gov.sa/circulars/",
+        "https://misa.gov.sa/ar/circulars/",
+        "https://misa.gov.sa/app/uploads/2026/01/5198.pdf",
+        "https://misa.gov.sa/app/uploads/2026/01/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D8%AF%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B0%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A9-%D8%A8%D8%AC%D8%B1%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D9%88%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%87-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D9%A8-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1_-1.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://misa.gov.sa/robots.txt -> HTTP 200 text/plain، 83 bytes، last-modified Sun, 18 Oct 2026 15:14:15 GMT؛ المحتوى الحرفي: \"User-agent: *\\nCrawl-delay: 30\\nDisallow: /wp-admin/\\nAllow: /wp-admin/admin-ajax.php\". وفق RFC 9309 longest-match: /circulars/ و/ar/circulars/ و/app/uploads/2026/01/... لا تطابق أي بادئة Disallow (القاعدة الوحيدة /wp-admin/، والاستثناء /wp-admin/admin-ajax.php)؛ لذلك كلها Allowed. تنطبق مجموعة User-agent: * على common.UA (Chrome/122) وعلى ترويسة البروفايل User-Agent: Mozilla/5.0. Crawl-delay: 30 معلن ويسري على كل الطلبات. الطلب الحي عبر common.fetch_page إلى https://misa.gov.sa/circulars/ يعيد HTTP 200 بعد تحويل إلى https://misa.gov.sa/ar/circulars/ (158,589 bytes عند إرسال ترويسة البروفايل مع BROWSER_HEADERS)، والطلب المباشر -A Mozilla/5.0 يعيد 200 (158,197 bytes)؛ وhttps://misa.gov.sa/app/uploads/2026/01/5198.pdf يعيد 200 application/pdf 213,799 bytes، وملف الدليل يعيد 200 application/pdf 450,233 bytes. www.misa.gov.sa غير مستخدم ويفشل TLS handshake.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2026/12/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-_08-_-02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2025/04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A2%D9%85%D9%86.pdf",
+        "https://misa.gov.sa/app/uploads/2026/12/Final-%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_En-1.pdf",
+        "https://misa.gov.sa/app/uploads/2026/12/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_Ar-%D9%84%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-final-1.pdf",
+        "https://misa.gov.sa/resources/open-data/",
+        "https://misa.gov.sa/privacy-policy/"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية في تذييل الموقع هي PDF: Terms and Conditions (Eighth Edition - 02، 2026؛ إنجليزي 10 صفحات، عربي 10 صفحات، 200 application/pdf) مع Privacy Policy (Fifth version، نوفمبر 2026) وSafe Usage Policy. لا توجد صفحة HTML لشروط الاستخدام (/terms/ و/terms-of-use/ و/disclaimer/ تعيد 404)، لكن PDF Terms accessible. النصوص لا تذكر scraping/crawling/robots/bots/data mining صراحةً، لكنها تتضمن: (1) القسم الرابع/التاسع: البوابة \"available for your personal use\" والخدمات \"provided for your personal use\"; (2) القسم الخامس (Restrictions on Use) الفقرة 7: \"Using any mean, program or procedure to intercept or attempt to intercept the correct operation of E-Services Portal / Ministry.\" والفقرة 8: \"Performing any action that imposes an unreasonable, significant or inappropriate load on the infrastructure of E-Services Portal / Ministry.\"; (3) القسم السادس (Use of the links) الفقرة 1: \"Except as set out below, it is prohibited to transfer or copy any of the contents of the E-Services Portal / Ministry, to create any links to them or to display any of them in a framework.\" مع السماح بروابط لمواقع لا تتعارض أهدافها مع سياسات البوابة (الفقرة 2)؛ (4) القسم الثالث عشر (Property Rights) الفقرة 2: \"You may not sell, license, rent, amend, copy, reproduce, reprint, upload, advertise, transmit, distribute, publicly display, edit or create materials derived from any material or content from this Portal to the public or for commercial purposes without prior written approval from MINISTRY.\" والفقرة 3: \"It is strictly prohibited to amend any contents of the Portal. The graphics and images in this Portal are protected by copyright and may not be reproduced or used in any manner without prior written consent from MINISTRY.\" القسم الأول يحظر أيضاً محاولة اختبار/مسح/فحص ثغرات النظام أو إتلاف الإجراءات دون تصريح، والتدخل في الخدمة أو زيادة الحمل/الإغراق. لا توجد شروط API منشورة. صفحة Open Data /resources/open-data/ ترخص إعادة استخدام البيانات المفتوحة (CSV/XLS/JSON/XML) مجانًا مع الإسناد وعدم التحريف، لكنها لا تغطي التعاميم/الأخبار؛ صفحة /privacy-policy/ القديمة (2022) وسياسة الخصوصية PDF تخصان البيانات الشخصية ولا تحظران الحصد. التذييل: \"© 2026 MISA. All Rights Reserved.\" الأرشيف لا يحوي أي عنصر من misa.gov.sa، وأي إعادة نشر مستقبلية لملفات PDF/HTML كاملة علنًا أو لأغراض تجارية تتطلب موافقة خطية مسبقة وفق بند حقوق الملكية.",
+      "issues": [
+        "لا يوجد فحص robots.txt أو Crawl-delay برمجيًا في common.fetch_page ولا في inspect_websites.py/verify_site_profile.py؛ طلبات متعددة إلى misa.gov.sa تُنفَّذ في نفس التشغيل دون انتظار 30 ثانية (الصفحة + صفحتان مكتشفتان + خلاصتان)",
+        "User-Agent غير وصفي/منتحل لمتصفح: common.UA = Chrome/122 وترويسة البروفايل User-Agent: Mozilla/5.0 (مكررة لأنها في headers العامة وفي headers المصدر) بينما UA وصفي مثل t3meem-archive/1.0 يعيد HTTP 200 لنفس الموارد",
+        "الشروط تقصر البوابة على الاستخدام الشخصي وتمنع نقل/نسخ المحتويات وبيع/نسخ/نشر/توزيع/عرض علني أو إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ لا يوجد ترخيص صريح للأرشفة العامة أو إعادة النشر",
+        "لا توجد حاليًا أصول أو عناصر من misa.gov.sa في الأرشيف؛ إذا أُضيفت لاحقًا ملفات PDF أو لقطات HTML كاملة علنًا فقد يخالف ذلك بند حقوق الملكية والقسم السادس"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/feeds.json + harvest_feeds.py — misa_rss feeds (/feed/ and /ar/feed/)",
+      "strategy": "rss",
+      "urls": [
+        "https://misa.gov.sa/feed/",
+        "https://misa.gov.sa/ar/feed/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://misa.gov.sa/robots.txt (HTTP 200 text/plain 83 bytes): User-agent: * / Crawl-delay: 30 / Disallow: /wp-admin/ / Allow: /wp-admin/admin-ajax.php. وفق RFC 9309 longest-match فإن /feed/ و/ar/feed/ لا تبدأ بـ /wp-admin/ ومسموحتان لكل UA مطابق لـ User-agent: * (common.UA وUA البروفايل)؛ Crawl-delay 30 يسري عليهما أيضاً. الطلب الحي: https://misa.gov.sa/feed/ يعيد HTTP 200 application/rss+xml 47,072 bytes (9 عناصر أخبار)، وhttps://misa.gov.sa/ar/feed/ يعيد HTTP 200 application/rss+xml 47,665 bytes (9 عناصر)؛ https://misa.gov.sa/circulars/feed/ يعيد HTTP 200 application/rss+xml 675 bytes (خلاصة تعليقات فارغة) وهو غير مستخدم في feeds.json.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2026/12/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-_08-_-02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2025/04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A2%D9%85%D9%86.pdf",
+        "https://misa.gov.sa/resources/open-data/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام نفسها (Terms and Conditions Eighth Edition 2026) على جلب الخلاصات آليًا: لا يرد ذكر صريح لـ RSS أو scraping أو crawling أو bots، لكن القيود على الاستخدام تمنع اعتراض التشغيل والحمل غير المعقول (5.7-5.8)، والقسم السادس يمنع نقل/نسخ محتويات البوابة، والقسم الثالث عشر يمنع النسخ/إعادة النشر/التوزيع/العرض العلني أو الاستخدام التجاري دون موافقة خطية مسبقة. الخلاصتان تعرضان أخبار الموقع فقط (9 عناصر لكل منهما) ولا تحويان كلمات تعاميم/تعاميم/ضوابط، والأرشيف لا يستخدمهما لإنشاء سندات تعاميم؛ وثيقة docs/fetch/misa.md توضح أنه لا توجد خلاصة للتعاميم.",
+      "issues": [
+        "harvest_feeds.py يجلب خلاصتي misa_rss (/feed/ و/ar/feed/) واحدة تلو الأخرى في كل تشغيل دون فحص robots أو انتظار Crawl-delay 30 (ولا يوجد أي انتظار في common.fetch)",
+        "مدخلان في _data/feeds.json يحملان المعرّف نفسه misa_rss لنفس الجهة، مما يكرر الطلب بلا قيمة إضافية؛ الخلاصتان للأخبار فقط ولا تحتويان تعاميم",
+        "قواعد الشروط العامة تقيد النسخ وإعادة النشر، رغم أن الخلاصات الحالية لا تُستخدم لإعادة نشر محتوى في الأرشيف"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json + common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py + coverage_audit.py — shared HTTP client and periodic inspection",
+      "strategy": "http-client",
+      "urls": [
+        "https://misa.gov.sa/circulars/",
+        "https://misa.gov.sa/ar/circulars/",
+        "https://misa.gov.sa/ar/activities/laws/",
+        "https://misa.gov.sa/ar/activities/laws-regulations-copy/",
+        "https://misa.gov.sa/feed/",
+        "https://misa.gov.sa/ar/feed/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://misa.gov.sa/robots.txt -> HTTP 200 text/plain 83 bytes: \"User-agent: *\\nCrawl-delay: 30\\nDisallow: /wp-admin/\\nAllow: /wp-admin/admin-ajax.php\". وفق RFC 9309 longest-match فإن جميع المسارات المستخدمة في السكربتات (https://misa.gov.sa/circulars/، /ar/circulars/، /ar/activities/laws/، /ar/activities/laws-regulations-copy/، /feed/، /ar/feed/) لا تطابق Disallow: /wp-admin/ وكلها Allowed لكل من common.UA (Chrome/122) وUser-Agent: Mozilla/5.0 اللذين يطابقان User-agent: *؛ Crawl-delay: 30 معلن. القائمة discovery في inspection_state.json (2026-12-22) سجلت /ar/circulars/ و/ar/activities/laws/ و/ar/activities/laws-regulations-copy/ بحالة 200، والفحص الحي أعاد 200 للحجم 158,589/416,656/220,896 bytes على الترتيب. www.misa.gov.sa غير مستخدم.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2026/12/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-_08-_-02-1.pdf",
+        "https://misa.gov.sa/app/uploads/2025/04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A2%D9%85%D9%86.pdf",
+        "https://misa.gov.sa/resources/open-data/",
+        "https://misa.gov.sa/privacy-policy/"
+      ],
+      "terms_findings": "السكربتات المشتركة تجلب الصفحات العامة والخلاصات بوتيرة منخفضة إجمالًا (كاش 900s، retries=1، timeout 20-35s، ThreadPoolExecutor(12) على مستوى الجهات مع تسلسل مصادر كل جهة)، ولا تتجاوز CAPTCHA/تسجيل دخول/WAF ولا تستخدم ترويسات خفية. لكن common.fetch_page لا يقرأ robots.txt ولا يفرض Crawl-delay، وcommon.UA (Chrome/122) وUser-Agent: Mozilla/5.0 غير وصفيين؛ الطلب بوكيل curl/8.5.0 يعيد 403 (134 bytes) بينما t3meem-archive/1.0 يعيد 200، فلا حاجة لانتحال متصفح. TLS يتحقق بنجاح (ssl_verify_result=0، tls_insecure=false) وinsecure_fallback=True غير مفعّل هنا. الشروط العامة تقيد الاستخدام الشخصي والنسخ/النشر العلني أو التجاري دون موافقة خطية مسبقة، لكن لا يوجد منع صريح للزحف/الحصد الآلي؛ الأرشيف لا يحوي عناصر misa.gov.sa حاليًا.",
+      "issues": [
+        "common.fetch_page (common.py الأسطر 158-294) لا يستدعي robots.txt ولا يفرض Crawl-delay؛ sleep الوحيد هو time.sleep(1.0) بعد خطأ عابر، بينما robots.txt يطلب 30 ثانية",
+        "inspect_websites.py (الأسطر 462-599) يجلب مصدر main ثم جميع fetch_urls ثم حتى صفحتين discovery بشكل متسلسل وسريع، وmonitor.py/ci.sh يشغلانه يوميًا؛ verify_site_profile.py --live يجلب مصادر البروفايل (sources[:6])؛ probe_authorities.py يجلب رابط السلطة؛ monitor.py يشغّل harvest_feeds.py أيضاً",
+        "common.UA وترويسة البروفايل غير وصفيين (Chrome/122 وMozilla/5.0)؛ البروفايل يكرر User-Agent مرتين (headers العامة + headers كل fetch_url)، ويمكن استبداله بوكيل وصفي مثل t3meem-archive/1.0",
+        "common.fetch_page يحتوي insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء الشهادة، لكنه لم يُفعّل لـ misa.gov.sa (TLS سليم)؛ وwww.misa.gov.sa يفشل TLS handshake وهو غير مستخدم",
+        "coverage_audit.py يعامل auth:misa كفحص يدوي ولا يجلب الموقع شبكيًا؛ لكن القيمة latest inspection_state تُستخدم لتحديث الأهلية، وقد تعتمد على مشاهدات الجلب دون فحص Crawl-delay"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "robots.txt: https://misa.gov.sa/robots.txt يعيد HTTP 200 text/plain 83 bytes، last-modified Sun, 18 Oct 2026 15:14:15 GMT، والمحتوى الحرفي: User-agent: * / Crawl-delay: 30 / Disallow: /wp-admin/ / Allow: /wp-admin/admin-ajax.php. وفق RFC 9309 longest-match لا يوجد أي مسار مستخدم يبدأ بـ /wp-admin/؛ جميع مسارات الصفحات والـPDF والخلاصات وsitemap وWP REST مسموحة لكل من common.UA وUser-Agent: Mozilla/5.0 وUA وصفي (كلها تطابق *). المساران المحظوران الوحيدان /wp-admin/ (مع استثناء admin-ajax.php) غير مستخدمين. Crawl-delay: 30 هو القيد الوحيد المُلزم للوتيرة.",
+    "جرد الـendpoints الحية: (أ) fetch_urls: https://misa.gov.sa/circulars/ وhttps://misa.gov.sa/ar/circulars/ (HTML 200؛ الأول يحول إلى /ar/circulars/ عند استعمال ترويسات common/profile، والثاني 200)؛ (ب) discovered.circular_urls في البروفايل: https://misa.gov.sa/app/uploads/2026/01/5198.pdf (200 application/pdf 213,799 bytes) وملف الدليل https://misa.gov.sa/app/uploads/2026/01/%D8%AF%D9%84%D9%8A%D9%84-...pdf (200 application/pdf 450,233 bytes)؛ (ج) الصفحة تعرض أيضاً https://misa.gov.sa/app/uploads/2026/11/Investor_Guide_13_04_EN.pdf (200 1,844,086 bytes) وAR (200 2,051,303 bytes)؛ (د) feeds.json: https://misa.gov.sa/feed/ وhttps://misa.gov.sa/ar/feed/ (RSS 200؛ 9 عناصر أخبار لكل منهما، بلا كلمات تعاميم/ضوابط)؛ (هـ) sitemap: https://misa.gov.sa/sitemap.xml -> sitemap_index.xml (200 text/xml 644 bytes) يضم post-sitemap.xml وpage-sitemap.xml (200 12,205 bytes) وcategory-sitemap.xml؛ (و) WordPress REST موثق: https://misa.gov.sa/wp-json/wp/v2/pages/3666 وhttps://misa.gov.sa/wp-json/wp/v2/pages?slug=circulars (200 application/json 2,713/2,715 bytes، مع BOM efbbbf)؛ (ز) صفحات موثقة: /media-center/announcements/ (200 وتقول There are no announcements available)، /media-center/latest-news/ (200)، /circulars/feed/ (200 RSS 675 bytes فارغة)، /activities/laws/ و/ar/activities/laws/ و/activities/laws-regulations-copy/ و/ar/activities/laws-regulations-copy/ (200 HTML)؛ (ح) لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy؛ لا API داخلي مستخدم.",
+    "الوتيرة وCrawl-delay: common.py لا يحتوي أي قراءة لـ robots.txt ولا التحقق من Crawl-delay (grep في scripts لم يجد سوى selftest/verify_tos_profile). fetch_page ينفذ curl مع --max-time و--compressed و-A common.UA وترويسات BROWSER_HEADERS، cache TTL=900s، retries=1، وtime.sleep(1.0) فقط عند خطأ عابر. inspect_websites.py يجلب /circulars/ ثم يتبع صفحتين discovery (/ar/activities/laws/ و/ar/activities/laws-regulations-copy/) في نفس التشغيل (3 طلبات HTTP متتالية)، وharvest_feeds.py يجلب /feed/ و/ar/feed/ متتاليًا، وverify_site_profile.py --live يجلب مصادر البروفايل حتى sources[:6]. هذا يخالف Crawl-delay: 30 المعلن (طلبات متعددة خلال أقل من 30 ثانية)، وإن كانت الأحجام قليلة (3-5 طلبات/يوم) والكاش 900s.",
+    "User-Agent/WAF: common.UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36' وترويسة البروفايل 'User-Agent: Mozilla/5.0' (مكررة) — ليست وصفية ولا تحمل t3meem أو جهة اتصال. الموقع يرد HTTP 403 (134 bytes) على curl/8.5.0 على /circulars/ و/robots.txt و/feed/، لكنه يرد HTTP 200 على UA الوصفي 't3meem-archive/1.0 (+contact@example.invalid)' وUA 'Mozilla/5.0' وcommon.UA؛ لذلك لا يلزم انتحال متصفح، ويُستحسن UA وصفي.",
+    "شروط الاستخدام: Terms and Conditions (Eighth Edition - 02، 2026) PDFs: الإنجليزية https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf (HTTP 200 application/pdf 378,436 bytes، 10 صفحات، last-modified 2026-12-06) والعربية https://misa.gov.sa/app/uploads/2026/12/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-_08-_-02-1.pdf (200 406,740 bytes، 10 صفحات). لا توجد صفحة HTML Terms (/terms/ و/terms-of-use/ و/disclaimer/ تعيد 404)، لكن الرابطين في تذييل الموقع وفي صفحة /circulars/ و/ar/circulars/ (النسخة الإنجليزية «Terms & Conditions» على /circulars/ والعربية «الشروط والأحكام» على /ar/circulars/). لا يوجد نص يمنع الزحف/الحصد/الروبوتات/data mining صراحةً (البحث عن scrap/crawl/robot/bot/data mining = 0 في المستند الإنجليزي)، لكن: القسم 4/9 يقصر البوابة والخدمات على \"your personal use\"; القسم 5.7 يمنع \"Using any mean, program or procedure to intercept or attempt to intercept the correct operation of E-Services Portal / Ministry\"; القسم 5.8 يمنع \"Performing any action that imposes an unreasonable, significant or inappropriate load on the infrastructure of E-Services Portal / Ministry\"; القسم 6.1 يمنع \"transfer or copy any of the contents of the E-Services Portal / Ministry, to create any links to them or to display any of them in a framework\" (مع استثناء الروابط وفق 6.2)؛ القسم 13.2 يمنع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/عرض علني/تحرير/إنشاء أعمال مشتقة من المواد للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ والقسم 13.3 يمنع منعًا باتًا تعديل المحتوى ويحمي الرسومات/الصور بحقوق نشر. لا توجد شروط API منشورة.",
+    "السياسات الأخرى: Privacy Policy PDF (Fifth version نوفمبر 2026؛ EN 325,198 bytes/16 صفحة، AR 473,701 bytes/13 صفحة) وصفحة https://misa.gov.sa/privacy-policy/ القديمة (HTTP 200 HTML 168,522 bytes، Privacy Notice part of terms of use، آخر تحديث 2022) تخصان البيانات الشخصية ولا تحظران الحصد الآلي. صفحة البيانات المفتوحة https://misa.gov.sa/resources/open-data/ (HTTP 200 HTML 215,054 bytes) تعلن أن open data متاح للاستخدام وإعادة النشر المجاني مع الإشارة إلى مصدر وزارة الاستثمار وعدم التحريف، وتذكر رخصة وطنية للبيانات المفتوحة؛ لكنها تخص البيانات المفتوحة (CSV/XLS/JSON/XML) ولا تمنح ترخيصًا لتعاميم/أخبار الموقع. التذييل يقول © 2026 MISA. All Rights Reserved. وآخر تعديل في صفحة التعاميم الإنجليزية/العربية HTML ليس تاريخ سند تعميم.",
+    "زراعة المحتوى/الأرشيف: _data/circulars.json (50 عنصرًا) و_data/manual_items.json (29 عنصرًا) لا يحويان أي عنصر من misa.gov.sa أو وزارة الاستثمار (بحث misa/MISA/وزارة الاستثمار = 0)، ولا توجد أصول PDF/HTML لـ misa في assets (المجلد غير موجود في هذه النسخة). البروفايل لا ينزّل PDF تلقائيًا؛ inspect_websites.py يستبعد .pdf من discovery (EXCLUDE_EXT) ويحفظ فقط عناوين/روابط/هاش في inspection_state.json، وauto_ingest.py مخصص فقط لـ mt/mawani/ia. لذلك لا توجد إعادة استضافة عامة حالية (link-only/metadata). أي إعادة نشر مستقبلة لـPDF/HTML/نصوص كاملة علنًا أو تجاريًا تتطلب موافقة خطية مسبقة من الوزارة.",
+    "الخلاصات: _data/feeds.json يحتوي مدخلين authority=misa بالمعرّف نفسه misa_rss: https://misa.gov.sa/feed/ (note: من الرئيسية) وhttps://misa.gov.sa/ar/feed/ (note: من circulars). الجلب الحي أعاد 200 application/rss+xml 47,072 و47,665 bytes، 9 عناصر أخبار في كل منهما، بلا كلمات تعاميم أو ضوابط؛ https://misa.gov.sa/circulars/feed/ يعيد 675 bytes (Comments on: Circulars، 0 عناصر) وغير مستخدم. harvest_feeds.py يكشف الأخبار فقط ولا ينتج تعاميم، لكنه لا يفحص robots/Crawl-delay، والمعرّف المكرر يسبب طلبين متقاربين بلا فائدة.",
+    "الـsitemap وWP REST: https://misa.gov.sa/sitemap.xml يحول إلى https://misa.gov.sa/sitemap_index.xml (HTTP 200 text/xml 644 bytes) الذي يسرد post-sitemap.xml وpage-sitemap.xml (12,205 bytes) وcategory-sitemap.xml؛ page-sitemap يسرد 96+ صفحة منها /circulars/ و/resources/open-data/ و/privacy-policy/ ولا يسرد PDFs. https://misa.gov.sa/wp-json/wp/v2/pages/3666 (200 JSON 2,713 bytes، يبدأ بـ EF BB BF) و?slug=circulars (200 2,715 bytes) يعرضان محتوى صفحة التعاميم. لا يستخدم أي بروفايل أو سكربت هذه الـendpoints في الجلب النشط؛ وهي عامة بلا شروط API منفصلة.",
+    "الكاشف/المجمّعات: _data/bawadir_window.json (1,478 عنصرًا) و_data/arbiter_items.json (21 عنصرًا) و_data/watch_state.json و_data/feeds.json (الخاص بمجموعاته) لا تحوي أي أثر لـ misa أو وزارة الاستثمار أو misa.gov.sa؛ لذلك لا توجد مكوّنات مجمّعات في هذا التدقيق ولا مخالفة GLOBAL/SHARED مرتبطة بـ misa. coverage_audit.py يعامل auth:misa كفحص يدوي (لا يطلب الموقع) ويعتمد على sweep_log (آخر فحص 2026-12-21، «لا تعاميم داخل النافذة») وinspection_state (2026-12-22).",
+    "TLS/المضيف: https://misa.gov.sa/ يعيد 200 مع تحقق TLS عادي (ssl_verify_result=0، tls_insecure=false) — لا يستخدم -k. https://www.misa.gov.sa/ يفشل TLS handshake (curl exit 35) وغير مستخدم في أي مصدر. لا يوجد CAPTCHA/تسجيل دخول/paywall أو تجاوز حجب؛ الموقع يعيد 403 فقط لوكيل curl الافتراضي. لا توجد ملفات أو نقاط نهاية داخلية مثل SharePoint _api أو Next.js _next/data أو Strapi."
+  ],
+  "required_changes": [
+    "إضافة فحص robots.txt وفق RFC 9309 في common.fetch_page (تطابق User-Agent + longest-match، مع معالجة 403/404/5xx) وتطبيقه قبل كل طلب في common/inspect_websites/verify_site_profile/probe_authorities/harvest_feeds/monitor، مع تخطي/تسجيل أي مسار Disallowed (لا يوجد حاليًا) واستخدامه كبوابة.",
+    "احترام Crawl-delay: 30 المعلن في robots.txt برمجيًا لكل مضيف: يجب أن يفصل الجالب بين طلبات المتابعة لنفس المضيف بفاصل 30 ثانية على الأقل (أو توزيع/إلغاء الجلب المتسلسل للصفحتين المكتشفتين والخلاصتين في التشغيل نفسه). ملاحظة: Crawl-delay ليس جزءًا من RFC 9309 القياسي لكنه directive معلن من الموقع ويجب احترامه هنا. حتى تعديل common.py، يجب إيقاف/تخفيف inspect_websites.py وharvest_feeds.py عن misa.gov.sa أو إضافة مهلة 30 ثانية يدويًا.",
+    "استبدال common.UA (Chrome/122) وترويسة البروفايل User-Agent: Mozilla/5.0 بوكيل وصفي يحمل اسم الأرشيف وجهة اتصال، مثل t3meem-archive/1.0 (+contact/URL)، وإزالة تكرار User-Agent في البروفايل (الترويسة موجودة في headers العامة وفي headers لكل fetch_url). الاختبار الحي يثبت أن الوكيل الوصفي يعيد HTTP 200 على /circulars/ و/robots.txt و/feed/، فلا حاجة لانتحال متصفح.",
+    "الإبقاء على أرشفة misa بنمط link-only/بيانات وصفية فقط في هذه المرحلة وعدم تنزيل/إعادة نشر ملفات PDF كاملة (5198.pdf أو الدليل أو دليل المستثمر) أو لقطات HTML أو نصوص كاملة علنًا دون موافقة خطية مسبقة من وزارة الاستثمار وفق القسم السادس (نقل/نسخ المحتويات) والقسم الثالث عشر (حقوق الملكية)؛ عند وجود موافقة خطية يُنسب المصدر «وزارة الاستثمار — misa.gov.sa» مع رابط رسمي وعدم التعديل.",
+    "تنقية _data/feeds.json من المعرّف المكرر misa_rss (إما حذف /ar/feed/ المكرر أو جعل المعرّفات فريدة)، وعدم الاعتماد على الخلاصتين لاكتشاف التعاميم لأنها أخبار فقط؛ والتحقق من تحديث الوثائق docs/fetch/misa.md عند أي تغيير."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم المنخفض الحالي: 3 طلبات يومية تقريبًا من inspect_websites (صفحة القسم + صفحتا discovery) وطلبا خلاصة من harvest_feeds، مع كاش 900s وretries=1 وtimeout 20-35s وعدم استخدام WAF/CAPTCHA/تسجيل دخول/paywall أو ترويسات خفية؛ هذا يقلل الأثر لكنه لا يعفي من احترام Crawl-delay: 30.",
+    "الاعتماد على inspection_state.json وauthority_probe.json للمقارنة وإبقاء coverage كفحص يدوي auth:misa؛ عدم تنزيل PDFs آليًا وعدم إضافة عناصر إلى الأرشيف.",
+    "إبقاء رابط المصدر الرسمي والإسناد واضحًا («وزارة الاستثمار — misa.gov.sa») في أي عرض مستقبلي، وعدم الإيحاء برعاية رسمية أو استخدام تجاري، وعدم اعتبار سياسة البيانات المفتوحة غطاءً للتعاميم أو الأخبار.",
+    "مراجعة PDFs الشروط والخصوصية وسياسة الاستخدام الآمن دوريًا (تغيير الإصدار/التاريخ) وطلب إذن كتابي من الوزارة إذا لزم الأمر لنشر محتوى كامل أو أتمتة أوسع.",
+    "التحقق الحي أظهر أن UA وصفيًا يعمل بلا انتحال متصفح؛ إذا أعاد الخادم 403/429 لاحقًا فيجب اعتباره رفضًا للوصول الآلي والتوقف/خفض الوتيرة بدل تغيير الترويسات."
+  ],
+  "evidence": [
+    {
+      "url": "https://misa.gov.sa/robots.txt",
+      "quote": "User-agent: *\nCrawl-delay: 30\nDisallow: /wp-admin/\nAllow: /wp-admin/admin-ajax.php",
+      "note": "HTTP 200 text/plain، 83 bytes، last-modified Sun, 18 Oct 2026 15:14:15 GMT؛ لا Sitemap؛ لا Disallow لأي مسار مستخدم؛ Crawl-delay 30 هو القيد الوحيد. تم التحقق عبر curl -A Mozilla/5.0 و-UA وصفي (كلاهما 200)."
+    },
+    {
+      "url": "https://misa.gov.sa/circulars/",
+      "note": "HTTP 200 text/html 158,197 bytes مع -A Mozilla/5.0، و200 158,589 bytes بعد تحويل إلى https://misa.gov.sa/ar/circulars/ عبر common.fetch_page (ترويسة البروفايل + BROWSER_HEADERS). الصفحة الإنجليزية تسرد Circulars => https://misa.gov.sa/app/uploads/2026/01/5198.pdf وGuide => ملف الدليل، وInvestor Guide => https://misa.gov.sa/app/uploads/2026/11/Investor_Guide_13_04_EN.pdf."
+    },
+    {
+      "url": "https://misa.gov.sa/ar/circulars/",
+      "note": "HTTP 200 text/html 161,443 bytes (curl -A Mozilla/5.0) / 158,589 bytes عبر common.fetch_page؛ تعرض «التعاميم» => 5198.pdf و«دليل» => ملف الدليل و«دليل المستثمر» => Investor_Guide_13_04_AR.pdf، وروابط التذييل: الشروط والأحكام وسياسة الخصوصية وسياسة الاستخدام الآمن."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/01/5198.pdf",
+      "note": "HTTP 200 application/pdf 213,799 bytes؛ ملف تعميم مجمع (Circulars) مرتبط من صفحة /circulars/ و/ar/circulars/. البروفايل يدرجه في discovered.circular_urls ولا ينزّله تلقائيًا."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/01/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D8%AF%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B0%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A9-%D8%A8%D8%AC%D8%B1%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D9%88%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%87-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D9%A8-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1_-1.pdf",
+      "note": "HTTP 200 application/pdf 450,233 bytes؛ ملف الدليل العربي المرتبط من صفحة التعاميم (Guide/دليل)."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+      "quote": "You may not sell, license, rent, amend, copy, reproduce, reprint, upload, advertise, transmit, distribute, publicly display, edit or create materials derived from any material or content from this Portal to the public or for commercial purposes without prior written approval from MINISTRY.",
+      "note": "Terms and Conditions — Eighth Edition - 02 2026، HTTP 200 application/pdf 378,436 bytes، 10 صفحات، last-modified Sun, 06 Dec 2026 16:16:41 GMT. القسم 13.2 (Property Rights)؛ يمنع النسخ/النشر/التوزيع/العرض العلني أو الاستخدام التجاري دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+      "quote": "Using any mean, program or procedure to intercept or attempt to intercept the correct operation of E-Services Portal / Ministry.\nPerforming any action that imposes an unreasonable, significant or inappropriate load on the infrastructure of E-Services Portal / Ministry.",
+      "note": "القسم الخامس (Restrictions on Use) الفقرتان 7 و8؛ لا يذكر الحصد/الزحف/الروبوتات صراحةً لكنه يمنع اعتراض التشغيل والحمل غير المعقول."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+      "quote": "Except as set out below, it is prohibited to transfer or copy any of the contents of the E-Services Portal / Ministry, to create any links to them or to display any of them in a framework.",
+      "note": "القسم السادس (Use of the links to E-Services Portal / Ministry) الفقرة 1؛ الاستثناء في الفقرة 2 يسمح بروابط لمواقع لا تتعارض أهدافها مع سياسات البوابة."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/Terms_and_Conditions_08_02-1.pdf",
+      "quote": "Attempting to intervene in the service provided to any user, host or network, including, but not limited to, by placing a virus in, overloading, flooding, sending ad messages to, spamming or destroying the Website.",
+      "note": "القسم الأول (Terms of Use) الفقرة 2؛ يحظر أيضاً محاولة اختبار/مسح/فحص ثغرات النظام أو الوصول إلى بيانات غير مصرحة. لا يوجد نص صريح بعبارة scrap/crawl/bot/data mining في المستند الإنجليزي (تم البحث: 0)."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A7%D8%AD%D9%83%D8%A7%D9%85-_08-_-02-1.pdf",
+      "note": "الشروط والأحكام (الإصدار الثامن - الطبعة الثانية 2026) HTTP 200 application/pdf 406,740 bytes، 10 صفحات، last-modified 2026-12-06 16:17:12 GMT. النص العربي يعكس نفس البنود: منع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/العرض العلني/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة من الوزارة، ومنع اعتراض التشغيل والحمل غير المعقول، ومنع نقل/نسخ محتويات البوابة."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2025/04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A2%D9%85%D9%86.pdf",
+      "note": "سياسة الاستخدام الآمن، HTTP 200 application/pdf 267,421 bytes، 5 صفحات، last-modified 2026-09-12 10:02:26 GMT، CreationDate 2025-04-14. تعيد قواعد «القيود على الاستخدام» (منع اعتراض التشغيل الصحيح أو الحمل غير المعقول) و«حقوق الملكية» (منع أي تعديل أو استنساخ/استغلال للرسومات والصور دون موافقة خطية مسبقة) وفق النص العربي المستخرج."
+    },
+    {
+      "url": "https://misa.gov.sa/app/uploads/2026/12/Final-%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9-%D8%A7%D9%84%D9%86%D8%B3%D8%AE%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9_En-1.pdf",
+      "note": "Privacy Policy (Fifth version، November 2026)، HTTP 200 application/pdf 325,198 bytes، 16 صفحة، last-modified 2026-12-09 10:12:44 GMT. تخص حماية البيانات الشخصية وتعريف معالجتها؛ لا تمنع الحصد الآلي ولا تمنح ترخيصًا لإعادة نشر المحتوى."
+    },
+    {
+      "url": "https://misa.gov.sa/privacy-policy/",
+      "quote": "The Privacy Notice stated below is part of the terms of your use for the Ministry of Investment portal.",
+      "note": "HTTP 200 text/html 168,522 bytes؛ نسخة HTML قديمة (آخر تحديث 2022) من Privacy Notice في sitemap. لا تذكر scraping/crawling ولا تمنع الوصول الآلي؛ ليست صفحة الشروط الحالية (الرابط الحالي PDF في التذييل)."
+    },
+    {
+      "url": "https://misa.gov.sa/resources/open-data/",
+      "quote": "Open data is the machine-readable data that anyone (individual, Business, or Public Entity) can use freely without restrictions, as well as their re-use and publishing, taking into account the requirements of legal license according to which this data was published through the National Open Data Portal. ... The source of the reused data must be referred to the Ministry of Investment, to maintain the intellectual property of the data, as well as the credibility and validity of its source.",
+      "note": "HTTP 200 text/html 215,054 bytes؛ Open Data Rules and Obligations تنطبق على البيانات المفتوحة (CSV/XLS/JSON/XML) وتشترط الإسناد وعدم التحريف، ولا تمنح ترخيصًا للتعاميم أو الأخبار."
+    },
+    {
+      "url": "https://misa.gov.sa/feed/",
+      "quote": "<title>MISA</title> ... <item><title>Minister of Investment Concludes Official Visit to the United Kingdom</title><link>https://misa.gov.sa/news/minister-of-investment-concludes-official-visit-to-the-united-kingdom/</link>",
+      "note": "HTTP 200 application/rss+xml 47,072 bytes؛ 9 عناصر جميعها أخبار (بلا تعاميم/تعاميم/ضوابط). https://misa.gov.sa/ar/feed/ يعيد 200 47,665 bytes، 9 عناصر أخبار. https://misa.gov.sa/circulars/feed/ يعيد 200 RSS 675 bytes (Comments on: Circulars) بلا عناصر."
+    },
+    {
+      "url": "https://misa.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/xml 644 bytes بعد تحويل إلى https://misa.gov.sa/sitemap_index.xml؛ يسرد post-sitemap.xml وpage-sitemap.xml (HTTP 200 text/xml 12,205 bytes) وcategory-sitemap.xml. لا يسرد ملفات PDF، وغير مستخدم في الجلب النشط."
+    },
+    {
+      "url": "https://misa.gov.sa/wp-json/wp/v2/pages/3666",
+      "note": "HTTP 200 application/json 2,713 bytes؛ يبدأ بـ UTF-8 BOM (EF BB BF) ويسرد محتوى صفحة التعاميم/PDF. ?slug=circulars يعيد 200 2,715 bytes. واجهة WordPress REST عامة لكنها غير مستخدمة في fetch_urls؛ لا توجد شروط API منشورة."
+    },
+    {
+      "url": "https://misa.gov.sa/ar/activities/laws/",
+      "note": "HTTP 200 text/html 416,656 bytes؛ صفحة discovery تتبعها inspect_websites.py بعد فحص /circulars/ (رابط القوانين). https://misa.gov.sa/ar/activities/laws-regulations-copy/ يعيد 200 220,896 bytes، والنسخ الإنجليزية /activities/laws/ و/activities/laws-regulations-copy/ تعيد 200 كذلك. جميعها مسموحة في robots.txt."
+    },
+    {
+      "url": "https://misa.gov.sa/circulars/",
+      "note": "اختبار UA الحي: curl/8.5.0 -> HTTP 403 text/html 134 bytes على /circulars/ و/robots.txt و/feed/؛ -A 'Mozilla/5.0' -> 200؛ common.UA Chrome/122 -> 200؛ -A 't3meem-archive/1.0 (+contact@example.invalid)' -> 200. TLS متحقق ssl_verify_result=0 بلا -k، وwww.misa.gov.sa يفشل TLS handshake."
+    },
+    {
+      "url": "https://misa.gov.sa/circulars/",
+      "note": "كود الجالب: common.py UA='Mozilla/5.0 ... Chrome/122.0 Safari/537.36' (سطر 36)، fetch_page insecure_fallback=True (سطر 223) لكن TLS هنا سليم، لا قراءة لـ robots/crawl-delay، sleep الوحيد 1.0s عند خطأ عابر (سطر 259). inspect_websites.py _profile_sources (سطر 462) يجلب fetch_urls ثم _inspect_authority (سطر 488) يضيف حتى follow=2 discovery links؛ verify_site_profile.py live_proof يجلب sources[:6]؛ monitor.py ينادي iw.run() ثم harvest_feeds.py؛ probe_authorities.py يجلب listing؛ coverage_audit.py يعالج auth:misa يدويًا بلا شبكة. _profile_sources يضيف headers العامة + headers المصدر فيصبح User-Agent: Mozilla/5.0 مكررًا."
+    }
+  ]
+}
