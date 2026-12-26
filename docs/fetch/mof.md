@@ -29,3 +29,5 @@
 ```sh
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id mof --live
 ```
+
+نتيجة التحقق الحي (2026-12-26): `[OK ] mof (وزارة المالية) | http=200 bytes=448296 candidates=2 kw=21` و`EXIT=0`.

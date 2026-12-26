@@ -10,7 +10,7 @@
       "url": "https://www.mof.gov.sa/ar/announcements-and-circulars",
       "kind": "listing",
       "headers": [],
-      "note": "الصفحة الرسمية للإعلانات والتعاميم (الصفحة 1 من 27). لبقية الصفحات: https://www.mof.gov.sa/ar/announcements-and-circulars?page_number_d6352673-e973-9779-9b3a-aab003ab87d9=N حيث N=1..27."
+      "note": "الصفحة الرسمية للإعلانات والتعاميم (الصفحة 1 من 27)، تُخدم HTTP 200 دون ترويسات مخصصة. لبقية الصفحات: https://www.mof.gov.sa/ar/announcements-and-circulars?page_number_d6352673-e973-9779-9b3a-aab003ab87d9=N حيث N=1..27."
     }
   ],
   "discovered": {
