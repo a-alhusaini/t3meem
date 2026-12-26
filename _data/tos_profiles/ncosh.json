@@ -1,0 +1,294 @@
+{
+  "id": "ncosh",
+  "authority": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت جميع مسارات موقع ncosh.gov.sa المستخدمة في البروفايل/الفحص: robots.txt يعيد 200 بسياسة «User-agent: * / Allow: /» بلا Disallow أو Crawl-delay، وكل المسارات الرسمية مسموحة، والموقع HTML ثابت بلا API/RSS. لكن الحكم noncompliant لأن سلوك المشروع يعتمد على bawadir_probe.py الذي يسحب bawadir.io آليًا (بما فيه regulator=ncosh) بينما البند 8(b) من شروط بوادر يمنع scrape/crawl/automated means صراحة، والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي. كما أن شروط استخدام ncosh تمنع نسخ/تحميل/نشر المحتوى للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، والبروفايل يستخدم User-Agent متصفح مزيفًا وcommon.py يسقط إلى TLS غير متحقق (-k).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/ncosh.json — البروفايل الرسمي (صفحة الأنظمة واللوائح + الأخبار + sitemap)",
+      "strategy": "html-section",
+      "urls": [
+        "https://ncosh.gov.sa/ar",
+        "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+        "https://ncosh.gov.sa/ar/media-center/news/",
+        "https://ncosh.gov.sa/ar/media-center/news/?pageNo=1",
+        "https://ncosh.gov.sa/ar/media-center/news/?pageNo=2",
+        "https://ncosh.gov.sa/ar/media-center/news/?pageNo=3",
+        "https://ncosh.gov.sa/ar/media-center/news/?pageNo=4",
+        "https://ncosh.gov.sa/sitemap.xml",
+        "https://ncosh.gov.sa/ar/media-center/news/mesbar-bulletin-second-edition-2026/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://ncosh.gov.sa/robots.txt عبر curl -k gives HTTP 200 text/plain 75 bytes: «User-agent: *\\nAllow: /\\nSitemap: https://webstg.ncosh.gov.sa/sitemap.xml». لا يوجد Disallow ولا Crawl-delay. وفق RFC 9309 longest-match فإن Allow: / يطابق كل المسارات المطلوبة لكلٍ من common.UA و«Mozilla/5.0» (المجموعة *). ملاحظة: curl الافتراضي يفشل RC=60 لسلسلة TLS ناقصة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/",
+        "https://ncosh.gov.sa/ar/privacy-and-policy/"
+      ],
+      "terms_findings": "شروط الاستخدام (آخر تعديل 03/12/2025) لا تمنع الحصد الآلي بعبارة صريحة، لكن «قيود الاستخدام» تمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للموقع» ومنع «القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية». و«حقوق الملكية» تمنع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/تحميل/إعلان/نقل/توزيع/تحرير/إنشاء أعمال مشتقة من أي محتوى للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة. سياسة الخصوصية (آخر تعديل 04/08/2026) تخص البيانات الشخصية ولا تتضمن حظر حصد.",
+      "issues": [
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» تلغي common.UA الفعلي، والوكيل المستخدم متصفح مزيف غير وصفي بدل معرّف t3meem",
+        "common.fetch_page يسقط تلقائيًا إلى curl -k عند فشل التحقق من سلسلة TLS الناقصة — تعطيل تحقق الشهادة في كل طلبات هذا الموقع",
+        "شروط ncosh تحظر نسخ/تحميل/نشر المحتوى للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ أي أرشفة أو إعادة استضافة كاملة للـ PDF/HTML لاحقًا تتطلب موافقة",
+        "لا يفحص common.fetch_page أو inspect_websites.py ملف robots.txt برمجيًا (يعتمد على السماح الحالي الشامل)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "ملفات PDF في /media/ (38 رابطًا مكتشفة في البروفايل)",
+      "strategy": "html-section",
+      "urls": [
+        "https://ncosh.gov.sa/media/hird1pnm/تعميم-إطار-حوكمة-السلامة-والصحة-المهنية-على-المستوى-الوطني-3.pdf",
+        "https://ncosh.gov.sa/media/ggzpcnqk/قرار-وزاري-رقم-161238-اعتماد-لائحة-السلامة-والصحة-المهنية.pdf",
+        "https://ncosh.gov.sa/media/2nvjgu4n/قرار-وزاري-الحاقي-رقم-3337-حظر-العمل-تحت-اشعة-الشمس.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: User-agent: * / Allow: /؛ المسارات /media/... تطابق Allow: / (أطول قاعدة) ولا يوجد Disallow؛ الطلب الحي للملف الأول أعاد HTTP 200 application/pdf بحجم 6,420,050 بايت وبدأ بـ %PDF-.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/",
+        "https://ncosh.gov.sa/ar/privacy-and-policy/"
+      ],
+      "terms_findings": "بند «حقوق الملكية» يمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من الموقع للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من المجلس». الاستثناء في «إخلاء المسؤولية» يتعلق بدقة الأنظمة واللوائح لا بترخيص النشر.",
+      "issues": [
+        "إعادة استضافة ملف PDF كامل محليًا أو نشره للجمهور قد تخالف شرط حقوق الملكية في شروط الاستخدام",
+        "البروفايل يوسم 38 ملف PDF للتنزيل/الأرشفة اليدوية رغم أن inspect/verify لا ينزلان PDFs تلقائيًا (EXCLUDE_EXT)",
+        "يجب الاكتفاء بالرابط الرسمي والإسناد أو الحصول على إذن كتابي مسبق"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://ncosh.gov.sa/ar",
+        "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+        "https://ncosh.gov.sa/ar/media-center/news/",
+        "https://ncosh.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات المطلوبة عبر common.fetch_page تحت ncosh.gov.sa مسموحة بـ «User-agent: * / Allow: /»؛ لا Disallow ولا Crawl-delay. الطلبات الفعلية تستخدم User-Agent: Mozilla/5.0 (لأن ترويسة البروفايل تغلب common.UA) ويُرفق Accept-Language وUpgrade-Insecure-Requests.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/"
+      ],
+      "terms_findings": "الطلبات الحالية HTML خفيفة (~200KB/صفحة) مع كاش 900 ثانية وretries=1، فلا تخالف بند التحميل غير المعقول؛ لكن تعطيل تحقق TLS (-k) واستخدام UA متصفح مزيف/عدم فحص robots عناصر مخاطر يجب معالجتها. الشروط لا تمنع القراءة الآلية للصفحات العامة صراحة.",
+      "issues": [
+        "insecure_fallback=True يعيد المحاولة دائمًا بـ curl -k عند أي خطأ شهادة، بلا تسجيل موافقة أو حدود",
+        "User-Agent غير وصفي/مزيف (Mozilla/5.0) ولا يذكر t3meem أو جهة الاتصال",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي",
+      "strategy": "html-section",
+      "urls": [
+        "https://ncosh.gov.sa/ar",
+        "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+        "https://ncosh.gov.sa/ar/media-center/news/",
+        "https://ncosh.gov.sa/ar/media-center/news/?pageNo=2",
+        "https://ncosh.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الثلاثة في البروفايل (الأنظمة، الأخبار، sitemap) والصفحات الداخلية المكتشفة تحت ncosh.gov.sa كلها مطابقة لـ Allow: /؛ robots.txt HTTP 200 بلا Disallow/Crawl-delay. monitor.py ينادي iw.run(threads=12, follow=2) والتواريخ المحفوظة في inspection_state تُظهر 3 صفحات ناجحة وtls_insecure=true.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/",
+        "https://ncosh.gov.sa/ar/privacy-and-policy/"
+      ],
+      "terms_findings": "لا يوجد منع صريح للحصد في شروط ncosh؛ الفحص الحالي (3 مصادر + تتبع حتى صفحتين داخليتين، بلا تنزيل PDF) لا يشكل «تحميلاً غير معقول»، لكن الشروط تشترط عدم اعتراض التشغيل وعدم النسخ/النشر للجمهور أو تجاريًا دون إذن. سياسة الخصوصية لا تضيف قيد حصد.",
+      "issues": [
+        "12 خيطًا على مستوى جميع الجهات مع طلب متسلسل لكل جهة؛ لحسن الحظ ncosh ~3-6 طلبات HTML فقط لكل دورة مع كاش 900 ثانية",
+        "يعتمد على common.fetch_page ذي UA المزيف وسقوط TLS -k ولا يفحص robots.txt",
+        "اكتشاف الروابط (follow=2) قد يجلب صفحات إدارية/إعلامية إضافية؛ حجمها الحالي معقول"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+        "https://ncosh.gov.sa/ar/media-center/news/",
+        "https://ncosh.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الثلاثة المفحوصة في live_proof مطابقة لـ «User-agent: * / Allow: /»؛ robots.txt HTTP 200، لا Crawl-delay. live_proof يستخدم force=True وكاشًا مؤقتًا لثلاثة مصادر فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/"
+      ],
+      "terms_findings": "ثلاثة طلبات HTML لكل تشغيل تحقق، بلا PDF، فلا تخالف بند التحميل غير المعقول؛ تبقى مخاطر UA المزيف و/أو TLS -k بحكم common.fetch_page. شروط ncosh لا تمنع الفحص الخفيف صريحًا.",
+      "issues": [
+        "force=True يتجاوز الكاش في كل تحقق (لكن الحجم 3 طلبات فقط)",
+        "لا فحص robots.txt برمجيًا، ويستخدم UA «Mozilla/5.0» وسقوط -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py — سجل التغطية (قراءة لقطة/حالة بدون شبكة لموقع ncosh)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://ncosh.gov.sa/ar",
+        "https://bawadir.io/en/regulators"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP لموقع ncosh؛ يقرأ _data/bawadir_window.json و_data/inspection_state.json و_data/sweep_log.json. مسارات بوادر (/en/regulators) مسموحة في robots.txt لكن استخدام اللقطة محكوم بشروط الخدمة (المادة 8).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ncosh.gov.sa/ar/terms-of-use/",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "يعتمد مصدر «auth:ncosh» في سجل التغطية على لقطة بوادر المأخوذة عبر bawadir_probe.py (7 إصدارات ncosh من نوع Press Release في النافذة). شروط بوادر المادة 8(a)/(b) تمنع النسخ/إعادة النشر/إعادة التوزيع خارج الاستخدام الداخلي وتمنع الحصد الآلي؛ أما فحص ncosh فمسجل في sweep_log/الفحص الآلي.",
+      "issues": [
+        "استخدام _data/bawadir_window.json الممسوح آليًا من خدمة تمنع الحصد وإعادة التوزيع في شروطها",
+        "لا يوجد جلب مباشر لموقع ncosh هنا، لذا لا مخالفة robots إضافية"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "bawadir_probe.py — زحف مجمّع بوادر (regulator=ncosh ضمن 78 جهة)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/ncosh?from=2026-09-01&to=2026-12-26&sort=newest",
+        "https://bawadir.io/en/regulators/ncosh?from=2026-09-01&to=2026-12-26&sort=newest&page=2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 (text/plain 4099 bytes): مجموعة User-agent: * فيها Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= فقط؛ مسار /en/regulators/ncosh?from=...&to=...&sort=newest مطابق لـ Allow: / وغير محظور. لا Crawl-delay. الحظر هنا في شروط الخدمة لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر (نافذة 29 أغسطس 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure...». السحب الآلي عبر bawadir_probe.py (common.fetch + ThreadPoolExecutor(8)) يخالف 8(b) صراحة، وحفظ/تمرير اللقطة يلامس 8(a)؛ البند 9 يقرر ملكية الخدمة والتصميم والتجميع لبوادر.",
+      "issues": [
+        "تعارض صريح مع شروط خدمة بوادر المادة 8(b) (scrape/crawl/robot/automated means) — سلوك قائم فعليًا في السكربت",
+        "اللقطة _data/bawadir_window.json تحتوي 7 إصدارات ncosh وتُستخدم في coverage_audit.py؛ النسخ/إعادة التوزيع خارج الاستخدام الداخلي يلامس 8(a)",
+        "الوكيل المستخدم هو UA متصفح عبر common.fetch (Mozilla/5.0) والسكربت لا يفحص robots.txt (وإن كان المسار مسموحًا)"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "المضيفات القديمة المشار إليها في robots.txt (webstg.ncosh.gov.sa وwww.ncosh.gov.sa) — غير مستخدمة في السكربتات",
+      "strategy": "not-applicable",
+      "urls": [
+        "https://webstg.ncosh.gov.sa/sitemap.xml",
+        "https://www.ncosh.gov.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على webstg.ncosh.gov.sa وwww.ncosh.gov.sa وncosh.gov.sa يعيد HTTP 200 (75 bytes) بنفس النص: User-agent: * / Allow: / / Sitemap: https://webstg.ncosh.gov.sa/sitemap.xml؛ لا Crawl-delay. https://webstg.ncosh.gov.sa/sitemap.xml أعاد HTTP 200 application/xml بحجم 144,528 bytes.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [],
+      "terms_findings": "المضيفان غير مستخدمين في أي سكربت أو بروفايل لـ ncosh؛ مرجع الشروط الرسمي هو ncosh.gov.sa. webstg يظهر فقط في سطر Sitemap داخل robots.txt (مضيف قديم/غير مستخدم).",
+      "issues": [
+        "سطر Sitemap في robots.txt يشير إلى webstg.ncosh.gov.sa القديم بينما البروفايل يعتمد sitemap.xml على ncosh.gov.sa (ملاحظة توثيقية فقط)"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "كل مسارات ncosh.gov.sa المستخدمة (الصفحة الرئيسية، صفحة الأنظمة واللوائح، أخبار ?pageNo=1..4، sitemap.xml، /media/*.pdf) مسموحة في robots.txt عبر «User-agent: * / Allow: /»؛ لا يوجد أي Disallow ولا Crawl-delay (RFC 9309 longest-match = Allow /).",
+    "robots.txt وsitemap والأقسام كلها HTTP 200، لكن curl الافتراضي يفشل RC=60 بسبب سلسلة TLS ناقصة؛ common.fetch_page يسقط تلقائيًا إلى curl -k (insecure TLS).",
+    "لا توجد خلاصة RSS/Atom لـ ncosh في _data/feeds.json، ولا واجهات JSON/API أو SharePoint/Next/Strapi؛ الموقع HTML ثابت وsitemap.xml يضم 512 عنوانًا (78 تحت administrative-systems و64 أخبار).",
+    "لا يوجد API/RSS/SharePoint/_next/data/Strapi يُستخدم؛ لا يوجد تجاوز WAF أو CAPTCHA أو تسجيل دخول؛ الطلبات HTML خفيفة ومتسلسلة لكل جهة مع كاش 900 ثانية وretries=1، ولا تنزيل تلقائي لملفات PDF (EXCLUDE_EXT).",
+    "شروط استخدام ncosh (آخر تعديل 03/12/2025) لا تمنع الحصد الآلي صراحة لكنها تمنع اعتراض التشغيل، والتحميل غير المعقول/غير المناسب للبنية التحتية، وبيع/نسخ/استنساخ/تحميل/نشر/توزيع أي محتوى للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ كما تمنع وضع روابط خاصة بالمجلس في مواقع تتعارض مع أهدافه.",
+    "سلوك المشروع يخالف شروط خدمة بوادر: bawadir_probe.py يسحب bawadir.io/en/regulators و/en/regulators/<id> آليًا (بما فيه ncosh) بينما البند 8(b) من شروط بوادر يمنع «scrape, crawl, or use any robot or automated means to access the Service»، والبند 8(a) يمنع النسخ/إعادة النشر/إعادة التوزيع خارج الاستخدام الداخلي.",
+    "ncosh أُضيف عبر مقارنة سجل بوادر (7 إصدارات Press Release في _data/bawadir_window.json)؛ وcoverage_audit.py يستخدم تلك اللقطة في سجل التغطية.",
+    "arbiter وrufof لا يُستخدمان لـ ncosh (لا ذكر لـ ncosh في arbiter_items/circulars، وwatch_indexes يغطي 5 جهات فقط)؛ شروط arbiter /terms أعادت 404، والاعتماد الحالي على بوادر هو مصدر الخطر.",
+    "t3meem لم يؤرشف أي عنصر ncosh في _data/circulars.json أو _data/manual_items.json ولا توجد ملفات ncosh في assets/، لذا لا توجد إعادة استضافة حالية لمحتوى ncosh؛ الخطر في الاعتماد على بوادر وأي أرشفة/إعادة نشر مستقبلية لـ PDF/HTML.",
+    "البروفايل يرسل User-Agent: Mozilla/5.0 (متصفح مزيف غير وصفي) وcommon.py يضبط UA متصفح Chrome افتراضيًا؛ لا يوجد احترام برمجي لـ robots.txt/Crawl-delay."
+  ],
+  "required_changes": [
+    "إيقاف تشغيل bawadir_probe.py والامتناع عن أي سحب/زحف آلي لـ bawadir.io (المادة 8(b) تمنع scrape/crawl/robot/automated means صراحةً)؛ لا يُستأنف إلا بموافقة خطية/اتفاقية من hello@bawadir.io تسمح بالاستخدام الداخلي الآلي.",
+    "إزالة الاعتماد على _data/bawadir_window.json الممسوح آليًا من coverage_audit.py لصالح المصدر الرسمي ncosh.gov.sa والسجل اليدوي _data/sweep_log.json، وعدم نسخ/إعادة نشر/توزيع محتوى بوادر (المادة 8(a)).",
+    "قبل أي أرشفة أو إعادة استضافة لملفات PDF أو لقطات HTML من ncosh: الاكتفاء بالرابط الرسمي والبيانات الوصفية والإسناد، أو الحصول على موافقة خطية مسبقة من المجلس (OSHcare@ncosh.gov.sa) وفق بند حقوق الملكية.",
+    "استبدال «User-Agent: Mozilla/5.0» في البروفايل بمعرّف وصفي (مثل t3meem-archive/1.0 مع رابط/بريد)، وإضافة فحص robots.txt/Crawl-delay في common.fetch_page، وتقييد/توثيق سقوط TLS -k بدل اعتماده الافتراضي الصامت."
+  ],
+  "mitigations": [
+    "الإبقاء على حجم الطلب الحالي المنخفض (≈3-6 طلبات HTML لكل دورة ncosh: الأنظمة + الأخبار 1..4 + sitemap، بلا PDF تلقائي)، مع الكاش الافتراضي 900 ثانية وretries=1 وطلب متسلسل لكل جهة.",
+    "إضافة حد أقصى للصفحات/الروابط المكتشفة وتأخير مهذب بين الطلبات، وعدم توسيع تتبع sitemap (512 عنوانًا) إلى زحف كامل متكرر.",
+    "الإبقاء على رابط المصدر الرسمي وإسناد المجلس الوطني للسلامة والصحة المهنية في كل بطاقة/بيان، وعدم تعديل المحتوى أو الإيحاء برعاية رسمية.",
+    "عدم استخدام المحتوى لأغراض تجارية أو إعادة توزيعه للجمهور دون موافقة كتابية؛ طلب إذن من OSHcare@ncosh.gov.sa قبل أي إعادة استضافة كاملة.",
+    "توثيق استثناء TLS (بصمة/سبب سلسلة الشهادة الناقصة) وتفضيل تثبيت السلسلة الوسيطة بدل curl -k، مع عدم استخدام -k مع أي مضيف لا يعاني نفس المشكلة.",
+    "تسجيل فحص ncosh اليدوي في _data/sweep_log.json والاعتماد على الموقع الرسمي بدل مجمّع بوادر."
+  ],
+  "evidence": [
+    {
+      "url": "https://ncosh.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nSitemap: https://webstg.ncosh.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 75 bytes عبر curl -k (curl الافتراضي يفشل RC=60: unable to get local issuer certificate). لا Disallow ولا Crawl-delay؛ Allow: / يسمح بكل المسارات المطلوبة."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/terms-of-use/",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للموقع\nالقيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية للموقع",
+      "note": "HTTP 200 text/html 156,235 bytes، العنوان «شروط الاستخدام»، تاريخ آخر تعديل 03/12/2025. لا يوجد نص يمنع الحصد/الزحف بعبارة صريحة."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/terms-of-use/",
+      "quote": "لا يجوز للمستخدم بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من الموقع للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من المجلس.",
+      "note": "بند «حقوق الملكية»؛ يقيّد النسخ/التحميل/النشر للجمهور أو الأغراض التجارية دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/terms-of-use/",
+      "quote": "إنشاء أي روابط إلكترونية خاصة بموقع المجلس أو عرضها أو وضعها في أي موقع، ما عدا وضع الروابط الخاصة بالخدمات في مواقع لا تتعارض في أهدافها وتوجهها العام مع أهداف وسياسات وأطر عمل الخدمات الإلكترونية التابعة للمجلس",
+      "note": "شرط الروابط الإلكترونية الواردة في «قيود الاستخدام»."
+    },
+    {
+      "url": "https://ncosh.gov.sa/en/terms-of-use/",
+      "quote": "The user may not sell, license, rent, modify, copy, reproduce, upload, display, transmit, distribute, edit, or create derivative works from any materials or content on the Website for public or commercial purposes without obtaining prior written approval from the Council.",
+      "note": "HTTP 200 text/html 129,668 bytes، العنوان «Terms, Conditions, and Policies» — تأكيد إنجليزي لبند حقوق الملكية."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/privacy-and-policy/",
+      "quote": "يحرص المجلس الوطني للسلامة والصحة المهنية على حماية سرية معلوماتك وبياناتك الشخصية عند استخدامك لمنصة المجلس أو أي من خدماته الرقمية.",
+      "note": "HTTP 200 text/html 156,481 bytes، العنوان «سياسة الخصوصية»، تاريخ آخر تعديل 04/08/2026؛ تخص البيانات الشخصية والكوكيز ولا تتضمن حظر حصد آلي."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+      "quote": "38 روابط PDF فريدة، 38/38 منها HTTP 200/HTML ثابت",
+      "note": "HTTP 200 text/html 224,897 bytes؛ 38 رابط PDF فريدًا بعناوين h3 عربية ووصف، بلا JavaScript أو API أو RSS."
+    },
+    {
+      "url": "https://ncosh.gov.sa/ar/media-center/news/",
+      "quote": "?pageNo=1..4 يعيد HTTP 200 (10 بطاقات لكل صفحة، ~39 خبرًا)",
+      "note": "الصفحة الأساسية 202,375 bytes؛ الصفحات 1-4 أعادت 200 بأحجام 202,375 / 188,477 / 176,537 / 189,561 bytes."
+    },
+    {
+      "url": "https://ncosh.gov.sa/sitemap.xml",
+      "quote": "512 <loc>؛ 78 تحت administrative-systems و64 أخبار",
+      "note": "HTTP 200 application/xml 159,813 bytes؛ لا يسرد ملفات PDF. robots.txt يشير إلى webstg.ncosh.gov.sa/sitemap.xml (HTTP 200 144,528 bytes)."
+    },
+    {
+      "url": "https://ncosh.gov.sa/media/hird1pnm/تعميم-إطار-حوكمة-السلامة-والصحة-المهنية-على-المستوى-الوطني-3.pdf",
+      "quote": "%PDF-",
+      "note": "الملف المذكور في البروفايل يعيد HTTP 200 application/pdf بحجم 6,420,050 bytes ويبدأ بـ %PDF-؛ لا ينزّله inspect/verify تلقائيًا (EXCLUDE_EXT)."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مجموعات متعددة منها * وOAI-SearchBot وPerplexityBot وGPTBot وClaudeBot وغيرها؛ لا Crawl-delay. مسار /en/regulators/ncosh?from=...&to=...&sort=newest غير محظور."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes، «Effective 29 August 2026». منع صريح للحصد الآلي وإعادة التوزيع — bawadir_probe.py يخالفه."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/ncosh?from=2026-09-01&to=2026-12-26&sort=newest",
+      "quote": "Published on November 29, 2026",
+      "note": "HTTP 200 text/html 35,038 bytes، 9 عناصر article/item؛ _data/bawadir_window.json يضم 7 إصدارات ncosh نوعها Press Release مع روابط مصدر ncosh.gov.sa."
+    },
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml",
+      "note": "أربيتر لا يحتوي أي عنصر ncosh في _data/arbiter_items.json أو circulars؛ فحصه مرجعي فقط. https://law.arbiter.sa/terms أعاد 404 بينما /privacy أعاد 200."
+    },
+    {
+      "url": "https://rufof.com/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nDisallow: /search",
+      "note": "رفوف غير مستخدم لـ ncosh؛ watch_indexes.py يغطي فقط sama/ia/moj/momah/hrsd وليس ncosh. /terms يعيد 301 و/privacy 404."
+    }
+  ]
+}
