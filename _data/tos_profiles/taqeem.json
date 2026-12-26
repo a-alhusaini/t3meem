@@ -1,0 +1,214 @@
+{
+  "id": "taqeem",
+  "authority": "الهيئة السعودية للمقيمين المعتمدين",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع الهيئة السعودية للمقيمين المعتمدين (taqeem.gov.sa): البروفايل html-section يستخدم صفحتي قسم «تعاميم» العربية والإنجليزية فقط، ويسجل أربعة روابط مرفقات Odoo عامة (/web/content/portal.rules/<id>/attachment_ar?download=false) دون تنزيلها، ولا توجد خلاصة RSS/Atom في feeds.json ولا واجهة API داخلية مستخدمة. robots.txt يعيد 303 إلى /en/robots.txt ثم 200 ويحوي User-agent: * وSitemap فقط بلا Allow أو Disallow أو Crawl-delay، فكل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match. توجد صفحة شروط استخدام رسمية (آخر تعديل 23/12/2026) لا تمنع الحصد الآلي أو الزحف أو البوتات صراحةً، لكنها تقصر استخدام المحتوى على الأغراض الشخصية غير التجارية وتمنع «تعديل، ونشر، ونقل، وبيع، وإعادة إنتاج، واشتقاق، وتوزيع، وعرض» أي محتوى كلِّيًا أو جزئيًا وتمنع تخزين أي جزء منه إلكترونيًا ونسخه/نشره/توزيعه دون إذن صريح من الهيئة، مع «جميع الحقوق محفوظة». الأرشيف الحالي لا يحتوي أي عنصر أو ملف من taqeem (0 في circulars.json وmanual_items.json ولا مجلد assets)، والبروفايل link-only؛ لذلك لا يوجد فعل نسخ/إعادة نشر عام قائم، والحكم conditional مع مخاطر copyright متوسطة وضرورة الإبقاء على الروابط/البيانات الوصفية والإسناد وعدم إعادة استضافة PDF/HTML دون إذن، واستبدال UA المزيف وفحص robots/Crawl-delay برمجيًا وتعطيل سقوط curl -k. كما تُسجَّل مخالفة GLOBAL/SHARED لشروط bawadir.io (البند 8) لأن bawadir_probe.py يسحب اللقطة التي تضم 8 عناصر regulator=taqeem، لكنها لا تحدد حكم taqeem لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/taqeem.json + _data/authorities.json + docs/fetch/taqeem.md — البروفايل الرسمي (html-section) والإدراج",
+      "strategy": "html-section",
+      "urls": [
+        "https://taqeem.gov.sa/",
+        "https://taqeem.gov.sa/rules/category/t-mym-8",
+        "https://taqeem.gov.sa/en/rules/category/generalization-8",
+        "https://taqeem.gov.sa/web/content/portal.rules/78/attachment_ar?download=false",
+        "https://taqeem.gov.sa/web/content/portal.rules/79/attachment_ar?download=false",
+        "https://taqeem.gov.sa/web/content/portal.rules/77/attachment_ar?download=false",
+        "https://taqeem.gov.sa/web/content/portal.rules/75/attachment_ar?download=false",
+        "https://taqeem.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://taqeem.gov.sa/robots.txt يعيد HTTP/2 303 (location: /en/robots.txt) ثم HTTP/2 200 text/plain بحجم 107 bytes، ومحتواه: «User-agent: *» ثم «Sitemap: http://taqeem.gov.sa/sitemap.xml» ثم تعليقات custom فقط. لا يوجد أي Allow أو Disallow أو Crawl-delay. وفق RFC 9309 longest-match تنطبق المجموعة User-agent: * على common.UA (Chrome/122 المزيف) وعلى أي UA وصفي/افتراضي، ولا توجد قاعدة Disallow تطابق أي مسار؛ لذلك جميع المسارات المستخدمة — / و/rules/category/t-mym-8 (يحول إلى /en/rules/category/generalization-8) و/en/rules/category/generalization-8 و/web/content/portal.rules/{78,79,77,75}/attachment_ar?download=false و/sitemap.xml — مسموحة. لا يوجد مسار Disallowed ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://taqeem.gov.sa/terms-service",
+        "https://taqeem.gov.sa/en/terms-service",
+        "https://taqeem.gov.sa/ar/terms-service",
+        "https://taqeem.gov.sa/privacy-policy",
+        "https://taqeem.gov.sa/en/privacy-policy",
+        "https://taqeem.gov.sa/training-prg?tab=policy"
+      ],
+      "terms_findings": "صفحة «شروط الاستخدام» الرسمية (/terms-service و/en/terms-service و/ar/terms-service، HTTP 200، آخر تعديل 23/12/2026 11:18 بتوقيت السعودية) هي الشروط المنطبقة. لا ترد فيها عبارات صريحة تمنع scraping/crawling/bots أو الحصد الآلي، لكنها تمنع «أي محاولة غير قانونية للخرق أو التحايل على شروط الحماية أو استخدام البوابة لغير الأغراض المحددة لها ... أو أي استخدام، أو حفظ، أو تغيير، أو أذى، أو إتلاف للمعلومات، أو أي تدخل في البوابة أو تشغيلها»، وتقصر استخدام المحتوى على «أغراضهم الشخصية غير التجارية حصراً»، وتنص حرفيًا: «يمنع “تعديل، ونشر، ونقل، وبيع، وإعادة إنتاج، واشتقاق، وتوزيع، وعرض، وأي شكل من أشكال استغلال أي محتوى، كلياً كان أم جزئياً”، ما عدا المسموح به صراحةً في هذه الاتفاقية»، و«يمنع تخزين أي جزء من أجزاء المحتوى الكترونياً. ما عدا المسموح به صراحةً من قبل قوانين حقوق النشر، فإنه من غير المسموح “نسخ، أو تخزين، أو نشر، أو توزيع” أي محتوى بدون إذن صريح من الهيئة». التذييل: «جميع الحقوق محفوظة الهيئة السعودية للمقيمين المعتمدين © 2026». سياسة الخصوصية (/privacy-policy و/en/privacy-policy، HTTP 200، آخر تعديل 08/01/2025) تنظم البيانات الشخصية وتذكر أن الموقع والخدمات «متاحة لاستخدامك الشخصي» ولا تحظر الحصد الآلي. صفحة سياسات التدريب (/training-prg?tab=policy، HTTP 200، آخر تعديل 14/09/2025) تخص شروط الدورات والاختبارات وليست شروط استخدام الموقع. لا توجد صفحة بيانات مفتوحة أو شروط API: /open-data و/terms و/terms-of-use و/conditions و/disclaimer و/copyright و/usage-policy و/acceptable-use و/privacy-statement كلها HTTP 404. البروفايل link-only ولا يعيد نشر محتوى؛ أي نشر مستقبلي كامل لملفات PDF/HTML أو نص مستخرج علنًا سيتعارض مع قيود النسخ/النشر/التخزين الإلكتروني ما لم يوجد إذن صريح من الهيئة.",
+      "issues": [
+        "الشروط الرسمية تقصر استخدام المحتوى على الأغراض الشخصية غير التجارية وتمنع إعادة الإنتاج والنشر والتوزيع والاشتقاق والاستغلال والتخزين الإلكتروني دون إذن صريح؛ أي إعادة استضافة مستقبلية لملفات PDF الكاملة (~21.6MB لأربعة مرفقات) أو لقطات HTML أو نص مستخرج علنًا محفوفة بمخالفة صريحة",
+        "لا يوجد منع صريح للحصد الآلي/الزحف/البوتات، لكن عبارات «استخدام البوابة لغير الأغراض المحددة لها» و«أي استخدام، أو حفظ ... للمعلومات» و«يمنع تخزين أي جزء ... إلكترونياً» واسعة وغامضة وقد تشمل الأرشفة الآلية؛ يُستحسن توضيح/إذن من الهيئة قبل أي أرشفة أو نشر",
+        "البروفايل يسجل أربعة روابط PDF مباشرة ضمن discovered.circular_urls ولا يجلبها؛ يجب إبقاء الأرشيف link-only (عنوان/تاريخ/نوع/رابط رسمي) وعدم تنزيل/نشر المرفقات دون إذن",
+        "إشعار «جميع الحقوق محفوظة» يعني أن الإسناد وحده قد لا يكفي لتحقيق شرط «إذن صريح من الهيئة» في إعادة التوزيع"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص الدوري لـ taqeem",
+      "strategy": "http-client",
+      "urls": [
+        "https://taqeem.gov.sa/",
+        "https://taqeem.gov.sa/rules/category/t-mym-8",
+        "https://taqeem.gov.sa/en/rules/category/generalization-8"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: 303 إلى /en/robots.txt ثم HTTP 200 text/plain 107 bytes، User-agent: * وSitemap فقط، بلا Disallow/Allow/Crawl-delay. مسارات الفحص / و/rules/category/t-mym-8 و/en/rules/category/generalization-8 (وأي روابط داخلية مكتشفة من نفس المضيف) مسموحة وفق RFC 9309 longest-match لأن لا قاعدة Disallow موجودة. common.fetch_page لا يقرأ robots.txt برمجيًا ولا يطبق Crawl-delay، لكنه لا يطلب أي مسار محظور.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://taqeem.gov.sa/terms-service",
+        "https://taqeem.gov.sa/en/terms-service",
+        "https://taqeem.gov.sa/ar/terms-service",
+        "https://taqeem.gov.sa/privacy-policy",
+        "https://taqeem.gov.sa/en/privacy-policy"
+      ],
+      "terms_findings": "طبقة common.py تجلب الصفحات آليًا بـGET عام دون تجاوز CAPTCHA/تسجيل دخول/paywall أو ترويسات تصريح؛ الشروط الرسمية لا تحظر الزحف الآلي صراحةً لكنها تقيد النسخ/النشر/التخزين الإلكتروني وتقصر الاستخدام على الأغراض الشخصية غير التجارية. لا يوجد استخدام لواجهة /rules/detail (تعيد 400 بدون معاملات) ولا SharePoint _api أو _next/data أو Strapi أو search proxy؛ فقط صفحات HTML عامة وروابط مرفقات Odoo /web/content التي لا يجلبها الفحص. TLS متحقق (ssl_verify_result=0) ولا يُستخدم -k فعليًا، لكن common.py يحتفظ بـinsecure_fallback=True.",
+      "issues": [
+        "common.UA مزيف (Mozilla/5.0 ... Chrome/122.0 Safari/537.36) وليس وكيلًا وصفيًا يذكر t3meem؛ والبروفايل headers=[] فيستخدم common.BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) مع UA المتصفح، مع أن الموقع يستجيب 200 لوكيل وصفي/curl عادي",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Disallow أو Crawl-delay برمجيًا في inspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ taqeem.gov.sa يتحقق بنجاح (ssl_verify_result=0 وinspection_state.tls_insecure=false) فلا يُستخدم -k حاليًا، لكن السلوك خطر إن تغيّر TLS",
+        "inspect_websites.py/ monitor.py يشغلان ThreadPoolExecutor(12) على مستوى جميع الجهات مع follow=2 وكاش 900s وretries=1؛ طلبات taqeem قليلة (صفحتا البروفايل + حتى صفحتين داخليتين) لكن بلا مهلة/حد معدل لكل مضيف",
+        "verify_site_profile.py --live يجلب صفحتي fetch_urls بـforce=True في كل تحقق دون فحص robots؛ probe_authorities.py يجلب https://taqeem.gov.sa/ فقط؛ coverage_audit.py يقرأ inspection_state/bawadir_window محليًا ولا يجلب taqeem مباشرة؛ لا يوجد سكربت حاصد مخصص لـ taqeem ولا مدخل له في _data/feeds.json",
+        "لا توجد تجاوزات TLS/WAF/CAPTCHA/login/paywall أو ترويسات خفية، وملفات PDF المرفقات الأربعة لا يجلبها inspect_websites/verify (تسجل روابط فقط)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مجمّع مشترك (GLOBAL/SHARED؛ taqeem يظهر فعليًا في اللقطة)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/taqeem"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain. المجموعة User-agent: * تعرف Allow: / ثم Disallow: /api/ و/en/signin و/ar/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتكرر نفس القواعد لمجموعات OAI-SearchBot وPerplexityBot وGPTBot وClaudeBot وanthropic-ai وGoogle-Extended وCCBot وMeta-ExternalAgent وApplebot-Extended). لا يوجد Crawl-delay. المسارات المستخدمة /en/regulators و/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest لا تطابق أي Disallow (الاستعلام from/to/sort لا يطابق partial/count) فهي مسموحة في robots، لكن شروط الخدمة تمنع الوصول الآلي صراحةً.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "https://bawadir.io/en/terms (HTTP 200 text/html) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقرر ملكية Bawadir للخدمة وتصميمها وبرمجياتها وتصنيفاتها مع بقاء المستندات الرسمية ملكًا لمصادرها. bawadir_probe.py يجلب bawadir.io آليًا عبر common.fetch (GET، UA مزيف، 8 خيوط) ويشمل /en/regulators و/en/regulators/taqeem، وهو خرق صريح للبند 8(b) ويلامس 8(a) و8(c). تُسجَّل كمخالفة GLOBAL/SHARED لا تحدد حكم taqeem لأن id ليس bawadir وللجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بعشرات الطلبات و8 خيوط، مخالفًا البند 8(b) من شروط bawadir.io الذي يحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) الذي يحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي والبند 8(c) الذي يحظر استخدام المحتوى لتدريب نماذج AI",
+        "_data/bawadir_window.json (نافذة 2026-09-21..2026-12-22) يضم 8 عناصر regulator=taqeem (Press Release/Guide ومصادرها taqeem.gov.sa/news/details/*)، والصفحة الحية /en/regulators/taqeem تعرض 18 معرّف أداة taqeem-*؛ coverage_audit.py يقرأ اللقطة محليًا ويستبعد/يستخدم عنصرًا واحدًا فقط",
+        "هذه المخالفة مشتركة ولا تحدد حكم taqeem (id ليس arbiter/bawadir/rufof وللجهة مكشطة/بروفايل رسمي مباشر)، وتُترك للتدقيق المخصص لمجمّع bawadir"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: المضيف المباشر الوحيد هو taqeem.gov.sa (www.taqeem.gov.sa يعيد نفس التحويل؛ لا مضيفات أخرى). _data/fetch_profiles/taqeem.json يستخدم استراتيجية html-section بترويسات headers=[] ويحدد عنوانين فقط: https://taqeem.gov.sa/rules/category/t-mym-8 (303 -> /en/rules/category/t-mym-8 -> 301 -> /en/rules/category/generalization-8) وhttps://taqeem.gov.sa/en/rules/category/generalization-8 (HTTP 200 text/html 84,095 bytes، الصفحتان تعرضان البطاقات الأربعة).",
+    "روابط المرفقات في discovered.circular_urls (لا يجلبها الفحص الدوري): https://taqeem.gov.sa/web/content/portal.rules/78/attachment_ar?download=false (HTTP 206 range، application/pdf، 9,319,148 bytes، Last-Modified Sun, 20 Dec 2026 08:36:31 GMT)، و79 (3,494,632 bytes، 01 Nov 2026 08:49:20 GMT)، و77 (4,048,504 bytes، 01 Nov 2026 08:44:54 GMT)، و75 (4,766,037 bytes، 01 Nov 2026 08:34:01 GMT)؛ جميعها Content-Disposition: inline; filename=attachment_ar.pdf وهي روابط تحميل Odoo العامة الظاهرة في HTML وليست API داخليًا. /rules/detail يعيد 400 ولا يُستخدم.",
+    "الإدراج https://taqeem.gov.sa/ يعيد 303 -> /en/ -> 301 -> /en (HTTP 200)؛ المشروع لا يملك assets/ ولا ملفات taqeem، و_data/circulars.json و_data/manual_items.json فيهما 0 ذكر لـ taqeem، و_data/feeds.json لا يحتوي أي خلاصة لـ taqeem. لا توجد RSS/Atom ولا JSON API ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy مستخدمة؛ sitemap.xml (HTTP 200 application/xml، 9,972 bytes، 112 <loc>) يسرد /privacy-policy و/terms-service و/rules/category/t-mym-8 ولا يسرد المرفقات.",
+    "robots.txt: https://taqeem.gov.sa/robots.txt -> 303 /en/robots.txt -> HTTP 200 text/plain 107 bytes: «User-agent: *» ثم «Sitemap: http://taqeem.gov.sa/sitemap.xml» وتعليقات custom، بلا Allow/Disallow وبلا Crawl-delay. وفق RFC 9309 longest-match جميع مسارات taqeem المستخدمة مسموحة لأي UA (common.UA المزيف والوصفي)؛ لا يوجد أي مسار Disallowed ولا Crawl-delay. اختبار UA وصفي t3meem-audit/1.0 وcurl الافتراضي أعاد 200 مع ssl_verify_result=0.",
+    "الشروط: صفحة شروط الاستخدام الرسمية موجودة (HTTP 200، آخر تعديل 23/12/2026 11:18) ولا تمنع scraping/crawling/robots صراحةً، لكنها تقصر استخدام المحتوى على الأغراض الشخصية غير التجارية وتمنع حرفيًا «تعديل، ونشر، ونقل، وبيع، وإعادة إنتاج، واشتقاق، وتوزيع، وعرض، وأي شكل من أشكال استغلال أي محتوى، كلياً كان أم جزئياً» إلا بموجب صريح، وتمنع «تخزين أي جزء من أجزاء المحتوى الكترونياً» و«نسخ، أو تخزين، أو نشر، أو توزيع» أي محتوى بدون إذن صريح من الهيئة؛ والتذييل «جميع الحقوق محفوظة ... © 2026». صفحة الخصوصية (آخر تعديل 08/01/2025) لا تحظر الحصد، وسياسة التدريب (14/09/2025) تخص الدورات والاختبارات، ولا توجد صفحة بيانات مفتوحة/شروط API (/open-data و/terms و/terms-of-use و/conditions و/disclaimer و/copyright و/usage-policy و/acceptable-use و/privacy-statement كلها 404).",
+    "سلوك السكربتات: لا يوجد سكربت مخصص لـ taqeem؛ inspect_websites.py يجلب صفحتي fetch_urls في البروفايل عبر common.fetch_page بـGET ثم يتبع حتى صفحتين داخليتين ذات صلة (follow=2) ويستبعد PDF من التنزيل؛ verify_site_profile.py --live يجلب صفحتي البروفايل فقط ويجتاز الإثبات الحي ([OK] http=200 bytes=85988 candidates=0 kw=5)؛ monitor.py يستدعي inspect_websites بـthreads=12؛ probe_authorities.py يجلب الإدراج فقط؛ coverage_audit.py يقرأ الحالة المحفوظة/لقطة بوادر ولا يجلب taqeem. الطبقة تستخدم common.UA متصفح Chrome/122 مزيفًا وترويسات BROWSER_HEADERS، ولا تفحص robots.txt أو Crawl-delay برمجيًا، وتحتوي insecure_fallback=True إلى curl -k عند فشل TLS (لم يُستخدم لأن TLS سليم). لا CAPTCHA/login/paywall/TLS bypass ولا ترويسات خفية.",
+    "الوتيرة والحجم مهذوبان حاليًا: طلبان HTML فقط لـ taqeem لكل فحص دوري (+ حتى صفحتين مكتشفتين)، مع كاش 900s وretries=1 وtimeout 20/25 ثانية وعدم تنزيل مرفقات PDF (إجماليها ~21.6MB) آليًا؛ لا طلبات متوازية ثقيلة خاصة بـ taqeem.",
+    "حقوق النشر/إعادة النشر: الأرشيف الحالي link-only فعليًا ولا يحتوي عناصر أو ملفات taqeem (0 في circulars.json/manual_items.json، لا مجلد assets، البروفايل يسجل فقط عنواني القسم وأربعة روابط مرفقات). لذلك لا يوجد ترخيص/إعادة نشر عام قائمة الآن؛ لكن أي إضافة مستقبلية تنزّل PDF أو تحفظ HTML/نصًا وتنشره علنًا ستتعارض مع منع النسخ/النشر/التوزيع/التخزين الإلكتروني دون إذن صريح، فيجب الاكتفاء بالبيانات الوصفية والرابط الرسمي والإسناد أو الحصول على إذن.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا (بما فيه /en/regulators/taqeem) و_data/bawadir_window.json يضم 8 عناصر regulator=taqeem؛ شروط bawadir.io البند 8(b) تحظر scrape/crawl/robot/automated means والبند 8(a) يحظر copy/republish/redistribute خارج الاستخدام الداخلي والبند 8(c) يحظر تدريب نماذج AI. robots الخاص بـ bawadir.io يسمح بالمسار المستخدم وبلا Crawl-delay، لكن الشروط تمنع الوصول الآلي. تُسجَّل كمخالفة مشتركة في تدقيق المجمّع ولا تحدد حكم taqeem.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json (taqeem، 2026-12-22، status=ok، tls_insecure=false، 3 صفحات: /، /rules، /vendor-announcement) و_data/authority_probe.json (HTTP 200، 148,048 bytes، feeds=[sitemap]) و_data/sweep_log.json (checked 2026-12-21، لا تعاميم داخل النافذة) لا تعرض أي تعارض؛ تشغيل verify_site_profile.py --id taqeem --live في 2026-12-26 نجح."
+  ],
+  "required_changes": [
+    "إبقاء taqeem link-only: عدم إعادة استضافة ملفات PDF الكاملة (4 ملفات ~21.6MB) أو لقطات HTML أو نص مستخرج منشور علنًا دون إذن كتابي صريح من الهيئة السعودية للمقيمين المعتمدين؛ عند إدراج أي سند مستقبلي اقتصر على البيانات الوصفية (العنوان/التاريخ/النوع) ورابط المصدر الرسمي taqeem.gov.sa مع إسناد واضح للجهة وعدم الإيحاء برعاية أو استخدام تجاري.",
+    "استبدال common.UA المزيف (Chrome/122) وترويسات محاكاة المتصفح BROWSER_HEADERS بوكيل وصفي مثل «t3meem-archive/1.0 (+contact/URL)» وإزالة التمويه غير الضروري، لأن taqeem.gov.sa يستجيب HTTP 200 لوكيل وصفي وcurl عادي مع TLS سليم.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا قبل جلب أي مسار في common.fetch_page وتعيميمها على inspect_websites.py وverify_site_profile.py وprobe_authorities.py؛ robots الحالي يسمح بكل المسارات وبلا Crawl-delay لكن يجب ألا يعتمد ذلك على الفحص اليدوي.",
+    "تعطيل أو تقييد insecure_fallback (curl -k) لمضيف taqeem.gov.sa لأنه يتحقق بنجاح (ssl_verify_result=0، tls_insecure=false)، ومنع السقوط الصامت إلى -k عالميًا.",
+    "إبقاء الوتيرة منخفضة وإضافة مهلة/حد معدل مهذب لكل مضيف (الاكتفاء بصفحتي قسم التعاميم وعدم تنزيل PDF أثناء الفحص الدوري، مع الإبقاء على كاش 900s وretries=1 وtimeout 20–25s وfollow≤2).",
+    "مراجعة صفحة شروط الاستخدام وسياسة الخصوصية دوريًا (شروط الاستخدام محدثة 23/12/2026) وتوثيق أي طلب إذن/توضيح من الهيئة بخصوص الأرشفة الآلية والنشر؛ وتجنب أي استخدام لـ/rules/detail أو واجهات غير عامة، وعدم استخدام أي محتوى taqeem لتدريب نماذج.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى bawadir خارج الاستخدام الداخلي وعدم استخدامه لتدريب نماذج AI؛ يُعالج في التدقيق المخصص لـ bawadir ولا يغيّر حكم taqeem."
+  ],
+  "mitigations": [
+    "البروفايل الحالي link-only ويحفظ روابط القسم والمرفقات فقط؛ الأرشيف لا يحتوي أي عناصر أو ملفات taqeem (0 في circulars.json/manual_items.json، لا assets) فلا إعادة استضافة قائمة الآن.",
+    "طلبات الفحص محدودة بصفحتي HTML (قسم التعاميم العربي والإنجليزي) مع كاش 900s وretries=1 وtimeout 20–25s وfollow≤2، ولا تُجلب ملفات PDF الأربعة آليًا في inspect_websites.py أو verify_site_profile.py.",
+    "TLS متحقق عادي دون -k (ssl_verify_result=0، inspection_state.tls_insecure=false)، ولا تُستخدم ترويسات تجاوز أو CAPTCHA/login/paywall أو نقاط API داخلية؛ يُبقى GET العام فقط.",
+    "الإسناد الواضح «الهيئة السعودية للمقيمين المعتمدين — taqeem.gov.sa» وحفظ رابط المصدر الرسمي لأي عنصر مستقبلي، مع الامتناع عن أي استخدام تجاري أو إيحاء برعاية الهيئة.",
+    "عدم نشر أي PDF أو HTML كامل أو نص مستخرج من taqeem في المستودع العلني ما لم يوجد إذن صريح؛ الاكتفاء بالوصف والرابط الرسمي إلى أن يُحسم الإذن/التوضيح مع الهيئة.",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو شروط الاستخدام أو عند إضافة تنزيل/أرشفة فعلية لملفات taqeem، والاحتفاظ بلقطة bawadir للاستخدام الداخلي فقط لحين معالجة التدقيق المخصص للمجمّع."
+  ],
+  "evidence": [
+    {
+      "url": "https://taqeem.gov.sa/robots.txt",
+      "quote": "\n\nUser-agent: *\nSitemap: http://taqeem.gov.sa/sitemap.xml\n\n\n##############\n#   custom   #\n##############\n\n\n",
+      "note": "HTTP/2 303 إلى /en/robots.txt ثم HTTP/2 200 text/plain، 107 bytes. لا Allow/Disallow ولا Crawl-delay. نفس النتيجة مع common.UA (Chrome/122) ومع UA وصفي t3meem-audit/1.0 وcurl الافتراضي؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://taqeem.gov.sa/",
+      "quote": "HTTP/2 303 (location: /en/) -> HTTP/2 301 (location: /en) -> HTTP/2 200 text/html; footer: «جميع الحقوق محفوظة الهيئة السعودية للمقيّمين المعتمدين © 2026»",
+      "note": "الإدراج الرسمي في authorities.json؛ يعيد 200 وينتهي إلى /en. لا ملفات/عناصر taqeem في الأرشيف (circulars.json 0، manual_items.json 0، feeds.json 0، لا مجلد assets)."
+    },
+    {
+      "url": "https://taqeem.gov.sa/rules/category/t-mym-8",
+      "quote": "HTTP/2 303 -> /en/rules/category/t-mym-8 -> HTTP/2 301 -> /en/rules/category/generalization-8 HTTP/2 200 text/html; href=\"/web/content/portal.rules/78/attachment_ar?download=false\" (وكذلك 79 و77 و75)",
+      "note": "المصدر الأول في البروفايل (html-section، headers=[]). الصفحة الإنجليزية 84,095 bytes وتعرض البطاقات الأربعة وروابط المرفقات. verify_site_profile.py --id taqeem --live: [OK] http=200 bytes=85988 candidates=0 kw=5 (EXIT=0)."
+    },
+    {
+      "url": "https://taqeem.gov.sa/en/rules/category/generalization-8",
+      "quote": "/web/content/portal.rules/78/attachment_ar?download=false ; /web/content/portal.rules/79/attachment_ar?download=false ; /web/content/portal.rules/77/attachment_ar?download=false ; /web/content/portal.rules/75/attachment_ar?download=false",
+      "note": "المصدر الثاني في البروفايل؛ HTTP 200 text/html. يعيد نفس روابط المرفقات الأربعة. لا توجد روابط RSS/Atom/JSON API أو نقاط داخلية في الصفحة."
+    },
+    {
+      "url": "https://taqeem.gov.sa/web/content/portal.rules/78/attachment_ar?download=false",
+      "quote": "HTTP/2 206 content-type: application/pdf; content-disposition: inline; filename=attachment_ar.pdf; content-range: bytes 0-1023/9319148; last-modified: Sun, 20 Dec 2026 08:36:31 GMT",
+      "note": "طلب range حي أثبت أن الرابط يخدم PDF بحجم 9,319,148 bytes؛ البروفايل يسجله ولا يجلب الملف، والأرشيف لا يعيد استضافته."
+    },
+    {
+      "url": "https://taqeem.gov.sa/web/content/portal.rules/79/attachment_ar?download=false",
+      "quote": "HTTP/2 206 content-type: application/pdf; content-disposition: inline; filename=attachment_ar.pdf; content-range: bytes 0-1023/3494632; last-modified: Sun, 01 Nov 2026 08:49:20 GMT",
+      "note": "PDF بحجم 3,494,632 bytes؛ غير منزّل/منشور في الأرشيف."
+    },
+    {
+      "url": "https://taqeem.gov.sa/web/content/portal.rules/77/attachment_ar?download=false",
+      "quote": "HTTP/2 206 content-type: application/pdf; content-disposition: inline; filename=attachment_ar.pdf; content-range: bytes 0-1023/4048504; last-modified: Sun, 01 Nov 2026 08:44:54 GMT",
+      "note": "PDF بحجم 4,048,504 bytes؛ غير منزّل/منشور في الأرشيف."
+    },
+    {
+      "url": "https://taqeem.gov.sa/web/content/portal.rules/75/attachment_ar?download=false",
+      "quote": "HTTP/2 206 content-type: application/pdf; content-disposition: inline; filename=attachment_ar.pdf; content-range: bytes 0-1023/4766037; last-modified: Sun, 01 Nov 2026 08:34:01 GMT",
+      "note": "PDF بحجم 4,766,037 bytes؛ غير منزّل/منشور في الأرشيف."
+    },
+    {
+      "url": "https://taqeem.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> ... <loc>http://taqeem.gov.sa/terms-service</loc> ... <loc>http://taqeem.gov.sa/privacy-policy</loc> ... <loc>http://taqeem.gov.sa/rules/category/t-mym-8</loc>",
+      "note": "HTTP 200 application/xml;charset=utf-8، 9,972 bytes و112 عنصر <loc>. يسرد صفحات السياسات وقسم التعاميم ولا يسرد ملفات المرفقات."
+    },
+    {
+      "url": "https://taqeem.gov.sa/ar/terms-service",
+      "quote": "وبإمكان مستخدمي البوابة استخدام المحتوى لأغراضهم الشخصية غير التجارية حصراً. يمنع “تعديل، ونشر، ونقل، وبيع، وإعادة إنتاج، واشتقاق، وتوزيع، وعرض، وأي شكل من أشكال استغلال أي محتوى، كلياً كان أم جزئياً”، ما عدا المسموح به صراحةً في هذه الاتفاقية. ... يمنع تخزين أي جزء من أجزاء المحتوى الكترونياً. ما عدا المسموح به صراحةً من قبل قوانين حقوق النشر، فإنه من غير المسموح “نسخ، أو تخزين، أو نشر، أو توزيع” أي محتوى بدون إذن صريح من الهيئة.",
+      "note": "صفحة شروط الاستخدام العربية (HTTP 200، آخر تعديل 23/12/2026 11:18). لا منع صريح للزحف/الحصد الآلي/البوتات، لكن قيود النسخ والنشر والتوزيع والتخزين الإلكتروني صريحة."
+    },
+    {
+      "url": "https://taqeem.gov.sa/en/terms-service",
+      "quote": "Users of the portal can use the content exclusively for their personal, non-commercial purposes. It is prohibited \"to modify, publish, transfer, sell, reproduce, derive, distribute, display and any form of exploitation of any content, in whole or in part\", except as expressly permitted in this Convention. ... No part of content is stored electronically. Except as expressly permitted by copyright laws, it is not permitted to \"copy, store, publish or distribute\" any content without the express permission of the Authority.",
+      "note": "HTTP 200 text/html؛ الترجمة الإنجليزية المطابقة للعربية، آخر تعديل 23/12/2026 11:18 بتوقيت السعودية."
+    },
+    {
+      "url": "https://taqeem.gov.sa/en/privacy-policy",
+      "quote": "The site and services provided by the Authority are available for your personal use, and your access and use of these services are subject to the terms outlined in the privacy policy and the laws of the Kingdom of Saudi Arabia.",
+      "note": "HTTP 200؛ آخر تعديل 08/01/2025. سياسة الخصوصية للبيانات الشخصية ولا تحظر الحشد الآلي أو الزحف أو البوتات."
+    },
+    {
+      "url": "https://taqeem.gov.sa/training-prg?tab=policy",
+      "quote": "Do not publish or disclose training curricula, test questions, or discussions, whether directly or indirectly.",
+      "note": "HTTP 200؛ آخر تعديل 14/09/2025. سياسة التدريب/الاختبارات وليست شروط استخدام الموقع ولا تتضمن منعًا للحصد الآلي."
+    },
+    {
+      "url": "https://taqeem.gov.sa/open-data",
+      "quote": "HTTP/2 404",
+      "note": "لا توجد صفحة بيانات مفتوحة أو شروط API؛ كما تعيد /terms و/terms-of-use و/conditions و/disclaimer و/copyright و/usage-policy و/acceptable-use و/privacy-statement كلها HTTP 404."
+    },
+    {
+      "url": "https://taqeem.gov.sa/",
+      "quote": "common.py: UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'; BROWSER_HEADERS = ['Accept-Language: ar,en;q=0.9','Upgrade-Insecure-Requests: 1']; fetch_page(..., insecure_fallback=True, retries=1); no robots/Crawl-delay check",
+      "note": "دليل سلوك السكربتات: UA متصفح مزيف، لا فحص robots برمجيًا، وسقوط عام إلى curl -k عند أخطاء TLS؛ لكن taqeem TLS سليم ولا يُستخدم -k، والطلبات الحالية صفحتا HTML فقط مع كاش 900s."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html؛ البند 8 من شروط bawadir.io. bawadir_probe.py يخالفه صراحةً (GLOBAL/SHARED) ولا يحدد حكم taqeem."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n... (لا يوجد Crawl-delay)",
+      "note": "HTTP 200 text/plain؛ المسارات المستخدمة /en/regulators و/en/regulators/taqeem?... مسموحة في robots رغم أن الشروط تمنع الوصول الآلي."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/taqeem",
+      "quote": "HTTP/2 200 text/html؛ 18 معرّف taqeem-* ظاهر في الصفحة الحية؛ _data/bawadir_window.json يضم 8 عناصر regulator=taqeem (نافذة 2026-09-21..2026-12-22)",
+      "note": "دليل ظهور taqeem فعليًا في لقطة المجمّع؛ coverage_audit.py يقرأ اللقطة محليًا. تُسجَّل مخالفة bawadir كـGLOBAL/SHARED فقط ولا تحدد حكم taqeem."
+    }
+  ]
+}
