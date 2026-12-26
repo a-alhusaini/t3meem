@@ -23,7 +23,8 @@
   "www.ia.gov.sa",
   "www.uqn.gov.sa",
   "www.saudiexchange.sa",
-  "www.gso.org.sa"
+  "www.gso.org.sa",
+  "web.awqaf.gov.sa"
  ],
  "blocked_url_prefixes": []
 }
