@@ -34,7 +34,7 @@
   - `/knowledge-centre/decisions-and-regulations/ministerial-decisions/355624` — «قرار وزاري توطين عقود التشغيل والصيانة 35490».
   - `/knowledge-centre/decisions-and-regulations/ministerial-decisions/145268` — «قرار تحديث بيانات ومواقع المنشآت 145268» مع PDF `/sites/default/files/2024-05/145268.pdf`.
   - `/knowledge-centre/decisions-and-regulations/ministerial-decisions/05012024` — «قرار اعتماد القواعد والإجراءات المنظمة للتسوية الودية في الخلافات العمالية».
-- أقسام رسمية ذات صلة: `knowledge-centre/decisions-and-regulations/regulation-and-procedures` (الأنظمة/اللوائح/الأدلة/الإجراءات/المخالفات)، و`media-center/announcements` (83 إعلانًا عبر 7 صفحات).
+- أقسام رسمية ذات صلة: `knowledge-centre/decisions-and-regulations/regulation-and-procedures` (الأنظمة/اللوائح/الأدلة/الإجراءات/المخالفات)، و`media-center/announcements` (83 إعلانًا عبر 7 صفحات؛ صفحة HTML الرسمية `https://www.hrsd.gov.sa/media-center/announcements` تعرض أول 12 إعلانًا وتصلح كبديل مباشر).
 - خلاصة RSS: `https://www.hrsd.gov.sa/rss.xml` تعمل (RSS 2.0، 50 عنصرًا) لكن روابط العناصر تشير إلى `http://backend-prod.backend.svc.cluster.local` (رابط داخلي غير قابل للوصول) والعنوان يحمل رابط الموقع داخل HTML؛ وهي أخبار عامة وليست خلاصة تعاميم.
 - خرائط الموقع: `https://www.hrsd.gov.sa/sitemap.xml` فهرس من صفحتين `urlset` عامتين (~915KB و873KB) ولا تتفوق على الواجهة المباشرة.
 - المسارات المباشرة `/api/v2/mobile/decisions` و`/api/v1/stelios/view/decision/compiled` تعيد صفحة 404 HTML؛ الصحيح هو `/api/proxy?path=...`.
