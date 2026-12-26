@@ -1,0 +1,65 @@
+{
+  "id": "moh",
+  "authority": "وزارة الصحة",
+  "strategy": "rss",
+  "summary": "لا يوجد في بوابة وزارة الصحة (www.moh.gov.sa) قسم تعاميم منفصل؛ أفضل طريقة رسمية مباشرة هي خلاصتا RSS الرسميتان لإعلانات الوزارة وأخبار الوزارة (RssGenerator، آخر 20 عنصرًا لكل خلاصة) لاكتشاف الجديد بسرعة، مع صفحة إعلانات الوزارة HTML الثابتة (64 صفحة عبر ?PageIndex=N) لأرشيف الإعلانات، وخريطة الموقع الرسمية SiteMap/sitemap.xml (15,428 رابطًا) لأرشيف الأخبار، إضافة إلى صفحة الأنظمة واللوائح وصفحة مرفقات اللائحة التنفيذية لنظام المؤسسات الصحية الخاصة (64 ملف PDF) للجانب التنظيمي.",
+  "listing": "https://www.moh.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية لإعلانات الوزارة (20 عنصرًا، title/link/pubDate)؛ الرابط نفسه المُعلن في صفحة خدمة RSS. ملاحظة: robots.txt يمنع مسار RssGenerator صراحةً."
+    },
+    {
+      "url": "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية لأخبار الوزارة (20 عنصرًا)؛ مفيدة خصوصًا لأن صفحة أخبار الوزارة HTML تُحمّل القائمة عبر JavaScript من SharePoint REST المحجوب."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية لإعلانات الوزارة: HTML ثابت من الخادم يعرض 9-10 إعلانات في الصفحة مع تاريخ هجري وعنوان ورابط /Ministry/MediaCenter/Ads/Pages/<slug>.aspx؛ الترقيم عبر ?PageIndex=2..64."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/rules/pages/default.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية للأنظمة واللوائح؛ تعرض نصًا ثابتًا وآخر تحديث (الدليل الإرشادي 20-02-2026) وروابط الأنظمة، أما مكتبة المستندات (قائمة «المستندات») فتُجلب عبر SharePoint REST المحجوب فلا تظهر القائمة في HTML."
+    },
+    {
+      "url": "https://www.moh.gov.sa/eservices/licences/pages/regulations-annexes.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة مرفقات اللائحة التنفيذية لنظام المؤسسات الصحية الخاصة (خدمات التراخيص الصحية): HTML ثابت فيه 64 رابط PDF مباشرًا تحت /eServices/Licences/Documents/."
+    },
+    {
+      "url": "https://www.moh.gov.sa/SiteMap/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية الشاملة (15,428 رابطًا مع lastmod، ~3.57MB): 622 رابط إعلانات و12,328 رابط أخبار؛ تُستخدم لاستخراج أرشيف الأخبار/الإعلانات الكامل وتصفية المسارات لأن صفحات الأخبار لا تعرض القائمة في HTML."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.moh.gov.sa/Ministry/MediaCenter/Ads/Pages/Ads-2026-12-15-001.aspx",
+      "https://www.moh.gov.sa/Ministry/MediaCenter/Ads/Pages/ads-2026-011-17-001.aspx",
+      "https://www.moh.gov.sa/Ministry/MediaCenter/News/Pages/news-2026-12-22-001.aspx",
+      "https://www.moh.gov.sa/Ministry/MediaCenter/News/Pages/news-2026-12-21-001.aspx",
+      "https://www.moh.gov.sa/eServices/Licences/Documents/1.pdf",
+      "https://www.moh.gov.sa/eServices/Licences/Documents/4.pdf",
+      "https://www.moh.gov.sa/Ministry/Rules/Documents/Private-Health-Institutions-Law.pdf"
+    ],
+    "feeds": [
+      "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+      "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc"
+    ],
+    "notes": "تم الفحص الحي: لا يوجد قسم تعاميم مخصص على البوابة (مسارات مثل /ministry/rules/pages/circulars.aspx و/Ministry/MediaCenter/Circulars/Pages/default.aspx و/Ministry/HealthFacilities/... تعيد 404)، ولا توجد مسارات circular/memo/letter/directive في sitemap.xml. خلاصتا RSS الرسميتان تعيدان text/xml بحجم ~12KB و20 عنصرًا لكل منهما (أحدث إعلان 2026-12-15 «الصحة تعلن نتائج استشارة أولويات تحسين واجهات المنصات الرقمية»، وأحدث خبر 2026-12-22 «الصحة تحث على التطعيم ضد الإنفلونزا...»). صفحة الإعلانات أعادت HTTP 200 بحجم ~108KB وفيها 9 إعلانات في الصفحة الأولى و64 صفحة (?PageIndex=1..64، الصفحة 64 تعرض 6 إعلانات قديمة حتى 1428هـ)؛ إجمالي روابط الإعلانات في sitemap 622. صفحة الأخبار أعادت HTML بحجم ~107KB لكن بلا عناصر أخبار ثابتة لأن JavaScript يجلب قائمة «الصفحات» من https://www.moh.gov.sa/Ministry/MediaCenter/News/_api/web/lists/getbytitle('الصفحات')/items؛ وsitemap يضم 12,328 رابط خبر. صفحة الأنظمة واللوائح (~118KB) تعرض آخر تحديث وآخر مستند «الدليل الإرشادي للتعامل مع الحالات المستقرة العاجلة وغير العاجلة» (20-02-2026)، وقائمتها تُجلب من SharePoint REST عبر https://www.moh.gov.sa/Ministry/Rules/_api/web/lists/getbytitle('المستندات')/items لكن كل مسارات _api و_vti_bin وlists.asmx و/osssearchresults تعيد تحويل 302 إلى الجذر أو WAF Request Rejected أو 404، فلا توجد واجهة JSON/API عامة قابلة للحصد. صفحة مرفقات اللائحة التنفيذية (~145KB) تسرد 64 ملف PDF مباشرًا لمرفقات التراخيص الصحية (مثل 1.pdf الرسوم الفنية والهندسية، 4.pdf نظام التخلص الآمن من النفايات الطبية) وهي أنظمة/متطلبات وليست تعاميم دورية. TLS سليم (ssl_verify_result=0) دون حاجة لـ -k، ولا ترويسات إلزامية (يعمل حتى بلا User-Agent، ونستخدم Mozilla/5.0)."
+  },
+  "limits": "لا ينشر الموقع قائمة تعاميم دورية للمنشآت الصحية؛ لذلك تُستخدم خلاصات RSS وصفحة الإعلانات وأرشيف الأخبار في sitemap كأفضل بديل رسمي مباشر، وقد تظهر التعاميم ضمن الإعلانات/الأخبار فقط. خلاصة RSS تعيد آخر 20 عنصرًا فقط ولا تدعم الترقيم، وصفحة الإعلانات مقسمة إلى 64 صفحة (?PageIndex=) و10 عناصر/صفحة. صفحة الأخبار وقائمة مستندات الأنظمة تعتمد على SharePoint REST (_api) المحجوب (302 إلى الجذر)، لذا أرشيف الأخبار الكامل يُستخرج من SiteMap/sitemap.xml (3.57MB) لا من صفحة الأخبار، ولا يمكن جلب عناصر مكتبة «المستندات» (الأنظمة واللوائح) آليًا إلا إن ظهرت روابط PDF مباشرة في صفحات أخرى. robots.txt يمنع صراحةً RssGenerator.aspx ومعامل ?PageIndex=، ويلزم مراعاة ذلك عند الجدولة؛ كما يشير إلى SiteMap/sitemap.xml. لا توجد واجهة JSON API أو listfeed أو owssvr قابلة للاستخدام. عناوين الأخبار/الإعلانات عربية وتواريخها في صفحات HTML هجرية عادةً بينما pubDate في RSS ميلادي."
+}
