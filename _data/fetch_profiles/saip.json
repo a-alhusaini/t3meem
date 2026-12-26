@@ -1,0 +1,44 @@
+{
+  "id": "saip",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "strategy": "html-section",
+  "summary": "الطريقة الرسمية المباشرة هي جلب قسم «الأنظمة واللوائح» https://saip.gov.sa/ar/resources/lows-and-regulations/systems-and-regulations الذي يعيد HTML متكاملًا يتضمن 27 نظامًا ولائحة وضابطًا مع تواريخ النشر وأرقام الوثائق وروابط PDF عبر /api/proxy-file. ويُضاف إليه قسم المركز الإعلامي https://saip.gov.sa/ar/media-center/media-library/media-center الذي يتضمن 277 خبرًا/إعلانًا كاملةً داخل حمولة Next.js (RSC) مع التاريخ والرابط. لا توجد خلاصة RSS/Atom ولا واجهة JSON لقائمة التعاميم؛ وواجهة /api/search للبحث فقط.",
+  "listing": "https://saip.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+    "Accept-Language: ar,en;q=0.8"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://saip.gov.sa/ar/resources/lows-and-regulations/systems-and-regulations",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Accept-Language: ar,en;q=0.8"
+      ],
+      "note": "قسم الأنظمة واللوائح الرسمي (27 عنصرًا): الأنظمة واللوائح والضوابط والقواعد التنفيذية مع التاريخ ورقم النشر ورابط PDF مباشر. الصفحة تعيد أول 6 بطاقات مرئية لكن حمولة RSC في HTML تحمل القائمة الكاملة الـ27. أحدث العناصر: اللائحة التنفيذية لنظام حماية المؤشرات الجغرافية (2026-11-01، 2026-39-01)، نظام براءات الأختراع ونماذج المنفعة (2026-10-22، م/102)، نظام التصميمات التخطيطية للدارات المتكاملة (2026-10-20)، نظام حقوق المؤلف (2026-02-26، م/169)."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/media-center/media-library/media-center",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Accept-Language: ar,en;q=0.8"
+      ],
+      "note": "المركز الإعلامي الرسمي (277 خبرًا وإعلانًا): القائمة كاملةً مضمّنة في حمولة RSC داخل HTML مع publishDate وhref لكل عنصر، والترقيم يتم في المتصفح. أحدث العناصر: 2026-12-21 «مجلس إدارة الهيئة السعودية للملكية الفكرية يعقد اجتماعه (الثالث والأربعون)»، 2026-12-17 بروتوكول مدريد، 2026-11-17 تقرير الأصول غير الملموسة، 2026-10-20 موافقة مجلس الوزراء على أربعة أنظمة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://saip.gov.sa/api/proxy-file?path=%2Fsites%2Fdefault%2Ffiles%2Fsaip_legal%2Fdocuments%2FPolicy.pdf&action=download",
+      "https://saip.gov.sa/ar/media-center/media-library/media-center/3177",
+      "https://saip.gov.sa/ar/media-center/media-library/media-center/3166",
+      "https://saip.gov.sa/ar/media-center/media-library/media-center/3140",
+      "https://saip.gov.sa/ar/media-center/media-library/media-center/3115"
+    ],
+    "feeds": [],
+    "notes": "تم التحقق حيًا: صفحة الأنظمة واللوائح تعيد HTTP 200 بحجم ~314KB وتحتوي 27 عنصرًا في حمولة self.__next_f.push (منها ضوابط ومعايير تسجيل الأسماء العائلية كعلامات تجارية 2026-03-29، ضوابط استخدام اسم السعودية 2026-03-29، قواعد الترخيص لتقديم خدمات الملكية الفكرية 2025-07-31، نظام المؤشرات الجغرافية 2025-11-17 م/102). روابط PDF تُخدَّم عبر /api/proxy-file وتعيد HTTP 200 وContent-Type: application/pdf (مثال Policy.pdf بحجم 1,151,060 بايت). المركز الإعلامي يعيد HTTP 200 بحجم ~445KB ويحتوي 277 معرفًا/خبرًا مضمّنًا في RSC مع publishDate (أحدثها 2026-12-21). لا توجد خلاصة RSS/Atom: /rss.xml يعيد صفحة SPA وليست XML، و/ar/rss.xml و/feed و/ar/feed تعيد 404. sitemap.xml يحتوي 506 رابطًا لصفحات ثابتة فقط ولا يتضمن تفاصيل الأخبار أو وثائق الأنظمة. الخادم الخلفي externalportal-backend-production.saip.gov.sa يعيد 403 مباشرةً بينما الوكيل الرسمي /api/proxy-file و/api/search يعملان. واجهة /api/search الرسمية (searchKey, page, lang, type, items_per_page) للبحث فقط ولا تُرجع قائمة كاملة؛ بحث «تعميم» و«الأنظمة» و«قرار» أعاد data فارغة وبحث «نظام» أعاد نتائج متفرقة. الصفحة الإنجليزية /en/resources/lows-and-regulations/systems-and-regulations تعمل أيضًا (HTTP 200) بنفس العناصر."
+  },
+  "limits": "لا يوجد قسم مخصص باسم «تعاميم» أو خلاصة RSS/Atom أو JSON API لقائمة الوثائق؛ لذلك أفضل مصدر رسمي هو قسم الأنظمة واللوائح (27 وثيقة تنظيمية) مع المركز الإعلامي للإعلانات والأخبار (277 عنصرًا). الترقيم في المركز الإعلامي يتم من جهة المتصفح ومعامل ?page=2 يُتجاهل لأن كل العناصر مضمّنة في HTML. تواريخ بطاقات الأنظمة تُعرض بأرقام عربية-هندية (مثل ١٣‏/٣‏/٢٠٢٢) بينما توفر حمولة RSC الحقل durationDateValue بصيغة ISO؛ وتواريخ الأخبار بصيغة DD.MM.YYYY. روابط PDF عبر /api/proxy-file بمسارات percent-encoded مزدوجة وتعمل GET عاديًا؛ لا حاجة لـ TLS fallback (الشهادة سليمة) ولا لإرسال ملفات تعريف ارتباط. الموقع Next.js وقد تتغير أسماء chunks لكن البيانات الحالية مضمّنة في HTML؛ لا تعتمد الصفحة على المتصفح لاستخراج القائمة.",
+  "blocked_reason": ""
+}
