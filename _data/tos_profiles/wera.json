@@ -1,0 +1,142 @@
+{
+  "id": "wera",
+  "authority": "هيئة تنظيم المياه والكهرباء (الهيئة السعودية لتنظيم الكهرباء — سيرا / SERA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "الموقع الرسمي www.sera.gov.sa (Sitecore JSS لدى الهيئة السعودية لتنظيم الكهرباء، ومكرر وظيفيًا مع sera) يسمح بكل المسارات في robots.txt بلا Crawl-delay، ولا يوجد في سياسة الاستخدام أو صفحات السياسات منع صريح للحصد/الزحف الآلي. لكن سياسة الاستخدام تحظر الاعتراض أو التحميل غير المعقول على البنية التحتية، وتحصر نسخ/تحميل/توزيع/عرض محتويات البوابة علنًا أو تجاريًا بموافقة خطية مسبقة من إدارة البوابة، كما أن الجالب يعتمد على واجهة Sitecore SSC شبه العامة /sitecore/api/ssc/aggregate/content/Items بمفتاح sc_apikey مضمّن في JS. الأرشيف الحالي لا يحتوي أي عنصر أو ملف من sera.gov.sa فلا توجد إعادة استضافة قائمة. الحكم مشروط بالحفاظ على وتيرة منخفضة، وعدم إعادة نشر PDF/HTML كامل علنًا دون إذن، وتوثيق الاعتماد على واجهة غير موثقة كـAPI عام.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/wera.json (+ _data/fetch_profiles/sera.json المكرر وظيفيًا) — واجهة Sitecore SSC الرسمية",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Rule%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+        "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Guideline%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+        "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27News%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.sera.gov.sa/robots.txt أعاد HTTP 200 text/plain: «User-agent: *\\nDisallow:\\nSitemap: https://www.sera.gov.sa/sitemap.xml»؛ قاعدة Disallow فارغة تعني السماح بكل المسارات وفق RFC 9309، ولا يوجد Crawl-delay. https://sera.gov.sa/robots.txt يعيد نفس المحتوى (HTTP 200). جميع مسارات /sitecore/api/ssc/aggregate/content/Items مسموحة لـ common.UA (Chrome/122) ولأي UA آخر. الطلبات الثلاثة أعادت HTTP 200 application/json (17,265؛ 44KB نحو؛ 535KB نحو) مع TLS صالح دون -k؛ بدون sc_apikey تعيد HTTP 400.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/usage-policy",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/privacy-policy",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/channels-terms-and-conditions",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/access-policy-to-digital-governmental-information-and-services",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/open-data-policy",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/open-data",
+        "https://www.sera.gov.sa/ar/abouttheorganization/service-level-agreement"
+      ],
+      "terms_findings": "صفحة «سياسة الإستخدام» (HTTP 200، آخر تعديل 2025-04-08) هي الشروط الفعلية للاستخدام؛ لا تذكر scraping/crawling/bots أو الحصد الآلي صراحة، لكنها تُقر باستخدام البوابة بالامتناع عن: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة». وفي «حقوق الملكية»: «جميع محتويات البوابة من برامج ومعلومات تعد محمية بالكامل طبقا للأنظمة السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية المختلفة ... لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة. يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» سياسة الوصول (HTTP 200، آخر تعديل 2026-06-08) تلزم بـ«الامتناع عن إساءة استخدام القنوات الرقمية أو محاولة الوصول غير المصرح به لأي جزء من النظام». سياسة الخصوصية (HTTP 200) للبيانات الشخصية ولا تحظر الزحف؛ دليل شروط وأحكام القنوات الإلكترونية (HTTP 200، آخر تعديل 2026-06-16) يخص قنوات التواصل وتسجيل المكالمات/المحادثات ولا يمنع الحصد. سياسة البيانات المفتوحة (HTTP 200) تجيز إعادة استخدام مجموعات البيانات المفتوحة المقروءة آليًا وفق ترخيصها على البوابة الوطنية للبيانات المفتوحة، ولا تمنح ترخيصًا لملفات اللوائح والأدلة PDF المنشورة في section الأنظمة واللوائح. لا توجد صفحة مستقلة terms-of-use/شروط استخدام في sitemap أو التذييل.",
+      "issues": [
+        "واجهة /sitecore/api/ssc/aggregate/content/Items واجهة محتوى داخلية لموقع Sitecore تُستخدم من JS الرسمي بمفتاح sc_apikey مضمّن؛ ليست API عامة موثقة بشروط استخدام منشورة، لذا يلزم الاكتفاء بطلبات GET للقراءة فقط وبوتيرة منخفضة وعدم الاعتماد عليها كمصدر وحيد دائم",
+        "سياسة الاستخدام تمنع أي إجراء يفرض حملاً غير معقول على البنية التحتية؛ يجب الإبقاء على الطلبات قليلة ومتسلسلة وعدم رفع التكرار",
+        "بند حقوق الملكية يمنع النسخ/الاستنساخ/التحميل/النشر/التوزيع/العرض العلني/التعديل/الأعمال المشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة من إدارة البوابة؛ لا يجوز إعادة استضافة PDF/HTML كامل علنًا أو استخدامه تجاريًا",
+        "User-Agent في common.UA متصفح Chrome/122 مزيف وغير وصفي ولا يعرّف t3meem",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Crawl-delay برمجيًا (السلامة الحالية لأن robots.txt يسمح بكل المسارات) ويسقط تلقائيًا إلى curl -k عند أخطاء الشهادة؛ لم يُستخدم -k مع sera.gov.sa (TLS متحقق)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (wera) + الموقع الرسمي www.sera.gov.sa — الصفحة الرئيسية والأقسام والمرفقات المكتشفة",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.sera.gov.sa/ar/",
+        "https://www.sera.gov.sa/sitemap.xml",
+        "https://www.sera.gov.sa/-/media/e1f0fefa39cb416da93e242053fe8137.ashx",
+        "https://www.sera.gov.sa/-/media/702975b14f3c48ac846214944b2785b5.ashx",
+        "https://www.sera.gov.sa/-/media/b283819b344547d492472756c76bf275.ashx",
+        "https://www.sera.gov.sa/-/media/06dfd2d4c9d544f6b5eb8baee6f7218e.ashx",
+        "https://www.sera.gov.sa/-/media/b9388de57065490191c0a6d673a08e8f.ashx",
+        "https://www.sera.gov.sa/-/media/0275b1e5066d464db88aacec997c739b.ashx",
+        "https://www.sera.gov.sa/-/media/152046171adc41018ccb3b28903d3083.ashx",
+        "https://www.sera.gov.sa/-/media/a2cf0464401f484ab6ff77ee269879fc.ashx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: «User-agent: *\\nDisallow:\\nSitemap: https://www.sera.gov.sa/sitemap.xml» (HTTP 200) بلا Crawl-delay؛ كل مسارات /ar/ و/sitemap.xml و/-/media/*.ashx مسموحة وفق RFC 9309 longest-match. الصفحة الرئيسية HTTP 200 text/html (~272KB)، sitemap.xml HTTP 200 application/xml (34,197 bytes، 166 رابطًا ar/en)، ملف PDF تجريبي أعاد HTTP 206 application/pdf ويبدأ بـ %PDF-1.7 عبر Range. لا يعيد أي سكربت تنزيل هذه المرفقات؛ هي روابط مكتشفة للتحقق فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/usage-policy",
+        "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/access-policy-to-digital-governmental-information-and-services"
+      ],
+      "terms_findings": "تنطبق سياسة الاستخدام نفسها على البوابة وكل محتوياتها ومرفقاتها: يمنع «نسخ أو استنساخ أو إعادة طبع أو تحميل ... أو توزيع أو العرض بصورة علنية ... للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة». لا يوجد حالياً أي عنصر في _data/circulars.json أو _data/manual_items.json مصدره sera.gov.sa أو للهيئة، فلا توجد إعادة استضافة قائمة لملفات الهيئة.",
+      "issues": [
+        "مرفقات /-/media/*.ashx وثائق PDF كاملة؛ أي تنزيلها وإعادة نشرها علنًا في الأرشيف قد يخالف بند حقوق الملكية إذا لم يكن هناك إذن كتابي مسبق، مع أن الزحف نفسه مسموح في robots.txt"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المسارات: بروفايل wera يستخدم 3 استعلامات JSON فقط على https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items (Rule Item وGuideline Item وNews Item) بمفتاح sc_apikey عام مضمّن في /dist/wera/static/js/main.b4e44339.js؛ بروفايل sera المكرر يضيف Standard Item. قائمة _data/authorities.json تستخدم https://www.sera.gov.sa/ar/ وتُفحص عبر البروفايل. sitemap.xml (166 رابطًا) و8 روابط PDF /-/media/*.ashx مكتشفة وغير مستخدمة في التنزيل. لا توجد خلاصات RSS/Atom في _data/feeds.json ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy.",
+    "robots.txt على https://www.sera.gov.sa/robots.txt وhttps://sera.gov.sa/robots.txt يعيدان HTTP 200 text/plain: «User-agent: *\\nDisallow:\\nSitemap: https://www.sera.gov.sa/sitemap.xml». Disallow فارغ يعني السماح بكل المسارات لجميع الوكلاء وفق RFC 9309 longest-match؛ لا يوجد أي مسار Disallowed ولا Crawl-delay.",
+    "الشروط الرسمية الفعلية هي «سياسة الإستخدام» على /ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/usage-policy (HTTP 200، 8,865 حرفًا نصيًا، آخر تعديل 2025-04-08). لا يوجد فيها منع صريح لـ scraping/crawling/bots/data mining، لكنها تمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة».",
+    "بند حقوق الملكية في سياسة الاستخدام ينص: «جميع محتويات البوابة من برامج ومعلومات تعد محمية بالكامل طبقا للأنظمة السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية المختلفة... لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة. يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» القيد مرتبط بالنشر العلني/التجاري وليس بالفهرسة الخاصة، لكنه يجعل إعادة استضافة PDF/HTML كاملة علنًا خطرة دون إذن.",
+    "سياسة الوصول إلى المعلومات والخدمات الحكومية الرقمية (HTTP 200، آخر تعديل 2026-06-08) تلزم بـ«الامتناع عن إساءة استخدام القنوات الرقمية أو محاولة الوصول غير المصرح به لأي جزء من النظام». سياسة الخصوصية (HTTP 200) للبيانات الشخصية. دليل شروط وأحكام القنوات الإلكترونية (HTTP 200، آخر تعديل 2026-06-16) لقنوات التواصل. اتفاقية مستوى الخدمة (HTTP 200) لمعايير الخدمات. صفحة البيانات المفتوحة وسياستها (HTTP 200) تخص مجموعات البيانات المفتوحة القابلة للقراءة آليًا وترخيصها عبر البوابة الوطنية للبيانات المفتوحة، ولا تمنح ترخيصًا علنيًا لملفات اللوائح/الأدلة PDF. لا توجد صفحة مستقلة terms-of-use.",
+    "سلوك الجالب: السكربتات العامة (common.py, inspect_websites.py, verify_site_profile.py, monitor.py, coverage_audit.py) لا تحتوي أي كود خاص بـ wera/sera؛ inspect_websites.py يقرأ البروفايل ويجلب مصادره. common.UA متصفح Chrome/122 مزيف غير وصفي. common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا، ويستخدم caching (TTL 900s) وretries=1، مع insecure_fallback=True Fallback إلى curl -k عند أخطاء الشهادة (لم يُستخدم مع sera.gov.sa؛ TLS متحقق). الطلبات للبروفايل 3 فقط، متسلسلة، GET بلا ترويسات خفية ولا تجاوز WAF/CAPTCHA/تسجيل دخول. verify_site_profile.py --id wera --live نجح: HTTP 200 17,265 bytes.",
+    "الواجهة /sitecore/api/ssc/aggregate/content/Items هي واجهة محتوى Sitecore SSC يستدعيها الموقع نفسه من JS، بمفتاح sc_apikey عام مضمّن في main.*.js؛ بدون المفتاح تعيد HTTP 400. هي متاحة علنًا بلا مصادقة لكنها غير موثقة كـAPI عام بشروط منفصلة، فاستخدامها البرمجي له مخاطرة منخفضة/متوسطة ويستوجب وتيرة منخفضة وعدم الاعتماد طويل الأمد.",
+    "الأرشيف الحالي (_data/circulars.json، _data/manual_items.json) لا يحتوي أي عنصر أو PDF مصدره sera.gov.sa، فلا توجد إعادة توزيع قائمة. لا توجد خلاصة wera في _data/feeds.json ولا عناصر wera/sera في arbiter_items.json أو watch_state.json. _data/bawadir_window.json يضم 3 عناصر regulator=sera فقط (وليست wera)؛ لا تُضاف كمكوّن لهذا التدقيق ولا تؤثر على الحكم.",
+    "ملاحظة GLOBAL/SHARED (لا تحدد حكم wera): bawadir_probe.py يخالف شروط bawadir.io المادة 8(ب) المانعة للحصد الآلي، لكن هذا مسجّل في تدقيق المجمّع bawadir ولا يُستخدم لحكم موقع wera/sera المباشر."
+  ],
+  "required_changes": [
+    "الاكتفاء بالبيانات الوصفية والروابط الرسمية وإسناد «الهيئة السعودية لتنظيم الكهرباء (سيرا)» في أي عنصر مستقبلي؛ لا تُعَد استضافة ملفات PDF أو لقطات HTML كاملة من sera.gov.sa علنًا دون موافقة خطية مسبقة من إدارة البوابة، ولا استخدام تجاري أو تعديل.",
+    "تقييد استدعاء /sitecore/api/ssc/aggregate/content/Items على طلبات GET قليلة ومتسلسلة (الاستعلامات الثلاثة الحالية) مع كاش، وعدم زيادتها أو استخدامها لأغراض غير الفهرسة، ومراقبة تغيّر sc_apikey أو أي تغيير في الواجهة.",
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 واحترام Crawl-delay إن وُجد مستقبلًا، واستخدام UA وصفي مثل t3meem-archive/1.0 (+contact) بدل متصفح Chrome/122 المزيف، وجعل insecure_fallback (-k) صريحًا أو معطّلًا افتراضيًا."
+  ],
+  "mitigations": [
+    "الوتيرة منخفضة: 3 طلبات JSON فقط لكل دورة فحص، معالجة متسلسلة لكل جهة، كاش 900 ثانية، retries=1، timeout 20-30 ثانية، ولا تنزيل تلقائي لملفات PDF (تحليل JSON وعدّ الروابط فقط).",
+    "عدم تجاوز WAF/CAPTCHA/تسجيل دخول أو استخدام ترويسات تمويه؛ TLS متحقق عادي دون -k.",
+    "إبقاء الأرشيف على البيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد الهيئة، وعدم إعادة نشر PDF/HTML كامل علنًا إلا بإذن كتابي مسبق.",
+    "مراجعة سياسة الاستخدام (آخر تعديل 2025-04-08) وسياسة الوصول وسياسة البيانات المفتوحة دوريًا لرصد أي شرط جديد يمنع الحصد الآلي أو يغيّر ترخيص إعادة الاستخدام.",
+    "الاعتماد على sitemap.xml والصفحات الرسمية للتحقق من الروابط، مع توثيق أن واجهة Sitecore SSC غير موثقة كـAPI عام وأن استخدامها مقصور على القراءة المنخفضة."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.sera.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow:\nSitemap: https://www.sera.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain؛ Disallow فارغ = السماح بكل المسارات وفق RFC 9309 ولا يوجد Crawl-delay. https://sera.gov.sa/robots.txt يعيد نفس المحتوى."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/usage-policy",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة.",
+      "note": "HTTP 200 text/html 191,877 bytes، آخر تعديل 2025-04-08؛ لا يمنع الحصد/الزحف صراحة لكنه يحظر الاعتراض والتحميل غير المعقول."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/usage-policy",
+      "quote": "جميع محتويات البوابة من برامج ومعلومات تعد محمية بالكامل طبقا للأنظمة السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية المختلفة. جميع حقوق الملكية الفكرية لمحتويات البوابة ملك للهيئة. وباستثناء ما يبين خلاف ذلك، لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة. يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.",
+      "note": "بند حقوق الملكية في سياسة الاستخدام؛ يقيّد النسخ والتحميل والنشر العلني/التجاري دون موافقة كتابية مسبقة."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/access-policy-to-digital-governmental-information-and-services",
+      "quote": "الامتناع عن إساءة استخدام القنوات الرقمية أو محاولة الوصول غير المصرح به لأي جزء من النظام .",
+      "note": "HTTP 200 text/html 133,923 bytes، آخر تعديل 2026-06-08؛ سياسة الوصول للخدمات الرقمية الحكومية."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/open-data-policy",
+      "quote": "تتيح البيانات المفتوحة المجال لجميع المستفيدين استخدام هذه البيانات في عدة مجالات ... تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة وكذلك الشروط والالتزامات والقيود المفروضة على المستخدم.",
+      "note": "HTTP 200 text/html 182,575 bytes؛ سياسة البيانات المفتوحة تخص مجموعات البيانات المفتوحة القابلة للقراءة آليًا وترخيصها، لا ملفات اللوائح PDF."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/channels-terms-and-conditions",
+      "quote": "دليل شروط وأحكام استخدام قنوات التواصل الخاصة بالهيئة السعودية لتنظيم الكهرباء ... يحق للهيئة تعديل هذا الدليل ومايتضمنه من شروط وأحكام في موقعها الرسمي",
+      "note": "HTTP 200 text/html 136,829 bytes، آخر تعديل 2026-06-16؛ يخص قنوات التواصل وليس الحصد الآلي."
+    },
+    {
+      "url": "https://www.sera.gov.sa/ar/knowledge-center/data-management-office/data-management-office-categories/office-policies/office-policies-categories/privacy-policy",
+      "quote": "تلتزم الهيئة السعودية لتنظيم الكهرباء بحماية بياناتك الشخصية وخصوصيتك",
+      "note": "HTTP 200 text/html 245,267 bytes؛ سياسة خصوصية للبيانات الشخصية ولا تحظر الزحف."
+    },
+    {
+      "url": "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Rule%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+      "quote": "{\"@odata.context\":\"https://wera-prod-ex.sera.gov.sa/sitecore/api/ssc/aggregate/content/$metadata#Items(FieldValues())\",\"value\":[{\"Name\":\"Self-Consumption Renewable Energy Regulations\"",
+      "note": "HTTP 200 application/json 17,265 bytes، 8 عناصر Rule Item؛ TLS متحقق؛ بدون sc_apikey يعيد HTTP 400. واجهة Sitecore SSC يستدعيها JS الرسمي بمفتاح مضمّن."
+    },
+    {
+      "url": "https://www.sera.gov.sa/sitemap.xml",
+      "quote": "<loc>https://www.sera.gov.sa/ar/</loc><lastmod>2026-10-01T06:38:02+03:00</lastmod>",
+      "note": "HTTP 200 application/xml 34,197 bytes، 166 رابطًا (ar/en) معلن في robots.txt؛ يستخدم للتحقق ولا يفصل التعاميم."
+    },
+    {
+      "url": "https://www.sera.gov.sa/-/media/e1f0fefa39cb416da93e242053fe8137.ashx",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 206 application/pdf عبر Range، مثال PDF من FieldValues.FileLink؛ السكربتات لا تنزّل المرفقات، والأرشيف لا يحتوي عناصر من sera.gov.sa."
+    }
+  ]
+}
