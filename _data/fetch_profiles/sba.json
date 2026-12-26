@@ -1,0 +1,41 @@
+{
+  "id": "sba",
+  "authority": "الهيئة السعودية للمحامين",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي (React SPA) لا يعرض الأخبار/الإعلانات/التعاميم في HTML بل يستدعي واجهة API الرسمية https://api.sba.gov.sa/api/news (المكتشفة من حزمة JavaScript الرسمية https://sba.gov.sa/assets/endpoints-BNI_EvB-.js). تعيد الواجهة JSON مع ترقيم صفحات (page, pageSize) والإجمالي 1238 عنصرًا حتى 2026-12-20، وكل عنصر يحوي id وtitleAr/titleEn وpublishedDate وcontentAr/contentEn وimageUrl/imageUrls. تشمل الواجهة أيضًا /api/news/{id} للنص الكامل و/api/news/search?q= للبحث. تعمل بدون ترويسات خاصة وبشهادة TLS سليمة، وهي الأفضل من صفحات SPA الفارغة أو sitemap غير المتاح.",
+  "listing": "https://sba.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://api.sba.gov.sa/api/news?page=1&pageSize=100",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي: قائمة الأخبار/الإعلانات الرسمية مرتبة تنازليًا بالتاريخ؛ الحقول: items[{id, titleAr, titleEn, publishedDate, contentAr, contentEn, imageUrl, imageUrls}] مع page/pageSize/totalCount/totalPages. القيمة الافتراضية pageSize=12 (104 صفحات) وpageSize=100 تعمل (13 صفحة، 1238 عنصرًا)."
+    },
+    {
+      "url": "https://api.sba.gov.sa/api/news/search?q=%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85",
+      "kind": "api",
+      "headers": [],
+      "note": "بحث رسمي بالكلمات المفتاحية (مثال q=تعاميم) يعيد items[{newsId, titleAr, titleEn, snippet مع <mark>, matchedLang, priorityTier, publishedDate}] وpage/pageSize/totalCount/totalPages؛ يتطلب q ويعيد HTTP 400 بدونه."
+    },
+    {
+      "url": "https://api.sba.gov.sa/api/news/cb72a047-c51a-4a71-b1e1-c11303bb214d",
+      "kind": "api",
+      "headers": [],
+      "note": "تفاصيل الخبر/الإعلان كاملة عبر id؛ أحدث عنصر (2026-12-20) بعنوان «وزير العدل يستعرض توجهات تطوير قطاع المحاماة ويدشّن عددًا من المشاريع والخدمات»."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://sba.gov.sa/ar/media-center/news/21d0ce36-956b-453d-a2f3-7fb256c2f318",
+      "https://sba.gov.sa/ar/media-center/news/c6ba5416-7e9d-4806-a2ee-d99d5c1c1002",
+      "https://sba.gov.sa/ar/media-center/news/cb72a047-c51a-4a71-b1e1-c11303bb214d",
+      "https://sba.gov.sa/docs/law-of-practice.pdf",
+      "https://sba.gov.sa/docs/executive-regulation-law-of-practice.pdf",
+      "https://sba.gov.sa/docs/professional-conduct-rules.pdf"
+    ],
+    "feeds": [],
+    "notes": "اكتُشفت الواجهة من الحزم الرسمية: endpoints-BNI_EvB-.js يحدد https://api.sba.gov.sa ويستدعي /api/news و/api/news/{id} و/api/gallery و/api/events و/api/news/search؛ وqueries-DjuxAzR5.js يوضح تمرير page/pageSize. /api/news يعيد 1238 عنصرًا (2017-01-12 إلى 2026-12-20) و73 عنصرًا تطابق كلمات تعميم/تعاميم/برقية/آلية/ضوابط/توجيه/تعليمات في العنوان أو النص. /api/news/search?q=تعاميم يعيد 3 نتائج منها خبر 2018-09-01 «تتيح الهيئة السعودية للمحامين الاطلاع على تشريعات مهنة المحاماة، والتعاميم ذات الصلة الصادرة من وزارة العدل» (newsId=21d0ce36-956b-453d-a2f3-7fb256c2f318). صفحة الأنظمة واللوائح (/ar/digital-library/regulations) تعرض 11 ملف PDF ثابتًا على /docs/*.pdf (منها نظام المحاماة واللائحة التنفيذية وقواعد السلوك المهني) وتعمل مباشرة (HTTP 200 application/pdf). لا توجد خلاصة RSS/Atom؛ https://sba.gov.sa/robots.txt يسمح بالزحف (Allow: /)، وsitemap.xml وsitemap_index.xml يعيدان قوقعة SPA HTML بحجم 6991 بايت بدل XML. مسارات الواجهة: https://sba.gov.sa/ar/media-center/news و/ar/media-center/news/<id> (SPA فقط)."
+  },
+  "limits": "محتوى الموقع الرئيسي يُحمّل عبر JavaScript (قوقعة HTML ثابتة 6991 بايت لكل المسارات) لذا يجب استخدام api.sba.gov.sa/api/*. كل الصفحات ليست مخصصة للتعاميم؛ التعاميم تُنشر ضمن الأخبار/الإعلانات في /api/news فيلزم تصفية العناوين/المحتوى بكلمات مثل تعميم/تعاميم/ضوابط/آلية/قرار/تعليمات. صفحة الأنظمة تعرض قائمة PDF ثابتة مبنية داخل حزمة JavaScript وليست API. /api/news/search يتطلب q ويعيد 400 بدونه؛ ترقيم الصفحات عبر page/pageSize (الافتراضي 12؛ استخدم pageSize=100 لتقليل الطلبات مع احترام المهلة). لا توجد مفاتيح API أو ترويسات خاصة أو WAF، والشهادة صالحة (curl بدون -k)."
+}
