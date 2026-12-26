@@ -1,0 +1,349 @@
+{
+  "id": "arbiter",
+  "authority": "فهرس آربيتر (مجمّع)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت مكشطة فهرس آربيتر (law.arbiter.sa/circulars) عبر harvest_arbiter.py وsync_originals.py وupdate_arbiter_data.py، وفحص inspect_websites.py/monitor.py، وقراءة audit_gaps.py/coverage_audit.py، مع فحص حي لـ robots.txt والشروط. robots.txt على law.arbiter.sa يسمح بكل المسارات المستخدمة (Allow: /) بلا Crawl-delay، لكن لا توجد صفحة شروط على law.arbiter.sa (كل مسارات /terms و/non-ar 404)؛ الشروط والأحكام الرسمية للشركة المالكة على arbiter.sa/ar/terms (النافذة 15 أكتوبر 2026) تعرّف المنصة بأنها arbiter.sa وبوابته وما يرتبط بهما من خدمات رقمية، وتمنع صراحةً نسخ/إعادة إنتاج/استخدام المحتوى دون إذن كتابي مسبق. المشروع يعيد نشر لقطات HTML كاملة (23 ملفًا من law.arbiter.sa) وPDFs (41 ملفًا في assets/pdf) علنًا عبر GitHub Pages، ويستخدم UA متصفح مزيفًا في sync_originals.py وcommon.py، ولا يفحص robots/Crawl-delay برمجيًا، كما ينزّل sync_originals.py ملفات من مضيفات خارجية يمنع robots.txt فيها الزحف (sfda.gov.sa وrulebook.sama.gov.sa وmawani.gov.sa/uploads). لذلك الحكم noncompliant.",
+  "components": [
+    {
+      "name": "harvest_arbiter.py — زاحف فهرس law.arbiter.sa/circulars (كل الصفحات)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circulars?page=1",
+        "https://law.arbiter.sa/circulars?page=2",
+        "https://law.arbiter.sa/circulars?page=195"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://law.arbiter.sa/robots.txt يعيد HTTP 200 text/plain (172 bytes): «User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /account\\nDisallow: /api/\\nSitemap: https://law.arbiter.sa/sitemap.xml\\nSitemap: https://law.arbiter.sa/sitemap-articles.xml». وفق RFC 9309 longest-match: مسارات /circulars و/circulars?page=N تطابق Allow: / (لا تطابق أي Disallow)؛ لا توجد قاعدة Crawl-delay. الصفحة 1 و2 و195 أعادت HTTP 200 text/html. الوكيل UA في السكربت «Mozilla/5.0 (X11; Linux x86_64) t3meem-archive/1.0» يقع تحت User-agent: *.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://law.arbiter.sa/privacy",
+        "https://law.arbiter.sa/terms",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "terms_findings": "law.arbiter.sa لا تعرض صفحة شروط (كل من /terms و/ar/terms و/terms-of-use و/legal و/copyright و/usage و/acceptable-use أعاد 404). الشروط والأحكام للشركة المالكة على https://arbiter.sa/ar/terms (سارية 15 أكتوبر 2026) تعرّف «المنصة» بأنها «الموقع الإلكتروني arbiter.sa وبوابة العملاء الإلكترونية التابعة له، وما يرتبط بهما من أنظمة وتطبيقات وخدمات رقمية»، وتقول في «الملكية الفكرية»: «جميع حقوق الملكية الفكرية المتعلقة بالمنصة — بما في ذلك الاسم التجاري والشعار والتصميم والمحتوى والبرمجيات — مملوكة للشركة أو مرخصة لها، ولا يجوز نسخها أو إعادة إنتاجها أو استخدامها دون إذن كتابي مسبق.» لا يوجد بند صريح يمنع الحصد/الزحف الآلي للصفحات العامة، لكن النسخ/إعادة الإنتاج/الاستخدام مقيد بإذن كتابي مسبق، وإخلاء المسؤولية يؤكد أن المنصة ليست مصدرًا رسميًا وأن النصوص تُستخرج آليًا.",
+      "issues": [
+        "السكربت يفتح 195 صفحة (5843 بندًا) عبر ThreadPoolExecutor(8) بلا تأخير مهذب وبلا فحص برمجي لـ robots.txt/Crawl-delay",
+        "workflow اليومي .github/workflows/t3meem.yml يشغّل harvest_arbiter.py --refresh يوميًا فيعيد تنزيل كل الصفحات الـ195 بلا شرط تغيير",
+        "UA يبدأ ببادئة متصفح Mozilla/5.0 بدل معرّف وصفي خالص مثل t3meem-archive/1.0 (+contact)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "sync_originals.py — جلب صفحات التفاصيل على law.arbiter.sa/circular/<slug> وحفظ لقطات HTML كاملة",
+      "strategy": "html-detail",
+      "urls": [
+        "https://law.arbiter.sa/circular/mt-circulars-3686",
+        "https://law.arbiter.sa/circular/sfda-circulars-17281",
+        "https://law.arbiter.sa/circular/sama-circulars-11112",
+        "https://law.arbiter.sa/circular/mawani-circulars-0001",
+        "https://law.arbiter.sa/circular/moj-monthly-report-v91-002"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على law.arbiter.sa: User-agent: * / Allow: / مع Disallow /admin و/account و/api/ فقط؛ مسارات /circular/<slug> المطلوبة لا تطابق أي Disallow (longest-match = Allow: /)، ولا يوجد Crawl-delay. جلب الصفحات الحية أعاد HTTP 200 text/html (مثل mt-circulars-3686 بحجم 6009 وsfda-circulars-17281 بحجم 7347 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://arbiter.sa/ar/terms",
+        "https://arbiter.sa/en/terms",
+        "https://law.arbiter.sa/faq"
+      ],
+      "terms_findings": "بند الملكية الفكرية في شروط arbiter.sa/ar/terms يمنع «نسخها أو إعادة إنتاجها أو استخدامها دون إذن كتابي مسبق» ويشمل «التصميم والمحتوى والبرمجيات». صفحة FAQ تسمح فقط ببطاقة تضمين محدودة («والمقتطف محدود الطول، والنص الكامل على البوابة»)، لا بنسخ الصفحة كاملة. السكربت يحفظ استجابة HTML الكاملة لكل صفحة قانون في assets/html/<slug>.html وينشرها علنًا لاحقًا، وهذا نسخ وإعادة إنتاج لمحتوى law.arbiter.sa.",
+      "issues": [
+        "يحفظ نسخة HTML كاملة من صفحة law.arbiter.sa/…/<slug> في assets/html وينشرها ضمن الموقع العام (رابط «صفحة المصدر المحفوظة») — تعارض مع بند الملكية الفكرية في شروط الشركة",
+        "UA في sync_originals.py هو متصفح مزيف صريح: «Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36» بلا معرّف t3meem",
+        "ThreadPoolExecutor(6) لجلب الصفحات والملفات بلا تأخير وبلا فحص robots.txt/Crawl-delay"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "sync_originals.py — تنزيل روابط المصدر الرسمي/الملف الخارجية المستخرجة من صفحات law.arbiter.sa",
+      "strategy": "outbound-file-download",
+      "urls": [
+        "https://www.sfda.gov.sa/ar/circulars/17281",
+        "https://www.sfda.gov.sa/sites/default/files/2026-11/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D8%AD%D8%B6%D8%B1%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B6%D8%B9%D8%A9%20%D9%84%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9%20%D9%88%D9%81%D9%82%20%D8%A3%D8%AD%D9%83%D8%A7%D9%85%20%D9%88%D8%B4%D8%B1%D9%88%D8%B7%20%D8%AE%D8%A7%D8%B5%D8%A9%202026%20%282%29.pdf",
+        "https://rulebook.sama.gov.sa/ar/node/11112",
+        "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf",
+        "https://mawani.gov.sa/regulations/circulars",
+        "https://mawani.gov.sa/uploads/temym41_aec3ff0c55.pdf",
+        "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php",
+        "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/pdf/301.pdf",
+        "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=06e60937-cc5b-4ac6-8004-35a04c52b433",
+        "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w"
+      ],
+      "robots": "partial",
+      "robots_evidence": "فحص حي لـ robots.txt لكل مضيف خارجي تستخرجه sync_originals.py: www.sfda.gov.sa يعيد 200 «User-agent: *\\nDisallow: /» (كل مسارات الموقع محظورة)؛ rulebook.sama.gov.sa يعيد 200 «User-agent: *\\nDisallow: /» (مجموعة غير GoogleBot)؛ mawani.gov.sa يعيد 200 «User-agent: *\\nDisallow: /» مع Allow فقط لمسارات محددة لا تشمل /uploads/ (إذن /uploads/temym41_aec3ff0c55.pdf محظور وفق longest-match)؛ www.jeddah.gov.sa وmt.gov.sa وcma.gov.sa يسمحون بالمسارات المستخدمة (mt Disallow /sessions/ فقط)؛ socpa.org.sa وlaws-gateway.moj.gov.sa يعيدان 404 لـ robots.txt؛ cdn.mt.gov.sa يعيد 401 لـ robots.txt (استجابة خطأ مصادقة وليست robots). الطلبات تستخدم UA متصفح Chrome/120 (sync_originals.py) لكن قواعد User-agent: * تنطبق عليه أيضًا؛ النتيجة: جزء من الروابط الخارجية المستخدمة محظور في robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "terms_findings": "هذه الروابط الخارجية مملوكة لجهات رسمية أخرى وتخضع لشروط وrobots تلك الجهات (تُراجع في تدقيقات sfda/sama/mawani/mt/socpa/jeddah). sync_originals.py ينزّل الملف من أول رابط ملف/مصدر ويحفظه في assets/pdf أو assets/img وينشره علنًا، بخلاف ما لو اكتفى برابط المصدر الرسمي؛ كما أن بعض مضيفات المصدر تمنع الزحف في robots.txt.",
+      "issues": [
+        "ينزّل ملفات PDF من www.sfda.gov.sa وrulebook.sama.gov.sa حيث robots.txt يمنع User-agent: * بالكامل، ومن mawani.gov.sa/uploads المحظور تحت Disallow: / (خرق robots نشط لروابط مستخدمة فعليًا)",
+        "UA متصفح مزيف Chrome/120 بلا هوية t3meem",
+        "لا يفحص robots.txt للمضيف المستهدف قبل تنزيل الملف ولا يحترم Crawl-delay",
+        "إعادة نشر ملفات PDF/صور كاملة محليًا تخضع كذلك لشروط الجهات المصدرة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "update_arbiter_data.py + rebuild.py + index.html — دمج السندات ونشر اللقطات والملفات علنًا",
+      "strategy": "publish-redistribute",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/mt-circulars-3686",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "هذه المكوّنات لا تجري طلبات HTTP إلى law.arbiter.sa؛ تقرأ <cache>/originals.json و<cache>/items.jsonl وتكتب _data/arbiter_items.json ثم _data/circulars.json وأصول assets/ الملتزمة في Git. النشر العام على GitHub Pages وفق _config.yml (url: https://a-alhusaini.github.io، baseurl: /t3meem).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://arbiter.sa/ar/terms",
+        "https://arbiter.sa/en/terms",
+        "https://law.arbiter.sa/disclaimer",
+        "https://law.arbiter.sa/faq"
+      ],
+      "terms_findings": "الشروط والأحكام (arbiter.sa/ar/terms، سارية 15 أكتوبر 2026) في «الملكية الفكرية»: «جميع حقوق الملكية الفكرية المتعلقة بالمنصة — بما في ذلك الاسم التجاري والشعار والتصميم والمحتوى والبرمجيات — مملوكة للشركة أو مرخصة لها، ولا يجوز نسخها أو إعادة إنتاجها أو استخدامها دون إذن كتابي مسبق.» والنسخة الإنجليزية: «All intellectual property rights relating to the Platform — including the trade name, logo, design, content and software — are owned by or licensed to the Company and may not be copied, reproduced or used without prior written permission.» لا يوجد ترخيص إعادة نشر في صفحة إخلاء المسؤولية أو FAQ؛ صفحة FAQ ترخص فقط بطاقة تضمين محدودة. المشروع يعيد نشر 23 لقطة HTML كاملة من law.arbiter.sa (ملفات assets/html) و41 ملف PDF/صور (منها 21 أصلًا مرتبطًا بـ21 سندًا في _data/arbiter_items.json) مع روابط علنية «صفحة المصدر المحفوظة» و«الأصل (PDF)».",
+      "issues": [
+        "إعادة استضافة علنية كاملة لمحتوى law.arbiter.sa (23 لقطة HTML تشير إلى law.arbiter.sa) وملفات PDF/صور كاملة، بخلاف بند الملكية الفكرية الذي يشترط إذنًا كتابيًا مسبقًا للنسخ/إعادة الإنتاج/الاستخدام",
+        "رغم وجود رابط «المصدر الرسمي» والإسناد في كل سند، الإسناد لا يمنح ترخيص إعادة النشر الكاملة",
+        "جميع السندات الـ21 في _data/arbiter_items.json تحمل pdf وhtml محليين، والموقع العام يعرض روابط مباشرة إليها"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة عبر inspect_websites.py/monitor.py",
+      "strategy": "http-client",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circulars?rank=1",
+        "https://law.arbiter.sa/circular/mt-circulars-3686"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات المطلوبة عبر common.fetch_page على law.arbiter.sa مسموحة بـ «User-agent: * / Allow: /» (لا Disallow مطابق، لا Crawl-delay). TLS على law.arbiter.sa صالح والشهادة تتحقق دون -k (inspection_state يسجل tls_insecure=false)، لكن common.fetch_page ما زال يحتوي insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ شهادة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "terms_findings": "common.fetch_page لا يقرأ robots.txt ولا Crawl-delay؛ يعتمد على السماح الحالي في قانون robots. UA الافتراضي في common.py هو متصفح Chrome 122 مزيف («Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36») بلا تعريف t3meem، ويضيف Accept-Language وUpgrade-Insecure-Requests. الكاش 900 ثانية وretries=1، ولا يتجاوز WAF/CAPTCHA/تسجيل دخول، ولا يستخدم أي API داخلي.",
+      "issues": [
+        "UA متصفح مزيف غير وصفي بدل t3meem-archive/1.0 (+contact)",
+        "لا فحص برمجي لـ robots.txt أو Crawl-delay في common.fetch_page",
+        "insecure_fallback=True قد يعطل التحقق TLS صامتًا لأي مضيف عند خطأ شهادة (لم يُستخدم مع law.arbiter.sa لأن TLS سليم)",
+        "يُرفق ترويسات متصفح (Accept-Language: ar,en;q=0.9، Upgrade-Insecure-Requests: 1)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي لـ authority=arbiter",
+      "strategy": "html-section",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circulars?rank=1",
+        "https://law.arbiter.sa/circular/mt-circulars-3686"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر المطلوبة عبر قائمة arbiter في _data/authorities.json (https://law.arbiter.sa/circulars) والصفحات المكتشفة في _data/inspection_state.json (/circulars?rank=1 و/circular/mt-circulars-3686) كلها مطابقة لـ Allow: / في robots.txt؛ لا Disallow ولا Crawl-delay. الفحص الحي أعاد 200 لهذه الصفحات.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://law.arbiter.sa/privacy",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "terms_findings": "لا يوجد بند في شروط law.arbiter.sa/الشركة يمنع قراءة الصفحات العامة آليًا؛ الفحص الحالي خفيف (~3 صفحات HTML: القائمة + صفحتان مكتشفتان) ولا ينزّل PDFs (EXCLUDE_EXT يمنع .pdf). لكن الفحص يستخدم common.UA المزيف ولا يحترم robots برمجيًا، وأي حفظ لاحق للمحتوى يقع تحت بند الملكية الفكرية.",
+      "issues": [
+        "يعتمد common.fetch_page ذا UA المزيف ولاحتمال TLS -k، ولا يفحص robots.txt/Crawl-delay",
+        "monitor.py ينادي iw.run(threads=12, follow=2) ويفحص كل الجهات بالتوازي (12 خيطًا عامًا) مع طلب متسلسل لكل جهة",
+        "لا يوجد _data/fetch_profiles/arbiter.json ولا docs/fetch/arbiter.md؛ verify_site_profile.py يستبعد method=aggregator من --all، و--id arbiter يفشل بخطأ missing profile"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "audit_gaps.py + coverage_audit.py — قراءة كاش arbiter دون شبكة لهذا الموقع",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/mt-circulars-3686"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "لا يجري هذان السكربتان أي طلب HTTP إلى law.arbiter.sa؛ يقرآن <cache>/items.jsonl (الذي ينتجه harvest_arbiter.py) و_data/circulars.json/_data/authorities.json. مسار المصدر في التقرير هو law.arbiter.sa/circular/<slug> فقط للتوثيق.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/disclaimer",
+        "https://arbiter.sa/ar/terms"
+      ],
+      "terms_findings": "لا تنزيل مباشر هنا، لكن السجل يعتمد على كاش arbiter المحفوظ محليًا؛ لا مشكلة robots إضافية في هذا المكوّن. أي إعادة نشر للسندات تظل محكومة بشروط arbiter.sa/ar/terms.",
+      "issues": [
+        "لا يوجد جلب مباشر لـ law.arbiter.sa هنا؛ الاعتماد على كاش harvest_arbiter.py"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "arbiter.sa — الشروط والأحكام الرسمية للشركة المالكة (مرجع تعاقدي؛ غير مستخدم في الزحف)",
+      "strategy": "terms-reference",
+      "urls": [
+        "https://arbiter.sa/ar/terms",
+        "https://arbiter.sa/en/terms",
+        "https://arbiter.sa/ar/privacy",
+        "https://arbiter.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://arbiter.sa/robots.txt يعيد HTTP 200 text/plain: «User-agent: *\\nAllow: /\\nDisallow: /api/\\nDisallow: /__dev/\\nSitemap: https://arbiter.sa/sitemap.xml»؛ مسارات /ar/terms و/en/terms مسموحة ولا يوجد Crawl-delay (هذا المضيف ليس مضيف الزحف في المكشطة).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://arbiter.sa/ar/terms",
+        "https://arbiter.sa/en/terms",
+        "https://arbiter.sa/ar/privacy"
+      ],
+      "terms_findings": "الشروط والأحكام (arbiter.sa/ar/terms، تاريخ النفاذ 15 أكتوبر 2026) تحكم استخدام «موقع ومنصة شركة آربيتر…»، وتعرف «المنصة» بأنها «الموقع الإلكتروني arbiter.sa وبوابة العملاء الإلكترونية التابعة له، وما يرتبط بهما من أنظمة وتطبيقات وخدمات رقمية». صفحة «من نحن» على arbiter.sa تذكر أن law.arbiter.sa إحدى منصتي الشركة المعرفيتين، وتذييل arbiter.sa يربط law.arbiter.sa. بند «الملكية الفكرية» يمنع نسخ/إعادة إنتاج/استخدام المحتوى والتصميم والبرمجيات دون إذن كتابي مسبق. بند «التزامات المستخدم» يمنع «محاولة الوصول غير المصرح به إلى أنظمة المنصة… أو الإخلال بأمنها أو تشغيلها، أو التحايل على أدوات الحماية فيها». لا يوجد بند صريح يمنع الحصد الآلي/الزحف للصفحات العامة، لكن النسخ/إعادة الإنتاج/الاستخدام محظور دون إذن كتابي.",
+      "issues": [
+        "law.arbiter.sa لا تربط صفحة الشروط ولا تعرضها (/terms و/ar/terms 404)؛ انطباق شروط arbiter.sa/ar/terms على law.arbiter.sa يعتمد على تعريف «المنصة» الواسع (خدمات رقمية مرتبطة) ووصف arbiter.sa لـ law.arbiter.sa كإحدى منصتي الشركة",
+        "بند الملكية الفكرية يمنع نسخ/إعادة إنتاج/استخدام المحتوى دون إذن كتابي مسبق، وهو تعارض مباشر مع إعادة استضافة اللقطات والملفات علنًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر: law.arbiter.sa موقع HTML خادمي (server-rendered) بلا RSS/Atom ولا feeds.json ولا JSON API ولا SharePoint _api ولا Next _next/data ولا Strapi؛ القائمة /circulars تعرض 30 بندًا/صفحة وترقيم ?page=2..195 (5843 بندًا)، وصفحات التفاصيل /circular/<slug> تعرض رابط «المصدر الرسمي» ورابط «الملفّ». لا يظهر في feeds.json أي مصدر لـ arbiter، ولا يوجد _data/fetch_profiles/arbiter.json ولا docs/fetch/arbiter.md.",
+    "robots.txt على law.arbiter.sa يعيد HTTP 200 (172 bytes): User-agent: * / Allow: / / Disallow: /admin، /account، /api/ / Sitemap لملفين. جميع مسارات law.arbiter.sa المستخدمة (/circulars، /circulars?page=N، /circular/<slug>، /circulars?rank=1) مسموحة وفق longest-match، ولا يوجد Crawl-delay. لا توجد مسارات مستخدمة تحت /admin أو /account أو /api/.",
+    "لا توجد صفحة شروط استخدام على law.arbiter.sa: /terms و/ar/terms و/terms-of-use و/legal و/copyright و/usage و/acceptable-use كلها HTTP 404. المتاح فقط /about و/disclaimer و/privacy و/sources و/faq و/developers (كلها 200). التذييل يربط إخلاء المسؤولية والخصوصية والمصادر والأسئلة الشائعة والمطورين فقط، بلا رابط شروط.",
+    "الشروط والأحكام الرسمية للشركة على https://arbiter.sa/ar/terms (و/en/terms) سارية 15 أكتوبر 2026 وتعرف المنصة بأنها arbiter.sa وبوابته «وما يرتبط بهما من أنظمة وتطبيقات وخدمات رقمية»؛ صفحة arbiter.sa/ar/about تذكر «منصتانا المعرفيتان أحكام (ahkam.arbiter.sa). المنصة الميسّرة للأنظمة (law.arbiter.sa)» وتذييل arbiter.sa يربط law.arbiter.sa. بند الملكية الفكرية يمنع صراحةً نسخ أو إعادة إنتاج أو استخدام المحتوى والتصميم والبرمجيات دون إذن كتابي مسبق. لا يوجد بند يمنع صراحةً scrape/crawl/bots، لكن النسخ/إعادة النشر محظور كتابيًا.",
+    "المشروع يعيد نشر محتوى law.arbiter.sa علنًا: 23 لقطة HTML محفوظة في assets/html تشير إلى law.arbiter.sa (مثل assets/html/mt-circulars-3686.html بحجم 18,003 bytes يبدأ بـ <!doctype html>)، و41 ملف PDF في assets/pdf و36 لقطة HTML إجمالًا، و21 سندًا في _data/arbiter_items.json كلها تحمل pdf وhtml محليين. index.html يعرض روابط «الأصل (PDF)» و«صفحة المصدر المحفوظة» و«المصدر الرسمي»، والموقع منشور عبر GitHub Pages (_config.yml: https://a-alhusaini.github.io/t3meem). هذا نسخ وإعادة إنتاج لمحتوى المنصة دون إذن كتابي مسبق وفق بند الملكية الفكرية.",
+    "الإسناد الرسمي موجود: كل سند في _data/arbiter_items.json يحمل source لرابط الجهة الرسمية وentity، وindex.html يعرض «المصدر الرسمي» ونص الرابط. لكن الإسناد لا يحوّل إعادة النشر الكاملة للّقطة/الملف إلى استخدام مرخّص، وصفحة FAQ ترخص فقط بطاقة تضمين محدودة («المقتطف محدود الطول، والنص الكامل على البوابة»).",
+    "سلوك robots خارجي: sync_originals.py ينزّل روابط الملف/المصدر من صفحات law.arbiter.sa، وبعضها على مضيفات يمنع robots.txt فيها User-agent: *: www.sfda.gov.sa («Disallow: /»)، rulebook.sama.gov.sa («Disallow: /» لمجموعة *)، وmawani.gov.sa/uploads (محظور تحت Disallow: / لأن Allow المطابق لـ /regulations/circulars لا يشمله). لذلك المكوّن الخارجي robots=partial وفيه روابط مستخدمة محظورة فعليًا.",
+    "User-Agent غير متسق: harvest_arbiter.py يستخدم «Mozilla/5.0 (X11; Linux x86_64) t3meem-archive/1.0» (بادئة متصفح + لاحقة وصفية)؛ sync_originals.py يستخدم متصفح Chrome/120 مزيفًا بلا t3meem: «Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36»؛ common.py يستخدم Chrome/122 مزيفًا. لا يوجد UA خالص وصفي في كل الطلبات.",
+    "لا احترام برمجي لـ robots.txt أو Crawl-delay في common.py أو harvest_arbiter.py أو sync_originals.py أو inspect_websites.py؛ السماح الحالي على law.arbiter.sa يعتمد على قانون robots الصدفة. TLS لـ law.arbiter.sa سليم ولا يحتاج -k، لكن common.fetch_page يضبط insecure_fallback=True افتراضيًا (مخاطرة عامة غير متفعلة هنا).",
+    "الطلبات/الحجم: harvest_arbiter.py يفتح 195 صفحة عبر ThreadPoolExecutor(8) بلا تأخير، وworkflow اليومي يشغّل --refresh يوميًا؛ sync_originals.py يستخدم ThreadPoolExecutor(6) ويجلب صفحة التفاصيل ثم الملف بلا تأخير؛ inspect/monitor يفحص ~3 صفحات HTML لكل دورة مع كاش 900 ثانية وretries=1 وthreads=12 على مستوى كل الجهات. لا يوجد تجاوز WAF/CAPTCHA/login/paywall ولا استخدام MCP أو /api/v1 أو أي endpoint داخلي غير موثق.",
+    "المجمّعات المشتركة: arbiter غير موجود في لقطة bawadir_window.json (0 مطابقة من 1478 بندًا)، وwatch_state.json لرفوف يغطي sama/ia/moj/momah/hrsd فقط ولا يضم arbiter؛ لذلك لم تُدرج مكوّنات bawadir_probe.py أو watch_indexes.py في هذا التدقيق. arbiter نفسه مجمّع ومكوّناته المباشرة (harvest/sync/publish) مشمولة أعلاه."
+  ],
+  "required_changes": [
+    "إيقاف إعادة الاستضافة العلنية الكاملة لمحتوى law.arbiter.sa: إزالة/إلغاء نشر اللقطات الكاملة في assets/html (23 ملفًا تخص law.arbiter.sa) وملفات PDF/الصور الكاملة المرتبطة بالسندات من assets/، أو الحصول على إذن كتابي مسبق من شركة آربيتر (info@arbiter.sa / majed@arbiter.sa) وفق بند الملكية الفكرية في arbiter.sa/ar/terms. البديل الآمن: الاحتفاظ بالبيانات الوصفية ورابط «المصدر الرسمي» والإسناد فقط دون نسخ الصفحة أو الملف.",
+    "تأكيد كتابيًا من آربيتر نطاق انطباق arbiter.sa/ar/terms على law.arbiter.sa (لأن /terms على law.arbiter.sa يعيد 404)، وعدم نشر أي محتوى/لقطات/ملفات قبل الحصول على ترخيص صريح.",
+    "تعديل sync_originals.py لعدم تنزيل الملفات من مضيفات يمنع robots.txt فيها وكيلنا (www.sfda.gov.sa، rulebook.sama.gov.sa، mawani.gov.sa/uploads) والاكتفاء برابط المصدر الرسمي أو ترك التنزيل لمكشطة الجهة المصدرة مع احترام robots الخاص بها.",
+    "استبدال User-Agent المزيف في sync_originals.py وcommon.py (وفي harvest_arbiter.py بادئة المتصفح) بمعرّف وصفي خالص يحمل جهة الاتصال مثل «t3meem-archive/1.0 (+https://github.com/…/t3meem)»، وإزالة ترويسات تمثيل المتصفح غير الضرورية.",
+    "إضافة فحص برمجي لـ robots.txt مع RFC 9309 longest-match وCrawl-delay في common.fetch_page قبل أي طلب (وكاش لملف robots لكل مضيف)، وتطبيقه أيضًا في harvest_arbiter.py وsync_originals.py.",
+    "تقليل التوازي/الإلحاح: خفض ThreadPoolExecutor في harvest_arbiter.py (8) وsync_originals.py (6) إلى 1-2 مع تأخير مهذب/backoff، وإلغاء --refresh اليومي الكامل لـ195 صفحة أو استبداله بطلبات شرطية/فحص تدريجي."
+  ],
+  "mitigations": [
+    "الإبقاء على رابط المصدر الرسمي وإسناد الجهة في كل بطاقة وفي _data/arbiter_items.json، مع إضافة إشعار واضح أن المحتوى ملك لآربيتر/الجهات المصدرة وأن الأرشيف ليس مصدرًا رسميًا.",
+    "عدم استخدام /api/ أو /admin أو /account أو خادم MCP/واجهة الشركاء دون موافقة/OAuth؛ المكشطة الحالية لا تستخدمها.",
+    "الإبقاء على الكاش (900 ثانية لـ common، وكاش /tmp/t3meem-harvest لصفحات arbiter) وretries=1 وعدم تنزيل PDFs في inspect_websites.py (EXCLUDE_EXT)، مع تقييد أي تنزيل مستقبلي بالعناصر داخل النافذة فقط.",
+    "عدم استخدام curl -k مع law.arbiter.sa (TLS يتحقق بنجاح) وتوثيق أي استثناء TLS إن حدث بدل تعطيل التحقق افتراضيًا.",
+    "إضافة تأخير مهذب بين طلبات الترقيم/التفاصيل ومراقبة robots.txt دوريًا (النسخة الحالية تسمح بكل المسارات المستخدمة وبلا Crawl-delay).",
+    "قبل أي استخدام لاحق لملفات المصادر الخارجية، الرجوع إلى تدقيقات الجهات المصدرة (sfda/sama/mawani/mt/socpa/jeddah) واحترام robots وشروط كل جهة."
+  ],
+  "evidence": [
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml\nSitemap: https://law.arbiter.sa/sitemap-articles.xml",
+      "note": "HTTP 200 text/plain (172 bytes) عبر curl؛ لا Crawl-delay. وفق RFC 9309 فإن Allow: / يطابق /circulars و/circulars?page=N و/circular/<slug> و/circulars?rank=1، ولا يوجد Disallow مطابق."
+    },
+    {
+      "url": "https://law.arbiter.sa/circulars",
+      "quote": "HTTP 200 text/html;charset=utf-8 (64832 bytes)؛ 30 بندًا في الصفحة 1 وروابط ?page=2..195 (5843 من 5843)",
+      "note": "القائمة HTML خادمية بلا RSS/Atom؛ inspected صفحات ?page=2 و?page=195 أعادت 200."
+    },
+    {
+      "url": "https://law.arbiter.sa/terms",
+      "quote": "HTTP 404 text/html;charset=utf-8 (2310 bytes)؛ وكذلك /ar/terms و/terms-of-use و/legal و/copyright و/usage و/acceptable-use",
+      "note": "لا توجد صفحة شروط استخدام على law.arbiter.sa؛ التذييل يربط /about و/disclaimer و/privacy و/sources و/faq و/developers فقط."
+    },
+    {
+      "url": "https://law.arbiter.sa/disclaimer",
+      "quote": "هذه المنصّة ليست مصدرًا رسميًّا للأنظمة واللوائح. النصّ المعتمد هو ما ينشره المصدر الرسمي: هيئة الخبراء بمجلس الوزراء، و البوابة القانونية بوزارة العدل، ومواقع الجهات المصدرة — ورابط المصدر مرفق في كل صفحة.",
+      "note": "HTTP 200 text/html؛ إخلاء المسؤولية لا يتضمن منع حصد أو نسخ؛ ويثبت وجود رابط المصدر لكل صفحة."
+    },
+    {
+      "url": "https://law.arbiter.sa/disclaimer",
+      "quote": "تُستخرج النصوص آليًّا من صفحات المصادر وملفاتها، ومنها وثائق ممسوحة تُفرَّغ بالتعرّف الضوئي — نبيّن ذلك بشارة ظاهرة في صفحة الوثيقة، وقد يقع خطأ أو نقص خصوصًا في الأرقام والتواريخ وأسماء الأعلام.",
+      "note": "يوضح أن النصوص المستخرجة من المصادر تُعالج آليًا وتُعرض على المنصة؛ لا يمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://law.arbiter.sa/faq",
+      "quote": "يظهر في موقعك بطاقةٌ فيها عنوان المادة ونظامها وحالته ومقتطفٌ من نصّها، ورابطٌ إلى المادة كاملةً على البوابة. ... والمقتطف محدود الطول، والنص الكامل على البوابة.",
+      "note": "HTTP 200 text/html؛ التضمين المصرح به محدود ببطاقة ومقتطف ورابط، وليس نسخ الصفحة كاملة أو إعادة استضافتها."
+    },
+    {
+      "url": "https://arbiter.sa/ar/terms",
+      "quote": "«المنصة»: الموقع الإلكتروني arbiter.sa وبوابة العملاء الإلكترونية التابعة له، وما يرتبط بهما من أنظمة وتطبيقات وخدمات رقمية.",
+      "note": "HTTP 200 text/html؛ تاريخ النفاذ 15 أكتوبر 2026. تعريف المنصة واسع ويشمل الخدمات الرقمية المرتبطة؛ وصفحة arbiter.sa/ar/about تذكر law.arbiter.sa كإحدى منصتي الشركة المعرفيتين."
+    },
+    {
+      "url": "https://arbiter.sa/ar/terms",
+      "quote": "جميع حقوق الملكية الفكرية المتعلقة بالمنصة — بما في ذلك الاسم التجاري والشعار والتصميم والمحتوى والبرمجيات — مملوكة للشركة أو مرخصة لها، ولا يجوز نسخها أو إعادة إنتاجها أو استخدامها دون إذن كتابي مسبق.",
+      "note": "بند «الملكية الفكرية» في شروط arbiter.sa؛ النسخة الإنجليزية: All intellectual property rights relating to the Platform — including the trade name, logo, design, content and software — are owned by or licensed to the Company and may not be copied, reproduced or used without prior written permission."
+    },
+    {
+      "url": "https://arbiter.sa/ar/terms",
+      "quote": "عدم محاولة الوصول غير المصرح به إلى أنظمة المنصة أو بيانات مستخدمين آخرين، أو الإخلال بأمنها أو تشغيلها، أو التحايل على أدوات الحماية فيها.",
+      "note": "بند «التزامات المستخدم»؛ لا يوجد بند صريح يمنع scrape/crawl/bots للصفحات العامة، لكن الوصول غير المصرح به والتحايل على الحماية ممنوعان."
+    },
+    {
+      "url": "https://arbiter.sa/ar/about",
+      "quote": "منصتانا المعرفيتان أحكام (ahkam.arbiter.sa). المنصة الميسّرة للأنظمة (law.arbiter.sa).",
+      "note": "HTTP 200 text/html؛ يربط law.arbiter.sa بشركة آربيتر، ما يقوي انطباق شروط arbiter.sa على المنصة رغم غياب صفحة شروط على law.arbiter.sa."
+    },
+    {
+      "url": "https://arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /__dev/\nSitemap: https://arbiter.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain؛ خاص بمضيف الشركة arbiter.sa (ليس مضيف الزحف)؛ مسارات /ar/terms و/en/terms مسموحة ولا Crawl-delay."
+    },
+    {
+      "url": "https://law.arbiter.sa/circular/mt-circulars-3686",
+      "quote": "المصدر الرسمي ↗ https://mt.gov.sa/ar/guidelines-and-regulations#circulars — الملفّ ↗ https://cdn.mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf",
+      "note": "HTTP 200 text/html (6009 bytes)؛ صفحة التفاصيل تعرض المصدر الرسمي والملف، وتُحفظ استجابتها الكاملة محليًا في assets/html/mt-circulars-3686.html (18,003 bytes في Git)."
+    },
+    {
+      "url": "https://law.arbiter.sa/circular/sfda-circulars-17281",
+      "quote": "src: https://www.sfda.gov.sa/ar/circulars/17281 ; fil: https://www.sfda.gov.sa/sites/default/files/2026-11/…pdf ; صورة محلية: /assets/pdf/sfda-circulars-17281.pdf و/assets/html/sfda-circulars-17281.html",
+      "note": "HTTP 200 text/html (7347 bytes)؛ يوضح أن sync_originals.py يتابع روابط ملفات خارجية ثم ينسخها إلى assets/ ضمن السند المحلي."
+    },
+    {
+      "url": "https://www.sfda.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /",
+      "note": "HTTP 200 text/plain (66 bytes)؛ يمنع الزحف لكل المسارات بما فيها /sites/default/files/... التي يستخدمها sync_originals.py لملفات تعاميم SFDA."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/robots.txt",
+      "quote": "User-agent: GoogleBot\nUser-agent: Googlebot-Image\nUser-agent: AdsBot-Google\nAllow: /\n\nUser-agent: *\nDisallow: /",
+      "note": "HTTP 200 text/plain (116 bytes)؛ يمنع User-agent: * بالكامل بما فيها /sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf الذي يستخدمه sync_originals.py."
+    },
+    {
+      "url": "https://mawani.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /\n... Allow: /regulations/circulars ...",
+      "note": "HTTP 200 text/plain (1253 bytes)؛ لا يوجد Allow لمسار /uploads/، لذا /uploads/temym41_aec3ff0c55.pdf محظور وفق longest-match (Disallow: /)."
+    },
+    {
+      "url": "https://socpa.org.sa/robots.txt",
+      "quote": "HTTP 404 text/html (25741 bytes) — الصفحة غير موجودة",
+      "note": "لا robots.txt على socpa.org.sa؛ وفق RFC 9309 لا قيود (مع ذلك يخضع الموقع لشروطه الخاصة)."
+    },
+    {
+      "url": "https://laws-gateway.moj.gov.sa/robots.txt",
+      "quote": "HTTP 404 application/json — The Requested MOJ Service resource is not available",
+      "note": "لا robots.txt على laws-gateway.moj.gov.sa؛ الرابط المستخدم هو /apis/legislations/v1/ExportDocument/pdf?Serial=... (API تصدير مستند حكومي)."
+    },
+    {
+      "url": "https://cdn.mt.gov.sa/robots.txt",
+      "quote": "HTTP 401 application/xml — NoAuthenticationInformation",
+      "note": "استجابة خطأ مصادقة على robots.txt لمضيف CDN؛ ملف mt المستخدم (18750_48_efee849577.pdf) أعاد HTTP 200 application/pdf."
+    },
+    {
+      "url": "https://law.arbiter.sa/circulars",
+      "quote": "analysis of repository: 23 assets/html snapshots mention law.arbiter.sa; 41 assets/pdf; 21/21 _data/arbiter_items.json items have local pdf+html; index.html links «الأصل (PDF)» and «صفحة المصدر المحفوظة»; _config.yml url=https://a-alhusaini.github.io baseurl=/t3meem",
+      "note": "دليل إعادة النشر العلني الكامل؛ assets/html/mt-circulars-3686.html (18,003 bytes) يبدأ بـ <!doctype html> ويحتوي صفحة law.arbiter.sa كاملة."
+    },
+    {
+      "url": "https://law.arbiter.sa/circulars",
+      "quote": "harvest_arbiter.py:17 UA='Mozilla/5.0 (X11; Linux x86_64) t3meem-archive/1.0'; sync_originals.py:15 UA='Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'; common.py:36-39 UA=Chrome/122; harvest ThreadPoolExecutor(8), sync ThreadPoolExecutor(6); .github/workflows/t3meem.yml: harvest_arbiter.py --refresh daily",
+      "note": "دليل سلوك المكشط: UA غير متسق/مزيف في sync وcommon، توازي بلا تأخير، وإعادة تنزيل يومية كاملة؛ لا يوجد استدعاء لـ robots.txt/Crawl-delay في السكربتات ولا insecure_fallback=-k على law.arbiter.sa."
+    }
+  ]
+}
