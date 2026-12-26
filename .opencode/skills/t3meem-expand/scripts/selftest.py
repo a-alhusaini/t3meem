@@ -13,6 +13,7 @@ import contextlib
 import http.server
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -973,6 +974,140 @@ class AddOneCircularTest(unittest.TestCase):
         self.assertEqual(ai.gap_archived(arch, 'عنوان آخر', 'https://x/c/123.pdf'), 'a')
         self.assertIsNone(ai.gap_archived(arch, 'تعميم أول', None))
         self.assertIsNone(ai.gap_archived(arch, 'عنوان آخر', 'https://x/c/999.pdf'))
+
+
+class RunInspectPublishTest(unittest.TestCase):
+    """End-to-end coverage for the 'run, inspect and publish the site' process."""
+
+    REPO = SCRIPTS.parents[3]
+
+    def _fixture(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        (root / '_data').mkdir()
+        (root / 'assets/pdf').mkdir(parents=True)
+        (root / 'assets/data').mkdir(parents=True)
+        (root / '_site/assets/pdf').mkdir(parents=True)
+        (root / '_site/assets/data').mkdir(parents=True)
+        (root / '_config.yml').write_text('baseurl: "/t3meem"\n', encoding='utf-8')
+        (root / 'assets/pdf/man-1.pdf').write_bytes(b'%PDF-1.4\n')
+        cm.save_json(root / '_data/window.json', dict(
+            since='2026-12-08', until='2026-12-21', recent_start='2026-12-15',
+            collected='2026-12-22', label_ar='نافذة الاختبار'))
+        cm.save_json(root / '_data/arbiter_items.json', [])
+        cm.save_json(root / '_data/overrides.json', {})
+        cm.save_json(root / '_data/authorities.json', [])
+        cm.save_json(root / '_data/manual_items.json', [dict(
+            id='man-1', kind='تعميم', entity='هيئة السوق المالية',
+            title='تعميم بشأن ضوابط التداول', greg='2026-12-18',
+            pdf='/assets/pdf/man-1.pdf', source='https://example.org/man-1')])
+        return root
+
+    def _publish(self, root):
+        """Simulate rebuild.py + jekyll build -d _site (with baseurl applied)."""
+        res = reb.run(root)
+        base = '/t3meem'
+        for rel in ('assets/pdf/man-1.pdf', 'assets/data/circulars.json'):
+            shutil.copy(root / rel, root / '_site' / rel)
+        cards = ''.join(f'<div class="item" id="item-{i["id"]}">'
+                        f'<a href="{base}{i["pdf"]}">أصل</a></div>' for i in res['items'])
+        (root / '_site/index.html').write_text(
+            f'<html><body>{cards}<a href="{base}/assets/data/circulars.json">JSON</a></body></html>',
+            encoding='utf-8')
+        return res
+
+    def test_publish_gate_checks(self):
+        root = self._fixture()
+        res = self._publish(root)
+        rep = ver.verify(root)
+        self.assertTrue(rep['ok'], rep['fails'])
+        self.assertEqual(rep['counts']['items'], 1)
+        self.assertEqual(rep['lines'][-1], 'OK: 1 items | pdf 1 | html 0 | img 0 | recent 1')
+
+        # Stale JSON copy in the built site must fail the publish gate.
+        cm.save_json(root / '_site/assets/data/circulars.json', [])
+        rep = ver.verify(root)
+        self.assertFalse(rep['ok'])
+        self.assertTrue(any('_site/assets/data/circulars.json out of sync' in f for f in rep['fails']))
+        shutil.copy(root / 'assets/data/circulars.json', root / '_site/assets/data/circulars.json')
+
+        # Broken baseurl-prefixed asset link must fail the publish gate.
+        (root / '_site/index.html').write_text(
+            '<div class="item"><a href="/t3meem/assets/pdf/missing.pdf">x</a></div>', encoding='utf-8')
+        rep = ver.verify(root)
+        self.assertFalse(rep['ok'])
+        self.assertIn('broken built link: /t3meem/assets/pdf/missing.pdf', rep['fails'])
+
+        # Missing published JSON export (linked in the footer) must fail too.
+        self._publish(root)
+        (root / '_site/assets/data/circulars.json').unlink()
+        rep = ver.verify(root)
+        self.assertFalse(rep['ok'])
+        self.assertIn('broken built link: /t3meem/assets/data/circulars.json', rep['fails'])
+
+    def test_publish_cli_json(self):
+        root = self._fixture()
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'rebuild.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0)
+        self.assertEqual(json.loads(proc.stdout)['count'], 1)
+        self._publish(root)
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'verify.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0)
+        self.assertTrue(json.loads(proc.stdout)['ok'])
+        # Broken built site -> pure JSON report and exit 1.
+        (root / '_site/index.html').write_text('<html></html>', encoding='utf-8')
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'verify.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        self.assertFalse(payload['ok'])
+        self.assertIn('built page has 0 cards, expected 1', payload['fails'])
+
+    def test_baseurl_and_window_label_defaults(self):
+        self.assertEqual(ver.baseurl('baseurl: "/t3meem"\n'), '/t3meem')
+        self.assertEqual(ver.baseurl("baseurl: '/t3meem/'\n"), '/t3meem')
+        self.assertEqual(ver.baseurl('baseurl: ""\n'), '')
+        self.assertEqual(ver.baseurl('title: x\n'), '')
+        root = self._fixture()
+        win = reb.load_window(root)
+        self.assertEqual(win['recent_label_ar'], 'آخر أسبوعين')
+        self.assertEqual(win['other_label_ar'], 'آخر 3 أشهر')
+        self.assertEqual(reb.apply_overrides([{'id': 'a'}], None), [{'id': 'a'}])
+        res = reb.run(root)
+        self.assertEqual(res['items'][0]['window'], 'آخر أسبوعين')
+        # Custom window labels flow through rebuild and verify.
+        win['recent_label_ar'] = 'آخر شهر'
+        cm.save_json(root / '_data/window.json', win)
+        res = reb.run(root)
+        self.assertEqual(res['items'][0]['window'], 'آخر شهر')
+        self.assertEqual(res['recent'], 1)
+        self._publish(root)
+        self.assertTrue(ver.verify(root)['ok'])
+
+    def test_config_workflow_and_template_invariants(self):
+        cfg = (self.REPO / '_config.yml').read_text(encoding='utf-8')
+        self.assertIn('baseurl: "/t3meem"', cfg)
+        self.assertIn('url: "https://a-alhusaini.github.io"', cfg)
+        self.assertIn('plugins: []', cfg)
+        self.assertNotIn('build_site.py', cfg)
+        wf = (self.REPO / '.github/workflows/jekyll-gh-pages.yml').read_text(encoding='utf-8')
+        self.assertIn('branches: ["main"]', wf)
+        self.assertIn('actions/jekyll-build-pages@v1', wf)
+        self.assertIn('verify.py', wf)
+        self.assertIn('actions/deploy-pages@v5', wf)
+        self.assertIn('pages: write', wf)
+        self.assertIn('id-token: write', wf)
+
+        html = (self.REPO / 'index.html').read_text(encoding='utf-8')
+        self.assertIn('data-recent="{{ site.data.window.recent_label_ar', html)
+        self.assertIn("rec.getAttribute('data-recent')", html)
+        self.assertIn('function isDark()', html)
+        self.assertNotIn("c.getAttribute('data-window')==='آخر أسبوعين'", html)
+        self.assertIn("{{ '/assets/data/circulars.json' | relative_url }}", html)
+        self.assertIn('target="_blank" rel="noopener"', html)
 
 
 if __name__ == '__main__':

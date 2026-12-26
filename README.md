@@ -9,9 +9,14 @@
 
 ```sh
 cd t3meem
+python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
+jekyll build -d _site
+python3 .opencode/skills/t3meem-expand/scripts/verify.py
 jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 # http://localhost:4000/t3meem/   (أو http://<IP-الجهاز>:4000/t3meem/)
 ```
+
+خريطة التشغيل والتفتيش والنشر على GitHub Pages: [`docs/how-to-run-and-publish.md`](docs/how-to-run-and-publish.md).
 
 - **بحث فوري** في العنوان/الجهة/الرقم/التاريخ (يتجاهل التشكيل ويوحّد الهمزات والياء والتاء المربوطة).
 - **تصفية حسب الجهة** (مرتبة حسب عدد السندات) و**«آخر أسبوعين فقط»**.

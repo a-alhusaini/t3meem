@@ -97,12 +97,12 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
 <div class="tools" role="search">
 <input id="q" type="search" placeholder="ابحث… (اضغط / للتركيز)" aria-label="بحث">
 <select id="entity" aria-label="تصفية حسب الجهة"><option value="">كل الجهات</option></select>
-<label class="chk"><input id="recent" type="checkbox"> آخر أسبوعين فقط</label>
+<label class="chk"><input id="recent" type="checkbox" data-recent="{{ site.data.window.recent_label_ar | default: 'آخر أسبوعين' }}"> {{ site.data.window.recent_label_ar | default: 'آخر أسبوعين' }} فقط</label>
 <button id="reset" type="button">مسح</button>
 <span id="count" aria-live="polite"></span>
 </div>
 <main>
-<p class="help" id="help"><b>كيف تجد ما تريد؟</b> اكتب كلمة في البحث (مثل «الموانئ» أو «تعميم» أو «2613524» أو «ديسمبر»)، أو اختر الجهة، أو فعّل «آخر أسبوعين فقط». كل سند له رابط دائم بالضغط على أيقونة 🔗 بجانب عنوانه. البيانات متاحة أيضًا بصيغة JSON من الرابط أسفل الصفحة.</p>
+<p class="help" id="help"><b>كيف تجد ما تريد؟</b> اكتب كلمة في البحث (مثل «الموانئ» أو «تعميم» أو «2613524» أو «ديسمبر»)، أو اختر الجهة، أو فعّل «{{ site.data.window.recent_label_ar | default: 'آخر أسبوعين' }} فقط». كل سند له رابط دائم بالضغط على أيقونة 🔗 بجانب عنوانه. البيانات متاحة أيضًا بصيغة JSON من الرابط أسفل الصفحة.</p>
 <div class="empty" id="empty">لا توجد نتائج مطابقة — جرّب كلمة أخرى أو امسح عوامل التصفية.</div>
 {% for group in site.data.groups %}
 <h2 class="month" id="m-{{ group.key }}" data-month="{{ group.name }}">{{ group.name }} <span class="chip">{{ group.items | size }} سندًا</span></h2>
@@ -141,13 +141,11 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
 (function(){
   // ---------- dark mode ----------
   var b=document.getElementById('theme-toggle');
-  function label(){
-    var d=document.documentElement.getAttribute('data-theme')==='dark';
-    b.textContent = d ? '☀ الوضع النهاري' : '🌙 الوضع الليلي';
-  }
+  function isDark(){return document.documentElement.getAttribute('data-theme')==='dark';}
+  function label(){ b.textContent = isDark() ? '☀ الوضع النهاري' : '🌙 الوضع الليلي'; }
   label();
   b.addEventListener('click',function(){
-    var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    var next=isDark()?'light':'dark';
     document.documentElement.setAttribute('data-theme',next);
     try{localStorage.setItem('t3meem-theme',next)}catch(e){}
     label();
@@ -178,7 +176,7 @@ details.auths .m{font-size:.72rem;color:var(--muted)}
     cards.forEach(function(c){
       var ok = (!term || c._hay.indexOf(term)!==-1) &&
                (!e || c.getAttribute('data-entity')===e) &&
-               (!r || c.getAttribute('data-window')==='آخر أسبوعين');
+               (!r || c.getAttribute('data-window')===rec.getAttribute('data-recent'));
       c.style.display = ok ? '' : 'none';
       if(ok){ shown++; var m=c.getAttribute('data-month'); perMonth[m]=(perMonth[m]||0)+1; }
     });

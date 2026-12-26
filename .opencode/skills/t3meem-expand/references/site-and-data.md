@@ -119,14 +119,21 @@ Full step-by-step process map, correction rules and verification gates: `docs/ho
 Cache default: `/tmp/t3meem-harvest` (`items.jsonl`, `originals.json`, `arbdet/`, `SWEEP.md`, `http/`).
 `_data/feeds.json` stores direct RSS/Atom feeds of authorities (e.g. HRSD news RSS) for `harvest_feeds.py`.
 
-## Running
+## Running, inspecting and publishing
+
+Full step-by-step process map, browser checks, GitHub Pages workflow and troubleshooting: `docs/how-to-run-and-publish.md`.
 
 ```sh
 cd t3meem
-jekyll serve -H 0.0.0.0 -P 4000 --no-watch     # or: jekyll build -d _site
+python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
+jekyll build -d _site
+jekyll serve -H 0.0.0.0 -P 4000 --no-watch     # http://localhost:4000/t3meem/
+python3 .opencode/skills/t3meem-expand/scripts/verify.py
 ```
-`--no-watch` means edits need `jekyll build` + restart. To restart:
-`pkill -f "[j]ekyll serve"; jekyll serve -H 0.0.0.0 -P 4000 --no-watch &`
+`baseurl: "/t3meem"` in `_config.yml` (project site at `https://a-alhusaini.github.io/t3meem/`), so all asset
+links use `relative_url` and the site root is `/t3meem/`, not `/`. `--no-watch` means edits need `rebuild.py` +
+`jekyll build -d _site` + restart in two separate commands (`pkill -f "[j]ekyll serve"`, then `jekyll serve …`).
+On push to `main`, `.github/workflows/jekyll-gh-pages.yml` builds and runs `verify.py` before deploying.
 
 ## Checks (`verify.py`)
 
@@ -134,7 +141,8 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch     # or: jekyll build -d _site
 - every item inside `[since, until]`, unique kebab-case ids, required fields, window label;
 - every item has at least one existing local original; overrides reference known ids;
 - `assets/data/circulars.json` equals `_data/circulars.json`;
-- `_site/index.html` renders the same card count and every `/assets/…` link resolves;
+- `_site/index.html` renders the same card count, every `/assets/…` link resolves (respecting `baseurl`),
+  and `_site/assets/data/circulars.json` matches `_data/circulars.json`;
 - authorities: unique ids; every manual authority has a fresh `sweep_log.authorities` entry **or** a fresh
   healthy automated inspection in `inspection_state.json` with no pending candidates; auto/aggregator
   authorities reference ledger sources in `coverage.json`; inspection state only references known authorities;

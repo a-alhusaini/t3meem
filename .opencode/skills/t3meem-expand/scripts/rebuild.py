@@ -61,6 +61,8 @@ def load_window(repo: Path) -> dict:
             sys.exit(f'rebuild: invalid or missing window.{key}: {win.get(key)!r}')
     if win['since'] > win['until']:
         sys.exit('rebuild: window.since is after window.until')
+    win.setdefault('recent_label_ar', 'آخر أسبوعين')
+    win.setdefault('other_label_ar', 'آخر 3 أشهر')
     return win
 
 
@@ -79,17 +81,14 @@ def apply_overrides(rows: list[dict], overrides: dict) -> list[dict]:
     overrides = overrides or {}
     out = []
     for r in rows:
-        merged = dict(r)
-        if isinstance(r, dict) and isinstance(overrides.get(r.get('id')), dict):
-            merged.update(overrides[r['id']])
-        out.append(merged)
+        fix = overrides.get(r.get('id')) if isinstance(r, dict) else None
+        out.append(dict(r, **fix) if isinstance(fix, dict) else r)
     return out
 
 
 def build_items(rows: list[dict], win: dict, repo: Path) -> list[dict]:
     """Clean, dedupe, window-filter and sort items (newest first)."""
-    recent_label = win.get('recent_label_ar', 'آخر أسبوعين')
-    other_label = win.get('other_label_ar', 'آخر 3 أشهر')
+    recent_label, other_label = win['recent_label_ar'], win['other_label_ar']
     seen, out = set(), []
     for row in rows:
         if not isinstance(row, dict):
@@ -141,11 +140,10 @@ def run(repo: Path) -> dict:
     save_json(repo / '_data/meta.json', meta)
     (repo / 'assets/data').mkdir(parents=True, exist_ok=True)
     save_json(repo / 'assets/data/circulars.json', items)
-    recent_label = win.get('recent_label_ar', 'آخر أسبوعين')
     return dict(
         items=items, groups=groups, meta=meta,
         count=len(items),
-        recent=sum(1 for i in items if i['window'] == recent_label),
+        recent=sum(1 for i in items if i['window'] == win['recent_label_ar']),
         by_entity=dict(Counter(i['entity'] for i in items)),
     )
 

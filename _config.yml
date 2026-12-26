@@ -9,4 +9,7 @@ collections: []
 plugins: []
 exclude:
   - README.md
-  - build_site.py
+  - ci.sh
+  - docs
+  - ops
+  - .opencode

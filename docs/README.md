@@ -8,7 +8,7 @@
 | [how-to-expand.md](how-to-expand.md) | توسعة الأرشيف لنافذة زمنية جديدة أو تحديثه شهريًا |
 | [how-to-monitor.md](how-to-monitor.md) | إثبات التغطية (سجل المرشحين) والمراقبة المستمرة للتعاميم الجديدة |
 | [how-to-add-one-circular.md](how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند موجود |
-| [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، البحث، الوضع الليلي، تصدير JSON |
+| [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، تفتيشه (البحث/الوضع الليلي/JSON)، التحقق والنشر على GitHub Pages |
 | [sources.md](sources.md) | خريطة المصادر الرسمية وأين تجد التعاميم |
 | [how-to-automate.md](how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |
 | [AUTHORITIES.md](AUTHORITIES.md) | دليل الجهات المرصودة (96 جهة) — مُولَّد آليًا |

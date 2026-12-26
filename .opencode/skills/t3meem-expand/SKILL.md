@@ -228,6 +228,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 ## Troubleshooting
 
 For adding one circular or correcting an existing item, follow `docs/how-to-add-one-circular.md`.
+For running, inspecting and publishing the site (Jekyll, `baseurl`, GitHub Pages), follow `docs/how-to-run-and-publish.md`.
 
 | Symptom | Fix |
 |---|---|
@@ -253,6 +254,7 @@ For adding one circular or correcting an existing item, follow `docs/how-to-add-
 - Sources: `_data/window.json`, `_data/arbiter_items.json`, `_data/manual_items.json`, `_data/uqn_issues.json`, `_data/overrides.json`, `_data/sweep_log.json`, `_data/authorities.json`, `_data/feeds.json`
 - Generated: `_data/circulars.json`, `_data/groups.json`, `_data/meta.json`, `assets/data/circulars.json`, `_data/coverage.json`, `docs/COVERAGE.md`, `docs/INBOX.md`, `docs/WEBSITE_INSPECTIONS.md`, `_site/`
 - State: `_data/watch_state.json` (rufof title baselines — update only with `watch_indexes.py --update-baseline`), `_data/inspection_state.json` (website baselines/checks — update only with `inspect_websites.py`)
-- Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`
+- Site: `index.html` (search, entity/recent filters, permalinks, dark mode, JSON link), `_config.yml`,
+  `.github/workflows/jekyll-gh-pages.yml`; guide: `docs/how-to-run-and-publish.md`
 - Scripts: `scripts/{expand,harvest_arbiter,sync_originals,update_arbiter_data,rebuild,verify,audit_gaps,coverage_audit,inspect_websites,monitor,watch_indexes,bawadir_probe,harvest_ia,harvest_mawani,harvest_mt,harvest_feeds,auto_ingest,probe_authorities,reconcile,render_pdf,uqn_issue,gen_authorities_doc,selftest}.py` + `common.py` (cached HTTP/TLS/status + Arabic matching) + `sources.py` (shared source parsers) · repo `ci.sh`
 - Details: `references/sources-playbook.md` (every source + per-agency fixes), `references/site-and-data.md`, `docs/WEBSITE_INSPECTIONS.md`
