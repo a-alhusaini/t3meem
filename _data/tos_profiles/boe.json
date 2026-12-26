@@ -1,0 +1,303 @@
+{
+  "id": "boe",
+  "authority": "هيئة الخبراء بمجلس الوزراء (BOE)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر هيئة الخبراء بمجلس الوزراء (boe) الرسمية عبر www.boe.gov.sa وlaws.boe.gov.sa: البروفايل _data/fetch_profiles/boe.json وdocs/fetch/boe.md، مدخل boe في _data/authorities.json، و_data/feeds.json (لا خلاصة لـ boe)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py. robots.txt على www.boe.gov.sa يعيد HTTP 200 (18 bytes) بمجموعة User-agent: * بلا قواعد Disallow/Allow وبلا Crawl-delay؛ وعلى laws.boe.gov.sa يعيد HTTP 200 (808 bytes) بـ User-agent: * وCrawl-delay: 10 وDisallow لمسارات إدارية منها /Identity/ و/search/ و/admin/؛ جميع المسارات المستخدمة (/BoeLaws/Laws/Search، /BoeLaws/Laws/LawDetails/، /BoeLaws/Laws/Viewer/، /Files/Download/?attId=، و/_LAYOUTS/15/BOE/PortalHandler.ashx، وصفحات الأخبار والنشرة) مسموحة وفق RFC 9309 longest-match. شروط الاستخدام الرسمية (عربي/إنجليزي) وسياسة الخصوصية HTTP 200 ولا تمنع الحصد/الزحف الآلي صراحةً ولا تتضمن بندًا خاصًا بحقوق النشر/إعادة النشر أو ترخيص بيانات مفتوحة/API، لكنها تمنع اعتراض التشغيل الصحيح للبوابة وفرض حمل غير معقول أو كبير على البنية التحتية. لا يوجد تجاوز WAF/CAPTCHA/تسجيل دخول، والوتيرة الحالية منخفضة (نحو 4-6 طلبات HTML/JSON لكل دورة، كاش 900 ثانية، retries=1، بلا تنزيل PDF تلقائي)، والأرشيف الحالي لا يحتوي أي عنصر أو ملف boe. الحكم conditional بسبب: عدم احترام Crawl-delay: 10 برمجيًا على laws.boe.gov.sa، واستخدام User-Agent متصفح مزيف/غير وصفي (Mozilla/5.0 في البروفايل وChrome 122 في common.py)، وسقوط TLS غير متحقق (-k) بسبب سلسلة شهادة ناقصة، وغياب فحص robots برمجيًا، وحذر إعادة استضافة PDF/HTML مستقبلًا. كما أن bawadir_probe.py يسحب bawadir.io آليًا بما فيه regulator=boe بينما شروط بوادر 8(b) تمنع scrape/crawl/robot صراحةً — يسجل كخلل GLOBAL/SHARED لا يحدد حكم boe لأن لها بروفايل/كاشفًا رسميًا مباشرًا (ولقطة النافذة الحالية تضم 0 عنصر boe).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/boe.json + docs/fetch/boe.md — laws.boe.gov.sa (صفحة البحث HTML + التفاصيل + العارض + ملفات PDF)",
+      "strategy": "html-section",
+      "urls": [
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Search?PageNumber=2&LanguageId=1&SortDirection=DES",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/67dd54bc-c33a-48c8-8356-b44700a9ab55/1",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/b5831be8-4f04-41fc-9c7d-b44900879a0d/1",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/366a4221-3214-4338-b3f2-b35c009f36cd/1",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/a00f1ac8-0f8c-4b46-86b5-b46500a70504/1",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/a62c4bd7-03c7-42fb-8356-b2ec00e341d7/1",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Viewer/212d6cb4-2186-4f67-aa7a-b44700a9ac8a?lawId=67dd54bc-c33a-48c8-8356-b44700a9ab55",
+        "https://laws.boe.gov.sa/Files/Download/?attId=fd994824-0c2c-4423-b86d-b49d00d779eb"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://laws.boe.gov.sa/robots.txt عبر curl -k يعيد HTTP 200 text/plain (808 bytes): «User-agent: *\\nCrawl-delay: 10\\nDisallow: /Identity/\\nDisallow: /CHANGELOG.txt\\nDisallow: /admin/\\nDisallow: /comment/reply/\\nDisallow: /filter/tips/\\nDisallow: /node/add/\\nDisallow: /search/\\nDisallow: /user/register/\\nDisallow: /user/password/». لا يوجد Allow صريح. وفق RFC 9309 longest-match والقواعد المطبقة على كلٍّ من common.UA و«User-Agent: Mozilla/5.0» (المجموعة *)، المسارات المستخدمة /BoeLaws/Laws/Search (حالة أحرف مختلفة ولا يبدأ بـ /search/)، /BoeLaws/Laws/LawDetails/...، /BoeLaws/Laws/Viewer/...، و/Files/Download/?attId=... لا تطابق أي بادئة Disallow فهي مسموحة. الاستثناء /Identity/ (رابط تسجيل الدخول) غير مستخدم. Crawl-delay المعلن 10 ثوانٍ. ملاحظة: curl الافتراضي بلا -k يفشل RC=60 (unable to get local issuer certificate؛ openssl Verify return code: 21).",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/en/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/ar/Pages/Privacy.aspx",
+        "https://www.boe.gov.sa/en/Pages/Privacy.aspx"
+      ],
+      "terms_findings": "تذييل laws.boe.gov.sa يربط «سياسة الخصوصية» و«شروط الاستخدام» بصيغة معطوبة http://www.boe.gov.saar/Pages/... لكن المقصود صفحات www.boe.gov.sa/ar/Pages/TermsOfUse.aspx (HTTP 200) و/en/Pages/TermsOfUse.aspx (HTTP 200) و/ar/Pages/Privacy.aspx (HTTP 200). لا يوجد نص يمنع الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً، ولا بند ملكية فكرية/حقوق نشر/إعادة توزيع في صفحة الشروط الحالية. «القيود على الاستخدام» تنص: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض (أو محاولة اعتراض) التشغيل الصحيح لبوابة هيئة الخبراء بمجلس الوزراء» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبيرا بصورة غير مناسبة على البنية التحتية لبوابة هيئة الخبراء بمجلس الوزراء أو يكون من شأنه التأثير السلبي على تلك البنية أو محتواها». النسخة الإنجليزية: «Use any device, software or routine to interfere or to attempt to interfere with the proper working of the BOE Portal» و«Take any action which imposes an unreasonable or disproportionately large load on the BOE portal infrastructure». لا توجد صفحة بيانات مفتوحة أو شروط API منفصلة لـ laws.",
+      "issues": [
+        "Crawl-delay: 10 في robots.txt الخاص بـ laws.boe.gov.sa لا يطبقه common.py ولا inspect_websites.py برمجيًا؛ الطلبات المتتابعة إلى laws قد تقع خلال أقل من 10 ثوانٍ",
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» وكيل متصفح مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال",
+        "common.fetch_page يسقط تلقائيًا إلى curl -k عند خطأ الشهادة؛ سلسلة شهادة *.boe.gov.sa ناقصة (Verify return code: 21) فيعطل التحقق TLS في كل طلبات المضيف",
+        "البروفايل يوسم صفحات LawDetails وViewer وملفات PDF كاملة؛ أي أرشفة/إعادة استضافة كاملة للـ PDF أو HTML قد تلامس حقوق النشر وقيود إعادة النشر رغم صمت الشروط",
+        "لا توجد شروط استخدام/ترخيص مفتوح خاصة بمنصة laws، والشروط المعتمدة هي صفحات بوابة www"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/boe.json + docs/fetch/boe.md — www.boe.gov.sa (واجهة PortalHandler JSON + صفحة الأخبار HTML + الإدراج)",
+      "strategy": "api",
+      "urls": [
+        "https://www.boe.gov.sa/",
+        "https://www.boe.gov.sa/ar/Pages/default.aspx",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LatestUpdatedLaws",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/Singaporean-delegation-headed.aspx",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/News_003.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.boe.gov.sa/robots.txt يعيد HTTP 200 text/plain (18 bytes، مع BOM): «User-agent: *\\r\\n» فقط؛ لا توجد أي قواعد Disallow/Allow ولا Crawl-delay. وبالمثل https://boe.gov.sa/robots.txt يعيد نفس المحتوى (200، 18 bytes). وفق RFC 9309 (وغياب أي قاعدة منع) جميع المسارات على المضيف مسموحة لكلٍّ من common.UA و«User-Agent: Mozilla/5.0» (المجموعة *)، بما فيها listing و/ar/Pages/default.aspx و/_LAYOUTS/15/BOE/PortalHandler.ashx وصفحات الأخبار وملفات aspx. رابط تسجيل الدخول المعروض في الصفحة هو laws.boe.gov.sa/Identity/Account/Login/ وهو غير مستخدم. curl بلا -k يفشل RC=60 لسلسلة الشهادة الناقصة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/en/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/ar/Pages/Privacy.aspx",
+        "https://www.boe.gov.sa/en/Pages/Privacy.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (العربية آخر تحديث 14/10/1445 10:49 ص؛ الإنجليزية آخر تحديث 4/23/2024 5:06 PM) وسياسة الخصوصية لا تمنع الحصد/الزحف الآلي صراحةً، وتحظر فقط اعتراض التشغيل الصحيح للبوابة وفرض حمل غير معقول/كبير على البنية التحتية. لا يوجد بند حقوق ملكية/نسخ/إعادة نشر/توزيع ولا ترخيص بيانات مفتوحة أو API؛ عنصر حقوق النشر في التذييل «<span class=\"copyrights\"></span>» فارغ. PortalHandler.ashx هو معالج SharePoint خاص بالبوابة يعيد JSON علنيًا (HTTP 200) دون مفتاح، لكنه غير موثق كواجهة API عامة ولا توجد شروط API تحكمه.",
+      "issues": [
+        "PortalHandler.ashx معالج خاص بالموقع (/ _LAYOUTS/15/BOE/) غير موثق كواجهة عامة ولا توجد شروط API؛ استخدامه بوتيرة منخفضة مقبول ولكن يجب عدم توسيعه أو افتراض استقراره",
+        "User-Agent: Mozilla/5.0 في البروفايل مزيف وغير وصفي؛ والروابط المكتشفة تُجلب بـ common.UA (Chrome 122) المزيف أيضًا",
+        "لا فحص برمجي لـ robots.txt (المسارات مسموحة حاليًا لعدم وجود قواعد)",
+        "TLS غير متحقق (-k تلقائي) بسبب سلسلة شهادة ناقصة",
+        "غياب بند صريح للحقوق/إعادة النشر لا يمنح ترخيصًا لإعادة استضافة نصوص الأخبار/الوثائق كاملة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.boe.gov.sa/",
+        "https://www.boe.gov.sa/ar/Pages/default.aspx",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LatestUpdatedLaws",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page هو العميل المشترك لكل طلبات الموقعين. المسارات المستخدمة مطابقة لسياسة robots.txt: www.boe.gov.sa «User-agent: *» بلا قواعد (كل شيء مسموح) وlaws.boe.gov.sa يسمح بكل المسارات المستخدمة (Disallow يخص /Identity/ و/search/ و/admin/ وغيرها فقط) مع Crawl-delay: 10. لا يقرأ common.py robots.txt ولا يطبق longest-match أو Crawl-delay، والسماح الحالي ناتج عن إعداد robots المتسامح. الترويسات الفعلية: -A common.UA (Chrome 122) ثم -H «User-Agent: Mozilla/5.0» من البروفايل يغلب عليها لطلبات البروفايل؛ الروابط المكتشفة تستخدم common.UA.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/en/Pages/TermsOfUse.aspx"
+      ],
+      "terms_findings": "الشروط تحظر اعتراض التشغيل الصحيح للبوابة وفرض حمل غير معقول أو كبير على البنية التحتية. السلوك الحالي خفيف (كاش 900 ثانية، retries=1، timeout 20-35، بلا تنزيل PDF تلقائي) فلا يشكل حملًا غير معقول، لكنه لا يحترم Crawl-delay: 10 على laws.boe.gov.sa ويستخدم UA مزيف ويقبل سقوط TLS -k تلقائيًا. لا توجد شروط API مستقلة.",
+      "issues": [
+        "insecure_fallback=True افتراضيًا يعيد المحاولة بـ curl -k عند ANY خطأ شهادة دون تسجيل موافقة أو تقييد بالمضيف؛ boe.gov.sa يعاني سلسلة ناقصة فكل الطلبات فعليًا عبر -k",
+        "UA الافتراضي Chrome 122 مزيف وغير وصفي (لا يذكر t3meem/جهة اتصال)",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay (10 ثوانٍ لـ laws.boe.gov.sa)",
+        "لا حد معدل لكل مضيف عدا الكاش؛ threads=12 على مستوى الجهات يمكن أن يضاعف الطلبات المتزامنة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/inspect_websites.py + monitor.py — الفحص الدوري الآلي",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.boe.gov.sa/",
+        "https://www.boe.gov.sa/ar/Pages/default.aspx",
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LatestUpdatedLaws",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جميع مصادر_profile (laws Search، PortalHandler LoadItems، LatestUpdatedLaws، News HTML) والإدراج www.boe.gov.sa/ar/Pages/default.aspx مطابقة لـ robots المضيفين: www بلا قواعد وlaws مع Crawl-delay: 10 ومسارات /BoeLaws/ مسموحة. monitor.py يستدعي iw.run(threads=12, follow=2). حالة _data/inspection_state.json لـ boe (2026-12-22) تُظهر status=ok و3 صفحات فقط على www (listing، /ar/MediaCenter/News، /ar/GeneralServices/Newsletter/Pages/default.aspx) وtls_insecure=true و0 مرشحات، ولم تُسجل بعد طلبات laws.Profile sources ستُستخدم عند الدورة التالية لأن _profile_sources تقرأ البروفايل.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://www.boe.gov.sa/ar/Pages/Privacy.aspx"
+      ],
+      "terms_findings": "الفحص يقرأ HTML/JSON علنيًا بوتيرة منخفضة (حتى 4 مصادر بروفايل + تتبع حتى صفحتين داخليتين = ~6 طلبات لكل دورة boe، كاش 900 ثانية، retries=1) ولا ينزّل PDF تلقائيًا (EXCLUDE_EXT) ولا يتجاوز WAF/CAPTCHA/تسجيل دخول؛ لا يخالف شرط الحمل غير المعقول حاليًا لكنه لا يطبق Crawl-delay: 10 على laws ويستخدم UA مزيفًا و-TLS -k.",
+      "issues": [
+        "لا يطبق Crawl-delay: 10 عند طلب laws.boe.gov.sa (Search ثم أي روابط اكتشاف على نفس النطاق)؛ الطلبات متتابعة لكل جهة لكن دون انتظار",
+        "يستخدم ترويسة البروفايل Mozilla/5.0 لطلبات المصادر وcommon.UA (Chrome 122) للروابط المكتشفة",
+        "select_discovery_links قد يتبع صفحتين إضافيتين؛ يجب أن يمر أي تتبع بفحص robots/Crawl-delay وحد للمضيف",
+        "حالة الفحص الحالية لم تجرّب مصادر laws بعد وتقتصر على www؛ يجب تحديث الفحص بعد إضافة احترام robots/Crawl-delay"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+        "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LatestUpdatedLaws",
+        "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الأربعة المستخدمة في live_proof (sources[:6]) مطابقة لـ robots: laws Search مسموح (لا يبدأ بـ /search/) مع Crawl-delay: 10، ومسارات www مسموحة (User-agent: * بلا قواعد). لا فحص robots برمجي ولا انتظار Crawl-delay؛ force=True يتجاوز الكاش لكل مصدر.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx"
+      ],
+      "terms_findings": "أربعة طلبات HTML/JSON لكل تشغيل تحقق، بلا PDF، فلا تشكل حملًا غير معقول؛ لكنها تستخدم UA المزيف و-TLS -k ولا تحترم Crawl-delay: 10 على laws. لا يوجد منع صريح للتحقق الخفيف في الشروط.",
+      "issues": [
+        "force=True يتجاوز الكاش في كل تشغيل",
+        "لا فحص robots.txt/Crawl-delay برمجيًا؛ يستخدم UA المزيف و-TLS -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py — سجل التغطية (قراءة لقطة/سجل بدون شبكة لـ boe)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://www.boe.gov.sa/",
+        "https://bawadir.io/en/regulators"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP لموقع boe؛ يقرأ _data/coverage.json/_data/inspection_state.json/_data/sweep_log.json/_data/bawadir_window.json. لا ينطبق تقييم robots على الشبكة هنا؛ علماً أن مسار bawadir.io/en/regulators مسموح في robots.txt لكن استخدامه محكوم بشروط خدمة بوادر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "مدخل التغطية auth:boe (عنوان «فحص يدوي — هيئة الخبراء بمجلس الوزراء (BOE)») ملاحظته: «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة» وsweep_log.authorities.boe يحمل نفس الملاحظة بتاريخ 2026-12-22. لكن _data/bawadir_window.json (النافذة 2026-09-21..2026-12-22، 1478 بندًا) يحتوي 0 عنصر بمفتاح regulator=boe، منصة bawadir تعرض 22 مقالًا تاريخيًا لـ boe لكن 0 ضمن النافذة الحية. أي اعتماد على لقطة بوادر يخضع لشروط بوادر 8(a)/(b).",
+      "issues": [
+        "ملاحظة الفحص اليدوي/التغطية تستند إلى «لقطة بوادر» رغم عدم وجود عناصر boe في اللقطة الحالية؛ مصدر التغطية فعليًا مقارنة/فحص يدوي وليس جلبًا مباشرًا",
+        "GLOBAL/SHARED: استخدام بيانات بوادر المستخرجة آليًا يلامس البند 8(a) (عدم النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/bawadir_probe.py — مجمّع بوادر المشترك (regulator=boe ضمن 78 جهة) — GLOBAL/SHARED",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/boe?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/boe?from=2026-09-21&to=2026-12-22&sort=newest&page=2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4099 bytes): مجموعة User-agent: * فيها Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= فقط؛ مسار /en/regulators/boe?from=...&to=...&sort=newest غير محظور. لا Crawl-delay. المخالفة في شروط الخدمة لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر (Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» السكربت يسحب قائمة 78 جهة ثم /en/regulators/<rid> لكل جهة عبر common.fetch وThreadPoolExecutor(8)؛ قائمة الجهات الحية تضم boe، لذا يشمل الزحف الآلي صفحة boe رغم أن اللقطة الحالية تضم 0 عنصر boe. البند 9 يقرر ملكية التصميم والتجميع لبوادر مع بقاء الوثائق الرسمية لمصادرها.",
+      "issues": [
+        "GLOBAL/SHARED (لا يحدد حكم boe): تعارض صريح مع شروط خدمة بوادر البند 8(b) (scrape/crawl/robot/automated means) — سلوك قائم في السكربت المشترك",
+        "GLOBAL/SHARED: حفظ _data/bawadir_window.json (1478 بندًا) وتمريره لـ coverage_audit يلامس البند 8(a) (copy/republish/redistribute خارج الاستخدام الداخلي)",
+        "boe مدرج ضمن قائمة الجهات الحية الـ78 التي يسحبها bawadir_probe آليًا؛ لكن اللقطة الحالية لا تحتوي عناصر boe (0) والاعتماد الرسمي لـ boe مباشر عبر بروفايله"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "Robots: https://www.boe.gov.sa/robots.txt وhttps://boe.gov.sa/robots.txt يعيدان HTTP 200 text/plain (18 bytes مع BOM) بمحتوى «User-agent: *\\r\\n» فقط بلا Disallow/Allow/Crawl-delay؛ وhttps://laws.boe.gov.sa/robots.txt يعيد HTTP 200 text/plain (808 bytes) مع User-agent: * وCrawl-delay: 10 وDisallow لـ /Identity/ و/CHANGELOG.txt و/admin/ و/comment/reply/ و/filter/tips/ و/node/add/ و/search/ و/user/register/ و/user/password/. لا يوجد أي مسار مستخدم محظور وفق RFC 9309 longest-match لكلٍّ من common.UA و«Mozilla/5.0».",
+    "TLS: سلسلة شهادة *.boe.gov.sa (DigiCert Global G2 TLS RSA SHA256 2020 CA1) ناقصة؛ curl الافتراضي يفشل RC=60 وopenssl s_client يعطي «Verify return code: 21 (unable to verify the first certificate)». common.fetch_page يسقط تلقائيًا إلى curl -k (insecure_fallback=True)، وinspection_state.boe يؤكد tls_insecure=true.",
+    "Cookie/User-Agent: البروفايل يرسل «User-Agent: Mozilla/5.0» لكل fetch_urls، وهو وكيل متصفح مزيف غير وصفي يغلب common.UA (Chrome/122.0 Safari/537.36 المزيف أيضًا)؛ لا هوية t3meem ولا جهة اتصال.",
+    "شروط الاستخدام الرسمية (https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx HTTP 200، آخر تعديل 14/10/1445 10:49 ص؛ والنسخة الإنجليزية /en/Pages/TermsOfUse.aspx HTTP 200، آخر تحديث 4/23/2024 5:06 PM) لا تمنع الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً؛ تمنع «اعتراض (أو محاولة اعتراض) التشغيل الصحيح» و«فرض حملاً غير معقول أو كبيرا بصورة غير مناسبة على البنية التحتية» (بالإنجليزية: Use any device, software or routine to interfere… / Take any action which imposes an unreasonable or disproportionately large load). لا يوجد بند حقوق ملكية/نسخ/إعادة نشر/توزيع ولا ترخيص بيانات مفتوحة أو API.",
+    "سياسة الخصوصية (https://www.boe.gov.sa/ar/Pages/Privacy.aspx و/en/Pages/Privacy.aspx، HTTP 200) تخص البيانات الشخصية والكوكيز ولا تتضمن منع حصد آلي. المرشح المسبق «الاشتراك في النشرة البريدية» https://www.boe.gov.sa/ar/GeneralServices/Newsletter/Pages/default.aspx يعيد HTTP 200 (عنوان «الاشتراك في القائمة البريدية») وهو نموذج اشتراك بريدي وليس صفحة شروط.",
+    "لا توجد خلاصة RSS/Atom لـ boe في _data/feeds.json (ولا في الصفحات المفحوصة) ولا sitemap.xml صالح: https://www.boe.gov.sa/sitemap.xml يحوّل إلى /_layouts/15/boe/404/404.html وhttps://laws.boe.gov.sa/sitemap.xml يحوّل إلى /Error?code=500 (كلاهما HTTP 200 بصفحة HTML للخطأ). لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy مستخدم؛ نعم يُستخدم PortalHandler.ashx وهو معالج SharePoint خاص بالبوابة يعيد JSON علنيًا.",
+    "الجرد الحي: laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES → HTTP 200 HTML «عدد النتائج 538» و25 رابط LawDetails؛ ?PageNumber=2&LanguageId=1&SortDirection=DES → HTTP 200؛ LawDetails/67dd54bc-.../1 → HTTP 200 HTML (~43KB) بروابط Viewer (3) و/Files/Download/?attId=fd994824-... → HTTP 200 application/pdf 1,046,528 bytes يبدأ %PDF-1.5. www PortalHandler?op=LoadItems&... → HTTP 200 application/json 1,332 bytes؛ ?op=LatestUpdatedLaws → HTTP 200 application/json 4,018 bytes؛ News/Pages/default.aspx → HTTP 200 HTML (4 أخبار).",
+    "السلوك: inspect_websites.py يقرأ sources من البروفايل ويجلبها تسلسليًا لكل جهة ثم يتبع حتى follow=2 روابط داخلية مكتشفة؛ monitor.py يستدعي iw.run(threads=12, follow=2)؛ common.py لديه كاش 900 ثانية وretries=1 وتايم أوت 20-35؛ verify_site_profile يصيب 4 مصادر بـ force=True؛ EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا. لا تجاوز WAF ولا CAPTCHA ولا تسجيل دخول ولا paywall؛ لكن لا يوجد احترام برمجي لـ robots/Crawl-delay، ولا سيما Crawl-delay: 10 على laws.boe.gov.sa.",
+    "الأرشيف الحالي: لا توجد عناصر boe في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا مجلد assets/ ولا PDF/HTML معاد الاستضافة؛ إذن لا توجد إعادة نشر حالية لمحتوى boe. أي أرشفة مستقبلية كاملة لـ PDF أو لقطات HTML يجب أن تقيّم ضد حقوق النشر وقيود إعادة النشر (صفحة الشروط صامتة بشأنها، وتذييل الرئيسية عنصر copyrights فارغ).",
+    "التغطية والمجمّعات: boe مدرج في قائمة bawadir.io/en/regulators الحية (78 جهة) وصفحة /en/regulators/boe تعرض 22 مقالًا تاريخيًا، لكن _data/bawadir_window.json (2026-09-21..2026-12-22) فيه 0 عنصر boe، والطلب الحي مع نافذة from=2026-09-21&to=2026-12-22 أعاد 0 article. مدخل coverage/sweep لـ boe يقول «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة». arbiter_items/circulars لا تحتوي boe وwatch_indexes (rufof) يغطي 5 جهات فقط (sama/ia/moj/momah/hrsd) وليس boe.",
+    "GLOBAL/SHARED: شروط خدمة bawadir.io (https://bawadir.io/en/terms، Effective 29 August 2026) البند 8(b) تمنع صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع النسخ/إعادة النشر/إعادة التوزيع خارج الاستخدام الداخلي؛ bawadir_probe.py يخالفها بسحب 78 جهة منها boe. هذا خلل مشترك مسجل هنا ولا يحدد حكم boe لأن للجهة كاشفًا/بروفايلًا رسميًا مباشرًا ولا تعتمد حصريًا على مجمّع (وله تدقيق منفصل id=bawadir).",
+    "الوكيل المستخدم والتشفير: common.UA و«Mozilla/5.0» كلاهما متصفح مزيف غير وصفي؛ لا توجد ترويسات تجاوز WAF مثل Referer/X-Forwarded-For أو X-Requested-With أو كسر CAPTCHA؛ TLS -k هو تعطيل تحقق بسبب سلسلة ناقصة وليس تجاوزًا أمنيًا لهدف محمي."
+  ],
+  "required_changes": [
+    "GLOBAL/SHARED (لا يغير حكم boe): إيقاف bawadir_probe.py أو إضافة موافقة خطية من hello@bawadir.io والتوقف عن أي زحف آلي لـ bawadir.io (البند 8(b))، وعدم نسخ/إعادة توزيع بيانات بوادر خارج الاستخدام الداخلي (البند 8(a))؛ يُعالج ضمن تدقيق id=bawadir.",
+    "استبدال «User-Agent: Mozilla/5.0» في _data/fetch_profiles/boe.json وcommon.UA (Chrome 122) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+رابط/بريد تواصل)» يوضح هوية المشروع والغرض.",
+    "إضافة احترام برمجي لـ robots.txt يطبق RFC 9309 longest-match لكل مضيف ويحترم Crawl-delay: 10 قبل أي طلب إلى laws.boe.gov.sa (بما فيه البحث والتفاصيل والعارض وPDF)، مع إيقاف/تسجيل أي طلب محظور.",
+    "تقييد insecure_fallback في common.fetch_page بحيث لا يسقط تلقائيًا إلى curl -k لكل خطأ TLS؛ توثيق استثناء سلسلة *.boe.gov.sa الناقصة (أو تثبيت السلسلة الوسيطة) وعدم استخدام -k كميزة عامة.",
+    "قبل أي أرشفة أو إعادة استضافة علنية لملفات PDF أو لقطات HTML أو نصوص كاملة من laws.boe.gov.sa أو www.boe.gov.sa: الاكتفاء بالرابط الرسمي والبيانات الوصفية والإسناد، أو الحصول على إذن كتابي/مراجعة قانونية؛ الشروط الحالية لا تمنح ترخيص إعادة نشر.",
+    "الإبقاء على استخدام PortalHandler.ashx ضمن الحدود الحالية المنخفضة وعدم توسيعه أو إضافة نقاط SharePoint _api داخلية أو استخراج آلي لصفحات PDF/تفاصيل غير ضرورية دون مراجعة."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة الحالية المنخفضة: 4 مصادر بروفايل + تتبع حتى صفحتين داخليتين كحد أقصى (~6 طلبات/دورة boe)، كاش 900 ثانية، retries=1، وتايم أوت 20-35 ثانية؛ بلا تنزيل PDF تلقائي (EXCLUDE_EXT).",
+    "إضافة تأخير مهذب صريح (10 ثوانٍ على الأقل) بين طلبات laws.boe.gov.sa والحد من تتبع الروابط عبر نفس المضيف، وعدم تشغيل أكثر من طلب متزامن على laws.",
+    "إبقاء رابط المصدر الرسمي والإسناد الصريح إلى هيئة الخبراء بمجلس الوزراء في أي بطاقة/بيان مستقبلي، وعدم تعديل النصوص أو الإيحاء برعاية رسمية.",
+    "تحديث _data/inspection_state.json بعد تفعيل احترام robots/Crawl-delay للتأكد من جلب مصادر laws الأربعة وظهور tls_insecure بشكل موثق.",
+    "مراجعة دورية لصفحات الشروط والخصوصية وrobots للمضيفين وتسجيل أي تغيير في _data/sweep_log.json؛ وتسجيل boe في التغطية استنادًا إلى الفحص المباشر للموقع الرسمي لا إلى لقطة بوادر."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.boe.gov.sa/robots.txt",
+      "quote": "User-agent: *",
+      "note": "HTTP 200 text/plain 18 bytes (يبدأ بـ UTF-8 BOM ثم «User-agent: *\\r\\n» فقط)؛ لا Disallow ولا Allow ولا Crawl-delay. curl بلا -k يفشل RC=60 (unable to get local issuer certificate). https://boe.gov.sa/robots.txt يعيد نفس 18 bytes."
+    },
+    {
+      "url": "https://laws.boe.gov.sa/robots.txt",
+      "quote": "User-agent: *\nCrawl-delay: 10\n\n# Directories\nDisallow: /Identity/\n\n# Files\nDisallow: /CHANGELOG.txt\n\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips/\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/register/\nDisallow: /user/password/",
+      "note": "HTTP 200 text/plain 808 bytes عبر curl -k (curl الافتراضي RC=60). المسارات المستخدمة /BoeLaws/Laws/Search و/BoeLaws/Laws/LawDetails/ و/BoeLaws/Laws/Viewer/ و/Files/Download/ لا تطابق أي Disallow؛ Crawl-delay 10 ثوانٍ."
+    },
+    {
+      "url": "https://www.boe.gov.sa/ar/Pages/TermsOfUse.aspx",
+      "quote": "القيود على الاستخدام … استخدام أي وسيلة أو برنامج أو إجراء لاعتراض (أو محاولة اعتراض) التشغيل الصحيح لبوابة هيئة الخبراء بمجلس الوزراء. القيام بأي إجراء يفرض حملاً غير معقول أو كبيرا بصورة غير مناسبة على البنية التحتية لبوابة هيئة الخبراء بمجلس الوزراء أو يكون من شأنه التأثير السلبي على تلك البنية أو محتواها . آخر تعديل 14/10/1445 10:49 ص",
+      "note": "HTTP 200 text/html ~45KB؛ صفحة شروط الاستخدام العربية من تذييل الرئيسية. لا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات ولا حقوق النسخ/إعادة النشر."
+    },
+    {
+      "url": "https://www.boe.gov.sa/en/Pages/TermsOfUse.aspx",
+      "quote": "Restriction on Use In your using this Portal you agree Not to: … Use any device, software or routine to interfere or to attempt to interfere with the proper working of the BOE Portal. Take any action which imposes an unreasonable or disproportionately large load on the BOE portal infrastructure. … Last Update 4/23/2024 5:06 PM",
+      "note": "HTTP 200 text/html ~43KB؛ النسخة الإنجليزية تطابق القيود العربية ولا تتضمن بند ملكية فكرية أو حظر حصد آلي."
+    },
+    {
+      "url": "https://www.boe.gov.sa/ar/Pages/Privacy.aspx",
+      "quote": "حرصاً من هيئة الخبراء بمجلس الوزراء على بيانات المستخدمين ومعلوماتهم فإنها تلتزم بالمحافظة على سرية وخصوصية هذه البيانات",
+      "note": "HTTP 200 text/html ~51KB؛ صفحة «سياسة الخصوصية» تعالج البيانات الشخصية والكوكيز ولا تتضمن منع الحصد الآلي. https://www.boe.gov.sa/en/Pages/Privacy.aspx HTTP 200 أيضاً."
+    },
+    {
+      "url": "https://www.boe.gov.sa/ar/GeneralServices/Newsletter/Pages/default.aspx",
+      "quote": "الاشتراك في القائمة البريدية",
+      "note": "HTTP 200 text/html 55,854 bytes؛ المرشح المسبق لصفحة الشروط هو صفحة نموذج الاشتراك في النشرة البريدية وليس شروط استخدام. الشروط الفعلية في /ar/Pages/TermsOfUse.aspx."
+    },
+    {
+      "url": "https://laws.boe.gov.sa/BoeLaws/Laws/Search?LanguageId=1&SortDirection=DES",
+      "quote": "عدد النتائج 538",
+      "note": "HTTP 200 text/html؛ 25 رابط LawDetails في الصفحة الأولى. https://laws.boe.gov.sa/BoeLaws/Laws/Search?PageNumber=2&LanguageId=1&SortDirection=DES يعيد HTTP 200 text/html."
+    },
+    {
+      "url": "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/67dd54bc-c33a-48c8-8356-b44700a9ab55/1",
+      "quote": "نظام التنفيذ",
+      "note": "HTTP 200 text/html ~43KB؛ يحتوي روابط /BoeLaws/Laws/Viewer/<attId>?lawId=... و/Files/Download/?attId=fd994824-0c2c-4423-b86d-b49d00d779eb"
+    },
+    {
+      "url": "https://laws.boe.gov.sa/Files/Download/?attId=fd994824-0c2c-4423-b86d-b49d00d779eb",
+      "quote": "%PDF-1.5",
+      "note": "HTTP 200 application/pdf 1,046,528 bytes؛ البروفايل يوسم الرابط وinspect/verify لا تنزّله تلقائيًا (EXCLUDE_EXT)."
+    },
+    {
+      "url": "https://www.boe.gov.sa/ar/_LAYOUTS/15/BOE/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+      "quote": "[{\"DocIcon\":\"aspx\",\"LinkFilename\":\"Singaporean-delegation-headed.aspx\"",
+      "note": "HTTP 200 application/json 1,332 bytes؛ يعيد 4 أخبار. ?op=LatestUpdatedLaws يعيد HTTP 200 application/json 4,018 bytes (15 عنصرًا)."
+    },
+    {
+      "url": "https://www.boe.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+      "quote": "الأخبار",
+      "note": "HTTP 200 text/html ~45KB؛ 4 بطاقات أخبار بروابط .aspx (Singaporean-delegation-headed.aspx وNews_003.aspx وNews_002.aspx وNEWS15_03_21.aspx)."
+    },
+    {
+      "url": "https://www.boe.gov.sa/",
+      "quote": "هيئة الخبراء بمجلس الوزراء :: الصفحة الرئيسية",
+      "note": "HTTP 200 بعد تحويل إلى /ar/Pages/default.aspx؛ التذييل يحتوي hotlinks للنشرة و«خاص منسوبي هيئة الخبراء» وعنصر «<span class=\"copyrights\"></span>» فارغ. https://www.boe.gov.sa/sitemap.xml يحوّل إلى /_layouts/15/boe/404/404.html وبالتالي لا sitemap؛ https://laws.boe.gov.sa/sitemap.xml يحوّل إلى /Error?code=500."
+    },
+    {
+      "url": "https://www.boe.gov.sa/robots.txt",
+      "quote": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+      "note": "التحقق الحي TLS: openssl s_client لكل من www.boe.gov.sa وlaws.boe.gov.sa يعطي «Verify return code: 21 (unable to verify the first certificate)»؛ الشهادة CN=*.boe.gov.sa صادرة من DigiCert Global G2 TLS RSA SHA256 2020 CA1. لذلك كل الطلبات الحية نُفذت بـ curl -k، وcommon.fetch_page يسقط تلقائيًا إلى -k."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators",
+      "quote": "href=\"/en/regulators/boe\"",
+      "note": "HTTP 200 text/html 55,319 bytes؛ القائمة الحية تضم 78 معرّفًا منها boe. https://bawadir.io/en/regulators/boe يعيد HTTP 200 (22 article) بينما /en/regulators/boe?from=2026-09-21&to=2026-12-22&sort=newest يعيد 0 article (data-pages=1)؛ و_data/bawadir_window.json فيه 0 عنصر regulator=boe من أصل 1478."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes، Effective 29 August 2026؛ GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) بسحب 78 جهة منها boe، والبند 8(a) يقيّد النسخ/إعادة التوزيع. لا يحدد حكم boe وفق نطاق التدقيق."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\nDisallow: /en/verify\nDisallow: /ar/verify\nDisallow: /en/settings\nDisallow: /ar/settings\nDisallow: /en/digest\nDisallow: /ar/digest\nDisallow: /en/confirm\nDisallow: /ar/confirm\nDisallow: /en/unsubscribe\nDisallow: /ar/unsubscribe\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مسار /en/regulators/boe?... غير محظور في robots رغم منعه تعاقديًا في شروط بوادر."
+    }
+  ]
+}
