@@ -1,0 +1,227 @@
+{
+  "id": "gso",
+  "authority": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (id=gso، listing=https://www.gso.org.sa/ar/) live عبر curl/Python. robots.txt على www.gso.org.sa (وgso.org.sa الذي يحوّل 301 إلى www.gso.org.sa:443) يعيد HTTP 200 (125 بايت، User-agent: * ثم Disallow: فارغ = سماح للكل، بلا Crawl-delay)؛ جميع المسارات المستخدمة في _data/fetch_profiles/gso.json و_scripts والسكربتات المشتركة مسموحة وفق RFC 9309 longest-match ولا يوجد مسار Disallowed. لكن شروط الاستخدام الرسمية https://www.gso.org.sa/ar/contact-gso/terms-of-use/ (و/en/contact-gso/terms-of-use/، HTTP 200) تحظر صراحةً: «يحظر على المستخدم نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة من GSO» (The user is prohibited from copying or saving any portion of this site or its contents in any other site or saving it in any electronic system for public or private data extraction without the prior written consent of GSO). والاتفاق القانوني /ar/contact-gso/legal-agreement/ (و/en، HTTP 200) يضيف: «ولا يحق لك نقله أو تخزينه في أي موقع إلكتروني آخر أو أي شكل آخر من نظام الاسترجاع الإلكتروني» دون إذن كتابي صريح، ووثيقة حقوق الملكية الفكرية الرسمية (PDF، HTTP 200) تمنع نسخ/إعادة إنتاج/نشر المواد لأي غرض دون إذن كتابي. البروفايل النشط يجلب عبر واجهة WordPress REST العامة /wp-json/wp/v2/posts?categories=221 (3 صفحات، 241 منشورًا) و/content الكامل لصفحة لوائح وسياسات و/ar/feed/ ويخزن الاستجابات/الحالة الإلكترونية، والسكربتات المشتركة تفعل ذلك تلقائيًا دون فحص robots/Crawl-delay وبهوية UA متصفح مزيف Chrome/122 وسقوط TLS تلقائي إلى curl -k؛ أي أن الحصد/الحفظ الإلكتروني الجاري للاستخراج يخالف بنداً صريحاً في شروط GSO. لا يوجد حاليًا أي عنصر GSO مؤرشف أو إعادة استضافة PDF/HTML علنية في circulars.json/manual_items.json/assets، لكن وجود البروفايل وخطة الحصد النشطة كافٍ لعدم الامتثال. كما يظهر gso في كتالوج بوادر المشترك (22 أداة متتبعة، 0 نتائج داخل النافذة) وفي تغطية auth:gso اليدوية؛ مخالفة شروط bawadir.io §8(a)-(b) مسجلة كـ GLOBAL/SHARED لتدقيق id=bawadir ولا تُستخدم لتحديد حكم gso لأن له بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gso.json — واجهة WordPress REST العامة + RSS لصفحة لوائح وسياسات وروابط ملفات PDF",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+        "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=2&_fields=id,date,link,title,excerpt",
+        "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=3&_fields=id,date,link,title,excerpt",
+        "https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content",
+        "https://www.gso.org.sa/ar/feed/",
+        "https://www.gso.org.sa/en/feed/",
+        "https://www.gso.org.sa/ar/",
+        "https://www.gso.org.sa/ar/about-gso/guides-and-policies/",
+        "https://www.gso.org.sa/ar/media/2026/09/gso-technical-council-concludes-63rd-meeting-in-riyadh/",
+        "https://www.gso.org.sa/ar/media/2025/10/the-ministerial-committee-for-standardization-holds-its-10th-meeting-in-kuwait/",
+        "https://www.gso.org.sa/ar/media/2024/05/the-ministerial-committee-for-standardization-affairs-approves-17-gulf-technical-regulations-for-a-number-of-goods-and-products/",
+        "https://www.gso.org.sa/ar/media/2024/02/the-technical-council-of-gso-approves-365-gulf-standards-and-technical-regulations/",
+        "https://www.gso.org.sa/wp-content/uploads/2026/11/سياسة-الجودة-الإصدار-3.pdf",
+        "https://www.gso.org.sa/wp-content/uploads/2024/08/سياسة-إدارة-المعرفة-1.pdf",
+        "https://www.gso.org.sa/wp-content/uploads/2022/06/وثيقة-حقوق-الملكية-الفكرية-لوثائق-ومطبوعات-ومنتجات-وخدمات-هيئة-التقييس-لدول-مجلس-التعاون-1.pdf",
+        "https://www.gso.org.sa/wp-content/uploads/2025/07/سياسة-استمرارية-الأعمال-2.pdf",
+        "https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf",
+        "https://www.gso.org.sa/sitemap_index.xml",
+        "https://www.gso.org.sa/post-sitemap.xml",
+        "https://www.gso.org.sa/page-sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gso.org.sa/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (125 بايت، TLS verify=0، Server Apache/2.4.62) ونصّه: «# START YOAST BLOCK / User-agent: * / Disallow: / Sitemap: https://www.gso.org.sa/sitemap_index.xml / # END YOAST BLOCK». وhttps://gso.org.sa/robots.txt يحوّل HTTP 301 إلى https://www.gso.org.sa:443/robots.txt ثم 200 بنفس النص. لا يوجد Crawl-delay. وفق RFC 9309 longest-match فإن مجموعة User-agent: * تنطبق على common.UA (Chrome/122) وعلى أي UA آخر غير مذكور، و«Disallow:» الفارغ لا يحظر أي مسار؛ وبالتالي كل مسارات البروفايل المستخدمة (/wp-json/wp/v2/posts و/wp-json/wp/v2/pages و/ar/feed/ و/en/feed/ و/ar/ و/ar/about-gso/guides-and-policies/ و/ar/media/... و/wp-content/uploads/**/*.pdf و/sitemap_index.xml و/post-sitemap.xml و/page-sitemap.xml) مسموحة ولا يوجد مسار Disallowed. robots.txt متاح ولا يوجد 403/404/unreachable.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gso.org.sa/ar/contact-gso/terms-of-use/",
+        "https://www.gso.org.sa/en/contact-gso/terms-of-use/",
+        "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
+        "https://www.gso.org.sa/en/contact-gso/legal-agreement/",
+        "https://www.gso.org.sa/ar/contact-gso/privacy-statement/",
+        "https://www.gso.org.sa/ar/about-gso/guides-and-policies/",
+        "https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf"
+      ],
+      "terms_findings": "شروط الاستخدام /ar/contact-gso/terms-of-use/ (HTTP 200، آخر تعديل 2019-11-26) و/en/contact-gso/terms-of-use/ (HTTP 200، آخر تعديل 2018-04-29) تنص صراحةً على منع النسخ/الحفظ للاستخراج: «يحظر على المستخدم نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة من GSO» / «The user is prohibited from copying or saving any portion of this site or its contents in any other site or saving it in any electronic system for public or private data extraction without the prior written consent of GSO». كما ترد عبارة حقوق النشر: «لا يحق لمستخدم هذا الموقع نسخ أو طباعة أو تنزيل أي من محتويات هذا الموقع للاستخدام الشخصي أو للاستخدام داخل الشركة أو الكيان الذي يعمل فيه المستخدم، ويجب عليه الاحتفاظ بأي نسخ تم إنشاؤها لهذا الغرض مع جميع الإشارات والإشعارات الخاصة بحقوق الطبع والنشر وملكية GSO». والاتفاق القانوني /ar/contact-gso/legal-agreement/ (HTTP 200، تحديث أبريل 2018) و/en/contact-gso/legal-agreement/ ينص: «لا يحق لك ، إلا بإذن كتابي صريح من قبلنا توزيع المحتوى أو استغلاله تجاريًا. ولا يحق لك نقله أو تخزينه في أي موقع إلكتروني آخر أو أي شكل آخر من نظام الاسترجاع الإلكتروني» / «You may not, except with our express written permission, distribute or commercially exploit the content. Nor may you transmit it or store it in any other website or other form of electronic retrieval system»، ويسمح بإعادة التوزيع/الاستنساخ للاستخدام الشخصي غير التجاري فقط مع إسناد ورابط خلفي. ووثيقة حقوق الملكية الفكرية الرسمية (https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf، HTTP 200 application/pdf 309,509 بايت، 13 صفحة، الإصدار الثاني نوفمبر 2021/تاريخ 12 مايو 2022) البند 7.3: «No individual or any other party has the right to reissue them or modify their composition or any part of their contents in any form and for any reason, and it is not permitted to copy, reproduce, publish, broadcast, or linguistically translate the material contained therein in any way, whatever the purpose of its use, without written permission from the Standardization Organization or the national standardization bodies in the Member States»، والبند 7.2 يقصر النسخ/التوزيع/الاستخدام المجاني على هيئات التقييس والجهات الحكومية في الدول الأعضاء فقط. صفحة /ar/about-gso/guides-and-policies/ (HTTP 200) تعرض نفس ملفات PDF الأربعة (العربية) وأربعة إنجليزية عبر /wp-json/wp/v2/pages?slug=guides-and-policies (HTTP 200، عنصران id=8054 و8055)، وبيان الخصوصية /ar/contact-gso/privacy-statement/ (HTTP 200) للبيانات الشخصية ولا يمنح ترخيص حصد؛ صفحات cookies/accessibility متاحة 200؛ /ar/open-data/ و/ar/contact-gso/open-data/ أعادتا 404. لا يوجد ترخيص API أو بيانات مفتوحة منشور.",
+      "issues": [
+        "بند صريح في شروط الاستخدام يحظر نسخ أو حفظ أي جزء من الموقع أو محتوياته في موقع آخر أو في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة من GSO؛ وبروفايل json-api النشط يجلب 241 منشورًا عبر WordPress REST ويحفظ الاستجابات في كاش/حالة إلكترونية لاستخراج التعاميم/الأخبار => مخالفة مباشرة.",
+        "الاتفاق القانوني يحظر نقل أو تخزين المحتوى في أي موقع إلكتروني آخر أو أي شكل آخر من نظام الاسترجاع الإلكتروني دون إذن كتابي صريح، ووثيقة حقوق الملكية الفكرية تمنع نسخ/إعادة إنتاج/نشر المواد لأي غرض دون إذن كتابي وتقصر النسخ المجاني على هيئات التقييس والجهات الحكومية بالدول الأعضاء.",
+        "البروفايل يجلب content الكامل لصفحة لوائح وسياسات عبر REST ويعرض روابط 4 ملفات PDF عربية/4 إنجليزية على wp-content/uploads؛ أي تنزيل أو إعادة استضافة مستقبلية للـPDF/HTML/النصوص تتطلب إذنًا كتابيًا مسبقًا.",
+        "الاعتماد على WordPress REST ليس نقطة غير موثقة (معلنة في ترويسة Link وفي /wp-json/)، لكن ذلك لا يلغي منع الشروط للنسخ/الحفظ للاستخراج؛ كما أن البروفايل لا يحترم robots/Crawl-delay برمجيًا (السماح الحالي صدفةً)."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py — طبقة الجلب الآلي المشتركة التي تستدعي GSO تلقائيًا",
+      "strategy": "script-fetch",
+      "urls": [
+        "https://www.gso.org.sa/ar/",
+        "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+        "https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content",
+        "https://www.gso.org.sa/ar/feed/",
+        "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
+        "https://www.gso.org.sa/ar/media/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.gso.org.sa/robots.txt (HTTP 200، 125 بايت، User-agent: * مع Disallow: فارغ، Sitemap: https://www.gso.org.sa/sitemap_index.xml، بلا Crawl-delay؛ gso.org.sa يحوّل 301 إلى www.gso.org.sa:443 ثم 200). وفق RFC 9309 longest-match جميع ما تجلبه السكربتات لـ gso مسموح: probe_authorities.py يجلب listing /ar/ (HTTP 200)؛ inspect_websites.py يحمّل البروفايل ويجلب مصادر fetch_urls الثلاثة (posts API، pages API، /ar/feed/) ثم حتى صفحتين اكتشاف داخليتين إن وجدتا (السجل الحالي يحوي صفحات سابقة /ar/ و/ar/contact-gso/legal-agreement/ و/ar/media/)؛ verify_site_profile.py --live يجلب المصادر الثلاثة (تحقق حي OK، http=200 bytes=251100)؛ monitor.py يشغّل inspect_websites.py دوريًا. لا مسار Disallowed.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gso.org.sa/ar/contact-gso/terms-of-use/",
+        "https://www.gso.org.sa/en/contact-gso/terms-of-use/",
+        "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
+        "https://www.gso.org.sa/en/contact-gso/legal-agreement/",
+        "https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf"
+      ],
+      "terms_findings": "تنطبق شروط GSO أعلاه على الدخول والاستخدام؛ تنص صراحةً على حظر نسخ/حفظ أي جزء من الموقع أو محتوياته في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة، وعلى حظر النقل/التخزين في أي موقع أو نظام استرجاع إلكتروني دون إذن كتابي صريح. common.fetch_page يستخدم curl -sS -L --compressed مع UA متصفح مزيف «Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/122.0 Safari/537.36» وترويسات BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1)، timeout 20-35s، retries=1، كاش TTL=900s، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء الشهادات (TLS الحالي متحقق ssl_verify_result=0 ولا حاجة له). السكربتات تخزن أجسام الاستجابات الكاملة في /tmp/t3meem-harvest/http وتكتب عناوين/روابط/baselines في _data/inspection_state.json؛ هذا نسخ/حفظ إلكتروني لاستخراج البيانات دون موافقة GSO. لا CAPTCHA/login/paywall/header tricks/WAF bypass، والوتيرة منخفضة (3 مصادر بروفايل + حتى صفحتين اكتشاف لكل دورة، 12 خيطًا على مستوى الجهات فقط، معالجة متسلسلة لموارد الجهة) لكن الوتيرة المنخفضة لا تعالج المنع الصريح.",
+      "issues": [
+        "الحصد التلقائي عبر inspect_websites.py/monitor.py/verify_site_profile.py/probe_authorities.py ينسخ ويحفظ محتوى GSO في كاش إلكتروني وحالة تفتيش لاستخراج البيانات دون موافقة خطية مسبقة من GSO — مخالفة للبند الصريح في شروط الاستخدام والاتفاق القانوني.",
+        "User-Agent مزيف وغير وصفي (Chrome/122) ولا يعرّف t3meem أو وسيلة تواصل؛ يُفضّل وكيل وصفي صادق عند أي استخدام مصرح به.",
+        "غياب فحص robots.txt وفق RFC 9309 واحترام Crawl-delay برمجيًا في common.py والسكربتات؛ النتيجة الحالية مسموحة (Disallow فارغ) لكن غير مضمونة مستقبلًا.",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k لكل المضيفين عند أي خطأ TLS؛ GSO لا يحتاج -k حاليًا.",
+        "inspect_websites.py يحمّل بروفايل gso ويجلبه تلقائيًا كل دورة رغم method=manual في authorities.json؛ probe_authorities.py يجلب listing /ar/؛ يجب تعطيل ذلك إلى أن يُحصل على إذن كتابي."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "coverage_audit.py + _data/coverage.json + docs/COVERAGE.md — سجل التغطية المحلي لـ auth:gso (بلا طلب HTTP إلى GSO)",
+      "strategy": "local-snapshot",
+      "urls": [
+        "https://www.gso.org.sa/ar/",
+        "https://bawadir.io/en/regulators/gso?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى www.gso.org.sa ولا إلى bawadir.io؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/bawadir_window.json محليًا ويكتب _data/coverage.json وdocs/COVERAGE.md. لا ينطبق robots على مكوّن محلي؛ ولو طُلبت مسارات GSO المستخدمة فهي مسموحة في https://www.gso.org.sa/robots.txt (HTTP 200، 125 بايت، Disallow فارغ، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gso.org.sa/ar/contact-gso/terms-of-use/",
+        "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "coverage_audit.py يعرض auth:gso كفحص يدوي بتاريخ 2026-12-22 بالملاحظة: «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة.» ويعرض رابط المصدر الرسمي https://www.gso.org.sa/ar/ فقط. لا يوجد أي عنصر GSO في _data/circulars.json (50) أو _data/manual_items.json (29) أو _data/arbiter_items.json (21) ولا assets/، فلا توجد إعادة استضافة حالية لمحتوى GSO. مع ذلك تعتمد الملاحظة على لقطة بوادر المشتركة؛ شروط بوادر §8(a) تمنع copy/republish/redistribute خارج الاستخدام الداخلي (GLOBAL/SHARED يُعالج في تدقيق id=bawadir ولا يحدد حكم gso).",
+      "issues": [
+        "GLOBAL/SHARED: docs/COVERAGE.md وsweep_log يسندان فحص auth:gso إلى لقطة بوادر رغم أن GSO غير موجود في _data/bawadir_window.json الحالية (0 عنصر)؛ يُفضّل توثيق فحص رسمي مباشر يدوي بعد موافقة/سياسة واضحة بدل الاكتفاء باللقطة.",
+        "لا إعادة استضافة حالية لمحتوى GSO في الأرشيف أو assets، لكن يجب إبقاء gso رابطًا/وصفًا يدويًا فقط وعدم إضافة PDF/HTML/نصوص كاملة دون إذن كتابي."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py — مجمّع بوادر المشترك (gso مدرج في كتالوج 78 جهة وله صفحة regulator حية؛ 0 عنصر داخل النافذة)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gso?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (4,099 بايت، بلا Crawl-delay): User-agent: * ثم Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=. وفق RFC 9309 longest-match فإن /en/regulators و/en/regulators/gso?from=...&to=...&sort=newest مسموحان ولا يطابقان أي Disallow. الطلب الحي لصفحة gso أعاد HTTP 200 HTML 6,459 بايت منقولة تعرض «22 instruments tracked» و«0 results» داخل نافذة 2026-09-21..2026-12-22.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، HTML 23,827 بايت، Effective 29 August 2026) البند 8 Acceptable use ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقرر ملكية بوادر للخدمة والتصنيفات مع بقاء الوثائق الرسمية لمصادرها. bawadir_probe.py يمرّ على كل معرّفات /en/regulators المستخرجة (78 معرّفًا تشمل gso) فيجلب صفحة regulator الخاصة بـ gso آليًا؛ هذا مكوّن مجمّع مشترك مُدرج فقط لأن gso يظهر فعليًا في كتالوج بوادر (78 جهة) وفي تغطية auth:gso، ومخالفة §8(b) (وللملخصات المنشورة §8(a)) تسجل كـ GLOBAL/SHARED لتدقيق id=bawadir ولا تُستخدم منفردة لتحديد حكم gso لأن له بروفايل جلب رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators/gso آليًا ضمن 78 جهة، بما يخالف شروط بوادر §8(b) الحاصرة لـ scrape/crawl/robot/automated means.",
+        "GLOBAL/SHARED: أي حفظ/عرض لبيانات بوادر خارج الاستخدام الداخلي يلامس §8(a) الذي يمنع copy/republish/redistribute؛ يُعالج في تدقيق id=bawadir.",
+        "لا يؤثر هذا المكوّن وحده على حكم gso لأن للموقع بروفايل جلب رسمي مباشر؛ GSO غير موجود في _data/bawadir_window.json الحالية (0 عنصر) لكنه مدرج في كتالوج regulators وفي صفحة regulator الحية."
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية المستخدمة لـ gso: (1) _data/fetch_profiles/gso.json (strategy=json-api) يحدد fetch_urls: https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt (وصفحات page=2 وpage=3؛ HTTP 200، X-WP-Total=241، X-WP-TotalPages=3؛ page=4 يعيد HTTP 400 rest_post_invalid_page_number)، https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content (HTTP 200، X-WP-Total=2: id=8054 عربي و8055 إنجليزي، يعيد content كاملًا وروابط 4 PDF عربية/4 إنجليزية)، وhttps://www.gso.org.sa/ar/feed/ (HTTP 200 application/rss+xml، 3 عناصر، آخر تعديل 2026-12-24). (2) listing https://www.gso.org.sa/ar/ (HTTP 200 HTML 35,301 بايت منقولة في الفحص الحالي؛ يُستخدم في authorities.json وprobe_authorities.py ولقطة التفتيش السابقة). (3) discovered.feeds يضم https://www.gso.org.sa/en/feed/ (HTTP 200 application/rss+xml) لكنه غير موجود في fetch_urls ولا في _data/feeds.json (ملف feeds.json لا يحوي أي خلاصة gso فلا يجلبها harvest_feeds.py). (4) discovered.circular_urls تضم صفحة /ar/about-gso/guides-and-policies/ (200) و4 صفحات /ar/media/... (كلها 200) وPDF سياسة الجودة (200 application/pdf 249,242 بايت)؛ والصفحة تعرض أيضًا PDF إدارة المعرفة (195,891 بايت)، وثيقة حقوق الملكية الفكرية العربية (378,932 بايت)، استمرارية الأعمال (442,086 بايت)، ونسخة IPR الإنجليزية (309,509 بايت) — كلها HTTP 200 application/pdf (لم تنزّلها السكربتات إلى المستودع). (5) sitemap_index.xml (HTTP 200) يعلن post-sitemap.xml (503 رابط) وpage-sitemap.xml (152 رابط)؛ wp-sitemap.xml يحوّل 301 إلى sitemap_index.xml؛ غير مستخدمة في fetch_urls. (6) /ar/contact-gso/sitemap/ صفحة HTML 200 وليست feed؛ /ar/contact-gso/tenders/ صفحة HTML 200؛ /wp-json/ و/wp-json/wp/v2/types أعادا 200؛ /ar/open-data/ و/ar/contact-gso/open-data/ أعادا 404. المضيفان المستخدمان هما www.gso.org.sa (الأساسي) وgso.org.sa (يحوّل 301 إلى https://www.gso.org.sa:443/... ثم 200)؛ ولا يوجد SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا API مفاتيح.",
+    "robots.txt الحي: https://www.gso.org.sa/robots.txt → HTTP 200 text/plain; charset=utf-8 (125 بايت، TLS verify=0، Server Apache/2.4.62) بنص Yoast: «User-agent: *» و«Disallow:» (فارغ = سماح للكل) و«Sitemap: https://www.gso.org.sa/sitemap_index.xml»، بلا Crawl-delay. https://gso.org.sa/robots.txt → 301 إلى https://www.gso.org.sa:443/robots.txt ثم 200 بنفس النص؛ http://gso.org.sa/robots.txt → 301 إلى https://www.gso.org.sa:443/robots.txt ثم 200. وفق RFC 9309 longest-match تنطبق مجموعة * على common.UA (Chrome/122) وعلى أي UA آخر؛ كل URL مستخدم في البروفايل والسكربتات (REST API، feed، الصفحات، PDFs، sitemaps) مسموح ولا يطابق أي Disallow. لا 403/404/unreachable على robots.txt.",
+    "الشروط الرسمية: صفحة شروط الاستخدام https://www.gso.org.sa/ar/contact-gso/terms-of-use/ (HTTP 200، آخر تعديل 2019-11-26) و/en/contact-gso/terms-of-use/ (HTTP 200، 2018-04-29) تنص صراحةً على منع النسخ/الحفظ للاستخراج: «يحظر على المستخدم نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة من GSO» / «The user is prohibited from copying or saving any portion of this site or its contents in any other site or saving it in any electronic system for public or private data extraction without the prior written consent of GSO». هذا بند صريح يطبق على الحصد الآلي/الحفظ الإلكتروني لاستخراج البيانات دون موافقة كتابية مسبقة. كما تنص على أن المستخدم غير مخوّل بنسخ/طباعة/تنزيل محتويات الموقع للاستخدام الشخصي أو داخل الشركة مع وجوب حفظ إشعارات حقوق النشر إنشاؤها. والاتفاق القانوني https://www.gso.org.sa/ar/contact-gso/legal-agreement/ (HTTP 200، تحديث أبريل 2018) و/en/contact-gso/legal-agreement/ (HTTP 200) ينص: «لا يحق لك ، إلا بإذن كتابي صريح من قبلنا توزيع المحتوى أو استغلاله تجاريًا. ولا يحق لك نقله أو تخزينه في أي موقع إلكتروني آخر أو أي شكل آخر من نظام الاسترجاع الإلكتروني» / «You may not, except with our express written permission, distribute or commercially exploit the content. Nor may you transmit it or store it in any other website or other form of electronic retrieval system»، ويسمح بإعادة التوزيع/الاستنساخ «للاستخدام الشخصي وغير التجاري فقط» مع إسناد ورابط خلفي إلى https://www.gso.org.sa. ووثيقة حقوق الملكية الفكرية الرسمية (https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf، HTTP 200 application/pdf 309,509 بايت، 13 صفحة) البند 7.3 يمنع إعادة الإصدار أو التعديل أو النسخ أو إعادة الإنتاج أو النشر أو البث أو الترجمة اللغوية لأي غرض دون إذن كتابي من GSO أو هيئات التقييس الوطنية، والبند 7.2 يقصر النسخ/التوزيع/الاستخدام المجاني على هيئات التقييس والجهات الحكومية في الدول الأعضاء فقط، والبند 5.7 يمنع توزيع/إعارة/ترخيص الوثائق للآخرين بأي وسيلة (بريد إلكتروني، شبكات حاسوب، قرص صلب/CD-ROM، مشاركة).",
+    "صفحات السياسات الأخرى: /ar/about-gso/guides-and-policies/ (HTTP 200، آخر تعديل 2026-12-13) تعرض سياسة الجودة وإدارة المعرفة وحقوق الملكية الفكرية واستمرارية الأعمال وروابط PDF؛ /ar/contact-gso/privacy-statement/ (HTTP 200، 2019-11-26) للبيانات الشخصية؛ /ar/contact-gso/cookies-policy/ و/ar/contact-gso/website-accessibility/ (200)؛ /ar/open-data/ و/ar/contact-gso/open-data/ (404). لا يوجد ترخيص مشاع إبداعي/بيانات مفتوحة/API منشور.",
+    "سلوك الجالب الفعلي: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف غير وصفي؛ البروفايل headers=[]؛ common.fetch_page يستخدم curl -sS -L --compressed مع Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، timeout 20-35s، retries=1، كاش TTL=900s، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء TLS. الفحص الحي بلا -k أعاد ssl_verify_result=0 وHTTP 200 لكل المصادر (لا حاجة لـ -k). لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو كوكيز؛ WordPress REST API عام ومعلن عبر ترويسة Link و/wp-json/ (ليس endpoint غير موثق)، ولا SharePoint/_next/Strapi/search proxy. الوتيرة منخفضة: 3 مصادر بروفايل + حتى صفحتين اكتشاف لكل دورة، 12 خيطًا على مستوى جميع الجهات فقط، ولا تنزيل تلقائي للـPDFs لأن EXCLUDE_EXT يستبعد .pdf. لكن الحفظ في الكاش (/tmp/t3meem-harvest/http) وفي inspection_state.json يظل نسخًا/حفظًا إلكترونيًا لاستخراج البيانات.",
+    "الأرشيف وإعادة النشر/الإسناد: _data/circulars.json (50) و_data/manual_items.json (29) و_data/arbiter_items.json (21) لا تحوي أي عنصر لـ gso/GSO، ولا يوجد assets/؛ لذلك لا توجد حاليًا إعادة استضافة علنية لملفات PDF أو HTML أو نصوص كاملة من GSO. لكن البروفايل النشط يخطط لحصد 241 منشورًا وصفحة السياسات وروابط PDF، وdocs/fetch/gso.md يعرض عناوين وروابط رسمية؛ والحصد نفسه (نسخ/حفظ في نظام إلكتروني لاستخراج البيانات) يخالف شروط GSO الصريحة قبل أي إعادة نشر. أي إضافة مستقبلية تتطلب إذنًا كتابيًا مسبقًا من GSO (csc@gso.org.sa).",
+    "المجمّعات (GLOBAL/SHARED): gso مدرج في كتالوج بوادر https://bawadir.io/en/regulators (78 معرّفًا تشمل gso)، وصفحة https://bawadir.io/en/regulators/gso?from=2026-09-21&to=2026-12-22&sort=newest الحية HTTP 200 تعرض «22 instruments tracked» و«0 results» (لا عناصر داخل النافذة؛ _data/bawadir_window.json لا يحوي regulator=gso). docs/COVERAGE.md يعرض auth:gso كفحص يدوي «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة». bawadir_probe.py يمرّ على كل الـ78 فيجلب صفحة gso آليًا؛ شروط بوادر https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) §8(b) تمنع scrape/crawl/robot/automated means و§8(a) تمنع copy/republish/redistribute خارج الاستخدام الداخلي => مخالفة GLOBAL/SHARED تُسجل لتدقيق id=bawadir ولا تحدد حكم gso لوجود بروفايل رسمي مباشر. لا gso في _data/arbiter_items.json ولا _data/watch_state.json (rufof) ولا _data/feeds.json.",
+    "النتيجة: robots يسمح بكل المسارات المستخدمة وبلا Crawl-delay، لكن شروط GSO الرسمية تحظر صراحةً نسخ/حفظ أي جزء من الموقع أو محتوياته في أي موقع آخر أو نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة، والاتفاق القانوني يحظر النقل/التخزين في أي موقع أو نظام استرجاع إلكتروني دون إذن كتابي صريح، والنظام النشط (بروفايل json-api + inspect_websites/monitor/verify/probe) يجلب ويحفظ محتوى GSO في كاش/حالة إلكترونية لاستخراج البيانات => verdict=noncompliant مع required_changes؛ وتُسجل مخالفة بوادر المشتركة كـ GLOBAL/SHARED."
+  ],
+  "required_changes": [
+    "إيقاف/تعطيل الحصد الآلي لموقع GSO فورًا (تعطيل fetch_urls في _data/fetch_profiles/gso.json أو تحويل البروفايل إلى blocked/manual، ومنع inspect_websites.py/monitor.py/verify_site_profile.py/probe_authorities.py من جلب gso) إلى أن يُحصل على موافقة خطية مسبقة من GSO عبر csc@gso.org.sa تسمح صراحةً بالنسخ/الحفظ الإلكتروني للاستخراج.",
+    "عدم نسخ أو حفظ أي جزء من محتوى موقع GSO في أي موقع أو نظام إلكتروني (بما في ذلك كاش /tmp/t3meem-harvest/http و_data/inspection_state.json وسجلات/لقطات/عيّنات) دون موافقة كتابية مسبقة من GSO؛ إزالة أي محتوى GSO محفوظ آليًا والاكتفاء بروابط رسمية يدوية.",
+    "الامتناع عن تنزيل أو إعادة استضافة PDFs/صفحات HTML/نصوص GSO (بما فيها سياسات الجودة/المعرفة/الملكية الفكرية/استمرارية الأعمال والمواصفات واللوائح الفنية) لأن وثيقة حقوق الملكية الفكرية تمنع النسخ/إعادة الإنتاج/النشر لأي غرض دون إذن كتابي وتقصر الاستخدام المجاني على هيئات التقييس والجهات الحكومية في الدول الأعضاء، والاتفاق القانوني يمنع النقل/التخزين في نظام استرجاع إلكتروني آخر دون إذن كتابي.",
+    "إذا مُنح إذن كتابي لاحقًا: توثيق نص الإذن في البروفايل/التدقيق، وحصر الطلبات في النطاق المصرح به، واستخدام User-Agent وصفي صادق يحتوي اسم t3meem ووسيلة تواصل، وفحص robots.txt واحترام Crawl-delay برمجيًا وفق RFC 9309، وتعطيل insecure_fallback/curl -k لمضيف GSO، وإبقاء المعدل منخفضًا وإسناد GSO ورابط المصدر الرسمي في أي عرض مسموح.",
+    "GLOBAL/SHARED (يُعالج في تدقيق id=bawadir): إيقاف الحصد الآلي لـ bawadir.io (bawadir_probe.py) وإزالة/تقييد إعادة نشر بياناته بما يوافق شروط بوادر §8(a)-(b)."
+  ],
+  "mitigations": [
+    "إبقاء gso يدويًا بالكامل (روابط رسمية فقط إلى https://www.gso.org.sa/ar/ وصفحات الشروط/اللوائح) مع عدم تشغيل أي طلب آلي أو كاش محتوى إلى أن تُستلم موافقة كتابية من GSO.",
+    "تسجيل طلب الإذن الكتابي/المراسلة مع csc@gso.org.sa وتخزين الرد في سجل التدقيق قبل أي استئناف برمجي.",
+    "مراجعة سكربتات الفحص المشتركة لإضافة احترام robots.txt/Crawl-delay ووكيل UA وصفي وإيقاف السقوط الصامت إلى curl -k كتحسين عام لكل الجهات.",
+    "عدم إضافة gso إلى _data/circulars.json/manual_items.json أو assets/ كملفات/نصوص كاملة؛ عند السماح لاحقًا الاكتفاء ببيانات وصفية قصيرة مع إسناد ورابط رسمي وفق حدود الإذن.",
+    "معالجة مخالفة بوادر المشتركة في تدقيق id=bawadir وعدم الاعتماد على لقطة بوادر لتحديد حكم gso."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gso.org.sa/robots.txt",
+      "quote": "# START YOAST BLOCK\n# ---------------------------\nUser-agent: *\nDisallow:\n\nSitemap: https://www.gso.org.sa/sitemap_index.xml\n# ---------------------------\n# END YOAST BLOCK",
+      "note": "HTTP 200 text/plain; charset=utf-8، 125 بايت، TLS verify=0، بلا Crawl-delay؛ gso.org.sa/robots.txt يحوّل 301 إلى https://www.gso.org.sa:443/robots.txt ثم 200 بنفس النص. Disallow الفارغ = سماح للكل."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/contact-gso/terms-of-use/",
+      "quote": "يحظر على المستخدم نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني لاستخراج البيانات العامة أو الخاصة دون موافقة خطية مسبقة من GSO.",
+      "note": "HTTP 200، آخر تعديل في REST API 2019-11-26T07:49:30؛ بند صريح يمنع النسخ/الحفظ الإلكتروني لاستخراج البيانات دون موافقة كتابية مسبقة => ينطبق على الحصد الآلي النشط."
+    },
+    {
+      "url": "https://www.gso.org.sa/en/contact-gso/terms-of-use/",
+      "quote": "The user is prohibited from copying or saving any portion of this site or its contents in any other site or saving it in any electronic system for public or private data extraction without the prior written consent of GSO.",
+      "note": "HTTP 200، آخر تعديل 2018-04-29T05:53:41؛ النسخة الإنجليزية تؤكد المنع الصريح للنسخ/الحفظ للاستخراج دون موافقة GSO الخطية المسبقة."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
+      "quote": "لا يحق لك ، إلا بإذن كتابي صريح من قبلنا توزيع المحتوى أو استغلاله تجاريًا. ولا يحق لك نقله أو تخزينه في أي موقع إلكتروني آخر أو أي شكل آخر من نظام الاسترجاع الإلكتروني.",
+      "note": "HTTP 200، تحديث أبريل 2018؛ يضيف منع النقل/التخزين في أي موقع أو نظام استرجاع إلكتروني دون إذن كتابي صريح، ويقصر إعادة التوزيع على الاستخدام الشخصي غير التجاري مع رابط خلفي."
+    },
+    {
+      "url": "https://www.gso.org.sa/en/contact-gso/legal-agreement/",
+      "quote": "You may not, except with our express written permission, distribute or commercially exploit the content. Nor may you transmit it or store it in any other website or other form of electronic retrieval system.",
+      "note": "HTTP 200، آخر تعديل 2018-04-29T05:54:03؛ النسخة الإنجليزية من الاتفاق القانوني."
+    },
+    {
+      "url": "https://www.gso.org.sa/wp-content/uploads/2023/08/Intellectual-Property-Rights-Document-For-documents-publications-products-and-services-of-the-GSO.pdf",
+      "quote": "No individual or any other party has the right to reissue them or modify their composition or any part of their contents in any form and for any reason, and it is not permitted to copy, reproduce, publish, broadcast, or linguistically translate the material contained therein in any way, whatever the purpose of its use, without written permission from the Standardization Organization or the national standardization bodies in the Member States.",
+      "note": "HTTP 200 application/pdf، 309,509 بايت، 13 صفحة (استُخرج النص من تدفقات PDF)، البند 7.3؛ والبند 7.2 يقصر النسخ/التوزيع/الاستخدام المجاني على هيئات التقييس والجهات الحكومية في الدول الأعضاء فقط."
+    },
+    {
+      "url": "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+      "quote": "{\"id\":10351,\"date\":\"2026-12-03T03:05:15\",\"link\":\"https:\\/\\/www.gso.org.sa\\/ar\\/media\\/2026\\/12\\/gso-strengthens-technical-cooperation-with-the-republic-of-korea-in-the-fields-of-standardization-and-conformity-assessment\\/\"...",
+      "note": "HTTP 200 application/json، 27,477 بايت، X-WP-Total: 241، X-WP-TotalPages: 3؛ البروفايل يخطط لجلب page=1..3 (page=2 200، page=3 200، page=4 400)."
+    },
+    {
+      "url": "https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content",
+      "quote": "{\"id\":8054,\"link\":\"https:\\/\\/www.gso.org.sa\\/ar\\/about-gso\\/guides-and-policies\\/\",\"title\":{\"rendered\":\"لوائح وسياسات\"},\"content\":{\"rendered\":\"...\\/wp-content\\/uploads\\/2026\\/11\\/سياسة-الجودة-الإصدار-3.pdf...\"}}",
+      "note": "HTTP 200 application/json، 4,388 بايت، X-WP-Total: 2 (عربي id=8054 وإنجليزي id=8055)؛ يعيد content كاملًا وروابط 4 PDF عربية و4 إنجليزية."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/feed/",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" ...",
+      "note": "HTTP 200 application/rss+xml، 4,106 بايت، آخر تعديل 2026-12-24؛ 3 عناصر فقط. /en/feed/ أيضا HTTP 200 application/rss+xml (3,632 بايت) وهو discovered فقط وغير موجود في _data/feeds.json."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/about-gso/guides-and-policies/",
+      "quote": "لوائح وسياسات ... سياسة الجودة ... سياسة إدارة المعرفة ... الحقوق الفكرية لهيئة التقييس ... نظام إدارة استمرارية الأعمال",
+      "note": "HTTP 200 HTML 32,869 بايت؛ يعرض 4 ملفات PDF عربية (سياسة الجودة 249,242 بايت، إدارة المعرفة 195,891، وثيقة حقوق الملكية الفكرية 378,932، استمرارية الأعمال 442,086) و4 إنجليزية، كلها HTTP 200 application/pdf."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/contact-gso/open-data/",
+      "quote": "HTTP 404",
+      "note": "لا صفحة بيانات مفتوحة؛ /ar/open-data/ أيضا HTTP 404. لا ترخيص API/إعادة نشر منشور."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gso?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "GCC Standardization Organization (GSO) ... 22 instruments tracked ... 0 results",
+      "note": "HTTP 200 HTML 6,459 بايت؛ gso مدرج في كتالوج https://bawadir.io/en/regulators (78 معرّفًا) لكن لا نتائج داخل نافذة 2026-09-21..2026-12-22 (GLOBAL/SHARED)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,827 بايت، Effective 29 August 2026، البند 8؛ bawadir_probe.py يجلب صفحة gso آليًا => مخالفة GLOBAL/SHARED تخص تدقيق id=bawadir."
+    },
+    {
+      "url": "https://www.gso.org.sa/robots.txt",
+      "quote": "Disallow:",
+      "note": "دليل إضافي على أن robots الحالي يسمح بكل المسارات لـ User-agent: * بما فيها common.UA المزيف Chrome/122؛ لا Crawl-delay. لذا عدم الامتثال مصدره الشروط الصريحة لا robots."
+    }
+  ]
+}
