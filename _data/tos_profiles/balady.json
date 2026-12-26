@@ -1,0 +1,272 @@
+{
+  "id": "balady",
+  "authority": "منصة بلدي (BALADY)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت منصة بلدي (balady.gov.sa) ومكوّناتها المباشرة: البروفايل الرسمي (الأنظمة واللوائح + الأخبار + PDFs)، وinspect_websites.py/monitor.py، وverify_site_profile.py، وprobe_authorities.py، وcommon.py، إضافةً إلى مكوّن المجمّع المشترك bawadir_probe.py لأن regulator=balady يظهر في لقطة بوادر (18 عنصرًا). robots.txt يعيد HTTP 200 بسياسة User-agent: * وكل المسارات المستخدمة الرسمية (الصفحات، الترقيم ?page=0..17 و?page=0..11، تفاصيل الأخبار، /sites/default/files/*.pdf، /en/rss.xml، /sitemap.xml) مسموحة وفق RFC 9309 وبلا Crawl-delay. شروط الاستخدام وإخلاء المسؤولية لا يمنعان الحصد الآلي صراحةً، لكن الشروط غامضة/صامتة بشأن إعادة النشر وتذكر «الاستخدام الشخصي» و«جميع الحقوق محفوظة»، وسياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف وتخص البيانات المفتوحة فقط. لا يوجد حاليًا أي سند balady في الأرشيف (0 في circulars/manual/arbiter) فلا توجد إعادة استضافة علنية. الحكم conditional بسبب مخاطر مدارة: User-Agent مزيف (Mozilla/5.0 في البروفايل وChrome 122 في common.UA)، غياب فحص robots/Crawl-delay برمجيًا، سقوط TLS -k التلقائي في common.py رغم تحقق TLS حاليًا، غموض الشروط وحذر حقوق النشر مستقبلًا، إضافةً إلى خرق GLOBAL/SHARED لشروط bawadir.io (البند 8(a)-(b)) من bawadir_probe.py لا يُستخدم وحده لتحديد حكم balady لوجود مكشطة رسمية مباشرة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/balady.json — البروفايل الرسمي (الأنظمة واللوائح + الأخبار + PDFs والمصادر المكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://balady.gov.sa/ar/about-balady/rules",
+        "https://balady.gov.sa/ar/about-balady/rules?page=0",
+        "https://balady.gov.sa/ar/about-balady/rules?page=17",
+        "https://balady.gov.sa/ar/about-balady/news",
+        "https://balady.gov.sa/ar/about-balady/news?page=0",
+        "https://balady.gov.sa/ar/about-balady/news?page=11",
+        "https://balady.gov.sa/ar/about-balady/news/%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%84-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B4%D9%83%D8%B1-%D9%84%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A8%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA-%C2%AB%D8%A7%D9%84%D8%B1%D8%A7%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%C2%BB-%D9%84%D9%85%D8%AF%D8%A9-12-%D8%B4%D9%87%D8%B1%D9%8B%D8%A7",
+        "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf",
+        "https://balady.gov.sa/sites/default/files/2026-10/aldlyl%20altnzymy%20llwhat%20altjaryt%20lmdynt%20alryad_0.pdf",
+        "https://balady.gov.sa/sites/default/files/2026-07/alqrar%20alwzary%20ldlyl%20alrqabt%20%60ly%20altqsym%20almkhalf%20llwhdat%20alsknyt.pdf",
+        "https://balady.gov.sa/sites/default/files/2026-05/qrar%20a%60tmad%20mwaq%60%20alba%60t%20aljaylyn%20%28altajr%20almtnql%29%20%28002%29_0.pdf",
+        "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20ll%60rbat%20almtnqlt%20%283%29.pdf",
+        "https://balady.gov.sa/en/rss.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://balady.gov.sa/robots.txt يعيد HTTP 200 text/plain (688 بايت، last-modified Thu, 01 Oct 2026 08:55:50 GMT) بسياسة User-agent: * وقواعد Disallow على /core/ و/profiles/ و/README.md و/sites/README.txt و/admin/ و/search/ و/user/... و/index.php/... وبلا Crawl-delay. وفق RFC 9309 longest-match تُسمح جميع مسارات البروفايل: /ar/about-balady/rules و?page=0..17 و/ar/about-balady/news و?page=0..11 و/ar/about-balady/news/<slug> و/sites/default/files/....pdf (Disallow الوحيد تحت /sites هو /sites/README.txt) و/en/rss.xml. الوكيلان common.UA (Chrome 122) و«Mozilla/5.0» يقعان تحت User-agent: *. الطلبات الحية: rules 200 HTML 246,159 بايت، news 200 HTML 263,460 بايت (12 رابط خبر)، rules?page=17 وnews?page=11 أعادا 200، والـPDF الأول 200 application/pdf 9,945,358 بايت يبدأ بـ %PDF-1.7 مع ssl_verify_result=0 بلا -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85",
+        "https://balady.gov.sa/en/about-balady/policy/terms-use",
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88-%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9",
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9",
+        "https://balady.gov.sa/ar/about-balady/open-data",
+        "https://balady.gov.sa/ar/node/22490"
+      ],
+      "terms_findings": "صفحة «شروط الاستخدام» العربية https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85 (HTTP 200، HTML 72,559 بايت، آخر تحديث 2026/06/10 - 15:46) والإنجليزية https://balady.gov.sa/en/about-balady/policy/terms-use (HTTP 200، HTML 71,334 بايت) تسردان «القيود على الاستخدام»: الامتناع عن «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لهذه المنصة» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للمنصة»؛ لا يوجد بند صريح يمنع الحصد/الزحف/الروبوتات أو النسخ أو إعادة النشر أو الاستخدام التجاري. «سياسة إخلاء المسؤولية» (HTTP 200، HTML 75,574 بايت، آخر تحديث 2026/12/15 - 14:46) تضيف «هذه المنصة الإلكترونية متاحة لاستخدامك الشخصي» و«لا تتحمل المنصة أية مسؤولية عن استخدام البيانات أو المعلومات المنشورة ... أو جمع البيانات، أو تسجيلها، أو نقلها»، والفوتر يقول «جميع الحقوق محفوظة لوزارة البلديات والإسكان © 2026». «سياسة استخدام البيانات المفتوحة» (HTTP 200، HTML 72,266 بايت، آخر تحديث 2026/09/17 - 14:44) و«البيانات المفتوحة» (HTTP 200، HTML 78,627 بايت) تتيحان استخدام البيانات المفتوحة مجانًا بشرط الإشارة إلى المصدر برابط البوابة وعدم تحريف البيانات وعدم الإيحاء بالصفة الرسمية، وتذكر أن البيانات المفتوحة المنشورة على منصة البيانات المفتوحة السعودية مرخصة بموجب رخصة المشاع الإبداعي؛ ونطاقها البيانات المفتوحة وليس جداول الأنظمة/الأخبار أو ملفات PDF. «سياسة الخصوصية» /ar/node/22490 (HTTP 200، يحوّل إلى سياسة الخصوصية) تخص البيانات الشخصية فقط ولا تمنع قراءة الصفحات العامة.",
+      "issues": [
+        "شروط الاستخدام صامتة/غامضة بشأن الحصد الآلي وإعادة النشر؛ «سياسة إخلاء المسؤولية» تقول إن المنصة «متاحة لاستخدامك الشخصي» والفوتر «جميع الحقوق محفوظة»، فلا يوجد ترخيص صريح لإعادة نشر PDFs أو لقطات HTML أو الأخبار كاملة",
+        "User-Agent غير وصفي/مزيف: البروفايل يرسل ترويسة «User-Agent: Mozilla/5.0» وcommon.UA هو Chrome/122، ولا يذكر أي منهما t3meem أو جهة اتصال",
+        "common.fetch_page وinspect_websites.py لا يقرآن robots.txt ولا يطبقان Crawl-delay برمجيًا (السماح الحالي متوافق صدفةً)",
+        "insecure_fallback=True في common.py قد يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة رغم أن balady يتحقق TLS حاليًا (ssl_verify_result=0)",
+        "الأرشيف الحالي لا يحتوي أي عنصر balady (0 في circulars/manual/arbiter) فلا إعادة استضافة حالية؛ أي إعادة استضافة كاملة مستقبلية لملفات PDF أو الأخبار تتطلب إذنًا أو اكتفاءً بالرابط والإسناد",
+        "المصادر الموثقة غير المستخدمة: /en/rss.xml بطيء وثقيل (~669KB) و/sitemap.xml يحوّل إلى /ar/sitemap.xml ويسرد صفحات الأخبار فقط؛ لا تُستخدم كطريقة رئيسية؛ لا SharePoint _api ولا _next/data ولا Strapi ولا search proxies"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي (قائمة الجهة + مصادر البروفايل + الروابط المكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://balady.gov.sa/ar/about-balady/rules",
+        "https://balady.gov.sa/ar/about-balady/news",
+        "https://balady.gov.sa/ar/news",
+        "https://balady.gov.sa/ar"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200 text/plain 688 بايت، User-agent: * بلا Disallow على /ar/about-balady/rules أو /ar/about-balady/news أو /ar/news أو /ar وبلا Crawl-delay. _profile_sources يعيد مصادر البروفايل (rules ثم news) بدل قائمة الجهة /ar عند وجود بروفايل؛ ثم يضيف select_discovery_links حتى صفحتين (المكتشف حاليًا /ar/news من رابط «الأخبار» في rules، وكلاهما مسموح). حالة الفحص السابقة في _data/inspection_state.json (2026-12-22) تسجل 3 صفحات ناجحة (ar وrules و/ar/news) وtls_insecure=false. الطلب الحي لـ /ar/news أعاد 200 HTML 84,846 بايت.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85",
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9"
+      ],
+      "terms_findings": "الفحص يقرأ صفحات HTML عامة فقط ولا يتجاوز تسجيل دخول أو CAPTCHA أو WAF؛ لا يوجد منع صريح للحصد الآلي في شروط الاستخدام، لكن بند «القيود على الاستخدام» يمنع أي إجراء يفرض حملًا غير معقول على البنية التحتية، وسياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف ونطاقها البيانات المفتوحة فقط، وسياسة إخلاء المسؤولية تذكر «الاستخدام الشخصي».",
+      "issues": [
+        "12 خيطًا على مستوى جميع الجهات، لكن الطلبات لكل جهة متسلسلة؛ balady نحو 2-3 طلبات HTML لكل دورة (rules وnews وصفحة مكتشفة) مع كاش 900 ثانية وretries=1",
+        "EXCLUDE_EXT يستبعد .pdf فلا تُنزَّل ملفات PDF تلقائيًا أثناء الفحص (سلوك متحفظ)",
+        "لا فحص برمجي لـ robots.txt/Crawl-delay ويعتمد على UA مزيف (Mozilla/5.0/Chrome 122)",
+        "monitor.py يشغّل أيضًا watch_indexes.py (فهارس rufof لساما والتأمين والعدل والبلديات والإسكان والموارد البشرية — لا تشمل balady) وharvest_feeds.py (_data/feeds.json لا يضم balady)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://balady.gov.sa/ar/about-balady/rules",
+        "https://balady.gov.sa/ar/about-balady/news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدران المفحوصان في live_proof (/ar/about-balady/rules و/ar/about-balady/news) مسموحان وفق User-agent: * بلا Disallow ولا Crawl-delay في robots.txt (HTTP 200). live_proof يستخدم force=True وكاشًا مؤقتًا ويجلب صفحتين HTML فقط دون PDFs ولا يتبع روابط الترقيم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85"
+      ],
+      "terms_findings": "طلب صفحتي HTML رسميتين للتحقق من البروفايل لا يخالف أي بند مانع (لا يوجد منع للحصد الآلي في شروط الاستخدام)، ويلزم الالتزام ببند عدم فرض حمل غير معقول وبالإسناد عند أي إعادة استخدام.",
+      "issues": [
+        "يستخدم common.fetch_page وبالتالي UA مزيف وسقوط TLS -k المحتمل وغياب فحص robots",
+        "لا ينزّل PDFs ولا يستدعي نقاط API غير موثقة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "probe_authorities.py / _data/authority_probe.json — فحص القدرة واكتشاف الخلاصة",
+      "strategy": "html-listing",
+      "urls": [
+        "https://balady.gov.sa/ar",
+        "https://balady.gov.sa/en/rss.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسار /ar و/en/rss.xml كلاهما مسموح في robots.txt (HTTP 200، User-agent: *، بلا Disallow مطابق ولا Crawl-delay). authority_probe.json يسجل /ar (200 HTML 261,676 بايت) وvalid_feeds=[https://balady.gov.sa/en/rss.xml]؛ الطلب الحي لـ /en/rss.xml أعاد 200 application/rss+xml 669,411 بايت.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85"
+      ],
+      "terms_findings": "قراءة الصفحة الرئيسية للجهة والتحقق من خلاصة RSS عامة لا تخالف شروط الاستخدام؛ لا يوجد بند API أو منع للحصد الآلي.",
+      "issues": [
+        "يستخدم common.fetch_page (UA مزيف، insecure_fallback، بلا فحص robots)",
+        "probe يسجل feeds مكتشفة مثل /ar/sitemap و/en/rss.xml؛ /en/rss.xml بطيء (~669KB) ولم يُضف إلى _data/feeds.json (لا عناصر balady فيه)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://balady.gov.sa/ar/about-balady/rules",
+        "https://balady.gov.sa/ar/about-balady/news",
+        "https://balady.gov.sa/ar",
+        "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات balady.gov.sa المطلوبة عبر common.fetch_page مسموحة في robots.txt (User-agent: * بلا Disallow مطابق ولا Crawl-delay)؛ UA الافتراضي هو Chrome/122 في common.UA ويقع تحت *، والبروفايل يضيف User-Agent: Mozilla/5.0 وكلاهما مسموح. TLS على balady متحقق دون -k (ssl_verify_result=0 للصفحات والـPDF).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85",
+        "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88-%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة ومعقولة (كاش 900 ثانية، retries=1، timeout 20-35 ثانية، طلب متسلسل لكل جهة، بلا تنزيل PDFs تلقائيًا) ولا تخالف بند تحميل غير معقول؛ لكن UA مزيف، وinsecure_fallback=True يسقط إلى curl -k عند أي خطأ TLS، ولا يوجد فحص robots/Crawl-delay، وسياسة إخلاء المسؤولية تذكر «الاستخدام الشخصي» مما يستوجب الحذر عند إعادة النشر.",
+      "issues": [
+        "insecure_fallback=True يعيد المحاولة بـ curl -k تلقائيًا عند أخطاء الشهادة بلا تقييد خاص بالمضيف أو تسجيل",
+        "User-Agent غير وصفي/مزيف (common.UA = Chrome 122، وترويسة البروفايل Mozilla/5.0) ولا يذكر t3meem أو جهة اتصال",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا",
+        "لا يرسل ترويسات انتحال إضافية غير Accept-Language وUpgrade-Insecure-Requests، ولا يتجاوز WAF/CAPTCHA/login/paywall"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json على bawadir.io (regulator balady)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/balady?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/balady-2ba06386b3ff"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://bawadir.io/robots.txt يعيد HTTP 200 text/plain; charset=utf-8 (4,099 بايت): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/verify و/en/settings و/en/digest و/en/browse? و/*?*partial= و/*?*count=، وبلا Crawl-delay. مسار /en/regulators/balady?from=...&to=...&sort=newest و/en/regulators و/en/instruments/... مسموحة (لا تطابق /en/browse? ولا partial/count). الطلب الحي لصفحة balady أعاد HTTP 200 HTML 10,658 بايت و18 مقالة (18 Published on) و131 أداة متتبعة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (https://bawadir.io/en/terms، HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 ينص على أن تصميم الخدمة وبرمجياتها وتجميعها وملخصاتها وتصنيفاتها مملوكة لبوادر أو مرخّصيها بينما الوثائق الرسمية تبقى ملكًا لمصادرها.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لـ 78 جهة منها balady؛ لقطة _data/bawadir_window.json تضم 18 عنصر regulator=balady (17 Press Release و1 Unclassified) بينما الشروط البند 8(b) تمنع scrape/crawl/automated means والبند 8(a) تمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي",
+        "لا يُستخدم هذا الخرق وحده لتحديد حكم balady لأن للموقع مكشطة رسمية مباشرة (البروفايل)، لكنه مخالفة مشتركة يجب معالجتها على مستوى المشروع",
+        "عناصر لقطة balady تشير إلى balady.gov.sa كمصدر رسمي؛ هذه روابط بيانات وصفية لا يجلبها bawadir_probe"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ balady.gov.sa يعيد HTTP 200 text/plain (688 بايت، آخر تعديل 1 أكتوبر 2026) بسياسة User-agent: * بلا Disallow على أي مسار مستخدم (/، /ar، /ar/about-balady/rules و?page=0..17، /ar/about-balady/news و?page=0..11، /ar/about-balady/news/<slug>، /ar/news، /sites/default/files/*.pdf، /en/rss.xml، /sitemap.xml، صفحات السياسات /ar/about-balady/policy... و/ar/node/22490) وبلا Crawl-delay؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match لكلٍّ من common.UA (Chrome 122) و«Mozilla/5.0» وكل وكيل يقع تحت *.",
+    "صفحة «شروط الاستخدام» https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85 (HTTP 200، HTML 72,559 بايت، آخر تحديث 2026/06/10 - 15:46) ونسختها الإنجليزية https://balady.gov.sa/en/about-balady/policy/terms-use (HTTP 200، HTML 71,334 بايت) تسردان «القيود على الاستخدام»: منع اعتراض تشغيل المنصة، ومنع أي إجراء يفرض «حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للمنصة»، ومنع رفع مواد لا يملكها المستخدم؛ لا يوجد أي بند صريح يمنع الحصد/الزحف/الروبوتات أو النسخ أو إعادة النشر أو الاستخدام التجاري أو تعديل المحتوى أو يطلب الإسناد أو ينظم API.",
+    "«سياسة إخلاء المسؤولية» https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88-%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9 (HTTP 200، HTML 75,574 بايت، آخر تحديث 2026/12/15 - 14:46) تنص على «هذه المنصة الإلكترونية متاحة لاستخدامك الشخصي» وتبرئ المنصة من مسؤولية «استخدام البيانات أو المعلومات المنشورة ... أو جمع البيانات، أو تسجيلها، أو نقلها»؛ والفوتر في كل الصفحات يقول «جميع الحقوق محفوظة لوزارة البلديات والإسكان © 2026». هذا يجعل إعادة النشر الكاملة محفوفة بمخاطر حقوق نشر رغم غياب منع صريح.",
+    "«سياسة استخدام البيانات المفتوحة» https://balady.gov.sa/ar/about-balady/policy/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9 (HTTP 200، HTML 72,266 بايت) و«البيانات المفتوحة» /ar/about-balady/open-data (HTTP 200، HTML 78,627 بايت) تتيحان استخدام البيانات المفتوحة مجانًا وتشترطان الإشارة إلى المصدر برابط البوابة وعدم التحريف وعدم الإيحاء بأن المستخدم جهة رسمية؛ وتذكر أن البيانات المفتوحة المنشورة على منصة البيانات المفتوحة السعودية مرخصة بموجب رخصة المشاع الإبداعي. نطاقها البيانات المفتوحة وليس جداول الأنظمة/اللوائح أو الأخبار أو ملفات PDF. توجد واجهة موثقة للبيانات المفتوحة apiservices.balady.gov.sa/v1/momrah-services/open-data (Request form/5 أيام عمل) لكن المكشطة لا تستخدمها؛ robots.txt على المضيف الفرعي أعاد 404 JSON.",
+    "«سياسة الخصوصية» https://balady.gov.sa/ar/node/22490 (HTTP 200، يحوّل إلى /ar/about-balady/policy/الخصوصية-وشروط-الاستخدام، HTML 74,926 بايت، آخر تحديث 2026/09/29 - 14:57) تخص حماية البيانات الشخصية ولا تمنع قراءة الصفحات العامة؛ وبقية السياسات المفحوصة (سياسة المحتوى، أمن المعلومات، سياسة المشاركة الإلكترونية، سياسة حق الحصول على المعلومة، اتفاقية مستوى الخدمة، المنافسات والمشتريات، أهداف التنمية المستدامة) أعادت HTTP 200 ولا تضيف منعًا للحصد الآلي.",
+    "البروفايل الرسمي يعتمد HTML ثابتًا (Drupal) في قسمين: /ar/about-balady/rules (200 HTML 246,159 بايت، 10 روابط PDF في الصفحة الأولى و11 رابطًا مع دليل البوابة، ترقيم ?page=0..17؛ ?page=17 أعاد 200) و/ar/about-balady/news (200 HTML 263,460 بايت، 12 رابط خبر، ترقيم ?page=0..11؛ ?page=11 أعاد 200). الطلب الحي لـ PDF https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf أعاد 200 application/pdf 9,945,358 بايت يبدأ بـ %PDF-1.7 مع ssl_verify_result=0 بلا -k؛ وكل PDFs الخمسة المكتشفة في البروفايل حية (206/200 application/pdf). لا SharePoint _api ولا _next/data ولا Strapi ولا search proxies.",
+    "مصادر بديلة مفحوصة: https://balady.gov.sa/en/rss.xml (HTTP 200 application/rss+xml 669,411 بايت، ثقيل/بطيء ولا يغطي اللوائح، وغير مستخدم كطريقة رئيسية) وhttps://balady.gov.sa/sitemap.xml (HTTP 200 مع تحويل إلى /ar/sitemap.xml، 95,728 بايت، يسرد صفحات الأخبار فقط) و/ar/sitemap (200 HTML 72,564 بايت)؛ _data/feeds.json لا يحتوي أي عنصر balady (0).",
+    "السلوك المباشر متحفظ: طلبات HTML خفيفة عبر البروفايل (مصدران + حتى صفحتين مكتشفتين)، كاش 900 ثانية، retries=1، timeout 20-35 ثانية، 12 خيطًا على مستوى جميع الجهات مع طلب متسلسل لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDFs تلقائيًا؛ لا تجاوز TLS/WAF/CAPTCHA/login/paywall. لكن UA مزيف (Mozilla/5.0/Chrome 122) ولا يوجد فحص برمجي لـ robots/Crawl-delay، وcommon.fetch_page يحتفظ بـ insecure_fallback=True الذي يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة.",
+    "الأرشيف العام الحالي لا يحتوي أي عنصر منسوب إلى balady (0 عنصر في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json)، فلا توجد إعادة استضافة علنية حالية لملفات PDF أو لقطات HTML أو أخبار. أي إضافة مستقبلية يجب أن تحمل source الرسمي ورابط الصفحة/PDF وإسناد «منصة بلدي/وزارة البلديات والإسكان» وعدم الإيحاء بالصفة الرسمية، والأفضل الاكتفاء بالرابط/مقتطف أو طلب إذن كتابي قبل إعادة الاستضافة الكاملة.",
+    "coverage_audit.py لا يجلب balady.gov.sa مباشرة؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/bawadir_window.json فقط. مدخل _data/authorities.json يضع balady method=manual مع bawadir_id=balady؛ _data/sweep_log.json يسجل فحصًا يدويًا بتاريخ 2026-12-22 اعتمادًا على لقطة بوادر (18 إصدارًا: other×14، regulation×2، guide×2) بلا تعاميم داخل النافذة. monitor.py يفحص balady عبر inspect_websites.py فقط ولا يجلبه عبر rufof (watch_state لا يضم balady) ولا عبر feeds (feeds.json بلا balady) ولا arbiter (arbiter_items بلا balady).",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لكل الجهات ومنها regulator=balady (لقطة _data/bawadir_window.json تضم 18 عنصرًا: 17 Press Release و1 Unclassified، جميعها تشير إلى source على balady.gov.sa؛ صفحة balady الحية 200 HTML 10,658 بايت و18 مقالة و131 أداة متتبعة) رغم أن البند 8(b) من شروط بوادر يمنع scrape/crawl/automated means والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي؛ robots يسمح بالمسار. تُسجَّل كمخالفة مشتركة ولا تُستخدم وحدها لتحديد حكم balady لوجود مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "استبدال User-Agent المزيف (ترويسة البروفايل «User-Agent: Mozilla/5.0» وcommon.UA = Chrome/122) بمعرّف وصفي يذكر t3meem والغرض وجهة اتصال، وعدم انتحال متصفح.",
+    "إضافة فحص برمجي لـ robots.txt في common.fetch_page (أو طبقة قبل الطلبات) يطبّق RFC 9309 longest-match وCrawl-delay قبل الجلب، مع تسجيل/تخطي أي مسار محظور ومراقبة robots.txt دوريًا لأي تغيير مستقبلي.",
+    "تقييد insecure_fallback في common.py وتسجيل سبب أي استخدام لـ curl -k لكل مضيف بدل السقوط الصامت؛ والإبقاء على التحقق TLS مفعّلًا لـ balady.gov.sa (ناجح حاليًا ssl_verify_result=0).",
+    "الإبقاء على الحجم المنخفض والكاش (900 ثانية) وretries=1 وعدم تنزيل PDFs آليًا أثناء الفحص، وعدم إضافة SharePoint _api أو _next/data أو Strapi أو search proxies أو محاولات تجاوز WAF/CAPTCHA/login/paywall.",
+    "عند إضافة أي سند balady مستقبلًا: حفظ حقل source الرسمي ورابط الصفحة/PDF الأصلي وإسناد «منصة بلدي (BALADY)/وزارة البلديات والإسكان»، وعدم الإيحاء بأن t3meem جهة رسمية أو أن النشر مصرّح به؛ والاكتفاء بالرابط/مقتطف قصير أو الحصول على إذن كتابي مسبق قبل إعادة استضافة PDF/HTML/أخبار كاملة لأن الشروط تذكر «الاستخدام الشخصي» و«جميع الحقوق محفوظة» وهي صامتة/غامضة بشأن إعادة النشر.",
+    "الالتزام بشروط البيانات المفتوحة عند استخدام أي ملف من /ar/about-balady/open-data أو واجهتها الموثقة: رابط المصدر، عدم التحريف، عدم الاستخدام السياسي/غير النظامي، وعدم الإيحاء بالصفة الرسمية؛ وعدم استخدام واجهة apiservices.balady.gov.sa دون مراجعة شروطها (robots.txt لديها 404 ولا تستخدمها المكشطة حاليًا).",
+    "عدم توسيع الفهرسة إلى زحف شامل لـ rules (18 صفحة) أو news (12 صفحة) أو كل PDFs (~10MB+ لكل ملف) دون حاجة؛ الاكتفاء بالمصادر المعلنة والتحقق الدوري الخفيف.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي التزامًا بالبند 8(a)-(c) من شروطه، ومعالجة ذلك في تدقيق المجمّعات المستقل دون تعليق حكم balady عليه."
+  ],
+  "evidence": [
+    {
+      "url": "https://balady.gov.sa/robots.txt",
+      "quote": "User-agent: *\n# Directories\nDisallow: /core/\nDisallow: /profiles/\n# Files\nDisallow: /sites/README.txt\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /search/\nDisallow: /user/login",
+      "note": "HTTP 200 text/plain 688 بايت، last-modified Thu, 01 Oct 2026 08:55:50 GMT؛ لا Disallow على /ar/about-balady/ أو /ar/news أو /sites/default/files/*.pdf أو /en/rss.xml أو /sitemap.xml ولا Crawl-delay؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 تحت User-agent: *."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85",
+      "quote": "شروط الاستخدام ... باستخدامك لمنصة بلدي، تقر بالامتناع عمّا يلي: ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لهذه المنصة. القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للمنصة. القيام بأي نشاطات مخالفة للأنظمة والتشريعات ذات الصلة في المملكة العربية السعودية",
+      "note": "HTTP 200 HTML 72,559 بايت، آخر تحديث 2026/06/10 - 15:46؛ «القيود على الاستخدام» لا تمنع الحصد الآلي أو النسخ أو إعادة النشر صراحةً."
+    },
+    {
+      "url": "https://balady.gov.sa/en/about-balady/policy/terms-use",
+      "quote": "Usage Restrictions By using the Balady platform, you agree to refrain from the following: ... Using any means, program, or procedure to intercept or attempt to intercept the proper operation of this platform. Taking any action that imposes an unreasonable, excessive, or inappropriate burden on the platform's infrastructure. Engaging in any activities that violate applicable laws and regulations in the Kingdom of Saudi Arabia.",
+      "note": "HTTP 200 HTML 71,334 بايت؛ النسخة الإنجليزية تؤكد غياب أي بند يمنع scraping/crawling أو يقيّد إعادة التوزيع؛ الممنوع هو الاعتراض والحمل غير المعقول والمخالفة النظامية."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/policy/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A5%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D9%88-%D8%A5%D8%AE%D9%84%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A9",
+      "quote": "هذه المنصة الإلكترونية متاحة لاستخدامك الشخصي، ويخضع دخولك واستخدامك لبنود وشروط الاستخدام ولأنظمة المملكة العربية السعودية ... ولا تتحمل المنصة أية مسؤولية عن استخدام البيانات أو المعلومات المنشورة , بما في ذلك وعلى سبيل المثال ال حصر ما يتعلق بدقة أو صحة أي معلومات أو بيانات واردة في المنصة، أو الصور ذات الصلة، أو جمع البيانات، أو تسجيلها، أو نقلها.",
+      "note": "HTTP 200 HTML 75,574 بايت، آخر تحديث 2026/12/15 - 14:46؛ يذكر «الاستخدام الشخصي» ويشمل إخلاء المسؤولية «جمع البيانات»؛ لا منع صريح للحصد لكنه حذر حقوق نشر عند إعادة النشر الكاملة."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/policy/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9",
+      "quote": "تتيح الوزارة لمستخدمي البوابة الاطلاع على البيانات المفتوحة، كما أن لهم الحق في استخدام هذه البيانات على مسؤوليتهم الشخصية، وهذا الحق مكفول لكافة المستفيدين مجانًـا. ... ينبغي الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية الخاصة بوزارة البلديات والإسكان للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصادرها. ... ينبغي على المستخدم عدم تحريف البيانات المفتوحة والمنشورة على البوابة الإلكترونية الخاصة بوزارة البلديات والإسكان. ... لا يحق استخدام البيانات بطريقة توحي بأن المستخدم هو جهة رسمية، أو بأنه قد تم الترخيص له بنشر تلك البيانات بشكل خاص.",
+      "note": "HTTP 200 HTML 72,266 بايت، آخر تحديث 2026/09/17 - 14:44؛ يشترط الإسناد وعدم التحريف وعدم الإيحاء بالصفة الرسمية للبيانات المفتوحة؛ لا يرخّص جداول الأنظمة/الأخبار أو PDFs."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/open-data",
+      "quote": "الترخيص: البيانات المفتوحة والمصدرة من منصة بلدي والمنشورة على منصة البيانات المفتوحة السعودية مرخصة بموجب رخصة المشاع الإبداعي. ... متطلبات تكامل البيانات المفتوحة ... الواجهات البرمجية apiservices.balady.gov.sa/v1/momrah-services/open-data",
+      "note": "HTTP 200 HTML 78,627 بايت؛ الترخيص المشاع الإبداعي للبيانات المفتوحة المنشورة على منصة البيانات المفتوحة السعودية؛ واجهة open-data موثقة عبر نموذج طلب (5 أيام عمل) وغير مستخدمة من المكشطة."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/node/22490",
+      "quote": "سياسة الخصوصية ... تتناول هذه الصفحة جمع البيانات الشخصية واستخدامها وتخزينها وحقوق الأفراد وفق سياسة الخصوصية.",
+      "note": "HTTP 200 HTML 74,926 بايت (يحوّل إلى /ar/about-balady/policy/الخصوصية-وشروط-الاستخدام)، آخر تحديث 2026/09/29 - 14:57؛ يخص البيانات الشخصية ولا يمنع قراءة الصفحات العامة."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/rules",
+      "quote": "الانظمة واللوائح | منصة بلدي",
+      "note": "HTTP 200 HTML 246,159 بايت، 10 روابط PDF مباشرة تحت /sites/default/files/YYYY-MM/ في الصفحة الأولى (11 مع دليل البوابة)، وترقيم ?page=0..17؛ /ar/about-balady/rules?page=0 و?page=17 أعادا 200."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/about-balady/news",
+      "quote": "الأخبار | منصة بلدي",
+      "note": "HTTP 200 HTML 263,460 بايت، 12 رابط تفصيل خبر /ar/about-balady/news/<slug> وتاريخ عربي نصي، وترقيم ?page=0..11؛ ?page=0 و?page=11 أعادا 200."
+    },
+    {
+      "url": "https://balady.gov.sa/ar/news",
+      "quote": "الأخبار | منصة بلدي",
+      "note": "HTTP 200 HTML 84,846 بايت؛ صفحة أخبار بديلة يكتشفها link discovery من rules (رابط «الأخبار» /ar/news)؛ مسموحة في robots.txt."
+    },
+    {
+      "url": "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf 9,945,358 بايت مع ssl_verify_result=0 بدون -k؛ مثال PDF رسمي مستخرج من /ar/about-balady/rules؛ Archived contains 0 balady items فلا إعادة استضافة حالية."
+    },
+    {
+      "url": "https://balady.gov.sa/en/rss.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?><rss xmlns:dc=\"http://purl.org/dc/element...",
+      "note": "HTTP 200 application/rss+xml 669,411 بايت؛ خلاصة إنجليزية ثقيلة/بطيئة لا تغطي اللوائح وغير مستخدمة كطريقة رئيسية؛ _data/feeds.json لا يضم أي عنصر balady."
+    },
+    {
+      "url": "https://balady.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>",
+      "note": "HTTP 200 مع تحويل إلى https://balady.gov.sa/ar/sitemap.xml، 95,728 بايت؛ يسرد صفحات الأخبار فقط ولا يسرد PDFs ولا مستندات اللوائح؛ غير مستخدم كفهرس."
+    },
+    {
+      "url": "https://apiservices.balady.gov.sa/robots.txt",
+      "quote": "{\"fault\":{\"faultstring\":\"Unable to identify proxy for host: default and url: \\/robots.txt\"}}",
+      "note": "HTTP 404 JSON على المضيف الفرعي للواجهة؛ واجهة /v1/momrah-services/open-data أعادت 200 application/json 18,171 بايت وهي موثقة في صفحة البيانات المفتوحة لكن المكشطة لا تستدعيها."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain; charset=utf-8 4,099 بايت؛ مسار /en/regulators/balady?from=...&to=...&sort=newest مسموح وبلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "Effective 29 August 2026 ... 8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت؛ يمنع الحصد الآلي وإعادة التوزيع صراحةً؛ مخالفة GLOBAL/SHARED لـ bawadir_probe.py ولا تحدد حكم balady."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/balady?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "Balady — Municipal Licensing Platform (BALADY) ... 131 instruments tracked · Last December 8, 2026",
+      "note": "HTTP 200 HTML 10,658 بايت و18 مقالة (18 Published on)؛ _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22) يضم 18 عنصر regulator=balady (17 Press Release و1 Unclassified) كلها source على balady.gov.sa، أي أن balady فعليًا مغطى في لقطة بوادر."
+    }
+  ]
+}
