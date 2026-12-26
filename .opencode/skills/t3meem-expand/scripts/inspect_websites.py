@@ -230,20 +230,27 @@ def _extract_json_links(page: str, base_url: str) -> tuple[list[dict[str, Any]],
     except Exception:
         return [], ''
     links: list[dict[str, Any]] = []
-    url_keys = {'url', 'link', 'href', 'pdf', 'file', 'fileurl', 'document', 'attachment',
-                'serverrelativeurl', 'serverrelativepath', 'decodedurl', 'path', 'downloadurl'}
-    title_keys = {'title', 'name', 'subject', 'heading', 'label', 'description'}
+    url_order = ('url', 'link', 'href', 'serverrelativeurl', 'serverrelativepath',
+                 'decodedurl', 'downloadurl', 'pdf', 'file', 'fileurl', 'document', 'attachment', 'path')
+    title_order = ('title', 'subject', 'heading', 'name', 'label', 'description')
 
-    def pick(d: dict[str, Any], wanted: set[str]) -> str:
-        for k, v in d.items():
-            if k.lower() in wanted and isinstance(v, str) and v.strip():
+    def pick(d: dict[str, Any], order: tuple[str, ...]) -> str:
+        low = {k.lower(): v for k, v in d.items()}
+        for k in order:
+            v = low.get(k)
+            if isinstance(v, str) and v.strip():
                 return v.strip()
         return ''
 
     def walk(x: Any) -> None:
         if isinstance(x, dict):
-            u = pick(x, url_keys)
-            t = pick(x, title_keys)
+            u = pick(x, url_order)
+            t = pick(x, title_order)
+            if u and (not t or t.lower() == u.rsplit('/', 1)[-1].lower()):
+                for v in x.values():
+                    if isinstance(v, dict) and pick(v, title_order):
+                        t = pick(v, title_order)
+                        break
             if u and t and not u.startswith(('#', 'mailto:', 'javascript:')):
                 href = up.urljoin(base_url, html.unescape(u))
                 if href.startswith(('http://', 'https://')):
