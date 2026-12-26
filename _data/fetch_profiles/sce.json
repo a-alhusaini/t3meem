@@ -1,0 +1,56 @@
+{
+  "id": "sce",
+  "authority": "الهيئة السعودية للمهندسين (SCE)",
+  "strategy": "json-api",
+  "summary": "الموقع SharePoint 2016 على sce.gov.sa (وsaudieng.sa يعيد 302 إليه). لا يوجد قسم «تعاميم» منفصل: التعاميم والإعلانات تُنشر كصفحات أخبار في مكتبة «الصفحات» تحت /Arabic/MediaCenter/News (1076 صفحة، منها 48 عنوانًا يطابق تعميم/ضوابط/لائحة/إعلان/نظام)، ويمكن حصدها كاملة عبر SharePoint REST JSON مع تواريخ ArticleStartDate، بينما صفحة الأخبار HTML تعرض أحدث 21 بطاقة مصيَّرة على الخادم بعناوينها العربية. الأنظمة والأدلة الرسمية في صفحة /Arabic/RegulationsAndProcedures/Pages/default.aspx التي تسرد 23 ملف PDF ثابتًا داخل onclick window.open. REST يعمل دون مصادقة ولا حجب لكنه يتطلب ترويسة Accept: application/json;odata=nometadata وإلا يعيد Atom XML، ولا يحتاج TLS fallback. لا توجد خلاصة RSS/Atom محتوى، وsitemap.xml صفحات تنقّل فقط (90 عنوانًا بلا أخبار أو PDF).",
+  "listing": "https://www.sce.gov.sa/Arabic/Pages/default.aspx",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items?$select=Id,Title,ArticleStartDate,Modified,File/ServerRelativeUrl,File/Name&$expand=File&$orderby=ArticleStartDate%20desc&$top=50",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json;odata=nometadata"
+      ],
+      "note": "المصدر الأساسي: أحدث 50 صفحة من قائمة أخبار/إعلانات الهيئة بحقول Id وTitle وArticleStartDate وModified وFile.ServerRelativeUrl (رابط الصفحة). للأرشيف الكامل (1076 عنصرًا) اتبع odata.nextLink أو ارفع $top؛ يجب فك ترميز \\uXXXX للعناوين العربية."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items?$select=Id,Title,ArticleStartDate,Modified,File/ServerRelativeUrl,File/Name&$expand=File&$filter=substringof%28%27%D8%AA%D8%B9%D9%85%D9%8A%D9%85%27%2CTitle%29%20or%20substringof%28%27%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%27%2CTitle%29%20or%20substringof%28%27%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%27%2CTitle%29%20or%20substringof%28%27%D8%A5%D8%B9%D9%84%D8%A7%D9%86%27%2CTitle%29%20or%20substringof%28%27%D9%86%D8%B8%D8%A7%D9%85%27%2CTitle%29&$orderby=ArticleStartDate%20desc&$top=100",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json;odata=nometadata"
+      ],
+      "note": "واجهة مفلترة على العنوان (substringof) لاستخراج 48 إعلانًا/تعميمًا/ضوابط/لوائح/أنظمة من الأرشيف كله مرتبة بالأحدث؛ أحدثها 2026-11-15 «هيئة المهندسين تطور ضوابط ممارسة أعمال الخبرة الهندسية»."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/default.aspx",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة الأخبار/الإعلانات الرسمية المصيَّرة على الخادم: 21 بطاقة بأحدث العناوين العربية والتواريخ (calendar_today <يوم> <شهر> <سنة>) وروابط /Arabic/MediaCenter/News/Pages/<slug>.aspx؛ تعمل مباشرة بلا JavaScript وتُستخرج منها عناوين عربية سليمة."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم «الأنظمة» الرسمي: HTML ثابت (~196KB) فيه 23 بطاقة PDF (أدلة ولوائح وضوابط) مع العناوين وروابط https://www.sce.gov.sa/Admin/NPDepartmentsDocs/<file>.pdf داخل onClick=\"window.open(...)\" وليست في href؛ تحتاج regex لاستخراج window.open. لا تواريخ نشر على البطاقات."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/updated-engineering-expert-services-regulations.aspx",
+      "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/OfficesCompanies.aspx",
+      "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/OfficesEngineeringCompanies.aspx",
+      "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/CompanyOfficesRegulation.aspx",
+      "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/Regulations-and-Conditions-Governing-Candidate-Introductions-in-Board-of-Directors-Elections.aspx",
+      "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/RegulationsAndProcedures-ar.pdf",
+      "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/sce-compliance-requirements-guideline-engineering-sector-ar.pdf",
+      "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/معايير_مزاولة_المهن_الهندسية.pdf",
+      "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/ضوابط الاستقدام.pdf"
+    ],
+    "feeds": [],
+    "notes": "saudieng.sa وwww.saudieng.sa يعيدان 302 إلى www.sce.gov.sa/Arabic/Pages/default.aspx. قائمة «الصفحات» في /Arabic/MediaCenter/News تحتوي 1076 صفحة/خبرًا (ArticleStartDate أحدثها 2026-11-16T21:00:00Z)، و48 منها يطابق كلمات التعميم/الضوابط/اللائحة/الإعلان/النظام عبر $filter=substringof. REST /_api/web/lists مخفي/عام يعمل دون مصادقة؛ Accept الافتراضي يعيد Atom XML لذا يجب إرسال Accept: application/json;odata=nometadata. صفحة الأنظمة تعيد 200 مع 23 رابط PDF فريدًا (مثال PDF أعاد 200 application/pdf بحجم 3,582,579 بايت؛ robots.txt يشير إلى sitemap.xml بـ90 عنوان صفحة فقط بلا أخبار/PDF؛ /_layouts/15/RssFeed.aspx يعيد 302 ولا خلاصات). قائمة مستندات /Arabic (المستندات) فيها 255 ملفًا عامًا متنوعًا وليست قسم تعاميم."
+  },
+  "limits": "استخدم www.sce.gov.sa مباشرة لأن saudieng.sa يحوّل 302؛ TLS سليم ومتحقق دون -k ولا حاجة لترويسات غير User-Agent وترويسة Accept لواجهة JSON فقط. REST SharePoint لا يعيد روابط PDF للتعاميم (التعاميم صفحات .aspx) ويعيد العربية كتسلسلات \\uXXXX فافك ترميز JSON. صفحات الأرشيف تتجاوز 100 عبر odata.nextLink؛ $top=100 يعيد 48 عنصرًا للفلتر المطبق. صفحة الأنظمة لا تعرض روابط PDF في href بل في window.open(onClick) و23 ملفًا فقط بلا تواريخ نشر، وتحتاج PDF لقراءة التاريخ. صفحة الأخبار HTML تعرض 21 بطاقة فقط وتترقيمها ديناميكيًا. robots.txt يضع Crawl-delay: 30 ويمنع /_layouts/ و/_vti_bin/ ويمنع GPTBot/ClaudeBot بالكامل ومسارات الدورات، لذا راقب المعدل ويفضل طلب واحد مع تخزين مؤقت. لا خلاصة RSS/Atom ولا sitemap للأخبار/التعاميم."
+}
