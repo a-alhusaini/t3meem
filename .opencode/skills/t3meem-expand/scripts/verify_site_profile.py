@@ -49,7 +49,9 @@ def _load_auths(repo: Path) -> dict[str, dict[str, Any]]:
 
 def _sources(au: dict[str, Any], prof: dict[str, Any]) -> list[dict[str, Any]]:
     """Fetch sources from profile, or the authority listing for blocked profiles."""
-    if prof.get('strategy') == 'blocked':
+    if prof.get('strategy') == 'blocked' or prof.get('automated_disabled') or prof.get('compliance_blocked'):
+        if prof.get('automated_disabled') or prof.get('compliance_blocked'):
+            return []
         listing = (au.get('listing') or '').strip()
         return [dict(url=listing, kind='listing', headers=[]) ] if listing else []
     return iw._profile_sources(dict(au, listing=prof.get('listing') or au.get('listing')), prof)
@@ -187,7 +189,9 @@ def live_proof(repo: Path, aid: str, au: dict[str, Any], prof: dict[str, Any],
     finally:
         cm.CACHE_DIR = old_cache
         tmp.cleanup()
-    if prof.get('strategy') == 'blocked':
+    if not sources and (prof.get('automated_disabled') or prof.get('compliance_blocked')):
+        proven = True
+    elif prof.get('strategy') == 'blocked':
         proven = bool(results) and all(not r['ok'] for r in results)
     else:
         proven = bool(ok_any and signal_any)

@@ -10,7 +10,7 @@ import argparse, hashlib, json, os, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import UA, archived_by_paths, fetch, find_archived
+from common import UA, archived_by_paths, check_url_compliance, fetch, find_archived
 
 REPO = Path(__file__).resolve().parents[4]
 
@@ -20,28 +20,17 @@ def add_item(repo, iid, title, date, entity, url, source, note, kind='تعميم
     man = json.load(open(man_path, encoding='utf-8'))
     if any(i['id'] == iid for i in man):
         return False
-    fn = url.rsplit('/', 1)[-1]
-    ext = (fn.rsplit('.', 1)[-1] if '.' in fn else 'pdf').lower()
-    if ext not in ('pdf', 'png', 'webp', 'jpg', 'jpeg'):
-        ext = 'pdf'
-    sub = 'img' if ext in ('png', 'webp', 'jpg', 'jpeg') else 'pdf'
-    dest = repo / 'assets' / sub / f'{iid}.{ext}'
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    subprocess.run(['curl', '-sS', '-L', '--max-time', '90', '-A', UA, url, '-o', str(dest)], capture_output=True)
-    if not dest.exists() or dest.stat().st_size < 500:
-        if dest.exists():
-            dest.unlink()
-        print(f'[WARN] download failed for {iid}: {url}')
+    ok, why = check_url_compliance(url)
+    if not ok:
+        print(f'[SKIP] {iid}: {why} ({url})')
         return False
+    # Link-only: keep metadata + official source URL; never re-host PDFs/images.
     rec = dict(id=iid, kind=kind, entity=entity, issuer=None, num=None, title=title, hijri=None, greg=date,
-               pdf=(f'/assets/{sub}/{iid}.{ext}' if sub == 'pdf' else None),
-               html=None, source=source, note=note + f' (الملف الأصلي: {fn})')
-    if sub == 'img':
-        rec['img'] = f'/assets/{sub}/{iid}.{ext}'
+               pdf=None, html=None, img=None, source=source, link_only=True,
+               note=note + f' (رابط الملف الأصلي: {url})')
     man.append(rec)
     json.dump(man, open(man_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return True
-
 
 def gap_archived(arch, title, url):
     # Path/filename match only; callers separately check title/number via find_archived.

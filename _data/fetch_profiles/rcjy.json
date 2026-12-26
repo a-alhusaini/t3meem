@@ -1,37 +1,36 @@
 {
-  "id": "rcjy",
-  "authority": "الهيئة الملكية للجبيل وينبع (RCJY)",
-  "strategy": "html-section",
-  "summary": "الموقع الرسمي مبنى على Liferay ويصيّر صفحات الأقسام والمحتوى على الخادم كـ HTML كامل عبر GET دون JavaScript أو ترويسات خاصة. أفضل طريقة رسمية للحصد هي قسم «الأنظمة واللوائح» /ar/rules-and-regulations للوثائق التنظيمية (لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 كملف PDF عبر Liferay Documents) وقسم «البيانات الصحفية» /ar/news للأخبار والإعلانات الرسمية (7 بطاقات مؤرخة مع روابط /ar/w/news/). لا توجد خلاصة RSS/Atom ولا JSON API عام (headless/jsonws يعيدان 403)، وخريطة الموقع تسرد الصفحات الثابتة فقط ولا تسرد أخبار Asset Publisher أو ملفات PDF.",
-  "listing": "https://www.rcjy.gov.sa/ar/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://www.rcjy.gov.sa/ar/rules-and-regulations",
-      "kind": "section",
-      "headers": [],
-      "note": "قسم الأنظمة واللوائح الرسمي (HTTP 200، ~221KB): يعرض بطاقات اللوائح مع عنوان h2 ووسم «لوائح» ورابط PDF مباشر تحت /documents/5272171/5276821/...pdf/<uuid> (لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي). الصفحة الحالية تعرض لائحة واحدة."
-    },
-    {
-      "url": "https://www.rcjy.gov.sa/ar/news",
-      "kind": "section",
-      "headers": [],
-      "note": "قسم البيانات الصحفية/الأخبار الرسمي (HTTP 200، ~238KB): يعرض 7 بطاقات .journal-content-article مع data-analytics-asset-title، تاريخ نصي مثل Feb 12, 2026، وسم «أخبار»، ورابط تفصيل /ar/w/news/<slug>."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.rcjy.gov.sa/documents/5272171/5276821/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%202024%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20(1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da",
-      "https://www.rcjy.gov.sa/ar/w/news/the-rcjy-participates-in-the-world-defence-exhibition-2026",
-      "https://www.rcjy.gov.sa/ar/w/news/his-excellency-the-president-of-the-rcjy-extends-his-gratitude-to-the-leadership-on-the-occasion-of-the-extension-of-his-service-for-four-years",
-      "https://www.rcjy.gov.sa/ar/w/news/industrial-deals-multi-sector-milestones-shape-rcjy-q1-performance",
-      "https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries",
-      "https://www.rcjy.gov.sa/ar/w/news/royal-commission-wins-awards-at-the-nidlp-awards-2025",
-      "https://www.rcjy.gov.sa/ar/w/news/minister-of-industry-and-mineral-resources-sponsors-investment-agreements-in-rc-cities",
-      "https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city"
-    ],
-    "feeds": [],
-    "notes": "فحص حي 2026-12-26: الصفحة الرئيسية /ar/ تعيد HTML كاملًا مع روابط قائمة مؤكدة إلى /ar/rules-and-regulations و/ar/news و/ar/knowledge-centre و/ar/media-center وغيرها. /ar/rules-and-regulations يعيد HTTP 200 (~221,447 بايت) ويضم بطاقة h2 «لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي» مع وسم «لوائح» ورابط /documents/5272171/5276821/...pdf/<uuid>. /ar/news يعيد HTTP 200 (~238,592 بايت) و7 بطاقات صحفية بأحدث تاريخ Sep 9, 2026 (وبطاقات 2025-12-16 إلى 2025-12-21) مع تسمية «أخبار» وروابط تفصيل /ar/w/news/. النسخة الإنجليزية /en/rules-and-regulations و/en/news تعمل أيضًا (200). robots.txt يسمح بالزحف ويعلن Sitemap: http://www.rcjy.gov.sa/sitemap.xml؛ لكن sitemap.xml هو sitemapindex لـ62 خريطة فرعية تسرد الصفحات الثابتة فقط (88 رابطًا، تشمل /rules-and-regulations و/news لكنها لا تسرد تفاصيل الأخبار أو ملفات /documents). لا RSS/Atom: /rss.xml و/news/rss و/atom.xml تعيد 404؛ /o/headless-delivery/v1.0/... و/api/jsonws يعيدان 403. TLS متحقق (ssl_verify_result=0) مع HSTS ولا يحتاج ترويسات خاصة."
+ "id": "rcjy",
+ "authority": "الهيئة الملكية للجبيل وينبع (RCJY)",
+ "strategy": "html-section",
+ "summary": "الموقع الرسمي مبنى على Liferay ويصيّر صفحات الأقسام والمحتوى على الخادم كـ HTML كامل عبر GET دون JavaScript أو ترويسات خاصة. أفضل طريقة رسمية للحصد هي قسم «الأنظمة واللوائح» /ar/rules-and-regulations للوثائق التنظيمية (لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 كملف PDF عبر Liferay Documents) وقسم «البيانات الصحفية» /ar/news للأخبار والإعلانات الرسمية (7 بطاقات مؤرخة مع روابط /ar/w/news/). لا توجد خلاصة RSS/Atom ولا JSON API عام (headless/jsonws يعيدان 403)، وخريطة الموقع تسرد الصفحات الثابتة فقط ولا تسرد أخبار Asset Publisher أو ملفات PDF.",
+ "listing": "https://www.rcjy.gov.sa/ar/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.rcjy.gov.sa/ar/rules-and-regulations",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم الأنظمة واللوائح الرسمي (HTTP 200، ~221KB): يعرض بطاقات اللوائح مع عنوان h2 ووسم «لوائح» ورابط PDF مباشر تحت /documents/5272171/5276821/...pdf/<uuid> (لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي). الصفحة الحالية تعرض لائحة واحدة."
   },
-  "limits": "لا يوجد قسم تعاميم منفصل ولا مسار /ar/circulars أو /ar/announcements (404/مهلة)، ولا خلاصة RSS/Atom ولا JSON API عام. قسم الأنظمة واللوائح يعرض حاليًا لائحة واحدة فقط، والأخبار قسم صحفي عام (7 بطاقات بدون ترقيم) لا كلها تعاميم؛ لذا يجب تصفية البطاقات بالكلمات التنظيمية/التعميمية قبل الإضافة. بعض المسارات الثابتة بطيئة أو تنتهي بمهلة (مثل /ar/site-map و/ar/consultations و/ar/versions) بينما القسمان الموصوفان يعيدان 200 بانتظام؛ يُنصح بمهلة 30-40 ثانية وإعادة محاولة واحدة. روابط المستندات نسبية على /documents/... وتتضمن اسم الملف العربي متبوعًا بـ .pdf/<uuid> لذا لا تعتمد على نهاية .pdf فقط عند الاستخراج، وادمجها مع https://www.rcjy.gov.sa. صفحة اللوائح تعرض زرّي «تحميل» و«معاينة» لنفس الملف؛ أزل التكرار بالـ uuid. لا حاجة لترويسات متصفح خاصة ولا لـ TLS غير متحقق (يبقى insecure_fallback متاحًا في common.fetch_page كاحتياط)."
+  {
+   "url": "https://www.rcjy.gov.sa/ar/news",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم البيانات الصحفية/الأخبار الرسمي (HTTP 200، ~238KB): يعرض 7 بطاقات .journal-content-article مع data-analytics-asset-title، تاريخ نصي مثل Feb 12, 2026، وسم «أخبار»، ورابط تفصيل /ar/w/news/<slug>."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.rcjy.gov.sa/ar/w/news/the-rcjy-participates-in-the-world-defence-exhibition-2026",
+   "https://www.rcjy.gov.sa/ar/w/news/his-excellency-the-president-of-the-rcjy-extends-his-gratitude-to-the-leadership-on-the-occasion-of-the-extension-of-his-service-for-four-years",
+   "https://www.rcjy.gov.sa/ar/w/news/industrial-deals-multi-sector-milestones-shape-rcjy-q1-performance",
+   "https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries",
+   "https://www.rcjy.gov.sa/ar/w/news/royal-commission-wins-awards-at-the-nidlp-awards-2025",
+   "https://www.rcjy.gov.sa/ar/w/news/minister-of-industry-and-mineral-resources-sponsors-investment-agreements-in-rc-cities",
+   "https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city"
+  ],
+  "feeds": [],
+  "notes": "فحص حي 2026-12-26: الصفحة الرئيسية /ar/ تعيد HTML كاملًا مع روابط قائمة مؤكدة إلى /ar/rules-and-regulations و/ar/news و/ar/knowledge-centre و/ar/media-center وغيرها. /ar/rules-and-regulations يعيد HTTP 200 (~221,447 بايت) ويضم بطاقة h2 «لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي» مع وسم «لوائح» ورابط /documents/5272171/5276821/...pdf/<uuid>. /ar/news يعيد HTTP 200 (~238,592 بايت) و7 بطاقات صحفية بأحدث تاريخ Sep 9, 2026 (وبطاقات 2025-12-16 إلى 2025-12-21) مع تسمية «أخبار» وروابط تفصيل /ar/w/news/. النسخة الإنجليزية /en/rules-and-regulations و/en/news تعمل أيضًا (200). robots.txt يسمح بالزحف ويعلن Sitemap: http://www.rcjy.gov.sa/sitemap.xml؛ لكن sitemap.xml هو sitemapindex لـ62 خريطة فرعية تسرد الصفحات الثابتة فقط (88 رابطًا، تشمل /rules-and-regulations و/news لكنها لا تسرد تفاصيل الأخبار أو ملفات /documents). لا RSS/Atom: /rss.xml و/news/rss و/atom.xml تعيد 404؛ /o/headless-delivery/v1.0/... و/api/jsonws يعيدان 403. TLS متحقق (ssl_verify_result=0) مع HSTS ولا يحتاج ترويسات خاصة."
+ },
+ "limits": "لا يوجد قسم تعاميم منفصل ولا مسار /ar/circulars أو /ar/announcements (404/مهلة)، ولا خلاصة RSS/Atom ولا JSON API عام. قسم الأنظمة واللوائح يعرض حاليًا لائحة واحدة فقط، والأخبار قسم صحفي عام (7 بطاقات بدون ترقيم) لا كلها تعاميم؛ لذا يجب تصفية البطاقات بالكلمات التنظيمية/التعميمية قبل الإضافة. بعض المسارات الثابتة بطيئة أو تنتهي بمهلة (مثل /ar/site-map و/ar/consultations و/ar/versions) بينما القسمان الموصوفان يعيدان 200 بانتظام؛ يُنصح بمهلة 30-40 ثانية وإعادة محاولة واحدة. روابط المستندات نسبية على /documents/... وتتضمن اسم الملف العربي متبوعًا بـ .pdf/<uuid> لذا لا تعتمد على نهاية .pdf فقط عند الاستخراج، وادمجها مع https://www.rcjy.gov.sa. صفحة اللوائح تعرض زرّي «تحميل» و«معاينة» لنفس الملف؛ أزل التكرار بالـ uuid. لا حاجة لترويسات متصفح خاصة ولا لـ TLS غير متحقق (يبقى insecure_fallback متاحًا في common.fetch_page كاحتياط)."
 }

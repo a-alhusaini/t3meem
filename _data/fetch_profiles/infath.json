@@ -1,53 +1,45 @@
 {
-  "id": "infath",
-  "authority": "مركز الإسناد والتصفية (إنفاذ)",
-  "strategy": "html-section",
-  "summary": "الموقع الرسمي لإنفاذ مبني على ASP.NET MVC ويُعيد صفحات HTML ثابتة (HTTP 200) دون JavaScript أو ترويسات خاصة عدا User-Agent متصفح. أفضل طريقة هي حصد قسم مركز الأخبار/الإعلانات الرسمي /ar/media-center/news/ (بطاقات فرعية /ar/media-center/news/<id>/ مع ترقيم ?pageNo=N لـ 8 صفحات) إضافةً إلى قسم الأنظمة واللوائح /ar/about/rules-and-regulations/ (الوثائق التنظيمية لمركز الإسناد والتصفية، 3 صفحات عبر ?pageNo=N). يوجد sitemap.xml صالح (353 رابطًا) كمساعد لاكتشاف الروابط، ولا توجد خلاصة RSS/Atom أو JSON API.",
-  "listing": "https://infath.gov.sa/ar/",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://infath.gov.sa/ar/media-center/news/",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم الأخبار والإعلانات الرسمية (مركز الأخبار): يعرض 6 بطاقات لكل صفحة بروابط /ar/media-center/news/<id>/ (أمثلة: 11072، 11071، 221133، 6754، 1014، 5423) وترقيم ?searchAbout=&sort=&pageNo=0..7. يُستخرج منه الإعلانات والتعاميم المنشورة رسميًا."
-    },
-    {
-      "url": "https://infath.gov.sa/ar/about/rules-and-regulations/",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم الأنظمة واللوائح الرسمي: يعرض وثيقة «تنظيم مركز الاسناد والتصفية» برابط فرعي مشفّر (/ar/about/rules-and-regulations/<slug>/) مع ترقيم ?pageNo=0..2. الرابط المكتشف: https://infath.gov.sa/ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/"
-    },
-    {
-      "url": "https://infath.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "sitemap.xml رسمي (مُشار إليه من robots.txt، بترميز utf-16 و353 رابطًا) يسرد صفحات الموقع ومنها الأخبار والوثائق التنظيمية؛ يُستخدم كمساعد لاكتشاف روابط جديدة وليس كمصدر أساسي."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://infath.gov.sa/ar/media-center/news/11072/",
-      "https://infath.gov.sa/ar/media-center/news/11071/",
-      "https://infath.gov.sa/ar/media-center/news/221133/",
-      "https://infath.gov.sa/ar/media-center/news/6754/",
-      "https://infath.gov.sa/ar/media-center/news/1014/",
-      "https://infath.gov.sa/ar/media-center/news/5423/",
-      "https://infath.gov.sa/ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/",
-      "https://infath.gov.sa/media/4yoiuika/وثيقة-ضوابط-الإسناد-لوكلاء-البيع-العقاري.pdf",
-      "https://infath.gov.sa/media/l42cugbb/قواعد-أعمال-المركز.pdf",
-      "https://infath.gov.sa/media/tsupziam/دليل-أعمال-وكيل-البيع-العقاري_تحديث-الإصدار-الثالث_30122025-1.pdf"
-    ],
-    "feeds": [],
-    "notes": "فُحص الموقع الحي: الصفحة الرئيسية /ar/ أعادت 200 (~242KB) وقائمة الأخبار /ar/media-center/news/ أعادت 200 (~209KB) وفيها 6 روابط أخبار وترقيم حتى pageNo=7 (8 صفحات). صفحة الأنظمة واللوائح أعادت 200 (~211KB) وفيها رابط وثيقة «تنظيم مركز الاسناد والتصفية» (الرابط في HTML مُرمّز بـ HTML entities ويجب فكّه ثم percent-encode عند الطلب). robots.txt يسمح بـ /* ويشير إلى https://infath.gov.sa/sitemap.xml (200، 353 <loc>). لا توجد خلاصة RSS/Atom (/ar/rss أعاد 404). لا توجد واجهة JSON/API عامة للتعاميم في HTML؛ الموقع ASP.NET MVC بصفحات خادمية مع IIS (x-node-name: IIS-Node-1). صفحة الأنظمة واللوائح تتضمن 8 ملفات PDF تنظيمية فريدة (16 رابط href بسبب التكرار) تحت /media/<token>/<اسم>.pdf منها «وثيقة-ضوابط-الإسناد-لوكلاء-البيع-العقاري.pdf» و«قواعد-أعمال-المركز.pdf» و«دليل-أعمال-وكيل-البيع-العقاري_تحديث-الإصدار-الثالث_30122025-1.pdf»."
+ "id": "infath",
+ "authority": "مركز الإسناد والتصفية (إنفاذ)",
+ "strategy": "html-section",
+ "summary": "الموقع الرسمي لإنفاذ مبني على ASP.NET MVC ويُعيد صفحات HTML ثابتة (HTTP 200) دون JavaScript أو ترويسات خاصة عدا User-Agent متصفح. أفضل طريقة هي حصد قسم مركز الأخبار/الإعلانات الرسمي /ar/media-center/news/ (بطاقات فرعية /ar/media-center/news/<id>/ مع ترقيم ?pageNo=N لـ 8 صفحات) إضافةً إلى قسم الأنظمة واللوائح /ar/about/rules-and-regulations/ (الوثائق التنظيمية لمركز الإسناد والتصفية، 3 صفحات عبر ?pageNo=N). يوجد sitemap.xml صالح (353 رابطًا) كمساعد لاكتشاف الروابط، ولا توجد خلاصة RSS/Atom أو JSON API.",
+ "listing": "https://infath.gov.sa/ar/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://infath.gov.sa/ar/media-center/news/",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم الأخبار والإعلانات الرسمية (مركز الأخبار): يعرض 6 بطاقات لكل صفحة بروابط /ar/media-center/news/<id>/ (أمثلة: 11072، 11071، 221133، 6754، 1014، 5423) وترقيم ?searchAbout=&sort=&pageNo=0..7. يُستخرج منه الإعلانات والتعاميم المنشورة رسميًا."
   },
-  "limits": "الموقع خدمي/إخباري بطبيعته ولا يحتوي قسمًا مخصصًا بعنوان «تعاميم»؛ التعاميم والإعلانات الرسمية تُنشر ضمن قسم الأخبار /ar/media-center/news/ والوثائق التنظيمية ضمن /ar/about/rules-and-regulations/، لذا يلزم فلترة العنوان/النص. الترقيم يعمل بمعامل ?pageNo=N (يبدأ من 0) ولا توجد واجهة API أو خلاصة RSS/Atom. الروابط العربية في مسار وثيقة اللوائح مُرمّزة HTML entities في الصفحة الأم وبصيغة percent-encoded عند الطلب. sitemap.xml بترميز utf-16 وبعض روابطه http وليست https مع مسارات عربية غير مُرمّزة. TLS يعمل دون -k ويُكتفى بترويسة User-Agent متصفح."
+  {
+   "url": "https://infath.gov.sa/ar/about/rules-and-regulations/",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم الأنظمة واللوائح الرسمي: يعرض وثيقة «تنظيم مركز الاسناد والتصفية» برابط فرعي مشفّر (/ar/about/rules-and-regulations/<slug>/) مع ترقيم ?pageNo=0..2. الرابط المكتشف: https://infath.gov.sa/ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/"
+  },
+  {
+   "url": "https://infath.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "sitemap.xml رسمي (مُشار إليه من robots.txt، بترميز utf-16 و353 رابطًا) يسرد صفحات الموقع ومنها الأخبار والوثائق التنظيمية؛ يُستخدم كمساعد لاكتشاف روابط جديدة وليس كمصدر أساسي."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://infath.gov.sa/ar/media-center/news/11072/",
+   "https://infath.gov.sa/ar/media-center/news/11071/",
+   "https://infath.gov.sa/ar/media-center/news/221133/",
+   "https://infath.gov.sa/ar/media-center/news/6754/",
+   "https://infath.gov.sa/ar/media-center/news/1014/",
+   "https://infath.gov.sa/ar/media-center/news/5423/",
+   "https://infath.gov.sa/ar/about/rules-and-regulations/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A7%D8%B3%D9%86%D8%A7%D8%AF-%D9%88%D8%A7%D9%84%D8%AA%D8%B5%D9%81%D9%8A%D8%A9/",
+   "https://infath.gov.sa/media/4yoiuika/وثيقة-ضوابط-الإسناد-لوكلاء-البيع-العقاري.pdf",
+   "https://infath.gov.sa/media/l42cugbb/قواعد-أعمال-المركز.pdf",
+   "https://infath.gov.sa/media/tsupziam/دليل-أعمال-وكيل-البيع-العقاري_تحديث-الإصدار-الثالث_30122025-1.pdf"
+  ],
+  "feeds": [],
+  "notes": "فُحص الموقع الحي: الصفحة الرئيسية /ar/ أعادت 200 (~242KB) وقائمة الأخبار /ar/media-center/news/ أعادت 200 (~209KB) وفيها 6 روابط أخبار وترقيم حتى pageNo=7 (8 صفحات). صفحة الأنظمة واللوائح أعادت 200 (~211KB) وفيها رابط وثيقة «تنظيم مركز الاسناد والتصفية» (الرابط في HTML مُرمّز بـ HTML entities ويجب فكّه ثم percent-encode عند الطلب). robots.txt يسمح بـ /* ويشير إلى https://infath.gov.sa/sitemap.xml (200، 353 <loc>). لا توجد خلاصة RSS/Atom (/ar/rss أعاد 404). لا توجد واجهة JSON/API عامة للتعاميم في HTML؛ الموقع ASP.NET MVC بصفحات خادمية مع IIS (x-node-name: IIS-Node-1). صفحة الأنظمة واللوائح تتضمن 8 ملفات PDF تنظيمية فريدة (16 رابط href بسبب التكرار) تحت /media/<token>/<اسم>.pdf منها «وثيقة-ضوابط-الإسناد-لوكلاء-البيع-العقاري.pdf» و«قواعد-أعمال-المركز.pdf» و«دليل-أعمال-وكيل-البيع-العقاري_تحديث-الإصدار-الثالث_30122025-1.pdf»."
+ },
+ "limits": "الموقع خدمي/إخباري بطبيعته ولا يحتوي قسمًا مخصصًا بعنوان «تعاميم»؛ التعاميم والإعلانات الرسمية تُنشر ضمن قسم الأخبار /ar/media-center/news/ والوثائق التنظيمية ضمن /ar/about/rules-and-regulations/، لذا يلزم فلترة العنوان/النص. الترقيم يعمل بمعامل ?pageNo=N (يبدأ من 0) ولا توجد واجهة API أو خلاصة RSS/Atom. الروابط العربية في مسار وثيقة اللوائح مُرمّزة HTML entities في الصفحة الأم وبصيغة percent-encoded عند الطلب. sitemap.xml بترميز utf-16 وبعض روابطه http وليست https مع مسارات عربية غير مُرمّزة. TLS يعمل دون -k ويُكتفى بترويسة User-Agent متصفح."
 }

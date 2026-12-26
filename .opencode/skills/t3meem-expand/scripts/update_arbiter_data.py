@@ -36,7 +36,7 @@ def main():
         if not (win['since'] <= r['greg'] <= win['until']):
             continue
         slug = r['slug']; o = orig.get(slug, {})
-        html = o.get('html') or f'/assets/html/{slug}.html'
+        html = o.get('html')
         note = existing.get(slug, {}).get('note')
         if not note and 'moj-monthly-report' in slug:
             note = 'ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).'
@@ -46,7 +46,7 @@ def main():
             pdf=o.get('local') if o.get('local') and (repo / o['local'].lstrip('/')).exists() else None,
             html=html if (repo / html.lstrip('/')).exists() else None,
             source=o.get('source') or f'https://law.arbiter.sa/circular/{slug}',
-            note=note,
+            note=note, link_only=True,
         )
         if slug not in existing:
             added += 1

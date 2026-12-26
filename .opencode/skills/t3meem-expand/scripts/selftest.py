@@ -346,7 +346,8 @@ class WatchIndexesTest(unittest.TestCase):
                     return pages[aid]
             return ''
 
-        with tempfile.TemporaryDirectory() as td, mock.patch.object(wi, 'fetch', side_effect=fake_fetch):
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(wi, 'fetch', side_effect=fake_fetch), \
+                mock.patch.object(wi, 'compliance_block_reason', return_value=''):
             root = Path(td)
             (root / '_data').mkdir()
             news, notes = wi.run(root)
@@ -1254,8 +1255,9 @@ class SiteFetchProfileTest(unittest.TestCase):
         src = iw._profile_sources(au, prof)
         self.assertEqual(src[0]['url'], 'https://x.example/api/circulars')
         self.assertEqual(src[0]['headers'], ['Accept: application/json', 'X-Test: 1'])
-        # blocked profile falls back to the registry listing for normal failure handling
-        self.assertEqual(iw._profile_sources(au, dict(strategy='blocked'))[0]['url'], au['listing'])
+        # blocked/automated-disabled profiles are never fetched (no fallback to listing)
+        self.assertEqual(iw._profile_sources(au, dict(strategy='blocked')), [])
+        self.assertEqual(iw._profile_sources(au, dict(strategy='blocked', automated_disabled=True)), [])
         js = json.dumps({'items': [{'title': 'تعميم بشأن ضوابط', 'url': '/c/1.pdf'}]}, ensure_ascii=False)
         parsed = iw.extract_any_page(js, 'https://x.example/api/circulars', kind='api')
         self.assertEqual(parsed['links'][0]['href'], 'https://x.example/c/1.pdf')

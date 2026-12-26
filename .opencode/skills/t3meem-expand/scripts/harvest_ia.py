@@ -19,13 +19,16 @@ from datetime import date
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import find_archived
 
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
+from common import UA, check_url_compliance
 URL = 'https://www.ia.gov.sa/ar/Regulations'
 PREFIX = 'ctl00$ctl36$g_5f4221a9_c9f2_4a67_b580_7f432999ee85$ctl00$'
 EVT = PREFIX + 'paginationContainer'
 
 
 def curl(args, timeout=45):
+    ok, why = check_url_compliance(URL)
+    if not ok:
+        return ''
     return subprocess.run(['curl', '-sS', '-L', '--max-time', str(timeout), '-A', UA] + args,
                           capture_output=True, text=True).stdout or ''
 

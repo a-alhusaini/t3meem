@@ -1,42 +1,38 @@
 {
-  "id": "chi",
-  "authority": "مجلس الضمان الصحي",
-  "strategy": "json-api",
-  "summary": "صفحة القرارات والتعاميم هي قائمة SharePoint تعرض الملفات عبر JavaScript، بينما واجهة REST الرسمية لنفس المجلد تعيد جميع ملفات PDF (56 ملفًا) مع عناوينها وتواريخ تعديلها بصيغة JSON، لذا فهي الطريقة الأفضل للحصد.",
-  "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
-  "headers": [
-    "Accept: application/json;odata=verbose",
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
-      "kind": "api",
-      "headers": [
-        "Accept: application/json;odata=verbose",
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "واجهة SharePoint REST الرسمية لمجلد DecisionsCirculars؛ تعيد d.results مع Title وModified وName وServerRelativeUrl لكل ملف PDF."
-    },
-    {
-      "url": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "الصفحة الرسمية للقرارات والتعاميم (HTML)؛ تحتوي على رابط واجهة REST ضمن سكربت الصفحة."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc53.pdf",
-      "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc5.pdf",
-      "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc40.pdf",
-      "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc17.pdf",
-      "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc9.pdf"
-    ],
-    "feeds": [],
-    "notes": "واجهة REST أعادت 56 ملفًا في مجلد /Rules/DecisionsCirculars (مثل doc53.pdf بعنوان متطلبات اعتماد وتجديد اعتماد مقدمي خدمات الرعاية الصحية، وdoc5.pdf تعميم الحاقي لعزل الحالات المرضية المعدية، وdoc40.pdf تعميم نسبة التحمل). لا توجد خلاصة RSS/Atom أو sitemap للملفات؛ رابط spdisco.aspx هو رابط SharePoint discovery وليس خلاصة محتوى."
+ "id": "chi",
+ "authority": "مجلس الضمان الصحي",
+ "strategy": "json-api",
+ "summary": "صفحة القرارات والتعاميم هي قائمة SharePoint تعرض الملفات عبر JavaScript، بينما واجهة REST الرسمية لنفس المجلد تعيد جميع ملفات PDF (56 ملفًا) مع عناوينها وتواريخ تعديلها بصيغة JSON، لذا فهي الطريقة الأفضل للحصد.",
+ "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+ "headers": [
+  "Accept: application/json;odata=verbose"
+ ],
+ "fetch_urls": [
+  {
+   "url": "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+   "kind": "api",
+   "headers": [
+    "Accept: application/json;odata=verbose"
+   ],
+   "note": "واجهة SharePoint REST الرسمية لمجلد DecisionsCirculars؛ تعيد d.results مع Title وModified وName وServerRelativeUrl لكل ملف PDF."
   },
-  "limits": "شهادة TLS للموقع لا تُتحقق عبر حزمة CA المحلية (curl exit 60)، لذا يلزم الرجوع إلى اتصال غير متحقق منه للقراءة العامة (common.fetch_page يفعل ذلك تلقائيًا عبر insecure_fallback). الصفحة HTML لا تسرد الروابط في المصدر بل تجلبها JS من REST API. عناوين وتواريخ الملفات تأتي من ListItemAllFields، وبعض الامتدادات بأحرف كبيرة (مثل doc47.PDF)."
+  {
+   "url": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+   "kind": "listing",
+   "headers": [],
+   "note": "الصفحة الرسمية للقرارات والتعاميم (HTML)؛ تحتوي على رابط واجهة REST ضمن سكربت الصفحة."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc53.pdf",
+   "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc5.pdf",
+   "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc40.pdf",
+   "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc17.pdf",
+   "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc9.pdf"
+  ],
+  "feeds": [],
+  "notes": "واجهة REST أعادت 56 ملفًا في مجلد /Rules/DecisionsCirculars (مثل doc53.pdf بعنوان متطلبات اعتماد وتجديد اعتماد مقدمي خدمات الرعاية الصحية، وdoc5.pdf تعميم الحاقي لعزل الحالات المرضية المعدية، وdoc40.pdf تعميم نسبة التحمل). لا توجد خلاصة RSS/Atom أو sitemap للملفات؛ رابط spdisco.aspx هو رابط SharePoint discovery وليس خلاصة محتوى."
+ },
+ "limits": "شهادة TLS للموقع لا تُتحقق عبر حزمة CA المحلية (curl exit 60)، لذا يلزم الرجوع إلى اتصال غير متحقق منه للقراءة العامة (common.fetch_page يفعل ذلك تلقائيًا عبر insecure_fallback). الصفحة HTML لا تسرد الروابط في المصدر بل تجلبها JS من REST API. عناوين وتواريخ الملفات تأتي من ListItemAllFields، وبعض الامتدادات بأحرف كبيرة (مثل doc47.PDF)."
 }

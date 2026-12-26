@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import fetch_page, is_blocked_page, load_json, save_json, strip_tags
+from common import compliance_block_reason, fetch_page, is_blocked_page, load_json, save_json, strip_tags
 
 KW = re.compile(r'(تعميم|تعاميم|التعاميم|تعميمية|circular|Circular|directions|instructions)')
 REPO_DEFAULT = str(Path(__file__).resolve().parents[4])
@@ -43,6 +43,9 @@ def probe(au):
                kw_hits=0, pdf_links=0, candidates=[], feeds=[], hints=[])
     if not url:
         out['error'] = 'no_listing_url'
+        return out
+    if au.get('automated') is False or au.get('method') == 'aggregator' or compliance_block_reason(url):
+        out['error'] = 'compliance_blocked'
         return out
     page = fetch_page(url, ttl=3600, timeout=25, allow_stale=False)
     out['http_status'] = int(page.get('http_status') or 0)

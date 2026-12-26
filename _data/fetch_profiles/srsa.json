@@ -1,73 +1,59 @@
 {
-  "id": "srsa",
-  "authority": "الهيئة السعودية للبحر الأحمر (SRSA)",
-  "strategy": "html-section",
-  "summary": "الموقع الرسمي (Drupal 10 على www.redsea.gov.sa) ينشر الأنظمة واللوائح والضوابط والمتطلبات والأدلة والأكواد في صفحات HTML ثابتة تحتوي روابط PDF مباشرة على /sites/default/files/YYYY-MM/، مع أخبار وإعلانات الهيئة في المركز الإعلامي (/ar/المركز-الإعلامي) كروابط مقالات /ar/مقال/ و/ar/article/. الحصد الأمثل هو قراءة صفحات الأقسام الرسمية مباشرةً بترويسة User-Agent متصفح؛ لا توجد خلاصة RSS/Atom ولا JSON:API مفعّل (كلها 404) ولا حاجة لـ JavaScript أو TLS غير متحقق.",
-  "listing": "https://redsea.gov.sa/",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://www.redsea.gov.sa/ar/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة «اللوائح التنظيمية» الرسمية بالعربية (HTTP 200 ثابت ~43KB) وتعرض 7 لوائح بعناوينها ورابط PDF مباشر لكل منها. البديل الإنجليزي: https://www.redsea.gov.sa/en/regulations"
-    },
-    {
-      "url": "https://www.redsea.gov.sa/en/requirements-and-conditions",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة «المتطلبات والاشتراطات» وتضم ملف PDF رسمي (RequirementsAndConditions)؛ المدخل العربي المقابل /ar/المتطلبات-والاشتراطات."
-    },
-    {
-      "url": "https://www.redsea.gov.sa/en/guides",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة «الأدلة» وفيها دليل السلامة الشاطئية وتقويم مشاهدة الكائنات البحرية الضخمة كملفات PDF."
-    },
-    {
-      "url": "https://www.redsea.gov.sa/en/codes",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة «الأكواد» وتضم 4 أكواد PDF (تخطيط/تشغيل المراسي ومحطات الرحلات البحرية)."
-    },
-    {
-      "url": "https://www.redsea.gov.sa/en/controls-and-procedures",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة «الضوابط والإجراءات» الرسمية."
-    },
-    {
-      "url": "https://www.redsea.gov.sa/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "المركز الإعلامي بالعربية (HTTP 200 ~85KB) ويعرض إعلانات وأخبار الهيئة المنشورة كروابط مقالات /ar/مقال/<slug> و/ar/article/<slug>، ومنها إعلانات إصدار اللوائح والتراخيص والمتطلبات."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.pdf",
-      "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA%20%D8%A7%D9%84%D8%B2%D8%A7%D8%A6%D8%B1%D8%A9_0.pdf",
-      "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D8%B3%D9%81%D9%86%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%28%D8%A7%D9%84%D9%83%D8%B1%D9%88%D8%B2%29.pdf",
-      "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9.pdf",
-      "https://www.redsea.gov.sa/sites/default/files/2026-10/RequirementsAndConditions%20%281%29_0.pdf",
-      "https://www.redsea.gov.sa/ar/%D9%85%D9%82%D8%A7%D9%84/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A3%D9%88%D9%84-%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9-%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
-    ],
-    "feeds": [],
-    "notes": "فحص حي 2026-12-26: redsea.gov.sa يحوّل 301 إلى https://www.redsea.gov.sa/en ثم /ar. الموقع Drupal 10 وشهادة TLS صالحة بلا حاجة -k. صفحة اللوائح العربية تعيد 200 (~42.8KB) و7 روابط PDF تحت /sites/default/files/2026-02/ بعناوين مثل «اللائحة التنظيمية لليخوت السعودية» و«اللائحة التنظيمية لليخوت الزائرة» و«اللائحة التنظيمية للوكيل الملاحي السياحي» و«اللائحة التنظيمية لتأجير اليخوت الضخمة» و«اللائحة التنظيمية لتصنيف الوسائط البحرية المستخدمة في السياحة الساحلية» و«اللائحة التنظيمية لتصميم وتشغيل المراسي البحرية السياحية» و«اللائحة التنظيمية لسفن الرحلات السياحية (الكروز)». صفحة المتطلبات فيها PDF واحد (2026-10)، والأكواد فيها 4 ملفات PDF (2026-03)، والأدلة فيها ملفان (2026-10 و2026-11). المركز الإعلامي العربي يعيد 200 (~85.5KB) ويضم 11 مقالاً تحت /ar/مقال/ و10 تحت /ar/article/ منها إعلان «اصدار أول لائحة تنظيمية لليخوت السعودية» وإعلان متطلبات تأجير قوارب النزهة. sitemap.xml (Simple XML Sitemap) يعيد 200 بـ77 عنوانًا للصفحات والمقالات فقط ولا يسرد ملفات PDF. robots.txt لا يحظر صفحات المحتوى. /rss.xml و/ar/rss.xml و/en/rss.xml و/jsonapi كلها تعيد 404 HTML."
+ "id": "srsa",
+ "authority": "الهيئة السعودية للبحر الأحمر (SRSA)",
+ "strategy": "html-section",
+ "summary": "الموقع الرسمي (Drupal 10 على www.redsea.gov.sa) ينشر الأنظمة واللوائح والضوابط والمتطلبات والأدلة والأكواد في صفحات HTML ثابتة تحتوي روابط PDF مباشرة على /sites/default/files/YYYY-MM/، مع أخبار وإعلانات الهيئة في المركز الإعلامي (/ar/المركز-الإعلامي) كروابط مقالات /ar/مقال/ و/ar/article/. الحصد الأمثل هو قراءة صفحات الأقسام الرسمية مباشرةً بترويسة User-Agent متصفح؛ لا توجد خلاصة RSS/Atom ولا JSON:API مفعّل (كلها 404) ولا حاجة لـ JavaScript أو TLS غير متحقق.",
+ "listing": "https://redsea.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.redsea.gov.sa/ar/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «اللوائح التنظيمية» الرسمية بالعربية (HTTP 200 ثابت ~43KB) وتعرض 7 لوائح بعناوينها ورابط PDF مباشر لكل منها. البديل الإنجليزي: https://www.redsea.gov.sa/en/regulations"
   },
-  "limits": "لا توجد صفحة «تعاميم» منفصلة ولا خلاصة RSS/Atom ولا JSON:API؛ المحتوى التنظيمي موزّع على صفحات أقسام ثابتة (اللوائح، الضوابط والإجراءات، المتطلبات والاشتراطات، الأدلة، الأكواد) وكلها تعرض روابط PDF مباشرة دون JavaScript، أما الإعلانات والأخبار فتظهر في المركز الإعلامي كروابط مقالات. لا تواريخ نشر منظمة على بطاقات اللوائح (التاريخ يُستنتج من مسار الملف YYYY-MM أو من صفحة المقال)، وصفحة المركز الإعلامي قد تعرض أحدث المقالات فقط دون ترقيم واضح. أسماء ملفات PDF عربية/إنجليزية مع مسافات ورموز يجب ترميزها عند الطلب (urllib.parse.quote) وتُبنى الروابط النسبية على https://www.redsea.gov.sa. بعض روابط تذييل الصفحة تشير إلى نطاق redsea.gov.sa بدون www وهو نفس الموقع. لا حاجة لـ TLS غير متحقق ولا لترويسات خاصة عدا User-Agent متصفح."
+  {
+   "url": "https://www.redsea.gov.sa/en/requirements-and-conditions",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «المتطلبات والاشتراطات» وتضم ملف PDF رسمي (RequirementsAndConditions)؛ المدخل العربي المقابل /ar/المتطلبات-والاشتراطات."
+  },
+  {
+   "url": "https://www.redsea.gov.sa/en/guides",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الأدلة» وفيها دليل السلامة الشاطئية وتقويم مشاهدة الكائنات البحرية الضخمة كملفات PDF."
+  },
+  {
+   "url": "https://www.redsea.gov.sa/en/codes",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الأكواد» وتضم 4 أكواد PDF (تخطيط/تشغيل المراسي ومحطات الرحلات البحرية)."
+  },
+  {
+   "url": "https://www.redsea.gov.sa/en/controls-and-procedures",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الضوابط والإجراءات» الرسمية."
+  },
+  {
+   "url": "https://www.redsea.gov.sa/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A",
+   "kind": "section",
+   "headers": [],
+   "note": "المركز الإعلامي بالعربية (HTTP 200 ~85KB) ويعرض إعلانات وأخبار الهيئة المنشورة كروابط مقالات /ar/مقال/<slug> و/ar/article/<slug>، ومنها إعلانات إصدار اللوائح والتراخيص والمتطلبات."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA%20%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9.pdf",
+   "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA%20%D8%A7%D9%84%D8%B2%D8%A7%D8%A6%D8%B1%D8%A9_0.pdf",
+   "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D8%B3%D9%81%D9%86%20%D8%A7%D9%84%D8%B1%D8%AD%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9%20%28%D8%A7%D9%84%D9%83%D8%B1%D9%88%D8%B2%29.pdf",
+   "https://www.redsea.gov.sa/sites/default/files/2026-02/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9%20%D9%84%D8%AA%D8%B5%D9%85%D9%8A%D9%85%20%D9%88%D8%AA%D8%B4%D8%BA%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%B3%D9%8A%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9.pdf",
+   "https://www.redsea.gov.sa/sites/default/files/2026-10/RequirementsAndConditions%20%281%29_0.pdf",
+   "https://www.redsea.gov.sa/ar/%D9%85%D9%82%D8%A7%D9%84/%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A3%D9%88%D9%84-%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%AA%D9%86%D8%B8%D9%8A%D9%85%D9%8A%D8%A9-%D9%84%D9%84%D9%8A%D8%AE%D9%88%D8%AA-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+  ],
+  "feeds": [],
+  "notes": "فحص حي 2026-12-26: redsea.gov.sa يحوّل 301 إلى https://www.redsea.gov.sa/en ثم /ar. الموقع Drupal 10 وشهادة TLS صالحة بلا حاجة -k. صفحة اللوائح العربية تعيد 200 (~42.8KB) و7 روابط PDF تحت /sites/default/files/2026-02/ بعناوين مثل «اللائحة التنظيمية لليخوت السعودية» و«اللائحة التنظيمية لليخوت الزائرة» و«اللائحة التنظيمية للوكيل الملاحي السياحي» و«اللائحة التنظيمية لتأجير اليخوت الضخمة» و«اللائحة التنظيمية لتصنيف الوسائط البحرية المستخدمة في السياحة الساحلية» و«اللائحة التنظيمية لتصميم وتشغيل المراسي البحرية السياحية» و«اللائحة التنظيمية لسفن الرحلات السياحية (الكروز)». صفحة المتطلبات فيها PDF واحد (2026-10)، والأكواد فيها 4 ملفات PDF (2026-03)، والأدلة فيها ملفان (2026-10 و2026-11). المركز الإعلامي العربي يعيد 200 (~85.5KB) ويضم 11 مقالاً تحت /ar/مقال/ و10 تحت /ar/article/ منها إعلان «اصدار أول لائحة تنظيمية لليخوت السعودية» وإعلان متطلبات تأجير قوارب النزهة. sitemap.xml (Simple XML Sitemap) يعيد 200 بـ77 عنوانًا للصفحات والمقالات فقط ولا يسرد ملفات PDF. robots.txt لا يحظر صفحات المحتوى. /rss.xml و/ar/rss.xml و/en/rss.xml و/jsonapi كلها تعيد 404 HTML."
+ },
+ "limits": "لا توجد صفحة «تعاميم» منفصلة ولا خلاصة RSS/Atom ولا JSON:API؛ المحتوى التنظيمي موزّع على صفحات أقسام ثابتة (اللوائح، الضوابط والإجراءات، المتطلبات والاشتراطات، الأدلة، الأكواد) وكلها تعرض روابط PDF مباشرة دون JavaScript، أما الإعلانات والأخبار فتظهر في المركز الإعلامي كروابط مقالات. لا تواريخ نشر منظمة على بطاقات اللوائح (التاريخ يُستنتج من مسار الملف YYYY-MM أو من صفحة المقال)، وصفحة المركز الإعلامي قد تعرض أحدث المقالات فقط دون ترقيم واضح. أسماء ملفات PDF عربية/إنجليزية مع مسافات ورموز يجب ترميزها عند الطلب (urllib.parse.quote) وتُبنى الروابط النسبية على https://www.redsea.gov.sa. بعض روابط تذييل الصفحة تشير إلى نطاق redsea.gov.sa بدون www وهو نفس الموقع. لا حاجة لـ TLS غير متحقق ولا لترويسات خاصة عدا User-Agent متصفح."
 }

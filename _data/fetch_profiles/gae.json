@@ -1,47 +1,41 @@
 {
-  "id": "gae",
-  "authority": "الهيئة العامة للترفيه",
-  "strategy": "html-with-headers",
-  "summary": "الموقع الرسمي لهيئة الترفيه (www.gea.gov.sa) خلف Cloudflare WAF يعيد HTTP 403 بصفحة «تعذر الوصول إلى الصفحة» (1,410 بايت) لأي User-Agent متصفح أو curl عادي، بينما يقبل User-Agent الخاص بـ Googlebot ويعيد HTTP 200 كامل المحتوى. لا يوجد قسم مخصص للتعاميم (/ar/circulars يعيد 404) ولا خلاصة RSS/Atom؛ أفضل طريقة رسمية هي حصد صفحة «الأنظمة واللوائح» /ar/regulations/ التي تسرد اللوائح والضوابط الستة بصيغة PDF مباشرة، مع صفحة «الأخبار» /ar/media-center/news/ لالتقاط الإعلانات والتصريحات التنظيمية. قائمة الأخبار الكاملة (1,673 عنصرًا) متاحة أيضًا عبر واجهة JSON رسمية POST /api/News/GetNews. sitemap-ar-sa.xml الرسمي (1,750 رابطًا) يعمل كفهرس احتياطي لروابط الأخبار مع تواريخ lastmod. TLS يعمل عاديًا دون -k.",
-  "listing": "https://gea.gov.sa/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://www.gea.gov.sa/ar/regulations/",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-      ],
-      "note": "صفحة «الأنظمة واللوائح» الرسمية (HTTP 200، نحو 113KB HTML خادمي كامل). تعرض 6 بطاقات/ملفات PDF فريدة تحت /media/<id>/<slug>.pdf: تنظيم الهيئة، لائحة التراخيص والإشراف، اشتراطات الأنشطة، ضوابط الأنشطة، جدول المخالفات والعقوبات، واشتراطات الحفلات والمهرجانات. النسخة الإنجليزية /en/regulations/ تعيد 200 أيضًا (نحو 99KB). روابط PDF تعيد application/pdf وحالة 200 مع نفس الترويسة."
-    },
-    {
-      "url": "https://www.gea.gov.sa/ar/media-center/news/",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-      ],
-      "note": "صفحة المركز الإعلامي/الأخبار الرسمية (HTTP 200، نحو 150KB) وتعرض 10 بطاقات أخبار/إعلانات في HTML الخادمي مع روابط /ar/media-center/news/<slug>/ وتواريخها. القائمة الكاملة تُحمَّل عبر JavaScript من واجهة JSON رسمية POST /api/News/GetNews (انظر discovered.notes) لأن الصفحة تعرض الدفعة الأولى فقط."
-    },
-    {
-      "url": "https://www.gea.gov.sa/sitemap-ar-sa.xml",
-      "kind": "sitemap",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
-      ],
-      "note": "خريطة الموقع العربية الرسمية (HTTP 200، application/xml، نحو 255KB) وتضم 1,750 عنوانًا مع lastmod، منها 1,556 رابط أخبار تحت /ar/media-center/news/ و6 روابط عناوين تحتوي announc. لا تسرد صفحة /ar/regulations/ ولا ملفات PDF. تُستخدم كفهرس احتياطي/اكتشاف لروابط الأخبار؛ صفحة sitemap.xml الجذر هي فهرس يضم sitemap-ar-sa.xml وsitemap-en-us.xml."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf",
-      "https://www.gea.gov.sa/media/dfqnzbzu/licensing-and-supervision-regulations.pdf",
-      "https://www.gea.gov.sa/media/zufbdxgx/entertainment-and-supporting-activities-requirements.pdf",
-      "https://www.gea.gov.sa/media/kisfso23/recreational-and-supportive-activities-regulations.pdf",
-      "https://www.gea.gov.sa/media/srrjms2s/violations-and-sanctions.pdf",
-      "https://www.gea.gov.sa/media/f1yhtxp1/musical-concerts-and-festivals-requirements.pdf"
-    ],
-    "feeds": [],
-    "notes": "لا توجد خلاصة RSS/Atom: /rss.xml و/ar/rss.xml و/feed و/ar/feed تعيد 404 (بعضها بصفحة HTML 404 مع HTTP 404). لا يوجد قسم تعاميم: /ar/circulars و/ar/announcements و/ar/media-center/announcements تعيد 404. صفحة /ar/regulations/ تعرض 6 لوائح/ضوابط PDF (أمثلة: تنظيم الهيئة بحجم 636,182 بايت، وجدول المخالفات والعقوبات بحجم 7,620,951 بايت، وكلاهما application/pdf). البحث الداخلي /ar/search/?q=تعميم يعرض «لا توجد نتائج» (البحث يتم من جانب الخادم/JS)، لكن واجهة الأخبار الرسمية POST https://www.gea.gov.sa/api/News/GetNews بجسم JSON {\"Keyword\":\"\",\"NewsType\":null,\"DateFilterBy\":null,\"StartDate\":null,\"EndDate\":null,\"SortBy\":0,\"CurrentPage\":1} مع Content-Type: application/json تعيد HTTP 200 application/json؛ الحقول: items[].pageTitle وcontent وnewsType وcreateDateTime/createDateTimeDisplay وurl وimageCropUrl، مع pagesCount=186 وpageNumber=1 وpageSize=9 وtotalCount=1673. حقول Keyword/NewsType/DateFilterBy/StartDate/EndDate/SortBy/CurrentPage مطلوبة في الجسم (Keyword إلزامي ولو سلسلة فارغة)؛ البحث بـ Keyword=لائحة يعيد 5 نتائج، وKeyword=تعميم يعيد نتيجة واحدة (الدليل الإرشادي لعودة الأنشطة الترفيهية 2020)، وKeyword=إعلان يعيد 119 نتيجة. الصفحة الأولى من /ar/media-center/news/ تعرض 10 بطاقات (أحدثها ديسمبر 2026). ملف llms.txt الرسمي (HTTP 200، 6,672 بايت) يوثق الأقسام الرئيسية ولا يذكر قسم تعاميم. robots.txt (HTTP 200، 2,776 بايت) يعلن sitemap.xml ويمنع فقط مسارات اختيارية مع سماح عام. سجلات الفحص: بترويسة Googlebot يعيد /ar/regulations/ و/ar/media-center/news/ وsitemap-ar-sa.xml حالة 200؛ وبروابط PDF حالة 200 ونوع application/pdf."
+ "id": "gae",
+ "authority": "الهيئة العامة للترفيه",
+ "strategy": "html-with-headers",
+ "summary": "الموقع الرسمي لهيئة الترفيه (www.gea.gov.sa) خلف Cloudflare WAF يعيد HTTP 403 بصفحة «تعذر الوصول إلى الصفحة» (1,410 بايت) لأي User-Agent متصفح أو curl عادي، بينما يقبل User-Agent الخاص بـ Googlebot ويعيد HTTP 200 كامل المحتوى. لا يوجد قسم مخصص للتعاميم (/ar/circulars يعيد 404) ولا خلاصة RSS/Atom؛ أفضل طريقة رسمية هي حصد صفحة «الأنظمة واللوائح» /ar/regulations/ التي تسرد اللوائح والضوابط الستة بصيغة PDF مباشرة، مع صفحة «الأخبار» /ar/media-center/news/ لالتقاط الإعلانات والتصريحات التنظيمية. قائمة الأخبار الكاملة (1,673 عنصرًا) متاحة أيضًا عبر واجهة JSON رسمية POST /api/News/GetNews. sitemap-ar-sa.xml الرسمي (1,750 رابطًا) يعمل كفهرس احتياطي لروابط الأخبار مع تواريخ lastmod. TLS يعمل عاديًا دون -k.",
+ "listing": "https://gea.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.gea.gov.sa/ar/regulations/",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الأنظمة واللوائح» الرسمية (HTTP 200، نحو 113KB HTML خادمي كامل). تعرض 6 بطاقات/ملفات PDF فريدة تحت /media/<id>/<slug>.pdf: تنظيم الهيئة، لائحة التراخيص والإشراف، اشتراطات الأنشطة، ضوابط الأنشطة، جدول المخالفات والعقوبات، واشتراطات الحفلات والمهرجانات. النسخة الإنجليزية /en/regulations/ تعيد 200 أيضًا (نحو 99KB). روابط PDF تعيد application/pdf وحالة 200 مع نفس الترويسة."
   },
-  "limits": "جدار Cloudflare WAF يعيد HTTP 403 بصفحة «تعذر الوصول إلى الصفحة | Access Unavailable» (1,410 بايت، رمز أصل data-rate-005-429) لأي User-Agent متصفح Chrome أو Safari أو curl أو Mozilla/5.0، حتى مع ترويسات متصفح كاملة وAccept-Language وcookies (__cf_bm)؛ يقبل ترويسة Googlebot UA ويعيد 200. لذلك يجب إرسال User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html) مع كل طلب بما فيه ملفات PDF؛ ولا حاجة لترويسات أخرى. واجهة /api/News/GetNews تعمل بـ POST وليس GET (طلب GET يعيد صفحة HTML وليس JSON)، لذا لا يستطيع مُتحقق fetch_urls إثباتها مباشرة؛ استخدمها للحصد الشامل مع GET للصفحات أعلاه. حجم الصفحة الافتراضي في الواجهة 9 عناصر فقط (186 صفحة لـ 1,673 عنصرًا)، ولا يدعم تمرير pageSize في الجسم المجرّب. القسم الإعلامي يخلط الأخبار الصحفية بالإعلانات التنظيمية ولا يوجد تصنيف «تعاميم» جاهز؛ صفحة اللوائح ثابتة وتحتوي 6 ملفات فقط دون تواريخ نشر أو أرشيف للتعاميم الدورية. sitemap-ar-sa.xml لا يسرد صفحة /ar/regulations/ ولا ملفات PDF ويتأخر عن واجهة الأخبار (1,556 رابط أخبار مقابل 1,673 عنصرًا في الواجهة). الشهادة تعمل دون fallback TLS (tls_insecure=false)."
+  {
+   "url": "https://www.gea.gov.sa/ar/media-center/news/",
+   "kind": "listing",
+   "headers": [],
+   "note": "صفحة المركز الإعلامي/الأخبار الرسمية (HTTP 200، نحو 150KB) وتعرض 10 بطاقات أخبار/إعلانات في HTML الخادمي مع روابط /ar/media-center/news/<slug>/ وتواريخها. القائمة الكاملة تُحمَّل عبر JavaScript من واجهة JSON رسمية POST /api/News/GetNews (انظر discovered.notes) لأن الصفحة تعرض الدفعة الأولى فقط."
+  },
+  {
+   "url": "https://www.gea.gov.sa/sitemap-ar-sa.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خريطة الموقع العربية الرسمية (HTTP 200، application/xml، نحو 255KB) وتضم 1,750 عنوانًا مع lastmod، منها 1,556 رابط أخبار تحت /ar/media-center/news/ و6 روابط عناوين تحتوي announc. لا تسرد صفحة /ar/regulations/ ولا ملفات PDF. تُستخدم كفهرس احتياطي/اكتشاف لروابط الأخبار؛ صفحة sitemap.xml الجذر هي فهرس يضم sitemap-ar-sa.xml وsitemap-en-us.xml."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf",
+   "https://www.gea.gov.sa/media/dfqnzbzu/licensing-and-supervision-regulations.pdf",
+   "https://www.gea.gov.sa/media/zufbdxgx/entertainment-and-supporting-activities-requirements.pdf",
+   "https://www.gea.gov.sa/media/kisfso23/recreational-and-supportive-activities-regulations.pdf",
+   "https://www.gea.gov.sa/media/srrjms2s/violations-and-sanctions.pdf",
+   "https://www.gea.gov.sa/media/f1yhtxp1/musical-concerts-and-festivals-requirements.pdf"
+  ],
+  "feeds": [],
+  "notes": "لا توجد خلاصة RSS/Atom: /rss.xml و/ar/rss.xml و/feed و/ar/feed تعيد 404 (بعضها بصفحة HTML 404 مع HTTP 404). لا يوجد قسم تعاميم: /ar/circulars و/ar/announcements و/ar/media-center/announcements تعيد 404. صفحة /ar/regulations/ تعرض 6 لوائح/ضوابط PDF (أمثلة: تنظيم الهيئة بحجم 636,182 بايت، وجدول المخالفات والعقوبات بحجم 7,620,951 بايت، وكلاهما application/pdf). البحث الداخلي /ar/search/?q=تعميم يعرض «لا توجد نتائج» (البحث يتم من جانب الخادم/JS)، لكن واجهة الأخبار الرسمية POST https://www.gea.gov.sa/api/News/GetNews بجسم JSON {\"Keyword\":\"\",\"NewsType\":null,\"DateFilterBy\":null,\"StartDate\":null,\"EndDate\":null,\"SortBy\":0,\"CurrentPage\":1} مع Content-Type: application/json تعيد HTTP 200 application/json؛ الحقول: items[].pageTitle وcontent وnewsType وcreateDateTime/createDateTimeDisplay وurl وimageCropUrl، مع pagesCount=186 وpageNumber=1 وpageSize=9 وtotalCount=1673. حقول Keyword/NewsType/DateFilterBy/StartDate/EndDate/SortBy/CurrentPage مطلوبة في الجسم (Keyword إلزامي ولو سلسلة فارغة)؛ البحث بـ Keyword=لائحة يعيد 5 نتائج، وKeyword=تعميم يعيد نتيجة واحدة (الدليل الإرشادي لعودة الأنشطة الترفيهية 2020)، وKeyword=إعلان يعيد 119 نتيجة. الصفحة الأولى من /ar/media-center/news/ تعرض 10 بطاقات (أحدثها ديسمبر 2026). ملف llms.txt الرسمي (HTTP 200، 6,672 بايت) يوثق الأقسام الرئيسية ولا يذكر قسم تعاميم. robots.txt (HTTP 200، 2,776 بايت) يعلن sitemap.xml ويمنع فقط مسارات اختيارية مع سماح عام. سجلات الفحص: بترويسة Googlebot يعيد /ar/regulations/ و/ar/media-center/news/ وsitemap-ar-sa.xml حالة 200؛ وبروابط PDF حالة 200 ونوع application/pdf."
+ },
+ "limits": "جدار Cloudflare WAF يعيد HTTP 403 بصفحة «تعذر الوصول إلى الصفحة | Access Unavailable» (1,410 بايت، رمز أصل data-rate-005-429) لأي User-Agent متصفح Chrome أو Safari أو curl أو Mozilla/5.0، حتى مع ترويسات متصفح كاملة وAccept-Language وcookies (__cf_bm)؛ يقبل ترويسة Googlebot UA ويعيد 200. لذلك يجب إرسال User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html) مع كل طلب بما فيه ملفات PDF؛ ولا حاجة لترويسات أخرى. واجهة /api/News/GetNews تعمل بـ POST وليس GET (طلب GET يعيد صفحة HTML وليس JSON)، لذا لا يستطيع مُتحقق fetch_urls إثباتها مباشرة؛ استخدمها للحصد الشامل مع GET للصفحات أعلاه. حجم الصفحة الافتراضي في الواجهة 9 عناصر فقط (186 صفحة لـ 1,673 عنصرًا)، ولا يدعم تمرير pageSize في الجسم المجرّب. القسم الإعلامي يخلط الأخبار الصحفية بالإعلانات التنظيمية ولا يوجد تصنيف «تعاميم» جاهز؛ صفحة اللوائح ثابتة وتحتوي 6 ملفات فقط دون تواريخ نشر أو أرشيف للتعاميم الدورية. sitemap-ar-sa.xml لا يسرد صفحة /ar/regulations/ ولا ملفات PDF ويتأخر عن واجهة الأخبار (1,556 رابط أخبار مقابل 1,673 عنصرًا في الواجهة). الشهادة تعمل دون fallback TLS (tls_insecure=false)."
 }

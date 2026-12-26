@@ -8,17 +8,22 @@ Usage:
     python3 sync_originals.py [--cache /tmp/t3meem-harvest] [--since ... --until ...]
                               [--slugs slug1,slug2 | --all]
 """
-import re, json, os, subprocess, html, argparse, concurrent.futures as cf
+import re, json, os, subprocess, html, argparse, concurrent.futures as cf, time, sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import UA, check_url_compliance
+
 BASE = 'https://law.arbiter.sa'
-UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36'
 
 
 def curl(url, dest, referer=None, timeout=60):
     """Download ``url`` to ``dest`` atomically; keep any previous file on failure."""
     dest = Path(dest)
     tmp = dest.with_name(dest.name + '.tmp')
+    if not check_url_compliance(url)[0]:
+        return False
+    time.sleep(1.0)
     cmd = ['curl', '-sS', '-L', '--compressed', '--max-time', str(timeout),
            '--connect-timeout', '12', '-A', UA, url, '-o', str(tmp)]
     if referer:
@@ -76,58 +81,12 @@ def main():
                 if prev:
                     return slug, prev
                 return slug, dict(source=None, file_url=None, local=None, html=None,
-                                  error='detail-fetch-failed')
+                                  link_only=True, error='detail-fetch-failed')
         h = df.read_text(encoding='utf-8', errors='ignore')
         src, fil = source_links(h)
-        local = None
-        tmp = cache / f'_tmp_{slug}'
-        # Try the direct-file link first, then the official-source link; detect the type by magic bytes
-        # (covers extension-less endpoints like SOCPA GetFile.aspx and MOJ ExportDocument/pdf).
-        for u in (fil, src):
-            if not u:
-                continue
-            low = u.lower()
-            if any(x in low for x in ('.xlsx', '.doc', '.docx', '.zip')):
-                continue
-            if not curl(u, tmp):
-                continue
-            data = tmp.read_bytes() if tmp.exists() else b''
-            head = data[:4]
-            kind = None
-            if head.startswith(b'%PDF'):
-                kind = 'pdf'
-            elif head.startswith(b'RIFF') and b'WEBP' in data[:16]:
-                kind = 'webp'
-            elif head[:2] == b'\x89P':
-                kind = 'png'
-            elif head[:3] == b'\xff\xd8\xff':
-                kind = 'jpg'
-            if kind:
-                # MOJ: one shared monthly-report PDF for all five circulars
-                if 'laws-gateway.moj.gov.sa' in low or 'exportdocument/pdf' in low:
-                    name = 'moj-monthly-report-91'
-                    sub = 'pdf'; ext = 'pdf'
-                else:
-                    name = slug
-                    sub = 'img' if kind in ('webp', 'png', 'jpg') else 'pdf'
-                    ext = kind
-                out = repo / 'assets' / sub / f'{name}.{ext}'
-                out.write_bytes(data)
-                local = f'/assets/{sub}/{name}.{ext}'
-                break
-        if tmp.exists():
-            tmp.unlink()
-        # Keep an existing local original when a transient download fails (re-runs stay idempotent).
-        if not local and prev.get('local') and (repo / prev['local'].lstrip('/')).exists():
-            local = prev['local']
-        # snapshot: MOJ shares one merged detail snapshot (no per-slug duplicates)
-        if 'laws-gateway.moj.gov.sa' in (src or '').lower() or 'exportdocument/pdf' in (src or '').lower():
-            snap = repo / 'assets/html/moj-monthly-report-91.html'
-            snap.write_text(h, encoding='utf-8')
-            return slug, dict(source=src, file_url=fil, local=local, html='/assets/html/moj-monthly-report-91.html')
-        snap = repo / 'assets/html' / f'{slug}.html'
-        snap.write_text(h, encoding='utf-8')
-        return slug, dict(source=src, file_url=fil, local=local, html='/' + str(snap.relative_to(repo)))
+        # Link-only: never download or publicly re-host full PDFs/HTML snapshots.
+        return slug, dict(source=src or prev.get('source'), file_url=fil or prev.get('file_url'),
+                          local=None, html=None, link_only=True)
 
     with cf.ThreadPoolExecutor(6) as ex:
         for slug, rec in ex.map(work, rows):

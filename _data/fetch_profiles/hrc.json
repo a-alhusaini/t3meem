@@ -1,57 +1,56 @@
 {
-  "id": "hrc",
-  "authority": "هيئة حقوق الإنسان",
-  "strategy": "html-with-headers",
-  "summary": "الموقع الرسمي https://hrc.gov.sa محمي بجدار F5/TSPD يفرض تحدي JavaScript على الطلبات المباشرة (يعيد HTTP 200 بصفحة تحدٍّ بحجم ~6140 بايت بلا محتوى، أو «Request Rejected» لبعض الترويسات/المسارات)، لذا يلزم ترويسة Cookie تحمل TSPD_101 صالحة تُحل عبر متصفح/متصفح بلا واجهة مرة واحدة ثم تُستخدم مع curl. بعدها يعمل الموقع مباشرة: القسم الإخباري/الإعلانات هو /website/news?lang=ar (25 صفحة، 9 عناصر لكل صفحة، عناوين وتواريخ وروابط /website/news/<id>)، والخلاصة الرسمية /website/ar/rss تعمل (RSS 2.0) لكنها قائمة صفحات تنقّل ثابتة (35 عنصرًا كلها بتاريخ 22 May 2024) وليست خلاصة أخبار/تعاميم. لا يوجد قسم تعاميم مخصص؛ توجد صفحة السياسات والأنظمة /website/Strategies-Policies بها بيانات أنظمة واتفاقيات/لوائح مضمّنة في الصفحة مع ملفات PDF تحت /storage/، ومكتبة السياسات واللوائح والتشريعات /website/knowledge-center/200. أفضل طريقة عملية: جلب /website/news (وصفحات page=1..25) و/website/Strategies-Policies و/website/knowledge-center/200 مع ترويسة Cookie: TSPD_101، والاستفادة من /website/ar/rss لاكتشاف الصفحات الرسمية.",
-  "listing": "https://hrc.gov.sa/",
-  "headers": [
-    "Accept-Language: ar,en;q=0.9",
-    "Cookie: TSPD_101=08b3e9011fab2800a588f0e24553210a43df52aa5818644c78f906b3018679c910aeac974ada7de5712e94371107835508adc8b7a9051800e28b66fcae0d39323c7591b3081a283e57928c254adf39f6"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://hrc.gov.sa/website/news?lang=ar",
-      "kind": "section",
-      "headers": [],
-      "note": "قسم «جميع الأخبار» / آخر المستجدات الرسمي (25 صفحة عبر page=1..25، 9 عناصر لكل صفحة). البطاقات تحمل العنوان والتاريخ والتصنيف (أخبار الهيئة) ورابط /website/news/<id>؛ أحدث الروابط: 250,247,249,248,244,237,238,236,246. لا يوجد قسم تعاميم منفصل، والتعاميم/الإعلانات الرسمية تُرصد ضمن هذا القسم."
-    },
-    {
-      "url": "https://hrc.gov.sa/website/ar/rss",
-      "kind": "rss",
-      "headers": [],
-      "note": "الخلاصة الرسمية RSS 2.0 (رابط RSS في تذييل الموقع، والنسخة الإنجليزية /website/en/rss). 35 عنصرًا ثابتًا تمثل صفحات الموقع (الأخبار، الفعاليات، البيانات المفتوحة، المكتبة القانونية/السياسات...) وكلها بتاريخ Wed, 22 May 2024 17:00:38 +0300؛ مفيدة للتحقق الحي واكتشاف الصفحات لكنها ليست خلاصة مقالات."
-    },
-    {
-      "url": "https://hrc.gov.sa/website/Strategies-Policies",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة «الإستراتيجيات والسياسات والأنظمة» وفيها قسم اللوائح والأنظمة والاتفاقيات الدولية ببيانات مضمّنة داخل الصفحة (allItems، 33 عنصرًا) وروابط PDF مثل /storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf و/storage/RegionalInstruments/...pdf؛ تتضمن أنظمة مثل نظام حقوق كبير السن ورعايته والنظام الأساسي للحكم وتنظيم هيئة حقوق الإنسان ونظام حماية الطفل ونظام مكافحة جرائم الاتجار بالأشخاص."
-    },
-    {
-      "url": "https://hrc.gov.sa/website/knowledge-center/200",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة «السياسات واللوائح والتشريعات» ضمن المعرفة المؤسسية (/website/knowledge-center ثم /200)؛ بديل رسمي لصفحة legal-library القديمة التي تعيد 404."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://hrc.gov.sa/website/news/250",
-      "https://hrc.gov.sa/website/news/247",
-      "https://hrc.gov.sa/website/news/249",
-      "https://hrc.gov.sa/website/news/248",
-      "https://hrc.gov.sa/website/news/244",
-      "https://hrc.gov.sa/website/news/237",
-      "https://hrc.gov.sa/website/news/238",
-      "https://hrc.gov.sa/website/news/236",
-      "https://hrc.gov.sa/website/news/246",
-      "https://hrc.gov.sa/storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf"
-    ],
-    "feeds": [
-      "https://hrc.gov.sa/website/ar/rss",
-      "https://hrc.gov.sa/website/en/rss"
-    ],
-    "notes": "الفحص الحي: https://hrc.gov.sa وhttps://www.hrc.gov.sa وhttps://e-services.hrc.gov.sa يعيدون تحدي F5/TSPD (HTTP 200، text/html ~6140 بايت يحتوي window.bobcmn وTSPD/... ولا يحتوي روابط/محتوى؛ وبعض الترويسات مثل UA قصير أو HTTP/1.0 تعيد 245/1424 بايت «Request Rejected»). باستخدام Cookie: TSPD_101 المستخرجة من جلسة Chromium/Playwright بعد حل التحدي تعمل الصفحات التالية: /website/ar/rss (200، application/rss+xml، 25342 بايت، 35 <item>)، /website/news?lang=ar (200، text/html، ~210KB، 112 رابطًا وروابط أخبار /website/news/<id>)، /website/Strategies-Policies (200، ~238KB، 33 عنصر لوائح/أنظمة/اتفاقيات مع PDFs تحت /storage/)، /website/site-map (200، 228KB، 59 مسار /website/)، /website/knowledge-center/200 (200، ~198KB). /website/legal-library يعيد 404. /website/news/rss و/website/ar/atom و/website/ar/feed تعيد 404/Request Rejected. لا توجد كلمة «تعميم» في الصفحات المفحوصة (news وStrategies-Policies وknowledge-center وsite-map)، ولا يوجد مسار circulars/regulations مستقل في خريطة الموقع. البحث /website/search?query=... يعمل لكنه لا يعيد تعاميم بهذا الاسم. النطاقات الفرعية awarenesscs.hrc.gov.sa (SCORM) وphrc.hrc.gov.sa (واجهة PhishX) لا تحتوي أخبارًا/تعاميم؛ hrc.gov.sa له A=66.9.141.193 وAAAA=2a07:1f80:1:800:0:7c:645c:f81 لكن الشبكة الحالية لا توفر IPv6. الشهادة TLS صحيحة (*.hrc.gov.sa، GoDaddy، صالحة حتى 2027-06-17) ولا حاجة إلى -k."
+ "id": "hrc",
+ "authority": "هيئة حقوق الإنسان",
+ "strategy": "html-with-headers",
+ "summary": "الموقع الرسمي https://hrc.gov.sa محمي بجدار F5/TSPD يفرض تحدي JavaScript على الطلبات المباشرة (يعيد HTTP 200 بصفحة تحدٍّ بحجم ~6140 بايت بلا محتوى، أو «Request Rejected» لبعض الترويسات/المسارات)، لذا يلزم ترويسة Cookie تحمل TSPD_101 صالحة تُحل عبر متصفح/متصفح بلا واجهة مرة واحدة ثم تُستخدم مع curl. بعدها يعمل الموقع مباشرة: القسم الإخباري/الإعلانات هو /website/news?lang=ar (25 صفحة، 9 عناصر لكل صفحة، عناوين وتواريخ وروابط /website/news/<id>)، والخلاصة الرسمية /website/ar/rss تعمل (RSS 2.0) لكنها قائمة صفحات تنقّل ثابتة (35 عنصرًا كلها بتاريخ 22 May 2024) وليست خلاصة أخبار/تعاميم. لا يوجد قسم تعاميم مخصص؛ توجد صفحة السياسات والأنظمة /website/Strategies-Policies بها بيانات أنظمة واتفاقيات/لوائح مضمّنة في الصفحة مع ملفات PDF تحت /storage/، ومكتبة السياسات واللوائح والتشريعات /website/knowledge-center/200. أفضل طريقة عملية: جلب /website/news (وصفحات page=1..25) و/website/Strategies-Policies و/website/knowledge-center/200 مع ترويسة Cookie: TSPD_101، والاستفادة من /website/ar/rss لاكتشاف الصفحات الرسمية.",
+ "listing": "https://hrc.gov.sa/",
+ "headers": [
+  "Cookie: TSPD_101=08b3e9011fab2800a588f0e24553210a43df52aa5818644c78f906b3018679c910aeac974ada7de5712e94371107835508adc8b7a9051800e28b66fcae0d39323c7591b3081a283e57928c254adf39f6"
+ ],
+ "fetch_urls": [
+  {
+   "url": "https://hrc.gov.sa/website/news?lang=ar",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم «جميع الأخبار» / آخر المستجدات الرسمي (25 صفحة عبر page=1..25، 9 عناصر لكل صفحة). البطاقات تحمل العنوان والتاريخ والتصنيف (أخبار الهيئة) ورابط /website/news/<id>؛ أحدث الروابط: 250,247,249,248,244,237,238,236,246. لا يوجد قسم تعاميم منفصل، والتعاميم/الإعلانات الرسمية تُرصد ضمن هذا القسم."
   },
-  "limits": "جدار F5/TSPD يمنع curl/الطلبات الآلية العادية: بدون Cookie: TSPD_101 صالحة يعيد الموقع صفحة تحدي JavaScript بحجم ~6140 بايت أو صفحة Request Rejected ولا يمكن استخراج أي روابط/محتوى. الكوكي TSPD_101 كوكي جلسة (Session) مرتبطة تقريبًا بجلسة المتصفح/الجهاز وقد تنتهي؛ يجب تحديثها بتشغيل Chromium/Playwright (أو متصفح حقيقي) على https://hrc.gov.sa ثم استخراج TSPD_101 من الكوكيز وتحديث الترويسة في هذا الملف عند انتهائها. لا يوجد قسم تعاميم مخصص ولا خلاصة أخبار: RSS هو قائمة صفحات ثابتة (35 عنصرًا بتاريخ 2024-05-22)، والتعاميم/الإعلانات المحتملة مختلطة مع الأخبار في /website/news فيجب تصفية الأخبار الصحفية والمبادرات. الترقيم عبر ?page=1..25 (9 عناصر/صفحة، أحدث الصفحات أولًا) والصفحات server-rendered، لذا لا حاجة لمتصفح بعد الحصول على الكوكي. صفحة /website/knowledge-center/200 و/website/Strategies-Policies تعرضان الأنظمة والسياسات والاتفاقيات وروابط PDF تحت /storage/ و/RegionalInstruments/ و/Strategies/؛ ليست تعاميم إدارية دورية. النطاقان الفرعيان awarenesscs وphrc خدمات مختلفة ولا يصلحان كمصدر تعاميم. TLS سليم؛ أداة الجلب تدعم الرجوع --insecure تلقائيًا عند فشل السلسلة لكنه غير مطلوب حاليًا."
+  {
+   "url": "https://hrc.gov.sa/website/ar/rss",
+   "kind": "rss",
+   "headers": [],
+   "note": "الخلاصة الرسمية RSS 2.0 (رابط RSS في تذييل الموقع، والنسخة الإنجليزية /website/en/rss). 35 عنصرًا ثابتًا تمثل صفحات الموقع (الأخبار، الفعاليات، البيانات المفتوحة، المكتبة القانونية/السياسات...) وكلها بتاريخ Wed, 22 May 2024 17:00:38 +0300؛ مفيدة للتحقق الحي واكتشاف الصفحات لكنها ليست خلاصة مقالات."
+  },
+  {
+   "url": "https://hrc.gov.sa/website/Strategies-Policies",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الإستراتيجيات والسياسات والأنظمة» وفيها قسم اللوائح والأنظمة والاتفاقيات الدولية ببيانات مضمّنة داخل الصفحة (allItems، 33 عنصرًا) وروابط PDF مثل /storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf و/storage/RegionalInstruments/...pdf؛ تتضمن أنظمة مثل نظام حقوق كبير السن ورعايته والنظام الأساسي للحكم وتنظيم هيئة حقوق الإنسان ونظام حماية الطفل ونظام مكافحة جرائم الاتجار بالأشخاص."
+  },
+  {
+   "url": "https://hrc.gov.sa/website/knowledge-center/200",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «السياسات واللوائح والتشريعات» ضمن المعرفة المؤسسية (/website/knowledge-center ثم /200)؛ بديل رسمي لصفحة legal-library القديمة التي تعيد 404."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://hrc.gov.sa/website/news/250",
+   "https://hrc.gov.sa/website/news/247",
+   "https://hrc.gov.sa/website/news/249",
+   "https://hrc.gov.sa/website/news/248",
+   "https://hrc.gov.sa/website/news/244",
+   "https://hrc.gov.sa/website/news/237",
+   "https://hrc.gov.sa/website/news/238",
+   "https://hrc.gov.sa/website/news/236",
+   "https://hrc.gov.sa/website/news/246",
+   "https://hrc.gov.sa/storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf"
+  ],
+  "feeds": [
+   "https://hrc.gov.sa/website/ar/rss",
+   "https://hrc.gov.sa/website/en/rss"
+  ],
+  "notes": "الفحص الحي: https://hrc.gov.sa وhttps://www.hrc.gov.sa وhttps://e-services.hrc.gov.sa يعيدون تحدي F5/TSPD (HTTP 200، text/html ~6140 بايت يحتوي window.bobcmn وTSPD/... ولا يحتوي روابط/محتوى؛ وبعض الترويسات مثل UA قصير أو HTTP/1.0 تعيد 245/1424 بايت «Request Rejected»). باستخدام Cookie: TSPD_101 المستخرجة من جلسة Chromium/Playwright بعد حل التحدي تعمل الصفحات التالية: /website/ar/rss (200، application/rss+xml، 25342 بايت، 35 <item>)، /website/news?lang=ar (200، text/html، ~210KB، 112 رابطًا وروابط أخبار /website/news/<id>)، /website/Strategies-Policies (200، ~238KB، 33 عنصر لوائح/أنظمة/اتفاقيات مع PDFs تحت /storage/)، /website/site-map (200، 228KB، 59 مسار /website/)، /website/knowledge-center/200 (200، ~198KB). /website/legal-library يعيد 404. /website/news/rss و/website/ar/atom و/website/ar/feed تعيد 404/Request Rejected. لا توجد كلمة «تعميم» في الصفحات المفحوصة (news وStrategies-Policies وknowledge-center وsite-map)، ولا يوجد مسار circulars/regulations مستقل في خريطة الموقع. البحث /website/search?query=... يعمل لكنه لا يعيد تعاميم بهذا الاسم. النطاقات الفرعية awarenesscs.hrc.gov.sa (SCORM) وphrc.hrc.gov.sa (واجهة PhishX) لا تحتوي أخبارًا/تعاميم؛ hrc.gov.sa له A=66.9.141.193 وAAAA=2a07:1f80:1:800:0:7c:645c:f81 لكن الشبكة الحالية لا توفر IPv6. الشهادة TLS صحيحة (*.hrc.gov.sa، GoDaddy، صالحة حتى 2027-06-17) ولا حاجة إلى -k."
+ },
+ "limits": "جدار F5/TSPD يمنع curl/الطلبات الآلية العادية: بدون Cookie: TSPD_101 صالحة يعيد الموقع صفحة تحدي JavaScript بحجم ~6140 بايت أو صفحة Request Rejected ولا يمكن استخراج أي روابط/محتوى. الكوكي TSPD_101 كوكي جلسة (Session) مرتبطة تقريبًا بجلسة المتصفح/الجهاز وقد تنتهي؛ يجب تحديثها بتشغيل Chromium/Playwright (أو متصفح حقيقي) على https://hrc.gov.sa ثم استخراج TSPD_101 من الكوكيز وتحديث الترويسة في هذا الملف عند انتهائها. لا يوجد قسم تعاميم مخصص ولا خلاصة أخبار: RSS هو قائمة صفحات ثابتة (35 عنصرًا بتاريخ 2024-05-22)، والتعاميم/الإعلانات المحتملة مختلطة مع الأخبار في /website/news فيجب تصفية الأخبار الصحفية والمبادرات. الترقيم عبر ?page=1..25 (9 عناصر/صفحة، أحدث الصفحات أولًا) والصفحات server-rendered، لذا لا حاجة لمتصفح بعد الحصول على الكوكي. صفحة /website/knowledge-center/200 و/website/Strategies-Policies تعرضان الأنظمة والسياسات والاتفاقيات وروابط PDF تحت /storage/ و/RegionalInstruments/ و/Strategies/؛ ليست تعاميم إدارية دورية. النطاقان الفرعيان awarenesscs وphrc خدمات مختلفة ولا يصلحان كمصدر تعاميم. TLS سليم؛ أداة الجلب تدعم الرجوع --insecure تلقائيًا عند فشل السلسلة لكنه غير مطلوب حاليًا."
 }

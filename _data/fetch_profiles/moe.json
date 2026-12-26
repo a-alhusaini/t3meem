@@ -1,51 +1,43 @@
 {
-  "id": "moe",
-  "authority": "وزارة التعليم",
-  "strategy": "html-listing",
-  "summary": "الموقع الرسمي (moe.gov.sa) بوابته مبنية على HTML مُقدَّم من الخادم بدون JavaScript مطلوب، ولا يوجد قسم مخصص للتعاميم ولا RSS/Atom ولا واجهة JSON؛ أفضل طريقة قابلة للجلب هي قائمة المركز الإعلامي /ar/updates-and-media/updates (الأخبار وإعلانات الوزارة) التي تعرض 5,390 نتيجة على 225 صفحة (24 لكل صفحة) مع بحث بالعنوان ?q= وتصفية بالسنة ?year=، إضافة إلى sitemap.xml الرسمي الذي يسرد كل روابط الأخبار/الإعلانات (5,390 رابط تحديث) مع lastmod.",
-  "listing": "https://moe.gov.sa/",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://moe.gov.sa/ar/updates-and-media/updates",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "القائمة الرسمية للأخبار وإعلانات الوزارة في المركز الإعلامي؛ 24 عنصرًا في الصفحة وروابط /ar/updates-and-media/updates/<slug>، والترقيم عبر ?page=2..225، والبحث بالعنوان عبر ?q=، وتصفية السنة عبر ?year=YYYY، والترتيب ?sort=oldest."
-    },
-    {
-      "url": "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "بحث القائمة الرسمي بكلمة «تعميم» في عناوين الأخبار/الإعلانات؛ يعيد حاليًا 6 نتائج تتضمن تعاميم قديمة للجامعات وإدارات التعليم (مثل m-g-u وw-p-1443-1)."
-    },
-    {
-      "url": "https://moe.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "خرائط الموقع الرسمية: 6,011 رابطًا منها 5,390 رابط تحديث فريدًا (/ar/updates-and-media/updates/<slug>) مع lastmod؛ الروابط تستخدم المضيف الداخلي portal-new.moe.gov.sa فيجب إعادة كتابة المضيف إلى https://moe.gov.sa."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://moe.gov.sa/ar/updates-and-media/updates/m-g-u",
-      "https://moe.gov.sa/ar/updates-and-media/updates/w-p-1443-1",
-      "https://moe.gov.sa/ar/updates-and-media/updates/s-a-1440-3",
-      "https://moe.gov.sa/ar/updates-and-media/updates/d1-sh",
-      "https://moe.gov.sa/ar/updates-and-media/updates/moe-books",
-      "https://moe.gov.sa/ar/updates-and-media/updates/medical-ansurance-",
-      "https://moe.gov.sa/ar/updates-and-media/updates/مجلس-شؤون-التعليم-العام-يعقد-اجتماعه-الثاني",
-      "https://moe.gov.sa/ar/updates-and-media/updates/مجلس-شؤون-التعليم-العام-يقرّ-اللائحة-المنظمة-للمؤسسات-التعليمية-الخاصة"
-    ],
-    "feeds": [],
-    "notes": "صفحة المركز الإعلامي /ar/updates-and-media تعرض بطاقتي «الأخبار» و«إعلانات الوزارة» وكلتاهما تشيران إلى /ar/updates-and-media/updates؛ الصفحة تعيد HTTP 200 بحجم ~276KB وفيها 24 رابط خبر/إعلان وعدّاد «5٬390 نتيجة» (225 صفحة، مطابقة تمامًا لعدد روابط /updates/ الفريدة في sitemap.xml). البحث ?q=تعميم أعاد 6 عناوين تعاميم قديمة منها تعميم عاجل للجامعات بشأن الهواتف الذكية (2017) وتعميم البروتوكولات الوقائية (2021). لا يوجد قسم تعاميم/لوائح مستقل: /ar/circulars و/ar/announcements و/ar/ministry/circulars و/ar/updates-and-media/announcements كلها 404، وصفحات lawhat وrules-list وdecisionwork مجرد مقالات/محتوى ثابت وليست قوائم تعاميم. مكتبة الوثائق الموحدة (/ar/reference-and-support/unified-document-library/documentcenter) تصف نظام «عين الوثائق» الذي يبحث في (نظام – لائحة – تعميم – قرار – تعليمات) لكن رابطها الخارجي https://ienarch.t4edu.com/ لا يُحل عبر DNS حاليًا. فحوصات RSS/Atom/API: /rss.xml و/feed و/atom.xml و/ar/rss و/ar/updates-and-media/updates/rss و/feed.xml و/sitemap_index.xml و/api و/api/news و/api/updates كلها 404 (وصيغة ?format=rss تعيد نفس HTML). robots.txt يسمح للجميع (Allow: /) ويعلن Sitemap: http://portal-new.moe.gov.sa/sitemap.xml. sitemap.xml يعيد HTTP 200 بحجم ~1.37MB ونوع application/xml، وروابطه النسبية داخل HTML تُحل على https://moe.gov.sa (بينما portal-new.moe.gov.sa غير قابل للحل خارجيًا). TLS عادي يعمل دون -k ولا توجد ترويسات إلزامية."
+ "id": "moe",
+ "authority": "وزارة التعليم",
+ "strategy": "html-listing",
+ "summary": "الموقع الرسمي (moe.gov.sa) بوابته مبنية على HTML مُقدَّم من الخادم بدون JavaScript مطلوب، ولا يوجد قسم مخصص للتعاميم ولا RSS/Atom ولا واجهة JSON؛ أفضل طريقة قابلة للجلب هي قائمة المركز الإعلامي /ar/updates-and-media/updates (الأخبار وإعلانات الوزارة) التي تعرض 5,390 نتيجة على 225 صفحة (24 لكل صفحة) مع بحث بالعنوان ?q= وتصفية بالسنة ?year=، إضافة إلى sitemap.xml الرسمي الذي يسرد كل روابط الأخبار/الإعلانات (5,390 رابط تحديث) مع lastmod.",
+ "listing": "https://moe.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://moe.gov.sa/ar/updates-and-media/updates",
+   "kind": "section",
+   "headers": [],
+   "note": "القائمة الرسمية للأخبار وإعلانات الوزارة في المركز الإعلامي؛ 24 عنصرًا في الصفحة وروابط /ar/updates-and-media/updates/<slug>، والترقيم عبر ?page=2..225، والبحث بالعنوان عبر ?q=، وتصفية السنة عبر ?year=YYYY، والترتيب ?sort=oldest."
   },
-  "limits": "لا يوجد في moe.gov.sa قسم منفصل مهيكل للتعاميم (بأرقام وتواريخ ونطاق جامعات/تعليم عام)؛ القائمة الرسمية هي أخبار/إعلانات الوزارة المختلطة بأخبار الصحافة، والتعاميم القديمة قليلة ومتناثرة ويعتمد ظهورها على كلمة «تعميم» في العنوان لذا قد يفوت البحثُ تعاميمَ بلا هذه الكلمة. القائمة مقسمة إلى 225 صفحة (24 عنصرًا/صفحة) فيلزم اجتياز ?page= أو الاعتماد على sitemap.xml؛ روابط sitemap تستخدم http://portal-new.moe.gov.sa (غير قابل للحل) فيجب استبدال الأصل بـ https://moe.gov.sa. روابط الأخبار تحتوي عربية غير مُرمَّزة ومسافات فيلزم ترميز URL. نظام عين الوثائق (ienarch.t4edu.com) غير متاح خارجيًا (DNS). لا توجد خلاصة RSS/Atom ولا API JSON؛ الصفحات HTML ثابتة وقد تحتوي ملفات PDF/وسائط مرفقة في صفحات المقالات."
+  {
+   "url": "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+   "kind": "section",
+   "headers": [],
+   "note": "بحث القائمة الرسمي بكلمة «تعميم» في عناوين الأخبار/الإعلانات؛ يعيد حاليًا 6 نتائج تتضمن تعاميم قديمة للجامعات وإدارات التعليم (مثل m-g-u وw-p-1443-1)."
+  },
+  {
+   "url": "https://moe.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خرائط الموقع الرسمية: 6,011 رابطًا منها 5,390 رابط تحديث فريدًا (/ar/updates-and-media/updates/<slug>) مع lastmod؛ الروابط تستخدم المضيف الداخلي portal-new.moe.gov.sa فيجب إعادة كتابة المضيف إلى https://moe.gov.sa."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://moe.gov.sa/ar/updates-and-media/updates/m-g-u",
+   "https://moe.gov.sa/ar/updates-and-media/updates/w-p-1443-1",
+   "https://moe.gov.sa/ar/updates-and-media/updates/s-a-1440-3",
+   "https://moe.gov.sa/ar/updates-and-media/updates/d1-sh",
+   "https://moe.gov.sa/ar/updates-and-media/updates/moe-books",
+   "https://moe.gov.sa/ar/updates-and-media/updates/medical-ansurance-",
+   "https://moe.gov.sa/ar/updates-and-media/updates/مجلس-شؤون-التعليم-العام-يعقد-اجتماعه-الثاني",
+   "https://moe.gov.sa/ar/updates-and-media/updates/مجلس-شؤون-التعليم-العام-يقرّ-اللائحة-المنظمة-للمؤسسات-التعليمية-الخاصة"
+  ],
+  "feeds": [],
+  "notes": "صفحة المركز الإعلامي /ar/updates-and-media تعرض بطاقتي «الأخبار» و«إعلانات الوزارة» وكلتاهما تشيران إلى /ar/updates-and-media/updates؛ الصفحة تعيد HTTP 200 بحجم ~276KB وفيها 24 رابط خبر/إعلان وعدّاد «5٬390 نتيجة» (225 صفحة، مطابقة تمامًا لعدد روابط /updates/ الفريدة في sitemap.xml). البحث ?q=تعميم أعاد 6 عناوين تعاميم قديمة منها تعميم عاجل للجامعات بشأن الهواتف الذكية (2017) وتعميم البروتوكولات الوقائية (2021). لا يوجد قسم تعاميم/لوائح مستقل: /ar/circulars و/ar/announcements و/ar/ministry/circulars و/ar/updates-and-media/announcements كلها 404، وصفحات lawhat وrules-list وdecisionwork مجرد مقالات/محتوى ثابت وليست قوائم تعاميم. مكتبة الوثائق الموحدة (/ar/reference-and-support/unified-document-library/documentcenter) تصف نظام «عين الوثائق» الذي يبحث في (نظام – لائحة – تعميم – قرار – تعليمات) لكن رابطها الخارجي https://ienarch.t4edu.com/ لا يُحل عبر DNS حاليًا. فحوصات RSS/Atom/API: /rss.xml و/feed و/atom.xml و/ar/rss و/ar/updates-and-media/updates/rss و/feed.xml و/sitemap_index.xml و/api و/api/news و/api/updates كلها 404 (وصيغة ?format=rss تعيد نفس HTML). robots.txt يسمح للجميع (Allow: /) ويعلن Sitemap: http://portal-new.moe.gov.sa/sitemap.xml. sitemap.xml يعيد HTTP 200 بحجم ~1.37MB ونوع application/xml، وروابطه النسبية داخل HTML تُحل على https://moe.gov.sa (بينما portal-new.moe.gov.sa غير قابل للحل خارجيًا). TLS عادي يعمل دون -k ولا توجد ترويسات إلزامية."
+ },
+ "limits": "لا يوجد في moe.gov.sa قسم منفصل مهيكل للتعاميم (بأرقام وتواريخ ونطاق جامعات/تعليم عام)؛ القائمة الرسمية هي أخبار/إعلانات الوزارة المختلطة بأخبار الصحافة، والتعاميم القديمة قليلة ومتناثرة ويعتمد ظهورها على كلمة «تعميم» في العنوان لذا قد يفوت البحثُ تعاميمَ بلا هذه الكلمة. القائمة مقسمة إلى 225 صفحة (24 عنصرًا/صفحة) فيلزم اجتياز ?page= أو الاعتماد على sitemap.xml؛ روابط sitemap تستخدم http://portal-new.moe.gov.sa (غير قابل للحل) فيجب استبدال الأصل بـ https://moe.gov.sa. روابط الأخبار تحتوي عربية غير مُرمَّزة ومسافات فيلزم ترميز URL. نظام عين الوثائق (ienarch.t4edu.com) غير متاح خارجيًا (DNS). لا توجد خلاصة RSS/Atom ولا API JSON؛ الصفحات HTML ثابتة وقد تحتوي ملفات PDF/وسائط مرفقة في صفحات المقالات."
 }

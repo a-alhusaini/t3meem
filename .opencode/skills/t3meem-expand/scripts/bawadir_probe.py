@@ -18,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import fetch, find_archived
+from common import compliance_block_reason, fetch, find_archived
 
 MONTHS = {m: i for i, m in enumerate(['January', 'February', 'March', 'April', 'May', 'June', 'July',
                                        'August', 'September', 'October', 'November', 'December'], 1)}
@@ -79,6 +79,9 @@ def main():
     ap.add_argument('--threads', type=int, default=8)
     ap.add_argument('--no-save', action='store_true')
     a = ap.parse_args()
+    if compliance_block_reason('https://bawadir.io/'):
+        print('bawadir.io automated access disabled by compliance policy (ToS §8(b)); see _data/compliance_blocklist.json')
+        return
     repo = Path(a.repo)
     win = json.load(open(repo / '_data/window.json', encoding='utf-8'))
     since, until = a.since or win['since'], a.until or win['until']

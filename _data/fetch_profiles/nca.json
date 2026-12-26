@@ -1,63 +1,62 @@
 {
-  "id": "nca",
-  "authority": "الهيئة الوطنية للأمن السيبراني",
-  "strategy": "json-api",
-  "summary": "لا يوجد على موقع nca.gov.sa قسم منفصل باسم «التعاميم» ولا خلاصة RSS/Atom؛ المحتوى التنظيمي الرسمي والتعاميم/الإعلانات منشورة في «الوثائق التنظيمية» (/ar/regulatory-documents/) و«الأخبار» (/ar/news/). الموقع Next.js App Router يعرض بيانات SSR من واجهة CMS الرسمية على https://backend.nca.gov.sa/api (GET، JSON بلا مصادقة). أفضل طريقة آلية هي استدعاء مسارات JSON مباشرة: قوائم controls-list (8 وثائق) وframeworks-and-standard-list (6) وguidelines-list (5) للوثائق التنظيمية والضوابط، وnews مع sort=publishDate,desc للإعلانات والتعاميم والأخبار، إضافة إلى البحث الداخلي search?q=تعميم للعثور على التعاميم والوثائق المرتبطة. كل سجل يعيد detailsPage.{byId,bySlug} وtitle/content/publishDate/schemaSlug/id، ومرفقات PDF عبر values.attachments[].value[].externalLink/directLink. صفحات HTML الرسمية تبقى بديلًا احتياطيًا.",
-  "listing": "https://nca.gov.sa/",
-  "headers": [
-    "Accept: application/json",
-    "Accept-Language: ar"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://backend.nca.gov.sa/api/public/cms/content/controls-list?size=100&page=0",
-      "kind": "json-api",
-      "headers": [],
-      "note": "قائمة «ضوابط الأمن السيبراني» الرسمية (totalElements=8): osmacc, ecc, cscc, tcc, ccc, otcc, dcc, ncnicc. تحتوي values.title.value وdetailsPage.byId/bySlug وcontent (HTML بروابط PDF) وpublishDate."
-    },
-    {
-      "url": "https://backend.nca.gov.sa/api/public/cms/content/frameworks-and-standard-list?size=100&page=0",
-      "kind": "json-api",
-      "headers": [],
-      "note": "قائمة «الأطر والمعايير» (totalElements=6) ومنها المعايير الوطنية للتشفير NCS المحدثة 2026-12-13 (id=186، schemaSlug=frameworks-and-standard-list) مع values.attachments[].value[].directLink/externalLink لملف PDF."
-    },
-    {
-      "url": "https://backend.nca.gov.sa/api/public/cms/content/guidelines-list?size=100&page=0",
-      "kind": "json-api",
-      "headers": [],
-      "note": "قائمة «الأدلة الإرشادية» (totalElements=5): cgec, cybersecurity-toolkits, cgcliv, cglot, igcc مع روابط الصفحات وملفات PDF داخل content."
-    },
-    {
-      "url": "https://backend.nca.gov.sa/api/public/cms/content/news?size=50&page=0&sort=publishDate,desc",
-      "kind": "json-api",
-      "headers": [],
-      "note": "أحدث الأخبار والإعلانات/التعاميم (totalElements=362). استخدم page للترقيم وsort=publishDate,desc للترتيب. أحدث إعلان 2026-10-02 (id=2656، slug=registration) و2026-10-30 (id=2701، cybersecurity-violations). النص الكامل عبر /public/cms/content/news/{id} أو /news/{slug}."
-    },
-    {
-      "url": "https://backend.nca.gov.sa/api/public/cms/content/search?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&size=100&page=0",
-      "kind": "json-api",
-      "headers": [],
-      "note": "البحث الداخلي الرسمي بكلمة «تعميم» (totalElements=43) ويعيد نتائج مختلطة من news وframeworks-and-standard-list وguidelines-list وnew-public-consultations وغيرها؛ استخدم q= لأي مصطلح مثل ضوابط أو أم القرى."
-    },
-    {
-      "url": "https://nca.gov.sa/ar/regulatory-documents/",
-      "kind": "section",
-      "headers": [],
-      "note": "بديل HTML رسمي لصفحة الوثائق التنظيمية (HTTP 200 ~630KB) يعرض بطاقات الوثائق وروابط «قراءة المزيد» إلى /ar/regulatory-documents/{controls-list|frameworks-and-standard-list|guidelines-list}/{slug}/."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://nca.gov.sa/ar/regulatory-documents/controls-list/ecc/",
-      "https://nca.gov.sa/ar/regulatory-documents/controls-list/ncnicc/",
-      "https://nca.gov.sa/ar/regulatory-documents/frameworks-and-standard-list/ncs/",
-      "https://nca.gov.sa/ar/regulatory-documents/guidelines-list/igcc/",
-      "https://nca.gov.sa/ar/news/registration/",
-      "https://nca.gov.sa/ar/news/cybersecurity-violations/",
-      "https://cdn.nca.gov.sa/api/public/cms/files/5cf65ef5-2be6-4d20-abf5-b1385eb6abb5_NCS-2-ar_13-12-2026-.pdf"
-    ],
-    "feeds": [],
-    "notes": "المسارات /rss.xml و/feed و/atom.xml تعيد صفحة HTML عامة (fallback) وليست خلاصة. sitemap.xml (HTTP 200، ~258KB، 1956 رابطًا) يشمل 21 رابط regulatory-documents و503 أخبار لكنه لا يفصل التعاميم. robots.txt يسمح بالزحف ويعلن sitemap.xml. واجهة CMS على backend.nca.gov.sa/api مكتشفة من ملفات JS الرسمية (قاعدة https://backend.nca.gov.sa/api). لا يوجد schema باسم circulars/announcements (تعيد 400). حقل detailsPage.byId/bySlug هو رابط الصفحة الرسمية؛ الحقول المهمة: id, schemaSlug, schemaId, contentSlug, publishDate, modifiedAt, values.title.value, values.content.value, values.attachments.value[].directLink/externalLink. أمثلة: أحدث وثيقة NCS-2: 2026 (id=186، 2026-12-13) مع PDF؛ إعلان التسجيل 2 أكتوبر 2026 (id=2656)؛ إعلان جدول تصنيف المخالفات 2026-10-30 (id=2701)؛ ضوابط خاصة بالقطاع الخاص ncnicc (id=2085، 2025-12-28). وسيط الصور/الملفات CDN: https://cdn.nca.gov.sa/api/public/cms/files/{contentId} أو directLink. TLS يتحقق عاديًا دون tls_insecure ولا توجد مصادقة أو WAF."
+ "id": "nca",
+ "authority": "الهيئة الوطنية للأمن السيبراني",
+ "strategy": "json-api",
+ "summary": "لا يوجد على موقع nca.gov.sa قسم منفصل باسم «التعاميم» ولا خلاصة RSS/Atom؛ المحتوى التنظيمي الرسمي والتعاميم/الإعلانات منشورة في «الوثائق التنظيمية» (/ar/regulatory-documents/) و«الأخبار» (/ar/news/). الموقع Next.js App Router يعرض بيانات SSR من واجهة CMS الرسمية على https://backend.nca.gov.sa/api (GET، JSON بلا مصادقة). أفضل طريقة آلية هي استدعاء مسارات JSON مباشرة: قوائم controls-list (8 وثائق) وframeworks-and-standard-list (6) وguidelines-list (5) للوثائق التنظيمية والضوابط، وnews مع sort=publishDate,desc للإعلانات والتعاميم والأخبار، إضافة إلى البحث الداخلي search?q=تعميم للعثور على التعاميم والوثائق المرتبطة. كل سجل يعيد detailsPage.{byId,bySlug} وtitle/content/publishDate/schemaSlug/id، ومرفقات PDF عبر values.attachments[].value[].externalLink/directLink. صفحات HTML الرسمية تبقى بديلًا احتياطيًا.",
+ "listing": "https://nca.gov.sa/",
+ "headers": [
+  "Accept: application/json"
+ ],
+ "fetch_urls": [
+  {
+   "url": "https://backend.nca.gov.sa/api/public/cms/content/controls-list?size=100&page=0",
+   "kind": "json-api",
+   "headers": [],
+   "note": "قائمة «ضوابط الأمن السيبراني» الرسمية (totalElements=8): osmacc, ecc, cscc, tcc, ccc, otcc, dcc, ncnicc. تحتوي values.title.value وdetailsPage.byId/bySlug وcontent (HTML بروابط PDF) وpublishDate."
   },
-  "limits": "لا يوجد قسم تعاميم مستقل ولا حقول موحدة للتعاميم؛ يجب دمج الوثائق التنظيمية الثلاث مع أخبار/إعلانات الهيئة وتصفية العناوين/النصوص بالكلمات المفتاحية (تعميم، ضوابط، إلزام، تسجيل، مخالفات) واستبعاد المرئيات العامة والأخبار غير التنظيمية. الأخبار 362 عنصرًا وتحتاج ترقيمًا عبر page/size (مثلاً size=100) وتفاصيل كل عنصر عبر /public/cms/content/news/{id} أو /news/{slug}. مستخرج inspect_websites الافتراضي لا يستخرج روابط من JSON هذا لأن الروابط داخل detailsPage.byId/bySlug وليس key مثل url/href؛ استخدم هارفيستر JSON مخصصًا أو اجمع مع صفحة HTML. ترتيب news الافتراضي ليس بالأحدث لذا يجب تمرير sort=publishDate,desc. لا توجد خلاصة RSS/Atom، وsitemap.xml لا يفصل التعاميم. TLS سليم ولا حاجة إلى ترويسات خاصة عدا Accept/Accept-Language للغة العربية."
+  {
+   "url": "https://backend.nca.gov.sa/api/public/cms/content/frameworks-and-standard-list?size=100&page=0",
+   "kind": "json-api",
+   "headers": [],
+   "note": "قائمة «الأطر والمعايير» (totalElements=6) ومنها المعايير الوطنية للتشفير NCS المحدثة 2026-12-13 (id=186، schemaSlug=frameworks-and-standard-list) مع values.attachments[].value[].directLink/externalLink لملف PDF."
+  },
+  {
+   "url": "https://backend.nca.gov.sa/api/public/cms/content/guidelines-list?size=100&page=0",
+   "kind": "json-api",
+   "headers": [],
+   "note": "قائمة «الأدلة الإرشادية» (totalElements=5): cgec, cybersecurity-toolkits, cgcliv, cglot, igcc مع روابط الصفحات وملفات PDF داخل content."
+  },
+  {
+   "url": "https://backend.nca.gov.sa/api/public/cms/content/news?size=50&page=0&sort=publishDate,desc",
+   "kind": "json-api",
+   "headers": [],
+   "note": "أحدث الأخبار والإعلانات/التعاميم (totalElements=362). استخدم page للترقيم وsort=publishDate,desc للترتيب. أحدث إعلان 2026-10-02 (id=2656، slug=registration) و2026-10-30 (id=2701، cybersecurity-violations). النص الكامل عبر /public/cms/content/news/{id} أو /news/{slug}."
+  },
+  {
+   "url": "https://backend.nca.gov.sa/api/public/cms/content/search?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&size=100&page=0",
+   "kind": "json-api",
+   "headers": [],
+   "note": "البحث الداخلي الرسمي بكلمة «تعميم» (totalElements=43) ويعيد نتائج مختلطة من news وframeworks-and-standard-list وguidelines-list وnew-public-consultations وغيرها؛ استخدم q= لأي مصطلح مثل ضوابط أو أم القرى."
+  },
+  {
+   "url": "https://nca.gov.sa/ar/regulatory-documents/",
+   "kind": "section",
+   "headers": [],
+   "note": "بديل HTML رسمي لصفحة الوثائق التنظيمية (HTTP 200 ~630KB) يعرض بطاقات الوثائق وروابط «قراءة المزيد» إلى /ar/regulatory-documents/{controls-list|frameworks-and-standard-list|guidelines-list}/{slug}/."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://nca.gov.sa/ar/regulatory-documents/controls-list/ecc/",
+   "https://nca.gov.sa/ar/regulatory-documents/controls-list/ncnicc/",
+   "https://nca.gov.sa/ar/regulatory-documents/frameworks-and-standard-list/ncs/",
+   "https://nca.gov.sa/ar/regulatory-documents/guidelines-list/igcc/",
+   "https://nca.gov.sa/ar/news/registration/",
+   "https://nca.gov.sa/ar/news/cybersecurity-violations/",
+   "https://cdn.nca.gov.sa/api/public/cms/files/5cf65ef5-2be6-4d20-abf5-b1385eb6abb5_NCS-2-ar_13-12-2026-.pdf"
+  ],
+  "feeds": [],
+  "notes": "المسارات /rss.xml و/feed و/atom.xml تعيد صفحة HTML عامة (fallback) وليست خلاصة. sitemap.xml (HTTP 200، ~258KB، 1956 رابطًا) يشمل 21 رابط regulatory-documents و503 أخبار لكنه لا يفصل التعاميم. robots.txt يسمح بالزحف ويعلن sitemap.xml. واجهة CMS على backend.nca.gov.sa/api مكتشفة من ملفات JS الرسمية (قاعدة https://backend.nca.gov.sa/api). لا يوجد schema باسم circulars/announcements (تعيد 400). حقل detailsPage.byId/bySlug هو رابط الصفحة الرسمية؛ الحقول المهمة: id, schemaSlug, schemaId, contentSlug, publishDate, modifiedAt, values.title.value, values.content.value, values.attachments.value[].directLink/externalLink. أمثلة: أحدث وثيقة NCS-2: 2026 (id=186، 2026-12-13) مع PDF؛ إعلان التسجيل 2 أكتوبر 2026 (id=2656)؛ إعلان جدول تصنيف المخالفات 2026-10-30 (id=2701)؛ ضوابط خاصة بالقطاع الخاص ncnicc (id=2085، 2025-12-28). وسيط الصور/الملفات CDN: https://cdn.nca.gov.sa/api/public/cms/files/{contentId} أو directLink. TLS يتحقق عاديًا دون tls_insecure ولا توجد مصادقة أو WAF."
+ },
+ "limits": "لا يوجد قسم تعاميم مستقل ولا حقول موحدة للتعاميم؛ يجب دمج الوثائق التنظيمية الثلاث مع أخبار/إعلانات الهيئة وتصفية العناوين/النصوص بالكلمات المفتاحية (تعميم، ضوابط، إلزام، تسجيل، مخالفات) واستبعاد المرئيات العامة والأخبار غير التنظيمية. الأخبار 362 عنصرًا وتحتاج ترقيمًا عبر page/size (مثلاً size=100) وتفاصيل كل عنصر عبر /public/cms/content/news/{id} أو /news/{slug}. مستخرج inspect_websites الافتراضي لا يستخرج روابط من JSON هذا لأن الروابط داخل detailsPage.byId/bySlug وليس key مثل url/href؛ استخدم هارفيستر JSON مخصصًا أو اجمع مع صفحة HTML. ترتيب news الافتراضي ليس بالأحدث لذا يجب تمرير sort=publishDate,desc. لا توجد خلاصة RSS/Atom، وsitemap.xml لا يفصل التعاميم. TLS سليم ولا حاجة إلى ترويسات خاصة عدا Accept/Accept-Language للغة العربية."
 }

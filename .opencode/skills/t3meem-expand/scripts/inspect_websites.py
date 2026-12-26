@@ -462,7 +462,10 @@ def pending_news(state: dict[str, Any]) -> list[dict[str, Any]]:
 def _profile_sources(au: dict[str, Any], profile: dict[str, Any] | None) -> list[dict[str, Any]]:
     """Return ordered fetch sources from a profile, falling back to the authority listing."""
     default = [dict(url=(au.get('listing') or '').strip(), kind='listing', headers=[])]
-    if not profile or profile.get('strategy') == 'blocked':
+    if profile and (profile.get('strategy') == 'blocked' or profile.get('automated_disabled')
+                    or profile.get('compliance_blocked')):
+        return []
+    if not profile:
         return default
     raw = profile.get('fetch_urls')
     if not isinstance(raw, list) or not raw:
@@ -486,9 +489,17 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
                        profile: dict[str, Any] | None = None) -> dict[str, Any]:
     url = (au.get('listing') or '').strip()
     aid = au.get('id', '')
+    if au.get('automated') is False:
+        return dict(id=aid, status='skipped', error='automated_disabled', http_status=0, pages=[],
+                    candidates=[], keys=[], tls_insecure=False)
     sources = _profile_sources(au, profile)
-    if not any(s.get('url') for s in sources):
-        return dict(id=aid, status='skipped', error='no_listing_url', http_status=0, pages=[],
+    if not sources or not any(s.get('url') for s in sources):
+        err = 'automated_disabled' if profile and (profile.get('automated_disabled')
+              or profile.get('compliance_blocked') or profile.get('strategy') == 'blocked') else 'no_listing_url'
+        return dict(id=aid, status='skipped', error=err, http_status=0, pages=[],
+                    candidates=[], keys=[], tls_insecure=False)
+    if all(cm.compliance_block_reason(s.get('url') or '') for s in sources):
+        return dict(id=aid, status='skipped', error='compliance_blocked', http_status=0, pages=[],
                     candidates=[], keys=[], tls_insecure=False)
     main: dict[str, Any] | None = None
     main_source: dict[str, Any] = sources[0]

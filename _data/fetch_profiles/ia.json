@@ -1,43 +1,22 @@
 {
-  "id": "ia",
-  "authority": "هيئة التأمين",
-  "strategy": "html-section",
-  "summary": "الطريقة الرسمية المباشرة هي صفحة اللوائح https://www.ia.gov.sa/ar/Regulations وتبويب «التعاميم» (data-categoryid=3) الذي يعرضه الخادم عبر ASP.NET postback (hfSelectedCategoryId=3 ثم ترقيم rptPager) بـ 9 بطاقات في الصفحة (293 تعميمًا على 33 صفحة، آخرها 2026-08-13)، وكل بطاقة تحمل عنوانًا وتاريخًا ورابط PDF مباشرًا تحت /Regulations/. لا توجد خلاصة RSS/Atom أو واجهة JSON عامة؛ لذا يُستخدم جلب HTML مع إعادة إرسال حقول النموذج المخفية كما في harvest_ia.py.",
-  "listing": "https://www.ia.gov.sa/Regulations",
-  "headers": [
-    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-    "Accept-Language: ar,en;q=0.8"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://www.ia.gov.sa/ar/Regulations",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "Accept-Language: ar,en;q=0.8"
-      ],
-      "note": "الصفحة الرسمية للوائح هيئة التأمين (تحوّل /Regulations إليها). طلب GET يعيد هيكل الصفحة وتبويبات التصنيف وبطاقات PDF؛ لاختيار تبويب «التعاميم» (categoryid=3) يجب إرسال POST بنفس الرابط مع حقول __VIEWSTATE/__EVENTVALIDATION المخفية و hfSelectedCategoryId=3 و __EVENTTARGET=...paginationContainer و __EVENTARGUMENT=categoryChanged (منفّذ في harvest_ia.py)."
-    },
-    {
-      "url": "https://www.ia.gov.sa/ar/regulations-and-licenses/regulations",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
-        "Accept-Language: ar,en;q=0.8"
-      ],
-      "note": "المسار البديل الرسمي لنفس صفحة اللوائح (نفس بطاقات التصنيفات وروابط PDF)."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.ia.gov.sa/Regulations/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%20%D9%84%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A.pdf",
-      "https://www.ia.gov.sa/Regulations/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%20%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%20%D8%A8%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81.pdf",
-      "https://www.ia.gov.sa/Regulations/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%A8%D8%B4%D8%A3%D9%86%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B9%D9%84%D8%A7%D9%85%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D9%88%D8%A7%D8%AB%D9%82%20%D9%88%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%20%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%20%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B1%D8%A8%D8%AD%D9%8A.pdf",
-      "https://www.ia.gov.sa/Regulations/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%A8%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF%20%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9.pdf",
-      "https://www.ia.gov.sa/Regulations/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%20%D9%84%D9%84%D9%84%D9%85%D8%B3%D8%AA%D9%81%D9%8A%D8%AF%20%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%82%D9%8A.pdf"
-    ],
-    "feeds": [],
-    "notes": "تم التحقق حيًا من تبويب «التعاميم» (categoryid=3) عبر POST postback: أول صفحتين أعادتا 18 تعميمًا (9 لكل صفحة، 2025-05-15..2026-08-13)، والكتالوج الكامل 293 عنصرًا على 33 صفحة. البطاقات تحمل data-categoryid='3' مع <h3 class='nds-card-title'> وتاريخ dd/mm/yyyy ورابط href='/Regulations/<العنوان>.pdf'. أمثلة: «تعميم اعتماد الدليل الارشادي للمستفيد الحقيقي» (2026-08-05)، «تعميم بشأن الاستعلام عن المستفيد الحقيقي الخاص بقطاع الأوقاف» (2026-08-05)، «تعميم باعتماد قواعد العقوبات المالية» (2025-12-06). ملفات PDF تُخدم مباشرة بـ HTTP 200 و Content-Type: application/pdf (مثال 1,648,800 بايت). لا توجد خلاصة RSS/Atom (/ar/rss.xml و/rss.xml و/ar/feed تعيد 404). sitemap.xml يعرض 118 صفحة ثابتة فقط ولا يتضمن ملفات التعاميم. واجهات /_api و/_api/search على SharePoint تعيد صفحة خطأ عامة (12228 بايت) وليست واجهة محتوى متاحة. فهرس الدليل /Regulations/ يعيد 401 بينما الملفات المباشرة تعمل."
-  },
-  "limits": "التبويب «التعاميم» يُحمَّل فقط عبر ASP.NET server-side postback وليس بطلب GET بسيط (لا تستجيب معاملات URL مثل ?category=3 لاختيار التصنيف)؛ لذلك يلزم جلب الصفحة أولًا لاستخراج الحقول المخفية وملف الكوكيز ثم إرسال POST لكل صفحة (كما يفعل harvest_ia.py). أداة verify_site_profile تجرّب GET فقط فتتحقق من صفحة اللوائح الرسمية (التبويب الافتراضي القواعد والتعليمات مع 9 بطاقات PDF وروابط التبويبات) وليس من محتوى التبويب الثالث؛ الحصد الكامل للتعاميم يتطلب POST. لا يوجد RSS/Atom أو JSON API أو sitemap للتعاميم. شهادة TLS سليمة (ssl_verify=0) فلا حاجة لـ -k. روابط PDF تحت /Regulations/ بأسماء عربية مُرمَّزة بـ percent-encoding."
+ "id": "ia",
+ "authority": "هيئة التأمين",
+ "strategy": "blocked",
+ "summary": "الطريقة الرسمية المباشرة هي صفحة اللوائح https://www.ia.gov.sa/ar/Regulations وتبويب «التعاميم» (data-categoryid=3) الذي يعرضه الخادم عبر ASP.NET postback (hfSelectedCategoryId=3 ثم ترقيم rptPager) بـ 9 بطاقات في الصفحة (293 تعميمًا على 33 صفحة، آخرها 2026-08-13)، وكل بطاقة تحمل عنوانًا وتاريخًا ورابط PDF مباشرًا تحت /Regulations/. لا توجد خلاصة RSS/Atom أو واجهة JSON عامة؛ لذا يُستخدم جلب HTML مع إعادة إرسال حقول النموذج المخفية كما في harvest_ia.py.",
+ "listing": "https://www.ia.gov.sa/Regulations",
+ "headers": [],
+ "fetch_urls": [],
+ "discovered": {
+  "circular_urls": [],
+  "feeds": [],
+  "notes": "تم التحقق حيًا من تبويب «التعاميم» (categoryid=3) عبر POST postback: أول صفحتين أعادتا 18 تعميمًا (9 لكل صفحة، 2025-05-15..2026-08-13)، والكتالوج الكامل 293 عنصرًا على 33 صفحة. البطاقات تحمل data-categoryid='3' مع <h3 class='nds-card-title'> وتاريخ dd/mm/yyyy ورابط href='/Regulations/<العنوان>.pdf'. أمثلة: «تعميم اعتماد الدليل الارشادي للمستفيد الحقيقي» (2026-08-05)، «تعميم بشأن الاستعلام عن المستفيد الحقيقي الخاص بقطاع الأوقاف» (2026-08-05)، «تعميم باعتماد قواعد العقوبات المالية» (2025-12-06). ملفات PDF تُخدم مباشرة بـ HTTP 200 و Content-Type: application/pdf (مثال 1,648,800 بايت). لا توجد خلاصة RSS/Atom (/ar/rss.xml و/rss.xml و/ar/feed تعيد 404). sitemap.xml يعرض 118 صفحة ثابتة فقط ولا يتضمن ملفات التعاميم. واجهات /_api و/_api/search على SharePoint تعيد صفحة خطأ عامة (12228 بايت) وليست واجهة محتوى متاحة. فهرس الدليل /Regulations/ يعيد 401 بينما الملفات المباشرة تعمل.",
+  "disabled_urls": [
+   "https://www.ia.gov.sa/ar/Regulations",
+   "https://www.ia.gov.sa/ar/regulations-and-licenses/regulations"
+  ]
+ },
+ "limits": "التبويب «التعاميم» يُحمَّل فقط عبر ASP.NET server-side postback وليس بطلب GET بسيط (لا تستجيب معاملات URL مثل ?category=3 لاختيار التصنيف)؛ لذلك يلزم جلب الصفحة أولًا لاستخراج الحقول المخفية وملف الكوكيز ثم إرسال POST لكل صفحة (كما يفعل harvest_ia.py). أداة verify_site_profile تجرّب GET فقط فتتحقق من صفحة اللوائح الرسمية (التبويب الافتراضي القواعد والتعليمات مع 9 بطاقات PDF وروابط التبويبات) وليس من محتوى التبويب الثالث؛ الحصد الكامل للتعاميم يتطلب POST. لا يوجد RSS/Atom أو JSON API أو sitemap للتعاميم. شهادة TLS سليمة (ssl_verify=0) فلا حاجة لـ -k. روابط PDF تحت /Regulations/ بأسماء عربية مُرمَّزة بـ percent-encoding.",
+ "automated_disabled": true,
+ "compliance_blocked": true,
+ "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/ia.json"
 }

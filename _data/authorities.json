@@ -19,7 +19,8 @@
   "coverage_sources": [
    "sama"
   ],
-  "notes": "كتيب القواعد — تعاميم البنك المركزي"
+  "notes": "كتيب القواعد — تعاميم البنك المركزي",
+  "automated": false
  },
  {
   "id": "sfda",
@@ -39,7 +40,8 @@
   "coverage_sources": [
    "uqn"
   ],
-  "notes": "أعداد الجمعة — التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات"
+  "notes": "أعداد الجمعة — التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات",
+  "automated": false
  },
  {
   "id": "arbiter",
@@ -49,7 +51,8 @@
   "coverage_sources": [
    "arbiter"
   ],
-  "notes": "يغطي وزارة العدل، الموانئ، السياحة، الغذاء والدواء، ساما، هيئة السوق، المراجعين والمحاسبين، أمانة جدة؛ آخر تحديث له 2026-11-18"
+  "notes": "يغطي وزارة العدل، الموانئ، السياحة، الغذاء والدواء، ساما، هيئة السوق، المراجعين والمحاسبين، أمانة جدة؛ آخر تحديث له 2026-11-18",
+  "automated": false
  },
  {
   "id": "zatca",
@@ -74,7 +77,8 @@
   "name": "هيئة التأمين",
   "method": "manual",
   "listing": "https://www.ia.gov.sa/Regulations",
-  "notes": "تبويب «التعاميم» في صفحة اللوائح (يُحمَّل ديناميكيًا) + إفصاحات تداول السعودية + مجمّعا رفوف/ريحان"
+  "notes": "تبويب «التعاميم» في صفحة اللوائح (يُحمَّل ديناميكيًا) + إفصاحات تداول السعودية + مجمّعا رفوف/ريحان",
+  "automated": false
  },
  {
   "id": "chi",
@@ -113,7 +117,8 @@
   "name": "وزارة الصحة",
   "method": "manual",
   "listing": "https://www.moh.gov.sa/",
-  "notes": "تعاميم الوزارة للمنشآت الصحية"
+  "notes": "تعاميم الوزارة للمنشآت الصحية",
+  "automated": false
  },
  {
   "id": "moe",
@@ -220,14 +225,16 @@
   "name": "الهيئة السعودية للملكية الفكرية",
   "method": "manual",
   "listing": "https://saip.gov.sa/",
-  "notes": "تعاميم الملكية الفكرية"
+  "notes": "تعاميم الملكية الفكرية",
+  "automated": false
  },
  {
   "id": "edaa",
   "name": "مركز إيداع الأوراق المالية وتداول السعودية",
   "method": "manual",
   "listing": "https://www.saudiexchange.sa/",
-  "notes": "تعاميم السوق وإيداع للشركات المدرجة"
+  "notes": "تعاميم السوق وإيداع للشركات المدرجة",
+  "automated": false
  },
  {
   "id": "gae",
@@ -390,7 +397,8 @@
   "name": "الهيئة السعودية للفضاء",
   "method": "manual",
   "listing": "https://ssa.gov.sa/",
-  "notes": "تعاميم أنشطة الفضاء"
+  "notes": "تعاميم أنشطة الفضاء",
+  "automated": false
  },
  {
   "id": "sago",
@@ -433,7 +441,8 @@
   "name": "الهيئة العامة للمعارض والمؤتمرات",
   "method": "manual",
   "listing": "https://www.scega.gov.sa/",
-  "notes": "تعاميم المعارض والمؤتمرات — تصحيح المضيف إلى www.scega.gov.sa (شهادة النطاق القديم scega.gov.sa غير مطابقة)."
+  "notes": "تعاميم المعارض والمؤتمرات — تصحيح المضيف إلى www.scega.gov.sa (شهادة النطاق القديم scega.gov.sa غير مطابقة).",
+  "automated": false
  },
  {
   "id": "bawadir",
@@ -443,7 +452,8 @@
   "coverage_sources": [
    "bawadir"
   ],
-  "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py."
+  "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py.",
+  "automated": false
  },
  {
   "id": "mt",
@@ -463,7 +473,8 @@
   "coverage_sources": [
    "mawani"
   ],
-  "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)"
+  "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)",
+  "automated": false
  },
  {
   "id": "balady",
@@ -495,7 +506,8 @@
   "method": "manual",
   "listing": "https://www.dgda.gov.sa/ar/",
   "bawadir_id": "dgda",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
  },
  {
   "id": "ecza",
@@ -559,7 +571,8 @@
   "method": "manual",
   "listing": "https://www.gso.org.sa/ar/",
   "bawadir_id": "gso",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
  },
  {
   "id": "hasi",
@@ -703,7 +716,8 @@
   "method": "manual",
   "listing": "https://sgs.gov.sa/",
   "bawadir_id": "sgs",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
  },
  {
   "id": "sjc",

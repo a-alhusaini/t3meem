@@ -1,0 +1,28 @@
+{
+ "version": 1,
+ "updated": "2026-12-26",
+ "reason": "Authorities whose ToS/robots prohibit automated fetching or public archiving without written permission; manual/permission-only. See _data/tos_profiles/*.json for evidence.",
+ "blocked_hosts": [
+  "bawadir.io",
+  "rufof.com",
+  "rulebook.sama.gov.sa",
+  "dgda.gov.sa",
+  "gso.org.sa",
+  "ia.gov.sa",
+  "saip.gov.sa",
+  "scega.gov.sa",
+  "ssa.gov.sa",
+  "uqn.gov.sa",
+  "mawani.gov.sa",
+  "laws-gateway.moj.gov.sa",
+  "www.moh.gov.sa",
+  "www.scega.gov.sa",
+  "www.dgda.gov.sa",
+  "sgs.gov.sa",
+  "www.ia.gov.sa",
+  "www.uqn.gov.sa",
+  "www.saudiexchange.sa",
+  "www.gso.org.sa"
+ ],
+ "blocked_url_prefixes": []
+}

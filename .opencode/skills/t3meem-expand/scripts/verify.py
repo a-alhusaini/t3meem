@@ -177,7 +177,8 @@ def verify(repo: Path) -> dict:
 
     for i in items:
         if not i.get('pdf') and not i.get('html') and not i.get('img'):
-            fail(f'no local original: {i["id"]}')
+            if not (i.get('link_only') and str(i.get('source') or '').startswith(('http://', 'https://'))):
+                fail(f'no local original: {i["id"]}')
         for k in ('pdf', 'html', 'img'):
             p = i.get(k)
             if p:

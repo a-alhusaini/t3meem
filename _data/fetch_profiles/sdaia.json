@@ -1,55 +1,51 @@
 {
-  "id": "sdaia",
-  "authority": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
-  "strategy": "html-with-headers",
-  "summary": "أفضل مصدر رسمي مباشر لتعاميم ولوائح وسياسات حماية البيانات والذكاء الاصطناعي هو صفحة «أنظمة ولوائح الهيئة السعودية للبيانات والذكاء الاصطناعي» (SharePoint HTML ثابت) التي تجمع في صفحة واحدة 39 ملف PDF/رابطًا تنظيميًا (نظام حماية البيانات الشخصية ولائحته التنفيذية، ضوابط ومواصفات إدارة البيانات الوطنية، سياسات تصنيف/مشاركة/حرية المعلومات/البيانات المفتوحة، أدلة الاسترشادية، مبادئ أخلاقيات الذكاء الاصطناعي ومبادئ الذكاء الاصطناعي التوليدي والتزييف العميق وإطار تبنّي الذكاء الاصطناعي). الموقع خلف WAF يقطع الاتصال مع User-Agent الافتراضي لـ curl ويرفض User-Agent المختصر، لذا يلزم ترويسة User-Agent متصفح Chrome كاملة مع Accept-Language؛ TLS صالح دون -k ولا توجد حاجة لـ JavaScript أو cookies. تُضاف صفحة أرشيف الأنظمة واللوائح عبر DataSource الرسمي لالتقاط الوثائق الملغاة/المعدّلة، والنسخة الإنجليزية للمطابقة.",
-  "listing": "https://sdaia.gov.sa/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-      ],
-      "note": "الصفحة الرسمية الجامعة للأنظمة واللوائح والسياسات والضوابط والأدلة ومبادئ الذكاء الاصطناعي؛ تعيد HTTP 200 وHTML ثابتًا (~92KB) فيه 39 رابط PDF فريدًا ضمن 30 قسمًا/مرساة (#section1..#section34) دون JavaScript. هي البديل الرسمي الأقرب لقسم «التعاميم» في سدايا."
-    },
-    {
-      "url": "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
-      ],
-      "note": "النسخة الإنجليزية المطابقة (HTTP 200، ~90KB، 41 رابط PDF) للمقارنة الثنائية اللغة واستخراج العناوين الإنجليزية."
-    },
-    {
-      "url": "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-      ],
-      "note": "مصدر البيانات الرسمي (HTML/XML fragment بحجم ~12.5KB) الذي تستدعيه صفحة «أرشيف الأنظمة واللوائح» عبر AJAX؛ يحتوي 5 وثائق مؤرشفة بصيغة <site Title=\"...\" URL=\"...\" /> (سياسة حماية البيانات الشخصية، سياسة مشاركة البيانات، سياسة حماية بيانات الأطفال، القواعد العامة لنقل البيانات خارج الحدود، لائحة نقل البيانات الشخصية خارج المملكة). يُستخدم لالتقاط الوثائق غير السارية."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalDataProtectionLawAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLawAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataManagementPersonalDataProtectionStandardsAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataClassificationPolicyAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataSharingPolicyAR.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/FreedomOfInformationPolicyAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Documents/OpenDataPolicyAr.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenerativeAIPublicAR.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Files/File0001.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf",
-      "https://sdaia.gov.sa/ar/SDAIA/about/ArchivesRegulationsAndPolicies/PersonalDataProtectionPolicy.pdf"
-    ],
-    "feeds": [],
-    "notes": "أثبت الفحص الحي أن صفحة الأنظمة واللوائح العربية تعيد HTTP 200 بحجم 91,941 بايت مع 44 رابطًا مستخرجًا و7 مرشحين حسب مستخرج المشروع و39 رابط PDF فريدًا (بما فيها 4 روابط بنفس ملف DataManagementPersonalDataProtectionStandardsAr.pdf مع #page=). تشمل الوثائق: الترتيبات التنظيمية لسدايا، ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، سياسة تصنيف البيانات، نظام حماية البيانات الشخصية، لائحته التنفيذية، لائحة نقل البيانات الشخصية خارج المملكة، قواعد عمل لجان النظر، قواعد تعيين مسؤول حماية البيانات، سياسة مشاركة البيانات، سياسة حرية المعلومات، سياسة البيانات المفتوحة، سياسة تحقيق الإيرادات من البيانات، دليل تقويم مخاطر نقل البيانات، دليل سياسة الخصوصية، دليل الحد الأدنى من البيانات، القواعد المنظمة للسجل الوطني، القواعد العامة للاستخدام الثانوي، دليل القواعد المشتركة الملزمة (BCR)، البنود التعاقدية القياسية، دليل إتلاف البيانات وإخفاء الهوية، دليل حالات الإفصاح، دليل سجلات أنشطة المعالجة، دليل حوادث تسرب البيانات، قواعد تراخيص وإصدار شهادات الاعتماد، مبادئ أخلاقيات الذكاء الاصطناعي، مبادئ الذكاء الاصطناعي التوليدي للجهات الحكومية وللعموم، مبادئ التزييف العميق، إطار تبنّي الذكاء الاصطناعي، وأطر كفايات ومعايير التعليم والبرامج الأكاديمية. النسخة الإنجليزية تعيد 200 بحجم 89,939 بايت و46 رابطًا و41 PDF. مثال تحقق ملف PDF: PersonalDataProtectionLawAr.pdf يعيد 200 بنوع application/pdf وحجم 772,297 بايت (16 صفحة)، وGenAIGuidelinesForGovernmentARCompressed.pdf يعيد 200 بنوع application/pdf وحجم 4,243,386 بايت (30 صفحة). مصدر الأرشيف يعيد 12,588 بايت و5 عناصر <site> بروابط PDF تعيد 200 (مثال PersonalDataProtectionPolicy.pdf بحجم 250,515 بايت، 8 صفحات). Sitemap الرسمي المعلن في robots.txt هو https://sdaia.gov.sa/sitemap.xml (200، 226 رابطًا) ويضم RegulationsAndPolicies.aspx وArchivesRegulationsAndPolicies.aspx فقط دون ملفات PDF؛ sitemap_index.xml يعيد صفحة WAF «Request Rejected». لا توجد خلاصة RSS/Atom: /ar/rss و/ar/rss.xml و/ar/feed.xml و/ar/atom.xml تعيد 404، و?RSS=1 يعيد نفس HTML. لا يوجد JSON API للمحتوى؛ /sdaiaapi/api/home/getinternalpagenavdata يعيد JSON لقائمة التنقل فقط (32,613 بايت) ولا يسرد الوثائق. صفحات SharePoint REST مثل /ar/_api/search/query و/_api/web/lists وsitemap_index.xml يرفضها WAF بصفحة «Request Rejected» (246 بايت). صفحة حماية البيانات /ar/Research/Pages/DataProtection.aspx (200، ~57KB) تعرض نفس النظام واللائحة التنفيذية مع لائحة نقل البيانات، وتصلح مصدرًا مساندًا. robots.txt (تحديث 2026-09-30) يمنع /_layouts/ و/Lists/ و/*listform.aspx ويعلن sitemap.xml."
+ "id": "sdaia",
+ "authority": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+ "strategy": "html-with-headers",
+ "summary": "أفضل مصدر رسمي مباشر لتعاميم ولوائح وسياسات حماية البيانات والذكاء الاصطناعي هو صفحة «أنظمة ولوائح الهيئة السعودية للبيانات والذكاء الاصطناعي» (SharePoint HTML ثابت) التي تجمع في صفحة واحدة 39 ملف PDF/رابطًا تنظيميًا (نظام حماية البيانات الشخصية ولائحته التنفيذية، ضوابط ومواصفات إدارة البيانات الوطنية، سياسات تصنيف/مشاركة/حرية المعلومات/البيانات المفتوحة، أدلة الاسترشادية، مبادئ أخلاقيات الذكاء الاصطناعي ومبادئ الذكاء الاصطناعي التوليدي والتزييف العميق وإطار تبنّي الذكاء الاصطناعي). الموقع خلف WAF يقطع الاتصال مع User-Agent الافتراضي لـ curl ويرفض User-Agent المختصر، لذا يلزم ترويسة User-Agent متصفح Chrome كاملة مع Accept-Language؛ TLS صالح دون -k ولا توجد حاجة لـ JavaScript أو cookies. تُضاف صفحة أرشيف الأنظمة واللوائح عبر DataSource الرسمي لالتقاط الوثائق الملغاة/المعدّلة، والنسخة الإنجليزية للمطابقة.",
+ "listing": "https://sdaia.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+   "kind": "section",
+   "headers": [
+    "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+   ],
+   "note": "الصفحة الرسمية الجامعة للأنظمة واللوائح والسياسات والضوابط والأدلة ومبادئ الذكاء الاصطناعي؛ تعيد HTTP 200 وHTML ثابتًا (~92KB) فيه 39 رابط PDF فريدًا ضمن 30 قسمًا/مرساة (#section1..#section34) دون JavaScript. هي البديل الرسمي الأقرب لقسم «التعاميم» في سدايا."
   },
-  "limits": "يلزم User-Agent متصفح كامل: curl بالـ User-Agent الافتراضي يفشل باتصال فارغ (HTTP 000 / unexpected eof)، وUser-Agent المختصر «Mozilla/5.0» يعيد HTTP 200 بصفحة WAF «Request Rejected» (244-247 بايت)؛ مع Chrome UA كامل تعيد الصفحة 200. يجب عدم تكرار الترويسات (User-Agent/Accept) لأن WAF يرفض الطلب بصفحة Request Rejected عند إرسال ترويسة مكررة؛ لذلك تُترك headers العامة فارغة وتوضع الترويسات مرة واحدة لكل URL، وcm.fetch_page يضيف Accept-Language تلقائيًا. TLS صالح ومتحقق منه دون -k. الصفحة لا تحتوي قسمًا بعنوان «تعاميم» ولا تواريخ نشر لكل وثيقة (لا توجد صفحات تفاصيل فردية)؛ الوثائق ملفات PDF مباشرة يجب تنزيلها واستخراج النص/التاريخ منها عند الحاجة. صفحة الأرشيف تعرض محتواها عبر DataSource منفصل (XML attributes وليس <a href>) فيلزم تحليل <site Title URL> يدويًا. بعض الوثائق مشتركة بين عدة أقسام عبر روابط #page= فيجب إزالة التكرار حسب مسار PDF دون fragment. Sitemap لا يسرد PDFs، وRSS/Atom غير موجودة، وبحث SharePoint REST محجوب بـ WAF؛ الصفحة الثابتة هي المصدر الكامل المتاح. robots.txt يمنع مسارات نظام SharePoint و/Lists/ فیلزم الالتزام بها وعدم طلب تلك المسارات."
+  {
+   "url": "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+   "kind": "section",
+   "headers": [
+    "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+   ],
+   "note": "النسخة الإنجليزية المطابقة (HTTP 200، ~90KB، 41 رابط PDF) للمقارنة الثنائية اللغة واستخراج العناوين الإنجليزية."
+  },
+  {
+   "url": "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
+   "kind": "section",
+   "headers": [],
+   "note": "مصدر البيانات الرسمي (HTML/XML fragment بحجم ~12.5KB) الذي تستدعيه صفحة «أرشيف الأنظمة واللوائح» عبر AJAX؛ يحتوي 5 وثائق مؤرشفة بصيغة <site Title=\"...\" URL=\"...\" /> (سياسة حماية البيانات الشخصية، سياسة مشاركة البيانات، سياسة حماية بيانات الأطفال، القواعد العامة لنقل البيانات خارج الحدود، لائحة نقل البيانات الشخصية خارج المملكة). يُستخدم لالتقاط الوثائق غير السارية."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalDataProtectionLawAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLawAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataManagementPersonalDataProtectionStandardsAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataClassificationPolicyAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataSharingPolicyAR.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/FreedomOfInformationPolicyAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Documents/OpenDataPolicyAr.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenerativeAIPublicAR.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Files/File0001.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf",
+   "https://sdaia.gov.sa/ar/SDAIA/about/ArchivesRegulationsAndPolicies/PersonalDataProtectionPolicy.pdf"
+  ],
+  "feeds": [],
+  "notes": "أثبت الفحص الحي أن صفحة الأنظمة واللوائح العربية تعيد HTTP 200 بحجم 91,941 بايت مع 44 رابطًا مستخرجًا و7 مرشحين حسب مستخرج المشروع و39 رابط PDF فريدًا (بما فيها 4 روابط بنفس ملف DataManagementPersonalDataProtectionStandardsAr.pdf مع #page=). تشمل الوثائق: الترتيبات التنظيمية لسدايا، ضوابط ومواصفات إدارة البيانات الوطنية وحوكمتها وحماية البيانات الشخصية، سياسة تصنيف البيانات، نظام حماية البيانات الشخصية، لائحته التنفيذية، لائحة نقل البيانات الشخصية خارج المملكة، قواعد عمل لجان النظر، قواعد تعيين مسؤول حماية البيانات، سياسة مشاركة البيانات، سياسة حرية المعلومات، سياسة البيانات المفتوحة، سياسة تحقيق الإيرادات من البيانات، دليل تقويم مخاطر نقل البيانات، دليل سياسة الخصوصية، دليل الحد الأدنى من البيانات، القواعد المنظمة للسجل الوطني، القواعد العامة للاستخدام الثانوي، دليل القواعد المشتركة الملزمة (BCR)، البنود التعاقدية القياسية، دليل إتلاف البيانات وإخفاء الهوية، دليل حالات الإفصاح، دليل سجلات أنشطة المعالجة، دليل حوادث تسرب البيانات، قواعد تراخيص وإصدار شهادات الاعتماد، مبادئ أخلاقيات الذكاء الاصطناعي، مبادئ الذكاء الاصطناعي التوليدي للجهات الحكومية وللعموم، مبادئ التزييف العميق، إطار تبنّي الذكاء الاصطناعي، وأطر كفايات ومعايير التعليم والبرامج الأكاديمية. النسخة الإنجليزية تعيد 200 بحجم 89,939 بايت و46 رابطًا و41 PDF. مثال تحقق ملف PDF: PersonalDataProtectionLawAr.pdf يعيد 200 بنوع application/pdf وحجم 772,297 بايت (16 صفحة)، وGenAIGuidelinesForGovernmentARCompressed.pdf يعيد 200 بنوع application/pdf وحجم 4,243,386 بايت (30 صفحة). مصدر الأرشيف يعيد 12,588 بايت و5 عناصر <site> بروابط PDF تعيد 200 (مثال PersonalDataProtectionPolicy.pdf بحجم 250,515 بايت، 8 صفحات). Sitemap الرسمي المعلن في robots.txt هو https://sdaia.gov.sa/sitemap.xml (200، 226 رابطًا) ويضم RegulationsAndPolicies.aspx وArchivesRegulationsAndPolicies.aspx فقط دون ملفات PDF؛ sitemap_index.xml يعيد صفحة WAF «Request Rejected». لا توجد خلاصة RSS/Atom: /ar/rss و/ar/rss.xml و/ar/feed.xml و/ar/atom.xml تعيد 404، و?RSS=1 يعيد نفس HTML. لا يوجد JSON API للمحتوى؛ /sdaiaapi/api/home/getinternalpagenavdata يعيد JSON لقائمة التنقل فقط (32,613 بايت) ولا يسرد الوثائق. صفحات SharePoint REST مثل /ar/_api/search/query و/_api/web/lists وsitemap_index.xml يرفضها WAF بصفحة «Request Rejected» (246 بايت). صفحة حماية البيانات /ar/Research/Pages/DataProtection.aspx (200، ~57KB) تعرض نفس النظام واللائحة التنفيذية مع لائحة نقل البيانات، وتصلح مصدرًا مساندًا. robots.txt (تحديث 2026-09-30) يمنع /_layouts/ و/Lists/ و/*listform.aspx ويعلن sitemap.xml."
+ },
+ "limits": "يلزم User-Agent متصفح كامل: curl بالـ User-Agent الافتراضي يفشل باتصال فارغ (HTTP 000 / unexpected eof)، وUser-Agent المختصر «Mozilla/5.0» يعيد HTTP 200 بصفحة WAF «Request Rejected» (244-247 بايت)؛ مع Chrome UA كامل تعيد الصفحة 200. يجب عدم تكرار الترويسات (User-Agent/Accept) لأن WAF يرفض الطلب بصفحة Request Rejected عند إرسال ترويسة مكررة؛ لذلك تُترك headers العامة فارغة وتوضع الترويسات مرة واحدة لكل URL، وcm.fetch_page يضيف Accept-Language تلقائيًا. TLS صالح ومتحقق منه دون -k. الصفحة لا تحتوي قسمًا بعنوان «تعاميم» ولا تواريخ نشر لكل وثيقة (لا توجد صفحات تفاصيل فردية)؛ الوثائق ملفات PDF مباشرة يجب تنزيلها واستخراج النص/التاريخ منها عند الحاجة. صفحة الأرشيف تعرض محتواها عبر DataSource منفصل (XML attributes وليس <a href>) فيلزم تحليل <site Title URL> يدويًا. بعض الوثائق مشتركة بين عدة أقسام عبر روابط #page= فيجب إزالة التكرار حسب مسار PDF دون fragment. Sitemap لا يسرد PDFs، وRSS/Atom غير موجودة، وبحث SharePoint REST محجوب بـ WAF؛ الصفحة الثابتة هي المصدر الكامل المتاح. robots.txt يمنع مسارات نظام SharePoint و/Lists/ فیلزم الالتزام بها وعدم طلب تلك المسارات."
 }

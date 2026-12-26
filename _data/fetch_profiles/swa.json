@@ -1,54 +1,46 @@
 {
-  "id": "swa",
-  "authority": "الهيئة السعودية للمياه (SWA)",
-  "strategy": "html-section",
-  "summary": "الموقع الرسمي (Angular SSR) يعيد HTML خادميًا كامل المحتوى دون WAF: قسم «الأنظمة واللوائح والقرارات» /ar/regulations-rules يعرض جدول مستندات تنظيمية بروابط PDF مباشرة على swa-cdn.swa.gov.sa و/أو assets/regulationsRules/، وقسم «أخبار الهيئة» /ar/news يعرض الأخبار والإعلانات المؤرخة بروابط تفصيلية /ar/news/<slug>، بينما يسرد sitemap.xml الرسمي جميع روابط الأخبار (224 رابطًا عربيًا) والصفحات الثابتة. لا توجد خلاصة RSS/Atom ولا واجهة JSON لقائمة التعاميم؛ توجد واجهة بحث JSON مساعدة /ar/api/search?term=... ولكنها ليست قائمة شاملة. الطريقة الأفضل: حصد صفحتي HTML الرسميتين + sitemap لاكتشاف الروابط.",
-  "listing": "https://www.swa.gov.sa/ar/",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://www.swa.gov.sa/ar/regulations-rules",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم الأنظمة واللوائح والقرارات الرسمي (HTTP 200، HTML خادمي): جدول يعرض 10 صفوف من أصل 35 مستندًا بعنوان عربي وتصنيف (الأنظمة واللوائح / القرارات / الأدلة والقواعد والأطر التنظيمية / الأكواد والمعايير) ورابط «تنزيل» لملف PDF مباشر على swa-cdn.swa.gov.sa أو /assets/regulationsRules/. الترقيم يتم في المتصفح (client-side) ولا يستجيب لمعامل ?page، لكن كتالوج المستندات الـ35 كاملًا مضمّن في حزمة JavaScript الرسمية chunk-LBWOH2WW.js (راجع discovered.notes)."
-    },
-    {
-      "url": "https://www.swa.gov.sa/ar/news",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم أخبار الهيئة السعودية للمياه (HTTP 200، HTML خادمي): 9 بطاقات لكل صفحة من إجمالي 224 خبرًا/إعلانًا، كل بطاقة تحمل عنوانًا وتاريخًا (مثل Dec 23, 2026) ورابط تفصيلي /ar/news/<slug> (ورابط «اقرأ المزيد»). الترقيم client-side ولا يستجيب لمعامل ?page؛ استخدم sitemap.xml لتعداد جميع روابط الأخبار ثم اجلب صفحة الخبر التفصيلية (HTTP 200 وتحتوي التاريخ والنص الكامل)."
-    },
-    {
-      "url": "https://www.swa.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200، application/xml، نحو 84KB، 696 رابط <loc>): تسرد جميع صفحات الأخبار /ar/news/<slug> و/ar/news/<id> (224 رابطًا عربيًا) والصفحات الثابتة مثل /ar/regulations-rules و/ar/media-library، لكنها لا تسرد ملفات PDF للمستندات التنظيمية."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://swa-cdn.swa.gov.sa/Reports/Rules_and_conditions_for_a_non-network_water_services_management_license.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/tariff-261123-ar.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/Arabic_version_11_4%20original_2.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/WWSPG-1.5.1.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/Water_Meter_Inspection_Guide_2025.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/GIWSP-ar.pdf",
-      "https://swa-cdn.swa.gov.sa/ServiceGuides/ar/RPWWstSADDP.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/WSTG_V8.pdf",
-      "https://swa-cdn.swa.gov.sa/Reports/Water_Sector_Regulatory_Documents_2026_1447H.pdf",
-      "https://www.swa.gov.sa/ar/news/Launches",
-      "https://www.swa.gov.sa/ar/news/SWaIssues"
-    ],
-    "feeds": [],
-    "notes": "الفحص الحي (2026-12-26): https://www.swa.gov.sa/ar/ يعيد 200 (HTML خادمي ~179KB) بلا WAF. robots.txt (200) يسمح بالزحف (Disallow فارغ) ويعلن Sitemap: https://www.swa.gov.sa/sitemap.xml. sitemap.xml يعيد 200 application/xml (~84KB) و696 رابطًا: 224 رابط /ar/news/<slug> عربيًا (بما فيها /ar/news/Launches و/ar/news/SWaIssues) وصفحات ثابتة، ولا يتضمن أي PDF. /ar/regulations-rules يعيد 200 (HTML ~151KB) ويعرض 10 صفوف من 35 مستندًا مع روابط PDF مباشرة (swa-cdn.swa.gov.sa/Reports/... وswa-cdn.swa.gov.sa/ServiceGuides/ar/RPWWstSADDP.pdf ورابط نسبي ../../assets/regulationsRules/Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services.pdf)؛ الرابط النسبي يُحسم إلى https://www.swa.gov.sa/assets/regulationsRules/<name> عند الحاجة. كتالوج المستندات الكامل (35 مستندًا بعناوينها العربية/الإنجليزية وتصنيفاتها وصيغة PDF لكل لغة) مضمّن في حزمة JavaScript الرسمية https://www.swa.gov.sa/ar/chunk-LBWOH2WW.js (38 عنصر TitleAr منها نسخة إنجليزية/عربية)؛ الصفحة الإنجليزية /en/regulations-rules تعيد 200 وتعرض 10 صفوف إنجليزية بروابط PDF مختلفة. /ar/news يعيد 200 (HTML ~138KB) ويعرض 9 بطاقات مؤرخة من أصل 224 («إظهار 1 إلى 9 من 224»)؛ صفحة الخبر /ar/news/<slug> تعيد 200 وتحتوي التاريخ والنص الكامل (مثال /ar/news/Launches). /ar/media-library يعيد 200 (24 عنصر وسائط). واجهة JSON رسمية للبحث: https://www.swa.gov.sa/ar/api/search?term=<query> (ونسخة /api/search تحوّل 301 إلى /ar/api/search) تعيد 200 application/json كمصفوفة عناصر بحقول route, title, description, snippet, score (مثال term=نظام يعيد روابط أخبار؛ term=التعاميم يعيد [] لأنها لا تفهرس المستندات التنظيمية). لا توجد خلاصة RSS/Atom: /ar/rss.xml و/rss.xml و/ar/feed و/feed و/sitemap_index.xml كلها 404. TLS متحقق (HTTP/2 عبر Cloudflare، ssl_verify_result=0) ولا حاجة لترويسات خاصة أو ملفات تعريف ارتباط؛ يكفي User-Agent متصفح."
+ "id": "swa",
+ "authority": "الهيئة السعودية للمياه (SWA)",
+ "strategy": "html-section",
+ "summary": "الموقع الرسمي (Angular SSR) يعيد HTML خادميًا كامل المحتوى دون WAF: قسم «الأنظمة واللوائح والقرارات» /ar/regulations-rules يعرض جدول مستندات تنظيمية بروابط PDF مباشرة على swa-cdn.swa.gov.sa و/أو assets/regulationsRules/، وقسم «أخبار الهيئة» /ar/news يعرض الأخبار والإعلانات المؤرخة بروابط تفصيلية /ar/news/<slug>، بينما يسرد sitemap.xml الرسمي جميع روابط الأخبار (224 رابطًا عربيًا) والصفحات الثابتة. لا توجد خلاصة RSS/Atom ولا واجهة JSON لقائمة التعاميم؛ توجد واجهة بحث JSON مساعدة /ar/api/search?term=... ولكنها ليست قائمة شاملة. الطريقة الأفضل: حصد صفحتي HTML الرسميتين + sitemap لاكتشاف الروابط.",
+ "listing": "https://www.swa.gov.sa/ar/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.swa.gov.sa/ar/regulations-rules",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم الأنظمة واللوائح والقرارات الرسمي (HTTP 200، HTML خادمي): جدول يعرض 10 صفوف من أصل 35 مستندًا بعنوان عربي وتصنيف (الأنظمة واللوائح / القرارات / الأدلة والقواعد والأطر التنظيمية / الأكواد والمعايير) ورابط «تنزيل» لملف PDF مباشر على swa-cdn.swa.gov.sa أو /assets/regulationsRules/. الترقيم يتم في المتصفح (client-side) ولا يستجيب لمعامل ?page، لكن كتالوج المستندات الـ35 كاملًا مضمّن في حزمة JavaScript الرسمية chunk-LBWOH2WW.js (راجع discovered.notes)."
   },
-  "limits": "صفحة /ar/regulations-rules تعرض خادميًا أول 10 مستندات فقط من 35، والترقيم يتم في المتصفح (client-side) ولا تتغير النتيجة مع ?page=2؛ للحصول على الكتالوج الكامل برمجيًا إما قراءة البيانات المضمّنة في حزمة JS الرسمية chunk-LBWOH2WW.js (أو محاكاة النقر في متصفح) أو الاعتماد على الصفوف المعروضة. لا توجد صفحة تعاميم منفصلة ولا خلاصة RSS/Atom ولا واجهة JSON لقائمة المستندات/الأخبار. صفحة /ar/news تعرض 9 من 224 خبرًا فقط خادميًا والترقيم client-side؛ يُستكمل التعداد عبر sitemap.xml ثم جلب صفحات الأخبار التفصيلية. بعض عناوين PDF تحتوي مسافات/أقواس/حروفًا عربية مشفرة URL-encoding (وبعض الروابط نسبية ../../assets/regulationsRules/...) فيجب حسمها وفك ترميزها عند المقارنة. لا يفرّق الموقع بين «تعميم» و«قرار/لائحة/دليل» في التصنيفات، فيلزم التصنيف بالكلمات المفتاحية. واجهة البحث /ar/api/search لا تفهرس ملفات المستندات التنظيمية؛ لا حاجة لسقوط TLS غير المتحقق."
+  {
+   "url": "https://www.swa.gov.sa/ar/news",
+   "kind": "listing",
+   "headers": [],
+   "note": "قسم أخبار الهيئة السعودية للمياه (HTTP 200، HTML خادمي): 9 بطاقات لكل صفحة من إجمالي 224 خبرًا/إعلانًا، كل بطاقة تحمل عنوانًا وتاريخًا (مثل Dec 23, 2026) ورابط تفصيلي /ar/news/<slug> (ورابط «اقرأ المزيد»). الترقيم client-side ولا يستجيب لمعامل ?page؛ استخدم sitemap.xml لتعداد جميع روابط الأخبار ثم اجلب صفحة الخبر التفصيلية (HTTP 200 وتحتوي التاريخ والنص الكامل)."
+  },
+  {
+   "url": "https://www.swa.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200، application/xml، نحو 84KB، 696 رابط <loc>): تسرد جميع صفحات الأخبار /ar/news/<slug> و/ar/news/<id> (224 رابطًا عربيًا) والصفحات الثابتة مثل /ar/regulations-rules و/ar/media-library، لكنها لا تسرد ملفات PDF للمستندات التنظيمية."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://swa-cdn.swa.gov.sa/Reports/Rules_and_conditions_for_a_non-network_water_services_management_license.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/tariff-261123-ar.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/Arabic_version_11_4%20original_2.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/WWSPG-1.5.1.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/Water_Meter_Inspection_Guide_2025.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/GIWSP-ar.pdf",
+   "https://swa-cdn.swa.gov.sa/ServiceGuides/ar/RPWWstSADDP.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/WSTG_V8.pdf",
+   "https://swa-cdn.swa.gov.sa/Reports/Water_Sector_Regulatory_Documents_2026_1447H.pdf",
+   "https://www.swa.gov.sa/ar/news/Launches",
+   "https://www.swa.gov.sa/ar/news/SWaIssues"
+  ],
+  "feeds": [],
+  "notes": "الفحص الحي (2026-12-26): https://www.swa.gov.sa/ar/ يعيد 200 (HTML خادمي ~179KB) بلا WAF. robots.txt (200) يسمح بالزحف (Disallow فارغ) ويعلن Sitemap: https://www.swa.gov.sa/sitemap.xml. sitemap.xml يعيد 200 application/xml (~84KB) و696 رابطًا: 224 رابط /ar/news/<slug> عربيًا (بما فيها /ar/news/Launches و/ar/news/SWaIssues) وصفحات ثابتة، ولا يتضمن أي PDF. /ar/regulations-rules يعيد 200 (HTML ~151KB) ويعرض 10 صفوف من 35 مستندًا مع روابط PDF مباشرة (swa-cdn.swa.gov.sa/Reports/... وswa-cdn.swa.gov.sa/ServiceGuides/ar/RPWWstSADDP.pdf ورابط نسبي ../../assets/regulationsRules/Regulations_Governing_the_Licensee’s_Compliance_in_Providing_Water_Services.pdf)؛ الرابط النسبي يُحسم إلى https://www.swa.gov.sa/assets/regulationsRules/<name> عند الحاجة. كتالوج المستندات الكامل (35 مستندًا بعناوينها العربية/الإنجليزية وتصنيفاتها وصيغة PDF لكل لغة) مضمّن في حزمة JavaScript الرسمية https://www.swa.gov.sa/ar/chunk-LBWOH2WW.js (38 عنصر TitleAr منها نسخة إنجليزية/عربية)؛ الصفحة الإنجليزية /en/regulations-rules تعيد 200 وتعرض 10 صفوف إنجليزية بروابط PDF مختلفة. /ar/news يعيد 200 (HTML ~138KB) ويعرض 9 بطاقات مؤرخة من أصل 224 («إظهار 1 إلى 9 من 224»)؛ صفحة الخبر /ar/news/<slug> تعيد 200 وتحتوي التاريخ والنص الكامل (مثال /ar/news/Launches). /ar/media-library يعيد 200 (24 عنصر وسائط). واجهة JSON رسمية للبحث: https://www.swa.gov.sa/ar/api/search?term=<query> (ونسخة /api/search تحوّل 301 إلى /ar/api/search) تعيد 200 application/json كمصفوفة عناصر بحقول route, title, description, snippet, score (مثال term=نظام يعيد روابط أخبار؛ term=التعاميم يعيد [] لأنها لا تفهرس المستندات التنظيمية). لا توجد خلاصة RSS/Atom: /ar/rss.xml و/rss.xml و/ar/feed و/feed و/sitemap_index.xml كلها 404. TLS متحقق (HTTP/2 عبر Cloudflare، ssl_verify_result=0) ولا حاجة لترويسات خاصة أو ملفات تعريف ارتباط؛ يكفي User-Agent متصفح."
+ },
+ "limits": "صفحة /ar/regulations-rules تعرض خادميًا أول 10 مستندات فقط من 35، والترقيم يتم في المتصفح (client-side) ولا تتغير النتيجة مع ?page=2؛ للحصول على الكتالوج الكامل برمجيًا إما قراءة البيانات المضمّنة في حزمة JS الرسمية chunk-LBWOH2WW.js (أو محاكاة النقر في متصفح) أو الاعتماد على الصفوف المعروضة. لا توجد صفحة تعاميم منفصلة ولا خلاصة RSS/Atom ولا واجهة JSON لقائمة المستندات/الأخبار. صفحة /ar/news تعرض 9 من 224 خبرًا فقط خادميًا والترقيم client-side؛ يُستكمل التعداد عبر sitemap.xml ثم جلب صفحات الأخبار التفصيلية. بعض عناوين PDF تحتوي مسافات/أقواس/حروفًا عربية مشفرة URL-encoding (وبعض الروابط نسبية ../../assets/regulationsRules/...) فيجب حسمها وفك ترميزها عند المقارنة. لا يفرّق الموقع بين «تعميم» و«قرار/لائحة/دليل» في التصنيفات، فيلزم التصنيف بالكلمات المفتاحية. واجهة البحث /ar/api/search لا تفهرس ملفات المستندات التنظيمية؛ لا حاجة لسقوط TLS غير المتحقق."
 }

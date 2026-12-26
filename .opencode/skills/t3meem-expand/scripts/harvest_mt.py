@@ -16,12 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import fetch_page, find_archived
 
 URL = 'https://mt.gov.sa/ar/guidelines-and-regulations'
-MT_HEADERS = [
-    'Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
-    'Accept-Language: ar,en;q=0.9', 'Upgrade-Insecure-Requests: 1',
-    'sec-ch-ua: "Chromium";v="122"', 'sec-fetch-mode: navigate',
-    'sec-fetch-site: none', 'sec-fetch-user: ?1', 'sec-fetch-dest: document',
-]
+MT_HEADERS: list[str] = []
 
 
 def fetch_mt(url=URL):

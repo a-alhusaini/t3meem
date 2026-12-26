@@ -8,10 +8,11 @@
   "title": "تحديث إجراءات وضوابط المستحضرات الخاضعة للرقابة وفق أحكام وشروط خاصة",
   "hijri": "1448-05-30",
   "greg": "2026-11-10",
-  "pdf": "/assets/pdf/sfda-circulars-17281.pdf",
-  "html": "/assets/html/sfda-circulars-17281.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.sfda.gov.sa/ar/circulars/17281",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "sama-circulars-11112",
@@ -22,10 +23,11 @@
   "title": "استثناء مكافأة المتبرع بعضو من أعضائه أو جزء منه من الحجز بموجب الأوامر القضائية",
   "hijri": "1448-05-17",
   "greg": "2026-10-28",
-  "pdf": "/assets/pdf/sama-circulars-11112.pdf",
-  "html": "/assets/html/sama-circulars-11112.html",
+  "pdf": null,
+  "html": null,
   "source": "https://rulebook.sama.gov.sa/ar/node/11112",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0001",
@@ -36,10 +38,11 @@
   "title": "بشأن اعتماد جداول مؤقتة لأجور التخزين لبضائع الترانزيت والحاويات الفارغة في الموانئ السعودية (PUBLIC)",
   "hijri": "1448-05-15",
   "greg": "2026-10-26",
-  "pdf": "/assets/pdf/mawani-circulars-0001.pdf",
-  "html": "/assets/html/mawani-circulars-0001.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0002",
@@ -50,10 +53,11 @@
   "title": "بشأن تنظيم إعادة الحاويات الفارغة إلى الساحات المحددة ومعالجة حالات تعذر الاستلام وأجور التأخير المترتبة عليها.",
   "hijri": "1448-05-14",
   "greg": "2026-10-25",
-  "pdf": "/assets/pdf/mawani-circulars-0002.pdf",
-  "html": "/assets/html/mawani-circulars-0002.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "socpa-circulars-024-06e60937",
@@ -64,10 +68,11 @@
   "title": "تعميم تقديم البيانات السنوية لعام 2025م رقم3",
   "hijri": "1448-05-08",
   "greg": "2026-10-19",
-  "pdf": "/assets/pdf/socpa-circulars-024-06e60937.pdf",
-  "html": "/assets/html/socpa-circulars-024-06e60937.html",
+  "pdf": null,
+  "html": null,
   "source": "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "sfda-circulars-19751",
@@ -78,10 +83,11 @@
   "title": "تعميم الالتزام بتطبيق الأنظمة والتعليمات المنشورة على موقع الهيئة الالكتروني",
   "hijri": "1448-05-02",
   "greg": "2026-10-13",
-  "pdf": "/assets/pdf/sfda-circulars-19751.pdf",
-  "html": "/assets/html/sfda-circulars-19751.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.sfda.gov.sa/ar/circulars/19751",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mt-circulars-3686",
@@ -92,10 +98,11 @@
   "title": "نشر وتحديث مخزون السكن عبر منصة «نسك مسار»، استعدادًا لموسم الحج لعام 1448هـ",
   "hijri": "1448-04-30",
   "greg": "2026-10-11",
-  "pdf": "/assets/pdf/mt-circulars-3686.pdf",
-  "html": "/assets/html/mt-circulars-3686.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "moj-monthly-report-v91-002",
@@ -106,10 +113,11 @@
   "title": "تعديل الفقرتين ) )2و) )3من البند )أواًلا ( من المرسوم الملكي رقم )م )6/بتاريخ",
   "hijri": "1448-04-26",
   "greg": "2026-10-07",
-  "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
-  "html": "/assets/html/moj-monthly-report-91.html",
+  "pdf": null,
+  "html": null,
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
+  "link_only": true
  },
  {
   "id": "moj-monthly-report-v91-003",
@@ -120,10 +128,11 @@
   "title": "تكون المساجد ومرافقها من المرافق العامة التي يطبق عليها نظام حماية المرافق العامة",
   "hijri": "1448-04-26",
   "greg": "2026-10-07",
-  "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
-  "html": "/assets/html/moj-monthly-report-91.html",
+  "pdf": null,
+  "html": null,
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
+  "link_only": true
  },
  {
   "id": "mt-circulars-3682",
@@ -134,10 +143,11 @@
   "title": "الإفصاح عن أي نزاعات قضائية قائمة تتعلق بالعقار محل الترخيص",
   "hijri": "1448-04-26",
   "greg": "2026-10-07",
-  "pdf": "/assets/img/mt-circulars-3682.webp",
-  "html": "/assets/html/mt-circulars-3682.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mt-circulars-3684",
@@ -148,10 +158,11 @@
   "title": "الالتزام بتوفير عقود صيانة وشهادات فحص سارية للمصاعد والسلالم والممرات المتحركة",
   "hijri": "1448-04-26",
   "greg": "2026-10-07",
-  "pdf": "/assets/pdf/mt-circulars-3684.pdf",
-  "html": "/assets/html/mt-circulars-3684.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "amana-jeddah-engoffices-circulars-0001",
@@ -162,10 +173,11 @@
   "title": "تعميم بشأن عدم إلزامية تصديق الطلبات (المستندات) من الغرفة التجارية الصناعية بجدة",
   "hijri": "1448-04-24",
   "greg": "2026-10-05",
-  "pdf": "/assets/pdf/amana-jeddah-engoffices-circulars-0001.pdf",
-  "html": "/assets/html/amana-jeddah-engoffices-circulars-0001.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.jeddah.gov.sa/Business/EngOffices/Announcements/index.php",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0003",
@@ -176,10 +188,11 @@
   "title": "بشأن زيادة فترة الإعفاء لأجور التخزين الترانزيت للبضائع لعامة",
   "hijri": "1448-04-24",
   "greg": "2026-10-05",
-  "pdf": "/assets/pdf/mawani-circulars-0003.pdf",
-  "html": "/assets/html/mawani-circulars-0003.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0004",
@@ -190,10 +203,11 @@
   "title": "بشأن إطلاق تحسينات رقمية على نظام مجتمع الموانئ خدمة أجور التخزين \"الأرضيات\"",
   "hijri": "1448-04-23",
   "greg": "2026-10-04",
-  "pdf": "/assets/pdf/mawani-circulars-0004.pdf",
-  "html": "/assets/html/mawani-circulars-0004.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mt-circulars-3680",
@@ -204,10 +218,11 @@
   "title": "التعرّف على مجموعة من الحلول والمنصات الرقمية التي تسهم في تطوير خدمات الكونسيرج",
   "hijri": "1448-04-23",
   "greg": "2026-10-04",
-  "pdf": "/assets/img/mt-circulars-3680.webp",
-  "html": "/assets/html/mt-circulars-3680.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "sama-circulars-11111",
@@ -218,10 +233,11 @@
   "title": "الربط مع نظام الإشعارات بقرارات مجلس الأمن",
   "hijri": "1448-04-20",
   "greg": "2026-10-01",
-  "pdf": "/assets/pdf/sama-circulars-11111.pdf",
-  "html": "/assets/html/sama-circulars-11111.html",
+  "pdf": null,
+  "html": null,
   "source": "https://rulebook.sama.gov.sa/ar/node/11111",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0005",
@@ -232,10 +248,11 @@
   "title": "بشأن تمديد فترة الاعفاء لأجور التخزين",
   "hijri": "1448-04-19",
   "greg": "2026-09-30",
-  "pdf": "/assets/pdf/mawani-circulars-0005.pdf",
-  "html": "/assets/html/mawani-circulars-0005.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "moj-monthly-report-v91-006",
@@ -246,10 +263,11 @@
   "title": "الاتفاقية العامة للتعاون بين حكومة المملكة العربية السعودية وحكومة جمهورية جنوب السودان دخلت حيز النفاذ",
   "hijri": "1448-04-19",
   "greg": "2026-09-30",
-  "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
-  "html": "/assets/html/moj-monthly-report-91.html",
+  "pdf": null,
+  "html": null,
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
+  "link_only": true
  },
  {
   "id": "mawani-circulars-0006",
@@ -260,10 +278,11 @@
   "title": "بشأن اعادة الحاويات الفارغة لساحات التخزين المحددة",
   "hijri": "1448-04-17",
   "greg": "2026-09-28",
-  "pdf": "/assets/pdf/mawani-circulars-0006.pdf",
-  "html": "/assets/html/mawani-circulars-0006.html",
+  "pdf": null,
+  "html": null,
   "source": "https://mawani.gov.sa/regulations/circulars",
-  "note": null
+  "note": null,
+  "link_only": true
  },
  {
   "id": "moj-monthly-report-v91-005",
@@ -274,10 +293,11 @@
   "title": "تحديث الأحكام وإدراج عدد من المواد المخدرة والمؤثرات العقلية إلى الجداول",
   "hijri": "1448-04-17",
   "greg": "2026-09-28",
-  "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
-  "html": "/assets/html/moj-monthly-report-91.html",
+  "pdf": null,
+  "html": null,
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
+  "link_only": true
  },
  {
   "id": "moj-monthly-report-v91-001",
@@ -288,9 +308,10 @@
   "title": "الموافقة على تعديل نظام القضاء",
   "hijri": "1448-04-16",
   "greg": "2026-09-27",
-  "pdf": "/assets/pdf/moj-monthly-report-91.pdf",
-  "html": "/assets/html/moj-monthly-report-91.html",
+  "pdf": null,
+  "html": null,
   "source": "https://laws-gateway.moj.gov.sa/apis/legislations/v1/ExportDocument/pdf?Serial=ruEm3XmyZQySm6gWFMms8w",
-  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق)."
+  "note": "ورد نصّه ورقمه وتاريخه في التقرير الشهري رقم (91) لوزارة العدل (PDF مرفق).",
+  "link_only": true
  }
 ]

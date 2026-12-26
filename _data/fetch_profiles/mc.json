@@ -1,56 +1,51 @@
 {
-  "id": "mc",
-  "authority": "وزارة التجارة",
-  "strategy": "rss",
-  "summary": "لا يوجد قسم منفصل مخصص للتعاميم/البرقيات في موقع وزارة التجارة (SharePoint)؛ التعاميم والإعلانات واللوائح تُنشر ضمن أخبار الوزارة وصفحة الإعلانات وصفحة الأنظمة واللوائح. أفضل طريقة رسمية مباشرة هي خلاصة RSS لأخبار الوزارة مع صفحة الإعلانات وصفحة الأنظمة واللوائح، مع واجهة بحث SharePoint الرسمية (mc-search-proxy.ashx) التي تعيد JSON للبحث عن \"تعميم/برقية\". الموقع يحتاج اتصال TLS غير متحقق منه تلقائيًا.",
-  "listing": "https://mc.gov.sa/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://mc.gov.sa/ar/Pages/RSSFeed.aspx",
-      "kind": "rss",
-      "headers": [],
-      "note": "خلاصة RSS 2.0 الرسمية لأخبار وزارة التجارة (title/link/pubDate لكل خبر)؛ تظهر فيها الإعلانات والتعاميم المنشورة كأخبار."
-    },
-    {
-      "url": "https://mc.gov.sa/ar/mediacenter/Ads/pages/default.aspx",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة الإعلانات الرسمية لوزارة التجارة (روابط Elan*.aspx)؛ أحدث الإعلانات والتنبيهات."
-    },
-    {
-      "url": "https://mc.gov.sa/ar/Regulations/pages/default.aspx",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة الأنظمة واللوائح الرسمية؛ تعرض 20 نظامًا مع روابط التفاصيل (details.aspx?lawId=...)."
-    },
-    {
-      "url": "https://mc.gov.sa/ar/mediacenter/News/pages/default.aspx",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة أخبار الوزارة الرسمية؛ الأخبار والتعاميم والإعلانات المنشورة كمقالات."
-    },
-    {
-      "url": "https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?b64=1&lang=ar&start=0&rows=20&q=2KrYudmF2YrZhQ",
-      "kind": "api",
-      "headers": [
-        "Accept: application/json"
-      ],
-      "note": "واجهة بحث SharePoint الرسمية تعيد JSON (ok,total,rows)؛ q هو base64url لعبارة \"تعميم\"، ويمكن تغييرها إلى \"برقية\" أو \"تعاميم\". حقول كل صف: Title, Path, FileType, Write, HitHighlightedSummary."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://mc.gov.sa/ar/mediacenter/News/Pages/22-12-26-02.aspx",
-      "https://mc.gov.sa/ar/mediacenter/Ads/Pages/Elan7.aspx",
-      "https://mc.gov.sa/ar/mediacenter/Ads/Pages/Elan5.aspx",
-      "https://mc.gov.sa/ar/mediacenter/Ads/Pages/mci34.aspx",
-      "https://mc.gov.sa/ar/Regulations/pages/details.aspx?lawId=25c56591-cbe9-4edd-9f55-b50d00fe26e7"
-    ],
-    "feeds": [
-      "https://mc.gov.sa/ar/Pages/RSSFeed.aspx"
-    ],
-    "notes": "خلاصة RSS الرسمية أعادت 8 عناصر أخبار (مثل خبر تعديل اللائحة التنفيذية لنظام الغرف التجارية وخبر نموذج عقود الشركات) بحقول title/link/pubDate. صفحة الإعلانات أعادت 3 إعلانات (الدليل الاسترشادي للمتاجر الإلكترونية، ISIC4، التستر التجاري). صفحة الأنظمة واللوائح أعادت 20 نظامًا مع روابط lawId. واجهة mc-search-proxy.ashx أعادت JSON: ok=true و total=11 لكلمة \"تعميم\" و total=6 لكلمة \"برقية\" مع حقول Title وPath وFileType وWrite وHitHighlightedSummary. يوجد أيضًا sitemap.xml رسمي ضخم يضم صفحات الأخبار والأنظمة، وصفحة RSS مسجلة في خريطة الموقع وrobots.txt. لا يوجد RSS/API خاص بالتعاميم وحدها؛ الواجهة البحثية الرسمية هي أقرب واجهة JSON للاستعلام بالكلمات المفتاحية."
+ "id": "mc",
+ "authority": "وزارة التجارة",
+ "strategy": "rss",
+ "summary": "لا يوجد قسم منفصل مخصص للتعاميم/البرقيات في موقع وزارة التجارة (SharePoint)؛ التعاميم والإعلانات واللوائح تُنشر ضمن أخبار الوزارة وصفحة الإعلانات وصفحة الأنظمة واللوائح. أفضل طريقة رسمية مباشرة هي خلاصة RSS لأخبار الوزارة مع صفحة الإعلانات وصفحة الأنظمة واللوائح، مع واجهة بحث SharePoint الرسمية (mc-search-proxy.ashx) التي تعيد JSON للبحث عن \"تعميم/برقية\". الموقع يحتاج اتصال TLS غير متحقق منه تلقائيًا.",
+ "listing": "https://mc.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://mc.gov.sa/ar/Pages/RSSFeed.aspx",
+   "kind": "rss",
+   "headers": [],
+   "note": "خلاصة RSS 2.0 الرسمية لأخبار وزارة التجارة (title/link/pubDate لكل خبر)؛ تظهر فيها الإعلانات والتعاميم المنشورة كأخبار."
   },
-  "limits": "شهادة TLS للموقع لا تُتحقق عبر حزمة CA المحلية (curl exit 60)، والقراءة العامة تعمل عبر اتصال غير متحقق منه (curl -k)؛ common.fetch_page يطبق insecure_fallback تلقائيًا. الموقع SharePoint ويعتمد على HTML/JavaScript وصفحات الأخبار الضخمة (أكثر من 2MB لصفحة الأخبار). لا يوجد قسم أو خلاصة مخصصة للتعاميم/البرقيات؛ التعاميم تظهر ضمن الأخبار والإعلانات والأنظمة وغرف التجارة. واجهة mc-search-proxy.ashx تتطلب q مشفرًا بـ base64url (وللطلبات البرمجية ترويسة Accept: application/json) ولا تُرجع أكثر من عدد الصفوف المطلوب rows. بعض الروابط المهمة قد لا تكون في sitemap (مثل صفحات الإعلانات القديمة)."
+  {
+   "url": "https://mc.gov.sa/ar/mediacenter/Ads/pages/default.aspx",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة الإعلانات الرسمية لوزارة التجارة (روابط Elan*.aspx)؛ أحدث الإعلانات والتنبيهات."
+  },
+  {
+   "url": "https://mc.gov.sa/ar/Regulations/pages/default.aspx",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة الأنظمة واللوائح الرسمية؛ تعرض 20 نظامًا مع روابط التفاصيل (details.aspx?lawId=...)."
+  },
+  {
+   "url": "https://mc.gov.sa/ar/mediacenter/News/pages/default.aspx",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة أخبار الوزارة الرسمية؛ الأخبار والتعاميم والإعلانات المنشورة كمقالات."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://mc.gov.sa/ar/mediacenter/News/Pages/22-12-26-02.aspx",
+   "https://mc.gov.sa/ar/mediacenter/Ads/Pages/Elan7.aspx",
+   "https://mc.gov.sa/ar/mediacenter/Ads/Pages/Elan5.aspx",
+   "https://mc.gov.sa/ar/mediacenter/Ads/Pages/mci34.aspx",
+   "https://mc.gov.sa/ar/Regulations/pages/details.aspx?lawId=25c56591-cbe9-4edd-9f55-b50d00fe26e7"
+  ],
+  "feeds": [
+   "https://mc.gov.sa/ar/Pages/RSSFeed.aspx"
+  ],
+  "notes": "خلاصة RSS الرسمية أعادت 8 عناصر أخبار (مثل خبر تعديل اللائحة التنفيذية لنظام الغرف التجارية وخبر نموذج عقود الشركات) بحقول title/link/pubDate. صفحة الإعلانات أعادت 3 إعلانات (الدليل الاسترشادي للمتاجر الإلكترونية، ISIC4، التستر التجاري). صفحة الأنظمة واللوائح أعادت 20 نظامًا مع روابط lawId. واجهة mc-search-proxy.ashx أعادت JSON: ok=true و total=11 لكلمة \"تعميم\" و total=6 لكلمة \"برقية\" مع حقول Title وPath وFileType وWrite وHitHighlightedSummary. يوجد أيضًا sitemap.xml رسمي ضخم يضم صفحات الأخبار والأنظمة، وصفحة RSS مسجلة في خريطة الموقع وrobots.txt. لا يوجد RSS/API خاص بالتعاميم وحدها؛ الواجهة البحثية الرسمية هي أقرب واجهة JSON للاستعلام بالكلمات المفتاحية.",
+  "disabled_urls": [
+   "https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?b64=1&lang=ar&start=0&rows=20&q=2KrYudmF2YrZhQ"
+  ]
+ },
+ "limits": "شهادة TLS للموقع لا تُتحقق عبر حزمة CA المحلية (curl exit 60)، والقراءة العامة تعمل عبر اتصال غير متحقق منه (curl -k)؛ common.fetch_page يطبق insecure_fallback تلقائيًا. الموقع SharePoint ويعتمد على HTML/JavaScript وصفحات الأخبار الضخمة (أكثر من 2MB لصفحة الأخبار). لا يوجد قسم أو خلاصة مخصصة للتعاميم/البرقيات؛ التعاميم تظهر ضمن الأخبار والإعلانات والأنظمة وغرف التجارة. واجهة mc-search-proxy.ashx تتطلب q مشفرًا بـ base64url (وللطلبات البرمجية ترويسة Accept: application/json) ولا تُرجع أكثر من عدد الصفوف المطلوب rows. بعض الروابط المهمة قد لا تكون في sitemap (مثل صفحات الإعلانات القديمة)."
 }

@@ -1,53 +1,48 @@
 {
-  "id": "mewa",
-  "authority": "وزارة البيئة والمياه والزراعة",
-  "strategy": "rss",
-  "summary": "الموقع الرسمي (SharePoint/DGA) لا يحتوي على قسم منفصل باسم «تعاميم»؛ التعاميم والتنظيمات والإعلانات الرسمية تنشر ضمن قسم «الإعلانات» (/ar/MediaCenter/Ads) الذي يوفّر خلاصة RSS رسمية (feed.aspx) تعيد آخر 15 إعلانًا/تنظيمًا بعناوينها وروابطها وتواريخها الميلادية بصيغة XML بدون ترويسات خاصة. الصفحة نفسها HTML ثابت فيه 15 بطاقة مع تواريخ هجرية وروابط التفاصيل، وصفحة «الأخبار والأحداث» (/ar/MediaCenter/News/Pages/Home.aspx) تعرض 12 خبرًا/إعلانًا مع ترقيم PostBack، وsitemap.xml الرسمي (2681 رابطًا) يصلح كفهرس احتياطي لاكتشاف الروابط الجديدة. TLS يتحقق عاديًا ولا توجد واجهة JSON عامة.",
-  "listing": "https://www.mewa.gov.sa/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx",
-      "kind": "rss",
-      "headers": [],
-      "note": "خلاصة RSS الرسمية لقائمة «الإعلانات» المعلنة في الصفحة عبر <link> في SharePoint؛ تعيد RSS 2.0 بحجم ~4.7KB و15 عنصرًا، كل عنصر بحقول title وlink (رابط صفحة التفاصيل) وpubDate (تاريخ ميلادي YYYY-MM-DD) وdescription فارغ. لا تحتاج ترويسات أو TLS fallback."
-    },
-    {
-      "url": "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
-      "kind": "listing",
-      "headers": [],
-      "note": "صفحة «الإعلانات» الرسمية (HTML ثابت، HTTP 200 ~265KB): 15 بطاقة إعلان/تنظيم بأحدث الأول، مع التاريخ الهجري والعنوان ورابط /ar/MediaCenter/Ads/Pages/<slug>.aspx؛ الترقيم عبر PostBack في ASP.NET. تتضمن إعلانات تحديث اللوائح التنفيذية والأنظمة والاستشارات التنظيمية."
-    },
-    {
-      "url": "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx",
-      "kind": "listing",
-      "headers": [],
-      "note": "صفحة «الأخبار والأحداث» الرسمية (HTML ثابت، HTTP 200 ~295KB): 12 بطاقة في الصفحة الأولى مع التاريخ الهجري والعنوان ورابط /ar/MediaCenter/News/Pages/<slug>.aspx؛ الترقيم عبر PostBack (أرقام 1..5 و«...»). تنشر فيها الوزارة أخبارًا تنظيمية/تعميمية مثل إيقاف زراعة الأعلاف الدائمة."
-    },
-    {
-      "url": "https://www.mewa.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [],
-      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200 ~408KB، 2681 رابطًا): 1721 رابط أخبار عربي و440 إنجليزي و120 فعالية و81 إعلانًا، مع lastmod؛ تصلح لاكتشاف صفحات الأخبار/الإعلانات الجديدة."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agricultural-cooperatives-oversight.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Mewa-Environmental-Organizational-platform.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/animal-health-guide.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/biosafety-livestock-manual.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/safe-Aquaculture-Policies.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Upd-Executive_Regulations-Protected_Areas.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Enviornmental-damage-compensation-regulations.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Agriculture-Violations-penalties-update.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/water-pollution-protection-regulation-update.aspx",
-      "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agriculture-regulation-import-livestock-update.aspx"
-    ],
-    "feeds": [
-      "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx"
-    ],
-    "notes": "فحص حي (2026-12-26): الصفحة الرئيسية https://www.mewa.gov.sa/ تعيد HTTP 200 (~279KB) بينما /ar/ يعيد 301 إلى الجذر. robots.txt يعيد 200 ويعلن sitemap.xml ويحجب *feed.aspx* و*DispForm.aspx*. لا يوجد قسم «تعاميم/تعاميم» في خريطة الموقع أو الصفحة الرئيسية أو نتائج البحث الداخلي؛ المسار /ar/Search/Pages/default.aspx?k=تعميم يعيد 200 لكن النتائج تُحمَّل ديناميكيًا. خلاصة RSS لقسم الإعلانات تعيد RSS 2.0 صالحًا (HTTP 200، text/xml، 15 عنصرًا) أحدثها «مشروع دليل الرقابة الفنية على التعاونيات الزراعية في المملكة العربية السعودية» (2026-12-03) و«مشروع الإطار التنظيمي لبرنامج البيئة التنظيمية التجريبية» (2026-11-17)، ومنها تنظيمات مثل «تحديث اللائحة التنفيذية للمناطق المحمية» (2026-10-07) و«اللائحة التنفيذية لحساب التعويضات عن الأضرار البيئية» (2026-09-29) و«تحديث تصنيف مخالفات نظام الزراعة والعقوبات» (2026-09-16) و«الوزارة تعتمد تعديل ثلاث مواد في اللائحة التنفيذية لنظام الزراعة» (2026-07-01). صفحة الإعلانات HTML تعرض نفس 15 عنصرًا بتواريخ هجرية؛ صفحة الأخبار تعرض 12 بطاقة (أحدثها «البيئة تطلق هوية عام الماء 2027» 17 رجب 1448) مع ترقيم PostBack. sitemap.xml يعيد 2681 رابطًا (1721 أخبار عربية، 440 أخبار إنجليزية، 81 إعلانًا، 120 فعالية). واجهة /_api/web و/_api/search/query تعيدان صفحة HTML الرئيسية وليست JSON، ولا توجد خلاصة RSS/Atom لصفحة الأخبار. TLS عادي (tls_insecure=false) ولا توجد ترويسات مطلوبة أو WAF. صفحات التفاصيل HTML ثابتة وفيها نص القرار/التنظيم وتاريخ آخر تحديث هجري دون ملف PDF مرفق غالبًا."
+ "id": "mewa",
+ "authority": "وزارة البيئة والمياه والزراعة",
+ "strategy": "rss",
+ "summary": "الموقع الرسمي (SharePoint/DGA) لا يحتوي على قسم منفصل باسم «تعاميم»؛ التعاميم والتنظيمات والإعلانات الرسمية تنشر ضمن قسم «الإعلانات» (/ar/MediaCenter/Ads) الذي يوفّر خلاصة RSS رسمية (feed.aspx) تعيد آخر 15 إعلانًا/تنظيمًا بعناوينها وروابطها وتواريخها الميلادية بصيغة XML بدون ترويسات خاصة. الصفحة نفسها HTML ثابت فيه 15 بطاقة مع تواريخ هجرية وروابط التفاصيل، وصفحة «الأخبار والأحداث» (/ar/MediaCenter/News/Pages/Home.aspx) تعرض 12 خبرًا/إعلانًا مع ترقيم PostBack، وsitemap.xml الرسمي (2681 رابطًا) يصلح كفهرس احتياطي لاكتشاف الروابط الجديدة. TLS يتحقق عاديًا ولا توجد واجهة JSON عامة.",
+ "listing": "https://www.mewa.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
+   "kind": "listing",
+   "headers": [],
+   "note": "صفحة «الإعلانات» الرسمية (HTML ثابت، HTTP 200 ~265KB): 15 بطاقة إعلان/تنظيم بأحدث الأول، مع التاريخ الهجري والعنوان ورابط /ar/MediaCenter/Ads/Pages/<slug>.aspx؛ الترقيم عبر PostBack في ASP.NET. تتضمن إعلانات تحديث اللوائح التنفيذية والأنظمة والاستشارات التنظيمية."
   },
-  "limits": "لا يوجد قسم مخصص للتعاميم ولا واجهة JSON/API عامة ولا خلاصة RSS للأخبار؛ خلاصة RSS الرسمية تخص قسم الإعلانات فقط ومحدودة بأحدث 15 عنصرًا (والترقيم في صفحة الإعلانات يعتمد PostBack). robots.txt يحجب *feed.aspx* لذا يُفضَّل استخدام صفحة الإعلانات HTML أو sitemap في الجدولة الصارمة الملتزمة بـ robots مع الاحتفاظ بالخلاصة كمصدر رسمي مباشر. صفحة الأخبار تعرض 12 عنصرًا فقط افتراضيًا وترقيمها PostBack (ASP.NET) غير قابل للتنقل برابط GET، لذا تُستخدم الصفحة الأولى + sitemap.xml لاكتشاف الجديد. التواريخ في HTML هجرية بينما pubDate في الخلاصة ميلادية YYYY-MM-DD. صفحات التفاصيل HTML وليست PDF عادةً. بعض الأخبار قد تكون إعلامية محضة وتحتاج تصفية يدوية لتمييز التعاميم/الضوابط."
+  {
+   "url": "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx",
+   "kind": "listing",
+   "headers": [],
+   "note": "صفحة «الأخبار والأحداث» الرسمية (HTML ثابت، HTTP 200 ~295KB): 12 بطاقة في الصفحة الأولى مع التاريخ الهجري والعنوان ورابط /ar/MediaCenter/News/Pages/<slug>.aspx؛ الترقيم عبر PostBack (أرقام 1..5 و«...»). تنشر فيها الوزارة أخبارًا تنظيمية/تعميمية مثل إيقاف زراعة الأعلاف الدائمة."
+  },
+  {
+   "url": "https://www.mewa.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200 ~408KB، 2681 رابطًا): 1721 رابط أخبار عربي و440 إنجليزي و120 فعالية و81 إعلانًا، مع lastmod؛ تصلح لاكتشاف صفحات الأخبار/الإعلانات الجديدة."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agricultural-cooperatives-oversight.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Mewa-Environmental-Organizational-platform.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/animal-health-guide.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/biosafety-livestock-manual.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/safe-Aquaculture-Policies.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Upd-Executive_Regulations-Protected_Areas.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Enviornmental-damage-compensation-regulations.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Agriculture-Violations-penalties-update.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/water-pollution-protection-regulation-update.aspx",
+   "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agriculture-regulation-import-livestock-update.aspx"
+  ],
+  "feeds": [],
+  "notes": "فحص حي (2026-12-26): الصفحة الرئيسية https://www.mewa.gov.sa/ تعيد HTTP 200 (~279KB) بينما /ar/ يعيد 301 إلى الجذر. robots.txt يعيد 200 ويعلن sitemap.xml ويحجب *feed.aspx* و*DispForm.aspx*. لا يوجد قسم «تعاميم/تعاميم» في خريطة الموقع أو الصفحة الرئيسية أو نتائج البحث الداخلي؛ المسار /ar/Search/Pages/default.aspx?k=تعميم يعيد 200 لكن النتائج تُحمَّل ديناميكيًا. خلاصة RSS لقسم الإعلانات تعيد RSS 2.0 صالحًا (HTTP 200، text/xml، 15 عنصرًا) أحدثها «مشروع دليل الرقابة الفنية على التعاونيات الزراعية في المملكة العربية السعودية» (2026-12-03) و«مشروع الإطار التنظيمي لبرنامج البيئة التنظيمية التجريبية» (2026-11-17)، ومنها تنظيمات مثل «تحديث اللائحة التنفيذية للمناطق المحمية» (2026-10-07) و«اللائحة التنفيذية لحساب التعويضات عن الأضرار البيئية» (2026-09-29) و«تحديث تصنيف مخالفات نظام الزراعة والعقوبات» (2026-09-16) و«الوزارة تعتمد تعديل ثلاث مواد في اللائحة التنفيذية لنظام الزراعة» (2026-07-01). صفحة الإعلانات HTML تعرض نفس 15 عنصرًا بتواريخ هجرية؛ صفحة الأخبار تعرض 12 بطاقة (أحدثها «البيئة تطلق هوية عام الماء 2027» 17 رجب 1448) مع ترقيم PostBack. sitemap.xml يعيد 2681 رابطًا (1721 أخبار عربية، 440 أخبار إنجليزية، 81 إعلانًا، 120 فعالية). واجهة /_api/web و/_api/search/query تعيدان صفحة HTML الرئيسية وليست JSON، ولا توجد خلاصة RSS/Atom لصفحة الأخبار. TLS عادي (tls_insecure=false) ولا توجد ترويسات مطلوبة أو WAF. صفحات التفاصيل HTML ثابتة وفيها نص القرار/التنظيم وتاريخ آخر تحديث هجري دون ملف PDF مرفق غالبًا.",
+  "disabled_urls": [
+   "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx"
+  ]
+ },
+ "limits": "لا يوجد قسم مخصص للتعاميم ولا واجهة JSON/API عامة ولا خلاصة RSS للأخبار؛ خلاصة RSS الرسمية تخص قسم الإعلانات فقط ومحدودة بأحدث 15 عنصرًا (والترقيم في صفحة الإعلانات يعتمد PostBack). robots.txt يحجب *feed.aspx* لذا يُفضَّل استخدام صفحة الإعلانات HTML أو sitemap في الجدولة الصارمة الملتزمة بـ robots مع الاحتفاظ بالخلاصة كمصدر رسمي مباشر. صفحة الأخبار تعرض 12 عنصرًا فقط افتراضيًا وترقيمها PostBack (ASP.NET) غير قابل للتنقل برابط GET، لذا تُستخدم الصفحة الأولى + sitemap.xml لاكتشاف الجديد. التواريخ في HTML هجرية بينما pubDate في الخلاصة ميلادية YYYY-MM-DD. صفحات التفاصيل HTML وليست PDF عادةً. بعض الأخبار قد تكون إعلامية محضة وتحتاج تصفية يدوية لتمييز التعاميم/الضوابط."
 }

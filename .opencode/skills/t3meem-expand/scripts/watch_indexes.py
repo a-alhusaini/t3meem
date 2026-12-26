@@ -26,7 +26,7 @@ import urllib.parse as up
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import fetch, load_json, save_json
+from common import compliance_block_reason, fetch, load_json, save_json
 
 AGENCIES = [
     ('sama', 'البنك المركزي السعودي'),
@@ -77,6 +77,8 @@ def collect_agency(ar_name: str) -> tuple[list[dict[str, str]] | None, str]:
 
 def run(repo: str | Path, update: bool = False) -> tuple[list[dict], list[str]]:
     repo = Path(repo)
+    if compliance_block_reason(BASE):
+        return [], ['rufof.com automated access disabled by compliance policy (ToS §6); see _data/compliance_blocklist.json']
     state_path = repo / '_data/watch_state.json'
     state = load_json(state_path, {}) or {}
     today = datetime.date.today().isoformat()

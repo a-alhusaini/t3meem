@@ -1,71 +1,25 @@
 {
-  "id": "uqn",
-  "authority": "جريدة أم القرى (الجريدة الرسمية)",
-  "strategy": "alternate-listing",
-  "summary": "التعاميم والبرقيات والأوامر الملكية التعميمية والآليات تُنشر في أعداد الجمعة من الجريدة الرسمية. أفضل طريقة هي قراءة خلاصة RSS لأعداد الجريدة (rssFeed/pdf) ثم جلب صفحة العدد /digital?date=YYYY-MM-DD واستخراج رابط PDF الرسمي /pdf-download/<id> وتنزيله، مع خلاصة RSS للقرارات والأنظمة (rssFeed/21) لمتابعة القرارات والتعاميم الفردية المنشورة.",
-  "listing": "https://www.uqn.gov.sa/decisions",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://www.uqn.gov.sa/rssFeed/pdf",
-      "kind": "rss",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "خلاصة RSS رسمية لأعداد الجريدة الرسمية (20 عددًا) بروابط /digital?date=YYYY-MM-DD لاكتشاف أحدث عدد."
-    },
-    {
-      "url": "https://www.uqn.gov.sa/digital?date=2026-12-25",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة العدد 5203؛ تحتوي رابط التحميل الرسمي /pdf-download/163 ورابط CDN لملف PDF."
-    },
-    {
-      "url": "https://www.uqn.gov.sa/pdf-download/163",
-      "kind": "pdf",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "ملف PDF الرسمي للعدد 5203 (application/pdf، نحو 5.6MB) وهو المصدر المباشر للتعاميم والبرقيات والأوامر الملكية التعميمية والآليات."
-    },
-    {
-      "url": "https://www.uqn.gov.sa/rssFeed/21",
-      "kind": "rss",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "خلاصة RSS رسمية لقسم القرارات والأنظمة (50 عنصرًا) بروابط صفحات /decisions-and-regulations/... مع العنوان والتاريخ."
-    },
-    {
-      "url": "https://www.uqn.gov.sa/decisions",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "الصفحة الرسمية لقسم القرارات والأنظمة كبديل HTML."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.uqn.gov.sa/pdf-download/163",
-      "https://www.uqn.gov.sa/cdn/?url=uploads/pdf/2026/12/25/ummalqura_pdf-20261225-1.pdf&ts=122312",
-      "https://www.uqn.gov.sa/digital?date=2026-12-25",
-      "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002698",
-      "https://www.uqn.gov.sa/decisions-and-regulations/authorities/4002696",
-      "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002687"
-    ],
-    "feeds": [
-      "https://www.uqn.gov.sa/rssFeed/pdf",
-      "https://www.uqn.gov.sa/rssFeed/21",
-      "https://www.uqn.gov.sa/rssFeed/19",
-      "https://www.uqn.gov.sa/rssFeed/20",
-      "https://www.uqn.gov.sa/rssFeed/23"
-    ],
-    "notes": "تم التحقق مباشرة: صفحة العدد https://www.uqn.gov.sa/digital?date=2026-12-25 تعرض رابط /pdf-download/163 ورابط CDN لملف ummalqura_pdf-20261225-1.pdf، وتنزيل /pdf-download/163 أعاد PDF صحيحًا (5,614,982 بايت، يبدأ بـ %PDF). خلاصة rssFeed/pdf تسرد الأعداد مثل «العدد 5203» بتاريخ 2026-12-25. خلاصة rssFeed/21 تسرد القرارات والأنظمة بروابط صفحات فرعية. توجد أيضًا تصنيفات /decisions/royal-orders و/decisions/rules-and-regulations و/decisions/council-of-ministers-decisions وsitemap_0.xml."
-  },
-  "limits": "معرّف /pdf-download/<id> يتغير مع كل عدد، لذا يجب اكتشافه من صفحة /digital?date=... أو خلاصة rssFeed/pdf أولًا. robots.txt يستثني مؤقتًا /pdf-download/ من الفهرسة (ديسمبر 2026) لكنه يبقى الرابط الرسمي للتحميل. ملفات PDF كبيرة (نحو 5.6MB) وتتطلب قراءة بصرية للصفحات لاستخراج التعاميم. خلاصة rssFeed/21 تعرض آخر 50 عنصرًا فقط. الموقع يحوّل portal.uqn.gov.sa إلى www.uqn.gov.sa ويلزم User-Agent عادي."
+ "id": "uqn",
+ "authority": "جريدة أم القرى (الجريدة الرسمية)",
+ "strategy": "blocked",
+ "summary": "التعاميم والبرقيات والأوامر الملكية التعميمية والآليات تُنشر في أعداد الجمعة من الجريدة الرسمية. أفضل طريقة هي قراءة خلاصة RSS لأعداد الجريدة (rssFeed/pdf) ثم جلب صفحة العدد /digital?date=YYYY-MM-DD واستخراج رابط PDF الرسمي /pdf-download/<id> وتنزيله، مع خلاصة RSS للقرارات والأنظمة (rssFeed/21) لمتابعة القرارات والتعاميم الفردية المنشورة.",
+ "listing": "https://www.uqn.gov.sa/decisions",
+ "headers": [],
+ "fetch_urls": [],
+ "discovered": {
+  "circular_urls": [],
+  "feeds": [],
+  "notes": "تم التحقق مباشرة: صفحة العدد https://www.uqn.gov.sa/digital?date=2026-12-25 تعرض رابط /pdf-download/163 ورابط CDN لملف ummalqura_pdf-20261225-1.pdf، وتنزيل /pdf-download/163 أعاد PDF صحيحًا (5,614,982 بايت، يبدأ بـ %PDF). خلاصة rssFeed/pdf تسرد الأعداد مثل «العدد 5203» بتاريخ 2026-12-25. خلاصة rssFeed/21 تسرد القرارات والأنظمة بروابط صفحات فرعية. توجد أيضًا تصنيفات /decisions/royal-orders و/decisions/rules-and-regulations و/decisions/council-of-ministers-decisions وsitemap_0.xml.",
+  "disabled_urls": [
+   "https://www.uqn.gov.sa/decisions",
+   "https://www.uqn.gov.sa/digital?date=2026-12-25",
+   "https://www.uqn.gov.sa/pdf-download/163",
+   "https://www.uqn.gov.sa/rssFeed/21",
+   "https://www.uqn.gov.sa/rssFeed/pdf"
+  ]
+ },
+ "limits": "معرّف /pdf-download/<id> يتغير مع كل عدد، لذا يجب اكتشافه من صفحة /digital?date=... أو خلاصة rssFeed/pdf أولًا. robots.txt يستثني مؤقتًا /pdf-download/ من الفهرسة (ديسمبر 2026) لكنه يبقى الرابط الرسمي للتحميل. ملفات PDF كبيرة (نحو 5.6MB) وتتطلب قراءة بصرية للصفحات لاستخراج التعاميم. خلاصة rssFeed/21 تعرض آخر 50 عنصرًا فقط. الموقع يحوّل portal.uqn.gov.sa إلى www.uqn.gov.sa ويلزم User-Agent عادي.",
+ "automated_disabled": true,
+ "compliance_blocked": true,
+ "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/uqn.json"
 }

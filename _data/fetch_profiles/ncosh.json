@@ -1,55 +1,47 @@
 {
-  "id": "ncosh",
-  "authority": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
-  "strategy": "html-section",
-  "summary": "صفحة «الأنظمة واللوائح الإدارية» الرسمية على ncosh.gov.sa تجمع الأنظمة واللوائح والقرارات الوزارية والتعاميم والأدلة في صفحة HTML ثابتة واحدة تضم 38 بطاقة بعنوان عربي ورابط PDF مباشر (application/pdf) دون JavaScript أو API. تُضاف صفحة الأخبار الرسمية (/ar/media-center/news/) لإعلانات المجلس والأخبار المنشورة (4 صفحات عبر ?pageNo=1..4 وتواريخ «نشر في يوم ...»). يوجد sitemap.xml على الجذر يسرد صفحات التفاصيل والأخبار (512 عنوانًا) لكنه لا يسرد ملفات PDF. لا توجد خلاصة RSS/Atom ولا واجهة JSON/API. الموقع يستخدم شهادة TLS بسلسلة وسيطة ناقصة لذا يلزم سقوط TLS غير المتحقق (fetch_page يفعله تلقائيًا).",
-  "listing": "https://ncosh.gov.sa/ar",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "الصفحة الرسمية التي تجمع الأنظمة واللوائح والقرارات الوزارية والتعاميم والأدلة: 38 بطاقة (h3 بالعنوان العربي + وصف + رابط PDF مباشر /media/<id>/<filename>.pdf). تشمل «تعميم إطار حوكمة السلامة والصحة المهنية»، «قرار وزاري رقم 161238 اعتماد لائحة السلامة والصحة المهنية»، «قرار وزاري رقم 3337 حظر العمل تحت أشعة الشمس»، «تنظيم المجلس الوطني»، والعديد من الأدلة الإرشادية. جميع الروابط في صفحة واحدة دون ترقيم."
-    },
-    {
-      "url": "https://ncosh.gov.sa/ar/media-center/news/",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "صفحة الأخبار والإعلانات الرسمية (10 أخبار لكل صفحة، 4 صفحات عبر ?pageNo=1..4): روابط /ar/media-center/news/<slug>/ مع عنوان وتاريخ نشر عربي. تُستخرج منها الإعلانات والقرارات المنشورة كأخبار."
-    },
-    {
-      "url": "https://ncosh.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "خريطة الموقع الرسمية (512 عنوانًا) تسرد صفحات الأخبار وتفاصيل الأنظمة واللوائح (39 عنوان تفاصيل تحت administrative-systems) لتتبع الإضافات الجديدة؛ لا تسرد ملفات PDF مباشرة."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://ncosh.gov.sa/media/hird1pnm/تعميم-إطار-حوكمة-السلامة-والصحة-المهنية-على-المستوى-الوطني-3.pdf",
-      "https://ncosh.gov.sa/media/ggzpcnqk/قرار-وزاري-رقم-161238-اعتماد-لائحة-السلامة-والصحة-المهنية.pdf",
-      "https://ncosh.gov.sa/media/2nvjgu4n/قرار-وزاري-الحاقي-رقم-3337-حظر-العمل-تحت-اشعة-الشمس.pdf",
-      "https://ncosh.gov.sa/media/5sbnt3gm/قرار-وزاري-رقم-1559-حظر-العمل-تحت-اشعة-الشمس.pdf",
-      "https://ncosh.gov.sa/media/yokp3fwu/قرار-اعتماد-سياسة-الابلاغ-والتحقيق-في-حوادث-العمل-والامراض-المهنية.pdf",
-      "https://ncosh.gov.sa/media/rlgd2mtz/تنظيم-المجلس-الوطني-للسلامة-والصحة-المهنية-1.pdf",
-      "https://ncosh.gov.sa/media/ttpfaxmm/السياسة-الوطنية-للسلامة-والصحة-المهنية.pdf",
-      "https://ncosh.gov.sa/media/5nnmik3m/قرا-توطين-السلامة-المهنية_0.pdf",
-      "https://ncosh.gov.sa/media/mlripxz2/قرار-وزاري-التدخين.pdf",
-      "https://ncosh.gov.sa/media/hmxjuipw/قرار-وزاري-بشأن-انشاء-غرفة-اسعافات-اولية-1428-11.pdf",
-      "https://ncosh.gov.sa/ar/media-center/news/mesbar-bulletin-second-edition-2026/",
-      "https://ncosh.gov.sa/ar/media-center/news/the-implementation-of-the-decision-to-ban-work-under-the-sun-as-of-june-15-2026/"
-    ],
-    "feeds": [],
-    "notes": "فحص حي 2026-12-26: robots.txt يسمح بالكل ويشير إلى sitemap على webstg.ncosh.gov.sa لكن /sitemap.xml الفعلي على ncosh.gov.sa يعيد HTTP 200 application/xml بحجم ~160KB ويضم 512 عنوانًا (منها 39 عنوان تفاصيل تحت /ar/knowledge-center/rules-regulations/administrative-systems/ و~39 خبرًا). صفحة administrative-systems تعيد 200 HTML بحجم ~225KB وتحتوي 38 رابط PDF فريدًا (بعضها روابط مطلقة https://ncosh.gov.sa/media/... وبعضها نسبي /media/...)، منها تعاميم وقرارات وزارية ولوائح وأدلة، مع عناوين h3 عربية ووصف نصي لكل بطاقة. التحقق من «تعميم إطار حوكمة السلامة والصحة المهنية» أعاد 200 application/pdf بحجم 6,420,005 بايت (23 صفحة). صفحة الأخبار تعيد 200 HTML بحجم ~202KB وفيها 10 بطاقات بتاريخ نشر عربي وترقيم ?pageNo=1..4. لا توجد روابط RSS/Atom في الصفحات ولا /rss أو /ar/rss (404). curl الافتراضي يفشل برمز 60 (شهادة بسلسلة ناقصة) ويلزم -k، بينما fetch_page يسقط تلقائيًا إلى TLS غير متحقق. الصفحة الرئيسية /ar تعيد 200 (~226KB) وتحوي روابط الأقسام."
+ "id": "ncosh",
+ "authority": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+ "strategy": "html-section",
+ "summary": "صفحة «الأنظمة واللوائح الإدارية» الرسمية على ncosh.gov.sa تجمع الأنظمة واللوائح والقرارات الوزارية والتعاميم والأدلة في صفحة HTML ثابتة واحدة تضم 38 بطاقة بعنوان عربي ورابط PDF مباشر (application/pdf) دون JavaScript أو API. تُضاف صفحة الأخبار الرسمية (/ar/media-center/news/) لإعلانات المجلس والأخبار المنشورة (4 صفحات عبر ?pageNo=1..4 وتواريخ «نشر في يوم ...»). يوجد sitemap.xml على الجذر يسرد صفحات التفاصيل والأخبار (512 عنوانًا) لكنه لا يسرد ملفات PDF. لا توجد خلاصة RSS/Atom ولا واجهة JSON/API. الموقع يستخدم شهادة TLS بسلسلة وسيطة ناقصة لذا يلزم سقوط TLS غير المتحقق (fetch_page يفعله تلقائيًا).",
+ "listing": "https://ncosh.gov.sa/ar",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://ncosh.gov.sa/ar/knowledge-center/rules-regulations/administrative-systems/",
+   "kind": "section",
+   "headers": [],
+   "note": "الصفحة الرسمية التي تجمع الأنظمة واللوائح والقرارات الوزارية والتعاميم والأدلة: 38 بطاقة (h3 بالعنوان العربي + وصف + رابط PDF مباشر /media/<id>/<filename>.pdf). تشمل «تعميم إطار حوكمة السلامة والصحة المهنية»، «قرار وزاري رقم 161238 اعتماد لائحة السلامة والصحة المهنية»، «قرار وزاري رقم 3337 حظر العمل تحت أشعة الشمس»، «تنظيم المجلس الوطني»، والعديد من الأدلة الإرشادية. جميع الروابط في صفحة واحدة دون ترقيم."
   },
-  "limits": "لا يوجد قسم تعاميم منفصل بالمعنى الضيق؛ التعاميم والقرارات واللوائح منشورة ضمن صفحة «الأنظمة واللوائح الإدارية» (38 PDF) وبعض الإعلانات ضمن الأخبار. صفحة الأنظمة تعرض جميع البطاقات في طلب واحد بلا ترقيم ولا تواريخ نشر على البطاقات، لذا يلزم استخراج العنوان والوصف من h3/p وقراءة التاريخ من داخل PDF عند الحاجة. روابط PDF تأتي مختلطة بين النسبي والمطلق وبأسماء عربية مُرمّزة (percent-encoded) وتحتاج resolve مع base URL. صفحة الأخبار تعرض 10 عناصر فقط لكل صفحة وتحتاج ?pageNo=1..4 لتغطية الأرشيف (~39 خبرًا) وتواريخها بالعربية («نشر في يوم ...»). sitemap لا يسرد ملفات PDF وrobots.txt يشير إلى مضيف webstg قديم، لذا يُعتمد على صفحة القسم مباشرة. TLS يحتاج -k أو سقوط TLS غير المتحقق ولا توجد ترويسات خاصة إلزامية عدا User-Agent متصفح."
+  {
+   "url": "https://ncosh.gov.sa/ar/media-center/news/",
+   "kind": "listing",
+   "headers": [],
+   "note": "صفحة الأخبار والإعلانات الرسمية (10 أخبار لكل صفحة، 4 صفحات عبر ?pageNo=1..4): روابط /ar/media-center/news/<slug>/ مع عنوان وتاريخ نشر عربي. تُستخرج منها الإعلانات والقرارات المنشورة كأخبار."
+  },
+  {
+   "url": "https://ncosh.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خريطة الموقع الرسمية (512 عنوانًا) تسرد صفحات الأخبار وتفاصيل الأنظمة واللوائح (39 عنوان تفاصيل تحت administrative-systems) لتتبع الإضافات الجديدة؛ لا تسرد ملفات PDF مباشرة."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://ncosh.gov.sa/media/hird1pnm/تعميم-إطار-حوكمة-السلامة-والصحة-المهنية-على-المستوى-الوطني-3.pdf",
+   "https://ncosh.gov.sa/media/ggzpcnqk/قرار-وزاري-رقم-161238-اعتماد-لائحة-السلامة-والصحة-المهنية.pdf",
+   "https://ncosh.gov.sa/media/2nvjgu4n/قرار-وزاري-الحاقي-رقم-3337-حظر-العمل-تحت-اشعة-الشمس.pdf",
+   "https://ncosh.gov.sa/media/5sbnt3gm/قرار-وزاري-رقم-1559-حظر-العمل-تحت-اشعة-الشمس.pdf",
+   "https://ncosh.gov.sa/media/yokp3fwu/قرار-اعتماد-سياسة-الابلاغ-والتحقيق-في-حوادث-العمل-والامراض-المهنية.pdf",
+   "https://ncosh.gov.sa/media/rlgd2mtz/تنظيم-المجلس-الوطني-للسلامة-والصحة-المهنية-1.pdf",
+   "https://ncosh.gov.sa/media/ttpfaxmm/السياسة-الوطنية-للسلامة-والصحة-المهنية.pdf",
+   "https://ncosh.gov.sa/media/5nnmik3m/قرا-توطين-السلامة-المهنية_0.pdf",
+   "https://ncosh.gov.sa/media/mlripxz2/قرار-وزاري-التدخين.pdf",
+   "https://ncosh.gov.sa/media/hmxjuipw/قرار-وزاري-بشأن-انشاء-غرفة-اسعافات-اولية-1428-11.pdf",
+   "https://ncosh.gov.sa/ar/media-center/news/mesbar-bulletin-second-edition-2026/",
+   "https://ncosh.gov.sa/ar/media-center/news/the-implementation-of-the-decision-to-ban-work-under-the-sun-as-of-june-15-2026/"
+  ],
+  "feeds": [],
+  "notes": "فحص حي 2026-12-26: robots.txt يسمح بالكل ويشير إلى sitemap على webstg.ncosh.gov.sa لكن /sitemap.xml الفعلي على ncosh.gov.sa يعيد HTTP 200 application/xml بحجم ~160KB ويضم 512 عنوانًا (منها 39 عنوان تفاصيل تحت /ar/knowledge-center/rules-regulations/administrative-systems/ و~39 خبرًا). صفحة administrative-systems تعيد 200 HTML بحجم ~225KB وتحتوي 38 رابط PDF فريدًا (بعضها روابط مطلقة https://ncosh.gov.sa/media/... وبعضها نسبي /media/...)، منها تعاميم وقرارات وزارية ولوائح وأدلة، مع عناوين h3 عربية ووصف نصي لكل بطاقة. التحقق من «تعميم إطار حوكمة السلامة والصحة المهنية» أعاد 200 application/pdf بحجم 6,420,005 بايت (23 صفحة). صفحة الأخبار تعيد 200 HTML بحجم ~202KB وفيها 10 بطاقات بتاريخ نشر عربي وترقيم ?pageNo=1..4. لا توجد روابط RSS/Atom في الصفحات ولا /rss أو /ar/rss (404). curl الافتراضي يفشل برمز 60 (شهادة بسلسلة ناقصة) ويلزم -k، بينما fetch_page يسقط تلقائيًا إلى TLS غير متحقق. الصفحة الرئيسية /ar تعيد 200 (~226KB) وتحوي روابط الأقسام."
+ },
+ "limits": "لا يوجد قسم تعاميم منفصل بالمعنى الضيق؛ التعاميم والقرارات واللوائح منشورة ضمن صفحة «الأنظمة واللوائح الإدارية» (38 PDF) وبعض الإعلانات ضمن الأخبار. صفحة الأنظمة تعرض جميع البطاقات في طلب واحد بلا ترقيم ولا تواريخ نشر على البطاقات، لذا يلزم استخراج العنوان والوصف من h3/p وقراءة التاريخ من داخل PDF عند الحاجة. روابط PDF تأتي مختلطة بين النسبي والمطلق وبأسماء عربية مُرمّزة (percent-encoded) وتحتاج resolve مع base URL. صفحة الأخبار تعرض 10 عناصر فقط لكل صفحة وتحتاج ?pageNo=1..4 لتغطية الأرشيف (~39 خبرًا) وتواريخها بالعربية («نشر في يوم ...»). sitemap لا يسرد ملفات PDF وrobots.txt يشير إلى مضيف webstg قديم، لذا يُعتمد على صفحة القسم مباشرة. TLS يحتاج -k أو سقوط TLS غير المتحقق ولا توجد ترويسات خاصة إلزامية عدا User-Agent متصفح."
 }

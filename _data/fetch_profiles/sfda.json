@@ -1,36 +1,34 @@
 {
-  "id": "sfda",
-  "authority": "الهيئة العامة للغذاء والدواء",
-  "strategy": "html-with-headers",
-  "summary": "صفحة التعاميم الرسمية (/ar/circulars) هي قائمة Drupal HTML تعرض 10 تعاميم في كل صفحة مع روابط العقد (/ar/circulars/<id>) وملفات PDF المباشرة، لكن جدار الحماية (F5/WAF) يرفض الطلبات ذات User-Agent المختصر ويعيد صفحة «Request Rejected»، لذا يلزم استخدام User-Agent متصفح كامل (Chrome) مع Accept وAccept-Language. الحصد يكون بجلب الصفحات المتتالية ?page=0..39 ثم استخراج روابط العقد وملفات PDF.",
-  "listing": "https://www.sfda.gov.sa/ar/circulars",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://www.sfda.gov.sa/ar/circulars",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-        "Accept-Language: ar,en;q=0.9"
-      ],
-      "note": "الصفحة الرسمية للتعاميم (صفحة Drupal Views)؛ تعيد 10 بطاقات لكل صفحة، وكل بطاقة تحمل data-history-node-id وتاريخًا ووصفًا ورابط /ar/circulars/<id> ورابط PDF مباشر عند توفره. الصفحات التالية عبر ?page=1 إلى ?page=39."
-    }
+ "id": "sfda",
+ "authority": "الهيئة العامة للغذاء والدواء",
+ "strategy": "html-with-headers",
+ "summary": "صفحة التعاميم الرسمية (/ar/circulars) هي قائمة Drupal HTML تعرض 10 تعاميم في كل صفحة مع روابط العقد (/ar/circulars/<id>) وملفات PDF المباشرة، لكن جدار الحماية (F5/WAF) يرفض الطلبات ذات User-Agent المختصر ويعيد صفحة «Request Rejected»، لذا يلزم استخدام User-Agent متصفح كامل (Chrome) مع Accept وAccept-Language. الحصد يكون بجلب الصفحات المتتالية ?page=0..39 ثم استخراج روابط العقد وملفات PDF.",
+ "listing": "https://www.sfda.gov.sa/ar/circulars",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://www.sfda.gov.sa/ar/circulars",
+   "kind": "listing",
+   "headers": [
+    "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+   ],
+   "note": "الصفحة الرسمية للتعاميم (صفحة Drupal Views)؛ تعيد 10 بطاقات لكل صفحة، وكل بطاقة تحمل data-history-node-id وتاريخًا ووصفًا ورابط /ar/circulars/<id> ورابط PDF مباشر عند توفره. الصفحات التالية عبر ?page=1 إلى ?page=39."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://www.sfda.gov.sa/ar/circulars/21888",
+   "https://www.sfda.gov.sa/ar/circulars/9639",
+   "https://www.sfda.gov.sa/ar/circulars/21751",
+   "https://www.sfda.gov.sa/ar/circulars/9668",
+   "https://www.sfda.gov.sa/ar/circulars/20209",
+   "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf",
+   "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf"
   ],
-  "discovered": {
-    "circular_urls": [
-      "https://www.sfda.gov.sa/ar/circulars/21888",
-      "https://www.sfda.gov.sa/ar/circulars/9639",
-      "https://www.sfda.gov.sa/ar/circulars/21751",
-      "https://www.sfda.gov.sa/ar/circulars/9668",
-      "https://www.sfda.gov.sa/ar/circulars/20209",
-      "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf",
-      "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf"
-    ],
-    "feeds": [
-      "https://www.sfda.gov.sa/ar/rss.xml"
-    ],
-    "notes": "الصفحة الحية أعادت HTTP 200 بحجم ~81KB و40 صفحة (آخر صفحة ?page=39) وبها 10 بطاقات تعاميم للصفحة الأولى: مثال 21888 «توقيع إقرار المطابقة لإرساليات الأجهزة والمستلزمات الطبية» (2026-12-23)، 9639 «آلية فرض ورفع الحظر المؤقت…» (2026-12-10)، 21751، 9668، 20228، 16341، 20209 «إلزام مستوردي منتجات التبغ بالتسجيل عبر نظام غد» (2026-11-24)، 17281، 19800، 19781. توجد 7 روابط PDF مباشرة تحت /sites/default/files/YYYY-MM/ في الصفحة الأولى. خلاصة /ar/rss.xml تعمل (RSS 2.0، 10 عناصر) لكنها عامة لكل الموقع وتخلط الأدوية والأسئلة الشائعة مع تعميم واحد فقط، فلا تصلح للحصد الشامل. /jsonapi و/circulars.rss و/circulars/feed تعيد 404. sitemap.xml هو فهرس خرائط Drupal عام (10 صفحات) وليس أسرع من قائمة التعاميم."
-  },
-  "limits": "جدار الحماية يرفض User-Agent المختصر مثل «Mozilla/5.0» أو غياب ترويسات المتصفح ويعيد HTTP 200 بصفحة «Request Rejected» (245 بايت)؛ يجب إرسال User-Agent كامل لمتصفح Chrome حديث. القائمة مقسمة إلى 40 صفحة (?page=0..39) و10 عناصر لكل صفحة، فلا بد من تكرار الجلب على كل الصفحات مع احترام الترتيب. بعض البطاقات لا تحتوي رابط PDF مباشرًا (تعتمد على رابط العقدة أو رابط خارجي داخل الصفحة). يجب تصفية المحتوى وفق ملاحظات الجهة: إدراج ما يحمل «تعميم/آلية» واستبعاد قرارات الحظر. لا توجد واجهة JSON رسمية للتعاميم ولا خلاصة خاصة بها. جميع الروابط المستخرجة تحتاج فك ترميز URL (نسبة عربية) وتعاملًا غير حساس لحالة الامتداد."
+  "feeds": [
+   "https://www.sfda.gov.sa/ar/rss.xml"
+  ],
+  "notes": "الصفحة الحية أعادت HTTP 200 بحجم ~81KB و40 صفحة (آخر صفحة ?page=39) وبها 10 بطاقات تعاميم للصفحة الأولى: مثال 21888 «توقيع إقرار المطابقة لإرساليات الأجهزة والمستلزمات الطبية» (2026-12-23)، 9639 «آلية فرض ورفع الحظر المؤقت…» (2026-12-10)، 21751، 9668، 20228، 16341، 20209 «إلزام مستوردي منتجات التبغ بالتسجيل عبر نظام غد» (2026-11-24)، 17281، 19800، 19781. توجد 7 روابط PDF مباشرة تحت /sites/default/files/YYYY-MM/ في الصفحة الأولى. خلاصة /ar/rss.xml تعمل (RSS 2.0، 10 عناصر) لكنها عامة لكل الموقع وتخلط الأدوية والأسئلة الشائعة مع تعميم واحد فقط، فلا تصلح للحصد الشامل. /jsonapi و/circulars.rss و/circulars/feed تعيد 404. sitemap.xml هو فهرس خرائط Drupal عام (10 صفحات) وليس أسرع من قائمة التعاميم."
+ },
+ "limits": "جدار الحماية يرفض User-Agent المختصر مثل «Mozilla/5.0» أو غياب ترويسات المتصفح ويعيد HTTP 200 بصفحة «Request Rejected» (245 بايت)؛ يجب إرسال User-Agent كامل لمتصفح Chrome حديث. القائمة مقسمة إلى 40 صفحة (?page=0..39) و10 عناصر لكل صفحة، فلا بد من تكرار الجلب على كل الصفحات مع احترام الترتيب. بعض البطاقات لا تحتوي رابط PDF مباشرًا (تعتمد على رابط العقدة أو رابط خارجي داخل الصفحة). يجب تصفية المحتوى وفق ملاحظات الجهة: إدراج ما يحمل «تعميم/آلية» واستبعاد قرارات الحظر. لا توجد واجهة JSON رسمية للتعاميم ولا خلاصة خاصة بها. جميع الروابط المستخرجة تحتاج فك ترميز URL (نسبة عربية) وتعاملًا غير حساس لحالة الامتداد."
 }

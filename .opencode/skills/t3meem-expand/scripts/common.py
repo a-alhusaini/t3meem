@@ -29,20 +29,16 @@ import os
 import re
 import subprocess
 import tempfile
+import threading
 import time
+import urllib.parse as up
+from urllib.parse import unquote
 from pathlib import Path
 from typing import Any, Iterable
 
-UA = (
-    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
-    '(KHTML, like Gecko) Chrome/122.0 Safari/537.36'
-)
-BROWSER_HEADERS = [
-    # Do not send a long explicit Accept header: some .gov.sa servers (e.g. MOH)
-    # reset connections on it while accepting curl's default `Accept: */*`.
-    'Accept-Language: ar,en;q=0.9',
-    'Upgrade-Insecure-Requests: 1',
-]
+# COMPLIANCE_BASELINE_V1 — honest descriptive crawler identity, no browser impersonation.
+UA = 't3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)'
+BROWSER_HEADERS: list[str] = []
 # Backwards-compatible alias for callers that expect curl args.
 HDRS = [x for h in BROWSER_HEADERS for x in ('-H', h)]
 
@@ -51,6 +47,214 @@ TTL = int(os.environ.get('T3MEEM_HTTP_TTL', '900'))
 
 # curl exit codes that usually mean a server sent an incomplete certificate chain.
 SSL_RCS = {35, 51, 53, 54, 58, 59, 60, 64, 66, 77, 80, 82, 83, 90, 91}
+
+# --------------------------------------------------------------------------
+# Compliance controls: blocklist, robots.txt (RFC 9309), polite rate
+# --------------------------------------------------------------------------
+POLITE_DELAY = float(os.environ.get('T3MEEM_MIN_HOST_DELAY', '1.0'))
+ROBOTS_TTL = int(os.environ.get('T3MEEM_ROBOTS_TTL', '3600'))
+REPO_ROOT = Path(__file__).resolve().parents[4]
+BLOCKLIST_PATH = REPO_ROOT / '_data' / 'compliance_blocklist.json'
+ROBOTS_CACHE: dict[str, dict[str, Any]] = {}
+_HOST_NEXT: dict[str, float] = {}
+_HOST_LOCK = threading.Lock()
+
+
+def compliance_blocklist() -> dict[str, Any]:
+    try:
+        data = json.loads(BLOCKLIST_PATH.read_text(encoding='utf-8'))
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
+def compliance_block_reason(url: str) -> str:
+    """Return a reason string when ``url`` is barred by our compliance blocklist."""
+    try:
+        host = (up.urlsplit(url).hostname or '').lower()
+    except Exception:
+        host = ''
+    bl = compliance_blocklist()
+    for h in bl.get('blocked_hosts') or []:
+        h = str(h).lower().strip()
+        if h and (host == h or host.endswith('.' + h)):
+            return f'host {host} is compliance-blocked'
+    for pref in bl.get('blocked_url_prefixes') or []:
+        if pref and url.startswith(str(pref)):
+            return 'URL prefix is compliance-blocked'
+    return ''
+
+
+def _origin_of(url: str) -> str:
+    p = up.urlsplit(url)
+    return f'{p.scheme}://{p.netloc}'
+
+
+def _polite_wait(url: str, delay: float) -> None:
+    if delay <= 0:
+        return
+    origin = _origin_of(url)
+    now = time.time()
+    with _HOST_LOCK:
+        wait = max(0.0, _HOST_NEXT.get(origin, 0.0) - now)
+        _HOST_NEXT[origin] = now + wait + delay
+    if wait > 0:
+        time.sleep(wait)
+
+
+def _parse_robots(body: str) -> list[dict[str, Any]]:
+    '''Parse robots.txt into groups with RFC 9309 longest-match rules.'''
+    groups: list[dict[str, Any]] = []
+    cur: dict[str, Any] | None = None
+    saw_rule = False
+    for raw in (body or '').splitlines():
+        line = raw.split('#', 1)[0].strip()
+        if not line or ':' not in line:
+            continue
+        key, val = line.split(':', 1)
+        key = key.strip().lower(); val = val.strip()
+        if key == 'user-agent':
+            if cur is None or saw_rule:
+                cur = dict(agents=[], rules=[], crawl_delay=None)
+                groups.append(cur)
+                saw_rule = False
+            cur['agents'].append(val.lower())
+        elif key in ('allow', 'disallow') and cur is not None:
+            saw_rule = True
+            cur['rules'].append((key == 'allow', val))
+        elif key == 'crawl-delay' and cur is not None:
+            try:
+                cur['crawl_delay'] = float(val)
+            except Exception:
+                pass
+    return groups
+
+
+def _matching_robot_groups(groups: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    token = UA.split('/', 1)[0].lower()
+    specific = []
+    wildcard = []
+    for g in groups:
+        agents = g.get('agents') or []
+        if any(a and a != '*' and (token.startswith(a) or a in token) for a in agents):
+            specific.append(g)
+        elif any(a == '*' for a in agents):
+            wildcard.append(g)
+    return specific if specific else wildcard
+
+
+def _robots_allows(groups: list[dict[str, Any]], url: str) -> bool:
+    if not groups:
+        return True
+    matched = _matching_robot_groups(groups)
+    parsed = up.urlsplit(url)
+    target = unquote(parsed.path or '/')
+    if parsed.query:
+        target += '?' + unquote(parsed.query)
+    if not target.startswith('/'):
+        target = '/' + target
+    best_len = -1
+    best_allow = True
+    for g in matched:
+        for allow, pattern in g.get('rules') or []:
+            if pattern == '':
+                if not allow:
+                    # Empty Disallow means allow everything; ignore.
+                    continue
+                pat = ''
+            else:
+                pat = unquote(pattern)
+            end_anchor = pat.endswith('$')
+            if end_anchor:
+                pat = pat[:-1]
+            rx = ''
+            for ch in pat:
+                if ch == '*':
+                    rx += '.*'
+                else:
+                    rx += re.escape(ch)
+            regex = '^' + rx + ('$' if end_anchor else '')
+            if re.match(regex, target):
+                plen = len(pattern)
+                if plen > best_len or (plen == best_len and allow):
+                    best_len = plen
+                    best_allow = allow
+    return best_allow if best_len >= 0 else True
+
+
+def robots_decision(url: str, timeout: int = 10) -> dict[str, Any]:
+    """Fetch/cache robots.txt for the URL host and evaluate our UA (RFC 9309).
+
+    Conservative failure handling: 401/403 -> disallow all; 404/410 -> allow all;
+    429/5xx/network/HTML-shell -> treat robots as unavailable (disallow until it
+    can be read), so no scrape runs blind.
+    """
+    origin = _origin_of(url)
+    now = time.time()
+    cached = ROBOTS_CACHE.get(origin)
+    if cached and now - cached['at'] < ROBOTS_TTL:
+        return _eval_robots(cached, url)
+    robots_url = origin + '/robots.txt'
+    res = _curl_once(robots_url, timeout=timeout, headers=None, insecure=False)
+    entry: dict[str, Any] = dict(at=now, robots_url=robots_url, http_status=res.get('status') or 0,
+                                 crawl_delay=None, groups=[], allow_all=False,
+                                 disallow_all=False, error='', body=(res.get('body') or '')[:200000])
+    rc, status = res.get('rc'), int(res.get('status') or 0)
+    body = res.get('body') or ''
+    ctype = (res.get('content_type') or '').lower()
+    if rc == 0 and 200 <= status < 300:
+        if body.strip() and 'html' in ctype and 'user-agent' not in body.lower():
+            entry['disallow_all'] = True
+            entry['error'] = 'robots_unavailable'
+        else:
+            groups = _parse_robots(body)
+            entry['groups'] = groups
+            matched = _matching_robot_groups(groups)
+            delays = [float(g['crawl_delay']) for g in matched if g.get('crawl_delay') is not None]
+            entry['crawl_delay'] = max(delays) if delays else None
+    elif rc == 0 and status in (401, 403):
+        entry['disallow_all'] = True
+        entry['error'] = 'robots_forbidden'
+    elif rc == 0 and 400 <= status < 500 and status != 429:
+        # 404/410 and other client errors: robots unavailable, no rules (RFC 9309).
+        entry['allow_all'] = True
+    else:
+        entry['disallow_all'] = True
+        entry['error'] = 'robots_unavailable' if rc == 0 else 'robots_unreachable'
+    ROBOTS_CACHE[origin] = entry
+    return _eval_robots(entry, url)
+
+
+def _eval_robots(entry: dict[str, Any], url: str) -> dict[str, Any]:
+    out = dict(robots_url=entry['robots_url'], http_status=entry['http_status'],
+               crawl_delay=entry['crawl_delay'], allowed=True, error='')
+    if entry.get('disallow_all'):
+        out['allowed'] = False
+        out['error'] = entry.get('error') or 'robots_disallowed'
+        return out
+    if entry.get('allow_all'):
+        return out
+    groups = entry.get('groups') or []
+    if not _robots_allows(groups, url):
+        out['allowed'] = False
+        out['error'] = 'robots_disallowed'
+    return out
+
+
+def check_url_compliance(url: str, respect_robots: bool = True) -> tuple[bool, str]:
+    """Central gate for scripts that call curl directly."""
+    reason = compliance_block_reason(url)
+    if reason:
+        return False, 'compliance_blocked'
+    if respect_robots:
+        d = robots_decision(url)
+        if not d['allowed']:
+            return False, d['error']
+    return True, ''
+
+
+_UNSAFE_HEADER_PREFIXES = ('user-agent:', 'sec-ch-ua', 'sec-fetch-', 'upgrade-insecure-requests',
+                            'referer:', 'origin:', 'accept-language:')
 
 AR_MONTHS = {
     'يناير': 1, 'فبراير': 2, 'مارس': 3, 'أبريل': 4, 'ابريل': 4, 'مايو': 5, 'يونيو': 6,
@@ -167,7 +371,13 @@ def _curl_once(url: str, timeout: int, headers: Iterable[str] | None, insecure: 
     ]
     if insecure:
         cmd.append('-k')
+    extra_headers = []
     for h in list(BROWSER_HEADERS) + list(headers or []):
+        low = str(h).strip().lower()
+        if any(low.startswith(pref) for pref in _UNSAFE_HEADER_PREFIXES):
+            continue
+        extra_headers.append(str(h))
+    for h in extra_headers:
         cmd += ['-H', h]
     cmd += ['-o', tmp_name, '-w', '%{http_code}\\n%{url_effective}\\n%{content_type}', url]
     try:
@@ -220,18 +430,33 @@ def _status_error(rc: int, error: str) -> str:
 
 
 def fetch_page(url: str, ttl: int | None = None, force: bool = False, timeout: int = 30,
-               headers: Iterable[str] | None = None, insecure_fallback: bool = True,
-               allow_stale: bool = True, retries: int = 1) -> dict[str, Any]:
-    """Fetch a URL with caching, retries and an insecure-TLS fallback.
+               headers: Iterable[str] | None = None, insecure_fallback: bool = False,
+               allow_stale: bool = True, retries: int = 1, respect_robots: bool = True) -> dict[str, Any]:
+    """COMPLIANCE_FETCH_V1 — Fetch a URL with compliance gates, caching, retries and polite rate limiting.
 
-    Returns a dict with: ok, url, final_url, http_status, content_type, body,
-    error, tls_insecure, from_cache, stale_cache.
-
-    ``ok`` is False whenever the live request failed, even if ``body`` was
-    served from a stale cache (``stale_cache=True``); this lets the website
-    inspector distinguish a real check from cached evidence.
+    Compliance behaviour (enforced before every network request):
+    * ``_data/compliance_blocklist.json`` hosts/prefixes are never contacted;
+    * robots.txt is fetched/cached and evaluated with our honest UA; a disallowed
+      or unavailable robots policy blocks the request (error ``robots_*``);
+    * Crawl-delay (or at least ``POLITE_DELAY``) is respected per host;
+    * TLS verification is strict by default — no silent ``curl -k`` fallback
+      unless ``T3MEEM_ALLOW_INSECURE_TLS=1`` is explicitly set by an operator.
     """
     ttl = TTL if ttl is None else ttl
+    block_reason = compliance_block_reason(url)
+    if block_reason:
+        return dict(ok=False, url=url, final_url=url, http_status=0, content_type='',
+                    body='', error='compliance_blocked', tls_insecure=False,
+                    from_cache=False, stale_cache=False)
+    delay = POLITE_DELAY
+    if respect_robots:
+        decision = robots_decision(url)
+        if not decision['allowed']:
+            return dict(ok=False, url=url, final_url=url,
+                        http_status=int(decision.get('http_status') or 0),
+                        content_type='', body='', error=decision['error'],
+                        tls_insecure=False, from_cache=False, stale_cache=False)
+        delay = max(delay, float(decision.get('crawl_delay') or 0))
     p = cache_path(url)
     cached = _read_cache(url) if p.exists() else None
     if not force and ttl > 0 and cached and time.time() - cached['mtime'] < ttl:
@@ -242,12 +467,12 @@ def fetch_page(url: str, ttl: int | None = None, force: bool = False, timeout: i
     last: dict[str, Any] = {}
     tls_insecure = False
     attempts = max(1, retries + 1)
+    allow_insecure = bool(insecure_fallback and os.environ.get('T3MEEM_ALLOW_INSECURE_TLS') == '1')
     for attempt in range(attempts):
+        _polite_wait(url, delay)
         res = _curl_once(url, timeout, headers, insecure=False)
         tls_insecure = False
-        # Many .gov.sa servers omit intermediate certificates. A verified
-        # connection fails (rc 60/51/...); retry insecurely for public reads.
-        if res['rc'] in SSL_RCS and insecure_fallback:
+        if res['rc'] in SSL_RCS and allow_insecure:
             res = _curl_once(url, timeout, headers, insecure=True)
             tls_insecure = True
         last = res
@@ -292,7 +517,6 @@ def fetch_page(url: str, ttl: int | None = None, force: bool = False, timeout: i
         out['body'] = cached['body']
         out['stale_cache'] = True
     return out
-
 
 def fetch(url: str, ttl: int | None = None, force: bool = False, timeout: int = 35,
           headers: Iterable[str] | None = None) -> str:

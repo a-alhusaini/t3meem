@@ -17,7 +17,7 @@ import argparse, datetime, json, os, subprocess, sys, time
 from pathlib import Path
 
 DEFAULT_REPO = Path(__file__).resolve().parents[4]
-JOB_ORDER = ['arbiter', 'mt', 'mawani', 'ia', 'roll', 'feeds', 'bawadir', 'rufof']
+JOB_ORDER = ['arbiter', 'mt', 'roll', 'feeds']
 
 
 def run(cmd, cwd, timeout=600):

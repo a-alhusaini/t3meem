@@ -19,12 +19,17 @@ After reading the PNGs (image-reading tool!):
 import argparse, json, os, re, subprocess, sys, datetime
 from pathlib import Path
 
-UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'
 SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parents[3]
+sys.path.insert(0, str(SCRIPTS))
+from common import UA, check_url_compliance
 
 
 def curl(url, dest=None, head=False):
+    ok, why = check_url_compliance(url)
+    if not ok:
+        print(f'[BLOCKED] {url}: {why}')
+        return ''
     cmd = ['curl', '-sS', '-L', '--max-time', '90', '-A', UA, url]
     if dest:
         cmd += ['-o', str(dest)]

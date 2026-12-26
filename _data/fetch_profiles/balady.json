@@ -1,43 +1,37 @@
 {
-  "id": "balady",
-  "authority": "منصة بلدي (BALADY)",
-  "strategy": "html-section",
-  "summary": "قسمان رسميان على HTML ثابت (Drupal) بلا JavaScript أو WAF: صفحة الأنظمة واللوائح /ar/about-balady/rules تجمع الأدلة والاشتراطات والقواعد واللوائح في جدول من 18 صفحة (‎?page=0..17، 10 مستندات/صفحة) مع رابط PDF مباشر لكل مستند، وصفحة الأخبار /ar/about-balady/news تجمع الإعلانات والأخبار المؤرخة في 12 صفحة (‎?page=0..11، 12 بطاقة/صفحة). تُفضَّل هاتان الصفحتان على خلاصة RSS الإنجليزية الثقيلة والبطيئة (/en/rss.xml).",
-  "listing": "https://balady.gov.sa/ar",
-  "headers": [
-    "User-Agent: Mozilla/5.0"
-  ],
-  "fetch_urls": [
-    {
-      "url": "https://balady.gov.sa/ar/about-balady/rules",
-      "kind": "section",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم الأنظمة واللوائح الرسمي: جدول HTML يعرض 10 مستندات (عنوان + نوع: الأدلة/الاشتراطات/القواعد/اللوائح/الأنظمة/أخرى + رابط PDF على /sites/default/files/YYYY-MM/) مع ترتيب افتراضي بالأحدث. الترقيم عبر ?page=0..17 (18 صفحة، نحو 176 مستندًا)."
-    },
-    {
-      "url": "https://balady.gov.sa/ar/about-balady/news",
-      "kind": "listing",
-      "headers": [
-        "User-Agent: Mozilla/5.0"
-      ],
-      "note": "قسم الأخبار/الإعلانات الرسمي: 12 بطاقة مؤرخة بالعربية (مثل «الثلاثاء 22 ديسمبر 2026») لكل صفحة، كل بطاقة رابط /ar/about-balady/news/<slug> وملخص. الترقيم عبر ?page=0..11 (12 صفحة)."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf",
-      "https://balady.gov.sa/sites/default/files/2026-10/aldlyl%20altnzymy%20llwhat%20altjaryt%20lmdynt%20alryad_0.pdf",
-      "https://balady.gov.sa/sites/default/files/2026-07/alqrar%20alwzary%20ldlyl%20alrqabt%20%60ly%20altqsym%20almkhalf%20llwhdat%20alsknyt.pdf",
-      "https://balady.gov.sa/sites/default/files/2026-05/qrar%20a%60tmad%20mwaq%60%20alba%60t%20aljaylyn%20%28altajr%20almtnql%29%20%28002%29_0.pdf",
-      "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20ll%60rbat%20almtnqlt%20%283%29.pdf",
-      "https://balady.gov.sa/ar/about-balady/news/%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%84-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B4%D9%83%D8%B1-%D9%84%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A8%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA-%C2%AB%D8%A7%D9%84%D8%B1%D8%A7%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%C2%BB-%D9%84%D9%85%D8%AF%D8%A9-12-%D8%B4%D9%87%D8%B1%D9%8B%D8%A7"
-    ],
-    "feeds": [
-      "https://balady.gov.sa/en/rss.xml"
-    ],
-    "notes": "صفحة /ar/about-balady/rules أعادت HTTP 200 (نحو 250KB) وفيها 10 صفوف جدول بروابط PDF مباشرة تحت /sites/default/files/2026-10/ و2026-07 و2026-05 و2025-11، مع ترقيم ?page=0..17 (كل الصفحات تعيد 200، الصفحة الأخيرة 6 مستندات). صفحة /ar/about-balady/news أعادت HTTP 200 (نحو 284KB) وفيها 12 بطاقة أخبار بروابط /ar/about-balady/news/<slug> وتواريخ عربية كاملة، مع ترقيم ?page=0..11. الصفحة الرئيسية تعرض أحدث الأخبار وروابط /ar/about-balady/rules و/ar/about-balady/news. خلاصة RSS رسمية موجودة على /en/rss.xml (HTTP 200، application/rss+xml، بعنوان «Balady Platform»، نحو 670KB) لكنها إنجليزية وثقيلة وبطيئة (>90 ثانية للتنزيل الكامل) ولا تغطي مستندات الأنظمة واللوائح، لذا لا تصلح كطريقة رئيسية؛ /ar/rss.xml و/ar/jsonapi و/ar/about-balady/rules/rss.xml غير متاحة/تعيد 404 أو تنتهي مهلتها. sitemap.xml (200، نحو 888KB، 2393 عنوانًا) يسرد صفحات الأخبار فقط ولا يسرد ملفات PDF أو مستندات اللوائح؛ صفحة /ar/sitemap HTML بديلة. robots.txt متاح (200) ولا يمنع /ar/about-balady/ أو /sites/default/files/."
+ "id": "balady",
+ "authority": "منصة بلدي (BALADY)",
+ "strategy": "html-section",
+ "summary": "قسمان رسميان على HTML ثابت (Drupal) بلا JavaScript أو WAF: صفحة الأنظمة واللوائح /ar/about-balady/rules تجمع الأدلة والاشتراطات والقواعد واللوائح في جدول من 18 صفحة (‎?page=0..17، 10 مستندات/صفحة) مع رابط PDF مباشر لكل مستند، وصفحة الأخبار /ar/about-balady/news تجمع الإعلانات والأخبار المؤرخة في 12 صفحة (‎?page=0..11، 12 بطاقة/صفحة). تُفضَّل هاتان الصفحتان على خلاصة RSS الإنجليزية الثقيلة والبطيئة (/en/rss.xml).",
+ "listing": "https://balady.gov.sa/ar",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://balady.gov.sa/ar/about-balady/rules",
+   "kind": "section",
+   "headers": [],
+   "note": "قسم الأنظمة واللوائح الرسمي: جدول HTML يعرض 10 مستندات (عنوان + نوع: الأدلة/الاشتراطات/القواعد/اللوائح/الأنظمة/أخرى + رابط PDF على /sites/default/files/YYYY-MM/) مع ترتيب افتراضي بالأحدث. الترقيم عبر ?page=0..17 (18 صفحة، نحو 176 مستندًا)."
   },
-  "limits": "الأنظمة واللوائح مقسمة على 18 صفحة (?page=0..17) والأخبار على 12 صفحة (?page=0..11)؛ يجب تكرار الطلب على الصفحات أو القراءة من الأحدث حتى تاريخ التوقف. لا توجد تواريخ نشر ظاهرة على صفوف جدول اللوائح (التاريخ يُستفاد ضمنيًا من مجلد /sites/default/files/YYYY-MM/ ومن ترتيب الصفحة)، بينما بطاقات الأخبار تحمل تاريخًا عربيًا نصيًا (يوم-شهر-سنة) ورابط خبر تفصيلي. عناوين PDF مشفرة URL encoding وقد تحتوي مسافات/أقواس ونصوصًا غير إنجليزية؛ يجب فك الترميز عند المقارنة والاحتفاظ بالنسبة المئوية عند الطلب. خلاصة /en/rss.xml بطيئة جدًا (~670KB، أكثر من 90 ثانية) ولا تُستخدم؛ TLS يعمل دون -k ولا توجد حاجة لملفات تعريف الارتباط أو JavaScript، ويكفي User-Agent متصفح."
+  {
+   "url": "https://balady.gov.sa/ar/about-balady/news",
+   "kind": "listing",
+   "headers": [],
+   "note": "قسم الأخبار/الإعلانات الرسمي: 12 بطاقة مؤرخة بالعربية (مثل «الثلاثاء 22 ديسمبر 2026») لكل صفحة، كل بطاقة رابط /ar/about-balady/news/<slug> وملخص. الترقيم عبر ?page=0..11 (12 صفحة)."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://balady.gov.sa/sites/default/files/2026-10/__dlyl%20lwhat%20amant%20tbwk_.pdf",
+   "https://balady.gov.sa/sites/default/files/2026-10/aldlyl%20altnzymy%20llwhat%20altjaryt%20lmdynt%20alryad_0.pdf",
+   "https://balady.gov.sa/sites/default/files/2026-07/alqrar%20alwzary%20ldlyl%20alrqabt%20%60ly%20altqsym%20almkhalf%20llwhdat%20alsknyt.pdf",
+   "https://balady.gov.sa/sites/default/files/2026-05/qrar%20a%60tmad%20mwaq%60%20alba%60t%20aljaylyn%20%28altajr%20almtnql%29%20%28002%29_0.pdf",
+   "https://balady.gov.sa/sites/default/files/2025-11/alashtratat%20albldyt%20ll%60rbat%20almtnqlt%20%283%29.pdf",
+   "https://balady.gov.sa/ar/about-balady/news/%D8%A7%D9%84%D8%AD%D9%82%D9%8A%D9%84-%D9%8A%D8%B1%D9%81%D8%B9-%D8%A7%D9%84%D8%B4%D9%83%D8%B1-%D9%84%D9%84%D9%82%D9%8A%D8%A7%D8%AF%D8%A9-%D8%A8%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D8%AA%D9%85%D8%AF%D9%8A%D8%AF-%D9%85%D9%83%D8%A7%D9%81%D8%A2%D8%AA-%C2%AB%D8%A7%D9%84%D8%B1%D8%A7%D8%B5%D8%AF-%D8%A7%D9%84%D9%85%D8%B9%D8%AA%D9%85%D8%AF%C2%BB-%D9%84%D9%85%D8%AF%D8%A9-12-%D8%B4%D9%87%D8%B1%D9%8B%D8%A7"
+  ],
+  "feeds": [
+   "https://balady.gov.sa/en/rss.xml"
+  ],
+  "notes": "صفحة /ar/about-balady/rules أعادت HTTP 200 (نحو 250KB) وفيها 10 صفوف جدول بروابط PDF مباشرة تحت /sites/default/files/2026-10/ و2026-07 و2026-05 و2025-11، مع ترقيم ?page=0..17 (كل الصفحات تعيد 200، الصفحة الأخيرة 6 مستندات). صفحة /ar/about-balady/news أعادت HTTP 200 (نحو 284KB) وفيها 12 بطاقة أخبار بروابط /ar/about-balady/news/<slug> وتواريخ عربية كاملة، مع ترقيم ?page=0..11. الصفحة الرئيسية تعرض أحدث الأخبار وروابط /ar/about-balady/rules و/ar/about-balady/news. خلاصة RSS رسمية موجودة على /en/rss.xml (HTTP 200، application/rss+xml، بعنوان «Balady Platform»، نحو 670KB) لكنها إنجليزية وثقيلة وبطيئة (>90 ثانية للتنزيل الكامل) ولا تغطي مستندات الأنظمة واللوائح، لذا لا تصلح كطريقة رئيسية؛ /ar/rss.xml و/ar/jsonapi و/ar/about-balady/rules/rss.xml غير متاحة/تعيد 404 أو تنتهي مهلتها. sitemap.xml (200، نحو 888KB، 2393 عنوانًا) يسرد صفحات الأخبار فقط ولا يسرد ملفات PDF أو مستندات اللوائح؛ صفحة /ar/sitemap HTML بديلة. robots.txt متاح (200) ولا يمنع /ar/about-balady/ أو /sites/default/files/."
+ },
+ "limits": "الأنظمة واللوائح مقسمة على 18 صفحة (?page=0..17) والأخبار على 12 صفحة (?page=0..11)؛ يجب تكرار الطلب على الصفحات أو القراءة من الأحدث حتى تاريخ التوقف. لا توجد تواريخ نشر ظاهرة على صفوف جدول اللوائح (التاريخ يُستفاد ضمنيًا من مجلد /sites/default/files/YYYY-MM/ ومن ترتيب الصفحة)، بينما بطاقات الأخبار تحمل تاريخًا عربيًا نصيًا (يوم-شهر-سنة) ورابط خبر تفصيلي. عناوين PDF مشفرة URL encoding وقد تحتوي مسافات/أقواس ونصوصًا غير إنجليزية؛ يجب فك الترميز عند المقارنة والاحتفاظ بالنسبة المئوية عند الطلب. خلاصة /en/rss.xml بطيئة جدًا (~670KB، أكثر من 90 ثانية) ولا تُستخدم؛ TLS يعمل دون -k ولا توجد حاجة لملفات تعريف الارتباط أو JavaScript، ويكفي User-Agent متصفح."
 }

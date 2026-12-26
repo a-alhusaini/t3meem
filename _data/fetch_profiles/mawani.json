@@ -1,28 +1,21 @@
 {
-  "id": "mawani",
-  "authority": "الهيئة العامة للموانئ",
-  "strategy": "json-api",
-  "summary": "واجهة Strapi الرسمية GET https://mawani.gov.sa/api/circulars?populate=*&locale=ar تعيد بيانات التعاميم كاملة (الرقم، التاريخ، الوصف، ملف PDF) بصيغة JSON مع ترقيم صفحات، وهي أفضل طريقة حصد لأن صفحة /regulations/circulars مجرد هيكل SPA لا يحتوي التعاميم في HTML.",
-  "listing": "https://mawani.gov.sa/regulations/circulars",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
-      "kind": "json-api",
-      "headers": [],
-      "note": "واجهة Strapi الرسمية للتعاميم (205 عناصر، 3 صفحات بحجم 100). الصفحات التالية عبر pagination[page]=2..pageCount، ويمكن التصفية عبر filters[$and][0][ReleaseDate][$gte]=YYYY-MM-DD و[ $lte ]. كل عنصر يحتوي attributes.Description وReleaseDate وCircularNumber وFile.data.attributes.url (مسار نسبي يبدأ بـ /uploads/)."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
-      "https://mawani.gov.sa/uploads/temym_rqm_43_leam_2026m_2482_5e78e92d7c.pdf",
-      "https://mawani.gov.sa/uploads/temym_rqm_42_2605_affbec47bf.pdf",
-      "https://mawani.gov.sa/uploads/temym_rqm_41_27dee6752c.pdf",
-      "https://mawani.gov.sa/uploads/temym_rqm_40_leam_2026m_ca4016028b.pdf"
-    ],
-    "feeds": [],
-    "notes": "الاستجابة الحية HTTP 200 بتنسيق application/json؛ meta.pagination يعطي pageCount=3 وtotal=205 مع pageSize=100. أمثلة: id=3049 «تنظيم استخدام منطقة الخدمات البحرية خارج حدود ميناء جدة الإسلامي (OPL)» رقم 43 بتاريخ 2026-12-27 وPDF على /uploads/temym_rqm_43_leam_2026m_2482_5e78e92d7c.pdf؛ id=3046 «زيادة فترة الإعفاء من أجور التخزين بالموانئ» رقم 42 بتاريخ 2026-12-26؛ id=3044 رقم 41 بتاريخ 2026-10-26؛ id=1457 رقم 40 بتاريخ 2026-10-25. الحقول: data[].id، attributes.Description، attributes.ReleaseDate، attributes.CircularNumber، attributes.File.data.attributes.url/name/mime. صفحة /regulations/circulars تعيد 10KB من هيكل React SPA فقط بلا تعاميم؛ sitemap.xml يحتوي 58 رابطًا ثابتًا منها /regulations/circulars فقط بلا روابط تعاميم؛ robots.txt يمنع /* افتراضيًا لكنه يسمح بمسار الصفحة؛ لا توجد خلاصة RSS/Atom خاصة بالتعاميم. التحقق من PDF مباشر أعاد HTTP 200 بحجم ~6MB من نوع application/pdf."
-  },
-  "limits": "الواجهة مقسمة صفحات (pageSize=100 تعطي 3 صفحات حاليًا) ويجب تكرار الجلب حتى meta.pagination.pageCount. روابط الملفات نسبية (/uploads/...) ويجب إضافة https://mawani.gov.sa. لا حاجة لترويسات خاصة أو حل بديل TLS؛ الموقع يعيد كوكي WAF عادي (acw_tc/SERVERID) ويعمل عبر HTTPS مباشرة. الصفحة الأصلية SPA ديناميكية ولا تُستخرج منها التعاميم من HTML، ولا توجد خلاصة أو خرائط موقع للتعاميم. بعض أوصاف التعاميم تنتهي بأسطر جديدة أو تحمل تهجئة عربية متنوعة (ی/ي) فيلزم تطبيع النص."
+ "id": "mawani",
+ "authority": "الهيئة العامة للموانئ",
+ "strategy": "blocked",
+ "summary": "واجهة Strapi الرسمية GET https://mawani.gov.sa/api/circulars?populate=*&locale=ar تعيد بيانات التعاميم كاملة (الرقم، التاريخ، الوصف، ملف PDF) بصيغة JSON مع ترقيم صفحات، وهي أفضل طريقة حصد لأن صفحة /regulations/circulars مجرد هيكل SPA لا يحتوي التعاميم في HTML.",
+ "listing": "https://mawani.gov.sa/regulations/circulars",
+ "headers": [],
+ "fetch_urls": [],
+ "discovered": {
+  "circular_urls": [],
+  "feeds": [],
+  "notes": "الاستجابة الحية HTTP 200 بتنسيق application/json؛ meta.pagination يعطي pageCount=3 وtotal=205 مع pageSize=100. أمثلة: id=3049 «تنظيم استخدام منطقة الخدمات البحرية خارج حدود ميناء جدة الإسلامي (OPL)» رقم 43 بتاريخ 2026-12-27 وPDF على /uploads/temym_rqm_43_leam_2026m_2482_5e78e92d7c.pdf؛ id=3046 «زيادة فترة الإعفاء من أجور التخزين بالموانئ» رقم 42 بتاريخ 2026-12-26؛ id=3044 رقم 41 بتاريخ 2026-10-26؛ id=1457 رقم 40 بتاريخ 2026-10-25. الحقول: data[].id، attributes.Description، attributes.ReleaseDate، attributes.CircularNumber، attributes.File.data.attributes.url/name/mime. صفحة /regulations/circulars تعيد 10KB من هيكل React SPA فقط بلا تعاميم؛ sitemap.xml يحتوي 58 رابطًا ثابتًا منها /regulations/circulars فقط بلا روابط تعاميم؛ robots.txt يمنع /* افتراضيًا لكنه يسمح بمسار الصفحة؛ لا توجد خلاصة RSS/Atom خاصة بالتعاميم. التحقق من PDF مباشر أعاد HTTP 200 بحجم ~6MB من نوع application/pdf.",
+  "disabled_urls": [
+   "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc"
+  ]
+ },
+ "limits": "الواجهة مقسمة صفحات (pageSize=100 تعطي 3 صفحات حاليًا) ويجب تكرار الجلب حتى meta.pagination.pageCount. روابط الملفات نسبية (/uploads/...) ويجب إضافة https://mawani.gov.sa. لا حاجة لترويسات خاصة أو حل بديل TLS؛ الموقع يعيد كوكي WAF عادي (acw_tc/SERVERID) ويعمل عبر HTTPS مباشرة. الصفحة الأصلية SPA ديناميكية ولا تُستخرج منها التعاميم من HTML، ولا توجد خلاصة أو خرائط موقع للتعاميم. بعض أوصاف التعاميم تنتهي بأسطر جديدة أو تحمل تهجئة عربية متنوعة (ی/ي) فيلزم تطبيع النص.",
+ "automated_disabled": true,
+ "compliance_blocked": true,
+ "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/mawani.json"
 }

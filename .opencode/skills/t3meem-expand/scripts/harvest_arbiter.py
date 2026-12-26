@@ -10,11 +10,13 @@ Notes:
     `<bdi>YYYY-MM-DD</bdi>هـ|م` — map by the trailing هـ/م, never by position.
   * Kinds are `تعميم`, `قرار`, `قرار تركز اقتصادي`. Only `تعميم` is in scope for t3meem.
 """
-import re, json, glob, html, sys, argparse, subprocess, concurrent.futures as cf, os
+import re, json, glob, html, sys, argparse, subprocess, concurrent.futures as cf, os, time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import UA, check_url_compliance
+
 BASE = 'https://law.arbiter.sa'
-UA = 'Mozilla/5.0 (X11; Linux x86_64) t3meem-archive/1.0'
 CHIP_DATE = re.compile(r'<bdi>(\d{4}-\d{2}-\d{2})</bdi>\s*(هـ|م)')
 
 
@@ -60,6 +62,11 @@ def fetch(url, dest):
     """Download a page to ``dest`` atomically; keep any existing copy on failure."""
     dest = Path(dest)
     tmp = dest.with_suffix(dest.suffix + '.tmp')
+    ok, why = check_url_compliance(url)
+    if not ok:
+        sys.stderr.write(f'[SKIP] arbiter: {url}: {why}\n')
+        return False
+    time.sleep(1.0)
     try:
         r = subprocess.run(['curl', '-sS', '-L', '--compressed', '--max-time', '40',
                             '--connect-timeout', '12', '-A', UA, url, '-o', str(tmp)],
@@ -96,7 +103,7 @@ def main():
     todo = [n for n in range(1, maxp + 1) if a.refresh or not (pages / f'p{n}.html').exists()]
     if todo:
         print(f'downloading {len(todo)} / {maxp} pages ...')
-        with cf.ThreadPoolExecutor(8) as ex:
+        with cf.ThreadPoolExecutor(1) as ex:
             list(ex.map(lambda n: fetch(f'{BASE}/circulars?page={n}', str(pages / f'p{n}.html')), todo))
 
     rows, seen = [], set()

@@ -8,11 +8,12 @@
   "greg": "2026-12-21",
   "title": "تعميم على الشركات المدرجة: الأحكام التنظيمية المرتبطة برفع مستوى الإفصاح ضمن قسم «مناقشة وتحليل الأداء المالي والتشغيلي والمركز المالي» في تقرير مجلس الإدارة",
   "pdf": null,
-  "html": "/assets/html/cma-mdna-disclosure.html",
+  "html": null,
   "source": "https://cma.gov.sa/MediaCenter/NEWS/Pages/CMA_N_4176.aspx",
   "note": "نُشر في 21 ديسمبر 2026.",
   "issuer": null,
-  "window": "آخر أسبوعين"
+  "window": "آخر أسبوعين",
+  "link_only": true
  },
  {
   "id": "uqn-4002647",
@@ -23,11 +24,12 @@
   "hijri": "1448-07-09",
   "greg": "2026-12-18",
   "title": "الآليات والترتيبات والإجراءات اللازمة لإنفاذ المادة الحادية عشرة من نظام إدارة الأموال المحجوزة والمصادرة في جرائم غسل الأموال والجرائم الأصلية المرتبطة بها وجرائم تمويل الإرهاب",
-  "pdf": "/assets/pdf/uqn-issue-2026-12-18.pdf",
-  "html": "/assets/html/uqn-4002647.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.uqn.gov.sa/decisions-and-regulations/4002647",
   "note": "نُشرت في عدد أم القرى 5201 (18 ديسمبر 2026).",
-  "window": "آخر أسبوعين"
+  "window": "آخر أسبوعين",
+  "link_only": true
  },
  {
   "id": "sfda-ban-mechanism",
@@ -35,14 +37,15 @@
   "entity": "الهيئة العامة للغذاء والدواء",
   "greg": "2026-12-10",
   "title": "آلية فرض ورفع الحظر المؤقت على استيراد الأغذية ذات الأصل الحيواني ومنتجاتها إلى المملكة",
-  "pdf": "/assets/pdf/sfda-ban-mechanism.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://www.sfda.gov.sa/ar/circulars",
   "note": null,
   "issuer": null,
   "num": null,
   "hijri": null,
-  "window": "آخر أسبوعين"
+  "window": "آخر أسبوعين",
+  "link_only": true
  },
  {
   "id": "cma-2613974",
@@ -52,12 +55,13 @@
   "hijri": "1448-06-26",
   "greg": "2026-12-06",
   "title": "تعميم إلى مؤسسات السوق المالية وشركات التقنية المالية المرخص لها — الموضوع: استخدام وسائل مناسبة لمعالجة التعاملات المشتبه بها (إيداعات الأطراف الثالثة)",
-  "pdf": "/assets/pdf/cma-2613974.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
   "note": null,
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "uqn-53156",
@@ -67,12 +71,13 @@
   "hijri": "1448-06-16",
   "greg": "2026-12-04",
   "title": "أمر ملكي تعميمي رقم (53156) وتاريخ 1448/06/16هـ — تحويل صندوق دارة الملك عبدالعزيز إلى مؤسسة دارة الملك عبدالعزيز غير الربحية",
-  "pdf": "/assets/pdf/uqn-issue-2026-12-04.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://portal.uqn.gov.sa/digital?date=2026-12-04",
   "note": "أداة أعلى من التعميم الإداري (أمر ملكي) وردت بعنوان «أمر ملكي تعميمي»؛ منشور في صفحة 8 من عدد أم القرى 5199 (4 ديسمبر 2026).",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "uqn-4002504",
@@ -82,12 +87,13 @@
   "hijri": "1448-05-08",
   "greg": "2026-11-27",
   "title": "برقية تعميمية رقم (40725) وتاريخ 1448/05/08هـ — مشروع لائحة شؤون القضاة الوظيفية",
-  "pdf": "/assets/pdf/uqn-issue-2026-11-27.pdf",
-  "html": "/assets/html/uqn-4002504.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.uqn.gov.sa/decisions-and-regulations/4002504",
   "note": "نُشرت في عدد أم القرى 5198 (27 نوفمبر 2026) ضمن قرارات مجلس الوزراء.",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "sfda-tobacco",
@@ -95,14 +101,15 @@
   "entity": "الهيئة العامة للغذاء والدواء",
   "greg": "2026-11-24",
   "title": "إلزام مستوردي منتجات التبغ بالتسجيل عبر نظام «غد» الإلكتروني",
-  "pdf": "/assets/pdf/sfda-tobacco-registration.pdf",
-  "html": "/assets/html/sfda-tobacco-registration.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.sfda.gov.sa/ar/circulars/20209",
   "note": null,
   "issuer": null,
   "num": null,
   "hijri": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "uqn-82241",
@@ -112,12 +119,13 @@
   "hijri": "1447-10-16",
   "greg": "2026-11-20",
   "title": "برقية تعميمية رقم (82241) وتاريخ 1447/10/16هـ — إتاحة الاعتراض والتظلم ووقف تنفيذ القرارات بشأن المخالفات المرحّلة إلى منصة التنفيذ الإدارية",
-  "pdf": "/assets/pdf/uqn-issue-2026-11-20.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://portal.uqn.gov.sa/digital?date=2026-11-20",
   "note": "منشورة في صفحة 4 من عدد أم القرى 5196 (20 نوفمبر 2026).",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "zatca-topup-tax",
@@ -126,13 +134,14 @@
   "greg": "2026-11-19",
   "title": "تطبيق الضريبة التكميلية للحد الأدنى المحلي على الكيانات التجارية متعددة الجنسيات التي تبلغ إيراداتها السنوية 750 مليون يورو أو أكثر بدءًا من 1 يناير 2027م",
   "pdf": null,
-  "html": "/assets/html/zatca-topup-tax.html",
+  "html": null,
   "source": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx",
   "note": null,
   "issuer": null,
   "num": null,
   "hijri": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "cma-results-meetings",
@@ -143,11 +152,12 @@
   "greg": "2026-11-18",
   "title": "تعميم على الشركات المدرجة في السوق الرئيسية بإلزامها بالأحكام التي تنظم عقد لقاءات مناقشة النتائج المالية (لقاءان سنويًا بحد أدنى)",
   "pdf": null,
-  "html": "/assets/html/cma-results-meetings.html",
+  "html": null,
   "source": "https://cma.gov.sa/MediaCenter/PR/Pages/Financial_Results_Discussion_Meetings.aspx",
   "note": "استنادًا إلى قرار مجلس الهيئة رقم (2026-128-1) وتاريخ 9 نوفمبر 2026؛ نُشر البيان في 19 نوفمبر 2026.",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "zatca-1118",
@@ -156,13 +166,14 @@
   "greg": "2026-11-18",
   "title": "إعلان للجهات الحكومية: الرقابة الميدانية والتفتيش على المستودعات الحكومية وبيع الأصناف المرتجعة والترحيل إلى منصة التنفيذ",
   "pdf": null,
-  "html": "/assets/html/zatca-1118.html",
+  "html": null,
   "source": "https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Government-Announcement-18-Nov-2026.aspx",
   "note": null,
   "issuer": null,
   "num": null,
   "hijri": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "commerce-chemical-permits",
@@ -171,13 +182,14 @@
   "greg": "2026-11-09",
   "hijri": null,
   "title": "نقل اختصاص إصدار أذون استيراد المواد الكيميائية في القائمة الثانية من وزارة التجارة إلى الهيئة العامة للغذاء والدواء اعتبارًا من 1 ديسمبر 2026",
-  "pdf": "/assets/pdf/commerce-chemical-permits.pdf",
-  "html": "/assets/html/commerce-chemical-permits.html",
+  "pdf": null,
+  "html": null,
   "source": "https://www.chamber.org.sa/chamber-service/isc/memos/",
   "note": "تعميم غرفة الشرقية رقم (20/45558372) وتاريخ 1448/05/24هـ (9 نوفمبر 2026) نقلًا عن برقية وزارة التجارة رقم (10221) وتاريخ 1448/05/21هـ (1 نوفمبر 2026) وقرار مجلس الوزراء رقم (154) وتاريخ 1448/02/07هـ.",
   "issuer": null,
   "num": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "uqn-44896",
@@ -187,12 +199,13 @@
   "hijri": "1448-05-20",
   "greg": "2026-11-06",
   "title": "برقية تعميمية رقم (44896) وتاريخ 1448/05/20هـ — الموافقة على إنشاء مؤسسة مدينة الرياض الصحية والنظام الأساس لها",
-  "pdf": "/assets/pdf/uqn-issue-2026-11-06.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://portal.uqn.gov.sa/digital?date=2026-11-06",
   "note": "منشورة في صفحة 4 من عدد أم القرى 5193 (6 نوفمبر 2026).",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "cma-2613583",
@@ -202,12 +215,13 @@
   "hijri": "1448-05-22",
   "greg": "2026-11-02",
   "title": "تعميم إلى مؤسسات السوق المالية — الموضوع: الأحكام التنظيمية المرتبطة بمشروع تحسين ممارسات الطروحات الأولية (التعهد بتغطية الطرح)",
-  "pdf": "/assets/pdf/cma-2613583.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
   "note": null,
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "cma-2613523",
@@ -217,12 +231,13 @@
   "hijri": "1448-05-18",
   "greg": "2026-10-29",
   "title": "تعميم إلى مؤسسات السوق المالية — الموضوع: التداولات الخوارزمية (حد أقصى لمعدل أوامر التداولات الخوارزمية إلى الأوامر المنفذة والالتزام بمتطلبات المادة 54)",
-  "pdf": "/assets/pdf/cma-2613523.pdf",
-  "html": "/assets/html/cma-alg.html",
+  "pdf": null,
+  "html": null,
   "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
   "note": "البيان الصحفي: cma.gov.sa/MediaCenter/PR/Pages/Algorithmic_Trading.aspx",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "cma-2613524",
@@ -232,12 +247,13 @@
   "hijri": "1448-05-18",
   "greg": "2026-10-29",
   "title": "تعميم إلى مؤسسات السوق المالية — الموضوع: ممارسة نشاط التعامل في الأسواق المالية خارج المملكة (الملاءمة، هامش تغطية 50%، حظر الرفع على أدوات معينة)",
-  "pdf": "/assets/pdf/cma-2613524.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
   "note": null,
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "uqn-nca-2026-10-02",
@@ -247,12 +263,13 @@
   "hijri": "1448-04-21",
   "greg": "2026-10-02",
   "title": "تعميم الهيئة الوطنية للأمن السيبراني على مزاولي أنشطة تقديم خدمات أو منتجات أو حلول الأمن السيبراني: التقيّد بالتسجيل لدى الهيئة والحصول على خدمات الأمن السيبراني (حصين) وفق الإجراءات والمتطلبات المحددة",
-  "pdf": "/assets/pdf/uqn-issue-2026-10-02.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://portal.uqn.gov.sa/digital?date=2026-10-02",
   "note": "منشور في صفحة 36 من عدد أم القرى 5187 (2 أكتوبر 2026) — قسم الإعلانات.",
   "issuer": null,
-  "window": "آخر 3 أشهر"
+  "window": "آخر 3 أشهر",
+  "link_only": true
  },
  {
   "id": "cma-securities-lending",
@@ -264,9 +281,10 @@
   "hijri": null,
   "greg": "2026-09-30",
   "pdf": null,
-  "html": "/assets/html/cma-securities-lending.html",
+  "html": null,
   "source": "https://cma.gov.sa/MediaCenter/PR/Pages/Compliance_with_regulatory_requirements_ar.aspx",
-  "note": "عممت الهيئة على مؤسسات السوق المالية التأكد من الالتزام بمتطلبات إقراض الأوراق المالية المدرجة (الملاءمة، والموافقة الكتابية الصريحة للعميل قبل إقراض أوراقه المالية) وفقًا للائحة مؤسسات السوق المالية ولائحة إقراض الأوراق المالية المدرجة."
+  "note": "عممت الهيئة على مؤسسات السوق المالية التأكد من الالتزام بمتطلبات إقراض الأوراق المالية المدرجة (الملاءمة، والموافقة الكتابية الصريحة للعميل قبل إقراض أوراقه المالية) وفقًا للائحة مؤسسات السوق المالية ولائحة إقراض الأوراق المالية المدرجة.",
+  "link_only": true
  },
  {
   "id": "ia-reinsurance-cession",
@@ -278,9 +296,10 @@
   "hijri": null,
   "greg": "2026-11-15",
   "pdf": null,
-  "html": "/assets/html/ia-reinsurance-cession.html",
+  "html": null,
   "source": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
-  "note": "وثيقة التعميم لم تُنشر علنًا على موقع هيئة التأمين؛ التفاصيل من إفصاح الشركة السعودية لإعادة التأمين على تداول السعودية (16 نوفمبر 2026) نقلًا عن تعميم الهيئة بتاريخ 15/11/2026، مع حق الأولوية لشركات إعادة التأمين المحلية في القبول أو الرفض. النسخة المحفوظة من تغطية أرقام (الرابط الرسمي يحجب الوصول الآلي)."
+  "note": "وثيقة التعميم لم تُنشر علنًا على موقع هيئة التأمين؛ التفاصيل من إفصاح الشركة السعودية لإعادة التأمين على تداول السعودية (16 نوفمبر 2026) نقلًا عن تعميم الهيئة بتاريخ 15/11/2026، مع حق الأولوية لشركات إعادة التأمين المحلية في القبول أو الرفض. النسخة المحفوظة من تغطية أرقام (الرابط الرسمي يحجب الوصول الآلي).",
+  "link_only": true
  },
  {
   "id": "gosi-service-improvements",
@@ -292,9 +311,10 @@
   "hijri": null,
   "greg": "2026-11-16",
   "pdf": null,
-  "html": "/assets/html/gosi-service-improvements.html",
+  "html": null,
   "source": "https://www.okaz.com.sa/economy/na/2275795",
-  "note": "تعميم اطلعت عليه صحيفة عكاظ ونشرت تفاصيله في 16 نوفمبر 2026؛ لم يُنشر النص الكامل على موقع التأمينات الاجتماعية. يشمل: إعفاء المنشآت الخارجة من السوق 100% وفق الضوابط، وتقسيط المستحقات فوق 30 ألف ريال عبر «GOSI أعمال»، وإعادة تصميم تعديل بيانات الاشتراك."
+  "note": "تعميم اطلعت عليه صحيفة عكاظ ونشرت تفاصيله في 16 نوفمبر 2026؛ لم يُنشر النص الكامل على موقع التأمينات الاجتماعية. يشمل: إعفاء المنشآت الخارجة من السوق 100% وفق الضوابط، وتقسيط المستحقات فوق 30 ألف ريال عبر «GOSI أعمال»، وإعادة تصميم تعديل بيانات الاشتراك.",
+  "link_only": true
  },
  {
   "id": "lcgpa-local-content-roads",
@@ -306,9 +326,10 @@
   "hijri": null,
   "greg": "2026-11-19",
   "pdf": null,
-  "html": "/assets/html/lcgpa-local-content-roads.html",
+  "html": null,
   "source": "https://www.alwatan.com.sa/article/1189643",
-  "note": "بحسب الوطن (19 نوفمبر 2026) نقلًا عن الهيئة؛ يشمل اشتراط شهادة المحتوى المحلي واستكمال متطلباتها قبل موعد التطبيق."
+  "note": "بحسب الوطن (19 نوفمبر 2026) نقلًا عن الهيئة؛ يشمل اشتراط شهادة المحتوى المحلي واستكمال متطلباتها قبل موعد التطبيق.",
+  "link_only": true
  },
  {
   "id": "mt-2026-12-14-tourism-programs-data",
@@ -319,10 +340,11 @@
   "title": "مشاركة بيانات البرامج والرحلات السياحية مع الوزارة",
   "hijri": null,
   "greg": "2026-12-14",
-  "pdf": "/assets/pdf/mt-2026-12-14-tourism-programs-data.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf"
+  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf",
+  "link_only": true
  },
  {
   "id": "mt-2026-12-11-operational-readiness-exemption",
@@ -333,10 +355,11 @@
   "title": "استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني",
   "hijri": null,
   "greg": "2026-12-11",
-  "pdf": "/assets/pdf/mt-2026-12-11-operational-readiness-exemption.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 1711_5fbb19e04b.pdf"
+  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 1711_5fbb19e04b.pdf",
+  "link_only": true
  },
  {
   "id": "mt-2026-12-09-hajj-accommodation-capacity",
@@ -347,10 +370,11 @@
   "title": "قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية وطلبات الترخيص لمرفق الضيافة السياحي من نوع (النُزُل) خلال فترة موسم الحج.",
   "hijri": null,
   "greg": "2026-12-09",
-  "pdf": "/assets/pdf/mt-2026-12-09-hajj-accommodation-capacity.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf"
+  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf",
+  "link_only": true
  },
  {
   "id": "mt-2026-11-23-telecom-coverage",
@@ -361,10 +385,11 @@
   "title": "تعزيز تغطية خدمات الاتصالات داخل مرافق الضيافة السياحية في العاصمة المقدسة والمدينة المنورة.",
   "hijri": null,
   "greg": "2026-11-23",
-  "pdf": "/assets/pdf/mt-2026-11-23-telecom-coverage.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf"
+  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf",
+  "link_only": true
  },
  {
   "id": "mt-2026-11-16-old-logo-removal",
@@ -379,7 +404,8 @@
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
   "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24939_0a1f5c23c2.png — أصل مصوّر (PNG) بدل PDF",
-  "img": "/assets/img/mt-2026-11-16-old-logo-removal.png"
+  "img": null,
+  "link_only": true
  },
  {
   "id": "mt-2026-11-11-north-route-qr",
@@ -390,10 +416,11 @@
   "title": "إبراز رمز الاستجابة السريعة للدليل التعريفي (QR Code) الخاص بمسار الشمال",
   "hijri": null,
   "greg": "2026-11-11",
-  "pdf": "/assets/pdf/mt-2026-11-11-north-route-qr.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://mt.gov.sa/ar/guidelines-and-regulations#circulars",
-  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24362_48_a5d32d0605.pdf"
+  "note": "من قائمة «التعاميم» الرسمية بوزارة السياحة (حصد مباشر من mt.gov.sa عبر harvest_mt.py)؛ الملف الأصلي: 24362_48_a5d32d0605.pdf",
+  "link_only": true
  },
  {
   "id": "socpa-residency-fees-accounting",
@@ -404,10 +431,11 @@
   "title": "توضيح بشأن المحاسبة عن رسوم الإقامة ورخص العمل والمقابل المالي",
   "hijri": "1448-06-20",
   "greg": "2026-11-30",
-  "pdf": "/assets/pdf/socpa-residency-fees-accounting.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
-  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-06-20هـ."
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-06-20هـ.",
+  "link_only": true
  },
  {
   "id": "socpa-ifrs-sme-third-edition",
@@ -418,9 +446,10 @@
   "title": "الإحاطة بقرب سريان تطبيق النسخة المحدثة (الثالثة) من المعيار الدولي للتقرير المالي للمنشآت الصغيرة والمتوسطة",
   "hijri": "1448-07-11",
   "greg": "2026-12-21",
-  "pdf": "/assets/pdf/socpa-ifrs-sme-third-edition.pdf",
+  "pdf": null,
   "html": null,
   "source": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
-  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-07-11هـ."
+  "note": "من جدول «تعاميم لمكاتب المحاسبة» الرسمي بهيئة المراجعين والمحاسبين (حصد مباشر) — تاريخ التعميم 1448-07-11هـ.",
+  "link_only": true
  }
 ]

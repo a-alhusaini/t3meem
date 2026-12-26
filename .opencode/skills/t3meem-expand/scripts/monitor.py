@@ -282,7 +282,7 @@ def main() -> None:
         for it in src.parse_sama(h):
             if since <= it['iso'] <= until and not archived_id(f"{it['num']} {it['title']}", [f"/node/{it['node']}", it['num']]):
                 add('SAMA', it['iso'], f"{it['num']} — {it['title']}", it['url'],
-                    'save SAMA_AR_<node>_VER1.pdf to assets/pdf/, add manual_item, rebuild')
+                    'manual follow-up only (SAMA rulebook blocked by robots); if written permission later, add metadata/link only — never re-host PDFs')
 
         # 4) SFDA
         h = fetch(src.SFDA_URL)
@@ -295,7 +295,7 @@ def main() -> None:
                 continue
             if not archived_id(it['title'], [f"/circulars/{it['nid']}"]):
                 add('SFDA', it['date'], it['title'], it['url'],
-                    'confirm تعميم/آلية (not قرار), download PDF with browser UA + Referer, add manual_item')
+                    'confirm تعميم/آلية (not قرار); record metadata + official source link only — never re-host the PDF without written permission')
 
         # 5) CMA circular PDFs (latest 15 not archived and not visually dated in sweep_log)
         checked_files = (sweeps.get('cma_pdf_dates') or {}).get('checked_files') or {}
@@ -307,8 +307,7 @@ def main() -> None:
             if archived_id(title or fname, [fname, href]) or fname in checked_files:
                 continue
             add('CMA-circular', '', title or fname, it['url'],
-                f'NEW file {fname}: convert page 1 to PNG, read its date; if in the window save assets/pdf/cma-<num>.pdf '
-                f'+ add manual_item; else record it in sweep_log.json (cma_pdf_dates.checked_files)')
+                f'NEW file {fname}: record metadata + official source link only (link-only; no local PDF/HTML re-hosting) and check date manually')
 
         # 6) CMA PR + NEWS cards dated in range
         for label, url, parser, kind in (
@@ -326,7 +325,7 @@ def main() -> None:
                 if archived_id(title, [path] if path else ()):
                     continue
                 if is_circularish(title, kind) or not classify_non_circular(title):
-                    action = ('circular-like press release — save snapshot to assets/html/, add manual_item, rebuild'
+                    action = ('circular-like press release — record metadata + official source link only (no HTML snapshot); add manual_item if approved'
                               if kind == 'PR' else
                               'check whether it is a circular/regulatory decision — add manual_item or record dismissal')
                     add(label, it['iso'], title, it.get('url', ''), action)
@@ -362,7 +361,7 @@ def main() -> None:
     for fd in fridays(since, until):
         if fd not in seen:
             add('UmmAlQura', fd, f'عدد الجمعة {fd} لم يُراجع', f'https://portal.uqn.gov.sa/digital?date={fd}',
-                'download the issue, render hot pages to PNG and READ them, record result in _data/uqn_issues.json')
+                'Umm Al-Qura is compliance-blocked (ToS/robots); manual review only after written permission — do not auto-download or re-host issues')
 
     # 12) stale manual authorities: fresh sweep_log OR fresh healthy automated inspection
     auths = load_json(repo / '_data/authorities.json', []) or []

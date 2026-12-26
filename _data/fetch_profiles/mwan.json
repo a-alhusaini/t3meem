@@ -1,52 +1,47 @@
 {
-  "id": "mwan",
-  "authority": "المركز الوطني لإدارة النفايات (موان)",
-  "strategy": "atom",
-  "summary": "لا يوجد على موقع موان قسم منفصل باسم «تعاميم»؛ الإعلانات والأخبار الرسمية تُنشر في مدونة المركز الإعلامي (/blog/news-30) التي توفّر خلاصة Atom رسمية (/blog/30/feed) تعيد آخر 15 خبرًا/إعلانًا بعنوان ورابط وتاريخ ISO. تُستخدم الخلاصة لاكتشاف الجديد بسرعة مع صفحة الأخبار HTML للترقيم والأرشيف، وصفحة الأنظمة والتشريعات (/executive-regulations) لروابط اللائحة التنفيذية، وخريطة الموقع الرسمية (/sitemap.xml) كفهرس احتياطي. الموقع Odoo ويستجيب عاديًا عبر HTTPS دون ترويسات إلزامية أو TLS fallback.",
-  "listing": "https://mwan.gov.sa/",
-  "headers": [],
-  "fetch_urls": [
-    {
-      "url": "https://mwan.gov.sa/blog/30/feed",
-      "kind": "atom",
-      "headers": [],
-      "note": "خلاصة Atom الرسمية لمدونة المركز الإعلامي (News)؛ HTML يعيد HTTP 200 بحجم ~12.7KB و15 عنصرًا بحقول title/link/id/summary/updated (تاريخ ISO 8601) وروابط التفاصيل مثل /blog/news-30/news-111."
-    },
-    {
-      "url": "https://mwan.gov.sa/blog/news-30",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة «أخبار المركز» الرسمية (HTML ثابت، HTTP 200 ~150KB)؛ تعرض 15 خبرًا/إعلانًا في الصفحة الأولى مع ترقيم /blog/news-30/page/2..5 وروابط /blog/news-30/news-<id>."
-    },
-    {
-      "url": "https://mwan.gov.sa/executive-regulations",
-      "kind": "section",
-      "headers": [],
-      "note": "صفحة «الأنظمة والتشريعات > اللائحة التنفيذية» الرسمية؛ تحتوي روابط تحميل الملفات عبر /web/content/<id> (اللائحة التنفيذية وجدول تصنيف المخالفات)."
-    },
-    {
-      "url": "https://mwan.gov.sa/sitemap.xml",
-      "kind": "sitemap",
-      "headers": [],
-      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200، 35 رابطًا) وتشمل /blog و/executive-regulations وبقية الصفحات."
-    }
-  ],
-  "discovered": {
-    "circular_urls": [
-      "https://mwan.gov.sa/blog/news-30/news-111",
-      "https://mwan.gov.sa/blog/news-30/news-110",
-      "https://mwan.gov.sa/blog/news-30/news-100",
-      "https://mwan.gov.sa/blog/news-30/news-109",
-      "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-98",
-      "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-96",
-      "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-95",
-      "https://mwan.gov.sa/web/content/547838",
-      "https://mwan.gov.sa/web/content/6591315"
-    ],
-    "feeds": [
-      "https://mwan.gov.sa/blog/30/feed"
-    ],
-    "notes": "تم الفحص الحي (2026-12-26): الصفحة الرئيسية HTTP 200 (~128KB)، و/blog يعيد 200 (~150KB) ويضم رابط <link rel=\"alternate\"> للخلاصة /blog/30/feed كما يظهر /blog/khbr-lmrkz-30/news-95/96/98 في الرئيسية. خلاصة Atom تعيد 15 عنصرًا، أحدثها «موان يعلن تأهّل 15 تحالفًا لمشروع تطوير وتشغيل المنصة الرقمية الوطنية لإدارة النفايات» (2026-12-03) ثم «موان يطرح 27 فرصة استثمارية...». sitemap.xml يعيد 200 و35 رابطًا. صفحة /executive-regulations تعيد 200 وفيها رابطا /web/content/547838 و/web/content/6591315. robots.txt يعيد 200 ويعلن sitemap.xml ويحجب */feed و/requests/ و/knowledge/search. لا توجد واجهة JSON/API عامة خاصة بالتعاميم (الموقع Odoo frontend)."
+ "id": "mwan",
+ "authority": "المركز الوطني لإدارة النفايات (موان)",
+ "strategy": "atom",
+ "summary": "لا يوجد على موقع موان قسم منفصل باسم «تعاميم»؛ الإعلانات والأخبار الرسمية تُنشر في مدونة المركز الإعلامي (/blog/news-30) التي توفّر خلاصة Atom رسمية (/blog/30/feed) تعيد آخر 15 خبرًا/إعلانًا بعنوان ورابط وتاريخ ISO. تُستخدم الخلاصة لاكتشاف الجديد بسرعة مع صفحة الأخبار HTML للترقيم والأرشيف، وصفحة الأنظمة والتشريعات (/executive-regulations) لروابط اللائحة التنفيذية، وخريطة الموقع الرسمية (/sitemap.xml) كفهرس احتياطي. الموقع Odoo ويستجيب عاديًا عبر HTTPS دون ترويسات إلزامية أو TLS fallback.",
+ "listing": "https://mwan.gov.sa/",
+ "headers": [],
+ "fetch_urls": [
+  {
+   "url": "https://mwan.gov.sa/blog/news-30",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «أخبار المركز» الرسمية (HTML ثابت، HTTP 200 ~150KB)؛ تعرض 15 خبرًا/إعلانًا في الصفحة الأولى مع ترقيم /blog/news-30/page/2..5 وروابط /blog/news-30/news-<id>."
   },
-  "limits": "لا يوجد قسم مخصص للتعاميم؛ الإعلانات والأخبار تظهر في مدونة المركز الإعلامي فقط وتحتاج تصفية يدوية لتمييز التعاميم/التنظيمات. robots.txt يحجب */feed صراحةً لذا يُفضّل استخدام صفحة /blog/news-30 HTML أو sitemap في الجدولة الملتزمة بـ robots مع الإبقاء على الخلاصة كمصدر رسمي مباشر. خلاصة Atom تعيد آخر 15 عنصرًا فقط دون ترقيم، بينما الأرشيف متاح عبر صفحات /blog/news-30/page/N (حتى الصفحة 5 حاليًا). TLS يتحقق عاديًا ولا توجد ترويسات إلزامية. صفحات التفاصيل تعتمد على قالب Odoo وقد تتضمن نصوصًا ومرفقات PDF عبر /web/content/<id>."
+  {
+   "url": "https://mwan.gov.sa/executive-regulations",
+   "kind": "section",
+   "headers": [],
+   "note": "صفحة «الأنظمة والتشريعات > اللائحة التنفيذية» الرسمية؛ تحتوي روابط تحميل الملفات عبر /web/content/<id> (اللائحة التنفيذية وجدول تصنيف المخالفات)."
+  },
+  {
+   "url": "https://mwan.gov.sa/sitemap.xml",
+   "kind": "sitemap",
+   "headers": [],
+   "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200، 35 رابطًا) وتشمل /blog و/executive-regulations وبقية الصفحات."
+  }
+ ],
+ "discovered": {
+  "circular_urls": [
+   "https://mwan.gov.sa/blog/news-30/news-111",
+   "https://mwan.gov.sa/blog/news-30/news-110",
+   "https://mwan.gov.sa/blog/news-30/news-100",
+   "https://mwan.gov.sa/blog/news-30/news-109",
+   "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-98",
+   "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-96",
+   "https://mwan.gov.sa/blog/khbr-lmrkz-30/news-95",
+   "https://mwan.gov.sa/web/content/547838",
+   "https://mwan.gov.sa/web/content/6591315"
+  ],
+  "feeds": [],
+  "notes": "تم الفحص الحي (2026-12-26): الصفحة الرئيسية HTTP 200 (~128KB)، و/blog يعيد 200 (~150KB) ويضم رابط <link rel=\"alternate\"> للخلاصة /blog/30/feed كما يظهر /blog/khbr-lmrkz-30/news-95/96/98 في الرئيسية. خلاصة Atom تعيد 15 عنصرًا، أحدثها «موان يعلن تأهّل 15 تحالفًا لمشروع تطوير وتشغيل المنصة الرقمية الوطنية لإدارة النفايات» (2026-12-03) ثم «موان يطرح 27 فرصة استثمارية...». sitemap.xml يعيد 200 و35 رابطًا. صفحة /executive-regulations تعيد 200 وفيها رابطا /web/content/547838 و/web/content/6591315. robots.txt يعيد 200 ويعلن sitemap.xml ويحجب */feed و/requests/ و/knowledge/search. لا توجد واجهة JSON/API عامة خاصة بالتعاميم (الموقع Odoo frontend).",
+  "disabled_urls": [
+   "https://mwan.gov.sa/blog/30/feed"
+  ]
+ },
+ "limits": "لا يوجد قسم مخصص للتعاميم؛ الإعلانات والأخبار تظهر في مدونة المركز الإعلامي فقط وتحتاج تصفية يدوية لتمييز التعاميم/التنظيمات. robots.txt يحجب */feed صراحةً لذا يُفضّل استخدام صفحة /blog/news-30 HTML أو sitemap في الجدولة الملتزمة بـ robots مع الإبقاء على الخلاصة كمصدر رسمي مباشر. خلاصة Atom تعيد آخر 15 عنصرًا فقط دون ترقيم، بينما الأرشيف متاح عبر صفحات /blog/news-30/page/N (حتى الصفحة 5 حاليًا). TLS يتحقق عاديًا ولا توجد ترويسات إلزامية. صفحات التفاصيل تعتمد على قالب Odoo وقد تتضمن نصوصًا ومرفقات PDF عبر /web/content/<id>."
 }
