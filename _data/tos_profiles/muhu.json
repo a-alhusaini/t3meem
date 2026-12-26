@@ -1,0 +1,248 @@
+{
+  "id": "muhu",
+  "authority": "وزارة الحج والعمرة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر وزارة الحج والعمرة (muhu) على المضيف الوحيد haj.gov.sa: البروفايل _data/fetch_profiles/muhu.json (واجهتا Sitecore /s-core/customApi لمكتبة الوثائق والأخبار + 3 صفحات وثائق HTML + sitemap.xml)، والإدراج في _data/authorities.json (https://haj.gov.sa/)، وdocs/fetch/muhu.md، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py. لا يوجد feed في _data/feeds.json ولا عناصر muhu في الأرشيف أو أي مجمّع. robots.txt يعيد HTTP 200 (614 bytes) بثلاث مجموعات (Googlebot/Bingbot/*) بلا Crawl-delay، وكل المسارات المستخدمة (/s-core/customApi/... و/sitemap.xml وصفحات الوثائق وPDF) مسموحة وفق RFC 9309 لأن Allow: / يطابقها ولا يطابقها أي Disallow (/api/ و/sitecore/ لا يطابقان /s-core/). لكن الحكم conditional بسبب مخاطر إدارية/قانونية: البروفايل يتجاوز حجب Cloudflare 403 عمدًا بترويسة User-Agent مختصرة «Mozilla/5.0» (بينما UA كروم الكامل وUA وصفي كلاهما يعيد 403)، ولا تفحص common/inspect/verify ملف robots.txt أو Crawl-delay برمجيًا، والواجهتان /s-core/customApi غير موثقتين كواجهة عامة، وشروط الاستخدام لا تمنع الحصد الآلي صراحةً لكنها تمنع اعتراض/تعطيل التشغيل والوصول غير المصرح به والانتحال وتؤكد «جميع الحقوق محفوظة». لا توجد حاليًا أي عناصر muhu مُعاد استضافتها (الأرشيف يخلو منها)، فيجب الاكتفاء بالربط والإسناد وعدم إعادة نشر PDF/HTML كاملة علنًا دون إذن. لا تظهر الوزارة في لقطات bawadir أو arbiter أو rufof فلا توجد مكوّنات مجمّعات.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/muhu.json + docs/fetch/muhu.md — البروفايل الرسمي (واجهتا JSON تحت /s-core/customApi + صفحات الوثائق + sitemap)",
+      "strategy": "json-api",
+      "urls": [
+        "https://haj.gov.sa/",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483",
+        "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH",
+        "https://haj.gov.sa/sitemap.xml",
+        "https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services/AR-Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services.pdf",
+        "https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH/AR-Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH.pdf",
+        "https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH/AR-Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://haj.gov.sa/robots.txt أعاد HTTP 200 text/plain 614 bytes بثلاث مجموعات متطابقة القواعد (User-agent: Googlebot / Bingbot / *) و47 قاعدة لكل مجموعة، بلا Crawl-delay. القواعد الحاكمة لمجموعة *: Allow: / وDisallow: /api/ و/sitecore/ و/healthz و/layouts/ و/...login و/signup وغيرها. وفق RFC 9309 longest-match: كل مسارات البروفايل (https://haj.gov.sa/، /s-core/customApi/Document-Library/GetAll?...، /s-core/customApi/News/GetAll?...، /sitemap.xml، وصفحات /ar/About-the-ministry/Regulations-and-Rules/...، و/-/media/... و/s-core/-/media/...pdf) تطابق Allow: / فقط (طول 1) ولا تطابق أي Disallow؛ خصوصًا /s-core/ ليس /sitecore/ و/s-core/customApi/... ليس /api/... لذا فهي مسموحة لكل من common.UA وترويسة البروفايل Mozilla/5.0. robots.txt يعلن Sitemap: https://haj.gov.sa/sitemap.xml.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://haj.gov.sa/ar/policies-and-regulations",
+        "https://haj.gov.sa/en/policies-and-regulations",
+        "https://haj.gov.sa/ar/Open-Data?OpenDataTab=policy-tab"
+      ],
+      "terms_findings": "صفحة السياسات والضوابط الرسمية (HTTP 200) تضم «سياسة الخصوصية» و«سياسة الاستخدام» (شروط استخدام البوابة) وسياسة المشاركة الإلكترونية وسياسة الوصول. لا يوجد نص صريح يمنع الزحف/الحصد الآلي أو تنقيب النصوص/البيانات، لكن شروط استخدام البوابة تنص: «عدم استخدام أي وسيلة أو برنامج أو إجراء قد يؤدي إلى تعطيل بوابة وزارة الحج والعمرة» و«الامتناع عن الوصول غير المصرح به إلى بوابة الوزارة باستخدام كلمات مرور أو أرقام تعريف شخصية مزيفة، أو الانتحال» و«استخدام أية وسيلة أو برنامج أو إجراء لاعتراض، أو محاولة اعتراض، التشغيل السليم لبوابة الوزارة»؛ والإنجليزية: «Not use any means or program, or take any action that may lead to disable the portal» و«Not use any means, program or action to interrupt or attempt to interrupt the proper operation of the Ministry's portal». التذييل يعلن «جميع الحقوق محفوظة لوزارة الحج والعمرة © 2026». سياسة البيانات المفتوحة تشترط عند إعادة الاستخدام: عدم تحريف البيانات/مصدرها، وعدم الاستخدام السياسي أو غير المشروع، والإشارة إلى المصدر ورابط البوابة للمحافظة على الملكية الفكرية؛ وهي تخص البيانات المفتوحة لا كل وثائق الموقع.",
+      "issues": [
+        "البروفايل يعتمد عمدًا على User-Agent مختصر «Mozilla/5.0» لأن UA كروم الكامل يُحجب HTTP 403 من Cloudflare؛ هذا تحايل/التفاف على فلتر WAF عبر ترويسة مزيفة غير وصفية ويخالف روح شروط عدم اعتراض التشغيل والانتحال (يستحق إنهاء أو إذنًا رسميًا)",
+        "الواجهتان /s-core/customApi/Document-Library/GetAll و/s-core/customApi/News/GetAll اكتُشفتا من حزمة JavaScript وغير موثقتين كواجهة عامة؛ robots يسمح بالمسار حرفيًا لكن تعليق robots يقول «APIs and system paths excluded» وقد تكون خارج سياسة API العامة",
+        "لا يوجد فحص برمجي لـ robots.txt أو فرض Crawl-delay في common/inspect/verify؛ الالتزام بالسماح الحالي يعتمد على صدفة القواعد",
+        "docs/fetch/muhu.md وdiscovered يدرجان رابط PDF لكتيب التعليمات 1443هـ يعيد حاليًا HTML صفحة 404 ناعمة (HTTP 200 text/html) بدل application/pdf",
+        "لا توجد إعادة استضافة حالية لمحتوى muhu، لكن أي نشر عام لملفات PDF/لقطات HTML كاملة لاحقًا قد يلامس «جميع الحقوق محفوظة» ويتطلب إذنًا خطيًا"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي لمصادر البروفايل",
+      "strategy": "json-api",
+      "urls": [
+        "https://haj.gov.sa/",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483",
+        "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH",
+        "https://haj.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "same robots.txt (HTTP 200, 614 bytes, Allow: /, Disallow /api/ و/sitecore/ فقط ضمن مسارات النظام، بلا Crawl-delay). _profile_sources يقرأ fetch_urls السبعة، وكلها مسموحة وفق longest-match. الروابط المكتشفة الإضافية (follow=2) قد تُجلب بـ common.UA لكن الصفحات/الواجهات نفسها مسموحة robots؛ الحجب الحاصل لها 403 من Cloudflare لا من robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://haj.gov.sa/ar/policies-and-regulations",
+        "https://haj.gov.sa/en/policies-and-regulations"
+      ],
+      "terms_findings": "شروط الاستخدام لا تحظر الحصد الآلي نصًا، لكنها تمنع أي وسيلة/برنامج/إجراء قد يعطّل البوابة أو يعترض تشغيلها والوصول غير المصرح به والانتحال. الفحص الآلي يستخدم ترويسة البروفايل «Mozilla/5.0» لتجاوز حجب Cloudflare 403 للـ UA الكامل، ويجلب 7 مصادر متسلسلة لكل دورة (بحجم صغير) بلا فحص robots/Crawl-delay؛ لا يوجد تجاوز CAPTCHA/تسجيل دخول. حقوق النشر محفوظة والتذييل يعلن ذلك.",
+      "issues": [
+        "يجلب مصادر البروفايل السبعة في كل دورة آلية بترويسة «Mozilla/5.0» التي تتجاوز Cloudflare 403، بلا أي فحص لـ robots.txt/Crawl-delay",
+        "follow=2 يجلب روابط داخلية إضافية عبر common.UA (كروم 122) التي يعيد الموقع لها 403؛ إن نجحت مستقبلًا فقد توسع الجلب دون فحص robots",
+        "monitor.py يستدعي iw.run(threads=12, follow=2) على مستوى الجهات؛ الطلبات لكل جهة متسلسلة والكاش 900s، فالحجم الحالي مهذب لكن لا يوجد تأخير مهذب صريح"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل (أول 6 مصادر)",
+      "strategy": "json-api",
+      "urls": [
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483",
+        "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "same robots.txt: HTTP 200 614 bytes، Allow: / ولا قاعدة Disallow تنطبق على هذه المسارات الستة؛ لا Crawl-delay. live_proof يأخذ sources[:6] من fetch_urls السبعة (sitemap هو السابع فلا يُجلب في الإثبات).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://haj.gov.sa/ar/policies-and-regulations",
+        "https://haj.gov.sa/en/policies-and-regulations"
+      ],
+      "terms_findings": "الإثبات الحي لا يفحص robots.txt ولا يفرض Crawl-delay، ويستخدم force=True (6 طلبات فقط) بترويسة البروفايل «Mozilla/5.0» التي تتجاوز Cloudflare 403. شروط الاستخدام لا تمنع الحصد الخفيف صراحة لكنها تقيد اعتراض التشغيل والوصول غير المصرح به والانتحال وتؤكد جميع الحقوق محفوظة.",
+      "issues": [
+        "6 طلبات حية force=True في كل تشغيل --live بترويسة «Mozilla/5.0» المتجاوزة لفلتر Cloudflare",
+        "لا فحص robots.txt/Crawl-delay؛ الحجم صغير (6 طلبات) فلا مشكلة تحميل",
+        "يفشل bedrock الخفيف إن غُيّر مسار /s-core/customApi أو حُجب UA المختصر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://haj.gov.sa/",
+        "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+        "https://haj.gov.sa/sitemap.xml",
+        "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسارات التي تستدعيها الطبقة لهذا الموقع مسموحة في robots.txt (HTTP 200 614 bytes، Allow: /، بلا Crawl-delay). الطبقة نفسها لا تقرأ robots.txt ولا تفرضه؛ وcommon.UA (كروم 122) يعيد HTTP 403 على haj.gov.sa بينما الترويسة الصريحة Mozilla/5.0 تعيد 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://haj.gov.sa/ar/policies-and-regulations",
+        "https://haj.gov.sa/en/policies-and-regulations"
+      ],
+      "terms_findings": "common.py لا يفحص robots/Crawl-delay، وUA الافتراضي متصفح مزيف غير وصفي (Chrome/122) ويُحجب 403 من Cloudflare هنا؛ تراجعها الاختياري insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء TLS. لم يُستخدم -k مع haj.gov.sa لأن الشهادة سليمة (ssl_verify_result=0). لا يوجد منع صريح للحصد في الشروط لكن الشروط تمنع اعتراض التشغيل/الوصول غير المصرح به/الانتحال.",
+      "issues": [
+        "لا فحص robots.txt وفق RFC 9309 ولا فرض Crawl-delay في fetch_page/_curl_once",
+        "User-Agent افتراضي متصفح مزيف (Chrome/122)؛ والبروفايل يستبدله بـ «Mozilla/5.0» لتجاوز Cloudflare",
+        "insecure_fallback=True يعيد بـ curl -k صامتًا عند أي فشل TLS؛ haj.gov.sa لا يحتاجه (TLS سليم) لكنه خطر مشترك",
+        "الكاش TTL=900s وretries=1 (polite)، لكن لا يوجد تأخير/حد معدل صريح"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "coverage_audit.py — سجل التغطية وحالة الفحص اليدوي (بدون جلب مباشر إلى haj.gov.sa)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://haj.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى haj.gov.sa لـ auth:muhu؛ يقرأ _data/sweep_log.json (فحص يدوي 2026-12-21) و_data/inspection_state.json (فشل 2026-12-22 http_403) و_data/coverage.json. الرابط https://haj.gov.sa/ للعرض فقط. لا توجد عناصر muhu في لقطة bawadir_window (0 من regulator=mohu) ولا arbiter_items ولا watch_state.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://haj.gov.sa/ar/policies-and-regulations",
+        "https://haj.gov.sa/ar/Open-Data?OpenDataTab=policy-tab"
+      ],
+      "terms_findings": "السجل يعرض فحصًا يدويًا بتاريخ 2026-12-21 «لا تعاميم داخل النافذة (أخبار ومذكرات تفاهم فقط)» وحالة فحص آلي فاشلة 2026-12-22 بسبب 403 (من common.UA المزيف/المحجوب). لا جلب مباشر في هذا السكربت. شروط الموقع لا تحظر القراءة اليدوية، وسياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف ورابط المصدر عند إعادة الاستخدام.",
+      "issues": [
+        "لا مخالفة robots هنا؛ يعتمد على حالة فحص قديمة/فاشلة 403 ويحتاج تحديثًا يدويًا",
+        "لا يوجد اعتماد على مجمّعات لهذا الموقع (لا تظهر muhu/mohu في لقطات bawadir/arbiter/rufof)"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://haj.gov.sa/robots.txt يعيد HTTP 200 text/plain 614 bytes بثلاث مجموعات (User-agent: Googlebot / Bingbot / *) متطابقة القواعد (47 قاعدة لكل مجموعة) وبلا Crawl-delay. يعلن Sitemap: https://haj.gov.sa/sitemap.xml.",
+    "القواعد المطبقة لمجموعة User-agent: * تشمل Allow: / وDisallow: /api/ و/sitecore/ و/healthz و/layouts/ و/*/minister-activities و/...login و/signup و/user-profile وغيرها. وفق RFC 9309 longest-match: جميع مساراتنا المستخدمة (/s-core/customApi/Document-Library/GetAll، /s-core/customApi/News/GetAll، /sitemap.xml، صفحات /ar/About-the-ministry/Regulations-and-Rules/...، و/-/media/... و/s-core/-/media/...pdf، و/ar/policies-and-regulations) تطابق Allow: / فقط؛ /s-core/customApi ليس /sitecore/ ولا /api/. لا مسار مستخدم محظور.",
+    "جميع روابط fetch_urls السبعة تعمل حيًا بـ User-Agent: Mozilla/5.0: واجهة Document-Library GetAll تعيد 200 application/json (total=21؛ 3421 bytes)، واجهة التصنيف تعيد 200 application/json (total=3؛ 891 bytes)، واجهة News/GetAll تعيد 200 application/json (total=297؛ ~89KB)، sitemap.xml يعيد 200 application/xml (~90KB؛ 4830 <loc>)، وصفحات الوثائق الثلاث تعيد 200 text/html (~44.6–45.0KB) وتحتوي رابط PDF مباشرًا.",
+    "سلوك WAF/Cloudflare حي: الترويسة الافتراضية common.UA (Chrome/122 كامل) تعيد 403 text/html (~2.8–3.0KB) على الصفحة الرئيسية والواجهتين وsitemap؛ UA وصفي «t3meem-archive/1.0 (+contact)» يعيد 403 أيضًا؛ بينما «Mozilla/5.0» المختصر يعيد 200. البروفايل يوثق ذلك صراحةً («جدار Cloudflare يحجب المتصفحات كاملة الترويسة ... بينما User-Agent مختصر Mozilla/5.0 ... يُعتمد») ويستخدمه لتجاوز الحجب؛ هذه ترويسة متصفح مزيفة والتفاف على فلتر أمني (header trick) ويجب التوقف عنه أو استخراج إذن/قناة رسمية. لم يُرصد تجاوز CAPTCHA/تسجيل دخول/جدار دفع ولا استخدام -k.",
+    "TLS على haj.gov.sa سليم (ssl_verify_result=0)؛ لا حاجة إلى curl -k لهذا الموقع. لكن common.fetch_page لديه insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء TLS، وهو خطر مشترك غير مفعّل هنا.",
+    "لا يوجد خلاصة RSS/Atom ولا مدخل muhu/mohu في _data/feeds.json (الملف 1253 bytes ولا يحتوي haj.gov.sa). _data/authorities.json يحتوي muhu method=manual وlisting=https://haj.gov.sa/ وbawadir_id=mohu؛ _data/sweep_log.json فيه فحص يدوي 2026-12-21؛ _data/inspection_state.json فيه حالة 2026-12-22 status=failed http_status=403 error=http_403 (بسبب common.UA المحجوب).",
+    "الواجهتان المستخدمتان هما Sitecore customApi أماميتان (/s-core/customApi/Document-Library/GetAll و/s-core/customApi/News/GetAll) اكتُشفتا من حزمة JavaScript 8081.cfd2be17b019df63.js وليستا موثقتين في بوابة API عامة؛ robots يسمح بهما حرفيًا رغم أن التعليق العلوي يقول «APIs and system paths excluded». استخدامهما مقبول robots لكنه يحمل مخاطر اعتماد على واجهة داخلية/غير معلنة وسياسة استخدام غير منشورة؛ ينبغي تأكيد الإذن أو الاعتماد على الصفحات الرسمية/sitemap.",
+    "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay ولا فرض تأخير في common.py أو inspect_websites.py أو verify_site_profile.py. inspect/monitor يجلب 7 مصادر متسلسلة لكل دورة مع follow=2، monitor يستخدم threads=12 على مستوى الجهات، verify يجلب sources[:6] بـ force=True (6 طلبات)، common فيه كاش 900s وretries=1؛ الحجم الحالي مهذب ولا يلامس بند التحميل غير المعقول.",
+    "شروط الاستخدام الرسمية على https://haj.gov.sa/ar/policies-and-regulations (HTTP 200؛ تبويب «سياسة الاستخدام» / «شروط استخدام البوابة») وhttps://haj.gov.sa/en/policies-and-regulations (HTTP 200؛ «Portal Terms of Use») لا تمنع الحصد الآلي أو الزحف أو تنقيب البيانات صراحةً، لكنها تمنع: نشر/تعميم مواد مخالفة أو انتهاك القوانين؛ «عدم استخدام أي وسيلة أو برنامج أو إجراء قد يؤدي إلى تعطيل بوابة وزارة الحج والعمرة»؛ «الامتناع عن الوصول غير المصرح به ... بكلمات مرور أو أرقام تعريف شخصية مزيفة، أو الانتحال»؛ «أي محاولة لاختراق بوابة الوزارة ... فحص الشبكات ... أو محاولة معرفة تفاصيل الأنظمة»؛ «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض، أو محاولة اعتراض، التشغيل السليم لبوابة الوزارة». الإنجليزية تؤكد «Not use any means or program, or take any action that may lead to disable the portal» و«Not use any means, program or action to interrupt or attempt to interrupt the proper operation».",
+    "لا توجد صفحة شروط/خصوصية منفصلة؛ الروابط المخمّنة مثل /ar/Terms-and-Conditions و/ar/Privacy-Policy و/ar/Terms-of-Use و/ar/terms و/ar/privacy-policy تعيد HTTP 200 لكن بعنوان «404 - وزارة الحج و العمرة» (صفحة 404 ناعمة). الصفحات الرسمية الوحيدة للسياسات هي /ar/policies-and-regulations و/en/policies-and-regulations؛ وتذييل الموقع يعلن «جميع الحقوق محفوظة لوزارة الحج والعمرة © 2026» / «All rights reserved to the Ministry of Hajj and Umrah © 2026».",
+    "سياسة البيانات المفتوحة على https://haj.gov.sa/ar/Open-Data?OpenDataTab=policy-tab (HTTP 200) تسمح بإعادة استخدام البيانات المفتوحة ضمن «شروط إعادة الاستخدام»: «يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها»، و«يجب عند استخدام هذه البيانات الإشارة إلى مصدرها (البوابة الإلكترونية لوزارة الحج والعمرة)»، و«يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية للوزارة للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها». هذه الشروط تخص البيانات المفتوحة ولا تبيح تلقائيًا إعادة نشر جميع الوثائق/الأخبار/PDF.",
+    "حقوق النشر/إعادة النشر: لا توجد أي عناصر muhu/mohu أو روابط haj.gov.sa في _data/circulars.json أو _data/manual_items.json أو assets (الأرشيف الحالي لا يعيد استضافة أي PDF/HTML لهذا الموقع). لذا لا توجد مخالفة نشر حالية، لكن أي حفظ/نشر علني كامل للـ PDF أو لقطات HTML لاحقًا قد يتعارض مع «جميع الحقوق محفوظة» ويتطلب موافقة خطية؛ الحل الآمن هو الروابط الوصفية والإسناد الرسمي وعدم التعديل.",
+    "المجمّعات: لا تظهر وزارة الحج والعمرة (muhu/mohu) في _data/bawadir_window.json (1478 عنصرًا؛ regulator=mohu غير موجود؛ momrah يخص وزارة البلديات والإسكان) ولا في _data/arbiter_items.json (21 عنصرًا بلا muhu) ولا في _data/watch_state.json (rufof يغطي sama/ia/moj/momah/hrsd فقط). لذلك لا توجد مكوّنات مجمّعات ولا مخالفات GLOBAL/SHARED مرتبطة بهذا الموقع.",
+    "رابط PDF لكتيب التعليمات 1443هـ المذكور في docs/fetch/muhu.md وdiscovered (وكذلك رابط /-/media لصفحة الإجراءات) يعيد صفحات soft-404 بصيغة HTML 200؛ بينما ملفا PDF للإجراءات والتصريح الأمني يعيدان 200 application/pdf (~456KB و~397KB). هذه مشكلة موثوقية استخراج لا مشكلة robots/ToS."
+  ],
+  "required_changes": [
+    "إيقاف تجاوز حجب Cloudflare 403 عبر ترويسة User-Agent المختصرة «Mozilla/5.0» (أو أي ترويسة متصفح منتحلة)؛ إما الحصول على إذن/قناة رسمية/مفتاح API من الوزارة للوصول الآلي، أو استخدام UA وصفي صادق مثل t3meem-archive/1.0 مع جهة اتصال وقبول نتيجة 403 والامتناع عن الجلب الآلي عند الحجب، والاكتفاء بالفحص اليدوي.",
+    "إضافة فحص robots.txt برمجي وفق RFC 9309 (longest-match للـ UA الفعلي) وفرض Crawl-delay (حاليًا null) في common.fetch_page أو قبل الجلب في inspect_websites.py وverify_site_profile.py، مع تخطي أي مصدر محظور وتسجيل واضح بدل جلبه، ومراقبة تغيّر robots دوريًا (لاحظ أن تعليق robots يستثني APIs).",
+    "التحقق من أن /s-core/customApi/Document-Library/GetAll و/s-core/customApi/News/GetAll واجهتان عامتان مسموح استخدامهما آليًا وفق سياسة الوزارة؛ إن لم يكن كذلك فالتوقف عن استخدامهما والاكتفاء بصفحات الوثائق الرسمية وsitemap.xml، وتقليل الطلبات إلى الحد الأدنى مع تأخير مهذب بينها.",
+    "الاكتفاء بالربط إلى المصدر الرسمي (haj.gov.sa) والإسناد الصريح لوزارة الحج والعمرة ورقم/تاريخ الوثيقة لكل عنصر مستقبلي، وعدم إعادة نشر ملفات PDF أو لقطات HTML كاملة علنًا (GitHub Pages) دون موافقة خطية مسبقة؛ عند إعادة استخدام بيانات مفتوحة الالتزام بعدم التحريف والإشارة إلى البوابة ورابطها.",
+    "تقصير/تعطيل السقوط الصامت إلى curl -k في common.fetch_page (أو قصره على مضيفين بشهادة سلسلة ناقصة معروفة)؛ haj.gov.sa يتحقق TLS بنجاح (ssl_verify_result=0) ولا يحتاجه.",
+    "تصحيح/إزالة روابط PDF المعطوبة (soft-404) من docs/fetch/muhu.md وdiscovered والتحقق من application/pdf قبل الحفظ؛ وتحديث سجل sweep_log/الفحص اليدوي بدل الاعتماد على حالة 403 القديمة."
+  ],
+  "mitigations": [
+    "الأرشيف الحالي لا يحتوي أي عناصر أو ملفات مُعاد استضافتها لـ muhu، فلا يوجد تعرض حالي لإعادة نشر محمي؛ الإبقاء على ذلك (روابط/بيانات وصفية فقط) يقلل مخاطر حقوق النشر.",
+    "جميع المسارات المستخدمة مسموحة في robots.txt ولا يوجد Crawl-delay؛ عدم وجود مسار محظور يعني أن الحكم ليس noncompliant.",
+    "حجم الطلبات الحالي منخفض ومقيد: 7 مصادر فقط لكل دورة فحص، طلب متسلسل لكل جهة، كاش افتراضي 900s، retries=1، الإثبات الحي 6 طلبات بـ force=True فقط، وinspect/verify لا ينزّلون PDF تلقائيًا (EXCLUDE_EXT)؛ لا زحف شامل لـ 4830 رابط sitemap.",
+    "TLS سليم ولا يُستخدم -k مع haj.gov.sa؛ لا تجاوز CAPTCHA أو تسجيل دخول أو paywall؛ الاعتماد فقط على صفحات وواجهات JSON عامة بلا كوكيز/بيانات اعتماد.",
+    "الإبقاء على رابط المصدر الرسمي والإسناد الواضح للوزارة في أي بطاقة/بيان مستقبلي، وعدم تعديل العناوين/النصوص، والالتزام بشروط إعادة استخدام البيانات المفتوحة عند الاقتضاء.",
+    "توثيق حالة الحجب 403 في inspection_state والاعتماد على الفحص اليدوي المؤرخ في sweep_log إلى أن تُحل مسألة UA/الإذن، وعدم توسيع نطاق الجلب الآلي أو إضافة واجهات _next/data/SharePoint/Strapi غير مستخدمة.",
+    "لا توجد مكوّنات مجمّعات لهذا الموقع (لا ظهور في bawadir/arbiter/rufof) فلا يلزم أي إجراء GLOBAL/SHARED خاص بـ muhu."
+  ],
+  "evidence": [
+    {
+      "url": "https://haj.gov.sa/robots.txt",
+      "quote": "# Search engine crawling — public pages allowed; APIs and system paths excluded\n\nUser-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /sitecore/\nDisallow: /healthz\nDisallow: /layouts/\n...\nSitemap: https://haj.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain; charset=utf-8، 614 bytes، ثلاث مجموعات Googlebot/Bingbot/* (47 قاعدة لكل منها)، بلا Crawl-delay. وفق RFC 9309 longest-match فإن Allow: / (طول 1) يسمح بكل مساراتنا لأن /s-core/customApi لا يطابق /sitecore/ أو /api/؛ تم اختبار /api/ و/sitecore/ و/healthz و/layouts/ للتأكيد أنها وحدها المحظورة."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+      "quote": "HTTP 200|application/json; charset=utf-8|3421 bytes; total=21; items[0].title=\"اللائحة التنفيذية لنظام مقدمي خدمة حجاج الخارج\"; documentFileUrl.url=\"/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/...pdf\"",
+      "note": "يعمل حيًا بـ UA Mozilla/5.0 ويعيد 21 وثيقة؛ المسار /s-core/customApi/... مسموح robots. هو واجهة Sitecore أمامية غير موثقة كـ API عامة."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483",
+      "quote": "HTTP 200|application/json; charset=utf-8|891 bytes; total=3; عناوين: «إجراءات عمل لجنة النظر في مخالفات خدمة حجاج الداخل»، «كتيب التعليمات المنظمة لشؤون الحج عام 1443هـ»، «التصريح الأمني للشركات والمؤسسات العاملة في مجال خدمات معتمري الخارج رجب 1437هـ»",
+      "note": "تصنيف «تعليمات وتعاميم» يعيد 3 وثائق؛ مسار مسموح robots ولا Crawl-delay."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+      "quote": "HTTP 200|application/json; charset=utf-8|89340 bytes; total=297",
+      "note": "واجهة أخبار/إعلانات الوزارة تعمل حيًا بـ Mozilla/5.0؛ مسار مسموح robots؛ حجم الاستجابة ~89KB."
+    },
+    {
+      "url": "https://haj.gov.sa/sitemap.xml",
+      "quote": "HTTP 200|application/xml; charset=utf-8|90318 bytes; 4830 <loc> منها 154 رابطًا تحت About-the-ministry/Regulations-and-Rules و980 تحت Open-Data",
+      "note": "sitemap الرسمي معلن في robots.txt ومسموح؛ يعمل كفهرس احتياطي اكتشاف."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+      "quote": "HTTP 200|text/html; charset=utf-8|44846 bytes; <title>إجراءات عمل لجنة النظر في مخالفات خدمة حجاج الداخل - وزارة الحج و العمرة</title>; PDF: https://haj.gov.sa/s-core/-/media/.../AR-Procedures-...pdf",
+      "note": "صفحة وثيقة HTML تعمل حيًا وتحتوي رابط PDF مباشر مسموح robots؛ احتوى HTML على البيانات الوصفية والعنوان فقط (بعض القوائم تُرسم بـ JavaScript)."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services/AR-Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services.pdf",
+      "quote": "HTTP 200|application/pdf|456589 bytes|ssl_verify_result=0; البداية %PDF-1.7",
+      "note": "ملف PDF الرسمي يعمل بتحقق TLS سليم دون -k؛ مسموح robots لكن إعادة نشره الكاملة علنًا تخضع لـ «جميع الحقوق محفوظة»."
+    },
+    {
+      "url": "https://haj.gov.sa/",
+      "quote": "HTTP 200 final=https://haj.gov.sa/ar|text/html; charset=utf-8; ssl_verify_result=0؛ التذييل: «جميع الحقوق محفوظة لوزارة الحج والعمرة © 2026»",
+      "note": "الإدراج الرسمي يحوّل 308 من / إلى /ar ويعمل بـ Mozilla/5.0 مع TLS سليم؛ robots يسمح به."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+      "quote": "UA=Mozilla/5.0 → HTTP 200 application/json 3421 bytes; UA=Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/122.0 Safari/537.36 → HTTP 403 text/html ~3007 bytes; UA=t3meem-archive/1.0 (+https://example.invalid) → HTTP 403 text/html ~2982 bytes",
+      "note": "اختبار حي يثبت أن Cloudflare يحجب UA الكامل/الوصفي ويعيد 403 بينما الترويسة المختصرة «Mozilla/5.0» تمرّ 200؛ هذا هو الالتفاف الذي يوثقه البروفايل ويعتمده."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/policies-and-regulations",
+      "quote": "باستخدامك لبوابة وزارة الحج والعمرة، اقر بالتالي: ... عدم استخدام أي وسيلة أو برنامج أو إجراء قد يؤدي إلى تعطيل بوابة وزارة الحج والعمرة. الامتناع عن الوصول غير المصرح به إلى بوابة الوزارة باستخدام كلمات مرور أو أرقام تعريف شخصية مزيفة، أو الانتحال، أو القيام بأي إجراء نيابة عن شخص آخر. ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض، أو محاولة اعتراض، التشغيل السليم لبوابة الوزارة.",
+      "note": "HTTP 200 text/html 64,556 bytes؛ العنوان «السياسات والضوابط - وزارة الحج و العمرة»، تبويب «سياسة الاستخدام»/«شروط استخدام البوابة». لا يوجد نص يمنع الحصد/الزحف صراحةً، لكن الاعتراض/التعطيل/الوصول غير المصرح والانتحال ممنوعة."
+    },
+    {
+      "url": "https://haj.gov.sa/en/policies-and-regulations",
+      "quote": "By using the portal of the Ministry of Hajj and Umrah, you acknowledge that you will: ... Not use any means or program, or take any action that may lead to disable the portal of the Ministry of Hajj and Umrah. ... Refrain from unauthorized access to the Ministry's portal, such as using a false password or PIN, nor attempt to impersonate the identity or power to take any action on behalf of another person. ... Not use any means, program or action to interrupt or attempt to interrupt the proper operation of the Ministry's portal.",
+      "note": "HTTP 200 text/html ~295KB؛ «Policies and Regulations» وتبويب «Portal Terms of Use»؛ تأكيد إنجليزي لشروط الاستخدام وبلا منع صريح للحصد الآلي. التذييل: «All rights reserved to the Ministry of Hajj and Umrah © 2026»."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/Open-Data?OpenDataTab=policy-tab",
+      "quote": "شروط إعادة الاستخدام: يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها. ... يجب عند استخدام هذه البيانات الإشارة إلى مصدرها (البوابة الإلكترونية لوزارة الحج والعمرة). يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية للوزارة للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 text/html 260,354 bytes؛ «سياسة البيانات المفتوحة». تسمح بإعادة الاستخدام مع عدم التحريف والإشارة للمصدر والرابط، لكنها تخص البيانات المفتوحة ولا تبيح إعادة نشر جميع الوثائق/الأخبار."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/Terms-and-Conditions",
+      "quote": "HTTP 200 text/html 33028 bytes; <title>404 - وزارة الحج و العمرة</title>; «حدث خطأ — عذراً، لم نستطع إيجاد الصفحة التي تبحث عنها»",
+      "note": "الروابط المخمّنة /ar/Terms-and-Conditions و/ar/Privacy-Policy و/ar/Terms-of-Use و/ar/terms و/ar/privacy-policy تعيد 200 لكنها صفحات 404 ناعمة وليست شروطًا؛ الشروط الحقيقية داخل /ar/policies-and-regulations و/en/policies-and-regulations."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+      "quote": "HTTP 200|text/html; charset=utf-8|44739 bytes؛ الصفحة تحتوي رابط PDF: https://haj.gov.sa/s-core/-/media/.../AR-Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH.pdf؛ لكن طلب ملف PDF أعاد HTTP 200 text/html 33045 bytes (صفحة soft-404 وليست %PDF)",
+      "note": "مشكلة موثوقية في رابط PDF المذكور في docs/fetch/muhu.md وdiscovered؛ الصفحة نفسها مسموحة robots. ملفا PDF للإجراءات والتصريح الأمني يعملان فعليًا application/pdf."
+    }
+  ]
+}
