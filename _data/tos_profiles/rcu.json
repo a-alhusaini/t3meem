@@ -1,0 +1,252 @@
+{
+  "id": "rcu",
+  "authority": "الهيئة الملكية لمحافظة العلا (RCU)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع الهيئة الملكية لمحافظة العلا (www.rcu.gov.sa) المستخدم مباشرة عبر البروفايل وسكربتات الفحص: robots.txt يعيد HTTP 200 (120 بايت: User-agent: * مع Disallow لـ /admin/ و/login/ و/checkout/ وبلا Crawl-delay)، وكل المسارات المستخدمة فعليًا (الصفحة الرئيسية، صفحات الأدوات التنظيمية الثلاث، صفحة الأخبار، وروابط /getmedia/*.pdf المكتشفة/الموثقة) مسموحة وفق RFC 9309 longest-match لكل من common.UA (Chrome/122) وUA البروفايل «Mozilla/5.0»، ولا يوجد أي مسار Disallowed. لا توجد صفحة شروط استخدام منفصلة (/terms و/terms-of-use و/terms-and-conditions تعيد 404)، لكن «سياسة الاستخدام الآمن» (https://www.rcu.gov.sa/secure-usage-policy) تعمل كشروط استخدام وتنص: «الملكية الفكرية: جميع محتويات هذا الموقع محمية بموجب أنظمة واتفاقيات ومعاهدات الملكية الفكرية... ويحظر الاستخدام أو النشر أو النسخ غير المصرح به» و«Unauthorized use, publication, or reproduction is prohibited»، مع «إخلاء مسؤولية» يؤكد «تحتفظ الهيئة بكافة حقوق النشر والملكية الفكرية لكافة محتويات الموقع». لا يوجد منع صريح للحصد/الزحف الآلي أو bots/data mining، والسياسة لا تمنع قراءة الصفحات العامة صراحةً؛ لكن الحظر العام للاستخدام/النشر/النسخ غير المصرح به يجعل أي أرشفة أو إعادة استضافة كاملة لملفات PDF/HTML مستقبلًا محفوفة بالمخاطر. الأرشيف الحالي لا يحوي أي عنصر rcu (0 في circulars/manual/arbiter/overrides ولا مجلد assets) ولا يجلب أي سكربت ملفات PDF تلقائيًا، لذا لا توجد مخالفة نشر/إعادة استضافة نشطة. المخاطر القائمة: UA متصفح مزيف في البروفايل وcommon.py، غياب فحص robots/Crawl-delay برمجيًا، وinsecure_fallback الصامت إلى curl -k (غير مستخدم لأن TLS يتحقق)، إضافة إلى مخالفة GLOBAL/SHARED لشروط bawadir.io البند 8(b)/(a) عبر bawadir_probe.py الذي يجلب كتالوج 78 جهة ومنها rcu (0 عناصر داخل النافذة) ولا تحدد حكم rcu لوجود بروفايل رسمي مباشر. الحكم conditional مع تخفيفات وتغييرات موثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/rcu.json — البروفايل الرسمي (4 صفحات HTML + روابط /getmedia/pdf في discovered)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/en/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines",
+        "https://www.rcu.gov.sa/media-resources/news-press",
+        "https://www.rcu.gov.sa/getmedia/74d47a42-d4e0-460b-b9c3-cf2074c1282c/RCU-Regulation-Arabic-1.pdf",
+        "https://www.rcu.gov.sa/getmedia/cdb2c86a-be54-43cd-ac51-f0bbd2478c4d/Regulatory-Guidelines-for-Parking-Sunshade-Canopies_1.pdf",
+        "https://www.rcu.gov.sa/getmedia/2879801d-1150-4ce3-acc7-430cff33d45e/Ban-Off-road-Driving-Activities-AR_1.pdf",
+        "https://www.rcu.gov.sa/getmedia/2b44cc54-5067-455f-87bf-0b51dd1426ec/RCU-External-Lighting-Resolution-and-Instructions-Arabic-(1).pdf",
+        "https://www.rcu.gov.sa/getmedia/f695c8af-2fa4-442f-91cd-48da838a5222/vegetation-Land-Violations-(1).pdf",
+        "https://www.rcu.gov.sa/getmedia/63e1eea1-7039-4e3e-a07c-850400e14658/Grazing-licenses-(2).pdf",
+        "https://www.rcu.gov.sa/getmedia/b6e80b2a-19c7-4b7c-8e72-a2981cc70c84/Tourist-Rights_AR.pdf",
+        "https://www.rcu.gov.sa/getmedia/209394fe-abec-4c7e-9dc2-7856b46a3e31/rcu-statute-english.pdf",
+        "https://www.rcu.gov.sa/getmedia/c81cea3a-3016-4fe5-b109-cc7cd0cbe68a/urban-design-general-guidelines-AR.pdf",
+        "https://www.rcu.gov.sa/getmedia/44afd64f-972d-4dc3-8a0e-b9c597ef13df/5-AR_architectural-design-guideline.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.rcu.gov.sa/robots.txt يعيد HTTP/2 200 text/plain (120 بايت) بنص: «User-agent: *\\nDisallow: /admin/\\nDisallow: /login/\\nDisallow: /checkout/\\nSitemap: https://www.rcu.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match: كلٌّ من common.UA (Chrome/122) وUA البروفايل «Mozilla/5.0» لا يطابق مجموعة بوت محددة فتسري User-agent: *، والمسارات المستخدمة (/about-rcu/regulatory-pages، /en/about-rcu/regulatory-pages، /about-rcu/regulatory-pages/alula-masterplans-guidelines، /media-resources/news-press، /getmedia/*.pdf) لا تبدأ بأي من /admin/ أو /login/ أو /checkout/ ولا تطابق أي Disallow => Allowed. الحي: الصفحات الأربع HTTP 200 HTML (150,348 / 133,693 / 139,553 / 298,037 بايت مفكوكة عبر verify_site_profile/state) وعدد روابط PDF الحي 7 عربي + 7 إنجليزي + 6 مخططات = 20 رابطًا فريدًا، وفحص Range لكل العشرين أعاد HTTP 206 application/pdf؛ TLS متحقق دون -k (ssl_verify_result=0، tls_insecure=false).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcu.gov.sa/secure-usage-policy",
+        "https://www.rcu.gov.sa/disclaimers",
+        "https://www.rcu.gov.sa/privacy-policy",
+        "https://www.rcu.gov.sa/freedom-of-information-policy",
+        "https://www.rcu.gov.sa/open-data-library"
+      ],
+      "terms_findings": "لا توجد صفحة منفصلة لشروط الاستخدام (/terms و/terms-of-use و/terms-and-conditions و/en/terms-of-use تعيد 404)، لكن «سياسة الاستخدام الآمن» (HTTP 200) هي شروط الموقع وتقول: «باستخدام هذا الموقع، فإنك توافق على الالتزام بهذه الشروط والأحكام»؛ وفيها «الملكية الفكرية: جميع محتويات هذا الموقع محمية بموجب أنظمة واتفاقيات ومعاهدات الملكية الفكرية التي تكون المملكة العربية السعودية منظمة لها، ويحظر الاستخدام أو النشر أو النسخ غير المصرح به» (English: «Unauthorized use, publication, or reproduction is prohibited») وتمنع «الوصول إلى الأنظمة أو الخدمات دون وجود تصريح»، «التعطيل أو التحايل أو التدخل في أي جانب من جوانب الموقع أو إجراءاته الأمنية»، و«سرقة الموارد». «إخلاء مسؤولية» (HTTP 200) ينص: «تحتفظ الهيئة بكافة حقوق النشر والملكية الفكرية لكافة محتويات الموقع بما في ذلك شعار الهيئة» و«© 2026 Royal Commission for AlUla. All rights reserved». لا يوجد أي بند يمنع صراحةً scraping/crawling/bots/data mining أو يذكر «زحف/حصد آلي»، ولا يوجد ترخيص صريح لإعادة النشر أو الأرشفة العامة؛ سياسة الخصوصية تخص البيانات الشخصية/السجلات ولا تحظر القراءة الآلية، وسياسة حرية الوصول للمعلومة تضع إجراء طلبات رسمية ولا تمنح ترخيص نشر، ومكتبة البيانات المفتوحة تحيل إلى سياسات NDMO/البوابة الوطنية ولا تنطبق على PDFs التنظيمية. لا يوجد أي عنصر rcu في الأرشيف حاليًا ولا أي تنزيل PDF آلي، لذا لا يوجد نشر/نسخ فعلي؛ أي إعادة استضافة كاملة مستقبلية تتطلب إذنًا كتابيًا أو الاكتفاء بالروابط والميتاداتا.",
+      "issues": [
+        "بند الملكية الفكرية يحظر «الاستخدام أو النشر أو النسخ غير المصرح به» وتحتفظ الهيئة بجميع حقوق النشر والنشر؛ لا يوجد ترخيص صريح للأرشفة/إعادة النشر، فأي حفظ أو إعادة استضافة كاملة لملفات PDF/HTML مستقبلًا يتطلب إذنًا كتابيًا مسبقًا",
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» وكيل متصفح مزيف غير وصفي بدل معرّف صادق مثل t3meem-archive/1.0 مع رابط/بريد اتصال",
+        "البروفايل وdocs/fetch يوثّقان روابط /getmedia/*.pdf ضمن discovered/الأدلة لكن السكربتات لا تنزّلها حاليًا؛ يجب إبقاؤها روابط فقط إلى أن يُسمح كتابيًا بحفظ/إعادة نشر الأصول",
+        "ملاحظة البروفايل تذكر 8 ملفات PDF في الصفحة الإنجليزية بينما الصفحة الحية تعرض 7 (المجموع الحي 20 رابط PDF)؛ تفاوت توثيقي غير مؤثر على الامتثال لكنه يحتاج تحديثًا",
+        "لا يقرأ البروفايل/السكربتات robots.txt ولا يطبّق Crawl-delay برمجيًا؛ السماح الحالي متوافق صدفةً لأن المسارات لا تطابق Disallow"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (id=rcu, method=manual) + inspect_websites.py + monitor.py + verify_site_profile.py + probe_authorities.py + coverage_audit.py — الإدراج والفحص الدوري",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.rcu.gov.sa/",
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/media-resources/news-press",
+        "https://www.rcu.gov.sa/en/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 120 بايت، User-agent: *، Disallow فقط لـ /admin/ و/login/ و/checkout/، بلا Crawl-delay). المسارات التي يجلبها inspect_websites.py فعليًا وفق _data/inspection_state.json (2026-12-22) هي / و/about-rcu/regulatory-pages و/media-resources/news-press (ثلاث صفحات HTTP 200، tls_insecure=false)، وكلها لا تطابق أي Disallow؛ كما أن probe_authorities.py يجلب / فقط (authority_probe: HTTP 200، 352,542 بايت) وverify_site_profile.py --live يجلب مصادر البروفايل الأربعة (HTTP 200، proven=true). لا مسار Disallowed مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcu.gov.sa/secure-usage-policy",
+        "https://www.rcu.gov.sa/disclaimers",
+        "https://www.rcu.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "هذه المكونات تقرأ صفحات HTML عامة فقط (GET) بلا تسجيل دخول أو تجاوز WAF/CAPTCHA/Cookies سرية أو API داخلي؛ لا يوجد في السياسات منع صريح للحصد الآلي للصفحات العامة، لكن بند «يحظر الاستخدام أو النشر أو النسخ غير المصرح به» وحقوق النشر المحفوظة ينطبقان على أي حفظ/نشر للمحتوى. الأرشيف الحالي بلا عناصر rcu ولا يستضيف أي PDF/HTML، وسجل coverage auth:rcu (candidates=1، excluded=1، gaps=0) يستند إلى ملاحظة فحص عبر لقطة بوادر لا إلى نشر محتوى.",
+      "issues": [
+        "لا يوجد حاصد مخصص لـ rcu؛ التغطية تعتمد على inspect_websites.py (3 صفحات/دورة) وprobe_authorities.py وverify_site_profile.py وعلى ملاحظة sweep_log المنسوبة إلى لقطة بوادر",
+        "inspect_websites.py يستخرج روابط PDF كمرشحات لكن EXCLUDE_EXT يمنع تنزيلها تلقائيًا؛ لا حفظ أصول ولا إعادة استضافة حاليًا",
+        "coverage_audit.py لا يجري طلب HTTP إلى rcu.gov.sa ولا إلى بوادر؛ يقرأ _data/sweep_log.json/_data/coverage.json محليًا فقط ويعيد نشر ملخص «لا إصدارات داخل النافذة»",
+        "select_discovery_links قد يجلب صفحات عامة إضافية (حتى follow=2)؛ يجب إبقاء فحص robots قبل أي رابط مكتشف مستقبلي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) المستخدمة لكل جلب rcu",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcu.gov.sa/",
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/en/about-rcu/regulatory-pages",
+        "https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines",
+        "https://www.rcu.gov.sa/media-resources/news-press",
+        "https://www.rcu.gov.sa/getmedia/74d47a42-d4e0-460b-b9c3-cf2074c1282c/RCU-Regulation-Arabic-1.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات www.rcu.gov.sa المستخدمة عبر common.fetch_page مسموحة في robots.txt (User-agent: * مع Disallow لـ /admin/ /login/ /checkout/ فقط، بلا Crawl-delay). فحص robots.txt بوكيل common.UA أعاد HTTP 200 (120 بايت) بنفس النص. TLS يتحقق بنجاح دون -k (curl ssl_verify_result=0؛ _data/inspection_state.json وauthority_probe وverify_site_profile --live كلها tls_insecure=false).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcu.gov.sa/secure-usage-policy",
+        "https://www.rcu.gov.sa/disclaimers"
+      ],
+      "terms_findings": "common.py لا يتعامل مع شروط الموقع؛ الطلبات الحالية GET عامة لصفحات HTML/روابط PDF فقط بلا POST أو تجاوز أمني. لا يوجد منع صريح للوصول الآلي العام، لكن بند الملكية الفكرية يحظر الاستخدام/النشر/النسخ غير المصرح به؛ الحفاظ على عدم حفظ/إعادة نشر الأصول يحترم ذلك. المشكلة السلوكية هي UA المزيف وعدم قراءة robots/Crawl-delay وسقوط TLS الصامت.",
+      "issues": [
+        "common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/122.0 Safari/537.36» متصفح مزيف مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) ولا يذكر t3meem أو جهة اتصال",
+        "common.fetch_page/_curl_once لا يقرآن robots.txt وفق RFC 9309 ولا يطبقان Allow/Disallow/Crawl-delay برمجيًا؛ الاعتماد على أن المسارات الحالية مسموحة صدفةً",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أي خطأ شهادة؛ لم يُستخدم فعليًا لـ rcu لأن TLS متحقق (ssl_verify_result=0) لكنه مخاطرة عامة/تجاوز محتمل لسياسة TLS",
+        "الوتيرة منخفضة: نحو 3 صفحات لكل inspect_websites (الجذر + صفحتان مكتشفتان) و4 مصادر لكل verify --live وطلب واحد لكل probe_authorities، مع كاش 900 ثانية وretries=1 وtimeout 20–35 ثانية؛ ThreadPoolExecutor(12) موزّع على 96 جهة والطلب لكل جهة متسلسل، لكن لا يوجد حد معدل/backoff صريح لكل مضيف أو احترام Retry-After"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py (bawadir.io؛ rcu ضمن كتالوج 78 جهة وتغطية auth:rcu بلا عناصر داخل النافذة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/rcu?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 بايت): User-agent: * مع Allow: / وDisallow لـ /api/ و/en|ar/signin وغيرها و/en|ar/browse? و/*?*partial= و/*?*count=، وبلا Crawl-delay. المسارات المستخدمة /en/regulators و/en/regulators/rcu?from=...&to=...&sort=newest و/en/terms مسموحة (لا تطابق Disallow)، لكن هذا لا يغيّر أن الشروط تحظر الوصول الآلي (GLOBAL/SHARED).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر (https://bawadir.io/en/terms، HTTP 200) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يؤكد أن تجميعات/تصنيفات الخدمة مملوكة لبوادر. rcu يظهر في كتالوج https://bawadir.io/en/regulators (78 جهة) وصفحة /en/regulators/rcu?... أعادت حيًا HTTP 200 HTML 6,437 بايت مع data-pages=\"1\" و0 مقالات داخل النافذة؛ _data/bawadir_window.json لا يحوي أي عنصر regulator=rcu، لكن sweep_log/coverage لـ auth:rcu يذكران «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة». جلب بوادر آليًا عبر bawadir_probe.py مخالفة مشتركة (GLOBAL/SHARED) لا تحدد حكم rcu لأن له بروفايلًا رسميًا مباشرًا ولا يُعدّ scraped exclusively via aggregator.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب bawadir.io/en/regulators ثم /en/regulators/<rid>?from=...&to=...&sort=newest لكل 78 جهة ومنها rcu آليًا عبر common.fetch وThreadPoolExecutor(8)، رغم أن البند 8(b) يحظر «scrape, crawl, or use any robot or automated means to access the Service»",
+        "GLOBAL/SHARED: لقطة _data/bawadir_window.json (1,478 عنصرًا) ومخرجات coverage المنشورة علنًا قد تلامس البند 8(a) (عدم النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي) والبند 9؛ لا يوجد عنصر rcu في اللقطة الحالية لكن rcu يُجلب ضمن الكتالوج",
+        "هذه المخالفة لا تُستخدم لتحديد حكم rcu وفق قاعدة النطاق (id ليس bawadir ولا rcu scraped exclusively via aggregator)؛ تُعالج في تدقيق id=bawadir المخصص",
+        "الاعتماد على ملاحظة لقطة بوادر في sweep_log.authorities.rcu بدل فحص رسمي مؤرخ/اعتماد الفحص المباشر قد يُبقي التغطية مرتبطة بمصدر له مخالفة شروط مشتركة"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الإعداد: _data/authorities.json يحتوي id=rcu (method=manual، listing=https://www.rcu.gov.sa/، bawadir_id=rcu، ملاحظة «أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي»). _data/fetch_profiles/rcu.json وdocs/fetch/rcu.md موجودان (verify_site_profile.py --live نجح: proven=true، 4/4 مصادر HTTP 200، tls_insecure=false). _data/feeds.json لا يحوي أي خلاصة لـ rcu (فقط hrsd/zatca/misa/hrc/rcrc)؛ رغم أن probe_authorities سجّل feeds=[https://www.rcu.gov.sa/sitemap] فإنه ليس RSS/Atom ولا يُستخدم. لا توجد عناصر rcu في _data/circulars.json (50) أو _data/manual_items.json (29) أو _data/arbiter_items.json (21) أو _data/overrides.json ولا مجلد assets/ أو _site/ في المستودع.",
+    "جرد الـendpoints الحية المستخدمة (المضيف المباشر الوحيد www.rcu.gov.sa):\n(1) _data/fetch_profiles/rcu.json fetch_urls (GET HTML): https://www.rcu.gov.sa/about-rcu/regulatory-pages (HTTP 200 HTML، 150,348 بايت مفكوكة، 7 روابط PDF)، https://www.rcu.gov.sa/en/about-rcu/regulatory-pages (200، 133,693 بايت، 7 PDF)، https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines (200، 139,553 بايت، 6 PDF)، https://www.rcu.gov.sa/media-resources/news-press (200، 298,037 بايت، 22 بطاقة خبر بلا PDF).\n(2) روابط PDF المكتشفة/الموثقة تحت /getmedia/<guid>/<file>.pdf (20 رابطًا فريدًا حيًا: 7 عربي + 7 إنجليزي + 6 مخططات؛ يوثّق البروفايل 10 منها في discovered.circular_urls)؛ فحص Range لكل العشرين أعاد HTTP 206 application/pdf ورؤوس %PDF، وعينة كاملة RCU-Regulation-Arabic-1.pdf أعادت HTTP 200 application/pdf. لا يجلب أي سكربت هذه الملفات آليًا (EXCLUDE_EXT يمنع .pdf في inspect_websites؛ verify_site_profile يجلب fetch_urls فقط).\n(3) authority listing/الجذر https://www.rcu.gov.sa/ (HTTP 200 HTML نحو 351–352KB، 169 رابطًا) يجلبها inspect_websites.py (ضمن 3 صفحات: الجذر + regulatory-pages + news-press وفق inspection_state 2026-12-22)، probe_authorities.py (طلب واحد)، وverify_site_profile.py/probe عند الحاجة.\n(4) sitemap.xml المعلن في robots: https://www.rcu.gov.sa/sitemap.xml → HTTP 200 application/xml 19,986 بايت، 605 <loc> صفحات HTML فقط (0 getmedia/0 pdf)، غير مستخدم في البروفايل/السكربتات.\n(5) لا RSS/Atom ولا JSON API ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy: /rss و/feed و/rss.xml و/en/rss و/ar/rss و/search و/api/search و/api/circulars و/umbraco/api و/_api/web و/_next/data كلها HTTP 404 (اختُبرت حيًا 2026-12-26). لا endpoints داخلية غير موثقة مستخدمة.\n(6) مكوّن مشترك وحيد (GLOBAL/SHARED): bawadir.io عبر bawadir_probe.py (/en/regulators و/en/regulators/rcu?... و/en/terms)؛ rcu ضمن 78 جهة في الكتالوج الحي لكن 0 عناصر له في _data/bawadir_window.json. law.arbiter.sa وrufof.com لا يُستخدمان لـ rcu (0 ذكر في arbiter_items/watch_state/feeds؛ watch_indexes يغطي خمس جهات فقط).",
+    "robots.txt الحي (2026-12-26): https://www.rcu.gov.sa/robots.txt → HTTP/2 200 text/plain، 120 بايت، Last-Modified Fri, 25 Dec 2026 18:25:13 GMT، عبر Cloudflare. النص الكامل: «User-agent: * / Disallow: /admin/ / Disallow: /login/ / Disallow: /checkout/ / Sitemap: https://www.rcu.gov.sa/sitemap.xml». لا Crawl-delay. وفق RFC 9309 longest-match: common.UA (Chrome/122) وUA البروفايل «Mozilla/5.0» ووكيل التدقيق الوصفي t3meem-tos-audit/1.0 كلها غير مطابقة لأي مجموعة UA محددة فتخضع لـ User-agent: *؛ لا توجد قاعدة Allow صريحة لكن عدم تطابق أي Disallow يعني Allowed لكل مسار مستخدم. المسارات /، /about-rcu/regulatory-pages، /en/about-rcu/regulatory-pages، /about-rcu/regulatory-pages/alula-masterplans-guidelines، /media-resources/news-press، و/getmedia/*.pdf لا تبدأ بـ /admin/ أو /login/ أو /checkout/ => كلها Allowed. لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay. الخلل الوحيد أن common.py/السكربتات لا تقرأ robots.txt برمجيًا.",
+    "صفحات الشروط/السياسات: تذييل الصفحة الرئيسية يربط «مكتبة البيانات المفتوحة» (/open-data-library)، «سياسة الاستخدام الآمن» (/secure-usage-policy)، «سياسة الخصوصية» (/privacy-policy)، «سياسة حرية الوصول للمعلومة» (/freedom-of-information-policy)، «إخلاء مسؤولية» (/disclaimers)، «بيان إمكانية الوصول الرقمي» (/accessibility-statement)؛ لا يوجد رابط «شروط الاستخدام». المرشحات المسبقة /media-resources/reports-data (HTTP 200 HTML 32,936/33,139 بايت)، /open-data-library (200، 30,962/31,074 بايت)، /about-rcu (200، 40,479/40,645 بايت)، /strategic-initiatives/scholarship-program (يحوّل 200 إلى /about-rcu/human-capability-development/scholarship-program)، وصفحة الخبر /media-resources/news-press/rcu-signs-partnership-with-alliance-aviation (200) هي صفحات محتوى وليست شروط استخدام. /terms و/terms-of-use و/ar/terms-of-use و/terms-and-conditions و/en/terms-of-use جميعها HTTP 404. النسخ الإنجليزية /en/secure-usage-policy و/en/disclaimers و/en/privacy-policy و/en/freedom-of-information-policy و/en/open-data-library HTTP 200.",
+    "نصوص الشروط ذات الصلة: «سياسة الاستخدام الآمن» (https://www.rcu.gov.sa/secure-usage-policy، HTTP 200 HTML 30,257 بايت، نص ~4,542 حرفًا) تحت «الأنشطة المحظورة»: «يوافق المستخدم على عدم استخدام أو تشجيع أو تعزيز أو تسهيل أو إرشاد الآخرين لاستخدام الخدمات على النحو الآتي: انتهاك أي قوانين أو أنظمة... الوصول إلى الأنظمة أو الخدمات دون وجود تصريح... التعطيل أو التحايل أو التدخل في أي جانب من جوانب الموقع أو إجراءاته الأمنية... سرقة الموارد». وتحت «اعتبارات إضافية»: «الملكية الفكرية: جميع محتويات هذا الموقع محمية بموجب أنظمة واتفاقيات ومعاهدات الملكية الفكرية التي تكون المملكة العربية السعودية منظمة لها، ويحظر الاستخدام أو النشر أو النسخ غير المصرح به» و«باستخدام هذا الموقع، فإنك توافق على الالتزام بهذه الشروط والأحكام=وأي تحديثات يتم نشرها بصفة دورية على هذا الموقع». النسخة الإنجليزية: «Intellectual Property: All content on this website is protected under intellectual property laws, treaties, and agreements to which Saudi Arabia is a party. Unauthorized use, publication, or reproduction is prohibited.» و«By using this website, you agree to these terms and conditions and any periodic updates published on this site.»",
+    "«إخلاء مسؤولية» (https://www.rcu.gov.sa/disclaimers، HTTP 200 HTML 29,445 بايت): «المعلومات المتوفرة في هذا الموقع تم توفيرها بحسن نية مجاناً بلا مقابل مادي وذلك لغرض توفير معلومات لزوار الموقع. تحتفظ الهيئة بكافة حقوق النشر والملكية الفكرية لكافة محتويات الموقع بما في ذلك شعار الهيئة» و«جميع الحقوق محفوظة © 2026 الهيئة الملكية لمحافظة العلا». الإنجليزية: «RCU owns all copyright and any other intellectual property rights in all contents on this website including the RCU logo» و«© 2026 Royal Commission for AlUla. All rights reserved». «سياسة الخصوصية» تشرح جمع IP/بيانات الجهاز/سجلات الاستخدام والكوكيز لأغراض الأمن/التحليلات ولا تحظر الحصد الآلي. «سياسة حرية الوصول للمعلومة» تنظم تقديم طلب عبر منصة الخدمات ولا تمنح ترخيص إعادة نشر. «مكتبة البيانات المفتوحة» تحيل إلى منصة البيانات المفتوحة السعودية وسياسات NDMO ولا تحدد ترخيصًا لملفات الأدوات التنظيمية PDF. لا يوجد أي نص يمنع صراحةً scraping/crawling/bots/data mining أو automated access.",
+    "سلوك السكربتات الحقيقي: common.fetch_page يستدعي curl -sS -L --compressed -A common.UA مع BROWSER_HEADERS (Accept-Language: ar,en;q=0.9، Upgrade-Insecure-Requests: 1)؛ وترويسة البروفايل «User-Agent: Mozilla/5.0» تحل محل common.UA لمصادر البروفايل. كلا الوكيلين متصفح مزيف/غير وصفي ولا يذكران t3meem أو جهة اتصال (لكن www.rcu.gov.sa استجاب HTTP 200 لوكيل t3meem-tos-audit/1.0 الوصفي في كل الصفحات المختبرة وrobots). لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو ملفات تعريف ارتباط مطلوبة؛ لا SharePoint _api/_next/data/Strapi/search API. لا تجاوز TLS: TLS يتحقق سليمًا (curl ssl_verify_result=0، tls_insecure=false في الحالة والتحقق الحي)، لكن common.fetch_page يضبط insecure_fallback=True ويسقط تلقائيًا إلى curl -k عند أخطاء شهادة (مخاطرة عامة غير مستخدمة فعليًا هنا). الوتيرة مهذبة: inspect_websites ~3 صفحات/دورة (الجذر + regulatory-pages + news-press)، probe_authorities طلب واحد، verify_site_profile --live 4 مصادر؛ كاش 900 ثانية، retries=1، timeout 20–35 ث، ThreadPoolExecutor(12) موزع على 96 جهة والطلب لكل جهة متسلسل، ولا تنزيل PDF تلقائي.",
+    "حقوق النشر/إعادة الاستضافة الحالية: _data/circulars.json (50 عنصرًا) و_data/manual_items.json (29) و_data/arbiter_items.json (21) و_data/overrides.json لا تحوي أي ذكر لـ rcu.gov.sa أو الهيئة الملكية لمحافظة العلا؛ _data/coverage.json يسجل auth:rcu مرشحًا واحدًا excluded («لا تعاميم داخل النافذة») و0 archived؛ لا يوجد مجلد assets/ ولا _site/. البروفايل وdocs/fetch يوثّقان روابط PDF فقط، والسكربتات لا تنزّلها. لذلك لا توجد حاليًا إعادة استضافة أو توزيع علني لمحتوى rcu، ولا يوجد خرق فعلي لبند «يحظر الاستخدام أو النشر أو النسخ غير المصرح به». الخطر مستقبلي: أي أرشفة/حفظ لملفات PDF أو لقطات HTML كاملة ونشرها علنًا سيتطلب إذنًا كتابيًا مسبقًا أو الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد الهيئة.",
+    "GLOBAL/SHARED — بوادر: rcu موجود في كتالوج https://bawadir.io/en/regulators (78 جهة) وفي صفحة حية /en/regulators/rcu?from=2026-09-21&to=2026-12-22&sort=newest (HTTP 200 HTML 6,437 بايت، data-pages=\"1\"، 0 مقالات داخل النافذة)؛ _data/bawadir_window.json (1,478 عنصرًا) لا يحوي أي عنصر regulator=rcu، لكن _data/sweep_log.json → authorities.rcu و_data/coverage.json → auth:rcu يعتمدان على «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة»، وبالتالي يُجلب rcu آليًا ضمن كل تشغيل لـ bawadir_probe.py. شروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) تحظر «copy, republish, redistribute, sell, or sub-license the content other than for your own internal use». هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم rcu لأن له بروفايلًا رسميًا مباشرًا وفحصًا مستقلًا (ليس scraped exclusively via aggregator).",
+    "بيانات الفحص المحفوظة/الحي: _data/inspection_state.json (2026-12-22) لـ rcu: status=ok، HTTP 200، 3 صفحات (/، /about-rcu/regulatory-pages، /media-resources/news-press)، tls_insecure=false، new=[]، keys=4؛ _data/authority_probe.json: ok=true، HTTP 200، 352,542 بايت، capability=page-no-circ، feeds=[https://www.rcu.gov.sa/sitemap]، hints=[]؛ _data/sweep_log.json → authorities.rcu: checked=2026-12-22، found=[]، notes «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة»؛ verify_site_profile.py --repo . --id rcu --live أثبت proven=true لجميع المصادر الأربعة بلا أخطاء (pdf_links 7/7/6/0، links 101/102/96/141)."
+  ],
+  "required_changes": [
+    "استبدال UA المزيف: تعديل _data/fetch_profiles/rcu.json «User-Agent: Mozilla/5.0» وcommon.UA (Chrome/122) وBROWSER_HEADERS إلى وكيل وصفي صادق مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)» أو بريد اتصال؛ www.rcu.gov.sa يستجيب HTTP 200 لوكيل التدقيق الوصفي t3meem-tos-audit/1.0.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (مطابقة UA + longest-match + Allow/Disallow) واحترام Crawl-delay برمجيًا في common.fetch_page/طبقة الجلب وكل مستدعي inspect_websites.py وverify_site_profile.py وprobe_authorities.py، ورفض أي طلب يطابق /admin/ أو /login/ أو /checkout/ (الحالي بلا Crawl-delay وبلا مسارات محظورة مستخدمة).",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا في common.fetch_page أو جعله صريحًا اختياريًا مع تسجيل السبب؛ TLS لـ www.rcu.gov.sa يتحقق سليمًا (ssl_verify_result=0 وtls_insecure=false) فلا حاجة لأي -k.",
+    "الامتناع عن حفظ أو إعادة استضافة أو نشر ملفات PDF/HTML/لقطات HTML كاملة من www.rcu.gov.sa علنًا دون موافقة كتابية مسبقة من الهيئة، التزامًا ببند الملكية الفكرية («يحظر الاستخدام أو النشر أو النسخ غير المصرح به») وحقوق النشر المحفوظة؛ الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد الهيئة («الهيئة الملكية لمحافظة العلا (RCU)»). أي عنصر rcu مستقبلي يجب أن يكون link/ميتاداتا فقط أو يُرفق بإذن كتابي موثق قبل وضع الأصل في assets/pdf أو assets/html.",
+    "إبقاء السكربتات على عدم تنزيل /getmedia/*.pdf تلقائيًا (EXCLUDE_EXT الحالي) وعدم إضافة حاصد PDF/HTML لـ rcu ما دامت السياسة لا تمنح ترخيص نسخ/نشر؛ وتحديث docs/fetch/rcu.md/البروفايل ليعكسا 7 ملفات PDF إنجليزية حاليًا (المجموع الحي 20 رابط PDF) بدل ملاحظة 8.",
+    "إضافة حد/فاصل زمني مهذب لكل مضيف (مثل تأخير 1–2 ثانية وتزامن 1 لـ rcu) ومعالجة 429/Retry-After/backoff، مع الإبقاء على العدد المنخفض الحالي (3–4 صفحات/دورة) وعدم تشغيل verify_site_profile --live بشكل متكرر بلا داعٍ.",
+    "GLOBAL/SHARED (ليس أساس حكم rcu): إيقاف bawadir_probe.py وعدم أي جلب آلي لـ bawadir.io حتى الحصول على إذن كتابي صريح من hello@bawadir.io، ومنع النسخ/إعادة النشر العلني لمحتوى بوادر التزامًا بالبند 8(a)/(b)/(9)، واستبدال الاعتماد على لقطة بوادر في sweep_log.authorities.rcu بفحص رسمي/مباشر مؤرخ لـ www.rcu.gov.sa (مع الإبقاء على الأولوية للمصدر الرسمي).",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو سياسة الاستخدام الآمن/إخلاء المسؤولية أو عند إضافة أي عنصر rcu إلى الأرشيف العام أو استخدام API/خلاصة جديدة."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة المنخفضة الحالية لـ www.rcu.gov.sa (~3 صفحات HTML لكل inspect_websites، 4 مصادر لكل verify_site_profile --live، طلب واحد لكل probe_authorities؛ كاش 900s، retries=1، timeout 20–35s، طلب متسلسل لكل جهة، EXCLUDE_EXT يمنع تنزيل PDF) وعدم تشغيل جلب متزامن/ضخم للمضيف.",
+    "عدم تجاوز CAPTCHA/login/paywall/WAF أو استخدام كوكيز/ترويسات سرية أو API داخلي؛ الاكتفاء بـ GET عام لصفحات HTML المسموحة في robots (والتي أعادت HTTP 200 بلا أي مقاومة) وعدم استدعاء /admin/ /login/ /checkout/.",
+    "الإبقاء على TLS متحقق فعليًا (ssl_verify_result=0؛ tls_insecure=false في inspection_state/authority_probe/verify) وعدم استخدام -k؛ وتعويض مخاطرة insecure_fallback بمراقبة أعلام tls_insecure في الحالة والتقارير.",
+    "حماية حقوق النشر عمليًا: لا يوجد حاليًا أي عنصر rcu أو أصل PDF/HTML في الأرشيف/المستودع؛ إبقاء البروفايل والوثائق روابط فقط، واستخدام رابط المصدر الرسمي وإسناد الهيئة في أي إشارة مستقبلية، وعدم الإيحاء برعاية رسمية أو تعديل المحتوى.",
+    "الاعتماد على المصدر الرسمي المباشر www.rcu.gov.sa (بروفايل + inspect_websites + سجل الفحص اليدوي/الآلي) بدل لقطة بوادر للتغطية؛ تسجيل أي تغيير/فحص في sweep_log.authorities.rcu أو via inspection_state.",
+    "تسجيل مخالفة شروط bawadir (8(b)/(a)) كمسألة GLOBAL/SHARED ومتابعة إصلاحها في تدقيق id=bawadir؛ لا تُستخدم وحدها لتحديد حكم rcu."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.rcu.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /admin/\nDisallow: /login/\nDisallow: /checkout/\nSitemap: https://www.rcu.gov.sa/sitemap.xml",
+      "note": "HTTP/2 200 text/plain، 120 بايت، Last-Modified Fri, 25 Dec 2026 18:25:13 GMT؛ لا Crawl-delay؛ نفس النص لوكيل common.UA ولوكيل التدقيق؛ كل مسارات rcu المستخدمة Allowed وفق RFC 9309 longest-match ولا مسار Disallowed."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+      "note": "HTTP 200 HTML (32,137 بايت منقولة مضغوطة / 150,348 بايت مفكوكة عبر verify_site_profile 2026-12-26)، 101 رابطًا و7 روابط PDF فريدة تحت /getmedia/؛ tls_insecure=false. الحي الآن 7 PDF عربي + 7 إنجليزي + 6 مخططات = 20 رابط PDF، وكلها أعادت HTTP 206 application/pdf في فحص Range."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/en/about-rcu/regulatory-pages",
+      "note": "HTTP 200 HTML 133,693 بايت مفكوكة (29,551 منقولة)، 7 روابط PDF (فيها rcu-statute-english.pdf وTourist-Rights-EN.pdf)، tls_insecure=false؛ ملاحظة البروفايل القديمة «8 PDF» تحتاج تحديثًا."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines",
+      "note": "HTTP 200 HTML 139,553 بايت مفكوكة (30,026 منقولة)، 6 روابط PDF تحت /getmedia/، tls_insecure=false."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/media-resources/news-press",
+      "note": "HTTP 200 HTML 298,037 بايت مفكوكة (46,723 منقولة)، 141 رابطًا، 22 بطاقة خبر/بيان، 0 PDF؛ tls_insecure=false."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/getmedia/74d47a42-d4e0-460b-b9c3-cf2074c1282c/RCU-Regulation-Arabic-1.pdf",
+      "note": "HTTP 200 application/pdf، يبدأ %PDF-1.6 (الحجم الداخلي 1,718,187 بايت)؛ TLS ssl_verify_result=0؛ عيّنة/فحص Range لكل 20 PDF أعاد 206 application/pdf ورؤوس %PDF. لا سكربت ينزّل هذا الملف تلقائيًا."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/secure-usage-policy",
+      "quote": "الملكية الفكرية: جميع محتويات هذا الموقع محمية بموجب أنظمة واتفاقيات ومعاهدات الملكية الفكرية التي تكون المملكة العربية السعودية منظمة لها، ويحظر الاستخدام أو النشر أو النسخ غير المصرح به.",
+      "note": "HTTP 200 HTML 30,257 بايت؛ «سياسة الاستخدام الآمن» تعمل كشروط الاستخدام وفيها أيضًا: «باستخدام هذا الموقع، فإنك توافق على الالتزام بهذه الشروط والأحكام»؛ لا يوجد بند يمنع صراحةً الحصد/الزحف الآلي."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/secure-usage-policy",
+      "quote": "يوافق المستخدم على عدم استخدام أو تشجيع أو تعزيز أو تسهيل أو إرشاد الآخرين لاستخدام الخدمات على النحو الآتي: ... الوصول إلى الأنظمة أو الخدمات دون وجود تصريح ... التعطيل أو التحايل أو التدخل في أي جانب من جوانب الموقع أو إجراءاته الأمنية ... سرقة الموارد",
+      "note": "الأنشطة المحظورة في سياسة الاستخدام الآمن؛ الطلبات الحالية GET عامة ولا تستخدم وصولًا غير مصرح به أو تجاوزًا أمنيًا."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/en/secure-usage-policy",
+      "quote": "Intellectual Property: All content on this website is protected under intellectual property laws, treaties, and agreements to which Saudi Arabia is a party. Unauthorized use, publication, or reproduction is prohibited. ... By using this website, you agree to these terms and conditions and any periodic updates published on this site.",
+      "note": "HTTP 200 HTML 28,162 بايت؛ النسخة الإنجليزية تؤكد الحظر العام للاستخدام/النشر/النسخ غير المصرح به وربط الشروط بالاستخدام."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/disclaimers",
+      "quote": "المعلومات المتوفرة في هذا الموقع تم توفيرها بحسن نية مجاناً بلا مقابل مادي وذلك لغرض توفيرمعلومات لزوار الموقع. تحتفظ الهيئة بكافة حقوق النشر والملكية الفكرية لكافة محتويات الموقع بما في ذلك شعار الهيئة.",
+      "note": "HTTP 200 HTML 29,445 بايت؛ وتذيلها «جميع الحقوق محفوظة © 2026 الهيئة الملكية لمحافظة العلا»؛ النسخة الإنجليزية: «RCU owns all copyright and any other intellectual property rights in all contents on this website including the RCU logo» و«© 2026 Royal Commission for AlUla. All rights reserved»."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/privacy-policy",
+      "note": "HTTP 200 HTML 39,592/39,618 بايت؛ إشعار خصوصية البيانات الشخصية/السجلات والكوكيز (يشمل «البيانات التي تُجمَع تلقائيًّا» و«بيانات السجل والاستخدام») ولا يتضمن منعًا للحصد الآلي أو ترخيصًا لإعادة النشر."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/freedom-of-information-policy",
+      "note": "HTTP 200 HTML 31,065 بايت؛ تنظم تقديم طلب حرية معلومات عبر منصة الخدمات وتضع رسومًا/إجراءات، ولا تمنح ترخيص إعادة نشر آلي."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/open-data-library",
+      "note": "HTTP 200 HTML 30,962/31,074 بايت؛ تحيل إلى بوابة البيانات المفتوحة السعودية وسياسات NDMO/نموذج طلب بيانات؛ لا تحدد ترخيصًا لملفات PDF التنظيمية تحت /getmedia."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/terms",
+      "note": "HTTP 404 (29,190 بايت صفحة خطأ)؛ كذلك /terms-of-use و/ar/terms-of-use و/terms-and-conditions (404) و/en/terms-of-use (404). لا توجد صفحة شروط استخدام منفصلة."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/sitemap.xml",
+      "note": "HTTP 200 application/xml 19,986 بايت، 605 <loc> صفحات HTML فقط (0 getmedia و0 pdf)؛ معلن في robots لكنه غير مستخدم في البروفايل/السكربتات، ولا يسرد صفحات شروط استخدام."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/api/search",
+      "note": "HTTP 404؛ وفحوص حية مماثلة: /rss و/feed و/rss.xml و/en/rss و/ar/rss و/search و/api/circulars و/umbraco/api و/_api/web و/_next/data كلها HTTP 404 => لا RSS/API/SharePoint/Next/Strapi/search proxy مستخدم."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 7,738 بايت، البند 8 Acceptable use؛ GLOBAL/SHARED لأن bawadir_probe.py يجلب bawadir.io آليًا ومنها rcu ضمن 78 جهة."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors and protected by applicable laws. The underlying official documents remain the property of their respective sources.",
+      "note": "HTTP 200، البند 9 Intellectual property؛ يضاف إلى قيد 8(a) بشأن نشر اللقطة/المخرجات المشتقة."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/rcu?from=2026-09-21&to=2026-12-22&sort=newest",
+      "note": "HTTP 200 HTML 6,437 بايت، title «Royal Commission for AlUla (RCU): latest circulars, regulations & decisions | Bawadir»، data-pages=\"1\"، 0 مقالات داخل النافذة؛ rcu موجود في كتالوج 78 جهة، و_data/bawadir_window.json لا يحوي أي عنصر regulator=rcu، لكن sweep_log/coverage auth:rcu ينسبان الفحص إلى لقطة بوادر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "note": "HTTP 200 text/plain 4,099 بايت: User-agent: * / Allow: / مع Disallow لـ /api/ ومسارات الحساب والبحث المحددة، بلا Crawl-delay؛ المسارات /en/regulators و/en/regulators/rcu?... و/en/terms مسموحة robots لكنها مخالفة لشروط 8(b) (GLOBAL/SHARED)."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/",
+      "note": "HTTP 200 HTML نحو 351,436–352,542 بايت، 169 رابطًا، title «الهيئة الملكية لمحافظة العلا | RCU»؛ _data/inspection_state.json (2026-12-22) يسجل 3 صفحات ناجحة tls_insecure=false وnew=[]؛ _data/authority_probe.json يسجل ok=true capability=page-no-circ."
+    },
+    {
+      "url": "https://github.com/a-alhusaini/t3meem/blob/main/_data/circulars.json",
+      "note": "الأرشيف الحالي (50 عنصرًا) وmanual_items (29) وarbiter_items (21) وoverrides بلا أي عنصر rcu.gov.sa/العلا؛ لا مجلد assets/ ولا _site/ في المستودع؛ _data/coverage.json يسجل auth:rcu candidates=1 excluded=1 archived=0 gaps=0 => لا إعادة استضافة/نشر فعلي حاليًا لمحتوى rcu."
+    }
+  ]
+}
