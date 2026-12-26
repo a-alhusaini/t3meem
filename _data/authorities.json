@@ -498,7 +498,7 @@
   "method": "manual",
   "listing": "https://www.boe.gov.sa/",
   "bawadir_id": "boe",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة)؛ التغطية موثقة بالفحص المباشر للموقع الرسمي (www.boe.gov.sa + laws.boe.gov.sa) بتاريخ 2026-12-26 عبر بروفايل _data/fetch_profiles/boe.json، لا بلقطة بوادر. الحصد آلي وفق robots.txt/RFC 9309 مع Crawl-delay: 10 لـ laws ووكيل صادق، والأرشفة رابط فقط بلا إعادة استضافة عامة."
  },
  {
   "id": "dgda",
