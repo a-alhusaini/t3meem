@@ -1,0 +1,384 @@
+{
+  "id": "sama",
+  "authority": "البنك المركزي السعودي",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحص البروفايل الرسمي لموقع rulebook.sama.gov.sa وجميع مسارات الجلب المباشر (common/sources/inspect_websites/monitor/coverage_audit/audit_gaps/verify_site_profile) ومكوّنات المجمّعات التي تظهر فيها ساما (rufof/bawadir/arbiter). robots.txt على rulebook.sama.gov.sa يعيد HTTP 200 ويسمح لـ GoogleBot/Googlebot-Image/AdsBot-Google فقط ثم «User-agent: * / Disallow: /»؛ لذا فإن كل مسارات ساما المستخدمة فعليًا (القائمة /ar/تعاميم-البنك-المركزي و/ar/node/<id> وملفات PDF و/ar/rss.xml وصفحة الشروط) محظورة وفق RFC 9309 لكلٍّ من common.UA (متصفح Chrome مزيف) وأي وكيل t3meem غير GoogleBot. البروفايل نفسه يقرّ بمنع غير GoogleBot لكنه يواصل الجلب اليومي دون فحص robots؛ كما يعيد المشروع استضافة نسختين كاملتين من PDF الرسمي في assets/pdf مطابقتين بايت-ببايت للملفين الحيين، مع غياب ترخيص إعادة نشر («All rights reserved») وتعذر روابط الشروط والأحكام العربية (404). الحكم noncompliant بسبب الاستخدام الفعلي لمسارات محظورة في robots.txt؛ وتُسجَّل أيضًا مخالفات شروط المجمّعات (بوادر بند 8(b) ورفوف بند 6) كقضايا GLOBAL/SHARED منفصلة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sama.json — البروفايل الرسمي (html-section على rulebook.sama.gov.sa)",
+      "strategy": "html-section",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+        "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+        "https://rulebook.sama.gov.sa/ar/node/11136",
+        "https://rulebook.sama.gov.sa/ar/node/11164",
+        "https://rulebook.sama.gov.sa/ar/node/11112",
+        "https://rulebook.sama.gov.sa/ar/node/11111",
+        "https://rulebook.sama.gov.sa/ar/rss.xml",
+        "https://rulebook.sama.gov.sa/en/rss.xml"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "https://rulebook.sama.gov.sa/robots.txt أعاد HTTP 200 text/plain (116 bytes، Last-Modified 2026-12-21): مجموعة «User-agent: GoogleBot / User-agent: Googlebot-Image / User-agent: AdsBot-Google / Allow: /» ثم مجموعة «User-agent: * / Disallow: /». وفق RFC 9309 (longest-match) فإن common.UA (Mozilla/5.0 ... Chrome/122.0 Safari/537.36) ووكيل t3meem لا يطابقان GoogleBot/AdsBot، بل يطابقان *، لذا فإن Disallow: / يحظر كل مسارات rulebook.sama.gov.sa المستخدمة (القائمة، /ar/node/<id>، /sites/default/files/...pdf، /ar/rss.xml، /en/terms-and-conditions). لا يوجد Crawl-delay. الصفحات تعيد HTTP 200 لكن ذلك لا ينفي حظر robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+        "https://www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx"
+      ],
+      "terms_findings": "صفحة الشروط الإنجليزية على rulebook (https://rulebook.sama.gov.sa/en/terms-and-conditions، HTTP 200، 58,365 bytes) هي الوجه الوحيد المتاح للشروط: «Your access to and use of SAMA's Regulatory Rulebook and its content is considered an acceptance and approval of your commitment, without limitation or condition, to the following:» ثم تنص على أن المنصة في مرحلة الإطلاق التجريبي (soft launch) وأن ساما غير مسؤولة عن المحتوى/الأخطاء، وأنه «Without prejudice to the terms of use of SAMA's website , you hereby acknowledge that any illegal or unauthorized use and/or any breach of these provisions may result in legal action against you.» وتذييل الصفحة «© 2026 Saudi Central Bank (SAMA). All rights reserved.» لا يوجد في نص الشروط منع صريح للزحف الآلي بعبارة scrape/crawl/robot، لكن robots.txt يحظر المسارات؛ كما أن رابط «الشروط والأحكام» العربي على rulebook (www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx) يعيد 404، و/en-US/pages/privacypolicy.aspx يعيد 404، و/ar/terms-and-conditions يعيد 404. سياسة الخصوصية العربية والإنجليزية (200) تخص البيانات الشخصية وتذكر أن استخدام الموقع موافقة على السياسة، ولا تتضمن حظر حصد أو ترخيص إعادة نشر.",
+      "issues": [
+        "البروفايل يستخدم روابط محظورة صريحًا في robots.txt (Disallow: / لمجموعة *) ولا يفحص robots.txt برمجيًا",
+        "ملاحظات البروفايل ووثيقة docs/fetch/sama.md تعترف بأن robots.txt «يمنع غير GoogleBot» و«يجب مراعاته» لكن التنفيذ يواصل جلب الصفحة دون احترام الحظر",
+        "لا ترويسات مخصصة (headers=[])، فيُرسل common.UA متصفح Chrome/122 مزيف غير وصفي",
+        "إعادة استضافة PDF الرسمي الكامل لاحقًا تلامس حقوق النشر مع «All rights reserved» وغياب ترخيص إعادة نشر"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once/fetch) لمسارات rulebook.sama.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+        "https://rulebook.sama.gov.sa/ar/node/11136",
+        "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "كل الطلبات المباشرة إلى rulebook.sama.gov.sa تمر عبر common.fetch_page/fetch بترويسة UA ثابتة «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» وترويسات Accept-Language/Upgrade-Insecure-Requests فقط. لا تطابق GoogleBot/AdsBot فتنطبق عليها مجموعة User-agent: * → Disallow: / لكل المسارات. لا يوجد Crawl-delay. common.py لا يقرأ robots.txt أصلًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx"
+      ],
+      "terms_findings": "شروط rulebook الإنجليزية لا تمنع الحصد الآلي صراحة لكنها تشترط قبول الزائر بالشروط وتنص على أن أي استخدام غير مشروع/غير مصرح به قد يؤدي إلى إجراء قانوني؛ robots.txt هو الحظر الصريح القائم. سياسة الخصوصية لا تضيف بند حصد. الجانب التقني: insecure_fallback=True افتراضيًا يعيد المحاولة بـ curl -k عند أي خطأ شهادة رغم أن rulebook.sama.gov.sa يعمل بشهادة TLS سليمة (curl عادي أعاد 200 دون -k)، وTTL الافتراضي 900 ثانية وretries=1 وallow_stale=True.",
+      "issues": [
+        "User-Agent مزيف لمتصفح Chrome 122 وليس معرّفًا وصفيًا مثل t3meem-archive/1.0 مع جهة اتصال",
+        "insecure_fallback=True يعطل التحقق TLS تلقائيًا عند أخطاء الشهادة في كل المواقع المشتركة بلا توثيق أو حدود",
+        "لا فحص برمجي لـ robots.txt ولا تطبيق Crawl-delay؛ يستخدم UA يطابق مجموعة المحظور",
+        "الكاش 900s والـ retries=1 والطلب المتسلسل لكل جهة تجعل الحجم معتدلًا لكنها لا تعالج الحظر"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "sources.py + audit_gaps.py + coverage_audit.py + monitor.py — الجلب المباشر لصفحة تعاميم ساما (SAMA_URL/parse_sama)",
+      "strategy": "html-section",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+        "https://rulebook.sama.gov.sa/ar/node/11136",
+        "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11136_VER1.pdf"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "SAMA_URL في sources.py هو المسار المُرمَّز https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A، ويجلبه monitor.py وcoverage_audit.py وaudit_gaps.py عبر common.fetch. المسار وكل مسارات /ar/node/<id> و/sites/default/files/...pdf ضمن Disallow: / لمجموعة *؛ لا Crawl-delay. الاستثناء الوحيد في robots.txt هو GoogleBot/Googlebot-Image/AdsBot-Google ولا يستخدمه أي سكربت (ولا يجوز انتحاله).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx"
+      ],
+      "terms_findings": "شروط rulebook (200) تنص على قبول الشروط عند الاستخدام وأن الاستخدام غير المصرح به قد يستدعي إجراءً قانونيًا، ولا تمنح ترخيص نسخ/إعادة نشر؛ سياسة الخصوصية لا تحظر الحصد. audit_gaps.py يطبع رابط PDF رسمي مقترح تحت /sites/default/files/ar_net_file_store/SAMA_AR_<node>_VER1.pdf (المسار محظور robots؛ العينة الحية 11136 أعادت HTTP 200 application/pdf بحجم 767,030 bytes)، وmonitor.py يطلب حفظ SAMA_AR_<node>_VER1.pdf في assets/pdf.",
+      "issues": [
+        "monitor.py وcoverage_audit.py وaudit_gaps.py تجلب صفحة القائمة المحظورة في كل دورة CI/مراقبة/تغطية دون فحص robots",
+        "audit_gaps.py وmonitor.py يوجهان إلى تنزيل ملفات PDF رسمية من مسار محظور ثم إعادة استضافتها تحت assets/pdf",
+        "يعتمد على common.fetch ذي UA المزيف وسقوط TLS -k ولا يفحص robots/Crawl-delay"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي لموقع ساما (listing + profile + follow=2)",
+      "strategy": "html-section",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+        "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+        "https://rulebook.sama.gov.sa/ar/node/5866",
+        "https://rulebook.sama.gov.sa/ar/node/2875"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "inspect_websites.py يجلب قائمة rulebook (المصدر الأول من البروفايل إن وُجد، وإلا listing الجهة) ثم يتبع حتى صفحتين داخليتين (follow=2)؛ ملف _data/inspection_state.json يسجل 3 صفحات ناجحة بتاريخ 2026-12-22: القائمة (497,495 bytes) و/ar/node/5866 و/ar/node/2875. جميعها تحت rulebook.sama.gov.sa الذي يعيد robots.txt بـ Disallow: / لمجموعة *؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx"
+      ],
+      "terms_findings": "لا يوجد في شروط rulebook منع صريح للزحف الآلي، لكن الاستخدام يخضع للشروط وrobots.txt يحظر المسار بالكامل؛ سياسة الخصوصية لا تتضمن بند حصد. حجم الفحص الحالي (~3 صفحات HTML لكل دورة + صفحة monitor) معتدل ومُخزَّن بكاش 900s، لكنه يخالف robots.txt ويستخدم UA المزيف.",
+      "issues": [
+        "يزور مسارات محظورة في robots.txt يوميًا (القائمة + صفحتان داخليتان /ar/node/...) بدون فحص robots",
+        "threads=12 على مستوى كل الجهات وfollow=2 بلا تأخير مهذب أو احترام Crawl-delay",
+        "يعتمد على common.py ذي UA المزيف وسقوط TLS -k ولا يفحص robots.txt"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "verify_site_profile.py --live — الإثبات الحي لبروفايل ساما",
+      "strategy": "html-section",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "live_proof يجلب مصادر البروفايل (مصدر واحد هنا) عبر common.fetch_page(force=True) بكاش مؤقت. المسار /ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-... محظور بـ Disallow: / لمجموعة * في rulebook robots.txt؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "طلب HTML واحد لكل تشغيل تحقق (أو مصدرين كحد أقصى)؛ لا يضيف حجمًا كبيرًا لكنه يستهدف مسارًا محظورًا في robots.txt ويستخدم UA المزيف وسقوط TLS -k عبر common.py. شروط rulebook لا تمنع الفحص الخفيف صريحًا لكن robots.txt يمنعه.",
+      "issues": [
+        "force=True يتجاوز الكاش المحلي في كل تحقق ويستهدف مسارًا محظورًا",
+        "لا فحص robots.txt برمجيًا ويستخدم UA «Chrome/122» المزيف وسقوط -k"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "harvest_feeds.py + _data/feeds.json — لا مدخل RSS لساما (الخلاصتان المكتشفتان فارغتان وغير مستخدمتين)",
+      "strategy": "rss",
+      "urls": [
+        "https://rulebook.sama.gov.sa/ar/rss.xml",
+        "https://rulebook.sama.gov.sa/en/rss.xml"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "لا يوجد مدخل لساما أو rulebook.sama.gov.sa في _data/feeds.json، لذلك harvest_feeds.py لا يجلب أي مسار لساما. الخلاصتان المكتشفتان في البروفايل /ar/rss.xml و/en/rss.xml أعادتا HTTP 200 application/rss+xml بحجم 317 bytes بلا عناصر <item> (RSS فارغ). إذا أُضيفتا مستقبلًا فالمساران يخضعان لـ Disallow: / في rulebook robots.txt؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "لا جلب فعلي عبر الخلاصات لساما؛ لا يوجد أثر لشروط إضافية. لا يجوز إضافة الخلاصتين إلى feeds.json لأن مسارهما محظور في robots.txt ولأنهما فارغتان أصلًا.",
+      "issues": [
+        "الخلاصتان /ar/rss.xml و/en/rss.xml فارغتان (317 bytes) وغير مستخدمتين؛ أي تفعيل لهما سيكون مخالفًا لـ robots.txt"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "www.sama.gov.sa — صفحات الشروط/الخصوصية وخريطة الموقع ومرشحات ما قبل الفحص (مرجع يدوي، ليست ضمن طلبات الحسم)",
+      "strategy": "manual-reference",
+      "urls": [
+        "https://www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/ar-sa/PortalServices/Pages/sitemap.aspx",
+        "https://www.sama.gov.sa/en-US/Publications/OtherReports/Pages/default.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/Pages/default.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryPolicyTools/Pages/RepoRate.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryPolicyTools/Pages/ReverseRepoRate.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryPolicyTools/Pages/DemandDeposits.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryPolicyTools/Pages/SavingDeposits.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryOperations/OpenMarketOperations/Pages/default.aspx",
+        "https://www.sama.gov.sa/en-US/MonetaryPolicy/MonetaryOperations/Pages/AverageWeeklyRepoRate.aspx"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://www.sama.gov.sa/robots.txt أعاد HTTP 200 بترويسة text/html وحجم 32,400 bytes ومحتوى صفحة خطأ/رئيسية ساما (title: «البنك المركزي السعودي | Saudi Central Bank» مع رسالة خطأ ورقم طلب) وليس ملف robots.txt صالحًا؛ لذلك لا يمكن تقييم قواعد robots لهذا المضيف (حالة غير متاحة/غير صالحة). المسارات أعلاه لم تُجلب آليًا بواسطة سكربتات ساما؛ www.sama.gov.sa يظهر فقط كروابط مرجعية في تذييل rulebook وروابط مصادر في لقطة بوادر، وفحصناها يدويًا للشروط/الخصوصية. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+        "https://www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacypolicy.aspx",
+        "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+        "https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx"
+      ],
+      "terms_findings": "رابط «الشروط والأحكام» العربي في تذييل rulebook (www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx) يعيد HTTP 404 «File Not Found»، ورابط «Terms & Conditions» الإنجليزي (www.sama.gov.sa/en-US/pages/privacypolicy.aspx) يعيد 404 أيضًا، كما أن /ar/terms-and-conditions على rulebook يعيد 404. الصفحتان الوحيدتان العاملتان هما سياسة الخصوصية بالعربية والإنجليزية (HTTP 200؛ 19,465 و18,010 bytes) وتخصان البيانات الشخصية وتذكران أن استخدام الموقع موافقة على السياسة، ولا تتضمنان بند حصد/زحف أو ترخيص إعادة نشر؛ التذييل «© 2025 Saudi Central Bank (SAMA). All rights reserved.» الشروط الفعلية المتاحة هي صفحة rulebook الإنجليزية /en/terms-and-conditions (200) المذكورة أعلاه. مرشحات ما قبل الفحص الثمانية (OtherReports, MonetaryPolicy, RepoRate, ReverseRepoRate, DemandDeposits, SavingDeposits, OpenMarketOperations, AverageWeeklyRepoRate) كلها أعادت HTTP 200 وهي صفحات محتوى تقارير/سياسة نقدية وليست شروط استخدام.",
+      "issues": [
+        "روابط «الشروط والأحكام / Terms & Conditions» في تذييل الموقع الرسمي تعيد 404 بالعربية والإنجليزية؛ لا توجد شروط استخدام عربية عاملة على www.sama.gov.sa",
+        "robots.txt على www.sama.gov.sa يعيد صفحة HTML (200 text/html) وليس ملف robots صالحًا؛ يجب التحقق يدويًا قبل أي جلب آلي مستقبلي لهذا المضيف",
+        "سياسة الخصوصية وحدها لا تمنح ترخيص نسخ/إعادة نشر، والتذييل يعلن All rights reserved"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "harvest_arbiter.py + sync_originals.py — كتالوج آربيتر وتنزيل/إعادة استضافة أصول ساما الرسمية",
+      "strategy": "html-listing",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/sama-circulars-11112",
+        "https://law.arbiter.sa/circular/sama-circulars-11111",
+        "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf",
+        "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11111_VER1.pdf"
+      ],
+      "robots": "partial",
+      "robots_evidence": "https://law.arbiter.sa/robots.txt أعاد HTTP 200 text/plain (125 bytes): «User-agent: * / Allow: / / Disallow: /admin / Disallow: /account / Disallow: /api/ / Sitemap: ...»؛ لذا /circulars و/circular/<slug> مسموحان. لكن sync_originals.py يستخرج رابط «الملفّ» من صفحة arbiter ثم ينزّل PDF الرسمي من rulebook.sama.gov.sa (مثبت حيًا: صفحة sama-circulars-11112 تعرض https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf)، وهذا المسار محظور في rulebook robots.txt (Disallow: / لمجموعة *)؛ لذلك حالة المكوّن partial. لا Crawl-delay في robots أيٍّ من المضيفين.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/terms",
+        "https://law.arbiter.sa/privacy",
+        "https://law.arbiter.sa/disclaimer",
+        "https://rulebook.sama.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "https://law.arbiter.sa/terms و/ar/terms أعادا HTTP 404 (لا صفحة شروط استخدام منشورة)، بينما /privacy و/disclaimer أعادا 200؛ إخلاء المسؤولية يوضح أن المنصة «ليست مصدرًا رسميًّا للأنظمة واللوائح» وأن «رابط المصدر مرفق في كل صفحة» وأن النصوص «تُستخرج آليًّا من صفحات المصادر وملفاتها»، ولا يتضمن حظرًا صريحًا للحصد. ساما تظهر في كتالوج آربيتر بعنصرين (sama-circulars-11112 وsama-circulars-11111) وفي _data/arbiter_items.json و_data/circulars.json مع حقل source إلى rulebook.sama.gov.sa/ar/node/<id>. المشروع خزّن في git نسختين كاملتين من PDF الرسمي (assets/pdf/sama-circulars-11112.pdf بحجم 263,279 bytes و11111.pdf بحجم 1,363,720 bytes) وهما مطابقتان بايت-ببايت (SHA-256 متطابق) للملفين الحيين على rulebook؛ شروط rulebook لا تمنح ترخيص إعادة نشر وتعلن All rights reserved، فإعادة النشر العامة للـPDF مخاطرة حقوق نشر.",
+      "issues": [
+        "sync_originals.py ينزّل PDF رسميًا من rulebook.sama.gov.sa (مسار محظور robots.txt) ثم يعيد استضافته في assets/pdf",
+        "نسختان كاملتان من PDF الرسمي منشورتان في الأرشيف (/assets/pdf/sama-circulars-11111.pdf و11112.pdf) مع إسناد source فقط ودون ترخيص إعادة نشر",
+        "لا صفحة شروط استخدام لآربيتر (/terms 404)؛ وharvest_arbiter.py يزحف ~195 صفحة بـ ThreadPoolExecutor(8) بلا فحص robots/Crawl-delay (وإن كان مسار /circulars مسموحًا)",
+        "المكوّن مجمّع مشترك (GLOBAL/SHARED) وليس السبب الوحيد للحكم؛ يوجد حاصد رسمي مباشر لساما"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "bawadir_probe.py + coverage_audit.py (_bawadir_source) — لقطة بوادر (bawadir.io) وتشمل ساما",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/sama?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain (283 bytes): مجموعة User-agent: * فيها Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= فقط؛ مسار /en/regulators و/en/regulators/sama?from=...&to=...&sort=newest غير محظور في robots (استعلام from/to/sort لا يطابق partial/count أو browse?). لا Crawl-delay. الحظر هنا في شروط الخدمة لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر (https://bawadir.io/en/terms، HTTP 200، Effective 29 August 2026) البند 8 «Acceptable use» ينص صراحةً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» لقطة _data/bawadir_window.json (2026-09-21..2026-12-22) تحتوي 12 عنصرًا لساما (9 SAMA · Entity licensing و3 SAMA · Press Release) ويقرأها coverage_audit.py. وجود ساما في اللقطة + استدعاء bawadir_probe.py المتكرر يعني مخالفة صريحة للبند 8(b) ولمس 8(a)؛ تُسجّل GLOBAL/SHARED ولا تُستخدم وحدها لتحديد حكم الموقع لوجود حاصد رسمي مباشر.",
+      "issues": [
+        "تعارض صريح مع شروط خدمة بوادر البند 8(b) (scrape/crawl/robot/automated means) — سلوك قائم في bawadir_probe.py",
+        "لقطة _data/bawadir_window.json تضم 12 عنصر ساما وتُستخدم في coverage_audit.py؛ النسخ/التخزين يلامس البند 8(a)",
+        "يستخدم common.fetch (UA Chrome مزيف) وThreadPoolExecutor(8) بلا فحص robots؛ GLOBAL/SHARED"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "watch_indexes.py + monitor.py — مؤشر رفوف (rufof.com) لتعاميم البنك المركزي السعودي",
+      "strategy": "html-listing",
+      "urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA/%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A",
+        "https://rufof.com/robots.txt",
+        "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://rufof.com/robots.txt أعاد HTTP 200 text/plain (501 bytes): مجموعة User-agent: * فيها Allow: / وDisallow لـ /admin /account /api/ /login /register /search /documents /create /shelves وغيرها؛ مسار فهرس ساما /التعاميم/الجهات/البنك المركزي السعودي مسموح ولا يطابقه أي Disallow. مجموعة بوتات الذكاء الاصطناعي (ClaudeBot/GPTBot/CCBot/Google-Extended...) فيها Disallow: /، لكن common.UA (Chrome مزيف) لا يطابقها بل يطابق * المسموحة؛ لا Crawl-delay. الحظر الفعلي في شروط الاستخدام.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85",
+        "https://rufof.com/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9"
+      ],
+      "terms_findings": "شروط وأحكام رفوف (https://rufof.com/الشروط-والأحكام، HTTP 200، «آخر تحديث: 1 أكتوبر 2026 م») البند 6 «ما لا يجوز» ينص صراحةً: «يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي. محاولة تجاوز حدود الاستعمال أو قيود الوصول، أو تعطيل الخدمة، أو اختبار ثغراتها دون إذن مكتوب.» watch_indexes.py يستدعي fetch(url) لفهرس رفوف الخاص بساما في كل تشغيل monitor ويخزن خط أساس مجزّأ في _data/watch_state.json (rufof.sama: count=682، 673 بصمة، checked 2026-12-22). هذا مخالف صريح للبند 6 ويُسجّل GLOBAL/SHARED؛ لا يحدد وحده حكم موقع ساما لوجود حاصد رسمي مباشر، لكنه مخالفة مجمّع قائمة.",
+      "issues": [
+        "تعارض صريح مع شروط رفوف البند 6 (سحب المحتوى آليًا/نسخه بالجملة/إعادة نشره) — watch_indexes.py يفعله لدورة monitor",
+        "يخزن خط أساس بصمات عناوين 682 تعميمًا ساما في _data/watch_state.json مشتقًا من الزحف لرفوف",
+        "UA متصفح Chrome مزيف عبر common.fetch ولا فحص robots/Crawl-delay؛ GLOBAL/SHARED"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المسارات: الموقع الرسمي المباشر هو rulebook.sama.gov.sa فقط ويُستخدم منه: قائمة /ar/تعاميم-البنك-المركزي (المُرمَّزة وغير المُرمَّزة، HTTP 200 بحجم 493,652 bytes)، صفحات /ar/node/<id> (مثال 11136 200/76,555 bytes و11112 200/80,674 bytes)، و/ar/rss.xml و/en/rss.xml (200 RSS فارغ 317 bytes)، وصفحة /en/sama-circulars (200/433,478 bytes)، وملفات PDF على /sites/default/files/ar_net_file_store/SAMA_AR_<node>_VER1.pdf (11112: 200 application/pdf 263,279 bytes؛ 11111: 1,363,720 bytes؛ 11136: 767,030 bytes)، وصفحة الشروط /en/terms-and-conditions (200/58,365 bytes). sitemap.xml و/ar/sitemap.xml و/en/sitemap.xml و/jsonapi و/ar/jsonapi كلها 404؛ لا SharePoint _api ولا Next _next/data ولا Strapi ولا API JSON ولا search proxy.",
+    "robots.txt على rulebook.sama.gov.sa هو الحظر الحاسم: «User-agent: GoogleBot / User-agent: Googlebot-Image / User-agent: AdsBot-Google / Allow: /» ثم «User-agent: * / Disallow: /» (HTTP 200 text/plain 116 bytes، لا Crawl-delay). وفق RFC 9309 longest-match، common.UA (Chrome/122) وأي وكيل غير GoogleBot يطابقان *، فكل مسارات ساما المستخدمة محظورة. الجلب اليومي يخالف robots.txt فعليًا، والبروفايل/الوثيقة يقرّان بالمنع لكنهما يواصلان العمل.",
+    "robots.txt على www.sama.gov.sa يعيد HTTP 200 بترويسة text/html وحجم 32,400 bytes ومحتوى صفحة خطأ HTML وليس robots.txt صالحًا؛ المضيف ليس مستهدفًا بالجلب الآلي (يظهر كروابط مرجعية/تذييل ومصادر بوادر) لكن أي جلب مستقبلي يحتاج تحققًا يدويًا.",
+    "الشروط الرسمية: الصفحة الإنجليزية الوحيدة العاملة هي https://rulebook.sama.gov.sa/en/terms-and-conditions (200) وتشترط قبول الشروط عند الاستخدام وتنص على عدم مسؤولية ساما وعلى أن أي استخدام غير مشروع/غير مصرح به قد يؤدي لإجراء قانوني، لكنها لا تحظر scrape/crawl بعبارة صريحة؛ الشروط العربية على /ar/terms-and-conditions تعيد 404، ورابطا الشروط في التذييل (www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx و/en-US/pages/privacypolicy.aspx) يعيدان 404. سياسة الخصوصية العربية والإنجليزية (200) تخص البيانات الشخصية بلا بند حصد. مرشحات ما قبل الفحص الثمانية على www.sama.gov.sa كلها صفحات تقارير/سياسة نقدية (200) وليست شروط استخدام. تذييل الموقع «© 2026 Saudi Central Bank (SAMA). All rights reserved.» بلا ترخيص إعادة نشر أو شروط API/بيانات مفتوحة منشورة.",
+    "سلوك السكربتات: common.py يرسل UA متصفح Chrome/122 مزيفًا وليس وكيلًا وصفيًا، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء الشهادة رغم أن rulebook يعمل بـ TLS عادي (curl دون -k أعاد 200). لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في أي سكربت. الحجم معتدل نسبيًا (كاش 900s، retries=1، طلب متسلسل لكل جهة، follow=2، threads=12 على مستوى الجهات، وverify 1-2 طلب) ولا يوجد CAPTCHA/login/paywall/WAF bypass ولا ترويسات خداع إضافية.",
+    "إعادة النشر: المشروع يحتفظ في git بملفين PDF كاملين رسميين لساما (assets/pdf/sama-circulars-11112.pdf بحجم 263,279 bytes وsama-circulars-11111.pdf بحجم 1,363,720 bytes) وهما مطابقان تمامًا (SHA-256) للملفين المنشورين حاليًا على rulebook.sama.gov.sa؛ و_data/circulars.json و_data/arbiter_items.json ينشران /assets/pdf/... و/assets/html/... مع حقل source إلى rulebook /ar/node/<id>. الإسناد موجود لكن إعادة استضافة المستند الكامل علنًا مع All rights reserved وغياب ترخيص إعادة نشر تمثل مخاطرة حقوق نشر.",
+    "المجمّعات: ساما تظهر في كتالوج آربيتر (عنصران مؤرشفان)، وفي لقطة بوادر (_data/bawadir_window.json: 12 عنصرًا: 9 تراخيص كيانات و3 بيانات صحفية)، وفي مؤشر رفوف (_data/watch_state.json rufof.sama: 682 تعميمًا/673 بصمة). شروط بوادر 8(b) وشروط رفوف بند 6 تمنعان الحصد الآلي وإعادة النشر صراحةً؛ هذه مخالفات GLOBAL/SHARED مسجلة هنا ولا تُستخدم وحدها لتحديد حكم موقع ساما (الحكم قائم أصلًا على حظر robots الرسمي)، كما أن arbiter لا تنشر صفحة شروط (/terms 404).",
+    "لا يوجد مدخل RSS لساما في _data/feeds.json؛ الخلاصتان المكتشفتان فارغتان (317 bytes) وغير مستخدمتين، وأي تفعيل لهما سيكون محظورًا بـ robots.txt. selftest.py يستخدم HTML ثابتًا للاختبار فقط وexpand.py يذكر الرابط في التوثيق دون جلبه."
+  ],
+  "required_changes": [
+    "إيقاف جميع طلبات الزحف/الجلب الآلي إلى rulebook.sama.gov.sa فورًا (البروفايل، sources.py/audit_gaps.py/coverage_audit.py/monitor.py، inspect_websites.py، verify_site_profile.py، وأي تنزيل PDF عبر sync_originals.py) لأن robots.txt يعيد Disallow: / لمجموعة * لكل المسارات المستخدمة؛ لا يجوز انتحال User-Agent كـ GoogleBot للتحايل على ذلك.",
+    "تحويل _data/fetch_profiles/sama.json إلى استراتيجية blocked/يدوية أو تعطيله، وتعطيل SAMA_URL/parse_sama من مسارات CI اليومية، وتحديث docs/fetch/sama.md وملاحظات البروفايل لتوضيح أن robots.txt يمنع الجلب الآلي بدل الاكتفاء بوصفه «سياسة يجب مراعاتها»؛ لا يُستأنف الجلب إلا بموافقة كتابية/قناة رسمية من البنك المركزي السعودي (API/بيانات مفتوحة مرخصة أو إذن صريح).",
+    "إزالة نسختي PDF الرسمي الكاملتين من assets/pdf (sama-circulars-11111.pdf وsama-circulars-11112.pdf) أو الحصول على موافقة/ترخيص كتابي مسبق من ساما لإعادة النشر؛ إلى حين ذلك الاكتفاء بالبيانات الببليوغرافية والرابط الرسمي إلى /ar/node/<id> والإسناد دون استضافة الملف الكامل، وعدم إنشاء أصول جديدة من مسار PDF المحظور.",
+    "معالجة مخالفات المجمّعات المشتركة (GLOBAL/SHARED): إيقاف bawadir_probe.py (مخالفة بند 8(b) من شروط بوادر) وإزالة الاعتماد على _data/bawadir_window.json في coverage_audit.py أو عدم تحديثه، وإيقاف watch_indexes.py لرفوف (مخالفة بند 6 من شروط رفوف: سحب آلي/نسخ بالجملة/إعادة نشر) أو الحصول على إذن كتابي مسبق، وعدم استخدام مسار إعادة استضافة PDF من آربيتر دون توثيق حقوق.",
+    "إصلاح common.py: إضافة فحص robots.txt وتطبيق Disallow/Crawl-delay قبل الطلب، واستبدال UA متصفح Chrome المزيف بوكيل وصفي يحتوي اسم t3meem وجهة اتصال، وتعطيل insecure_fallback (-k) افتراضيًا أو قصره على استثناءات موثقة لأن rulebook يعمل بشهادة سليمة.",
+    "توثيق/طلب الشروط العربية الرسمية من ساما لأن روابط الشروط والأحكام في التذييل تعيد 404؛ وعدم الاعتماد على صفحة 404 كأساس قانوني، ومراجعة أي إذن رسمي قبل أي إعادة استضافة أو استخدام تجاري."
+  ],
+  "mitigations": [
+    "إن مُنح إذن رسمي لاحقًا: استخدام وكيل وصفي، واحترام robots.txt/Crawl-delay برمجيًا، والاكتفاء بطلب واحد للقائمة مع كاش طويل (≥24 ساعة) وعدم تتبع صفحات /ar/node أو تنزيل PDFs تلقائيًا.",
+    "الإبقاء على الإسناد الرسمي ورابط المصدر (rulebook.sama.gov.sa/ar/node/<id>) في كل بطاقة، وعدم تعديل المحتوى أو الإيحاء برعاية رسمية، والامتناع عن أي استخدام تجاري.",
+    "نشر الروابط والبيانات الوصفية بدل الملفات الكاملة حيث أمكن، وإزالة أي PDF/لقطة HTML منشورة فورًا عند طلب الجهة، وتوثيق أي موافقة كتابية وحدودها.",
+    "فصل استخدام المجمّعات عن الحاصد الرسمي ومراجعة شروط كل مجمّع في تدقيقه المخصص؛ وتفضيل القناة الرسمية المصرح بها إن وُجدت لاحقًا.",
+    "توثيق فحص robots اليدوي الدوري وسجل تغييرات robots.txt (آخر تعديل 2026-12-21) قبل أي إعادة تفعيل مستقبلية."
+  ],
+  "evidence": [
+    {
+      "url": "https://rulebook.sama.gov.sa/robots.txt",
+      "quote": "User-agent: GoogleBot\nUser-agent: Googlebot-Image\nUser-agent: AdsBot-Google\nAllow: /\n \n \n \nUser-agent: *\nDisallow: /",
+      "note": "HTTP 200 text/plain; charset=UTF-8، 116 bytes، Last-Modified Mon, 21 Dec 2026 12:15:58 GMT. لا يوجد Crawl-delay. مجموعة * تحظر كل المسارات لوكيل common.UA (Chrome/122) وأي وكيل t3meem؛ الاستثناء فقط GoogleBot/Googlebot-Image/AdsBot-Google."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+      "quote": "تعاميم البنك المركزي | SAMA Rulebook",
+      "note": "HTTP 200 text/html; charset=UTF-8، 493,652 bytes (والرابط العربي غير المُرمَّز أعاد 200/493,652 bytes أيضًا). الصفحة تُخدم لكن مسارها محظور في robots.txt لوكيلنا (Disallow: / لمجموعة *)؛ البروفايل يستخدم هذا المسار كمصدر fetch_urls."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/ar/node/11136",
+      "quote": "تعميم بشأن تحديث تعليمات المنتجات والخدمات البنكية الجديدة | SAMA Rulebook",
+      "note": "HTTP 200 text/html، 76,555 bytes؛ و/ar/node/11112 أعاد 200/80,674 bytes. كلها تحت Disallow: /؛ واكتشاف inspect_websites اتبع /ar/node/5866 و/ar/node/2875 (inspection_state 2026-12-22)."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/ar/rss.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss ... version=\"2.0\" ...><channel><title>SAMA Rulebook</title><link>https://rulebook.sama.gov.sa/ar</link><description/><language>ar</language></channel></rss>",
+      "note": "HTTP 200 application/rss+xml، 317 bytes بلا <item>؛ و/en/rss.xml مثله 317 bytes. sitemap.xml /ar/sitemap.xml /en/sitemap.xml /jsonapi /ar/jsonapi كلها 404. الخلاصتان غير مستخدمتين ولا مدخل لساما في _data/feeds.json."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/en/terms-and-conditions",
+      "quote": "Your access to and use of SAMA's Regulatory Rulebook and its content is considered an acceptance and approval of your commitment, without limitation or condition, to the following: ... Without prejudice to the terms of use of SAMA's website , you hereby acknowledge that any illegal or unauthorized use and/or any breach of these provisions may result in legal action against you. ... © 2026 Saudi Central Bank (SAMA). All rights reserved.",
+      "note": "HTTP 200 text/html، 58,365 bytes، العنوان «Terms and conditions | SAMA Rulebook». لا يوجد بند صريح scrape/crawl/robot، لكنها تشترط قبول الشروط وتقرر مسؤولية قانونية عن الاستخدام غير المصرح به وتعلن All rights reserved؛ ولا ترخص إعادة نشر. المقابل العربي /ar/terms-and-conditions أعاد 404 (60,608 bytes)."
+    },
+    {
+      "url": "https://www.sama.gov.sa/ar-sa/pages/privacypolicy.aspx",
+      "quote": "File Not Found",
+      "note": "رابط «الشروط والأحكام» العربي في تذييل rulebook أعاد HTTP 404 (2,126 bytes)، ومثله /en-US/pages/privacypolicy.aspx (404/2,125 bytes). محاولات /ar-sa/pages/TermsAndConditions.aspx و/en-US/pages/TermsAndConditions.aspx و/ar-sa/pages/terms_of_use.aspx أعادت 404."
+    },
+    {
+      "url": "https://www.sama.gov.sa/ar-sa/pages/privacy_policy.aspx",
+      "quote": "يُعد استخدام الموقع الإلكتروني والوسائل المختلفة الخاصة بالبنك المركزي السعودي، بالإضافة إلى تقديم صاحب البيانات الشخصية لبياناته ومعلوماته الشخصية بواسطة القنوات المختلفة للبنك المركزي السعودي؛ موافقة تامة على تطبيق ما جاء في سياسة الخصوصية للبنك المركزي السعودي.",
+      "note": "HTTP 200 text/html، 19,465 bytes، العنوان «سياسة الخصوصية»؛ النسخة الإنجليزية https://www.sama.gov.sa/en-US/pages/privacy_policy.aspx أعادت 200/18,010 bytes. تخص البيانات الشخصية والكوكيز ولا تتضمن منع حصد/زحف أو ترخيص إعادة نشر؛ التذييل © 2025 SAMA All rights reserved."
+    },
+    {
+      "url": "https://www.sama.gov.sa/robots.txt",
+      "quote": "<title>البنك المركزي السعودي | Saudi Central Bank</title> ... حدث خطأ ما في طلبك ... 11473085416851498634",
+      "note": "HTTP 200 لكن Content-Type: text/html; charset=utf-8 والحجم 32,400 bytes: صفحة خطأ HTML وليست robots.txt صالحًا. لم يكن www.sama.gov.sa هدفًا لجلب آلي من السكربتات."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf",
+      "quote": "%PDF-1.6 ... SHA-256 594d393ee492128500019bcce4a5c2461826bf87babe25a37b37393cd385f02c",
+      "note": "HTTP 200 application/pdf، 263,279 bytes؛ مطابق بايت-ببايت (SHA-256 نفسه) للملف المحفوظ في git assets/pdf/sama-circulars-11112.pdf. وملف node 11111 أعاد 200/1,363,720 bytes وبصمة 8098a0e37365b69f882e983a13895582bfb4e7770e08ddbc6fff3761003e1f0d مطابقة لـ assets/pdf/sama-circulars-11111.pdf. _data/circulars.json يعرض /assets/pdf/... و/assets/html/... مع source=https://rulebook.sama.gov.sa/ar/node/11112. المسار محظور robots للجلب الآلي."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/ar/node/11136",
+      "quote": "PDF: https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11136_VER1.pdf",
+      "note": "audit_gaps.py يوجه إلى هذا الرابط للـPDF الرسمي؛ الفحص الحي HEAD أعاد HTTP 200 application/pdf، Content-Length 767,030 bytes. monitor.py يوجه إلى حفظ SAMA_AR_<node>_VER1.pdf في assets/pdf."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html، ~7.7KB، عنوان «Terms of Service — Bawadir»، Effective 29 August 2026. bawadir_probe.py يسحب bawadir.io/en/regulators و/en/regulators/sama آليًا؛ _data/bawadir_window.json يضم 12 عنصر ساما (9 Entity licensing، 3 Press Release) ونطاقه 2026-09-21..2026-12-22 — مخالفة GLOBAL/SHARED."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain؛ 283 bytes؛ لا Crawl-delay. مسار /en/regulators و/en/regulators/sama?from=2026-09-21&to=2026-12-22&sort=newest (فحص حي 200/7,732 bytes) غير محظور في robots لكن شروط الخدمة تحظر الحصد."
+    },
+    {
+      "url": "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85",
+      "quote": "يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي. محاولة تجاوز حدود الاستعمال أو قيود الوصول، أو تعطيل الخدمة، أو اختبار ثغراتها دون إذن مكتوب.",
+      "note": "HTTP 200 text/html، ~15.7KB، صفحة «الشروط والأحكام» لرفوف، آخر تحديث 2026/10/02 (1 أكتوبر 2026). watch_indexes.py يجلب فهرس رفوف الخاص بساما في كل monitor؛ watch_state.json يحوي rufof.sama count=682 و673 بصمة (checked 2026-12-22) — مخالفة GLOBAL/SHARED."
+    },
+    {
+      "url": "https://rufof.com/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\n...\nDisallow: /search\nDisallow: /documents\nDisallow: /create\nDisallow: /shelves\n...\nUser-Agent: ClaudeBot\n...\nDisallow: /",
+      "note": "HTTP 200 text/plain، 501 bytes؛ لا Crawl-delay. فهرس ساما الحي (https://rufof.com/التعاميم/الجهات/البنك المركزي السعودي) أعاد 200/94,598 bytes؛ مساره مسموح لـ * لكن شروط البند 6 تحظر السحب الآلي."
+    },
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml\nSitemap: https://law.arbiter.sa/sitemap-articles.xml",
+      "note": "HTTP 200 text/plain، 125 bytes؛ لا Crawl-delay. https://law.arbiter.sa/terms أعاد 404 (2,309 bytes) بينما /privacy (200/9,497) و/disclaimer (200/3,569) و/about (200/5,632) متاحة. لا صفحة شروط استخدام منشورة لآربيتر."
+    },
+    {
+      "url": "https://law.arbiter.sa/circular/sama-circulars-11112",
+      "quote": "https://rulebook.sama.gov.sa/ar/node/11112 ... https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_11112_VER1.pdf",
+      "note": "HTTP 200 text/html، 4,824 bytes؛ صفحة العنصر تعرض المصدر الرسمي ورابط الملف الرسمي. _data/arbiter_items.json و_data/circulars.json يحويان عنصري ساما (11112 و11111) مع source وpdf/html محليين؛ sync_originals.py ينزّل PDF من رابط rulebook المحظور ويعيد استضافته."
+    },
+    {
+      "url": "https://law.arbiter.sa/disclaimer",
+      "quote": "هذه المنصّة ليست مصدرًا رسميًّا للأنظمة واللوائح. النصّ المعتمد هو ما ينشره المصدر الرسمي ... ورابط المصدر مرفق في كل صفحة. ... دقّة النصوص تُستخرج النصوص آليًّا من صفحات المصادر وملفاتها",
+      "note": "HTTP 200 text/html، 3,569 bytes؛ إخلاء مسؤولية آربيتر يوضح دور المنصة وإسناد المصدر ولا يتضمن بندًا صريحًا يمنع الحصد؛ غياب صفحة /terms (404) يمثل غموضًا تعاقديًا."
+    },
+    {
+      "url": "https://rulebook.sama.gov.sa/robots.txt",
+      "quote": "common.py UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'; profile headers = []",
+      "note": "سلوك السكربتات: common.py يستخدم UA متصفح Chrome/122 المزيف (ولا يطابق GoogleBot) وinsecure_fallback=True افتراضيًا؛ البروفايل لا يضيف ترويسات. curl بشهادة TLS عادية وبدون -k أعاد 200 لـ robots/pages/PDF، أي أن سقوط -k غير مبرر لهذا المضيف. لا يوجد فحص robots/Crawl-delay في common/inspect_websites/monitor."
+    },
+    {
+      "url": "https://www.sama.gov.sa/en-US/MonetaryPolicy/Pages/default.aspx",
+      "quote": "Monetary Policy",
+      "note": "مرشحات ما قبل الفحص الثمانية (OtherReports/Pages/default.aspx، MonetaryPolicy/Pages/default.aspx، RepoRate.aspx، ReverseRepoRate.aspx، DemandDeposits.aspx، SavingDeposits.aspx، OpenMarketOperations/Pages/default.aspx، AverageWeeklyRepoRate.aspx) أعادت جميعها HTTP 200 text/html (21–24KB) بعناوينها الوظيفية؛ وهي صفحات محتوى تقارير/سياسة نقدية وليست شروط استخدام."
+    }
+  ]
+}
