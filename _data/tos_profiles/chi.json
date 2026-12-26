@@ -1,0 +1,253 @@
+{
+  "id": "chi",
+  "authority": "مجلس الضمان الصحي",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "جميع المسارات المستخدمة على www.chi.gov.sa (صفحة القرارات والتعاميم وواجهة SharePoint REST وملفات PDF) مسموحة في robots.txt ولا يوجد Crawl-delay، والشروط لا تمنع الحصد الآلي صراحةً لكنها تقيد النسخ/إعادة النشر العلني أو التجاري دون موافقة كتابية مسبقة وتشترط الإسناد. المخاطر الحالية إدارية لا مخالفة قائمة: User-Agent متصفح مزيف، سقوط تلقائي إلى curl -k بسبب سلسلة TLS ناقصة، عدم فحص robots برمجيًا، واعتماد واجهة SharePoint _api غير الموثقة؛ مع عدم وجود إعادة نشر حالية لمحتوى chi.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/chi.json — البروفايل الرسمي (SharePoint REST API + صفحة القرارات والتعاميم)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc53.pdf",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc5.pdf",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc40.pdf",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc17.pdf",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc9.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.chi.gov.sa/robots.txt أعاد HTTP 200 (text/plain، 177 bytes): «User-agent: *\\n\\nDisallow: /_layouts/\\nDisallow: /_vti_bin/\\nDisallow: /_catalogs/\\nDisallow: /Homehold.aspx\\nDisallow: /*.svg$\\n\\nSitemap: https://www.chi.gov.sa:443/sitemap.xml». لا توجد Allow ولا Crawl-delay. وفق RFC 9309 longest-match: مسار الواجهة /Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?... لا يبدأ بأي بادئة محظورة، وصفحة /Rules/Pages/DecisionsCirculars.aspx وملفات PDF تحت /Rules/DecisionsCirculars/ لا تطابق أي قاعدة Disallow، ونمط /*.svg$ لا ينطبق عليها؛ لذلك كلها مسموحة. مجموعتا UA (common.UA = Chrome/122 و«User-Agent: Mozilla/5.0» في البروفايل) تطابقان User-agent: * والنتيجة نفسها. chi.gov.sa/robots.txt يعيد 301 إلى www.chi.gov.sa/robots.txt ثم 200 بنفس المحتوى، والمضيف المستخدم فعليًا هو www.chi.gov.sa.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+        "https://www.chi.gov.sa/Help/Pages/PrivacyPolicy.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/openData.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/requirements.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/odataAPI.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/freedom-of-information.aspx",
+        "https://www.chi.gov.sa/aboutchi/Pages/SLA.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (HTTP 200، آخر تحديث 04/05/2026 12:34 م) لا تمنع الحصد/الزحف/الروبوتات صراحةً، لكنها تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«أي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية». و«حقوق الملكية» تقصر الاستفادة على «المستخدم الشخصي وللاستخدام غير الربحي… مع ضرورة الإشارة إلى أن بوابة مجلس الضمان الصحي هي مصدر ذلك المحتوى» وتمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة … للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من مجلس الضمان الصحي»، و«يمنع منعا باتاً أي تعديل لأي من محتويات البوابة». صفحة البيانات المفتوحة/تعليمات الاستخدام تخص البيانات المفتوحة وتشترط الإسناد وعدم التعديل و«موافقة مسؤول البيانات المفتوحة قبل النشر»، ولا تمنح ترخيصًا عامًا لملفات PDF في /Rules. لا توجد شروط API منشورة لواجهة SharePoint _api.",
+      "issues": [
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» متصفح مزيف غير وصفي (لا يذكر t3meem ولا جهة اتصال) وتتغلب على common.UA",
+        "يستخدم واجهة SharePoint REST داخلية/غير موثقة /Rules/_api/web/getfolderbyserverrelativeurl(...)/files?... لا توجد لها شروط API عامة، وتعتمد على سلوك SharePoint الخلفي",
+        "الشروط تقيد النسخ/إعادة النشر/العرض العلني أو التجاري للمحتوى دون موافقة خطية مسبقة؛ البروفايل يخزن روابط PDF وبيانات وصفية فقط حاليًا فلا توجد إعادة نشر قائمة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لطلبات www.chi.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+        "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc53.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الطلبات إلى المضيف www.chi.gov.sa تحت /Rules/... وهي مسموحة في robots.txt (HTTP 200، 177 bytes)؛ لا قاعدة Disallow مطابقة ولا Crawl-delay. common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow/Crawl-delay برمجيًا؛ السماح الحالي ناتج عن المسارات المستخدمة وليس عن فحص.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+        "https://www.chi.gov.sa/Help/Pages/PrivacyPolicy.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/requirements.aspx"
+      ],
+      "terms_findings": "الطلبات الفردية خفيفة وبلا تجاوز WAF/CAPTCHA/login/paywall، لكن UA متصفح مزيف، ولا فحص robots، و common.fetch_page يعيد المحاولة تلقائيًا عبر curl -k عند فشل التحقق من TLS. شروط الاستخدام تحظر الإضرار بالتشغيل/التحميل غير المعقول وتقيد النسخ العلني، ولا تحظر الطلب الشبكي الخفيف المباشر بحد ذاته.",
+      "issues": [
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow أو Crawl-delay",
+        "common.UA = Chrome/122 (ومتصفح البروفايل Mozilla/5.0) غير وصفي ولا يمثل أداة t3meem",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء SSL (SSL_RCS)؛ شهادة www.chi.gov.sa تفشل محليًا بـ curl exit 60 وسُجّل tls_insecure=true في inspection_state، أي تجاوز صامت للتحقق من الشهادة",
+        "لا حد معدل صريح لكل مضيف؛ يعتمد على الكاش 900 ثانية وretries=1 وحجم الطلبات الصغير"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (listing) + inspect_websites.py — الفحص الدوري الذي يقرأ البروفايل ويتتبع حتى صفحتين",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+        "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+        "https://www.chi.gov.sa/Rules/Pages/default.aspx",
+        "https://www.chi.gov.sa/Rules/Pages/laws-regulations.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "صفحة القرارات والتعاميم وواجهة REST والصفحتان المكتشفتان (default.aspx وlaws-regulations.aspx) كلها تحت /Rules/ ولا تطابق أي Disallow في robots.txt (HTTP 200، 177 bytes) ولا يوجد Crawl-delay؛ مسموحة لكل UA ضمن *.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+        "https://www.chi.gov.sa/open-data/Pages/requirements.aspx"
+      ],
+      "terms_findings": "inspect_websites يقرأ مصادر البروفايل (API ثم صفحة القرارات) ويتبع حتى صفحتين داخليتين فقط؛ لا ينزل PDF تلقائيًا لأن EXCLUDE_EXT يتضمن .pdf. الحجم منخفض (~4 طلبات لكل دورة) ولا يتعارض مع بند التحميل غير المعقول، لكنه يرث UA المزيف وTLS غير المتحقق ولا يفحص robots.",
+      "issues": [
+        "يستخدم مصادر البروفايل كما هي (واجهة _api غير الموثقة + صفحة HTML) دون فحص robots",
+        "يرث UA المزيف من common.py/البروفايل وسقوط TLS -k",
+        "الحجم منخفض ومقبول: ~4 مصادر/صفحات لكل دورة، كاش 900s، retries=1، بلا تنزيل PDF تلقائي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "live-proof",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدران المستخدمان في live_proof يقعان تحت /Rules/ وهما مسموحان في robots.txt (HTTP 200، 177 bytes) بلا Crawl-delay وفق RFC 9309.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx"
+      ],
+      "terms_findings": "طلبـان فقط لكل إثبات حي (force=True يتجاوز الكاش) بلا تنزيل PDF، فلا يلامس بند التحميل غير المعقول؛ لكنه لا يفحص robots ويرث UA/TLS من common.py والبروفايل.",
+      "issues": [
+        "force=True يجلب المصدرين في كل تحقق دون فحص robots",
+        "يرث UA المزيف وسقوط TLS -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py — تسجيل الجهة وفحص الإدراج",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "صفحة القرارات والتعاميم /Rules/Pages/DecisionsCirculars.aspx مسموحة في robots.txt (HTTP 200، 177 bytes) ولا توجد قاعدة Disallow مطابقة ولا Crawl-delay. المضيف www.chi.gov.sa فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+        "https://www.chi.gov.sa/Help/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "probe_authorities.py يجلب صفحة الإدراج فقط عبر common.fetch_page بـ UA Chrome/122 مع سقوط TLS -k (authority_probe.json يسجل tls_insecure=true)؛ لا يضيف خلاصة إلى feeds.json لأن SiteMap.aspx ليس RSS/Atom. الطلب الواحد خفيف ولا يخالف الشروط.",
+      "issues": [
+        "UA مزيف وسقوط TLS -k بلا فحص robots",
+        "authority_probe.json يسجل feeds=[SiteMap.aspx] كإشارة عامة، لكن _data/feeds.json لا يحتوي أي مدخل لـ chi (لا خلاصة RSS/Atom)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "monitor.py + coverage_audit.py — التشغيل الدوري ودفتر التغطية (auth:chi)",
+      "strategy": "orchestration",
+      "urls": [
+        "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "monitor.py يستدعي inspect_websites.py الذي يجلب مصادر البروفايل تحت /Rules/ (مسموحة في robots.txt بلا Crawl-delay). coverage_audit.py لا يجلب chi مباشرة بل يقرأ _data/coverage.json/_data/inspection_state.json وsweep_log؛ مدخل auth:chi يدوي بلا مرشحين داخل النافذة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx"
+      ],
+      "terms_findings": "لا طلبات إضافية خاصة بـ chi في coverage_audit.py؛ monitor.py يعيد استخدام نفس فحص inspect_websites الخفيف. لا تعارض مع الشروط، مع وراثة مخاطر UA/TLS/عدم فحص robots.",
+      "issues": [
+        "التشغيل الدوري يعيد طلبات inspect_websites (مصدران + حتى صفحتين) دون فحص robots",
+        "coverage_audit يعتمد على سجل يدوي/فحص مخزّن لـ auth:chi ولا يضيف طلبات"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://www.chi.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 177 bytes): User-agent: * / Disallow: /_layouts/ / Disallow: /_vti_bin/ / Disallow: /_catalogs/ / Disallow: /Homehold.aspx / Disallow: /*.svg$ / Sitemap: https://www.chi.gov.sa:443/sitemap.xml؛ لا Allow ولا Crawl-delay. chi.gov.sa/robots.txt يعيد 301 إلى www ثم 200 بنفس الملف.",
+    "وفق RFC 9309 longest-match: كل مسارات chi المستخدمة (صفحة /Rules/Pages/DecisionsCirculars.aspx، واجهة /Rules/_api/web/...، ملفات /Rules/DecisionsCirculars/*.pdf، الصفحتان المكتشفتان /Rules/Pages/default.aspx وlaws-regulations.aspx، و/sitemap.xml→/seo/sitemap.xml) لا تطابق أي بادئة Disallow ولا نمط /*.svg$، والافتراضي مسموح. لا يوجد مسار محظور مستخدم.",
+    "الشروط الرسمية متاحة: شروط الاستخدام https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx HTTP 200 (286,102 bytes، آخر تحديث 04/05/2026)، وسياسة الخصوصية HTTP 200 (352,766 bytes)، واتفاقية مستوى الخدمة HTTP 200 (211,640 bytes)، وصفحات البيانات المفتوحة (openData/requirements/odataAPI/freedom-of-information) كلها HTTP 200. لا يرد نص صريح يمنع الحصد/الزحف/الروبوتات/data mining.",
+    "الشروط تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«أي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية». كما تمنع «نقل أو نسخ أي من محتويات بوابة مجلس الضمان الصحي… أو عرض أي منها في إطار» وتمنع النسخ/إعادة النشر/العرض العلني/التوزيع للجمهور أو تجاريًا دون «الموافقة الخطية المسبقة»، وتقصر الاستفادة على الاستخدام الشخصي وغير الربحي مع «الإشارة إلى أن بوابة مجلس الضمان الصحي هي مصدر ذلك المحتوى»، و«يمنع منعا باتاً أي تعديل لأي من محتويات البوابة».",
+    "تعليمات البيانات المفتوحة (requirements.aspx) تشترط الإسناد لمجلس الضمان الصحي وعدم التعديل/التحريف والاستخدام القانوني وتخضع لترخيص قانوني، وتنص openData.aspx على «يجب الحصول على موافقة مسؤول البيانات المفتوحة قبل النشر»؛ هذه السياسة تخص البيانات المفتوحة وليست ترخيصًا عامًا لملفات PDF تحت /Rules.",
+    "صفحة واجهات API للبيانات المفتوحة https://www.chi.gov.sa/open-data/Pages/odataAPI.aspx تعيد HTTP 200 لكنها لا تنشر شروط API ولا علاقة لها بواجهة SharePoint /Rules/_api المستخدمة؛ الأخيرة واجهة خلفية داخلية لـ SharePoint غير موثقة علنًا.",
+    "سلوك الحاصد: common.py يستخدم UA متصفح Chrome/122، والبروفايل يفرض «User-Agent: Mozilla/5.0» (كلاهما غير وصفي). لا يوجد تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية. المعدل منخفض: مصدرا البروفايل + حتى صفحتين مكتشفتين لكل دورة، كاش 900s، retries=1، thread pool 12 على مستوى الجهات مع معالجة متسلسلة لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا.",
+    "TLS: التحقق العادي لشهادة www.chi.gov.sa يفشل محليًا (curl exit 60: unable to get local issuer certificate)، وcommon.fetch_page يتحول تلقائيًا إلى curl -k عبر insecure_fallback=True؛ inspection_state وauthority_probe يسجلان tls_insecure=true. هذا ليس تجاوز حجب/WAF لكنه يتجاوز التحقق من الشهادة دون تسجيل/إقرار صريح.",
+    "لا توجد إعادة نشر حالية لمحتوى chi: _data/circulars.json و_data/manual_items.json بلا أي عنصر لمجلس الضمان الصحي، ولا توجد ملفات chi في assets/pdf أو assets/html؛ البروفايل والوثائق تحفظ روابط وبيانات وصفية فقط (مع الإسناد «مجلس الضمان الصحي»). أي أرشفة/إعادة نشر لاحقة لملفات PDF أو HTML كاملة علنًا تتطلب موافقة خطية مسبقة وفق بند حقوق الملكية.",
+    "الموقع ينشر sitemap.xml (HTTP 301→/seo/sitemap.xml، 200 text/xml، 130 رابطًا يشمل /Rules/Pages/DecisionsCirculars.aspx)، وrobots.txt يشير إليه؛ لا يستخدمه أي سكربت لـ chi. لا خلاصة RSS/Atom لـ chi في _data/feeds.json.",
+    "GLOBAL/SHARED (لا يحدد حكم chi): bawadir_probe.py يزحف آليًا إلى bawadir.io بما فيه /en/regulators/cchi (المجلس مسجل بـ bawadir_id=cchi وcchi يظهر في صفحة المزوّدين الحية)، بينما البند 8(b) من شروط bawadir.io يمنع «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي. لقطة _data/bawadir_window.json لا تضم عناصر regulator=cchi، ومدخل coverage auth:chi يدوي؛ لذلك لم يُدرج مكوّن مجمّع في هذا الملف وتُسجّل المخالفة كمشكلة مشتركة فقط."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف («Mozilla/5.0» في البروفايل وChrome/122 في common.UA) بمعرّف وصفي يذكر t3meem والغرض وجهة اتصال.",
+    "إضافة قراءة robots.txt وتطبيق قواعد RFC 9309 وCrawl-delay برمجيًا في common.fetch_page (أو قبل الطلبات) قبل أي توسيع للحصد.",
+    "تقييد سقوط TLS -k: تثبيت سلسلة الشهادة الصحيحة أو إدراج chi في استثناء موثق ومُسجّل فقط بدل التفعيل الصامت العالمي، مع إبقاء التحقق TLS مفعّلًا حيث أمكن.",
+    "قبل أي أرشفة أو إعادة نشر علني لملفات PDF/HTML من chi: الحصول على موافقة خطية مسبقة من المجلس (portal@cchi.gov.sa / info@chi.gov.sa) أو الاكتفاء بالبيانات الوصفية والمقتطفات القصيرة والروابط الرسمية مع الإسناد وعدم التعديل؛ وعدم الاعتماد على واجهة _api غير الموثقة دون توثيق/توضيح من الجهة.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض (مصدرا البروفايل + حتى صفحتين لكل دورة، كاش 900s، retries=1، بلا تنزيل PDF تلقائي) وعدم توسيع الزحف.",
+    "إبقاء الإسناد الرسمي «مجلس الضمان الصحي» ورابط المصدر في أي عرض، وعدم تعديل المحتوى أو الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "مراقبة robots.txt وشروط الاستخدام دوريًا (آخر تحديث للشروط 04/05/2026) قبل أي تغيير في المسارات أو إضافة مضيف.",
+    "الاعتماد على واجهة REST لأقل عدد من الطلبات أو الاكتفاء بصفحة HTML عند إمكانية استخراج الروابط، وتوثيق الاعتماد على SharePoint _api وطلب توضيح من الجهة.",
+    "معالجة مخالفة bawadir المشتركة ضمن تدقيق المجمّعات دون تعليق حكم chi عليها."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.chi.gov.sa/robots.txt",
+      "quote": "User-agent: *\r\n\r\nDisallow: /_layouts/\r\nDisallow: /_vti_bin/\r\nDisallow: /_catalogs/\r\nDisallow: /Homehold.aspx\r\nDisallow: /*.svg$\r\n\r\nSitemap: https://www.chi.gov.sa:443/sitemap.xml",
+      "note": "HTTP 200 text/plain 177 bytes عبر curl -k -A Chrome/122. chi.gov.sa/robots.txt يعيد 301 ثم 200 من www بنفس الحجم. لا Allow ولا Crawl-delay. التحقق العادي دون -k يفشل: curl: (60) SSL certificate problem: unable to get local issuer certificate."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Rules/_api/web/getfolderbyserverrelativeurl('DecisionsCirculars')/files?$expand=ListItemAllFields&$select=ListItemAllFields/Title,ListItemAllFields/Modified,ServerRelativeUrl,Name,ListItemAllFields/DisplayTag",
+      "quote": "{\"d\":{\"results\":[{\"__metadata\":{\"id\":\"https://www.chi.gov.sa/Rules/_api/Web/GetFileByServerRelativePath(decodedurl='/Rules/DecisionsCirculars/doc53.pdf')",
+      "note": "HTTP 200 application/json;odata=verbose;charset=utf-8 حجم 61,854 bytes؛ يعيد 56 ملفًا (d.results)، أولها doc53.pdf. يعمل أيضًا بترويسة البروفايل UA: Mozilla/5.0 وAccept: application/json;odata=verbose. المسار /Rules/_api/ غير محظور في robots.txt لكنه واجهة SharePoint داخلية غير موثقة."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+      "quote": "<title>القرارات والتعاميم - مجلس الضمان الصحي</title>",
+      "note": "HTTP 200 text/html; charset=utf-8 حجم 242,744 bytes (236,932 حرفًا نصيًا). صفحة القائمة الرسمية؛ لا تعرض روابط PDF في HTML الساكن بل تستدعي REST عبر JavaScript. robots يسمح بها."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Rules/DecisionsCirculars/doc53.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf حجم 104,441 bytes؛ ملف نموذجي من 56 ملفًا تحت /Rules/DecisionsCirculars/. inspect_websites يستبعد .pdf من التنزيل التلقائي عبر EXCLUDE_EXT ولا توجد نسخ محلية لـ chi."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة مجلس الضمان الصحي.\nالقيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة مجلس الضمان الصحي.",
+      "note": "HTTP 200 text/html حجم 286,102 bytes، العنوان «شروط الاستخدام»، آخر تحديث 04/05/2026 12:34 م بتوقيت السعودية. بند «القيود على الاستخدام»؛ لا يذكر الحصد أو الزحف صراحةً."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+      "quote": "فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأي معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة مجلس الضمان الصحي هي مصدر ذلك المحتوى وتلك المعلومات.\nوعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من مجلس الضمان الصحي بالمملكة العربية السعودية.",
+      "note": "بند «حقوق الملكية». يسمح بالاستخدام الشخصي/غير الربحي مع الإسناد ويمنع النسخ/النشر العلني/التوزيع للجمهور أو تجاريًا دون موافقة خطية مسبقة؛ ويليه «ويمنع منعا باتاً أي تعديل لأي من محتويات البوابة»."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Help/Pages/TermsOfUse.aspx",
+      "quote": "باستثناء ما هو وارد أدناه، يمنع نقل أو نسخ أي من محتويات بوابة مجلس الضمان الصحي أو إنشاء أي روابط إلكترونية خاصة بها أو عرض أي منها في إطار.",
+      "note": "بند «استخدام الروابط إلى بوابة المجلس»؛ يسمح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها مع أهداف البوابة. صفحة الشروط قابلة للوصول من تذييل الصفحة الرئيسية وكل الصفحات."
+    },
+    {
+      "url": "https://www.chi.gov.sa/open-data/Pages/requirements.aspx",
+      "quote": "الإسناد لمجلس الضمان الصحي: يجب الإشارة إلى مجلس الضمان الصحي كمصدر عند استخدام بياناته المفتوحة في أي دراسات أو تحليلات أو أبحاث.\nالحفاظ على دقة البيانات: يجب استخدام البيانات كما هي دون تعديل أو تحريف قد يؤثر على صحتها أو يغيّر سياقها الأصلي.",
+      "note": "HTTP 200 text/html حجم 209,100 bytes، عنوان «تعليمات الاستخدام و المتطلبات و المبادئ». تنص أيضًا على «ترخيص البيانات المفتوحة في المملكة: تُخضع البيانات المفتوحة لترخيص قانوني يحدد معايير استخدامها». تخص البيانات المفتوحة وليست ترخيصًا عامًا لملفات القرارات/التعاميم PDF."
+    },
+    {
+      "url": "https://www.chi.gov.sa/open-data/Pages/openData.aspx",
+      "quote": "البيانات المفتوحة هي المعلومات التي يمكن للجميع الوصول إليها واستخدامها وإعادة نشرها دون قيود قانونية أو تقنية أو مالية، مع الالتزام بالرخصة القانونية المعتمدة.\nيجب الحصول على موافقة مسؤول البيانات المفتوحة قبل النشر.",
+      "note": "HTTP 200 text/html حجم 202,447 bytes. توضح تعريف البيانات المفتوحة وشرط موافقة مسؤول البيانات المفتوحة قبل النشر؛ لا تنطبق تلقائيًا على ملفات PDF في /Rules/DecisionsCirculars."
+    },
+    {
+      "url": "https://www.chi.gov.sa/open-data/Pages/odataAPI.aspx",
+      "quote": "<title>برمجية (API) للبيانات - مجلس الضمان الصحي</title>",
+      "note": "HTTP 200 text/html حجم 214,258 bytes؛ صفحة «واجهات برمجية (API)» للبيانات المفتوحة تعرض خدمة واحدة تقريبًا («عدد الوثائق الصحية النشطة») ولا تنشر شروط API ولا تذكر واجهة SharePoint /Rules/_api المستخدمة في البروفايل."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Help/Pages/PrivacyPolicy.aspx",
+      "quote": "<title>مجلس الضمان الصحي | سياسة الخصوصية</title>",
+      "note": "HTTP 200 text/html حجم 352,766 bytes، إشعار خصوصية الإصدار 1.0/2.0 يشرح جمع البيانات الشخصية وحقوق أصحابها؛ لا يتضمن منعًا صريحًا للحصد الآلي."
+    },
+    {
+      "url": "https://www.chi.gov.sa/aboutchi/Pages/SLA.aspx",
+      "quote": "<title>مجلس الضمان الصحي من نحن</title>",
+      "note": "HTTP 200 text/html حجم 211,640 bytes، «اتفاقية مستوى الخدمة» للخدمات الإلكترونية (جاهزية 99%، أوقات استجابة)؛ لا تتضمن شروط حصد/إعادة نشر. تواصل الخدمات: info@chi.gov.sa."
+    },
+    {
+      "url": "https://www.chi.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">...<loc>https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx</loc>",
+      "note": "HTTP 301 ثم HTTP 200 text/xml عبر /seo/sitemap.xml، حجم 19,200 bytes، 130 رابطًا تشمل صفحة القرارات والتعاميم. robots.txt يشير إليه؛ لا يستخدمه سكربت لـ chi."
+    },
+    {
+      "url": "https://www.chi.gov.sa/Rules/Pages/default.aspx",
+      "quote": "<title>الأنظمة واللوائح</title>",
+      "note": "HTTP 200 (174,802 bytes في inspection_state) صفحة مكتشفة يتابعها inspect_websites؛ مع /Rules/Pages/laws-regulations.aspx (225,528 bytes). كلتاهما مسموحتان في robots.txt ولا تنزّلان PDF تلقائيًا."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes. GLOBAL/SHARED: bawadir_probe.py يزحف آليًا إلى bawadir.io بما فيه cchi (المجلس مسجل bawadir_id=cchi و/en/regulators يعرض /en/regulators/cchi). لا يُستخدم كأساس لحكم chi لأن لقطة _data/bawadir_window.json لا تضم عناصر cchi وauth:chi تغطية يدوية."
+    }
+  ]
+}
