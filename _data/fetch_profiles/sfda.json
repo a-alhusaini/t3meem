@@ -4,16 +4,16 @@
   "strategy": "html-with-headers",
   "summary": "صفحة التعاميم الرسمية (/ar/circulars) هي قائمة Drupal HTML تعرض 10 تعاميم في كل صفحة مع روابط العقد (/ar/circulars/<id>) وملفات PDF المباشرة، لكن جدار الحماية (F5/WAF) يرفض الطلبات ذات User-Agent المختصر ويعيد صفحة «Request Rejected»، لذا يلزم استخدام User-Agent متصفح كامل (Chrome) مع Accept وAccept-Language. الحصد يكون بجلب الصفحات المتتالية ?page=0..39 ثم استخراج روابط العقد وملفات PDF.",
   "listing": "https://www.sfda.gov.sa/ar/circulars",
-  "headers": [
-    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
-    "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-    "Accept-Language: ar,en;q=0.9"
-  ],
+  "headers": [],
   "fetch_urls": [
     {
       "url": "https://www.sfda.gov.sa/ar/circulars",
       "kind": "listing",
-      "headers": [],
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36",
+        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language: ar,en;q=0.9"
+      ],
       "note": "الصفحة الرسمية للتعاميم (صفحة Drupal Views)؛ تعيد 10 بطاقات لكل صفحة، وكل بطاقة تحمل data-history-node-id وتاريخًا ووصفًا ورابط /ar/circulars/<id> ورابط PDF مباشر عند توفره. الصفحات التالية عبر ?page=1 إلى ?page=39."
     }
   ],
