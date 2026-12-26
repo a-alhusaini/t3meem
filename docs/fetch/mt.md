@@ -1,45 +1,45 @@
-# وزارة السياحة (mt) — جلب التعاميم عبر واجهة CMS الرسمية (JSON API)
+# وزارة السياحة (mt) — أرشيف link-only وفق شروط الاستخدام (بدون إعادة استضافة)
 
-## الطريقة الأفضل
-صفحة الأطر التنظيمية الرسمية <https://mt.gov.sa/ar/guidelines-and-regulations> تعرض في HTML المضمّن أحدث **10 مستندات فقط** ضمن عناصر `<li class="doc">` (العنوان، التاريخ، التصنيف، ورابط الملف على `cdn.mt.gov.sa`)، وتحميها Cloudflare/WAF فلا تعمل إلا بترويسات متصفح كاملة (بدونها ترجع 403 صفحة «Attention»). كما أن الـ HTML يحتوي حالة Angular `ng-state` التي تكشف أن المصدر الفعلي للبيانات هو واجهة Strapi الرسمية على `cms.tourism.sa`:
+## الوضع الامتثالي المعتمد
+شروط استخدام وزارة السياحة (آخر تعديل 2026-12-24) تحظر صراحةً «نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي
+موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة»، ولا تجيز
+النسخ/الطباعة/التحميل إلا للاستعمال الشخصي أو الداخلي. لذلك:
 
-```
-GET https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100
-```
+- **الأرشيف link-only بالكامل**: كل سجلات mt في `_data/circulars.json` و`_data/manual_items.json`
+  و`_data/arbiter_items.json` تحمل `pdf=null, html=null, img=null, link_only=true` مع رابط المصدر الرسمي
+  (mt.gov.sa) ورابط الملف الأصلي على `cdn.mt.gov.sa` — **دون أي نسخة محلية**، وقد حُذفت كل الأصول المعاد
+  استضافتها (7 PDF و3 صور و4 لقطات HTML) من `assets/`.
+- **لا يُنَزَّل أي مرفق**: `auto_ingest.py --source mt` يكتفي بالبيانات الوصفية (العنوان/التاريخ/الجهة) ورابط
+  المصدر الرسمي ولا يضيف حقول pdf/img محليًا؛ و`sync_originals.py` لا ينزّل ملفات `cdn.mt.gov.sa` ولا يخزن
+  لقطات HTML لتعاميم mt.
+- **لا ترويسات تمثيل متصفح**: أُلغيت ترويسات WAF-bypass (`sec-ch-ua`, `sec-fetch-*`, `Accept` المزيف) من
+  harvest_mt.py وملف الجلب؛ الطلبات بترويسات آمنة فقط مع `User-Agent: t3meem-archive/1.0
+  (+https://github.com/a-alhusaini/t3meem)`. أي استجابة **403 تُعامَل كعدم إذن** ويتوقف الجلب دون محاولة تجاوز.
+- **الاعتماد على robots وفق RFC 9309**: `common.fetch_page` يفحص robots.txt (longest-match) مع Crawl-delay قبل
+  كل طلب. robots.txt على mt.gov.sa يعيد 200 ويحظر `/sessions/` فقط؛ صفحة القائمة المسموحة:
+  <https://mt.gov.sa/ar/guidelines-and-regulations>.
 
-هذه هي أفضل طريقة رسمية مباشرة: تعيد **129 تعميمًا** عربيًا كاملًا في صفحتين (100 + 29) بصيغة JSON دون ترويسات خاصة، مع رابط الملف المرفق لكل تعميم.
+## واجهات مستبعدة (لا تُجلب آليًا)
+- `cms.tourism.sa/api/tourism-regulations` (واجهة Strapi **غير موثقة**): robots.txt يعيد **403** من Cloudflare
+  (unreachable) ولا يجوز اعتبار ذلك إذنًا تلقائيًا للاستخلاص؛ وقد أُلغيت من `fetch_urls`. أي استخدام مستقبلي
+  يتطلب طلب شروط API/إذن كتابي من الوزارة.
+- `cdn.mt.gov.sa` (المرفقات): robots يعيد **401** (unreachable)؛ **يُمنع تنزيل أي ملف منها** والأرشيف يكتفي
+  بروابطها.
+- الخلاصة `/ar/rss.xml`: أخبار فقط، ولا تُجلب دوريًا؛ أي طلب إضافي دوري لـ cms.tourism.sa متوقف.
 
-المعاملات المهمة:
-- `locale=ar`: النسخة العربية (النسخة الإنجليزية `locale=en` تعيد عناصر مختلفة/أقل).
-- `populate=*`: يضيف `attachment` (وفيه `url` و`mime` و`name`) و`categories` (وفيه `title` و`slug`) و`download_icon` و`background`.
-- `filters[categories][slug][$eq]=circulars`: يحصر النتائج في فئة «التعاميم» (slug=`circulars`). بدونه تعيد الواجهة 171 مستندًا تشمل «الأدلة و النماذج» (slug=`regulation-category`).
-- `sort=date:desc`: الترتيب الافتراضي ليس بالتاريخ؛ هذا المعامل يرتب من الأحدث (2026-12-14) إلى الأقدم.
-- `pagination[pageSize]=100&pagination[page]=2`: Strapi يحدّ `pageSize` بحد أقصى 100؛ الصفحة الثانية تعيد 29 عنصرًا.
-- يجب ترميز `[ ]` و`$` في الاستعلام (`%5B` `%5D` `%24`) لأن curl يفسر `[ ]` كنطاق ويُخفق، كما أن الترميز يمنع أخطاء 400.
+## معدل الطلبات والسياسات
+- طلب واحد لصفحة القائمة، كاش 900s، retries=1، بلا جلب تلقائي للمرفقات الثقيلة.
+- TLS سليم دائمًا (بلا `-k` أو insecure fallback).
+- مراجعة شروط الاستخدام وسياسة البيانات المفتوحة دوريًا قبل أي تغيير في الجلب أو النشر (آخر تعديل 2026-12-24)،
+  وتوحيد إشعار حقوق النشر/الإسناد في الموقع مع إخلاء مسؤولية بأن الأرشيف ليس المصدر الرسمي.
+- **أي أرشفة أو إعادة نشر لمحتويات الوزارة (PDF/صور/لقطات HTML) تتطلب موافقة خطية مسبقة** من وزارة السياحة؛
+  تُحفظ أي موافقة مستقبلية كمرجع في سجل الامتثال قبل إعادة نشر أي ملف.
 
-بنية كل عنصر في `data[]`: `id`, `documentId`, `title`, `slug`, `subtitle`, `description`, `date` (`YYYY-MM-DD`), `attachment.url` (ملف PDF/WEBP/PNG على `https://cdn.mt.gov.sa/mtweb/prod/uploads/...`), `categories[]` (منها `title=التعاميم`, `slug=circulars`), و`localizations`. الإجمالي في `meta.pagination` (`total=129`, `pageCount=2`, `pageSize=100`).
+## أدلة تاريخية (لم تعد مصدر جلب آلي)
+أعادت واجهة cms.tourism.sa غير الموثقة تاريخيًا 171 مستندًا (129 تعميمًا ضمن slug=circulars؛ مرفقات 89 PDF
+و10 WEBP و1 PNG على cdn.mt.gov.sa). تحتفظ السجلات الحالية بروابط المصدر الرسمي فقط دون نسخ محلية.
 
-## الأدلة والروابط المكتشفة
-- الواجهة أعادت **129 تعميمًا** (صفحة 1: 100، صفحة 2: 29)، وأنواع المرفقات: **89 PDF** و**10 WEBP** و**1 PNG**، ولا يوجد تعميم بلا مرفق. أحدثها:
-  - «مشاركة بيانات البرامج والرحلات السياحية مع الوزارة» — 2026-12-14 — <https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf>
-  - «استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني» — 2026-12-11 — <https://cdn.mt.gov.sa/mtweb/prod/uploads/1711_5fbb19e04b.pdf>
-  - «قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية وطلبات الترخيص لمرفق الضيافة السياحي من نوع (النُزُل) خلال فترة موسم الحج.» — 2026-12-09 — <https://cdn.mt.gov.sa/mtweb/prod/uploads/qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf>
-  - «تعزيز تغطية خدمات الاتصالات داخل مرافق الضيافة السياحية في العاصمة المقدسة والمدينة المنورة.» — 2026-11-23 — <https://cdn.mt.gov.sa/mtweb/prod/uploads/Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf>
-  - «إزالة الشعار السابق للهيئة العامة للسياحة والتراث الوطني، وعدم استخدام شعار الوزارة إلا بعد أخذ الموافقات اللازمة.» — 2026-11-16 — <https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png>
-- بدون الفلتر: `locale=ar&populate=*` تعيد 171 مستندًا (منها 129 تعاميم و42 دليل/نموذج) على 18 صفحة افتراضيًا (10 لكل صفحة).
-- خلاصة RSS الرسمية <https://mt.gov.sa/ar/rss.xml> تعمل (HTTP 200، `application/rss+xml`، 50 عنصرًا) لكنها **أخبار فقط** ولا تحتوي أي تعميم أو ملف PDF؛ وتحتاج ترويسات المتصفح الكاملة (بدونها 403). الخلاصة معلنة في HTML عبر `<link rel="alternate" type="application/rss+xml" href="/rss.xml">` لكن المسار `/rss.xml` نفسه يعيد 404 بينما `/ar/rss.xml` يعمل.
-- `https://mt.gov.sa/sitemap.xml` يعيد HTTP 200 لكن بنوع `text/html` (صفحة «XML Sitemap» وليست XML صالحًا)، و`cms.tourism.sa/api/sitemap?pLevel=5` يعيد قائمة تنقّل JSON فقط. `robots.txt` معلن عبر المتصفح ويحجب `/sessions/` فقط.
-- صفحة HTML الرسمية تعيد 200 (~292KB) بترويسات المتصفح وفيها 10 عناصر `<li class="doc">` فقط؛ طلب curl بلا ترويسات يعيد 403 صفحة WAF «Attention».
-- TLS سليم على النطاقين (`tls_insecure=false`) بلا حاجة إلى `-k`.
-
-## القيود
-- يجب ترميز أقواس الاستعلام في URL عند تمريره لـ curl؛ وبدون الترميز يفشل curl أو ترجع الواجهة 400.
-- Strapi يقيّد `pageSize` بحد أقصى 100، لذا يلزم طلب صفحتين (100 + 29) للحصول على كل التعاميم.
-- `date` تاريخ فقط (`YYYY-MM-DD`) بلا وقت نشر، وبعض الملفات صور (WEBP/PNG) وليست PDF.
-- الخلاصة RSS للأخبار فقط ولا تصلح لاستخراج التعاميم؛ وHTML الصفحة الرسمية يعرض أحدث 10 مستندات فقط ومحمي بـ WAF يتطلب ترويسات متصفح كاملة.
-- الواجهة تعتمد `cms.tourism.sa` (النطاق الرسمي للـ CMS المستخدم في `appConfig.cms.url` داخل الصفحة)، وليست على `mt.gov.sa` نفسه.
-
-## أمر الإثبات
+## أمر التحقق
 ```bash
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id mt --live
 ```

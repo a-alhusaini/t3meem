@@ -3,7 +3,8 @@
 
 Usage: python3 auto_ingest.py --source mt|mawani|ia [--repo PATH] [--since] [--until]
 For every in-window circular found on the official source that is not yet archived:
-  download the original (PDF/image) to assets/pdf|img/, add a record to _data/manual_items.json,
+  add a LINK-ONLY record (metadata + official source URL; pdf/html/img=null, never re-hosted —
+  required by site ToS e.g. وزارة السياحة's written-permission rule) to _data/manual_items.json,
   then run rebuild.py. Exit 0 always (prints the number added); errors are reported, not fatal.
 """
 import argparse, hashlib, json, os, subprocess, sys

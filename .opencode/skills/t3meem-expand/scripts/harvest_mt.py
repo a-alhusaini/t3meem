@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Direct harvester for وزارة السياحة (MT) — https://mt.gov.sa/ar/guidelines-and-regulations
 
-MT blocks plain curl (403); it needs full browser-like headers. The page renders an Angular list of
-`<li class="doc">` entries: <h3>title</h3><p><time datetime="YYYY-MM-DD">…</time> · category</p>
-<a href="https://cdn.mt.gov.sa/...">. Category «التعاميم» = circulars.
+COMPLIANCE: fetch with the honest t3meem-archive UA only (common.py robots RFC 9309 + polite rate).
+A 403 from the WAF means NO PERMISSION: stop — never bypass with browser-impersonation headers.
+The page renders an Angular list of `<li class="doc">` entries: <h3>title</h3>
+<p><time datetime="YYYY-MM-DD">…</time> · category</p><a href="https://cdn.mt.gov.sa/...">.
+Category «التعاميم» = circulars. Metadata + official links only (link-only archive per ministry ToS).
 
 Usage:
     python3 harvest_mt.py [--repo PATH] [--cache /tmp/t3meem-harvest] [--since] [--until] [--save]
