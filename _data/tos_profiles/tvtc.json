@@ -1,0 +1,269 @@
+{
+  "id": "tvtc",
+  "authority": "المؤسسة العامة للتدريب التقني والمهني (TVTC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي https://tvtc.gov.sa (id=tvtc، method=manual، bawadir_id=tvtc، listing=https://tvtc.gov.sa/ar) وبروفايل الجلب _data/fetch_profiles/tvtc.json وdocs/fetch/tvtc.md ومدخل _data/authorities.json والسكربتات المشتركة (common.py، inspect_websites.py، verify_site_profile.py، monitor.py، coverage_audit.py، probe_authorities.py) حيًا في 2026-12-26. المصدر الأساسي هو واجهة SharePoint REST للمجلد /ar/Departments/tvtcdepartments/hr/Documents التي تعيد HTTP 200 وJSON بـ73 عنصرًا (72 PDF + docx واحد) في طلب واحد مع ترويسة Accept، إضافة إلى صفحتي HTML رسميتين للتعاميم والإعلانات وروابط PDFs مكتشفة. لا مدخل لـ tvtc في _data/feeds.json ولا سكربت حاصد مخصص ولا عناصر TVTC مؤرشفة حاليًا. robots.txt على المضيف الوحيد tvtc.gov.sa يعيد HTTP 404 (SharePoint File Not Found)؛ وفق RFC 9309 لا قواعد Allow/Disallow ولا Crawl-delay ولا يوجد أي مسار Disallowed مستخدم. شروط الاستخدام الرسمية (TermsCondition.aspx، HTTP 200) لا تحظر الزحف/الحصد الآلي صراحةً لكنها تحظر اعتراض التشغيل الصحيح وفرض حمل غير معقول، وتشترط الامتناع عن تحميل/توفير ملفات لا تملك ترخيصًا بشأنها؛ وسياسة البيانات المفتوحة تسمح بالاستخدام وإعادة الاستخدام مع الإسناد وعدم التحريف لكنها تخص البيانات المفتوحة لا تعاميم PDF. الحكم conditional لأن المخاطر قابلة للمعالجة: User-Agent متصفح Chrome/122 مزيف في common.UA، غياب قراءة robots.txt/Crawl-delay برمجيًا، وجود insecure_fallback=True (لم يُستخدم حيًا لأن TLS متحقق ssl_verify_result=0)، واستخدام SharePoint REST _api غير المذكور في صفحة Open Data APIs، وحقوق النشر/إعادة الاستضافة الكاملة لأي PDF مستقبلي. الأرشيف لا يعيد نشر أي PDF/HTML لـ TVTC حاليًا، وindex.html يربط المصدر الرسمي مع أي عنصر مستقبلي. ظهور TVTC في لقطة بوادر (22 إصدارًا كلها Press Release/other مستبعدة) يلامس مخالفة شروط بوادر 8(b) وهو مسجّل GLOBAL/SHARED ولا يحدد حكم tvtc لأن للجهة مصدرًا رسميًا مباشرًا وليست arbiter/bawadir/rufof.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/tvtc.json + docs/fetch/tvtc.md + verify_site_profile.py — واجهة SharePoint REST الرسمية لمجلد HR Documents وروابط PDFs المكتشفة",
+      "strategy": "json-api",
+      "urls": [
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/_api/web/GetFolderByServerRelativeUrl(%27%2Far%2FDepartments%2Ftvtcdepartments%2Fhr%2FDocuments%27)/files",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%B4%D8%BA%D9%84%20%D8%A7%D9%84%D9%88%D8%B8%D8%A7%D8%A6%D9%81%20%D9%88%D8%AA%D8%B1%D9%82%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AF%D8%B1%D8%A8%D9%8A%D9%86%20%D9%84%D8%B9%D8%A7%D9%85%201441%D9%87%D9%80.PDF",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%AA%D8%B9%D9%85%D9%8A%D9%85%20%D8%AD%D9%8A%D8%AB%20%D8%A7%D9%86%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A%D8%A9%20%D8%A8%D8%B5%D8%AF%D8%AF%20%D8%A7%D9%86%D9%87%D8%A7%D8%A1%20%D8%AC%D9%85%D9%8A%D8%B9%20%D8%A7%D9%84%D8%A7%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%81%D9%88%D8%B9%D8%A9%20%D9%84%D9%84%D8%B5%D8%B1%D9%81%20%D9%88%D8%A5%D9%84%D8%BA%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A7%D8%B1%D8%AA%D8%A8%D8%A7%D8%B7%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%85%D8%B6%D9%89%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D8%A6%D9%87%D8%A7%20%D8%A7%D9%83%D8%AB%D8%B1%20%D9%85%D9%86%20%D8%B4%D9%87%D8%B1%20%D9%88%D9%84%D9%85%20%D9%8A%D8%B1%D8%AF%20%D9%84%D9%87%D8%A7%20%D8%A7%D9%86%D9%87%D8%A7%D8%A1%20%D9%85%D9%87%D9%85%D8%A9%20%D8%AD%D8%AA%D9%89%20%D8%AA%D8%A7%D8%B1%D9%8A%D8%AE%D9%87%20%D8%AA%D8%B9%D9%87%D8%AF%20%D8%A8%D9%85%D8%AA%D8%A7%D8%A8%D8%B9%D8%A9%20%D8%A7%D9%84%D9%82%D9%8A%D8%A7%D9%85%20%D8%A8%D9%85%D9%87%D9%85%D8%A9%20%D8%B9%D9%85%D9%84.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%A7%D8%AD%D8%AA%D8%B3%D8%A7%D8%A8%20%D8%A7%D9%84%D8%B4%D9%87%D8%A7%D8%AF%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1%20%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%A7%D9%84%D8%AD%D9%81%D8%A7%D8%B8%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%B1%D9%8A%D8%A9%20%D8%AA%D8%AF%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D9%85%D9%83%D8%A7%D9%81%D8%A3%D8%A9%20%D8%A7%D9%84%D8%AA%D9%85%D9%8A%D8%B2%20%D9%84%D8%A3%D8%B9%D8%B6%D8%A7%D8%A1%20%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%A7%D9%84%D9%8A%D8%A9%20%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A9%20%D9%88%D8%B6%D8%B9%20%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D9%87%D9%85%D9%84%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%A7%D9%84%D8%B7%D8%B1%D9%82%D8%A7%D8%AA.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AA%D8%A8%D8%A7%D8%AF%D9%84%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D9%81%D8%B9%20%28%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B6%D9%85%20%D9%85%D9%86%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9%20%29.pdf",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%B4%D8%B1%D9%88%D8%B7%20%D9%88%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%20%D8%AD%D8%B6%D9%88%D8%B1%20%D9%85%D9%86%D8%B3%D9%88%D8%A8%D9%8A%20%D8%A7%D9%84%D9%85%D9%88%D8%B3%D8%B3%D8%A9%20%D9%84%D9%84%D8%A8%D8%B1%D8%A7%D9%85%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%84%D9%81%D8%B1%D8%AF%D9%8A%D8%A9%20%28%D8%AF%D8%A7%D8%AE%D9%84%20%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9%20%D9%88%20%D8%AE%D8%A7%D8%B1%D8%AC%D9%87%D8%A7%29.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://tvtc.gov.sa/robots.txt (بوكيل common.UA = Chrome/122) يعيد HTTP/1.1 404 NOT FOUND، 640 بايت text/html، وهي صفحة SharePoint «File Not Found» بوسم <meta name=\"Robots\" content=\"NOINDEX\"> وتحويل إلى Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ لا توجد أي قواعد Allow/Disallow/Crawl-delay. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني تعذّر الوصول إلى robots.txt وبالتالي يجوز الزحف إلى كل المسارات دون قيود robots. www.tvtc.gov.sa لا يُحلّ في DNS (curl exit 6) وليس مستخدمًا؛ المضيف الحي المستخدم هو tvtc.gov.sa فقط. لا يوجد أي مسار Disallowed بين المسارات المستخدمة (REST /ar/Departments/tvtcdepartments/hr/_api/...، /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx، /ar/MediaCenter/Elan/Pages/default.aspx، وملفات PDF تحت /ar/Departments/tvtcdepartments/hr/Documents/). واجهة REST وكل روابط PDF المكتشفة تقع تحت مسارات مسموحة (غياب robots).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/en/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx",
+        "https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الرسمية https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx (HTTP 200، 78,475 بايت، تحديث 19/08/2026) تنص على أن المستخدم يقر بالامتناع عن: «توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المؤسسة العامة للتدريب التقني والمهني»، و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة المؤسسة العامة للتدريب التقني والمهني». النسخة الإنجليزية https://tvtc.gov.sa/en/Pages/TermsCondition.aspx (HTTP 200، 76,415 بايت) تترجم البند الأول: «Upload or download files containing software, materials, data or other information that you do not own or have license to use» وبند الاعتراض: «Use any means, program or procedure to interfere with, or try to interfere with, the correct operation of the TVTC Portal» وبند الحمل: «Take any action that imposes an unreasonable or disproportionately large load on the infrastructure of the TVTC Portal». لا يوجد بند صريح يحظر scraping/crawling/bots/automated access بالاسم. سياسة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx (HTTP 200، 96,829 بايت) تعرّف شروط استخدام البيانات المفتوحة: «إن هذه البيانات المفتوحة وما تحتويها من بيانات هي متاحة للاستخدام...»، «يجب عند استخدام هذه البيانات عدم تحريفها أو تحريف مصدرها»، و«يجب الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني) عند استخدامها... ويمكن الإشارة إلى المصدر عن طريق توضيح الرابط لبوابة المؤسسة العامة للتدريب التقني والمهني»؛ وتنطبق على مجموعات البيانات المفتوحة (CSV/XLS/JSON/XML) وليس بالضرورة على تعاميم PDF. صفحة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx (HTTP 200، 81,694 بايت) تقول إنها «مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها»، وصفحة واجهات API https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataAPIs.aspx (HTTP 200، 82,654 بايت) تذكر واجهة Open Data واحدة (إحصائيات خريجي الكليات التقنية على tvtcmws.tvtc.gov.sa) ولا توثق واجهة SharePoint REST للمجلدات ولا تضع شروط API إضافية. إخلاء المسؤولية https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx (HTTP 200) يذكر أن «مسؤولية الاستخدام، والتصفح، وتحميل المواد... على عاتق مسؤوليتك الشخصية» دون منع للزحف. سياسة الخصوصية https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx (HTTP 200، 130,774 بايت، الإصدار 2.0 في 23 يناير 2025) تتناول البيانات الشخصية وملفات تعريف الارتباط ولا تحظر الحصد الآلي. لم يُعثر على شروط API منفصلة؛ ولا يوجد منع صريح للوصول الآلي في أي من الصفحات المفحوصة.",
+      "issues": [
+        "واجهة /_api/web/GetFolderByServerRelativeUrl(...)/files هي SharePoint REST endpoint رسمي قياسي يعمل دون مصادقة (HTTP 200)، لكنه غير موثّق كواجهة API عامة للجمهور في صفحة OpenDataAPIs.aspx ولا توجد له شروط API/ترخيص منشورة؛ استخدامه للحصول على فهرسة 73 ملفًا مقبول لكن ينبغي عدم توسيعه لواجهات إدارية أخرى.",
+        "البروفايل يوثق 72 رابط PDF وملف docx واحد تحت /ar/Departments/tvtcdepartments/hr/Documents/؛ لا يوجد سكربت يحمّلها تلقائيًا حاليًا، لكن أي أرشفة مستقبلية تنزّل هذه الملفات وتعيد استضافتها في assets/ تخضع لبند حقوق/ترخيص الملفات في شروط الاستخدام وغياب ترخيص إعادة نشر صريح للتعاميم.",
+        "ترويسة Accept: application/json;odata=nometadata ضرورية فقط لاختيار JSON بدل Atom XML (بدونها 656,940 بايت Atom) وهي تفاوض محتوى قياسي وليست تجاوزًا أمنيًا أو حيلة WAF.",
+        "الملفات القديمة رُفعت دفعة واحدة 2023-05-18 وTimeLastModified تاريخ رفع SharePoint لا تاريخ إصدار التعميم؛ يلزم استخراج التاريخ من النص وليس الاعتماد على الميتاداتا."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/tvtc.json + docs/fetch/tvtc.md — صفحتا HTML الرسميتان للتعاميم والإعلانات",
+      "strategy": "html-section",
+      "urls": [
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx",
+        "https://tvtc.gov.sa/ar/MediaCenter/Elan/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://tvtc.gov.sa/robots.txt (بوكيل common.UA = Chrome/122) يعيد HTTP/1.1 404 NOT FOUND، 640 بايت text/html، وهي صفحة SharePoint «File Not Found» بوسم <meta name=\"Robots\" content=\"NOINDEX\"> وتحويل إلى Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ لا توجد أي قواعد Allow/Disallow/Crawl-delay. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني تعذّر الوصول إلى robots.txt وبالتالي يجوز الزحف إلى كل المسارات دون قيود robots. www.tvtc.gov.sa لا يُحلّ في DNS (curl exit 6) وليس مستخدمًا؛ المضيف الحي المستخدم هو tvtc.gov.sa فقط. لا يوجد أي مسار Disallowed بين المسارات المستخدمة (REST /ar/Departments/tvtcdepartments/hr/_api/...، /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx، /ar/MediaCenter/Elan/Pages/default.aspx، وملفات PDF تحت /ar/Departments/tvtcdepartments/hr/Documents/). مسارا /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx و/ar/MediaCenter/Elan/Pages/default.aspx مسموحان (robots 404 بلا قواعد).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/en/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx",
+        "https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الرسمية https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx (HTTP 200، 78,475 بايت، تحديث 19/08/2026) تنص على أن المستخدم يقر بالامتناع عن: «توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المؤسسة العامة للتدريب التقني والمهني»، و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة المؤسسة العامة للتدريب التقني والمهني». النسخة الإنجليزية https://tvtc.gov.sa/en/Pages/TermsCondition.aspx (HTTP 200، 76,415 بايت) تترجم البند الأول: «Upload or download files containing software, materials, data or other information that you do not own or have license to use» وبند الاعتراض: «Use any means, program or procedure to interfere with, or try to interfere with, the correct operation of the TVTC Portal» وبند الحمل: «Take any action that imposes an unreasonable or disproportionately large load on the infrastructure of the TVTC Portal». لا يوجد بند صريح يحظر scraping/crawling/bots/automated access بالاسم. سياسة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx (HTTP 200، 96,829 بايت) تعرّف شروط استخدام البيانات المفتوحة: «إن هذه البيانات المفتوحة وما تحتويها من بيانات هي متاحة للاستخدام...»، «يجب عند استخدام هذه البيانات عدم تحريفها أو تحريف مصدرها»، و«يجب الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني) عند استخدامها... ويمكن الإشارة إلى المصدر عن طريق توضيح الرابط لبوابة المؤسسة العامة للتدريب التقني والمهني»؛ وتنطبق على مجموعات البيانات المفتوحة (CSV/XLS/JSON/XML) وليس بالضرورة على تعاميم PDF. صفحة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx (HTTP 200، 81,694 بايت) تقول إنها «مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها»، وصفحة واجهات API https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataAPIs.aspx (HTTP 200، 82,654 بايت) تذكر واجهة Open Data واحدة (إحصائيات خريجي الكليات التقنية على tvtcmws.tvtc.gov.sa) ولا توثق واجهة SharePoint REST للمجلدات ولا تضع شروط API إضافية. إخلاء المسؤولية https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx (HTTP 200) يذكر أن «مسؤولية الاستخدام، والتصفح، وتحميل المواد... على عاتق مسؤوليتك الشخصية» دون منع للزحف. سياسة الخصوصية https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx (HTTP 200، 130,774 بايت، الإصدار 2.0 في 23 يناير 2025) تتناول البيانات الشخصية وملفات تعريف الارتباط ولا تحظر الحصد الآلي. لم يُعثر على شروط API منفصلة؛ ولا يوجد منع صريح للوصول الآلي في أي من الصفحات المفحوصة.",
+      "issues": [
+        "Regulations.aspx تعيد HTTP 200 (132,670 بايت) وتضمّن WPQ1ListData بترقيم 30 صفًا/صفحة وNextHref (PageFirstRow=31)؛ البروفايل يفضّل طلب REST واحدًا بدل 3 صفحات HTML وهذا أقل حملًا وأكثر تهذيبًا.",
+        "صفحة الإعلانات Elan.aspx تعيد HTTP 200 (81,305 بايت) وتحتوي روابط تفاصيل /ar/MediaCenter/Elan/Pages/*.aspx وملفات PDF تحت /ar/MediaCenter/Elan/Documents/؛ لا يتبعها السكربتات تلقائيًا، وأي توسيع مستقبلي يجب أن يلتزم بالحجم والتهذيب.",
+        "صفحة المركز الإعلامي /ar/MediaCenter/Circulars/Pages/default.aspx تعيد HTTP 200 لكنها فارغة («لا يوجد بيانــات») وليست ضمن fetch_urls؛ لا تعتمد عليها.",
+        "البروفايل يذكر مجلدات أخرى (tadreeb/اللوائح و التعاميم وإدارة الاستثمار) كسياق فقط وليست fetch_urls ولا يجلبها أي سكربت."
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py + probe_authorities.py + monitor.py + coverage_audit.py — تسجيل الجهة وفحص الإدراج/الصفحات الدورية",
+      "strategy": "authority-listing-inspection",
+      "urls": [
+        "https://tvtc.gov.sa/ar",
+        "https://tvtc.gov.sa/ar/Pages/default1.aspx",
+        "https://tvtc.gov.sa/ar/MediaCenter/Elan/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/ContactUS/Pages/SiteMap.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://tvtc.gov.sa/robots.txt (بوكيل common.UA = Chrome/122) يعيد HTTP/1.1 404 NOT FOUND، 640 بايت text/html، وهي صفحة SharePoint «File Not Found» بوسم <meta name=\"Robots\" content=\"NOINDEX\"> وتحويل إلى Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ لا توجد أي قواعد Allow/Disallow/Crawl-delay. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني تعذّر الوصول إلى robots.txt وبالتالي يجوز الزحف إلى كل المسارات دون قيود robots. www.tvtc.gov.sa لا يُحلّ في DNS (curl exit 6) وليس مستخدمًا؛ المضيف الحي المستخدم هو tvtc.gov.sa فقط. لا يوجد أي مسار Disallowed بين المسارات المستخدمة (REST /ar/Departments/tvtcdepartments/hr/_api/...، /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx، /ar/MediaCenter/Elan/Pages/default.aspx، وملفات PDF تحت /ar/Departments/tvtcdepartments/hr/Documents/). الصفحة الرئيسية (/ar → /ar/Pages/default1.aspx) وصفحات Elan/News/SiteMap كلها على tvtc.gov.sa ومسموحة لغياب قواعد robots (404).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/en/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx",
+        "https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الرسمية https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx (HTTP 200، 78,475 بايت، تحديث 19/08/2026) تنص على أن المستخدم يقر بالامتناع عن: «توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المؤسسة العامة للتدريب التقني والمهني»، و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة المؤسسة العامة للتدريب التقني والمهني». النسخة الإنجليزية https://tvtc.gov.sa/en/Pages/TermsCondition.aspx (HTTP 200، 76,415 بايت) تترجم البند الأول: «Upload or download files containing software, materials, data or other information that you do not own or have license to use» وبند الاعتراض: «Use any means, program or procedure to interfere with, or try to interfere with, the correct operation of the TVTC Portal» وبند الحمل: «Take any action that imposes an unreasonable or disproportionately large load on the infrastructure of the TVTC Portal». لا يوجد بند صريح يحظر scraping/crawling/bots/automated access بالاسم. سياسة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx (HTTP 200، 96,829 بايت) تعرّف شروط استخدام البيانات المفتوحة: «إن هذه البيانات المفتوحة وما تحتويها من بيانات هي متاحة للاستخدام...»، «يجب عند استخدام هذه البيانات عدم تحريفها أو تحريف مصدرها»، و«يجب الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني) عند استخدامها... ويمكن الإشارة إلى المصدر عن طريق توضيح الرابط لبوابة المؤسسة العامة للتدريب التقني والمهني»؛ وتنطبق على مجموعات البيانات المفتوحة (CSV/XLS/JSON/XML) وليس بالضرورة على تعاميم PDF. صفحة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx (HTTP 200، 81,694 بايت) تقول إنها «مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها»، وصفحة واجهات API https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataAPIs.aspx (HTTP 200، 82,654 بايت) تذكر واجهة Open Data واحدة (إحصائيات خريجي الكليات التقنية على tvtcmws.tvtc.gov.sa) ولا توثق واجهة SharePoint REST للمجلدات ولا تضع شروط API إضافية. إخلاء المسؤولية https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx (HTTP 200) يذكر أن «مسؤولية الاستخدام، والتصفح، وتحميل المواد... على عاتق مسؤوليتك الشخصية» دون منع للزحف. سياسة الخصوصية https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx (HTTP 200، 130,774 بايت، الإصدار 2.0 في 23 يناير 2025) تتناول البيانات الشخصية وملفات تعريف الارتباط ولا تحظر الحصد الآلي. لم يُعثر على شروط API منفصلة؛ ولا يوجد منع صريح للوصول الآلي في أي من الصفحات المفحوصة.",
+      "issues": [
+        "inspect_websites.py يعمل يوميًا عبر ci.sh و.github/workflows/t3meem.yml وThreadPoolExecutor(12) على كل الجهات دون حد معدل لكل مضيف ودون قراءة robots.txt؛ طلبات TVTC نفسها متسلسلة ومحدودة (3 مصادر بروفايل + حتى صفحتين مكتشفتين) وتُخزّن بكاش 900 ثانية.",
+        "probe_authorities.py يجلب https://tvtc.gov.sa/ar فقط (ThreadPoolExecutor(8)، ttl=3600) ويصنّف capability=page-no-circ؛ سجّل خطأً إيجابيًا كخلاصة feeds=[https://tvtc.gov.sa/ar/ContactUS/Pages/SiteMap.aspx] علما أنه خريطة موقع HTML وليس RSS/Atom؛ _data/feeds.json لا يحتوي أي خلاصة لـ tvtc، لكن تشغيل --update-feeds سيجلب هذا الرابط للتحقق (طلب زائد).",
+        "coverage_audit.py لا يجلب tvtc.gov.sa مباشرة بل يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/bawadir_window.json؛ سجل sweep_log.authorities.tvtc (2026-12-22) يقول فُحص عبر لقطة بوادر: 22 إصدارًا other ×22 ولا تعاميم؛ ينبغي الاعتماد على الفحص الرسمي المباشر (البروفايل) بدل بوادر.",
+        "حالة inspection_state المحفوظة لـ tvtc (2026-12-22، status=ok، 3 صفحات: /ar/Pages/default1.aspx وElan وNews، tls_insecure=false، new=[])، وauthority_probe (ok=true، 200، 34,652 بايت، capability=page-no-circ) متسقة مع الفحص الحي؛ لكن بعد وجود البروفايل ستستخدم inspect_websites.py مصادر البروفايل الثلاثة بدل الصفحة الرئيسية."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة في طلبات tvtc.gov.sa (وbawadir.io للمكوّن المشترك)",
+      "strategy": "http-client",
+      "urls": [
+        "https://tvtc.gov.sa/robots.txt",
+        "https://tvtc.gov.sa/ar",
+        "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/_api/web/GetFolderByServerRelativeUrl(%27%2Far%2FDepartments%2Ftvtcdepartments%2Fhr%2FDocuments%27)/files",
+        "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://tvtc.gov.sa/robots.txt (بوكيل common.UA = Chrome/122) يعيد HTTP/1.1 404 NOT FOUND، 640 بايت text/html، وهي صفحة SharePoint «File Not Found» بوسم <meta name=\"Robots\" content=\"NOINDEX\"> وتحويل إلى Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ لا توجد أي قواعد Allow/Disallow/Crawl-delay. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني تعذّر الوصول إلى robots.txt وبالتالي يجوز الزحف إلى كل المسارات دون قيود robots. www.tvtc.gov.sa لا يُحلّ في DNS (curl exit 6) وليس مستخدمًا؛ المضيف الحي المستخدم هو tvtc.gov.sa فقط. لا يوجد أي مسار Disallowed بين المسارات المستخدمة (REST /ar/Departments/tvtcdepartments/hr/_api/...، /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx، /ar/MediaCenter/Elan/Pages/default.aspx، وملفات PDF تحت /ar/Departments/tvtcdepartments/hr/Documents/). وcommon.py لا يقرأ robots.txt برمجيًا (بحث شامل في سكربتات t3meem-expand لا يجد robots/Crawl-delay خارج verify_tos_profile.py)، لكن عدم وجود robots على tvtc.gov.sa يعني عدم وجود Disallow/Crawl-delay حاليًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/en/Pages/TermsCondition.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx",
+        "https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx",
+        "https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الرسمية https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx (HTTP 200، 78,475 بايت، تحديث 19/08/2026) تنص على أن المستخدم يقر بالامتناع عن: «توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المؤسسة العامة للتدريب التقني والمهني»، و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة المؤسسة العامة للتدريب التقني والمهني». النسخة الإنجليزية https://tvtc.gov.sa/en/Pages/TermsCondition.aspx (HTTP 200، 76,415 بايت) تترجم البند الأول: «Upload or download files containing software, materials, data or other information that you do not own or have license to use» وبند الاعتراض: «Use any means, program or procedure to interfere with, or try to interfere with, the correct operation of the TVTC Portal» وبند الحمل: «Take any action that imposes an unreasonable or disproportionately large load on the infrastructure of the TVTC Portal». لا يوجد بند صريح يحظر scraping/crawling/bots/automated access بالاسم. سياسة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx (HTTP 200، 96,829 بايت) تعرّف شروط استخدام البيانات المفتوحة: «إن هذه البيانات المفتوحة وما تحتويها من بيانات هي متاحة للاستخدام...»، «يجب عند استخدام هذه البيانات عدم تحريفها أو تحريف مصدرها»، و«يجب الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني) عند استخدامها... ويمكن الإشارة إلى المصدر عن طريق توضيح الرابط لبوابة المؤسسة العامة للتدريب التقني والمهني»؛ وتنطبق على مجموعات البيانات المفتوحة (CSV/XLS/JSON/XML) وليس بالضرورة على تعاميم PDF. صفحة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx (HTTP 200، 81,694 بايت) تقول إنها «مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها»، وصفحة واجهات API https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataAPIs.aspx (HTTP 200، 82,654 بايت) تذكر واجهة Open Data واحدة (إحصائيات خريجي الكليات التقنية على tvtcmws.tvtc.gov.sa) ولا توثق واجهة SharePoint REST للمجلدات ولا تضع شروط API إضافية. إخلاء المسؤولية https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx (HTTP 200) يذكر أن «مسؤولية الاستخدام، والتصفح، وتحميل المواد... على عاتق مسؤوليتك الشخصية» دون منع للزحف. سياسة الخصوصية https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx (HTTP 200، 130,774 بايت، الإصدار 2.0 في 23 يناير 2025) تتناول البيانات الشخصية وملفات تعريف الارتباط ولا تحظر الحصد الآلي. لم يُعثر على شروط API منفصلة؛ ولا يوجد منع صريح للوصول الآلي في أي من الصفحات المفحوصة.",
+      "issues": [
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 متصفح مزيف غير وصفي لهوية أرشيف t3meem؛ مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests)؛ البروفايل headers=[] ولا يخصص UA وصفيًا.",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 longest-match/Crawl-delay؛ الاعتماد على أن robots مفقود (404) فقط؛ يجب إضافة فحص برمجي قبل أي تغيير مستقبلي.",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS (SSL_RCS)؛ لم يُستخدم حيًا لـ TVTC لأن الفحص الصارم أعاد ssl_verify_result=0 وremote_ip=132.220.26.128 وtls_insecure=false، لكن ينبغي تعطيله أو تقييده باستثناء موثق.",
+        "الوتيرة مهذبة: كاش 900 ثوانٍ، retries=1 (محاولتان كحد أقصى عند أخطاء عابرة مع sleep ثانية)، timeout 30-35 ثانية، لا تنزيل PDF تلقائي، ولا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية.",
+        "لا حد معدل لكل مضيف؛ inspect_websites.py (12 خيطًا) وprobe_authorities.py (8 خيوط) قد تزامن جهات مختلفة، لكن طلبات TVTC نفسها قليلة ومتسلسلة؛ verify_site_profile.py --live يجلب المصادر الثلاثة بكاش فارغ في كل تحقق."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py + docs/COVERAGE.md — ظهور tvtc في لقطة بوادر (22 إصدارًا Press Release/other مستبعدة) [GLOBAL/SHARED]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/tvtc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/tvtc-5a7902c5ee71"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://bawadir.io/robots.txt يعيد HTTP 200 (4,099 بايت text/plain). قاعدة User-agent: * تبدأ Allow: / ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=؛ لا Crawl-delay. وفق RFC 9309 longest-match فإن /en/regulators و/en/regulators/tvtc?from=...&to=...&sort=newest و/en/instruments/tvtc-* مسموحة (لا تطابق أي Disallow).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط بوادر https://bawadir.io/en/terms (HTTP 200، 23,919 بايت) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 «Intellectual property»: «The underlying official documents remain the property of their respective sources.» هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم tvtc.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب bawadir.io آليًا ويخالف البند 8(b) من شروط بوادر، ولقطة _data/bawadir_window.json المنشورة في مستودع عام تخالف البند 8(a) بشأن النسخ/إعادة النشر؛ مسجلة في _data/tos_profiles/bawadir.json (verdict noncompliant) ولا تغيّر حكم tvtc.",
+        "TVTC يظهر فعليًا في _data/bawadir_window.json بـ22 إصدارًا داخل النافذة (2026-09-21..2026-12-22) كلها Press Release/other مستبعدة في تغطية auth:tvtc (candidates=1 excluded=1 gaps=0)؛ لا تعاميم مؤرشفة من بوادر.",
+        "لا اعتماد حصري على بوادر لـ tvtc؛ البروفايل الرسمي المباشر موجود ومُختبر حيًا (REST 73 عنصرًا + صفحتان HTML) ولذلك يُبنى الحكم على الموقع الرسمي فقط."
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الملفات والإعداد: _data/authorities.json يحتوي id=tvtc بالاسم «المؤسسة العامة للتدريب التقني والمهني (TVTC)» وmethod=manual وlisting=https://tvtc.gov.sa/ar وbawadir_id=tvtc وملاحظة الإضافة من مقارنة بوادر (78 جهة). _data/fetch_profiles/tvtc.json (strategy=json-api، headers=[]) وdocs/fetch/tvtc.md موجودان. _data/feeds.json لا يحوي أي خلاصة لـ tvtc. لا يوجد سكربت TVTC مخصص؛ الجلب يتم عبر البروفايل وinspect_websites.py (يستدعيه monitor.py وci.sh اليومي) وverify_site_profile.py وprobe_authorities.py وcommon.py. لا توجد عناصر tvtc في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا مجلد assets/ في المستودع.",
+    "جرد الـendpoints الحية والمضيفات: المضيف الحي الوحيد هو tvtc.gov.sa (www.tvtc.gov.sa لا يُحلّ DNS). (1) REST JSON: GET https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/_api/web/GetFolderByServerRelativeUrl(%27%2Far%2FDepartments%2Ftvtcdepartments%2Fhr%2FDocuments%27)/files بترويسة Accept: application/json;odata=nometadata → HTTP 200، 94,171 بايت، application/json;odata=nometadata;streaming=true;charset=utf-8، value بطول 73 (72 PDF + 1 DOCX)، بلا odata.nextLink؛ بدون Accept يعيد Atom XML 656,940 بايت. (2) HTML: https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx (HTTP 200، 132,670 بايت، WPQ1ListData 30 صفًا/صفحة مع NextHref) وhttps://tvtc.gov.sa/ar/MediaCenter/Elan/Pages/default.aspx (HTTP 200، 81,305 بايت). (3) PDFs: 8 روابط عينات في discovered.circular_urls وأصلها 72 ملف PDF + docx تحت https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/؛ عينة حية https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%A7%D9%84%D8%AD%D9%81%D8%A7%D8%B8%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%B1%D9%8A%D8%A9%20%D8%AA%D8%AF%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9.pdf أعادت HTTP 200، 96,674 بايت، application/pdf، %PDF-1.7. (4) الإدراج: https://tvtc.gov.sa/ar (HTTP 200 → /ar/Pages/default1.aspx، 35,321 بايت)؛ والصفحات المكتشفة محفوظة في inspection_state: Elan وhttps://tvtc.gov.sa/ar/MediaCenter/News/Pages/default.aspx (HTTP 200). (5) لا RSS/Atom ولا sitemap ولا JSON API آخر ولا _next/data ولا Strapi ولا search proxy ولا SharePoint _api ثانٍ مستخدم. فحوص غير مستخدمة: /ar/Documents/sitemap_ar-V3.xml (HTTP 200، 133 رابطًا لا يسرد التعاميم/PDF)، /ar/MediaCenter/Circulars/Pages/default.aspx (200، فارغة «لا يوجد بيانــات»)، /ar/rss و/en/rss (200 لكن 1,403 بايت قالب 404 HTML وليست خلاصة)، /_layouts/15/RssFeed.aspx (200 صفحة SharePoint عامة)، /ar/Departments/tvtcdepartments/hr/_api/web (Atom entry)، /_api/search/query (HTTP 403)، و$select/$filter على items تعيد 403. _data/authority_probe.json سجل feeds=[https://tvtc.gov.sa/ar/ContactUS/Pages/SiteMap.aspx] وهو خطأ إيجابي (خريطة HTML وليست خلاصة) وغير موجود في feeds.json.",
+    "robots.txt الحي (2026-12-26): https://tvtc.gov.sa/robots.txt يعيد HTTP/1.1 404 NOT FOUND، 640 بايت text/html، بجسم SharePoint «File Not Found» و<meta name=\"Robots\" content=\"NOINDEX\"> وتحويل JS إلى /Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ www.tvtc.gov.sa غير قابل للحل (curl exit 6) وغير مستخدم. وفق RFC 9309 §2.3.1.3 استجابة 4xx تعني تعذّر الوصول إلى robots.txt فلا توجد قواعد Allow/Disallow ولا Crawl-delay، وبالتالي كل المسارات المستخدمة (REST وHTML وPDF و/ar) مسموحة ولا يوجد أي مسار Disallowed. رغم ذلك لا يقرأ common.py أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py robots.txt برمجيًا.",
+    "الشروط الرسمية الحية: شروط الاستخدام https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx (HTTP 200، 78,475 بايت، آخر تحديث 19/08/2026) وhttps://tvtc.gov.sa/en/Pages/TermsCondition.aspx (HTTP 200، 76,415 بايت) تنص على الامتناع عن «توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها» و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة»؛ الإنجليزية تقول «Upload or download files ... that you do not own or have license to use» و«Use any means, program or procedure to interfere with ...» و«Take any action that imposes an unreasonable or disproportionately large load...». لا يوجد بند صريح يحظر scraping/crawling/bots/automated access. سياسة البيانات المفتوحة https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx (HTTP 200، 96,829 بايت) تسمح باستخدام البيانات المفتوحة وإعادة استخدامها وتشترط الإسناد «الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني)» وعدم تحريف البيانات أو مصدرها، وصفحة default.aspx تصفها بأنها «مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود»؛ لكنها تخص مجموعات البيانات المفتوحة وليس بالضرورة تعاميم PDF. صفحة OpenDataAPIs.aspx (HTTP 200، 82,654 بايت) توثق واجهة Open Data واحدة فقط ولا تذكر SharePoint REST. إخلاء المسؤولية (HTTP 200) وسياسة الخصوصية (HTTP 200، 130,774 بايت، الإصدار 2.0 23 يناير 2025) وسياسة حرية المعلومات (HTTP 200) واتفاقية مستوى الخدمة (HTTP 200) لا تحظر الحصد الآلي؛ لا توجد صفحة شروط API منفصلة ولا ترخيص إعادة نشر صريح للتعاميم. تحقق TLS الصارم أعاد ssl_verify_result=0 وremote_ip=132.220.26.128 دون curl -k.",
+    "سلوك السكربتات الفعلي: common.UA مزيف Chrome/122 مع BROWSER_HEADERS المحاكية؛ لا قراءة robots/Crawl-delay في أي سكربت (بحث شامل لا يجد robots/Crawl-delay خارج verify_tos_profile.py)؛ common.fetch_page يستخدم كاش 900s وretries=1 وtimeout 30-35 وinsecure_fallback=True الذي يسقط إلى curl -k عند أخطاء TLS لكنه لم يُستخدم حيًا لـ TVTC (tls_insecure=false، ssl_verify_result=0). لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية؛ ترويسة Accept: application/json;odata=nometadata تفاوض محتوى قياسية؛ REST endpoint قياسي عام يعمل مجهولًا لكنه غير معلن كواجهة API عامة في صفحة Open Data APIs. الوتيرة مهذبة: 3 روابط بروفايل فقط لكل دورة، REST واحد يعيد 73 عنصرًا، بلا تنزيل PDF تلقائي، وinspect_websites يقيّد التتبع بصفحتين مكتشفتين؛ لكن لا حد معدل لكل مضيف مع ThreadPoolExecutor(12/8) على مستوى الجهات.",
+    "حقوق النشر/إعادة النشر: الأرشيف العام لا يعيد استضافة أي PDF أو HTML أو لقطة من TVTC؛ 0 عناصر tvtc في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json، ولا مجلد assets/ في المستودع. البروفايل وdocs/fetch/tvtc.md وinspection_state وauthority_probe يعرضون روابط وصفية وعينات PDF فقط. index.html يعرض لكل عنصر مؤرشف رابط «المصدر الرسمي» ورابط النسخة المحلية إن وجدت (pdf/html) مع الإسناد؛ لكن أي إضافة مستقبلية عبر التدفق اليدوي تتطلب حفظ الأصل محليًا تحت assets/ مما يعني إعادة استضافة PDF كامل. شروط الاستخدام تشترط عدم تحميل/توفير ملفات بلا ترخيص، وسياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف، ولا يوجد ترخيص صريح للتعاميم؛ لذا يلزم الحصول على إذن أو الاكتفاء بالروابط/المقتطفات إن أراد الأرشيف نشر ملفات TVTC كاملة.",
+    "مسألة GLOBAL/SHARED (بوادر): TVTC يظهر في _data/bawadir_window.json بـ22 إصدارًا (كلها Press Release/other) وbawadir.io/en/regulators/tvtc?from=2026-09-21&to=2026-12-22&sort=newest يعيد HTTP 200 و47,463 بايت مع 22 رابط /en/instruments/tvtc-*. bawadir_probe.py يجلب bawadir.io آليًا بما يخالف البند 8(b) من https://bawadir.io/en/terms («scrape, crawl, or use any robot or automated means to access the Service») والبند 8(a) بشأن نسخ/إعادة نشر اللقطة المنشورة في _data/bawadir_window.json؛ هذه مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم tvtc لأن id=tvtc ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر (البروفايل) وليس اعتمادًا حصريًا على المجمّع. لا يظهر TVTC في arbiter/rufof.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json لـ tvtc (checked 2026-12-22T01:55:19، status=ok، HTTP 200، final_url=/ar/Pages/default1.aspx، bytes=34,652، tls_insecure=false، 3 صفحات Elan/News/الرئيسية، feeds=[]، new=[])، _data/authority_probe.json (ok=true، 200، 34,652، capability=page-no-circ، feeds=[SiteMap.aspx] خطأ إيجابي)، _data/sweep_log.json (checked=2026-12-22، found=[]، «فُحص عبر لقطة بوادر (النافذة): 22 إصدارًا — other×22؛ لا تعاميم/Circular»)، _data/coverage.json auth:tvtc (candidates=1 excluded=1 gaps=0) و_data/feeds.json (لا tvtc) متسقة مع الفحص الحي 2026-12-26."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) بمعرّف وصفي مثل t3meem-archive/1.0 (+رابط المشروع/بريد تواصل) واستخدامه في طلبات tvtc.gov.sa عبر common.py أو ترويسة UA خاصة بالبروفايل، دون محاكاة متصفح.",
+    "إضافة قراءة robots.txt وكاش وتطبيق RFC 9309 (مطابقة UA + longest-match + wildcards) واحترام Crawl-delay برمجيًا في common.fetch_page قبل الطلبات، وتخطي/تسجيل أي مسار Disallowed في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "تعطيل insecure_fallback في common.fetch_page افتراضيًا أو حصره باستثناء موثق لكل جهة؛ TVTC لا يحتاجه (TLS متحقق ssl_verify_result=0) ويجب رفض أي سقوط صامت إلى curl -k.",
+    "عدم تنزيل/إعادة استضافة ملفات PDF الكاملة أو لقطات HTML الكاملة لتعاميم TVTC علنًا دون إذن كتابي أو ترخيص؛ الاكتفاء بالبيانات الوصفية والمقتطفات القصيرة والروابط الرسمية مع الإسناد الصريح «المؤسسة العامة للتدريب التقني والمهني (TVTC)» وعدم التحريف أو الإيحاء برعاية رسمية؛ وطلب إذن قبل أي أرشفة جماعية للـ72 PDF.",
+    "إضافة حد معدل/تأخير مهذب لكل مضيف في inspect_websites.py وprobe_authorities.py وverify_site_profile.py (منع الطلبات المتزامنة لنفس المضيف)، وعدم جلب رابط SiteMap.aspx كخلاصة عند --update-feeds، والاكتفاء بمصادر البروفايل الثلاثة.",
+    "GLOBAL/SHARED (بوادر): إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io (hello@bawadir.io)، وعدم نسخ/إعادة نشر محتوى بوادر أو لقطة bawadir_window.json خارج الاستخدام الداخلي؛ مسجّل في تدقيق id=bawadir ولا يغيّر حكم tvtc."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض: 3 مصادر بروفايل فقط لكل دورة، REST واحد يعيد 73 عنصرًا بلا ترقيم صفحات، بلا تنزيل PDF تلقائي، كاش 900 ثانية، retries=1، وحد أقصى صفحتين مكتشفتين.",
+    "الإبقاء على الإسناد الرسمي «المؤسسة العامة للتدريب التقني والمهني (TVTC)» ورابط المصدر الرسمي على tvtc.gov.sa في كل عنصر مستقبلي (index.html يعرض رابط «المصدر الرسمي»)، وعدم الإيحاء بأن الأرشيف جهة رسمية أو مرخّص.",
+    "إجراء فحص TLS صارم دون -k في كل تحقق حي لـ tvtc.gov.sa والاعتماد على أن الشهادة سليمة (ssl_verify_result=0) وتوثيق أي فشل TLS بدل تجاوزه.",
+    "الاكتفاء بالمسارات العلنية المذكورة في البروفايل وعدم استدعاء /_api/search/query (403) أو واجهات إدارية أو search proxies أو _next/data/Strapi؛ REST المجلد قياسي ومجهول ومحدود.",
+    "إبقاء الأرشيف خاليًا من إعادة استضافة PDF/HTML لـ TVTC؛ عند الحاجة لعنصر TVTC، حفظ مقتطف/وصف مع رابط المصدر والإسناد وطلب الإذن قبل نشر الملف الكامل، وتوضيح أن سياسة البيانات المفتوحة تخص مجموعات البيانات لا تعاميم PDF.",
+    "إعادة فحص robots.txt والشروط وسياسة البيانات المفتوحة والإعلانات دوريًا (آخر تدقيق 2026-12-26) وتحديث البروفايل/السجل اليدوي عند تغيّر المسارات أو ظهور شروط API/ترخيص، والاعتماد على المصدر الرسمي المباشر بدل لقطة بوادر."
+  ],
+  "evidence": [
+    {
+      "url": "https://tvtc.gov.sa/robots.txt",
+      "quote": "File Not Found",
+      "note": "HTTP/1.1 404 NOT FOUND، 640 بايت text/html، SharePoint «File Not Found» مع <meta name=\"Robots\" content=\"NOINDEX\"> وتحويل JS إلى /Pages/PageNotFoundError.aspx?requestUrl=https://tvtc.gov.sa/robots.txt؛ لا قواعد Allow/Disallow/Crawl-delay؛ وفق RFC 9309 4xx = تعذّر الوصول إلى robots.txt فكل المسارات مسموحة؛ www.tvtc.gov.sa لا يُحلّ DNS."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+      "quote": "باستخدامك لبوابة المؤسسة العامة للتدريب التقني والمهني، تقر بالامتناع عما يلي: توفير أو تحميل ملفات تحتوى على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك أو لا تملك ترخيصاً بشأنها.",
+      "note": "HTTP 200، 78,475 بايت، آخر تحديث 19/08/2026. وتحت نفس القائمة: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المؤسسة العامة للتدريب التقني والمهني» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة المؤسسة العامة للتدريب التقني والمهني». لا بند صريح يحظر scraping/crawling/bots."
+    },
+    {
+      "url": "https://tvtc.gov.sa/en/Pages/TermsCondition.aspx",
+      "quote": "Upload or download files containing software, materials, data or other information that you do not own or have license to use.",
+      "note": "HTTP 200، 76,415 بايت. الترجمة الإنجليزية تضيف «download» صراحةً؛ ولا يوجد بند صريح يحظر automated access/scraping. تبرز مخاطر حقوق النشر عند تنزيل/إعادة نشر PDF بلا ترخيص."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataHome.aspx",
+      "quote": "يجب الإشارة إلى مصدر البيانات (المؤسسة العامة للتدريب التقني والمهني) عند استخدامها للمحافظة على ملكية المؤسسة للبيانات وعلى مصداقيتها وصحة مصدرها، ويمكن الإشارة إلى المصدر عن طريق توضيح الرابط لبوابة المؤسسة العامة للتدريب التقني والمهني.",
+      "note": "HTTP 200، 96,829 بايت. «شروط الاستخدام» في سياسة البيانات المفتوحة تنص أيضًا: «يجب عند استخدام هذه البيانات عدم تحريفها أو تحريف مصدرها» و«إن هذه البيانات المفتوحة وما تحتويها من بيانات هي متاحة للاستخدام». تخص مجموعات البيانات المفتوحة (CSV/XLS/JSON/XML) وليس بالضرورة تعاميم PDF."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/OpenData/Pages/default.aspx",
+      "quote": "البيانات المفتوحة هي مجموعة محددة من المعلومات العامة - مقروءة آلياً- تكون متاحة للعموم مجاناً ودون قيود ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها",
+      "note": "HTTP 200، 81,694 بايت؛ الصفحة تشير إلى اعتماد نشر مجموعات البيانات المفتوحة في البوابة الوطنية للبيانات المفتوحة."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/OpenData/Pages/OpenDataAPIs.aspx",
+      "quote": "توفر المؤسسة العامة للتدريب التقني والمهني واجهات برمجة التطبيقات للبيانات المفتوحة (Open Data APIs) لتسهيل الوصول إلى البيانات بشكل منظم وآمن وإعادة استخدامها",
+      "note": "HTTP 200، 82,654 بايت؛ تذكر واجهة واحدة (إحصائيات خريجي الكليات التقنية → https://tvtcmws.tvtc.gov.sa/api/Employee/GET_GRAD_STATS_OPENDATA) ولا توثق SharePoint REST /_api للمجلدات ولا تضع شروط API منفصلة."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Pages/Disclaimer.aspx",
+      "quote": "تقع مسؤولية الاستخدام، والتصفح، وتحميل المواد، وتقديم المعلومات، وكافة السلوكيات التي تصدر منك تجاه هذا الموقع على عاتق مسؤوليتك الشخصية.",
+      "note": "HTTP 200، 81,545 بايت، آخر تحديث 21/09/2026؛ إخلاء مسؤولية «كما هي» دون ضمانات ولا يمنع الحصد الآلي."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Pages/PrivacyPolicy.aspx",
+      "note": "HTTP 200، 130,774 بايت، «سياسة خصوصية البيانات الشخصية... الإصدار 2.0 (23 رجب 1446هـ الموافق 23 يناير 2025م)»؛ تتناول البيانات الشخصية وملفات تعريف الارتباط (Cookies) ولا تتضمن منعًا للزحف/الحصد الآلي. النسخة الإنجليزية /en/Pages/PrivacyPolicy.aspx تعيد HTTP 200."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/_api/web/GetFolderByServerRelativeUrl(%27%2Far%2FDepartments%2Ftvtcdepartments%2Fhr%2FDocuments%27)/files",
+      "note": "مع Accept: application/json;odata=nometadata → HTTP 200، 94,171 بايت، application/json;odata=nometadata;streaming=true;charset=utf-8، value بطول 73 (72 PDF + 1 DOCX)، بلا odata.nextLink. بدون Accept → HTTP 200، 656,940 بايت Atom XML. يعمل مجهولًا دون مصادقة."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx",
+      "note": "HTTP 200، 132,670 بايت، title «التعاميم»، تضمّن WPQ1ListData مع FirstRow=1 وLastRow=30 وNextHref فيه PageFirstRow=31؛ الصفحة تعرض المكتبة عبر JavaScript من البيانات المضمّنة."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/MediaCenter/Elan/Pages/default.aspx",
+      "note": "HTTP 200، 81,305 بايت، title «الإعلانات»؛ مصدر ثانوي للإعلانات وروابط تفاصيل /ar/MediaCenter/Elan/Pages/*.aspx وملفات PDF تحت /ar/MediaCenter/Elan/Documents/."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Departments/tvtcdepartments/hr/Documents/%D8%A7%D9%84%D8%AD%D9%81%D8%A7%D8%B8%20%D8%B9%D9%84%D9%89%20%D8%B3%D8%B1%D9%8A%D8%A9%20%D8%AA%D8%AF%D8%A7%D9%88%D9%84%20%D8%A7%D9%84%D9%88%D8%AB%D8%A7%D8%A6%D9%82%20%D8%A7%D9%84%D8%B1%D8%B3%D9%85%D9%8A%D8%A9.pdf",
+      "note": "عينة تنزيل PDF: HTTP 200، 96,674 بايت، application/pdf، البايتات الأولى %PDF-1.7؛ يطابق Length في REST. لا يوجد سكربت ينزّل الـ72 PDF تلقائيًا."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar",
+      "note": "HTTP 200 مع تحويل إلى https://tvtc.gov.sa/ar/Pages/default1.aspx، 35,321 بايت، title «المؤسسة العامة للتدريب التقني والمهني»؛ صفحة authorities.json وفي inspection_state (3 صفحات فُحصت)."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Pages/TermsCondition.aspx",
+      "note": "تحقق TLS الصارم دون curl -k: HTTP 200، ssl_verify_result=0، remote_ip=132.220.26.128؛ common.insecure_fallback لم يُستخدم لـ TVTC (tls_insecure=false في inspection_state)."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/MediaCenter/Circulars/Pages/default.aspx",
+      "note": "HTTP 200، 68,544 بايت، title «التعاميم» وتحتوي «لا يوجد بيانــات»؛ الصفحة الرسمية موجودة لكنها فارغة وليست ضمن fetch_urls."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/Documents/sitemap_ar-V3.xml",
+      "note": "HTTP 200، 22,953 بايت text/xml، 133 رابط loc؛ لا يسرد صفحة التعاميم /ar/Departments/tvtcdepartments/hr/Pages/Regulations.aspx ولا ملفات PDF، وغير مستخدم."
+    },
+    {
+      "url": "https://tvtc.gov.sa/ar/ContactUS/Pages/SiteMap.aspx",
+      "note": "HTTP 200، 110,719 بايت HTML وهذا خطأ إيجابي في authority_probe.json feeds؛ ليس RSS/Atom ولم يُضف إلى _data/feeds.json؛ probe_authorities.py يجلب الإدراج فقط افتراضيًا."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin",
+      "note": "HTTP 200، 4,099 بايت text/plain؛ Disallow إضافية لمسارات signin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=؛ لا Crawl-delay؛ /en/regulators و/en/regulators/tvtc?... و/en/instruments/tvtc-* مسموحة."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200، 23,919 بايت. مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir (noncompliant) ولا تُستخدم لحكم tvtc لأن id=tvtc ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر. البند 9 يقرر أن الوثائق الرسمية تبقى ملكًا لمصادرها."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/tvtc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "note": "HTTP 200، 47,463 بايت، 22 رابط /en/instruments/tvtc-*؛ يقابل 22 عنصرًا في _data/bawadir_window.json كلها Press Release/other مستبعدة في تغطية auth:tvtc (candidates=1 excluded=1 gaps=0)."
+    }
+  ]
+}
