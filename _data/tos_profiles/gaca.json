@@ -1,0 +1,322 @@
+{
+  "id": "gaca",
+  "authority": "الهيئة العامة للطيران المدني",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "جميع المسارات المستخدمة على gaca.gov.sa (صفحة التعاميم الرسمية، الإعلانات الهامة، صفحات التفاصيل، وملفات PDF تحت /-/media/Files/PDF/) مسموحة في robots.txt وفق RFC 9309 ولا يوجد Crawl-delay. لا توجد صفحة شروط استخدام مستقلة (/terms و/terms-of-use و/disclaimer و/copyright و/ar/terms تعيد soft 404 بعنوان 404 مع HTTP 200)، لكن سياسة الاستخدام الآمن وسياسة الخصوصية وسياسة استخدام البيانات المفتوحة متاحة وتفرض عدم تعطيل/الإضرار بأداء الموقع، وعدم انتحال الهوية، وعدم تعديل المحتوى دون إذن خطي مسبق، مع إعلان التذييل «جميع الحقوق محفوظة للهيئة العامة للطيران المدني ©». لا يوجد منع صريح للحصد الآلي، ولا يوجد حاليًا أي محتوى gaca مُعاد نشره في الأرشيف (لا عناصر في circulars.json/manual_items.json ولا ملفات في assets). المخاطر الحالية إدارية وقابلة للمعالجة: User-Agent متصفح Chrome/122 مزيف، سقوط تلقائي صامت إلى curl -k بسبب سلسلة TLS ناقصة (tls_insecure=true)، غياب فحص robots/Crawl-delay برمجيًا، وغياب رخصة إعادة نشر صريحة. كما يُسجَّل خرق GLOBAL/SHARED لشروط bawadir.io البند 8(a)(b)(c) في مكوّن bawadir لأن gaca يظهر في لقطته (25 عنصر Press Release)، لكنه لا يحدد حكم gaca لأن للجهة بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gaca.json — صفحة قسم التعاميم الرسمية + صفحة الإعلانات الهامة",
+      "strategy": "html-section",
+      "urls": [
+        "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+        "https://gaca.gov.sa/ar/announcements",
+        "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Air-Transport-Facilitation-Circulars/283.pdf?as=0&hash=535762BD31F53BE88BAC597FF58224B0",
+        "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/hajj-nd-umrah/hajj-air-transport-instructions-2027.pdf?as=0&hash=E51DD79CD3C330FBB3491A661482EFAF",
+        "https://gaca.gov.sa/rules-and-regulations-category/circulars/air-transport-facilitations-circulars/283"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://gaca.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 3,118 بايت بعد فك gzip، آخر تحديث معلن في التعليق 2026-11-12) ويتضمن User-agent: * مع Allow: / ثم Disallow: /*?sort= و/*?filter= و/*?page= و/*?utm_ و/*search? و/*Search? و/*?print= و/*?export= و/thank-you و/confirmation، وAllow لامتدادات منها /*.pdf$. وفق RFC 9309 (longest-match، و* و$ فقط محارف خاصة و? محرف حرفي): مسار /rules-and-regulations-category?searchKey=&Category=Circulars لا يطابق /*search? (لأن النص هو searchKey= وليس search?) ولا أي Disallow آخر، و/ar/announcements وصفحة التفاصيل /rules-and-regulations-category/circulars/... لا تطابقان أي Disallow، وملفات PDF تحت /-/media/Files/PDF/... لا تطابق أي Disallow (وإن كان Allow: /*.pdf$ لا يشمل query فإن Allow: / يسمح بها). المجموعتان common.UA (Chrome/122) وعدم وجود UA مخصص في البروفايل تقعان تحت User-agent: * لأن أسماء المجموعات الأخرى (Googlebot وChrome-Lighthouse وSemrushBot وAhrefsBot/MJ12bot/DotBot/PetalBot/spbot/JobboerseBot/SerendeputyBot) لا تطابق وكيلنا. لا Crawl-delay في robots.txt. المضيف المستخدم هو gaca.gov.sa فقط؛ www.gaca.gov.sa/robots.txt يعيد صفحة الرئيسية 200 بعد تحويل ولا يُستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy",
+        "https://gaca.gov.sa/en/secure-usage-policy",
+        "https://gaca.gov.sa/privacy-policy",
+        "https://gaca.gov.sa/open-data-policy",
+        "https://gaca.gov.sa/open-data",
+        "https://gaca.gov.sa/service-level-agreement"
+      ],
+      "terms_findings": "لا توجد صفحة شروط استخدام مستقلة: /terms و/terms-of-use و/ar/terms و/ar/terms-of-use و/conditions-of-use و/disclaimer و/ar/disclaimer و/copyright و/en/terms-of-use كلها أعادت HTTP 200 بعنوان «الهيئة العامة للطيران المدني | 404» ونص «خطأ 404 هذه الصفحة غير موجودة» (soft 404). الصفحة الحاكمة هي سياسة الاستخدام الآمن /secure-usage-policy (HTTP 200، عربية وإنجليزية) وتقول إن الدخول/الاستخدام «إقرارًا وموافقةً صريحة وغير مشروطة على الالتزام بكافة شروط الاستخدام المعتمدة»، وفي بند 4.2 «يُحظر على المستخدمين القيام بأي من الممارسات التالية: ... تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يؤثر على أداء الموقع بأي شكل. ... المساهمة في أو استخدام الموقع للوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح ... انتهاك أي إجراءات أمان أو مصادقة مستخدمة ضمن الموقع. انتحال هوية أي شخص أو جهة». وفي 4.6 «حقوق الملكية: تُحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة»، والنسخة الإنجليزية تضيف «All trademarks, content, and intellectual property rights remain the property of the General Authority of Civil Aviation (GACA).» لا يرد في السياسات أي بند صريح يمنع الحصد/الزحف/الروبوتات/data mining أو يقيّد إعادة النشر صراحةً، لكن التذييل يعلن «جميع الحقوق محفوظة للهيئة العامة للطيران المدني ©» وmeta copyright «© 2025 General Authority of Civil Aviation». سياسة الخصوصية /privacy-policy (HTTP 200، آخر تحديث 14/7/1446هـ) تعنى بالبيانات الشخصية ولا تمنع الوصول الآلي. سياسة استخدام البيانات المفتوحة /open-data-policy (HTTP 200) تخص البيانات المفتوحة (XLS/CSV/JSON/XML) وتشترط «عدم تحريف هذه البيانات أو مصدرها»، وعدم الاستخدام لأغراض سياسية أو غير مشروعة، و«الإشارة إلى أن مصدرها الهيئة العامة للطيران المدني، مع وضع رابط الموقع الإلكتروني للمؤسسة»؛ وليست ترخيصًا عامًا لملفات PDF في /-/media/Files/PDF/. اتفاقية مستوى الخدمة /service-level-agreement (HTTP 200) ليست شروط استخدام وتقول فقط «الالتزام بسياسات الخصوصية يُعد شرطًا أساسيًا لاستخدام الموقع». لا يوجد أي endpoint API أو terms API مستخدم.",
+      "issues": [
+        "لا توجد صفحة شروط استخدام مستقلة؛ المرشحات /terms و/terms-of-use و/conditions-of-use و/disclaimer و/copyright و/en/terms-of-use تعيد soft 404 بعنوان 404 مع HTTP 200",
+        "السياسات الفعلية لا تمنع الحصد الآلي صراحةً لكنها تحظر تعطيل الخدمة/التأثير على الأداء وانتحال الهوية وتعديل المحتوى دون إذن خطي مسبق، مع «جميع الحقوق محفوظة»، فإعادة نشر PDF/HTML كاملة علنًا محفوفة بحقوق النشر",
+        "البروفايل يحفظ روابط وبيانات وصفية فقط (بلا ترويسات مخصصة) ويعتمد على صفحة HTML واحدة كبيرة (~860KB) وملفات PDF، ولا يفحص robots أو Crawl-delay برمجيًا",
+        "سياسة البيانات المفتوحة تفرض الإسناد وعدم التحريف لكنها لا تنطبق تلقائيًا على تعاميم PDF"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لطلبات gaca.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+        "https://gaca.gov.sa/ar/announcements",
+        "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Air-Transport-Facilitation-Circulars/283.pdf?as=0&hash=535762BD31F53BE88BAC597FF58224B0",
+        "https://gaca.gov.sa/rules-and-regulations-category/circulars/air-transport-facilitations-circulars/283"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الطلبات المباشرة إلى gaca.gov.sa تمر عبر common.fetch_page (curl -L --compressed مع -A common.UA) ومساراتها المذكورة مسموحة في robots.txt (HTTP 200) تحت User-agent: * بلا أي Disallow مطابق ولا Crawl-delay؛ لا يقرأ common.py ملف robots.txt برمجيًا، والسماح الحالي ناتج عن شكل المسارات المستخدمة فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy",
+        "https://gaca.gov.sa/privacy-policy",
+        "https://gaca.gov.sa/open-data-policy"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة وبلا تسجيل دخول أو CAPTCHA أو paywall أو WAF bypass وبلا ترويسات خفية (فقط Accept-Language وUpgrade-Insecure-Requests)، فلا تخالف بند الأداء/الوصول غير المصرح؛ لكن common.UA ينتحل متصفح Chrome/122 وهو ما يتعارض من حيث الشكل مع بند «انتحال هوية أي شخص أو جهة»، وcommon.fetch_page يعيد المحاولة تلقائيًا عبر curl -k عند فشل سلسلة TLS دون إذن أو تسجيل صريح؛ الشروط لا تمنع الطلب الشبكي الخفيف المباشر بحد ذاته ولا تمنح رخصة إعادة نشر.",
+      "issues": [
+        "common.UA = متصفح Chrome/122 مزيف غير وصفي بلا هوية t3meem أو جهة اتصال، والبروفايل يترك headers=[] فيستخدمه كما هو",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow أو Crawl-delay برمجيًا",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء SSL؛ التحقق الصارم لـ gaca.gov.sa يفشل بـ curl exit 60 (unable to get local issuer certificate) وinspection_state وauthority_probe يسجلان tls_insecure=true، أي تجاوز صامت للتحقق من الشهادة",
+        "لا حد معدل صريح لكل مضيف؛ يعتمد على الكاش 900 ثانية وretries=1 وصغر عدد الطلبات"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري للجهة وخط الأساس (profile sources + discovery)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+        "https://gaca.gov.sa/ar/announcements",
+        "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars&SubCategory=Economics+Circulars",
+        "https://gaca.gov.sa/ar/rules-and-regulations-category?searchKey=&Category=Circulars&SubCategory=guide-hajj-umrah-flight-instructions-timelines",
+        "https://gaca.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدران المعلنان في البروفايل والرابطتان المكتشفتان في inspection_state (SubCategory=Economics+Circulars و/ar/...SubCategory=guide-hajj-umrah-flight-instructions-timelines) والرابط الرئيسي https://gaca.gov.sa/ كلها مسموحة في robots.txt (HTTP 200) وفق RFC 9309: لا Disallow يطابق مساراتها ولا معاملات searchKey/Category/SubCategory (نمط /*search? لا يطابق searchKey=) ولا Crawl-delay. inspect_websites يتبع حتى صفحتين داخليتين ذات صلة فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy",
+        "https://gaca.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "inspect_websites يجلب صفحات HTML فقط (EXCLUDE_EXT يتضمن .pdf فلا ينزل PDF تلقائيًا) والحجم منخفض: مصدرا البروفايل + حتى صفحتين مكتشفتين لكل دورة. monitor.py يستدعي iw.run(threads=12, follow=2) مع كاش 900 ثانية وretries=1؛ لا يخالف بند الأداء عمليًا لكنه لا يفحص robots/Crawl-delay ويرث UA المزيف وTLS -k.",
+      "issues": [
+        "inspect_websites.py يتبع رابطتين مكتشفتين دون فحص robots.txt/Crawl-delay",
+        "monitor.py يستدعي iw.run(threads=12, follow=2) — 12 خيطًا على مستوى جميع الجهات مع معالجة متلقّاة بالتوازي، وطلبات gaca نفسها قليلة (~4/دورة) لكن بلا مهلة بين الطلبات",
+        "يرث common.UA المزيف وسقوط TLS -k (inspection_state.gaca.tls_insecure=true)",
+        "EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا، فلا توجد إعادة استضافة آلية لمحتوى gaca"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي لبروفايل gaca",
+      "strategy": "live-proof",
+      "urls": [
+        "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+        "https://gaca.gov.sa/ar/announcements"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدران المستخدمان في live_proof هما fetch_urls في البروفايل وكلاهما مسموح في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay؛ لا يفحص verify_site_profile.py robots.txt برمجيًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy"
+      ],
+      "terms_findings": "طلبـان فقط لكل إثبات حي (force=True يتجاوز الكاش) بلا تنزيل PDF، فلا يلامس بند عدم التأثير على الأداء؛ لكنه لا يفحص robots ويرث UA المزيف وTLS -k من common.py والبروفايل.",
+      "issues": [
+        "force=True في live_proof يجلب المصدرين في كل تحقق دون فحص robots",
+        "يرث UA المزيف وسقوط TLS -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py — تسجيل الجهة وفحص الإدراج",
+      "strategy": "html-listing",
+      "urls": [
+        "https://gaca.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الرابط الرئيسي https://gaca.gov.sa/ في authorities.json يعيد HTTP 200 (بعد التحويل إلى /ar/) وهو مسموح في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay؛ المضيف gaca.gov.sa فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy",
+        "https://gaca.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "probe_authorities.py يجلب صفحة الإدراج فقط (طلب واحد، ttl=3600) عبر common.fetch_page بـ UA Chrome/122 مع سقوط TLS -k (authority_probe.json يسجل tls_insecure=true)؛ لا يضيف خلاصة إلى feeds.json لأن feeds=[]؛ الطلب الواحد خفيف ولا يخالف الشروط.",
+      "issues": [
+        "UA مزيف وسقوط TLS -k بلا فحص robots",
+        "authority_probe.json يسجل feeds=[] ولا يوجد مدخل gaca في _data/feeds.json أو _data/feeds_window.json"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/sweep_log.json — دفتر التغطية اليدوي (auth:gaca، بلا اتصال مباشر للموقع)",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://gaca.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "coverage_audit.py لا يجلب gaca.gov.sa مباشرةً؛ يكتفي بقراءة _data/sweep_log.json و_data/inspection_state.json. مدخل auth:gaca يدوي والرابط المسجل https://gaca.gov.sa/ مسموح في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaca.gov.sa/secure-usage-policy",
+        "https://gaca.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "لا ينفذ أي طلبات شبكة لـ gaca ولا يخالف أي بند؛ _data/feeds.json لا يحتوي أي خلاصة RSS/Atom لـ gaca. السجل اليدوي (checked 2026-12-21) يقول «لا تعاميم داخل النافذة؛ اللائحة الاقتصادية لخدمات المناولة (قرار مجلس إدارة، 11 ديسمبر) لائحة مستبعدة»، وinspection_state.gaca يثبت فحصًا آليًا ناجحًا بتاريخ 2026-12-22 (HTTP 200، tls_insecure=true، 3 صفحات).",
+      "issues": [
+        "التغطية تعتمد على سجل يدوي/فحص مخزّن ولا تتحقق برمجيًا من robots قبل الفحص"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json — مجمّع مشترك (GLOBAL/SHARED؛ gaca يظهر فعليًا في اللقطة)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gaca?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/gaca-f8c9b3f664d9",
+        "https://bawadir.io/en/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 (text/plain، 283 بايت): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/*?*partial= و/*?*count= (ومجموعات OAI-SearchBot وPerplexityBot وGPTBot وClaudeBot). مسارات /en/regulators و/en/regulators/gaca?from=...&to=...&sort=newest و/en/terms لا تطابق أي Disallow، ولا يوجد Crawl-delay. الحجب هنا تعاقدي في شروط bawadir.io لا في robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "https://bawadir.io/en/terms (HTTP 200، text/html) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقرر ملكية Bawadir للخدمة وبياناتها مع بقاء المستندات الرسمية ملكًا لمصادرها. هذا خرق صريح لأن bawadir_probe.py يزحف آليًا إلى /en/regulators/<id> بـ 8 خيوط ويجلب عدة صفحات لكل جهة. اللقطة تحتوي 25 عنصرًا regulator=gaca (Press Release من gaca.gov.sa/News وليست تعاميم). تُسجَّل كمخالفة GLOBAL/SHARED ولا تحدد حكم gaca لأن للجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف شروط bawadir.io البند 8(b) الذي يحظر scrape/crawl/robot/automated means والبند 8(a) الذي يحظر copy/republish/redistribute خارج الاستخدام الداخلي والبند 8(c) الذي يحظر استخدام المحتوى لتدريب نماذج AI",
+        "اللقطة _data/bawadir_window.json تضم 25 عنصرًا regulator=gaca (كلها Press Release وليست تعاميم) وتُستخدم للمقارنة فقط",
+        "هذه المخالفة مشتركة ولا تحدد حكم gaca (id ليس bawadir/arbiter/rufof وللجهة حاصد رسمي مباشر)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://gaca.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 3,118 بايت بعد فك gzip): User-agent: * مع Allow: / وDisallow: /*?sort= و/*?filter= و/*?page= و/*?utm_ و/*search? و/*Search? و/*?print= و/*?export= و/thank-you و/confirmation، وAllow لامتدادات css/js/svg/woff/woff2/png/jpg/webp/pdf، ثم مجموعات مسموحة صراحةً (Googlebot وGoogle-Extended وGemini-Deep-Research وChrome-Lighthouse وSemrushBot وRyteBot وغيرها) ومجموعات محظورة صراحةً (AhrefsBot وMJ12bot وDotBot وPetalBot وspbot وJobboerseBot وSerendeputyBot). لا Crawl-delay.",
+    "وفق RFC 9309 longest-match: جميع المسارات المستخدمة لـ gaca (صفحة Category=Circulars، /ar/announcements، صفحات التفاصيل /rules-and-regulations-category/circulars/...، ملفات /-/media/Files/PDF/...pdf?as=0&hash=...، الرابطتان المكتشفتان SubCategory=Economics+Circulars و/ar/...guide-hajj-umrah-flight-instructions-timelines، الرئيسية /، و/sitemap.xml) مسموحة ولا يطابق أي منها أي Disallow. نمط /*search? لا يطابق ?searchKey= لأن ? محرف حرفي في RFC 9309 وليس wildcard. لا يوجد أي مسار محظور مستخدم.",
+    "المجموعة المنطبقة على common.UA (Chrome/122) وعلى البروفايل (بلا UA مخصص) هي User-agent: *؛ الوكيل الحالي متصفح مزيف وليس بوتًا معرّفًا مثل t3meem، ولا يوجد Crawl-delay. تحقق curl الصارم من الشهادة يفشل (curl exit 60: unable to get local issuer certificate)، وcommon.fetch_page يسقط تلقائيًا إلى curl -k ويسجل tls_insecure=true في inspection_state وauthority_probe.",
+    "لا توجد صفحة شروط استخدام مستقلة على gaca.gov.sa؛ /terms و/terms-of-use و/ar/terms و/ar/terms-of-use و/conditions-of-use و/disclaimer و/ar/disclaimer و/copyright و/en/terms-of-use أعادت HTTP 200 بعنوان «الهيئة العامة للطيران المدني | 404» ونص «خطأ 404 هذه الصفحة غير موجودة» (soft 404). تذييل الرئيسية يربط فقط /privacy-policy و/secure-usage-policy و/site-map-page مع «جميع الحقوق محفوظة للهيئة العامة للطيران المدني ©».",
+    "السياسة الحاكمة للاستخدام /secure-usage-policy (HTTP 200، 95,250 بايت، عربية وإنجليزية) لا تمنع الحصد/الزحف/الروبوتات/data mining صراحةً، لكنها تقرر أن الاستخدام موافقة على «شروط الاستخدام المعتمدة»، وتمنع في 4.2 «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يؤثر على أداء الموقع بأي شكل» و«الوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح» و«انتهاك أي إجراءات أمان أو مصادقة» و«انتحال هوية أي شخص أو جهة»، وتمنع في 4.6 «أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة»؛ النسخة الإنجليزية تنص أن جميع العلامات والمحتوى وحقوق الملكية الفكرية تبقى ملكًا للهيئة العامة للطيران المدني (GACA).",
+    "سياسة الخصوصية /privacy-policy (HTTP 200، 108,548 بايت، آخر تحديث 14/7/1446هـ) و/ar/privacy-policy و/en/privacy-policy تعنى بالبيانات الشخصية وحقوق صاحب البيانات ولا تمنع الحصد الآلي أو إعادة النشر. اتفاقية مستوى الخدمة /service-level-agreement (HTTP 200) و/ar/service-level-agreement ليست شروط استخدام ولا ترد فيها بنود حصد/نشر.",
+    "سياسة استخدام البيانات المفتوحة /open-data-policy (HTTP 200، 89,952 بايت؛ و/ar/open-data-policy و/en/open-data-policy) تتيح البيانات المفتوحة مجانًا وتشترط عدم تحريف البيانات أو مصدرها، وعدم استخدامها لأغراض سياسية أو غير مشروعة أو عنصرية أو مخالفة للأنظمة، و«الإشارة إلى أن مصدرها الهيئة العامة للطيران المدني، مع وضع رابط الموقع الإلكتروني للمؤسسة». هذه السياسة تخص البيانات المفتوحة (XLS/CSV/JSON/XML) وليست رخصة عامة لملفات PDF في /-/media/Files/PDF/LawsAndRegulation/.",
+    "المرشحات المسبقة حُققت حيًا: /rules-and-regulations-category?Category=Customer+Rights+Regulations صفحة لوائح تجربة وحقوق المستفيد، و...Category=Circulars&SubCategory=Customer+Rights+Circulars صفحة تعاميم (302KB HTML وفيها 4 عناصر)، و/passenger-rights و/ar/passenger-rights و/service-level-agreement و/open-data و/ar/open-data صفحات محتوى/خدمات وليست شروط استخدام، و/ar/privacy-policy تعيد سياسة الخصوصية، و/ar/News/abha-airport-winning-consortium-2026 خبر بتاريخ 24 ديسمبر 2026 وليس صفحة شروط. لا مرشح مسبق كان صفحة Terms of Use.",
+    "المصادر الرسمية المستخدمة فعلًا: صفحة Category=Circulars تعيد HTTP 200 و860,443 بايت و281 عنصرًا (280 مسار PDF فريدًا) موزعة على 6 أقسام فرعية، مع كائن window.lawsData المضمّن وروابط تفاصيل؛ صفحة /ar/announcements تعيد HTTP 200 و100,340 بايت و5 PDFs فريدة؛ عينة PDF 283.pdf تعيد 200 application/pdf بحجم 1,512,307 بايت (4 صفحات، %PDF-1.7)؛ ملف تعليمات الحج 2027 يعيد 200 application/pdf بحجم 9,386,842 بايت؛ صفحة التفاصيل /rules-and-regulations-category/circulars/air-transport-facilitations-circulars/283 تعيد 200 HTML. البروفايل لا يستخدم أي RSS/Atom أو API أو SharePoint _api أو _next/data أو Strapi أو search proxy.",
+    "واجهتان رسميتان مذكورتان في notes البروفايل لكنهما غير مستخدمتين في أي سكربت: GET /LawsAndRegulations/GetSubCategories?category=Circulars يعيد 200 application/json (659 بايت، أسماء الأقسام الستة)، وPOST /LawsAndRegulations/GetCategoryItems يعيد 200 text/html fragment (63,350 بايت). كلتاهما مسموحتان في robots.txt، لكن لا داعي لهما لأن صفحة Category=Circulars تعيد كل العناصر في طلب واحد. /sitemap.xml يعيد 200 text/xml (2,387 بايت مضغوط/22,597 بايت مفكوك، 45 رابطًا) ولا يسرد صفحة التعاميم أو ملفات PDF؛ /rss و/ar/rss و/feed و/rss.xml و/atom.xml ليست خلاصات ولا يوجد أي مدخل gaca في _data/feeds.json.",
+    "سلوك الحاصد: common.py يستخدم User-Agent متصفح Chrome/122 مزيفًا غير وصفي ويضيف Accept-Language وUpgrade-Insecure-Requests فقط؛ لا توجد ترويسات خفية ولا تجاوز WAF/CAPTCHA/login/paywall ولا استخدام API داخلي. المعدل منخفض: مصدران + حتى صفحتان مكتشفتان لكل دورة (≈4 طلبات)، كاش 900 ثانية، retries=1، thread pool 12 على مستوى الجهات، وverify force=2 طلبات، وprobe طلب واحد؛ لا يوجد حد معدل لكل مضيف ولا فحص robots/Crawl-delay. TLS -k التلقائي مستخدم فعليًا لـ gaca.",
+    "حقوق النشر/إعادة النشر: لا يوجد حاليًا أي عنصر لـ gaca في _data/circulars.json أو _data/manual_items.json ولا أي ملف gaca في assets/pdf أو assets/html؛ البروفايل والوثائق تحفظ روابط وبيانات وصفية فقط، وكل عنصر مكتشف يحمل FileUrl الرسمي وItemUrl لصفحة التفاصيل. أي أرشفة/إعادة نشر علنية لاحقة لملفات PDF أو لقطات HTML كاملة تتطلب موافقة خطية مسبقة من الهيئة بموجب بند عدم التعديل وإشعار «جميع الحقوق محفوظة»، أو يجب أن تبقى روابط رسمية مع إسناد واضح بدل الاستضافة الكاملة.",
+    "GLOBAL/SHARED (لا يحدد حكم gaca): bawadir_probe.py يزحف آليًا إلى bawadir.io بما فيه /en/regulators/gaca (gaca مسجل في اللقطة بـ25 عنصر Press Release)، بينما شروط bawadir.io البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يحظر copy/republish/redistribute خارج الاستخدام الداخلي والبند 8(c) يحظر استخدام المحتوى لتدريب نماذج AI. robots.txt الخاص بـ bawadir يسمح بالمسارات لكن الشروط تمنع الوصول الآلي. تُترك هذه المخالفة للتدقيق المخصص لمجمّع bawadir ولا تُستخدم لتعيين حكم gaca.",
+    "gaca غير موجود في _data/arbiter_items.json ولا في خط أساس rufof (_data/watch_state.json يغطي sama وia وmoj وmomah وhrsd فقط)؛ لذلك لم تُدرج مكوّنات arbiter أو rufof، وأُدرج مكوّن bawadir فقط لأن gaca يظهر فعليًا في لقطته."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف للبروفايل/common.UA بوكيل وصفي صادق مثل t3meem-archive/1.0 (+contact) يذكر الغرض وجهة الاتصال، وعدم إرسال ترويسات تضليل متصفح.",
+    "إضافة قراءة robots.txt وتطبيق قواعد RFC 9309 وCrawl-delay برمجيًا في common.fetch_page (أو قبل كل طلب) لكل مضيف ومسار، بدل الاعتماد على المصادفة.",
+    "تقييد insecure_fallback/curl -k: تثبيت السلسلة الصحيحة للشهادة حيث أمكن، أو حصر الاستثناء في gaca.gov.sa بإقرار وتوثيق وتسجيل صريح بدل تفعيله الصامت عالميًا.",
+    "الإبقاء على gaca link-only (روابط صفحة التفاصيل الرسمية/PDF الرسمي + بيانات وصفية وإسناد الجهة) وعدم إعادة نشر ملفات PDF أو لقطات HTML كاملة علنًا دون إذن خطي مسبق من الهيئة العامة للطيران المدني، وعدم تعديل المحتوى.",
+    "إضافة حد معدل/مهلة مهذبة لكل مضيف (مع الإبقاء على الكاش 900 ثانية وretries=1) وعدم زيادة خيوط الفحص أو استخدام واجهتي GetSubCategories/GetCategoryItems دون حاجة.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي مسبق من bawadir.io، وعدم نسخ/إعادة توزيع محتوى bawadir خارج الاستخدام الداخلي وعدم استخدامه لتدريب نماذج AI."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض (مصدرا البروفايل + حتى صفحتين مكتشفتين لكل دورة، كاش 900 ثانية، retries=1، بلا تنزيل PDF تلقائيًا) وعدم توسيع الزحف.",
+    "الاكتفاء بطلب GET واحد لصفحة Category=Circulars (~860KB) وعدم استدعاء POST GetCategoryItems أو أي API غير موثق؛ واستخدام window.lawsData المضمّن في الصفحة العامة.",
+    "إبقاء الإسناد الصريح «الهيئة العامة للطيران المدني» ورابط المصدر الرسمي (صفحة التفاصيل وFileUrl) في أي عرض أو فهرس، وعدم الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "مراقبة robots.txt وسياسات gaca دوريًا (robots معلن تحديثه 2026-11-12؛ سياسة الخصوصية آخر تحديث 14/7/1446هـ) وتسجيل نتيجة الفحص في _data/sweep_log.json قبل أي توسيع للمسارات أو إضافة مضيف.",
+    "إذا استُخدمت بيانات مفتوحة من gaca لاحقًا، الالتزام بشروط /open-data-policy: عدم التحريف أو التعديل، عدم الاستخدام لأغراض سياسية أو غير مشروعة، والإسناد مع رابط الموقع.",
+    "معالجة مخالفة bawadir المشتركة ضمن تدقيق المجمّعات المخصص (bawadir) دون تعليق حكم gaca عليها."
+  ],
+  "evidence": [
+    {
+      "url": "https://gaca.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\n# Faceted navigation and parameterised URLs (crawl-budget waste)\nDisallow: /*?sort=\nDisallow: /*?filter=\nDisallow: /*?page=\nDisallow: /*?utm_\n\n# Internal site search result pages (thin / infinite URL space)\nDisallow: /*search?\nDisallow: /*Search?\n\n# Print and export renderings (duplicate content)\nDisallow: /*?print=\nDisallow: /*?export=\n\n# Thank-you and confirmation pages (no search value)\nDisallow: /thank-you\nDisallow: /confirmation",
+      "note": "HTTP 200 text/plain؛ 3,118 بايت بعد فك gzip (Content-Length 1006 مضغوط)، تعليق آخر تحديث 2026-11-12، ويتضمن Allow: /*.pdf$ ومجموعات Googlebot/SemrushBot المسموحة ومجموعات AhrefsBot/MJ12bot/DotBot/PetalBot المحظورة، وSitemap: https://gaca.gov.sa/sitemap.xml. لا Crawl-delay. التحقق الصارم يفشل curl exit 60 (unable to get local issuer certificate) والجلب نجح بـ -k."
+    },
+    {
+      "url": "https://gaca.gov.sa/robots.txt",
+      "quote": "User-agent: AhrefsBot\nDisallow: /\n\nUser-agent: MJ12bot\nDisallow: /",
+      "note": "حظر صريح لبوتات تجارية محددة فقط؛ وكيل t3meem الحالي (Chrome/122) يقع تحت User-agent: * المسموح، ولا يوجد Crawl-delay. www.gaca.gov.sa/robots.txt يعيد صفحة الرئيسية 200 بعد تحويل ولا يُستخدم."
+    },
+    {
+      "url": "https://gaca.gov.sa/",
+      "quote": "جميع الحقوق محفوظة للهيئة العامة للطيران المدني ©",
+      "note": "HTTP 200 text/html (بعد التحويل إلى /ar/)؛ التذييل يعلن حقوق النشر ويربط /privacy-policy و/secure-usage-policy و/site-map-page فقط، ولا يوجد رابط لصفحة «شروط الاستخدام» أو «الشروط والأحكام». كما يرد في الصفحة meta name=\"copyright\" content=\"© 2025 General Authority of Civil Aviation\"."
+    },
+    {
+      "url": "https://gaca.gov.sa/secure-usage-policy",
+      "quote": "يُحظر على المستخدمين القيام بأي من الممارسات التالية: ... تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يؤثر على أداء الموقع بأي شكل . ... المساهمة في أو استخدام الموقع للوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح، بما في ذلك، على سبيل المثال لا الحصر، الانتهاكات أو عمليات مسح الثغرات الأمنية . انتهاك أي إجراءات أمان أو مصادقة مستخدمة ضمن الموقع . انتحال هوية أي شخص أو جهة .",
+      "note": "HTTP 200 text/html؛ «سياسة الاستخدام الآمن»، 95,250 بايت، والمقدمة تقول إن الدخول أو الاستخدام «إقرارًا وموافقةً صريحة وغير مشروطة على الالتزام بكافة شروط الاستخدام المعتمدة، وبالأنظمة واللوائح المعمول بها في المملكة العربية السعودية». لا يرد ذكر صريح للحصد/الزحف/الروبوتات/data mining."
+    },
+    {
+      "url": "https://gaca.gov.sa/secure-usage-policy",
+      "quote": "4.6حقوق الملكية والاختصاص القضائي في المملكة: حقوق الملكية: تُحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة.",
+      "note": "بند حقوق الملكية في سياسة الاستخدام الآمن؛ يقيّد التعديل دون إذن خطي مسبق."
+    },
+    {
+      "url": "https://gaca.gov.sa/en/secure-usage-policy",
+      "quote": "Intellectual Property Rights: Any modification of the website content is prohibited without prior written consent from the Authority. All trademarks, content, and intellectual property rights remain the property of the General Authority of Civil Aviation (GACA).",
+      "note": "HTTP 200 text/html؛ النسخة الإنجليزية من سياسة الاستخدام الآمن توضح أن المحتوى والعلامات وحقوق الملكية الفكرية تبقى ملكًا للهيئة."
+    },
+    {
+      "url": "https://gaca.gov.sa/privacy-policy",
+      "quote": "يعد استخدامك لهذا الموقع بمثابة موافقة على سياسة الخصوصية للمستخدم. ... تاريخ آخر تحديث تم إجراء آخر تحديث على إشعار الخصوصية بتاريخ (14/7/1446هـ).",
+      "note": "HTTP 200 text/html 108,548 بايت؛ سياسة الخصوصية للبيانات الشخصية (حقوق العلم/الوصول/التصحيح/الإتلاف/الرجوع عن الموافقة) ولا تتضمن منعًا للوصول الآلي أو إعادة النشر. /ar/privacy-policy و/en/privacy-policy يعيدان المحتوى نفسه."
+    },
+    {
+      "url": "https://gaca.gov.sa/open-data-policy",
+      "quote": "شروط إعادة الاستخدام: يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها. ... يجب عند استخدام هذه البيانات الإشارة إلى أن مصدرها الهيئة العامة للطيران المدني، مع وضع رابط الموقع الإلكتروني للمؤسسة؛ للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 text/html 89,952 بايت؛ «سياسة استخدام البيانات». تتيح البيانات المفتوحة (XLS/CSV/JSON/XML) مع شروط عدم التحريف وعدم الاستخدام السياسي/غير المشروع والإسناد ورابط الجهة؛ ليست ترخيصًا لتعاميم PDF. /ar/open-data-policy و/en/open-data-policy متاحان كذلك."
+    },
+    {
+      "url": "https://gaca.gov.sa/terms",
+      "quote": "الهيئة العامة للطيران المدني | 404 — خطأ 404 هذه الصفحة غير موجودة",
+      "note": "HTTP 200 text/html (soft 404). نفس النتيجة لـ /terms-of-use و/ar/terms و/ar/terms-of-use و/conditions-of-use و/disclaimer و/ar/disclaimer و/copyright و/en/terms-of-use؛ لا توجد صفحة شروط استخدام مستقلة."
+    },
+    {
+      "url": "https://gaca.gov.sa/service-level-agreement",
+      "quote": "ثانياً: الخصوصية وسرية المعلومات تضع الهيئة سرية وخصوصية معلومات المستفيدين في مقدمة أولوياتها. الالتزام بسياسات الخصوصية يُعد شرطًا أساسيًا لاستخدام الموقع الإلكتروني",
+      "note": "HTTP 200 text/html 188,437 بايت (و/ar/service-level-agreement 198,898 بايت)؛ «اتفاقية مستوى الخدمات الالكترونية» تحدد أوقات الخدمات والدعم وليست صفحة شروط استخدام ولا تمنع الحصد أو إعادة النشر."
+    },
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+      "quote": "الهيئة العامة للطيران المدني | الأنظمه واللوائح",
+      "note": "HTTP 200 text/html 860,443 بايت؛ 281 عنصرًا و280 مسار PDF فريدًا في 6 أقسام فرعية (13 سلامة وبيئة، 241 نقل جوي، 4 تجربة وحقوق مستفيد، 15 اقتصادية، 2 طيران عام، 6 حج وعمرة). الصفحة تضم window.lawsData.SelectedCategory وروابط بطاقات HTML؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gaca.gov.sa/ar/announcements",
+      "quote": "الهيئة العامة للطيران المدني | الإعلانات الهامة لآخر التحديثات",
+      "note": "HTTP 200 text/html 100,340 بايت؛ 10 روابط PDF بـ5 مسارات فريدة؛ مسار مسموح في robots.txt ولا ينزل أي سكربت ملفات PDF تلقائيًا."
+    },
+    {
+      "url": "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Air-Transport-Facilitation-Circulars/283.pdf?as=0&hash=535762BD31F53BE88BAC597FF58224B0",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf، 1,512,307 بايت، 4 صفحات؛ عينة من 280 مسار PDF فريد. مسار /-/media/ مسموح في robots.txt (لا Disallow مطابق وAllow: /)."
+    },
+    {
+      "url": "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/hajj-nd-umrah/hajj-air-transport-instructions-2027.pdf?as=0&hash=E51DD79CD3C330FBB3491A661482EFAF",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf، 9,386,842 بايت (تعليمات نقل الحجاج 1448هـ/2027م)؛ ملف كبير من نفس مسار PDF المسموح."
+    },
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category/circulars/air-transport-facilitations-circulars/283",
+      "quote": "الهيئة العامة للطيران المدني | (66294/4) إرسال بيانات المسافرين (APP/PNR/DCS/APIS) لجميع الرحلات إلى نظام تسجيل المسافرين في المركز الوطني لأمن المسافرين",
+      "note": "HTTP 200 text/html 87,642 بايت؛ صفحة التفاصيل الرسمية لكل تعميم (تُستخدم كرابط canonical/إسناد)؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gaca.gov.sa/LawsAndRegulations/GetSubCategories?category=Circulars",
+      "quote": "[{\"Text\":\"تعاميم السلامة والاستدامة البيئية\",\"Value\":\"safety and environment Circulars\"},{\"Text\":\"تعاميم النقل الجوي\",\"Value\":\"Air Transport Facilitations Circulars\"}]",
+      "note": "HTTP 200 application/json 659 بايت؛ واجهة رسمية مذكورة في notes البروفايل فقط ولا يستدعيها أي سكربت لـ gaca. POST https://gaca.gov.sa/LawsAndRegulations/GetCategoryItems يعيد HTTP 200 text/html fragment 63,350 بايت (وليس JSON) وغير مستخدم أيضًا. كلتاهما مسموحتان في robots.txt."
+    },
+    {
+      "url": "https://gaca.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+      "note": "HTTP 200 text/xml؛ 45 رابط <loc> فقط (منها /ar/privacy-policy و/ar/secure-usage-policy)، ولا يسرد صفحة التعاميم أو ملفات PDF؛ مذكور في robots.txt وغير مستخدم لاستخراج التعاميم. لا خلاصة RSS/Atom لـ gaca في _data/feeds.json."
+    },
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Customer+Rights+Regulations&SubCategory=",
+      "quote": "الهيئة العامة للطيران المدني | الأنظمه واللوائح",
+      "note": "HTTP 200 text/html 115,406 بايت؛ المرشح المسبق «لوائح تجربة وحقوق المستفيد» صفحة لوائح (لائحة حماية حقوق المسافرين، دليل المستفيد...) وليست شروط استخدام. وبالمثل /passenger-rights و/ar/passenger-rights و/open-data و/ar/open-data و/ar/News/abha-airport-winning-consortium-2026 (خبر 24 ديسمبر 2026) ليست صفحات شروط."
+    },
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars&SubCategory=Customer+Rights+Circulars",
+      "quote": "الهيئة العامة للطيران المدني | الأنظمه واللوائح",
+      "note": "HTTP 200 text/html 842,563 بايت؛ المرشح المسبق «تعاميم تجربة وحقوق المستفيد» صفحة تعاميم (4 عناصر ضمن القائمة الكاملة) وليست شروط استخدام، ومسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+      "quote": "tls_insecure: true",
+      "note": "من _data/inspection_state.json → authorities.gaca: الفحص 2026-12-22 ناجح HTTP 200 عبر 3 صفحات مع tls_insecure=true؛ ومن _data/authority_probe.json → gaca: tls_insecure=true. هذا يثبت أن common.fetch_page استخدم curl -k فعليًا لـ gaca. لا توجد عناصر gaca في _data/circulars.json أو _data/manual_items.json ولا ملفات gaca في assets، و_data/feeds.json بلا gaca."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html؛ شروط bawadir.io البند 8 تحظر الزحف الآلي وإعادة النسخ/التوزيع خارج الاستخدام الداخلي وتدريب نماذج AI. bawadir_probe.py يخالفها صراحةً (GLOBAL/SHARED). البند 9 يقرر ملكية Bawadir للخدمة وبياناتها مع بقاء المستندات الرسمية ملكًا لمصادرها."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /en/verify\nDisallow: /en/settings\nDisallow: /en/digest\nDisallow: /en/confirm\nDisallow: /en/unsubscribe\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 283 بايت؛ مسارات /en/regulators و/en/regulators/gaca?from=...&to=...&sort=newest و/en/terms مسموحة في robots.txt (لا تطابق أي Disallow ولا Crawl-delay)، لكن شروط الموقع البند 8(b) تحظر الوصول الآلي."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gaca?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "General Authority of Civil Aviation (GACA): latest circulars, regulations & decisions | Bawadir",
+      "note": "HTTP 200 text/html؛ gaca يظهر فعليًا في _data/bawadir_window.json بـ25 عنصرًا regulator=gaca (تواريخ 2026-10-11 إلى 2026-12-16، كلها Press Release ومصادرها gaca.gov.sa/News، وليست تعاميم). لذلك أُدرج مكوّن bawadir كمكوّن توابع للجهة، لكن حكم gaca لا يقوم عليه."
+    }
+  ]
+}
