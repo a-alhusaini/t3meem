@@ -1,0 +1,47 @@
+{
+  "id": "example-id",
+  "authority": "اسم الجهة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "خلاصة قصيرة لحكم الامتثال: ما الذي فُحص، وهل يوجد تعارض مع robots/الشروط وما التغييرات المطلوبة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/example-id.json",
+      "strategy": "html-section",
+      "urls": [
+        "https://example.gov.sa/circulars"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "User-agent: * / Allow: / ; HTTP 200 robots.txt allows the listing path",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://example.gov.sa/terms"
+      ],
+      "terms_findings": "لم يرد في شروط الاستخدام منع للوصول الآلي؛ المادة (5) تمنع إعادة النشر التجاري دون إذن.",
+      "issues": [
+        "إعادة استضافة ملفات PDF كاملة محليًا قد تتطلب إذنًا أو إسنادًا واضحًا"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "المسارات المستخدمة مسموحة في robots.txt",
+    "لم يُعثر على منع صريح للحصد الآلي في صفحة الشروط"
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "الإبقاء على رابط المصدر الرسمي وإسناد الجهة في كل صفحة"
+  ],
+  "evidence": [
+    {
+      "url": "https://example.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /",
+      "note": "robots.txt يجلب بنجاح ويسمح بالمسار"
+    },
+    {
+      "url": "https://example.gov.sa/terms",
+      "quote": "لا يجوز إعادة نشر المحتوى لأغراض تجارية دون إذن كتابي",
+      "note": "الشروط تقيد النشر التجاري فقط"
+    }
+  ]
+}
