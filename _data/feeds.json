@@ -9,7 +9,7 @@
   "id": "misa_rss",
   "authority": "misa",
   "url": "https://misa.gov.sa/feed/",
-  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://misa.gov.sa/"
+  "note": "خلاصة RSS رسمية لموقع misa.gov.sa (أخبار الموقع فقط — لا تُستخدم لاكتشاف التعاميم؛ تعاميم الوزارة PDFs على صفحة /circulars/). اكتُشفت آليًا من https://misa.gov.sa/"
  },
  {
   "id": "hrc_rss",
@@ -23,11 +23,5 @@
   "authority": "rcrc",
   "url": "https://www.rcrc.gov.sa/feed/",
   "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://www.rcrc.gov.sa/"
- },
- {
-  "id": "misa_rss",
-  "authority": "misa",
-  "url": "https://misa.gov.sa/ar/feed/",
-  "note": "خلاصة RSS/Atom رسمية اكتُشفت آليًا من https://misa.gov.sa/circulars/"
  }
 ]
