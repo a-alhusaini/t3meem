@@ -1,0 +1,32 @@
+{
+  "id": "gamr",
+  "authority": "الهيئة العامة لتنظيم الإعلام",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي gmedia.gov.sa تطبيق SPA (Vue) يعتمد على واجهة JSON عامة بدون مصادقة تحت https://gmedia.gov.sa/api/public/. أفضل طريقة للحصد هي الواجهة الرسمية مباشرة: /api/public/pages/executive-regulations?lang=ar لصفحة «الأنظمة واللوائح» (3 ملفات PDF بروابط fileUrl مباشرة)، و/api/public/news?lang=ar&pageSize=500 لكل الأخبار والإعلانات الرسمية (137 عنصراً في طلب واحد، مع ترقيم اختياري category/page/pageSize). لا توجد خلاصة RSS/Atom للتعاميم، وصفحة sitemap.xml لا تسرد إلا الصفحات والأخبار. النطاق القديم gamr.gov.sa لم يعد يُحلّ (DNS)، والصفحات HTML لا تحتوي البيانات بل تُحمّل عبر هذه الواجهة.",
+  "listing": "https://gmedia.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://gmedia.gov.sa/api/public/pages/executive-regulations?lang=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة صفحة «الأنظمة واللوائح» الرسمية؛ تعيد JSON فيه sections[].data[] مع الحقول title وdescription وfileUrl وfileType وfileSizeBytes وpublishedAt. الرابط الإنجليزي البديل: ?lang=en (Laws and Regulations)."
+    },
+    {
+      "url": "https://gmedia.gov.sa/api/public/news?lang=ar&pageSize=500",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة الأخبار والإعلانات الرسمية؛ تعيد {items,page,pageSize,totalCount,totalPages} وكل عنصر فيه id وslug وtitle وsummary وpublishedAt وcategories. pageSize=500 يعيد كل الـ137 عنصراً الحالية (totalCount=137)؛ الترقيم يدعم ?page= و?pageSize= و?category=licenses|media|ministry|the-authority."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D8%A7%D9%84%D9%84%D8%A7%D9%8A%D9%94%D8%AD%D8%A9.pdf",
+      "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D9%94%D9%8A-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D9%85%D9%88%D8%B9.pdf",
+      "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D9%87%D9%8A%D9%8A%D9%94%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%85.pdf"
+    ],
+    "feeds": [],
+    "notes": "تم اكتشاف الواجهة من حزمة JS الرسمية /assets/index-BHsMhoxR.js التي تعرّف baseURL='/api' ونقاط: /public/layout و/public/home و/public/pages/{slug} و/public/news و/public/news/categories و/public/news/{slug} و/public/events و/public/services و/public/search. صفحة executive-regulations تعيد 3 أنظمة/لوائح PDF: «اللائحة التنفيذية لنظام الإعلام المرئي والمسموع» (13,337,744 بايت)، «نظام الإعلام المرئي والمسموع» (4,319,134 بايت)، و«تنظيم الهيئة العامة لتنظيم الإعلام» (3,526,631 بايت)؛ وكلها أعادت HTTP 200 بنوع application/pdf. واجهة الأخبار تعيد 137 خبراً/إعلاناً بالعربية (43 بالإنجليزية مع ?lang=en) وتصنيفات: الهيئة، الإعلام، الرخص (5 عناصر عبر ?category=licenses)، الوزارة. البحث /api/public/search?q=... لا يجد كلمة «تعميم» (نتيجة فارغة []) ولا يوجد قسم تعاميم حرفي على الموقع الحالي. robots.txt يسمح بالزحف لكل الموقع ويشير إلى https://gmedia.gov.sa/sitemap.xml (427 رابطاً: أخبار وفعاليات وخدمات وصفحات ثابتة، بلا ملفات PDF ولا تعاميم). /feed و/rss و/rss.xml تحوّل 301 إلى /ar/feed و/ar/rss التي تعيد 404؛ لا توجد خلاصة RSS/Atom. TLS يعمل بشكل سليم دون fallback، والنطاق القديم gamr.gov.sa لا يُحلّ DNS. لا حاجة لأي ترويسات خاصة أو User-Agent متصفح للواجهة (Accept-Language اختياري، و?lang=ar|en يحدد اللغة)."
+  },
+  "limits": "الموقع لا ينشر «تعاميم» تحت هذا المسمى؛ أقرب المحتوى الرسمي هو 3 أنظمة/لوائح PDF فقط في صفحة «الأنظمة واللوائح» (بدون أرشيف مؤرخ أو ترقيم صفحات) إضافة إلى 137 خبراً/إعلاناً في واجهة الأخبار. الواجهة قد تعيد نصوصاً/تواريخ بصيغة ISO (publishedAt) دون رابط صفحة داخل عناصر الأخبار (الحقل slug فقط؛ رابط الصفحة https://gmedia.gov.sa/ar/news/{slug}). لا توجد خلاصة RSS/Atom، وsitemap.xml لا يشمل ملفات PDF. المحتوى ديناميكي (SPA) فلا تُستخرج الروابط من HTML الصفحة مباشرة. ملفات PDF كبيرة (حتى ~13MB) وقد تحتاج OCR إن كانت ممسوحة ضوئياً. عند الحاجة لتصفح كل الأخبار استخدم pageSize=500 أو الترقيم page=1..totalPages."
+}
