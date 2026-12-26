@@ -12,7 +12,7 @@
    ```json
    {"culture":"ar","PageNumber":0,"PageSize":15,"order":"","search":"تعميم"}
    ```
-   ويُفضّل إضافة `Content-Type: application/json` و `Accept: application/json` و User-Agent متصفح عادي. يمكن تكرار البحث بعبارات: `تعاميم`، `برقية`، `آليات`، `ضوابط`، `توجيه`، `تعليمات`، ثم تصفية النتائج نصيًا لأن المطابقة فضفاضة/جذعية.
+   ويُفضّل إضافة `Content-Type: application/json` و `Accept: application/json` مع الوكيل الصادق `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` (لا يُستخدم أي UA متصفح مزيف؛ الفحص الحي أثبت قبول الوكلاء الصادقين بـ 200). يمكن تكرار البحث بعبارات: `تعاميم`، `برقية`، `آليات`، `ضوابط`، `توجيه`، `تعليمات`، ثم تصفية النتائج نصيًا لأن المطابقة فضفاضة/جذعية.
 
 2. **جميع الأنظمة واللوائح**:
    `POST https://www.moc.gov.sa/s-core/api/LawAndRegulation/GetAll`
@@ -41,7 +41,14 @@
 - **GraphQL**: `POST https://www.moc.gov.sa/api/graphql` يعمل للاستعلام البسيط (`{ __typename }`) لكن الاستعلامات الاستباقية/بعض الطلبات رفضتها WAF F5 بصفحة «Request Rejected»؛ كما رفضت WAF طلبات POST لـ `/s-core/api/AwardsMediaCenter/GetAll`. لذلك لا يُعتمد عليه.
 - **RSS/Atom غير موجودة**: `/rss.xml` و`/feed` و`/ar/rss.xml` و`/en/rss.xml` كلها 404.
 - **sitemap.xml**: `https://www.moc.gov.sa/sitemap.xml` يعيد 200 `application/xml` (~1.4MB) و2058 رابطًا (1425 عربيًا؛ 883 صفحة Newslist؛ أحدث `lastmod` 2026-12-22). `robots.txt` يسمح بـ `/` ويحجب `/modules/pages/search-results` ويعلن sitemap.
-- **TLS/Headers**: شهادة TLS سليمة (بدون `-k`)، ولا تلزم ترويسات خاصة؛ يكفي `Content-Type: application/json` وUser-Agent متصفح عادي لطلبات POST.
+- **TLS/Headers**: شهادة TLS سليمة والتحقق صارم (`ssl_verify_result=0`، بلا `-k` ولا `insecure_fallback`)؛ لا تلزم ترويسات خاصة؛ يكفي `Content-Type: application/json` مع الوكيل الصادق `t3meem-archive/1.0` لطلبات POST.
+
+## Compliance / الامتثال
+
+- **robots.txt**: `User-agent: *` / `Allow: /` / `Disallow: /modules/pages/search-results` (بلا Crawl-delay). يُطبَّق robots.txt برمجيًا في `common.fetch_page` وفق RFC 9309 longest-match مع الوكيل الصادق، وتُحترم حالة الأحرف بحذر (المسار المحظور يعامل بنفس الحالة/بلا حساسية). **لا يُطلب `/Modules/Pages/Search-Results` بأي حالة أحرف** — أُزيل من `fetch_urls` وأُدرج في `disabled_urls`، ويُكتفى بـ Newslist وLawsAndRegulations و`sitemap.xml` وواجهتي POST الرسميتين.
+- **الواجهتان الداخليتان**: `/s-core/api/Search/GetAll` و`/s-core/api/LawAndRegulation/GetAll` واجهتا تطبيق داخلتان غير موثقتين بلا شروط API عامة: لا توسيع للحمولات/الوتيرة ولا محاولة تجاوز WAF؛ تفضيل `sitemap.xml` والصفحات الرسمية للاكتشاف، وطلب إذن/قناة رسمية قبل أي حصد موسّع؛ لا استخدام لـ `/api/graphql` أو `/s-core/api/AwardsMediaCenter/GetAll`.
+- **الأرشيف link-only**: لا إعادة نشر علنًا/تجاريًا لملفات PDF أو لقطات HTML كاملة أو نصوص مستنسخة أو أعمال مشتقة دون موافقة خطية مسبقة من الوزارة؛ الاكتفاء بالبيانات الوصفية والمقتطف القصير ورابط المصدر الرسمي مع الإسناد الصريح لـ«وزارة الثقافة»، وعدم تعديل المحتوى أو استخدام الشعارات/الصور، وعدم اعتبار صفحة البيانات المفتوحة ترخيصًا للأخبار/التعاميم.
+- **الوتيرة والسياسة**: مصادر قليلة + حتى صفحتين مكتشفتين، كاش 900 ثانية، `retries=1`، timeout 20–35s، معالجة متسلسلة، ومنع تنزيل PDF آليًا عبر `EXCLUDE_EXT`. TLS صارم دائمًا؛ يُسجَّل أي انخفاض مستقبلي في السلسلة بدل تجاوزه صامتًا. تُراجع robots.txt وصفحات الشروط/الخصوصية دوريًا (آخر تعديل robots 2026-09-22) ويُسجَّل الفحص في `_data/sweep_log.json` قبل توسيع الحصد.
 
 ## Limits
 
