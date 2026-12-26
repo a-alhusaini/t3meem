@@ -242,7 +242,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 | server shows old data | it runs with `--no-watch`: `jekyll build -d _site` then restart it |
 | `coverage_audit.py` reports an ORPHAN | the item is real but no ledger source accounts for it: add it to the matching source or to `sweep_log.json` found list |
 | `coverage_audit.py` reports a CMA-circular GAP | new `CircularNNN.pdf`: render page 1 with `render_pdf.py`, read its date; archive it if in window, else add it to `sweep_log.cma_pdf_dates.checked_files` |
-| CMA PR/NEWS card is unclassified (GAP) | read it; if it is a circular add it (save HTML snapshot + manual_item); else add a pattern to `NON_CIRCULAR` in `coverage_audit.py` |
+| CMA PR/NEWS card is unclassified (GAP) | read it; if it is a circular add it (save HTML snapshot + manual_item); else add a pattern to `NON_CIRCULAR` in `common.py` |
 | need to read a PDF page | `uv run --with pypdfium2 --with pillow --with pypdf python .opencode/skills/t3meem-expand/scripts/render_pdf.py <pdf> hot --pair --top 0.8` then read the PNGs |
 
 ## Files

@@ -361,6 +361,42 @@ def find_archived(items: Iterable[dict[str, Any]], title: str, extra_nums: Itera
     return None
 
 
+def item_blob(it: dict[str, Any], keys: Iterable[str] = ('source', 'note')) -> str:
+    """Concatenate the text fields of an archived item used for URL/file matching."""
+    return ' '.join(str(it.get(k) or '') for k in keys)
+
+
+def archived_by_paths(items: Iterable[dict[str, Any]], title: str, paths: Iterable[str] = (),
+                      extra_nums: Iterable[str] = (), keys: Iterable[str] = ('source', 'note')) -> str | None:
+    """Match a candidate by URL path/filename in an item's blob, then by title/number.
+
+    The per-item loop mirrors the historic behaviour of both the ledger and the
+    monitor (a path match on any item or a title match on the current item wins).
+    """
+    paths = [str(p) for p in paths if p]
+    for it in items:
+        blob = item_blob(it, keys)
+        if any(p in blob for p in paths) or item_matches(it, title, extra_nums):
+            return it.get('id')
+    return None
+
+
+def classify_non_circular(title: str) -> str | None:
+    """Return the documented exclusion reason when a CMA card is clearly not a circular."""
+    for key, reason in NON_CIRCULAR:
+        if key in (title or ''):
+            return reason
+    return None
+
+
+def sweep_entry_for_authority(au: dict[str, Any], sweeps: dict[str, Any]) -> dict[str, Any]:
+    """Return the manual sweep record that applies to an authority (or ``{}``)."""
+    aid = au.get('id', '')
+    if au.get('ledger') is False:
+        return sweeps.get(au.get('sweep_key') or aid) or {}
+    return (sweeps.get('authorities') or {}).get(aid) or {}
+
+
 # --------------------------------------------------------------------------
 # Date helpers
 # --------------------------------------------------------------------------

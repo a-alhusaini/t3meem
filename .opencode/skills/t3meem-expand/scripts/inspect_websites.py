@@ -19,6 +19,7 @@ Usage:
                                 [--follow 2] [--timeout 20] [--force]
                                 [--only id1,id2] [--update-baseline]
                                 [--no-network] [--json] [--strict]
+With ``--json`` stdout contains only the machine-readable JSON payload.
 
 Exit code is 0 by default (monitor.py decides exit status for pending items);
 ``--strict`` exits 1 when pending new candidates exist.
@@ -333,13 +334,15 @@ def diff_candidates(prev_keys: Iterable[str], candidates: list[dict[str, Any]],
     return sorted(keys), pending, stats
 
 
-def _sha1(s: str) -> str:
-    return hashlib.sha1(s.encode('utf-8')).hexdigest()
-
-
-def _is_blocked_page(resp: dict[str, Any]) -> bool:
-    """Detect tiny WAF / JS-challenge pages so they are never counted as healthy inspections."""
-    return cm.is_blocked_page(resp.get('body') or '')
+def _summary(entries: dict[str, Any]) -> dict[str, int]:
+    """Aggregate inspection state counters for the report and monitor output."""
+    return dict(
+        total=len(entries),
+        ok=sum(1 for e in entries.values() if (e or {}).get('status') == 'ok'),
+        failed=sum(1 for e in entries.values() if (e or {}).get('status') not in ('ok', None)),
+        pages=sum(1 for e in entries.values() for p in ((e or {}).get('pages') or []) if p.get('status') == 'ok'),
+        new_candidates=sum(len((e or {}).get('new') or []) for e in entries.values()),
+    )
 
 
 def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: int) -> dict[str, Any]:
@@ -349,7 +352,7 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
         return dict(id=aid, status='skipped', error='no_listing_url', http_status=0, pages=[],
                     candidates=[], keys=[], tls_insecure=False)
     main = cm.fetch_page(url, force=force, timeout=timeout, allow_stale=False)
-    if main['ok'] and _is_blocked_page(main):
+    if main['ok'] and cm.is_blocked_page(main.get('body') or ''):
         main = dict(main, ok=False, error='blocked_waf')
     if not main['ok']:
         return dict(id=aid, status='failed', error=main.get('error') or 'fetch_failed',
@@ -369,7 +372,7 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
             final_url=resp.get('final_url') or page_url,
             bytes=len((resp.get('body') or '').encode('utf-8')),
             title=(parsed.get('title') or '')[:160],
-            content_hash=_sha1(resp.get('body') or ''),
+            content_hash=hashlib.sha1((resp.get('body') or '').encode('utf-8')).hexdigest(),
             total_links=len(parsed.get('links') or []),
             circular_links=len(cands),
             tls_insecure=bool(resp.get('tls_insecure')),
@@ -379,7 +382,7 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
     add_page(main_url, 'listing', main, parsed_main)
     for durl in select_discovery_links(parsed_main, main_url, follow, exclude=[url]):
         resp = cm.fetch_page(durl, force=force, timeout=timeout, allow_stale=False)
-        if resp['ok'] and _is_blocked_page(resp):
+        if resp['ok'] and cm.is_blocked_page(resp.get('body') or ''):
             resp = dict(resp, ok=False, error='blocked_waf')
         if resp['ok']:
             add_page(durl, 'discovered', resp, extract_page(resp['body'], resp.get('final_url') or durl))
@@ -400,7 +403,7 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
         http_status=int(main.get('http_status') or 0),
         final_url=main_url, title=(parsed_main.get('title') or '')[:160],
         bytes=len((main.get('body') or '').encode('utf-8')),
-        content_hash=_sha1(main.get('body') or ''),
+        content_hash=hashlib.sha1((main.get('body') or '').encode('utf-8')).hexdigest(),
         tls_insecure=bool(main.get('tls_insecure')),
         pages=pages, candidates=list(dedup.values()), keys=sorted(dedup.keys()),
         feeds=parsed_main.get('feeds') or [],
@@ -480,6 +483,62 @@ def _write_report(repo: Path, state: dict[str, Any], news: list[dict[str, Any]],
     (repo / 'docs' / 'WEBSITE_INSPECTIONS.md').write_text('\n'.join(L) + '\n', encoding='utf-8')
 
 
+def _updated_record(au: dict[str, Any], res: dict[str, Any], old: dict[str, Any],
+                    items: list[dict[str, Any]], dismissed: list[dict[str, Any]],
+                    update_baseline: bool, today: str, now: str,
+                    notes: list[str], failures: list[dict[str, Any]]) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    """Merge one authority's inspection result into its persisted state record."""
+    aid = au['id']
+    rec: dict[str, Any] = dict(old)
+    rec.update(dict(
+        id=aid, name=au.get('name', aid), method=au.get('method', ''),
+        url=(au.get('listing') or '').strip(), checked=now, date=today,
+    ))
+    if res.get('status') != 'ok':
+        rec.update(
+            status='failed', http_status=int(res.get('http_status') or 0),
+            error=res.get('error') or 'fetch_failed',
+            pages=[], content_changed=False,
+            keys=sorted(old.get('keys') or []),
+            new=old.get('new') or [],
+            last_ok=old.get('last_ok') or '',
+        )
+        failures.append(dict(id=aid, name=au.get('name', aid), url=rec['url'],
+                             error=rec['error'], http_status=rec['http_status']))
+        return rec, []
+
+    first_run = 'keys' not in old
+    old_keys = old.get('keys') or []
+    if update_baseline:
+        keys = sorted({c['key'] for c in res['candidates']})
+        pending: list[dict[str, Any]] = []
+        if old_keys or first_run:
+            notes.append(f"web/{aid}: حُدّث خط الأساس ({len(keys)} رابط تعاميم)")
+    elif first_run:
+        keys, pending, _ = diff_candidates([], res['candidates'], items, dismissed, first_run=True)
+        notes.append(f"web/{aid}: أُنشئ خط الأساس ({len(keys)} رابط تعاميم)")
+    else:
+        keys, pending, _ = diff_candidates(old_keys, res['candidates'], items, dismissed)
+    old_hashes = {p.get('url'): p.get('content_hash') for p in (old.get('pages') or [])}
+    pages = res['pages']
+    for p in pages:
+        if p.get('status') == 'ok':
+            prev_h = old_hashes.get(p.get('url'))
+            p['content_changed'] = bool(prev_h and prev_h != p.get('content_hash'))
+    main_changed = bool(old.get('content_hash') and old.get('content_hash') != res.get('content_hash'))
+    rec.update(
+        status='ok', http_status=res['http_status'], final_url=res.get('final_url') or rec['url'],
+        title=res.get('title', ''), bytes=res.get('bytes', 0),
+        tls_insecure=res.get('tls_insecure', False),
+        content_hash=res.get('content_hash', ''), content_changed=main_changed,
+        pages=pages, keys=keys, new=pending, last_ok=today, error='',
+        total_links=sum(p.get('total_links', 0) for p in pages if p.get('status') == 'ok'),
+        circular_links=len(res.get('candidates') or []),
+        feeds=res.get('feeds') or [],
+    )
+    return rec, pending
+
+
 def run(repo: str | os.PathLike, cache: str | os.PathLike | None = None, threads: int = 12,
         follow: int = 2, force: bool = False, update_baseline: bool = False,
         only: Iterable[str] | None = None, no_network: bool = False, timeout: int = 20,
@@ -507,70 +566,22 @@ def run(repo: str | os.PathLike, cache: str | os.PathLike | None = None, threads
 
     if no_network:
         notes.append('تم تخطي الشبكة (--no-network)؛ لم تُحدَّث حالة الفحص')
-        summary = dict(total=len(all_auths), ok=sum(1 for a in all_auths if (prev_auths.get(a['id']) or {}).get('status') == 'ok'),
-                       failed=sum(1 for a in all_auths if (prev_auths.get(a['id']) or {}).get('status') not in ('ok', None)),
-                       pages=sum(1 for a in all_auths for p in ((prev_auths.get(a['id']) or {}).get('pages') or []) if p.get('status') == 'ok'),
-                       new_candidates=sum(len((prev_auths.get(a['id']) or {}).get('new') or []) for a in all_auths))
-        return dict(results=prev_auths, news=[], notes=notes, summary=summary, failures=[], state=state)
+        current = {a['id']: prev_auths.get(a['id']) for a in all_auths}
+        return dict(results=prev_auths, news=[], notes=notes, summary=_summary(current),
+                    failures=[], state=state)
 
     if not auths:
         notes.append('لا توجد جهات مطابقة للفحص')
     with cf.ThreadPoolExecutor(max_workers=max(1, int(threads))) as ex:
         raw = list(ex.map(lambda au: _inspect_authority(au, follow, force, timeout), auths))
 
-    updated = dict(prev_auths)
+    registered = {a['id'] for a in all_auths}
+    updated = {aid: rec for aid, rec in prev_auths.items() if aid in registered}
     for au, res in zip(auths, raw):
         aid = au['id']
         old = prev_auths.get(aid) or {}
-        rec: dict[str, Any] = dict(old)
-        rec.update(dict(
-            id=aid, name=au.get('name', aid), method=au.get('method', ''),
-            url=(au.get('listing') or '').strip(), checked=now, date=today,
-        ))
-        if res.get('status') != 'ok':
-            rec.update(
-                status='failed', http_status=int(res.get('http_status') or 0),
-                error=res.get('error') or 'fetch_failed',
-                pages=[], content_changed=False,
-                keys=sorted(old.get('keys') or []),
-                new=old.get('new') or [],
-                last_ok=old.get('last_ok') or '',
-            )
-            failures.append(dict(id=aid, name=au.get('name', aid), url=rec['url'],
-                                 error=rec['error'], http_status=rec['http_status']))
-            updated[aid] = rec
-            continue
-
-        first_run = 'keys' not in old
-        old_keys = old.get('keys') or []
-        if update_baseline:
-            keys = sorted({c['key'] for c in res['candidates']})
-            pending: list[dict[str, Any]] = []
-            stats = dict(archived=0, dismissed=0)
-            if old_keys or first_run:
-                notes.append(f"web/{aid}: حُدّث خط الأساس ({len(keys)} رابط تعاميم)")
-        elif first_run:
-            keys, pending, stats = diff_candidates([], res['candidates'], items, dismissed, first_run=True)
-            notes.append(f"web/{aid}: أُنشئ خط الأساس ({len(keys)} رابط تعاميم)")
-        else:
-            keys, pending, stats = diff_candidates(old_keys, res['candidates'], items, dismissed)
-        old_hashes = {p.get('url'): p.get('content_hash') for p in (old.get('pages') or [])}
-        pages = res['pages']
-        for p in pages:
-            if p.get('status') == 'ok':
-                prev_h = old_hashes.get(p.get('url'))
-                p['content_changed'] = bool(prev_h and prev_h != p.get('content_hash'))
-        main_changed = bool(old.get('content_hash') and old.get('content_hash') != res.get('content_hash'))
-        rec.update(
-            status='ok', http_status=res['http_status'], final_url=res.get('final_url') or rec['url'],
-            title=res.get('title', ''), bytes=res.get('bytes', 0),
-            tls_insecure=res.get('tls_insecure', False),
-            content_hash=res.get('content_hash', ''), content_changed=main_changed,
-            pages=pages, keys=keys, new=pending, last_ok=today, error='',
-            total_links=sum(p.get('total_links', 0) for p in pages if p.get('status') == 'ok'),
-            circular_links=len(res.get('candidates') or []),
-            feeds=res.get('feeds') or [],
-        )
+        rec, pending = _updated_record(au, res, old, items, dismissed, update_baseline,
+                                       today, now, notes, failures)
         updated[aid] = rec
         for c in pending:
             news.append(dict(
@@ -579,13 +590,7 @@ def run(repo: str | os.PathLike, cache: str | os.PathLike | None = None, threads
                 page=c.get('page') or '',
             ))
 
-    summary = dict(
-        total=len(updated),
-        ok=sum(1 for e in updated.values() if (e or {}).get('status') == 'ok'),
-        failed=sum(1 for e in updated.values() if (e or {}).get('status') not in ('ok', None)),
-        pages=sum(1 for e in updated.values() for p in ((e or {}).get('pages') or []) if p.get('status') == 'ok'),
-        new_candidates=sum(len((e or {}).get('new') or []) for e in updated.values()),
-    )
+    summary = _summary(updated)
     out_state = dict(
         updated=today, generated=now,
         summary=summary,
@@ -619,23 +624,24 @@ def main() -> None:
         update_baseline=a.update_baseline,
         only=a.only.split(',') if a.only else None, no_network=a.no_network, timeout=a.timeout,
     )
-    for n in res['notes']:
-        if n.startswith('web/') and 'خط الأساس' in n:
-            continue
-        print('[NOTE]', n)
-    for i, n in enumerate(res['news'], 1):
-        print(f"[NEW] {n['source']:16} {n['date'] or '????-??-??'}  {n['title'][:90]}")
-        print(f"      url : {n['url']}")
-        print(f"      page: {n.get('page') or ''}")
-        print(f"      next: {n['action']}")
     s = res['summary']
-    print(f"WEBSITES: authorities={s['total']} ok={s['ok']} failed={s['failed']} "
-          f"pages={s['pages']} new={s['new_candidates']}")
-    if res['failures']:
-        print('FAILED:', ', '.join(f"{x['id']}({x['error']})" for x in res['failures']))
     if a.json:
         print(json.dumps(dict(summary=s, notes=res['notes'], news=res['news'],
                               failures=res['failures']), ensure_ascii=False, indent=1))
+    else:
+        for n in res['notes']:
+            if n.startswith('web/') and 'خط الأساس' in n:
+                continue
+            print('[NOTE]', n)
+        for i, n in enumerate(res['news'], 1):
+            print(f"[NEW] {n['source']:16} {n['date'] or '????-??-??'}  {n['title'][:90]}")
+            print(f"      url : {n['url']}")
+            print(f"      page: {n.get('page') or ''}")
+            print(f"      next: {n['action']}")
+        print(f"WEBSITES: authorities={s['total']} ok={s['ok']} failed={s['failed']} "
+              f"pages={s['pages']} new={s['new_candidates']}")
+        if res['failures']:
+            print('FAILED:', ', '.join(f"{x['id']}({x['error']})" for x in res['failures']))
     if a.strict and res['news']:
         sys.exit(1)
 

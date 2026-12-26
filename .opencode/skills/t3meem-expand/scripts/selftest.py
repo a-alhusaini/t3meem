@@ -9,21 +9,29 @@ cached HTTP fetcher (against a local ephemeral HTTP server, no internet).
 from __future__ import annotations
 
 import argparse
+import contextlib
 import http.server
+import io
+import json
 import shutil
 import sys
 import tempfile
 import threading
 import unittest
+import urllib.parse as up
 from pathlib import Path
+from unittest import mock
 
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 import common as cm
+import coverage_audit as ca
 import expand as exp
 import inspect_websites as iw
+import monitor as mon
 import sources as src
+import watch_indexes as wi
 
 
 class TextAndDatesTest(unittest.TestCase):
@@ -282,6 +290,474 @@ class ExpandWorkflowTest(unittest.TestCase):
             self.assertIn('cma-1', text)
             self.assertIn('RESULT: 0 gap(s)', text)
             self.assertIn('CLEAN', text)
+
+
+class SharedHelpersTest(unittest.TestCase):
+    def test_classify_non_circular(self):
+        self.assertIn('استطلاع', cm.classify_non_circular('تستطلع الهيئة رأي العموم'))
+        self.assertIsNone(cm.classify_non_circular('تعميم بشأن ضوابط'))
+
+    def test_archived_by_paths_and_numbers(self):
+        items = [dict(id='a', title='تعميم أول', num='111', source='https://x/node/1',
+                      note='', html='', pdf='')]
+        self.assertEqual(cm.archived_by_paths(items, 'غير مطابق', paths=['/node/1']), 'a')
+        self.assertEqual(cm.archived_by_paths(items, 'تعميم أول'), 'a')
+        self.assertEqual(cm.archived_by_paths(items, '', extra_nums=['111']), 'a')
+        self.assertIsNone(cm.archived_by_paths(items, 'غير مطابق', paths=['/node/2']))
+
+    def test_sweep_entry_for_authority(self):
+        sweeps = dict(zatca=dict(checked='2026-12-21'),
+                      authorities=dict(moj=dict(checked='2026-12-20')))
+        self.assertEqual(cm.sweep_entry_for_authority(
+            dict(id='zatca', ledger=False, sweep_key='zatca'), sweeps)['checked'], '2026-12-21')
+        self.assertEqual(cm.sweep_entry_for_authority(
+            dict(id='moj'), sweeps)['checked'], '2026-12-20')
+        self.assertEqual(cm.sweep_entry_for_authority(dict(id='none'), sweeps), {})
+
+
+class WatchIndexesTest(unittest.TestCase):
+    def _page(self, titles):
+        lis = ''.join(f'<li><a href="/c/{i}">{t}</a></li>' for i, t in enumerate(titles))
+        return f'<html><ul id="idx-agency">{lis}</ul></html>'
+
+    def test_parse_agency_and_keys(self):
+        html = ('<ul id="idx-agency"><li><a href="/c/1"> تعميم&nbsp;أول </a></li>'
+                '<li><a href="https://other.example/x">تعميم ثان</a></li>'
+                '<li><a href="/c/3"> </a></li></ul>')
+        items = wi.parse_agency(html, 'https://rufof.com/base/')
+        self.assertEqual([i['title'] for i in items], ['تعميم أول', 'تعميم ثان'])
+        self.assertEqual(items[0]['url'], 'https://rufof.com/c/1')
+        self.assertEqual(items[1]['url'], 'https://other.example/x')
+        self.assertIsNone(wi.parse_agency('<html>no list</html>', 'https://x/'))
+        self.assertEqual(wi.key_of('تعميم   جديد'), wi.key_of('تعميم جديد'))
+        self.assertEqual(len(wi.key_of('عنوان')), 12)
+
+    def test_run_lifecycle_baseline_and_reset(self):
+        pages = {aid: self._page(['تعميم قديم']) for aid, _ in wi.AGENCIES}
+
+        def fake_fetch(url):
+            for aid, ar in wi.AGENCIES:
+                if url == wi.BASE + up.quote(ar):
+                    return pages[aid]
+            return ''
+
+        with tempfile.TemporaryDirectory() as td, mock.patch.object(wi, 'fetch', side_effect=fake_fetch):
+            root = Path(td)
+            (root / '_data').mkdir()
+            news, notes = wi.run(root)
+            self.assertEqual(news, [])
+            self.assertEqual(len(notes), 5)
+            self.assertTrue(all('أُنشئ خط الأساس' in n for n in notes))
+            state = json.loads((root / '_data/watch_state.json').read_text(encoding='utf-8'))
+            self.assertTrue(all(len(state['rufof'][aid]['keys']) == 1 for aid, _ in wi.AGENCIES))
+
+            pages['ia'] = self._page(['تعميم قديم', 'تعميم جديد'])
+            news, notes = wi.run(root)
+            self.assertEqual(len(news), 1)
+            self.assertEqual(news[0]['source'], 'rufof:ia')
+            self.assertEqual(news[0]['title'], 'تعميم جديد')
+            state = json.loads((root / '_data/watch_state.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(state['rufof']['ia']['keys']), 1)  # pending not accepted yet
+
+            news, notes = wi.run(root, update=True)
+            self.assertEqual(news, [])
+            state = json.loads((root / '_data/watch_state.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(state['rufof']['ia']['keys']), 2)
+
+            pages['sama'] = '<html>broken index</html>'
+            news, notes = wi.run(root)
+            self.assertEqual(news, [])
+            self.assertTrue(any('rufof/sama' in n and 'تعذّر جلب الفهرس' in n for n in notes))
+            state = json.loads((root / '_data/watch_state.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(state['rufof']['sama']['keys']), 1)
+
+            pages['hrsd'] = self._page(['تعميم قديم'] + [f'تعميم جديد {i}' for i in range(201)])
+            news, notes = wi.run(root)
+            self.assertFalse(any(n['source'] == 'rufof:hrsd' for n in news))
+            self.assertTrue(any('rufof/hrsd' in n and 'قفزة كبيرة' in n for n in notes))
+            state = json.loads((root / '_data/watch_state.json').read_text(encoding='utf-8'))
+            self.assertEqual(len(state['rufof']['hrsd']['keys']), 202)
+
+
+class _DynamicHandler(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        body = getattr(self.server, 'pages', {}).get(self.path)
+        if body is None:
+            self.send_response(404)
+            self.end_headers()
+            self.wfile.write(b'not found')
+            return
+        data = body.encode('utf-8')
+        self.send_response(200)
+        self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, *args):
+        pass
+
+
+class InspectWebsitesRunTest(unittest.TestCase):
+    def _setup(self, root, base, auths):
+        data = root / '_data'
+        (root / 'docs').mkdir(parents=True)
+        data.mkdir()
+        cm.save_json(data / 'authorities.json', auths)
+        cm.save_json(data / 'circulars.json', [])
+        cm.save_json(data / 'sweep_log.json', {})
+
+    def test_run_baseline_diff_update_and_failure(self):
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), _DynamicHandler)
+        srv.pages = {'/': '<html><body><a href="/c1">تعميم قديم بشأن ضوابط</a></body></html>'}
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        old_cache = cm.CACHE_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root, cache = Path(td) / 'repo', Path(td) / 'cache'
+                self._setup(root, '', [dict(id='a1', name='الجهة التجريبية', method='manual',
+                                            listing=f'http://127.0.0.1:{srv.server_address[1]}/')])
+                res = iw.run(root, cache=cache, threads=1, follow=1, force=True)
+                self.assertEqual(res['news'], [])
+                self.assertEqual(res['summary'], dict(total=1, ok=1, failed=0, pages=1, new_candidates=0))
+                state = json.loads((root / '_data/inspection_state.json').read_text(encoding='utf-8'))
+                self.assertEqual(len(state['authorities']['a1']['keys']), 1)
+                report = (root / 'docs/WEBSITE_INSPECTIONS.md').read_text(encoding='utf-8')
+                self.assertIn('الجهة التجريبية', report)
+                self.assertIn('✅ OK', report)
+
+                srv.pages['/'] = ('<html><body><a href="/c1">تعميم قديم بشأن ضوابط</a>'
+                                  '<a href="/c2">تعميم جديد بشأن ضوابط</a></body></html>')
+                res = iw.run(root, cache=cache, threads=1, follow=1, force=True)
+                self.assertEqual(len(res['news']), 1)
+                self.assertEqual(res['news'][0]['source'], 'web:a1')
+                self.assertEqual(res['news'][0]['title'], 'تعميم جديد بشأن ضوابط')
+                state = json.loads((root / '_data/inspection_state.json').read_text(encoding='utf-8'))
+                self.assertEqual(len(state['authorities']['a1']['keys']), 1)
+                self.assertEqual(len(state['authorities']['a1']['new']), 1)
+                self.assertEqual(res['summary']['new_candidates'], 1)
+
+                res = iw.run(root, cache=cache, threads=1, follow=1, force=True, update_baseline=True)
+                self.assertEqual(res['news'], [])
+                state = json.loads((root / '_data/inspection_state.json').read_text(encoding='utf-8'))
+                self.assertEqual(len(state['authorities']['a1']['keys']), 2)
+                self.assertEqual(state['authorities']['a1']['new'], [])
+
+                base = f'http://127.0.0.1:{srv.server_address[1]}'
+                cm.save_json(root / '_data/authorities.json', [
+                    dict(id='a1', name='الجهة التجريبية', method='manual', listing=base + '/'),
+                    dict(id='bad', name='جهة محجوبة', method='manual', listing=base + '/missing'),
+                ])
+                res = iw.run(root, cache=cache, threads=1, follow=1, force=True)
+                self.assertEqual(res['summary']['total'], 2)
+                self.assertEqual(res['summary']['failed'], 1)
+                self.assertEqual([f['id'] for f in res['failures']], ['bad'])
+                state = json.loads((root / '_data/inspection_state.json').read_text(encoding='utf-8'))
+                self.assertEqual(state['authorities']['bad']['status'], 'failed')
+                self.assertEqual(state['authorities']['bad']['error'], 'http_404')
+                report = (root / 'docs/WEBSITE_INSPECTIONS.md').read_text(encoding='utf-8')
+                self.assertIn('مواقع تحتاج فحصًا يدويًا', report)
+
+                res_off = iw.run(root, cache=cache, no_network=True)
+                self.assertEqual(res_off['news'], [])
+                self.assertIn('تم تخطي الشبكة', res_off['notes'][0])
+                self.assertEqual(res_off['summary']['total'], 2)
+        finally:
+            cm.CACHE_DIR = old_cache
+            srv.shutdown()
+            srv.server_close()
+
+
+class CoverageAuditTest(unittest.TestCase):
+    def _make_repo(self, root):
+        data = root / '_data'
+        (root / 'docs').mkdir(parents=True)
+        data.mkdir()
+        cm.save_json(data / 'window.json', dict(
+            since='2026-12-01', until='2026-12-10', collected='2026-12-11',
+            recent_start='2026-12-01', label_ar='نافذة', recent_label_ar='أخيرة'))
+        cm.save_json(data / 'circulars.json', [
+            dict(id='c1', title='تعميم أول بشأن ضوابط', num='111',
+                 source='https://sama.example/node/1', note='', entity='جهة',
+                 greg='2026-12-02', kind='تعميم', issuer=None, hijri=None,
+                 pdf='/assets/pdf/c1.pdf', html=None),
+            dict(id='c2', title='تعميم ثان بشأن إجراءات', num='222',
+                 source='https://zatca.example/a', note='', entity='جهة',
+                 greg='2026-12-03', kind='تعميم', issuer=None, hijri=None,
+                 pdf='/assets/pdf/c2.pdf', html=None),
+        ])
+        cm.save_json(data / 'bawadir_window.json', dict(
+            since='2026-12-01', until='2026-12-10', items=[
+                dict(title='تعميم أول بشأن ضوابط', date='2026-12-02',
+                     source='https://sama.example/node/1', url='https://sama.example/node/1', notation=''),
+                dict(title='دليل إرشادي', date='2026-12-03', notation='guide', url='https://b/1'),
+                dict(title='قرار تنظيمي', date='2026-12-04', notation='regulation', url='https://b/2'),
+                dict(title='خبر صحفي', date='2026-12-05', notation='', url='https://b/3'),
+            ]))
+        cm.save_json(data / 'uqn_issues.json', [
+            dict(date='2026-12-04', issue='44900', found=[])])
+        cm.save_json(data / 'sweep_log.json', dict(
+            zatca=dict(label='هيئة الزكاة', urls=['https://zatca.example'],
+                       checked='2026-12-11', found=['c2'], notes='ok'),
+            chambers=dict(label='الغرف', urls=['https://chambers.example'],
+                          checked='2026-12-11', found=[], notes='no new'),
+            web_search=dict(label='بحث', queries=['q'], checked='2026-12-11',
+                            found=[], notes='no new'),
+            cma_pdf_dates=dict(checked_files={}),
+            authorities=dict(moj=dict(checked='2026-12-11', found=[], notes='manual ok')),
+            dismissed=[]))
+        cm.save_json(data / 'authorities.json', [
+            dict(id='zatca', name='الزكاة', method='manual', ledger=False,
+                 sweep_key='zatca', listing='https://zatca.example'),
+            dict(id='chambers', name='الغرف', method='manual', ledger=False,
+                 sweep_key='chambers', listing='https://chambers.example'),
+            dict(id='ia', name='هيئة التأمين', method='manual', listing='https://ia.example'),
+            dict(id='moj', name='وزارة العدل', method='manual', listing='https://moj.example'),
+            dict(id='cma', name='هيئة السوق', method='auto', listing='https://cma.example'),
+        ])
+        cm.save_json(data / 'inspection_state.json', dict(authorities=dict(
+            ia=dict(status='ok', date='2026-12-11', http_status=200, new=[],
+                    pages=[dict(status='ok')]),
+            cma=dict(status='ok', date='2026-12-11', new=[], pages=[]),
+        )))
+        cache = root / 'cache'
+        cache.mkdir()
+        (cache / 'items.jsonl').write_text('\n'.join(json.dumps(x, ensure_ascii=False) for x in [
+            dict(slug='c1', title='تعميم أول بشأن ضوابط', kind='تعميم', greg='2026-12-02'),
+            dict(slug='d1', title='قرار وزاري', kind='قرار', greg='2026-12-04'),
+            dict(slug='s1', title='تعميم المساهمين – شركة', kind='تعميم', greg='2026-12-05'),
+        ]) + '\n', encoding='utf-8')
+        return cache
+
+    def test_offline_ledger_clean_and_outputs(self):
+        old_cache = cm.CACHE_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                cache = self._make_repo(root)
+                res = ca.run(root, cache=cache, no_network=True, write=True)
+                s = res['summary']
+                self.assertEqual(s['gaps'], 0)
+                self.assertEqual(s['orphans'], 0)
+                self.assertEqual(s['archived_items'], 2)
+                self.assertEqual(s['sources'], 8)
+                self.assertEqual(s['archived'], 3)
+                self.assertEqual(s['excluded'], 8)
+                self.assertEqual([x['id'] for x in res['sources']], [
+                    'arbiter', 'bawadir', 'uqn', 'zatca', 'chambers', 'web_search',
+                    'auth:ia', 'auth:moj'])
+                self.assertTrue((root / '_data/coverage.json').exists())
+                summary_file = json.loads((root / '_data/coverage_summary.json').read_text(encoding='utf-8'))
+                self.assertEqual(summary_file['summary'], s)
+                self.assertEqual(summary_file['sources']['arbiter'],
+                                 dict(candidates=3, archived=1, excluded=2, gaps=0))
+                report = (root / 'docs/COVERAGE.md').read_text(encoding='utf-8')
+                self.assertIn('# تقرير التغطية والاكتمال', report)
+                self.assertIn('فراغات: **0**', report)
+                self.assertIn('auth:ia', report)
+        finally:
+            cm.CACHE_DIR = old_cache
+
+    def test_orphans_and_stale_authority_are_gaps(self):
+        old_cache = cm.CACHE_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                cache = self._make_repo(root)
+                circ = json.loads((root / '_data/circulars.json').read_text(encoding='utf-8'))
+                circ.append(dict(id='orphan1', title='سند بلا مصدر', num=None,
+                                 source='', note='', entity='جهة', greg='2026-12-05',
+                                 kind='تعميم', issuer=None, hijri=None, pdf=None, html=None))
+                cm.save_json(root / '_data/circulars.json', circ)
+                sweeps = json.loads((root / '_data/sweep_log.json').read_text(encoding='utf-8'))
+                sweeps['authorities']['stale'] = dict(checked='2026-11-01', found=[], notes='old')
+                cm.save_json(root / '_data/sweep_log.json', sweeps)
+                auths = json.loads((root / '_data/authorities.json').read_text(encoding='utf-8'))
+                auths.append(dict(id='stale', name='جهة قديمة', method='manual', listing='https://old.example'))
+                cm.save_json(root / '_data/authorities.json', auths)
+                res = ca.run(root, cache=cache, no_network=True, write=False)
+                self.assertEqual(res['summary']['orphans'], 1)
+                self.assertEqual(res['summary']['gaps'], 2)  # orphan + stale authority
+                by_id = {x['id']: x for x in res['sources']}
+                self.assertEqual(by_id['orphans']['candidates'][0]['title'], 'orphan1')
+                stale_gaps = [c for c in by_id['auth:stale']['candidates'] if c['disposition'] == 'gap']
+                self.assertEqual(stale_gaps[0]['title'], 'فحص قديم')
+        finally:
+            cm.CACHE_DIR = old_cache
+
+    def test_source_entry_classification(self):
+        items = [dict(id='c1', title='تعميم أول بشأن ضوابط', num='111',
+                      source='https://sama.example/node/1', note='', html='', pdf='')]
+        empty = ca._sama_source('', items, '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(empty['counts']['gaps'], 1)
+        sama_html = ('<tr><td><a href="/ar/node/1">111</a></td>'
+                     '<td><a href="/x">تعميم أول بشأن ضوابط</a></td>'
+                     '<td>1448-05-18</td><td>02/12/2026</td></tr>')
+        sama = ca._sama_source(sama_html, items, '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(sama['counts'], dict(candidates=1, archived=1, excluded=0, gaps=0))
+
+        pr_html = ('<h3 title="تعمم هيئة السوق المالية شيئًا">x</h3>'
+                   '<a href="/MediaCenter/PR/Pages/foo.aspx">x</a><div class="text"> 03-ديسمبر-2026</div>')
+        gap = ca._cma_card_source('cma_pr', 'PR', 'u', pr_html, src.parse_cma_pr, 'PR',
+                                  [], '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(gap['candidates'][0]['disposition'], 'gap')
+        archived = ca._cma_card_source('cma_pr', 'PR', 'u', pr_html, src.parse_cma_pr, 'PR',
+                                       [dict(id='c1', title='تعمم هيئة السوق المالية شيئًا',
+                                             source='/MediaCenter/PR/Pages/foo.aspx', note='')],
+                                       '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(archived['candidates'][0]['ref'], 'c1')
+        noncirc = ca._cma_card_source(
+            'cma_pr', 'PR', 'u',
+            ('<h3 title="إعلان من هيئة السوق المالية بشأن الموافقة على طرح">x</h3>'
+             '<a href="/MediaCenter/PR/Pages/bar.aspx">x</a><div class="text"> 03-ديسمبر-2026</div>'),
+            src.parse_cma_pr, 'PR', [], '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(noncirc['candidates'][0]['disposition'], 'excluded')
+
+        cma_html = ('<h3 title="تعميم 2613974 بشأن التعاملات">x</h3>'
+                    '<a href="/RulesRegulations/circulars/Documents/Circular152.pdf">PDF</a>')
+        cma_gap = ca._cma_circulars_source(cma_html, [], {}, '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(cma_gap['candidates'][0]['disposition'], 'gap')
+        cma_excl = ca._cma_circulars_source(
+            cma_html, [], dict(cma_pdf_dates=dict(checked_files={'Circular152.pdf': 'قديم'})),
+            '2026-12-01', '2026-12-10', '2026-12-11')
+        self.assertEqual(cma_excl['candidates'][0]['disposition'], 'excluded')
+
+    def test_cli_json_only(self):
+        old_cache = cm.CACHE_DIR
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                root = Path(td)
+                cache = self._make_repo(root)
+                out = io.StringIO()
+                with mock.patch.object(sys, 'argv', [
+                        'coverage_audit.py', '--repo', str(root), '--cache', str(cache),
+                        '--no-network', '--no-write', '--json']), contextlib.redirect_stdout(out):
+                    with self.assertRaises(SystemExit) as cmx:
+                        ca.main()
+                self.assertEqual(cmx.exception.code, 0)
+                payload = json.loads(out.getvalue())
+                self.assertEqual(payload['summary']['gaps'], 0)
+        finally:
+            cm.CACHE_DIR = old_cache
+
+
+class MonitorTest(unittest.TestCase):
+    def test_resolve_range(self):
+        self.assertEqual(mon.resolve_range({'until': '2026-12-22'}, None, None, '2026-12-26'),
+                         ('2026-12-23', '2026-12-26'))
+        self.assertEqual(mon.resolve_range({'until': '2026-12-22'}, '2026-12-01', '2026-12-21', '2026-12-26'),
+                         ('2026-12-01', '2026-12-21'))
+        self.assertEqual(mon.resolve_range({'until': '2026-12-22'}, None, None, '2026-12-22'),
+                         ('2026-12-23', '2026-12-22'))
+
+    def test_parse_harvester_gaps(self):
+        feed = mon.parse_feed_gaps(
+            '[GAP] hrsd       2026-12-21 | تعميم بشأن شيء\n'
+            '      url: https://hrsd.example/1\n'
+            'RESULT: 1 circular-like feed candidate(s) to review\n')
+        self.assertEqual(len(feed), 1)
+        self.assertEqual(feed[0]['source'], 'feed')
+        self.assertEqual(feed[0]['date'], '2026-12-21')
+        self.assertEqual(feed[0]['title'], 'تعميم بشأن شيء')
+        self.assertEqual(feed[0]['url'], 'https://hrsd.example/1')
+        feed_undated = mon.parse_feed_gaps('[GAP] hrsd        | تعميم بلا تاريخ\n      url: https://hrsd.example/2\n')
+        self.assertEqual((feed_undated[0]['date'], feed_undated[0]['title'], feed_undated[0]['url']),
+                         ('', 'تعميم بلا تاريخ', 'https://hrsd.example/2'))
+
+        ia = mon.parse_ia_gaps('[GAP] 2026-12-21 | عنوان | https://ia.example/1.pdf\n')
+        self.assertEqual((ia[0]['source'], ia[0]['date'], ia[0]['title'], ia[0]['url']),
+                         ('IA-direct', '2026-12-21', 'عنوان', 'https://ia.example/1.pdf'))
+        mt = mon.parse_mt_gaps('[GAP] 2026-12-21 | عنوان | https://mt.example/1.pdf\n')
+        self.assertEqual((mt[0]['source'], mt[0]['url']), ('MT', 'https://mt.example/1.pdf'))
+        mw = mon.parse_mawani_gaps('[GAP] 2026-12-21 | رقم 123 | عنوان | https://m.example/1.pdf\n')
+        self.assertEqual(mw[0]['title'], 'رقم 123 | عنوان')
+        self.assertEqual(mw[0]['url'], 'https://m.example/1.pdf')
+
+    def test_stale_manual_authorities(self):
+        auths = [
+            dict(id='ia', name='تأمين', method='manual', listing='https://ia'),
+            dict(id='moj', name='عدل', method='manual', listing='https://moj'),
+            dict(id='muhu', name='حج', method='manual', listing='https://muhu'),
+            dict(id='zatca', name='زكاة', method='manual', ledger=False, sweep_key='zatca'),
+            dict(id='cma', name='سوق', method='auto'),
+        ]
+        sweeps = dict(zatca=dict(checked='2026-12-11'), authorities=dict(ia=dict(checked='2026-12-11')))
+        ins = dict(
+            moj=dict(status='ok', date='2026-12-11', new=[]),
+            muhu=dict(status='failed', date='2026-12-11', error='http_403', new=[]),
+        )
+        stale = mon.stale_manual_authorities(auths, sweeps, ins, '2026-12-11')
+        self.assertEqual([x['id'] for x in stale], ['muhu'])
+        self.assertEqual(stale[0]['auto_status'], 'failed')
+        self.assertEqual(stale[0]['auto_error'], 'http_403')
+
+    def test_inbox_markdown(self):
+        news = [dict(source='web:a1', date='2026-12-24', title='عنوان جديد',
+                     url='https://x/c2', action='افتح الرابط', page='https://x/list')]
+        stale = [dict(id='muhu', name='وزارة الحج', url='https://haj.gov.sa/',
+                      auto_status='failed', auto_error='http_403')]
+        text = mon.inbox_markdown('2026-12-26', '2026-12-23', '2026-12-26', 50, news, stale)
+        self.assertIn('# صندوق الوارد', text)
+        self.assertIn('## 1. عنوان جديد', text)
+        self.assertIn('- الرابط: https://x/c2', text)
+        self.assertIn('- الصفحة: https://x/list', text)
+        self.assertIn('- [ ] وزارة الحج (`muhu`)', text)
+        self.assertIn('`http_403`', text)
+        empty = mon.inbox_markdown('2026-12-26', '2026-12-23', '2026-12-26', 50, [], [])
+        self.assertIn('لا توجد تعاميم جديدة معلّقة ضمن النطاق.', empty)
+        self.assertNotIn('## جهات تحتاج فحصًا يدويًا', empty)
+
+    def _repo(self, root):
+        data = root / '_data'
+        (root / 'docs').mkdir(parents=True)
+        data.mkdir()
+        cm.save_json(data / 'window.json', dict(
+            since='2026-12-01', until='2026-12-10', collected='2026-12-11'))
+        cm.save_json(data / 'circulars.json', [])
+        cm.save_json(data / 'sweep_log.json', {})
+        cm.save_json(data / 'uqn_issues.json', [])
+        cm.save_json(data / 'authorities.json', [
+            dict(id='ia', name='هيئة التأمين', method='manual', listing='https://ia.example')])
+        cm.save_json(data / 'inspection_state.json', dict(authorities=dict(
+            ia=dict(status='ok', date='2026-12-11', new=[], pages=[dict(status='ok')]))))
+        return root / 'cache'
+
+    def _run_monitor(self, root, cache, since, until):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, 'argv', [
+                'monitor.py', '--repo', str(root), '--cache', str(cache),
+                '--no-network', '--since', since, '--until', until, '--json']), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            with self.assertRaises(SystemExit) as cmx:
+                mon.main()
+        return cmx.exception.code, json.loads(out.getvalue()), err.getvalue()
+
+    def test_cli_offline_json_and_inbox(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cache = self._repo(root)
+            code, payload, _err = self._run_monitor(root, cache, '2026-12-05', '2026-12-10')
+            self.assertEqual(code, 0)
+            self.assertEqual(payload['new'], [])
+            self.assertEqual(payload['manual_to_recheck'], [])
+            inbox = (root / 'docs/INBOX.md').read_text(encoding='utf-8')
+            self.assertIn('لا توجد تعاميم جديدة معلّقة ضمن النطاق.', inbox)
+
+            auths = json.loads((root / '_data/authorities.json').read_text(encoding='utf-8'))
+            auths.append(dict(id='muhu', name='وزارة الحج', method='manual', listing='https://haj.gov.sa/'))
+            cm.save_json(root / '_data/authorities.json', auths)
+            code, payload, _err = self._run_monitor(root, cache, '2026-12-05', '2026-12-10')
+            self.assertEqual(code, 1)
+            self.assertEqual([x['id'] for x in payload['manual_to_recheck']], ['muhu'])
+            inbox = (root / 'docs/INBOX.md').read_text(encoding='utf-8')
+            self.assertIn('جهات تحتاج فحصًا يدويًا مؤرّخًا', inbox)
+
+            cm.save_json(root / '_data/authorities.json', auths[:1])
+            code, payload, _err = self._run_monitor(root, cache, '2026-12-04', '2026-12-04')
+            self.assertEqual(code, 1)
+            self.assertEqual(payload['new'][0]['source'], 'UmmAlQura')
+            self.assertEqual(payload['new'][0]['date'], '2026-12-04')
 
 
 if __name__ == '__main__':
