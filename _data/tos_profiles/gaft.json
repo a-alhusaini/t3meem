@@ -1,0 +1,334 @@
+{
+  "id": "gaft",
+  "authority": "الهيئة العامة للتجارة الخارجية (GAFT)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت الهيئة العامة للتجارة الخارجية (gaft) عبر gaft.gov.sa: البروفايل _data/fetch_profiles/gaft.json وdocs/fetch/gaft.md، مدخل authorities (method=manual, bawadir_id=gaft)، _data/feeds.json (لا خلاصة لـ gaft)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py، إضافة إلى مكوّن بوادر المشترك لأن gaft تظهر في لقطته (16 عنصرًا). robots.txt على gaft.gov.sa يعيد HTTP 200 (70 bytes) بـ «User-agent: *» و«Disallow:» فارغ وبلا Crawl-delay، فجميع المسارات المستخدمة (3 صفحات HTML + 8 روابط PDF مكتشفة + الرئيسية) مسموحة وفق RFC 9309 longest-match. TLS يتحقق بنجاح (ssl_verify_result=0) ولا تُستخدم SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا RSS/Atom ولا sitemap في الجلب الفعلي. شروط الاستخدام لا تمنع الحصد الآلي صراحةً لكنها تحظر اعتراض التشغيل الصحيح وفرض حمل كبير، وسياسة حقوق الملكية الفكرية تحظر صراحةً «إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة». الأرشيف الحالي لا يحتوي أي عنصر أو PDF/HTML لـ gaft (0 في circulars/manual_items/arbiter_items ولا assets)، فلا إعادة نشر حالية. الحكم conditional بسبب الحذر من حقوق النشر عند أي أرشفة مستقبلية، واستخدام User-Agent متصفح مزيف (common.UA Chrome/122)، وغياب فحص robots/Crawl-delay برمجيًا، وخطر -k الكامن في common.py رغم عدم الحاجة إليه هنا؛ كما أن bawadir_probe.py يخالف شروط بوادر 8(b) بسحب regulator=gaft ضمن 78 جهة (GLOBAL/SHARED لا يحدد حكم gaft لأن لها بروفايلًا رسميًا مباشرًا).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gaft.json + docs/fetch/gaft.md — gaft.gov.sa (قسم الإعلانات والتعاميم HTML + الأنظمة واللوائح + النسخة الإنجليزية + روابط PDF المكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://gaft.gov.sa/",
+        "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+        "https://gaft.gov.sa/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d9%88-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a6%d8%ad/",
+        "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations",
+        "https://gaft.gov.sa/media/pkmnuehy/%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A8%D8%AF%D8%A1-%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82.pdf",
+        "https://gaft.gov.sa/media/n3oftxvz/%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A8%D8%AF%D8%A1-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9-%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%8A%D9%84.pdf",
+        "https://gaft.gov.sa/media/citel5f5/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D8%A3%D8%BA%D8%B7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D9%84%D9%85%D9%86%D9%8A%D9%88%D9%85-%D8%B3%D9%87%D9%84%D8%A9-%D8%A7%D9%84%D9%81%D8%AA%D8%AD.pdf",
+        "https://gaft.gov.sa/media/yqubugpf/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A.pdf",
+        "https://gaft.gov.sa/media/lwrlejeo/%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A8%D8%AF%D8%A1-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A5%D8%BA%D8%B1%D8%A7%D9%82-%D8%B6%D8%AF-%D9%88%D8%B1%D8%A7%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D9%85%D9%86-%D9%85%D9%86%D8%AA%D8%AC-%D8%A7%D9%84%D9%88%D8%B1%D9%82-%D8%A7%D9%84%D9%85%D9%82%D9%88-%D9%89-19-%D8%A3%D8%BA%D8%B3%D8%B7%D8%B3-2026%D9%85.pdf",
+        "https://gaft.gov.sa/media/qyebf0dn/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D8%AA%D8%A7%D8%A6%D8%AC-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A%D8%A9-%D8%A3%D9%86%D8%A7%D8%A8%D9%8A%D8%A8-%D8%AD%D8%AF%D9%8A%D8%AF-%D8%A7%D9%84%D8%AF%D9%83%D8%AA%D8%A7%D9%8A%D9%84.pdf",
+        "https://gaft.gov.sa/media/ggoh42il/%D8%BA%D9%8A%D8%B1-%D8%B3%D8%B1%D9%8A-%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D9%86%D9%87%D8%A7%D8%A6%D9%8A-tio2.pdf",
+        "https://gaft.gov.sa/media/1pwju4xl/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9-%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A8%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%B1%D9%82%D9%85-55.pdf",
+        "https://gaft.gov.sa/media/rjbmxmjq/%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B4%D8%A3-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gaft.gov.sa/robots.txt عبر curl -L يعيد HTTP 200 text/plain (70 bytes، ssl_verify_result=0) بمحتوى حرفي: «User-agent: *\\nDisallow:\\n\\nSitemap: https://gaft.gov.sa/sitemap.xml». قاعدة Disallow فارغة (طول 0) فلا توجد أي مسارات محظورة؛ وSitemap توجيه أرشيفي لا يقيّد الوصول. وفق RFC 9309 (longest-match) جميع المسارات المستخدمة على المضيف gaft.gov.sa مسموحة لكلٍّ من common.UA (Mozilla/5.0 … Chrome/122.0 Safari/537.36) ولأي وكيل آخر (المجموعة User-agent: *). لا يوجد Crawl-delay. المضيف www.gaft.gov.sa لا يحل DNS (curl rc=6) ولا يستخدمه أي سكربت. لم يُعثر على robots.txt لمضيف آخر خاص بالجهة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9/",
+        "https://gaft.gov.sa/en/pages/privacy-policy/",
+        "https://gaft.gov.sa/en/pages/terms-and-conditions/",
+        "https://gaft.gov.sa/en/pages/access-to-information-policy/",
+        "https://gaft.gov.sa/en/pages/intellectual-property-policy/",
+        "https://gaft.gov.sa/en/pages/e-participation/open-data/"
+      ],
+      "terms_findings": "صفحات الشروط الرسمية في تذييل الرئيسية (عربي/إنجليزي) كلها HTTP 200: شروط الاستخدام (آخر تعديل الخميس 10 محرم 1447 الموافق 10 يوليو 2025) تنص تحت «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة»، ولا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً. سياسة الخصوصية (آخر تعديل 7 أكتوبر 2026) تخص البيانات الشخصية والكوكيز ولا تمنع الوصول الآلي. سياسة الوصول للمعلومات (5 أبريل 2026) تنظم طلبات الوصول إلى المعلومات العامة ولا تمنح ترخيص إعادة نشر أو API؛ وصفحة البيانات المفتوحة (عربي/إنجليزي، HTTP 200) تقول فقط «ترقبونا .. قريبًا / Coming Soon» فلا يوجد ترخيص بيانات مفتوحة أو شروط API. لكن سياسة حقوق الملكية الفكرية (آخر تعديل 13 أكتوبر 2026) تنص صراحةً: «تعد جميع المحتويات المتاحة على موقع الهيئة العامة للتجارة الخارجية، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة.» وبالإنجليزية: «The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited.» وتذييل الرئيسية: «جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026». المرشحات المسبقة لصفحات «تحميل» هي PDF لاتفاقيات تجارية (الدعم والإجراءات التعويضية، الوقاية، مكافحة الإغراق؛ HTTP 200 application/pdf) وليست شروط استخدام. لا توجد صفحة «سياسة الاستخدام الآمن» (المحاولة أعادت 404) ولا شروط API/بيانات مفتوحة منفصلة.",
+      "issues": [
+        "سياسة حقوق الملكية الفكرية تمنع صراحةً إعادة إنتاج/توزيع/تعديل أي محتوى من الموقع دون إذن كتابي مسبق؛ الأرشيف الحالي لا يعيد نشر أي محتوى gaft لكن أي أرشفة مستقبلية لملفات PDF أو لقطات HTML كاملة تتطلب إذنًا كتابيًا أو اكتفاء بالرابط الرسمي والبيانات الوصفية والإسناد",
+        "البروفايل لا يحدد ترويسة User-Agent خاصة (headers=[]) فيُستخدم common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) … Chrome/122.0 Safari/537.36»، وهو وكيل متصفح مزيف غير وصفي لا يذكر t3meem أو جهة اتصال",
+        "لا توجد شروط API/ترخيص بيانات مفتوحة (صفحة البيانات المفتوحة «قريبًا»)؛ الجلب قائم على HTML العام فقط وليس على ترخيص صريح",
+        "ملفات PDF المكتشفة (8 روابط في البروفايل، و23+6+23 رابط PDF معروضة في الصفحات الحية) لا تنزّلها السكربتات تلقائيًا؛ يجب الإبقاء على ذلك وعدم إعادة استضافتها علنًا دون إذن",
+        "البروفايل يذكر sitemap.xml الذي يعيد HTTP 200 (710 bytes) لكن لا سكربت يجلب sitemap؛ لا خلاصات RSS/Atom (/rss.xml و/atom.xml و/ar/rss.xml و/en/rss.xml تعيد 404) ولا JSON API"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة المستخدمة في طلبات gaft.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://gaft.gov.sa/",
+        "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+        "https://gaft.gov.sa/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d9%88-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a6%d8%ad/",
+        "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gaft.gov.sa/robots.txt عبر curl -L يعيد HTTP 200 text/plain (70 bytes، ssl_verify_result=0) بمحتوى حرفي: «User-agent: *\\nDisallow:\\n\\nSitemap: https://gaft.gov.sa/sitemap.xml». قاعدة Disallow فارغة (طول 0) فلا توجد أي مسارات محظورة؛ وSitemap توجيه أرشيفي لا يقيّد الوصول. وفق RFC 9309 (longest-match) جميع المسارات المستخدمة على المضيف gaft.gov.sa مسموحة لكلٍّ من common.UA (Mozilla/5.0 … Chrome/122.0 Safari/537.36) ولأي وكيل آخر (المجموعة User-agent: *). لا يوجد Crawl-delay. المضيف www.gaft.gov.sa لا يحل DNS (curl rc=6) ولا يستخدمه أي سكربت. لم يُعثر على robots.txt لمضيف آخر خاص بالجهة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9/",
+        "https://gaft.gov.sa/en/pages/privacy-policy/",
+        "https://gaft.gov.sa/en/pages/terms-and-conditions/",
+        "https://gaft.gov.sa/en/pages/access-to-information-policy/",
+        "https://gaft.gov.sa/en/pages/intellectual-property-policy/",
+        "https://gaft.gov.sa/en/pages/e-participation/open-data/"
+      ],
+      "terms_findings": "صفحات الشروط الرسمية في تذييل الرئيسية (عربي/إنجليزي) كلها HTTP 200: شروط الاستخدام (آخر تعديل الخميس 10 محرم 1447 الموافق 10 يوليو 2025) تنص تحت «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة»، ولا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً. سياسة الخصوصية (آخر تعديل 7 أكتوبر 2026) تخص البيانات الشخصية والكوكيز ولا تمنع الوصول الآلي. سياسة الوصول للمعلومات (5 أبريل 2026) تنظم طلبات الوصول إلى المعلومات العامة ولا تمنح ترخيص إعادة نشر أو API؛ وصفحة البيانات المفتوحة (عربي/إنجليزي، HTTP 200) تقول فقط «ترقبونا .. قريبًا / Coming Soon» فلا يوجد ترخيص بيانات مفتوحة أو شروط API. لكن سياسة حقوق الملكية الفكرية (آخر تعديل 13 أكتوبر 2026) تنص صراحةً: «تعد جميع المحتويات المتاحة على موقع الهيئة العامة للتجارة الخارجية، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة.» وبالإنجليزية: «The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited.» وتذييل الرئيسية: «جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026». المرشحات المسبقة لصفحات «تحميل» هي PDF لاتفاقيات تجارية (الدعم والإجراءات التعويضية، الوقاية، مكافحة الإغراق؛ HTTP 200 application/pdf) وليست شروط استخدام. لا توجد صفحة «سياسة الاستخدام الآمن» (المحاولة أعادت 404) ولا شروط API/بيانات مفتوحة منفصلة.",
+      "issues": [
+        "common.UA وكيل متصفح Chrome/122 مزيف وغير وصفي مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests)؛ لا هوية صادقة للمشروع",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 أو Crawl-delay برمجيًا؛ الاعتماد على أن robots الحالي يسمح بكل شيء (Disallow فارغ)",
+        "insecure_fallback=True افتراضيًا يعيد المحاولة بـ curl -k عند أي خطأ شهادة؛ لم يُستخدم فعليًا لأن gaft.gov.sa يجتاز TLS (ssl_verify_result=0) لكنه خطر سلوكي عام",
+        "الكاش 900 ثانية وretries=1 وتايم أوت 20-35 مهذبة نسبيًا، ولا يوجد تجاوز WAF/CAPTCHA/تسجيل دخول/paywall"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py + monitor.py — الفحص الدوري لموقع gaft.gov.sa (listing + مصادر البروفايل + تتبع صفحات)",
+      "strategy": "html-section",
+      "urls": [
+        "https://gaft.gov.sa/",
+        "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+        "https://gaft.gov.sa/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d9%88-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a6%d8%ad/",
+        "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gaft.gov.sa/robots.txt عبر curl -L يعيد HTTP 200 text/plain (70 bytes، ssl_verify_result=0) بمحتوى حرفي: «User-agent: *\\nDisallow:\\n\\nSitemap: https://gaft.gov.sa/sitemap.xml». قاعدة Disallow فارغة (طول 0) فلا توجد أي مسارات محظورة؛ وSitemap توجيه أرشيفي لا يقيّد الوصول. وفق RFC 9309 (longest-match) جميع المسارات المستخدمة على المضيف gaft.gov.sa مسموحة لكلٍّ من common.UA (Mozilla/5.0 … Chrome/122.0 Safari/537.36) ولأي وكيل آخر (المجموعة User-agent: *). لا يوجد Crawl-delay. المضيف www.gaft.gov.sa لا يحل DNS (curl rc=6) ولا يستخدمه أي سكربت. لم يُعثر على robots.txt لمضيف آخر خاص بالجهة. حالة _data/inspection_state.json لـ gaft (2026-12-22) تسجل status=ok وHTTP 200 وtls_insecure=false و3 صفحات ناجحة (الرئيسية + قسم الإعلانات والتعاميم + الأنظمة واللوائح).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9/",
+        "https://gaft.gov.sa/en/pages/privacy-policy/",
+        "https://gaft.gov.sa/en/pages/terms-and-conditions/",
+        "https://gaft.gov.sa/en/pages/access-to-information-policy/",
+        "https://gaft.gov.sa/en/pages/intellectual-property-policy/",
+        "https://gaft.gov.sa/en/pages/e-participation/open-data/"
+      ],
+      "terms_findings": "صفحات الشروط الرسمية في تذييل الرئيسية (عربي/إنجليزي) كلها HTTP 200: شروط الاستخدام (آخر تعديل الخميس 10 محرم 1447 الموافق 10 يوليو 2025) تنص تحت «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة»، ولا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً. سياسة الخصوصية (آخر تعديل 7 أكتوبر 2026) تخص البيانات الشخصية والكوكيز ولا تمنع الوصول الآلي. سياسة الوصول للمعلومات (5 أبريل 2026) تنظم طلبات الوصول إلى المعلومات العامة ولا تمنح ترخيص إعادة نشر أو API؛ وصفحة البيانات المفتوحة (عربي/إنجليزي، HTTP 200) تقول فقط «ترقبونا .. قريبًا / Coming Soon» فلا يوجد ترخيص بيانات مفتوحة أو شروط API. لكن سياسة حقوق الملكية الفكرية (آخر تعديل 13 أكتوبر 2026) تنص صراحةً: «تعد جميع المحتويات المتاحة على موقع الهيئة العامة للتجارة الخارجية، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة.» وبالإنجليزية: «The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited.» وتذييل الرئيسية: «جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026». المرشحات المسبقة لصفحات «تحميل» هي PDF لاتفاقيات تجارية (الدعم والإجراءات التعويضية، الوقاية، مكافحة الإغراق؛ HTTP 200 application/pdf) وليست شروط استخدام. لا توجد صفحة «سياسة الاستخدام الآمن» (المحاولة أعادت 404) ولا شروط API/بيانات مفتوحة منفصلة. الفحص الحالي منخفض الحجم فلا يخالف حظر الحمل الكبير؛ لا تنزيل PDF تلقائي (EXCLUDE_EXT) ولا تجاوز حماية.",
+      "issues": [
+        "inspect_websites.py لا يفحص robots.txt/Crawl-delay برمجيًا قبل الجلب أو قبل تتبع الروابط المكتشفة (حتى follow=2)؛ يعتمد على تسامح robots",
+        "monitor.py يستدعي iw.run(threads=12, follow=2) على جميع الجهات (~96)؛ الطلبات لكل جهة متسلسلة (حتى 3 مصادر بروفايل + 2 صفحة مكتشفة كحد أقصى لكل دورة) لكن لا حد معدل لكل مضيف عدا كاش 900s",
+        "يستخدم common.UA (Chrome 122) المزيف وcommon.fetch_page الذي قد يسقط إلى curl -k عند خطأ TLS (غير مستخدم هنا لأن TLS سليم)",
+        "مدخل _data/authorities.json يسمّي الطريقة method=manual مع bawadir_id=gaft؛ بعد إضافة البروفايل أصبح الفحص يستخدم مصادر fetch_urls، وinspection_state القديم (قبل البروفايل) جلب الرئيسية ثم قسمين مكتشفين"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي لبروفايل gaft",
+      "strategy": "html-section",
+      "urls": [
+        "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+        "https://gaft.gov.sa/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d9%88-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a6%d8%ad/",
+        "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gaft.gov.sa/robots.txt عبر curl -L يعيد HTTP 200 text/plain (70 bytes، ssl_verify_result=0) بمحتوى حرفي: «User-agent: *\\nDisallow:\\n\\nSitemap: https://gaft.gov.sa/sitemap.xml». قاعدة Disallow فارغة (طول 0) فلا توجد أي مسارات محظورة؛ وSitemap توجيه أرشيفي لا يقيّد الوصول. وفق RFC 9309 (longest-match) جميع المسارات المستخدمة على المضيف gaft.gov.sa مسموحة لكلٍّ من common.UA (Mozilla/5.0 … Chrome/122.0 Safari/537.36) ولأي وكيل آخر (المجموعة User-agent: *). لا يوجد Crawl-delay. المضيف www.gaft.gov.sa لا يحل DNS (curl rc=6) ولا يستخدمه أي سكربت. لم يُعثر على robots.txt لمضيف آخر خاص بالجهة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9/",
+        "https://gaft.gov.sa/en/pages/privacy-policy/",
+        "https://gaft.gov.sa/en/pages/terms-and-conditions/",
+        "https://gaft.gov.sa/en/pages/access-to-information-policy/",
+        "https://gaft.gov.sa/en/pages/intellectual-property-policy/",
+        "https://gaft.gov.sa/en/pages/e-participation/open-data/"
+      ],
+      "terms_findings": "صفحات الشروط الرسمية في تذييل الرئيسية (عربي/إنجليزي) كلها HTTP 200: شروط الاستخدام (آخر تعديل الخميس 10 محرم 1447 الموافق 10 يوليو 2025) تنص تحت «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة»، ولا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً. سياسة الخصوصية (آخر تعديل 7 أكتوبر 2026) تخص البيانات الشخصية والكوكيز ولا تمنع الوصول الآلي. سياسة الوصول للمعلومات (5 أبريل 2026) تنظم طلبات الوصول إلى المعلومات العامة ولا تمنح ترخيص إعادة نشر أو API؛ وصفحة البيانات المفتوحة (عربي/إنجليزي، HTTP 200) تقول فقط «ترقبونا .. قريبًا / Coming Soon» فلا يوجد ترخيص بيانات مفتوحة أو شروط API. لكن سياسة حقوق الملكية الفكرية (آخر تعديل 13 أكتوبر 2026) تنص صراحةً: «تعد جميع المحتويات المتاحة على موقع الهيئة العامة للتجارة الخارجية، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة.» وبالإنجليزية: «The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited.» وتذييل الرئيسية: «جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026». المرشحات المسبقة لصفحات «تحميل» هي PDF لاتفاقيات تجارية (الدعم والإجراءات التعويضية، الوقاية، مكافحة الإغراق؛ HTTP 200 application/pdf) وليست شروط استخدام. لا توجد صفحة «سياسة الاستخدام الآمن» (المحاولة أعادت 404) ولا شروط API/بيانات مفتوحة منفصلة. التحقق الحي يجلب 3 صفحات HTML فقط (force=True) بلا PDF ولا تسجيل دخول، فلا يشكل حملاً كبيرًا.",
+      "issues": [
+        "force=True يتجاوز الكاش المحلي في كل تشغيل لكنه 3 طلبات فقط في وضع --live",
+        "لا فحص robots/Crawl-delay برمجيًا ويستخدم common.UA المزيف",
+        "نتيجة الإثبات الحي 2026-12-26: [OK ] gaft (الهيئة العامة للتجارة الخارجية (GAFT)) | http=200 bytes=297643 candidates=1 kw=15"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py + _data/authorities.json + _data/sweep_log.json + _data/inspection_state.json — سجل التغطية المحلي (بلا طلب شبكي لـ gaft من coverage_audit)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://gaft.gov.sa/",
+        "https://bawadir.io/en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP إلى gaft.gov.sa؛ يقرأ _data/coverage.json/_data/bawadir_window.json/_data/inspection_state.json/_data/sweep_log.json/_data/authorities.json محليًا. المسار https://gaft.gov.sa/ نفسه مسموح في robots (Disallow فارغ) لكن لا ينطبق تقييم robots على مكوّن بلا شبكة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+        "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+        "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "مدخل التغطية auth:gaft (label «فحص يدوي — الهيئة العامة للتجارة الخارجية (GAFT)») وsweep_log.authorities.gaft (checked=2026-12-22) ملاحظتهما: «فُحص عبر لقطة بوادر (النافذة): 16 إصدارًا — other×15، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار).» وcounts: candidates=1 excluded=1 gaps=0. أي اعتماد على لقطة بوادر يخضع لشروط بوادر (البند 8(a)/(b))؛ وهو مصدر مقارنة فقط والأولوية للمصدر الرسمي.",
+      "issues": [
+        "ملاحظة التغطية والسجل اليدوي تستندان إلى «لقطة بوادر» (16 عنصرًا لـ gaft في النافذة) لا إلى محتوى مؤرشف فعلي من الموقع الرسمي؛ يجب تحديث السجل استنادًا إلى الفحص المباشر للموقع",
+        "GLOBAL/SHARED: استخدام لقطة بوادر الممسوحة آليًا يلامس البند 8(a) (عدم النسخ/إعادة النشر خارج الاستخدام الداخلي) والبند 8(b) (حظر scrape/crawl/robot)",
+        "لا توجد عناصر gaft في _data/circulars.json (50 عنصرًا) أو _data/manual_items.json (29) أو _data/arbiter_items.json (21) ولا ملفات gaft في assets/؛ أي لا إعادة استضافة حالية لمحتوى gaft"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/bawadir_probe.py + _data/bawadir_window.json — مجمّع بوادر المشترك (regulator=gaft ضمن 78 جهة) — GLOBAL/SHARED",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest&page=2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 bytes مفكوكًا، 283 bytes نقلًا مضغوطًا، ssl_verify_result=0): «User-agent: * / Allow: /» ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتتكرر لبوتات محددة) وبلا Crawl-delay. وفق RFC 9309 longest-match، مسار /en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest[&page=2] يطابق Allow: / (طول 1) ولا يطابق أي Disallow (لا /api/ ولا /en/browse? ولا partial=/count=) فهو Allowed. المخالفة تعاقدية في شروط بوادر لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والنسخة العربية https://bawadir.io/ar/terms (HTTP 200): «توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل؛ (هـ) تستخدم الخدمة على نحو مخالف للنظام أو بما يضرّ بتشغيلها.» البند 9 يقرر ملكية التصميم والبرمجيات والتجميع والملخصات والتصنيفات لبوادر مع بقاء الوثائق الرسمية لمصادرها. الصفحة الحية /en/regulators/gaft تعرض «42 instruments tracked» و«16 results» داخل النافذة، و_data/bawadir_window.json يحفظ 16 عنصر regulator=gaft؛ السكربت يجلب آليًا 78 صفحة جهة عبر ThreadPoolExecutor(8) وcommon.fetch، مخالفًا 8(b).",
+      "issues": [
+        "GLOBAL/SHARED (لا يحدد حكم gaft): تعارض صريح مع شروط خدمة بوادر البند 8(b) (scrape/crawl/robot/automated means) — bawadir_probe.py يجلب /en/regulators/<rid> لـ 78 جهة منها gaft آليًا في كل تشغيل",
+        "GLOBAL/SHARED: حفظ _data/bawadir_window.json (1,478 عنصرًا منها 16 لـ gaft) وتمريره إلى coverage_audit يلامس البند 8(a) (copy/republish/redistribute خارج الاستخدام الداخلي)",
+        "GLOBAL/SHARED: يستخدم ThreadPoolExecutor الافتراضي 8 خيوط بلا تأخير بين الطلبات وقد يصل إلى 4 صفحات لكل جهة (نظريًا مئات الطلبات) مع UA مزيف وretries=1 وكاش 900s فقط، ولا يفحص robots/Crawl-delay برمجيًا",
+        "gaft مدرج ضمن الجهات الحية في بوادر وتظهر 16 نتيجة في النافذة؛ لكن تدقيق gaft يعتمد على بروفايله الرسمي المباشر ولا يُحدد حكمه بمخالفة المجمّع (id=bawadir له تدقيق منفصل)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "الجرد الحي: المضيف الوحيد للموقع الرسمي هو gaft.gov.sa. fetch_urls في البروفايل = 3 صفحات HTML: قسم «الإعلانات والتعاميم لتحقيقات المعالجات التجارية» (HTTP 200 text/html 297,547 bytes)، «الأنظمة و اللوائح» (200 119,213 bytes)، والنسخة الإنجليزية «Notices and Circulars for Trade Remedies Investigations» (200 227,208 bytes). authority listing = https://gaft.gov.sa/ (200 175,877 bytes). discovered.circular_urls = 8 روابط PDF تحت /media/.../ (كلها HTTP 200 application/pdf بأحجام 479KB–11.7MB). الصفحات الحية تعرض 23 رابط PDF في القسم العربي و6 في الأنظمة واللوائح و23 في الإنجليزية. لا خلاصات RSS/Atom (/rss.xml و/atom.xml و/ar/rss.xml و/en/rss.xml تعيد 404 فارغة و/feed 404 HTML؛ _data/feeds.json فيه 6 خلاصات لا تشمل gaft). لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا JSON API مستخدم؛ يوجد نموذج تقييم HTML يشير إلى /api/Survey/SubmitPageRating لكن لا سكربت يستدعيه. sitemap.xml (HTTP 200 text/xml 710 bytes) معلن في robots ويشير إلى /ar/sitemap.xml (547 رابطًا) و/en/sitemap.xml (522 رابطًا) ولا يجلبها أي سكربت.",
+    "Robots: https://gaft.gov.sa/robots.txt يعيد HTTP 200 text/plain (70 bytes) بمحتوى «User-agent: *\\nDisallow:\\n\\nSitemap: https://gaft.gov.sa/sitemap.xml». Disallow فارغ فلا توجد قاعدة منع؛ وفق RFC 9309 longest-match جميع المسارات المستخدمة (الصفحات الثلاث، الرئيسية، وروابط /media/...pdf) مسموحة لكلٍّ من common.UA وأي User-Agent (المجموعة *). لا Crawl-delay. www.gaft.gov.sa لا يحل DNS ولا يُستخدم. لا يوجد robots محظور.",
+    "الشروط الرسمية: شروط الاستخدام (عربي https://gaft.gov.sa/pages/شروط-الاستخدام/ والإنجليزية /en/pages/terms-and-conditions/، HTTP 200) لا تمنع الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً؛ تمنع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة» (الإنجليزية: «Using any means, software, or procedure to interfere with or attempt to interfere with the proper operation of the platform»). سياسة الخصوصية (7 أكتوبر 2026) للبيانات الشخصية والكوكيز فقط. سياسة الوصول للمعلومات تنظم طلبات الوصول ولا تمنح ترخيص إعادة نشر. صفحة البيانات المفتوحة (عربي/إنجليزي، HTTP 200) تقول «ترقبونا .. قريبًا / Coming Soon» فلا ترخيص بيانات مفتوحة أو شروط API.",
+    "حقوق الملكية الفكرية: سياسة حقوق الملكية الفكرية (عربي/إنجليزي، HTTP 200، آخر تعديل 13 أكتوبر 2026) تنص: «يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة» / «The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited.» وتذييل الرئيسية «جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026». هذه قاعدة صريحة على إعادة الإنتاج/التوزيع/التعديل، لكنها لا تمنع الجلب الآلي بحد ذاته ولا توجد حاليًا أي إعادة استضافة علنية لمحتوى gaft.",
+    "السلوك الفعلي: لا تجاوز WAF أو TLS أو CAPTCHA أو تسجيل دخول أو paywall؛ TLS يتحقق بنجاح (ssl_verify_result=0) فلا يُستخدم curl -k. User-Agent المستخدم فعليًا هو common.UA «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (وكيل متصفح مزيف غير وصفي) مع BROWSER_HEADERS؛ البروفايل headers=[] و«User-Agent: Mozilla/5.0» ليس ترويسة فعلية. الوتيرة مهذبة: inspect/monitor يجلب حتى 3 مصادر بروفايل + حتى 2 صفحة داخلية مكتشفة لكل جهة لكل دورة، كاش 900s، retries=1، timeout 20-35، بلا تنزيل PDF تلقائي (EXCLUDE_EXT)؛ verify_site_profile --live يجلب 3 صفحات فقط بـ force=True. monitor يستخدم threads=12 على مستوى ~96 جهة لكن الطلبات لكل جهة متسلسلة؛ لا حد معدل لكل مضيف. لا فحص robots/Crawl-delay برمجيًا في أي سكربت (الاعتماد على Disallow الفارغ).",
+    "الأرشيف والإسناد: لا توجد عناصر gaft في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا مجلد assets/ ولا PDF/HTML معاد الاستضافة؛ لذلك لا توجد إعادة نشر حالية. روابط PDF في البروفايل تشير إلى المصدر الرسمي gaft.gov.sa/media/...؛ أي إدخال مستقبلي يجب أن يبقي رابط المصدر والإسناد للهيئة العامة للتجارة الخارجية وأن يتجنب نسخ النص/PDF كاملًا علنًا دون إذن كتابي.",
+    "المجمّعات والنطاق: gaft مدرج في bawadir.io (صفحة /en/regulators/gaft تعرض «42 instruments tracked» و«16 results» في نافذة 2026-09-21..2026-12-22، و_data/bawadir_window.json يحفظ 16 عنصر regulator=gaft). السجل اليدوي/التغطية (sweep_log/coverage) يذكر «فُحص عبر لقطة بوادر: 16 إصدارًا — other×15، regulation×1؛ لا تعاميم» وهذا اعتماد على لقطة مجمّع. لا وجود لـ gaft في arbiter_items أو watch_indexes (rufof). GLOBAL/SHARED: شروط بوادر البند 8(b) تمنع صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع النسخ/إعادة النشر خارج الاستخدام الداخلي؛ bawadir_probe.py يخالفها بسحب 78 جهة منها gaft. هذا خلل مشترك لا يحدد حكم gaft لأن لها بروفايل/مصادر رسمية مباشرة (id=bawadir له تدقيق منفصل).",
+    "المرشحات المسبقة: روابط «تحميل» الثلاثة (اتفاقية الدعم والإجراءات التعويضية، اتفاقية الوقاية، اتفاقية مكافحة الإغراق) هي PDFs لاتفاقيات تجارية (HTTP 200 application/pdf) وليست شروط استخدام؛ الشروط الفعلية موجودة في تذييل الرئيسية. محاولة صفحة «سياسة الاستخدام الآمن» أعادت HTTP 404."
+  ],
+  "required_changes": [
+    "GLOBAL/SHARED (لا يغير حكم gaft): إيقاف bawadir_probe.py أو الحصول على إذن كتابي من hello@bawadir.io قبل أي وصول آلي إلى bawadir.io (البند 8(b))، وعدم نسخ/إعادة توزيع بيانات بوادر خارج الاستخدام الداخلي (البند 8(a))؛ يُعالج ضمن تدقيق id=bawadir.",
+    "استبدال common.UA (Chrome/122 المزيف) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+رابط/بريد تواصل)» يوضح هوية المشروع والغرض، وعدم إرسال ترويسات توحي بمتصفح.",
+    "إضافة احترام برمجي لـ robots.txt يطبق RFC 9309 longest-match لكل مضيف ويحترم أي Crawl-delay قبل الطلبات وتتبع الروابط المكتشفة؛ وإيقاف/تسجيل أي مسار محظور.",
+    "عدم إعادة إنتاج أو توزيع أو تعديل محتوى gaft.gov.sa (نصوص/صور/PDF/لقطات HTML كاملة) علنًا دون إذن كتابي مسبق من الهيئة وفق سياسة حقوق الملكية الفكرية؛ الاكتفاء بالرابط الرسمي والبيانات الوصفية والإسناد أو الحصول على إذن/مراجعة قانونية قبل أي أرشفة كاملة.",
+    "تقييد insecure_fallback في common.fetch_page بحيث لا يسقط تلقائيًا إلى curl -k لكل خطأ TLS، وتوثيق أن gaft.gov.sa يتحقق بنجاح دون -k (ssl_verify_result=0)."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة الحالية المنخفضة: 3 مصادر HTML في البروفايل + تتبع حتى صفحتين داخليتين كحد أقصى (~5 طلبات/دورة gaft)، كاش 900s، retries=1، timeout 20-35، وبلا تنزيل PDF تلقائي (EXCLUDE_EXT)؛ عدم تشغيل أكثر من طلب متزامن على gaft.",
+    "الاكتفاء بروابط PDF الرسمية في gaft.gov.sa/media/... مع الإسناد الصريح للهيئة العامة للتجارة الخارجية في أي بطاقة مستقبلية، وعدم تعديل النصوص أو الإيحاء برعاية رسمية أو نشر ملفات PDF/نصوص كاملة دون إذن كتابي.",
+    "التحقق من TLS دون -k والاستمرار في ذلك (ssl_verify_result=0)؛ مراجعة دورية لـ robots.txt وصفحات الشروط/الخصوصية/الملكية الفكرية وتسجيل أي تغيير في _data/sweep_log.json.",
+    "تحديث ملاحظات coverage/sweep لـ gaft لتستند إلى الفحص المباشر للموقع الرسمي (والبروفايل) بدل الاكتفاء بوصف «فحص عبر لقطة بوادر»، مع الإبقاء على مقارنة بوادر كمصدر مقارنة داخلي فقط.",
+    "قياس الطلبات وتجنب إضافة نقاط داخلية مثل /api/Survey/SubmitPageRating أو أي نقاط API مستقبلية دون شروط API/إذن صريح."
+  ],
+  "evidence": [
+    {
+      "url": "https://gaft.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow:\n\nSitemap: https://gaft.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 70 bytes، ssl_verify_result=0. Disallow فارغ فلا مسارات محظورة؛ لا Crawl-delay؛ sitemap معلن فقط."
+    },
+    {
+      "url": "https://gaft.gov.sa/pages/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+      "quote": "القيود على الاستخدام عند استخدامك للموقع تقر بالامتناع عما يلي: … استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة. القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة. تاريخ آخر تعديل: الخميس 10 محرم 1447 الموافق 10 يوليو 2025 02:02 م بتوقيت السعودية",
+      "note": "HTTP 200 text/html ~102KB؛ شروط الاستخدام العربية. لا تذكر الحصد/الزحف/الروبوتات/تعدين البيانات صراحةً."
+    },
+    {
+      "url": "https://gaft.gov.sa/en/pages/terms-and-conditions/",
+      "quote": "Restrictions on Use By using this website, you agree to refrain from: … Using any means, software, or procedure to interfere with or attempt to interfere with the proper operation of the platform. Termination of Use … Last modified date: Thursday 10 Muharram 1447 corresponding 10 July 2025 02:02 PM KSA time",
+      "note": "HTTP 200 text/html ~86KB؛ النسخة الإنجليزية لصفحة «Disclaimer/Terms and conditions»؛ النص العربي هو المعتمد ويضيف حظر الحمل الكبير."
+    },
+    {
+      "url": "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9/",
+      "quote": "حقوق الملكية الفكرية تعد جميع المحتويات المتاحة على موقع الهيئة العامة للتجارة الخارجية، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة. أي استخدام غير مصرح به قد يؤدي إلى اتخاذ إجراءات قانونية ضد المخالفين. … تاريخ آخر تعديل: الثلاثاء 13 جمادى الأولى 1448 الموافق 13 أكتوبر 2026 11:56 ص بتوقيت السعودية",
+      "note": "HTTP 200 text/html ~104KB؛ سياسة حقوق الملكية الفكرية العربية — حظر صريح على إعادة الإنتاج/التوزيع/التعديل دون إذن كتابي مسبق."
+    },
+    {
+      "url": "https://gaft.gov.sa/en/pages/intellectual-property-policy/",
+      "quote": "All content available on the General Authority of Foreign Trade’s website, including texts, images, graphics, designs, and logos, are the property of the Authority and are protected under local and international intellectual property laws. The reproduction, distribution, or modification of any of these contents without prior written consent from the Authority is prohibited. Unauthorized use may result in legal action against violators.",
+      "note": "HTTP 200 text/html ~87KB؛ النسخة الإنجليزية تطابق الحظر العربي؛ Last modified 13 October 2026."
+    },
+    {
+      "url": "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+      "quote": "تم إعداد سياسة الخصوصية؛ لفهم كيفية التعامل مع البيانات الشخصية التي يتم جمعها … كما نود التنويه بأن استخدام موقع الهيئة يعد بمثابة موافقة من المستخدم على سياسة الخصوصية، بما يتفق مع المتطلبات النظامية بموجب نظام حماية البيانات الشخصية ولائحته التنفيذية. … تاريخ آخر تعديل: الأربعاء 7 ربيع الآخر 1448 الموافق 07 أكتوبر 2026 02:07 م",
+      "note": "HTTP 200 text/html ~110KB؛ سياسة الخصوصية للبيانات الشخصية والكوكيز ولا تتضمن منع حصد آلي."
+    },
+    {
+      "url": "https://gaft.gov.sa/pages/%D8%A7%D9%84%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%81%D8%AA%D9%88%D8%AD%D8%A9/",
+      "quote": "البيانات المفتوحة ترقبونا .. قريبًا",
+      "note": "HTTP 200 text/html ~98KB؛ صفحة البيانات المفتوحة العربية (والنسخة الإنجليزية تعرض «Open Data Coming Soon» HTTP 200) — لا يوجد ترخيص بيانات مفتوحة أو شروط API."
+    },
+    {
+      "url": "https://gaft.gov.sa/pages/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%88%D8%B5%D9%88%D9%84-%D9%84%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA/",
+      "quote": "تهدف هذه السياسة إلى تعزيز حق الأفراد في الوصول إلى المعلومات العامة – غير السرية – … 4. الخطوات الرئيسة للوصول الى المعلومات أو الحصول عليها أولاً: يتم تقديم الطلبات عن طريق ملء النموذج المعتمد لدى الهيئة. … تاريخ آخر تعديل: الأحد 5 شوال 1447 الموافق 05 أبريل 2026 02:59 م",
+      "note": "HTTP 200 text/html ~110KB؛ سياسة الوصول للمعلومات تنظم طلبات الأفراد ولا تمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+      "quote": "الإعلانات والتعاميم لتحقيقات المعالجات التجارية / GAFT",
+      "note": "HTTP 200 text/html 297,547 bytes، ssl_verify_result=0؛ 23 رابط PDF مباشر في الصفحة (DOM به 35 تكرارًا)؛ لا RSS/Atom ولا JSON API ولا _next/data ولا Strapi."
+    },
+    {
+      "url": "https://gaft.gov.sa/%d9%85%d8%b1%d9%83%d8%b2-%d8%a7%d9%84%d9%85%d8%b9%d8%b1%d9%81%d8%a9/%d8%a7%d9%84%d8%a3%d9%86%d8%b8%d9%85%d8%a9-%d9%88-%d8%a7%d9%84%d9%84%d9%88%d8%a7%d8%a6%d8%ad/",
+      "quote": "الأنظمة و اللوائح / الهيئة العامة للتجارة الخارجية",
+      "note": "HTTP 200 text/html 119,213 bytes، ssl_verify_result=0؛ 6 ملفات PDF تنظيمية في الصفحة."
+    },
+    {
+      "url": "https://gaft.gov.sa/en/trade-remedies/notices-and-circulars-for-trade-remedies-investigations",
+      "quote": "Notices and Circulars for Trade Remedies Investigations / GAFT",
+      "note": "HTTP 200 text/html 227,208 bytes، ssl_verify_result=0؛ 23 رابط PDF إنجليزي/عربي في الصفحة."
+    },
+    {
+      "url": "https://gaft.gov.sa/media/pkmnuehy/%D8%A5%D8%B9%D9%84%D8%A7%D9%86-%D8%A8%D8%AF%D8%A1-%D8%A7%D9%84%D8%AA%D8%AD%D9%82%D9%8A%D9%82.pdf",
+      "quote": "application/pdf; size=534467 bytes; ssl_verify_result=0",
+      "note": "مثال من 8 روابط PDF في discovered.circular_urls: كلها HTTP 200 application/pdf بأحجام 479,871–11,675,509 bytes؛ لا تنزّلها السكربتات تلقائيًا (EXCLUDE_EXT في inspect_websites)."
+    },
+    {
+      "url": "https://gaft.gov.sa/media/1pwju4xl/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9-%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D8%A7%D9%84%D8%AC%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A9-%D8%A8%D9%82%D8%B1%D8%A7%D8%B1-%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D8%AF%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%B1%D9%82%D9%85-55.pdf",
+      "quote": "application/pdf; size=11675509 bytes; ssl_verify_result=0",
+      "note": "ملف ضخم 11.7MB تحت /media/rjbmxmjq/ يعيد HTTP 200 application/pdf؛ لا يوجد تحميل تلقائي في inspect/verify."
+    },
+    {
+      "url": "https://gaft.gov.sa/sitemap.xml",
+      "quote": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> … <loc>https://gaft.gov.sa/ar/sitemap.xml</loc> … <loc>https://gaft.gov.sa/en/sitemap.xml</loc>",
+      "note": "HTTP 200 text/xml 710 bytes؛ معلن في robots لكن لا سكربت يجلبه. الفرعان يعيدان 200 (547 و522 رابطًا)."
+    },
+    {
+      "url": "https://gaft.gov.sa/rss.xml",
+      "quote": "HTTP 404; content-type empty; bytes=0",
+      "note": "لا خلاصات RSS/Atom: /rss.xml و/atom.xml و/ar/rss.xml و/en/rss.xml تعيد 404 فارغة و/feed يعيد 404 HTML؛ _data/feeds.json لا يضم gaft."
+    },
+    {
+      "url": "https://gaft.gov.sa/",
+      "quote": "جميع الحقوق محفوظة - الهيئة العامة للتجارة الخارجية © 2026",
+      "note": "HTTP 200 text/html 175,877 bytes؛ التذييل يربط صفحات سياسة الخصوصية وشروط الاستخدام وسياسة الوصول للمعلومات وسياسة حقوق الملكية الفكرية؛ لا يوجد gaft في circulars/manual_items/arbiter_items ولا assets."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html (Effective 29 August 2026)؛ GLOBAL/SHARED: bawadir_probe.py يخالف 8(b) بسحب 78 جهة منها gaft؛ لا يحدد حكم gaft لأن له بروفايلًا رسميًا مباشرًا."
+    },
+    {
+      "url": "https://bawadir.io/ar/terms",
+      "quote": "الاستخدام المقبول توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل؛ (هـ) تستخدم الخدمة على نحو مخالف للنظام أو بما يضرّ بتشغيلها.",
+      "note": "HTTP 200 text/html ~9KB؛ النسخة العربية الحاكمة للشروط بحسب البند 15 وتطابق الحظر الإنجليزي."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\n… Disallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes مفكوكة؛ مسار /en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest غير محظور وفق RFC 9309 longest-match؛ لا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gaft?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "42 instruments tracked … 16 results",
+      "note": "HTTP 200 text/html 10,345 bytes؛ تأكيد حي أن gaft تظهر في مجمّع بوادر، و_data/bawadir_window.json يحفظ 16 عنصر regulator=gaft وcoverage/sweep لـ gaft يذكران «16 إصدارًا — other×15، regulation×1»."
+    },
+    {
+      "url": "https://gaft.gov.sa/media/q34d0ote/%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%A7%D9%84%D8%AF%D8%B9%D9%85-%D9%88%D8%A7%D9%84%D8%A7-%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B9%D9%88%D9%8A%D8%B6%D9%8A%D8%A9.pdf",
+      "quote": "HTTP 200; content-type application/pdf; bytes=4109705",
+      "note": "أحد المرشحات المسبقة لصفحات «تحميل»: PDF اتفاقية تجارية وليس شروط استخدام (وكذلك اتفاقية الوقاية 3,550,893 bytes واتفاقية مكافحة الإغراق 3,842,736 bytes)."
+    },
+    {
+      "url": "https://gaft.gov.sa/%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/%d8%a7%d9%84%d8%a5%d8%b9%d9%84%d8%a7%d9%86%d8%a7%d8%aa-%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85-%d9%84%d8%aa%d8%ad%d9%82%d9%8a%d9%82%d8%a7%d8%aa-%d8%a7%d9%84%d9%85%d8%b9%d8%a7%d9%84%d8%ac%d8%a7%d8%aa-%d8%a7%d9%84%d8%aa%d8%ac%d8%a7%d8%b1%d9%8a%d8%a9/",
+      "quote": "[OK ] gaft (الهيئة العامة للتجارة الخارجية (GAFT)) | http=200 bytes=297643 candidates=1 kw=15\nPROFILES: total=1 passed=1 failed=0 live=True",
+      "note": "مخرجات python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id gaft --live بتاريخ 2026-12-26 (3 طلبات HTML فقط)."
+    }
+  ]
+}
