@@ -1,0 +1,47 @@
+{
+  "id": "scfhs",
+  "authority": "الهيئة السعودية للتخصصات الصحية",
+  "strategy": "html-section",
+  "summary": "لا يوجد قسم تعاميم دورية مخصص للممارسين الصحيين على بوابة scfhs.org.sa (Drupal 10)؛ أفضل طريقة رسمية مباشرة هي صفحة اللوائح والقواعد التنظيمية /ar/ClassGuide (HTML ثابت فيه 29 رابط PDF مباشر للوائح والأنظمة والقواعد التنفيذية وروابط صفحات فرعية) مع صفحة الأخبار الرسمية /ar/news (إعلانات وأخبار الهيئة، 12 عنصرًا/صفحة وترقيم ?page=0..14، 142 خبرًا) وخريطة الموقع الرسمية /ar/sitemap.xml (436 رابطًا منها 144 رابط أخبار) لأرشيف كامل. الموقع يعيد HTTP 200 بمحتوى عربي UTF-8 دون ترويسات إلزامية وشهادة TLS سليمة؛ لا توجد خلاصات RSS/Atom ولا واجهة JSON:API عامة (المسارات غير الموجودة تعيد HTML الصفحة الرئيسية /ar).",
+  "listing": "https://scfhs.org.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://scfhs.org.sa/ar/ClassGuide",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية للوائح والقواعد التنظيمية (اللوائح والأنظمة): HTML ثابت من الخادم (~127KB) يضم 4 أقسام (عن الممارس/المتدرب/المنشأة/الجمعيات الصحية) و29 رابط PDF مباشرًا تحت /sites/default/files/ (مثل اللائحة التنفيذية لنظام مزاولة المهن الصحية والدليل الإجرائي وأخلاقيات الممارس الصحي) وروابط node/1086 وnode/2269. النسخة الإنجليزية /en/regulations-content مطابقة (30 رابط PDF)."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/news",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة الأخبار/الإعلانات الرسمية: HTML ثابت فيه 12 بطاقة خبر في الصفحة بروابط /ar/news/<slug> وتواريخ هجرية/ميلادية بصيغة «YYYY شهر DD»؛ الترقيم عبر ?page=0..14 (الإجمالي 142 عنصرًا فريدًا، آخرها 2022-02-13 وأحدثها 2026-12-21). النسخة الإنجليزية /en/news."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (Drupal Simple XML Sitemap): 436 رابطًا مع lastmod، تشمل 144 رابط أخبار و/ar/ClassGuide و/ar/regulations و/ar/node/*؛ مفيدة لاستخراج أرشيف الأخبار الكامل والتحقق من الروابط الجديدة. /sitemap.xml يعيد 301 إلى /ar/sitemap.xml."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/general/instructions",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «تعليمات عامة» الرسمية (ضمن مسار المتدرب) بنص عربي ثابت وروابط إرشادية إلى /node/1193..1202؛ أقل صلة بتعاميم الممارسين الصحيين لكنها صفحة التعليمات الرسمية الوحيدة على البوابة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://scfhs.org.sa/sites/default/files/2024-10/Executive-Regulations-Health-Profession.pdf",
+      "https://scfhs.org.sa/sites/default/files/2025-03/lay_ht__dwyt_alhyy_t__alm_tmdt_2024.pdf",
+      "https://scfhs.org.sa/sites/default/files/2026-06/_%D8%A7%D9%84%D9%85%D9%85%D8%A7%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%20AR.pdf",
+      "https://scfhs.org.sa/sites/default/files/2025-08/__%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A6%D9%8A%20%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84.pdf",
+      "https://scfhs.org.sa/ar/regulations",
+      "https://scfhs.org.sa/ar/news/%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%88%D9%83%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D9%86-%D9%81%D9%8A-%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D9%86-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9"
+    ],
+    "feeds": [],
+    "notes": "تم الفحص الحي في 2026-12-26: الموقع Drupal 10 ويعيد 301 من / إلى /ar ثم 200 (text/html; charset=UTF-8). صفحة /ar/ClassGuide (~127KB) تعرض نص اللوائح و29 رابط PDF مباشرًا وروابط node/1086 وnode/2269؛ أمثلة: اللائحة التنفيذية لنظام مزاولة المهن الصحية (Executive-Regulations-Health-Profession.pdf)، لائحة عضوية الهيئة، الدليل الإجرائي لتقديم طلبات التصنيف والتسجيل، أخلاقيات الممارس الصحي. صفحة /ar/news (~142KB) عرضت 12 خبرًا في الصفحة الأولى و?page=0..14 أعطت 142 عنصرًا فريدًا (أحدثها 2026-12-21 «التخصصات الصحية وكلية الأطباء والجراحين في باكستان توقعان اتفاقية تعاون...»، وآخرها 2022-02-13)؛ لا تظهر كلمة تعميم/تعاميم في عناوين الأخبار. /ar/sitemap.xml (~125KB) يضم 436 رابطًا منها 144 تحت /ar/news/؛ /sitemap.xml يعيد 301 إليه. البحث الداخلي يعمل عبر GET /ar/search/data?que=... (نتيجة «تعميم» واحدة هي النشرة الأولى، و«تعاميم» صفر) لكنه HTML وrobots.txt يمنع /search/. لا توجد خلاصات: /ar/rss.xml و/rss.xml و/ar/news/rss.xml و/ar/feed و/ar/news/feed و/ar/ClassGuide/rss.xml كلها تعيد HTML الصفحة الرئيسية /ar (ليست XML). لا توجد واجهة JSON:API: /jsonapi و/ar/jsonapi و/ar/jsonapi/node/news و/ar/views/ajax تعيد HTML الرئيسية /ar (200 وليست JSON). مسارات مثل /ar/circulars و/ar/announcements و/ar/regulations-content (عربي) تعيد الرئيسية /ar؛ /en/regulations-content هي النسخة الإنجليزية من ClassGuide. TLS سليم (ssl_verify_result=0) بلا حاجة إلى -k، ويعمل بلا User-Agent مخصص ومع ترويسات common.py (UA + Accept-Language: ar,en;q=0.9) دون ترويسات إلزامية. robots.txt يمنع /search/ و/admin/ ولا يمنع /ar/news أو /ar/ClassGuide أو /ar/sitemap.xml."
+  },
+  "limits": "لا تنشر الهيئة قسمًا مخصصًا لتعاميم الممارسين الصحيين؛ التعاميم إن وجدت تظهر ضمن الأخبار/الإعلانات أو اللوائح والأنظمة فقط، لذا يلزم تصفية المحتوى وفق ملاحظات الجهة. صفحة الأخبار تعرض 12 عنصرًا/صفحة (15 صفحة ?page=0..14، 142 عنصرًا) وتواريخها بصيغة عربية «YYYY شهر DD» تحتاج تحويلًا؛ بعض الصفحات القديمة أعدادها غير منتظمة (2–12 عنصرًا). صفحة ClassGuide تجمع الأنظمة واللوائح والقواعد الدائمة وليست تعاميم دورية، وبعض بطاقاتها تشير إلى node/1086 بدل PDF مباشر. لا توجد خلاصات RSS/Atom ولا JSON:API ولا endpoint JSON عام؛ المسارات غير المعروفة تعيد HTTP 200 بصفحة الرئيسية /ar بدل 404 فيجب التحقق من العنوان/المسار النهائي. البحث الداخلي /ar/search/data?que= نصي HTML وممنوع في robots.txt. خريطة الموقع لا تتضمن جميع صفحات الأخبار القديمة (144 رابط أخبار في sitemap مقابل 142 في الترقيم) ولا تحتوي <item>/<entry> بل <url><loc>، فتحتاج محلل sitemap. لا حاجة إلى TLS fallback (-k) حاليًا."
+}
