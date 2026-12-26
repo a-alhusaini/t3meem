@@ -1,0 +1,51 @@
+{
+  "id": "mda",
+  "authority": "هيئة تطوير منطقة المدينة المنورة (MDA)",
+  "strategy": "html-listing",
+  "summary": "لا يوجد على موقع الهيئة (mda.gov.sa) قسم مخصص للتعاميم ولا خلاصة RSS/Atom ولا واجهة JSON/API؛ أفضل طريقة رسمية مباشرة هي قائمة الأخبار HTML المقدمة من الخادم في https://www.mda.gov.sa/ar/news التي تعرض 100 بطاقة (.News-item) منها 99 رابط تفاصيل /ar/news/details/<id>?title=... (آخر 100 عنصر، والترقيم 9 لكل صفحة يتم في المتصفح عبر pagination.min.js). تُستكمل بصفحة الإعلانات الرسمية /ar/ads ووثيقة «الأنظمة واللوائح» المباشرة /files/Regulations.pdf (61 صفحة)، مع إمكانية فحص سريع لآخر 10 أخبار عبر /ar/home/GetNewsHtml. الموقع يستجيب عبر HTTPS عادي دون ترويسات إلزامية (الجذر 308 إلى www ثم 302 إلى /ar) وsitemap.xml لا يسرد سوى 16 صفحة ثابتة بدون تفاصيل الأخبار.",
+  "listing": "https://mda.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.mda.gov.sa/ar/news",
+      "kind": "section",
+      "headers": [],
+      "note": "القائمة الرسمية للأخبار/الإعلانات (HTTP 200 ~319KB): 100 بطاقة div.News-item و99 رابطًا فريدًا لصفحات التفاصيل /ar/news/details/<id>?title=...؛ العنوان داخل h2.truncate-text (مُرمَّز ككيانات HTML) والتاريخ الهجري داخل p.text-lg (1447/9/4 حتى 1448/7/17)، ونص الرابط عام «التفاصيل» لذا يلزم استخراج العنوان من h2 وليس من نص الرابط. الترقيم 9 بطاقات/صفحة يتم كليًا في المتصفح عبر /assets/js/pagination.min.js."
+    },
+    {
+      "url": "https://www.mda.gov.sa/ar/ads",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الإعلانات» الرسمية (HTTP 200 ~40KB) وتعرض حاليًا 3 إعلانات بروابط خارجية (خدمة بلاغ رقمي إلى my.gov.sa، طلبات إقامة عقود القِران إلى rap.mda.gov.sa، وحلقة خاصة إلى english.alarabiya.net)؛ تُفحص لاكتشاف الإعلانات الرسمية ولا تحتوي حاليًا تعاميم أو مرفقات PDF."
+    },
+    {
+      "url": "https://www.mda.gov.sa/files/Regulations.pdf",
+      "kind": "document",
+      "headers": [],
+      "note": "رابط «الأنظمة واللوائح» الرسمي في قائمة الموقع (HTTP 200، application/pdf، 6,506,139 بايت، 61 صفحة، Last-Modified 2024-05-09)؛ وثيقة تنظيمية مجمّعة ثابتة وليست أرشيف تعاميم مؤرخًا."
+    },
+    {
+      "url": "https://www.mda.gov.sa/ar/home/GetNewsHtml",
+      "kind": "section",
+      "headers": [],
+      "note": "نقطة HTML رسمية تستخدمها الصفحة الرئيسية (HTTP 200، text/plain ~14KB) وتعيد أحدث 10 بطاقات أخبار كجزء HTML مختصر (div.News-item وروابط /ar/news/details/<id>)؛ مفيدة للفحص السريع لكنها لا تحل محل القائمة الكاملة /ar/news. النسخة الإنجليزية /en/home/GetNewsHtml تعيد جسمًا فارغًا."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.mda.gov.sa/ar/news/details/3417",
+      "https://www.mda.gov.sa/ar/news/details/3426",
+      "https://www.mda.gov.sa/ar/news/details/3423",
+      "https://www.mda.gov.sa/ar/news/details/3421",
+      "https://www.mda.gov.sa/ar/news/details/3420",
+      "https://www.mda.gov.sa/ar/news/details/3419",
+      "https://www.mda.gov.sa/ar/news/details/3418",
+      "https://www.mda.gov.sa/ar/news/details/3422",
+      "https://www.mda.gov.sa/files/Regulations.pdf",
+      "https://www.mda.gov.sa/ar/ads"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: https://mda.gov.sa/ يعيد 308 إلى https://www.mda.gov.sa/ ثم 302 إلى /ar (HTTP 200، ~63KB)، وشهادة TLS تتحقق عاديًا بلا -k ولا توجد ترويسات إلزامية. /ar/news يعيد 200 بحجم ~319KB وفيه 100 div.News-item و99 رابط تفاصيل فريدًا بمعرّفات من 3264 إلى 3426 وتواريخ هجرية من 1447/9/4 إلى 1448/7/17؛ بطاقة واحدة بتاريخ 1448/7/2 بلا رابط تفاصيل. فحص العناوين لا يجد كلمة «تعميم/تعاميم/ضوابط/لائحة/إعلان/تنظيم» (الأخبار منشورات صحفية غالبًا مصدرها وكالة الأنباء السعودية)، فالتعميمات إن وجدت قد تظهر ضمن الأخبار/الإعلانات بعنوان عام. صفحات /ar/circulars و/ar/announcements و/ar/regulations و/ar/laws و/ar/rules و/ar/home/circulars و/ar/pages/circulars كلها 404. /ar/ads يعيد 200 (~40KB) بثلاثة إعلانات حالية. /ar/home/mdareleases يعيد 200 (~67KB) ويضم روابط PDF لإصدارات الهيئة على cms.mda.gov.sa/Media/Ads/... و/files/... وليست تعاميم. /files/Regulations.pdf يعيد 200 (application/pdf، 6,506,139 بايت، 61 صفحة). /ar/home/GetNewsHtml يعيد 200 (text/plain، ~14KB، 10 بطاقات) بينما /en/home/GetNewsHtml فارغ. /en/news يعيد 200 (~142KB) لكنه يحوي 73 رابط تفاصيل فقط مقابل 99 في العربية. فحوصات الخلاصات فشلت 404: /rss و/feed و/ar/feed و/ar/rss.xml و/atom.xml و/ar/news/rss و/ar/news/feed و/en/news/rss، ولا يوجد <link rel=\"alternate\"> لخلاصة. فحوصات API 404: /api و/api/news و/api/News و/api/news/list و/api/News/GetAll و/api/News/GetNews و/api/Home/GetNews و/api/Media/News و/api/ads (وrobots.txt يحجب /api/ أصلًا). sitemap.xml الرسمي يعيد 200 (application/xml، 6,919 بايت، 16 رابطًا فقط للصفحات الثابتة مثل /ar و/ar/news و/ar/ads و/ar/home/mdareleases ولا يسرد تفاصيل الأخبار). robots.txt يعيد 200 ويعلن Sitemap: https://mda.gov.sa/sitemap.xml ويحجب /api/ و/Error/ و/search. صفحة التفاصيل /ar/news/details/3417 تعيد 200 (~62KB) بعنوان وتاريخ ومحتوى وصورة من cms.mda.gov.sa. معلمات مثل ?page=2 و?pageNumber=2 لا تغيّر المحتوى (نفس 99 رابطًا) لأن الترقيم في العميل."
+  },
+  "limits": "لا يوجد قسم رسمي مستقل للتعاميم/اللوائح المؤرخة ولا خلاصة RSS/Atom ولا API JSON؛ القائمة الرسمية /ar/news أخبار صحفية مختلطة (معظمها من وكالة الأنباء السعودية) وقليلة الصلة بالتعاميم، لذا يلزم تصفية يدوية للعناوين. الصفحة تعرض آخر 100 بطاقة فقط من الخادم والترقيم 9 لكل صفحة يتم في المتصفح (pagination.min.js) ولا توجد صفحات أرشيف على الخادم (?page=2 يعيد نفس المحتوى) ولا تفاصيل أخبار في sitemap.xml، فقد تختفي العناصر الأقدم من القائمة. نص روابط التفاصيل عام «التفاصيل» لذا يجب قراءة العنوان من h2.truncate-text والتاريخ من p.text-lg بعد فك كيانات HTML (&#x...;)؛ بطاقة واحدة قد تخلو من رابط تفاصيل. التواريخ هجرية بدون عناصر <time> أو ISO. صفحة /ar/ads إعلانات حملات/خدمات بروابط خارجية وليست تعاميم. وثيقة Regulations.pdf مجمّعة وثابتة (آخر تعديل 2024-05-09، 61 صفحة، 6.5MB) وليست قائمة تعاميم؛ الوسائط والملفات تُستضاف على cms.mda.gov.sa. GetNewsHtml غير موثق ويعيد أحدث 10 عناصر فقط. TLS يعمل عاديًا ولا توجد ترويسات إلزامية."
+}
