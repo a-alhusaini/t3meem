@@ -1,50 +1,33 @@
-# هيئة الزكاة والضريبة والجمارك (zatca) — صفحات الأنظمة والتعاميم الرسمية + واجهات PortalHandler JSON
+# هيئة الزكاة والضريبة والجمارك (zatca) — طريقة الحصد المتوافقة (link-only)
 
-## الطريقة الأفضل
-التعاميم والأنظمة الرسمية منشورة كملفات PDF داخل صفحات HTML ثابتة تحت `/ar/RulesRegulations/Taxes/Pages/`، بينما صفحات القوائم الرئيسية (الأنظمة واللوائح، الإعلانات، الأخبار) تعرض عناصرها عبر JavaScript من واجهة JSON رسمية في `PortalHandler.ashx`.
+## الوضع الحالي بعد التدقيق
+- **الخلاصة RSS تحت `/_layouts/15/feed.aspx` محذوفة نهائيًا**: مسار `/_layouts/` محظور صراحةً في robots.txt (`Disallow: /_layouts/`)، ولا يجوز أي طلب إليه. حُذف المدخل `zatca_rss` من `_data/feeds.json` ولا يُستبدل بمسار بديل تحت نفس المجلد المحظور.
+- **واجهات `PortalHandler.ashx` غير الموثقة تحت `/ar/_LAYOUTS/15/GAZTInternet/` استُغني عنها**: أُزيلت من `fetch_urls` في البروفايل التزامًا بتوصية التدقيق (الاكتفاء بصفحات HTML الثابتة أو طلب إذن/توضيح خطي من الهيئة قبل أي توسع). تبقى معرفتها في `_data/fetch_profiles/zatca.json` كملاحظة اكتشاف فقط.
+- **لا إعادة نشر علني**: نسختا HTML الكاملتان السابقتان (`assets/html/zatca-topup-tax.html` و`zatca-1118.html`) حُذفتا؛ السجلات في `_data/manual_items.json` و`_data/circulars.json` وصفية/رابطية فقط (`pdf/html/img = null`, `link_only = true`) مع رابط المصدر الرسمي والإسناد. أي إعادة نشر كامل لصفحة/PDF تتطلب موافقة كتابية مسبقة من الهيئة وفق بند حقوق الملكية في `/ar/Pages/Terms.aspx`، وأي استخدام يجب أن يبقى شخصيًا غير ربحي مع الإسناد.
 
-لذلك أفضل طريقة للحصد تجمع بين:
+## الطريقة المتوافقة
+1. **صفحات HTML ثابتة مسموحة في robots.txt** (تُجلب عبر `common.fetch_page` بفرض robots وRFC 9309):
+   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx` — «القرارات والتعاميم الخاصة بضريبة الاستقطاع»، وتضم رابط PDF مباشر تحت `/ar/RulesRegulations/Taxes/Documents/` (يُدار كرابط مصدر فقط).
+   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/excise-tax.aspx` — تضم `ExsiseRules.pdf` وقرارًا آخر (روابط مصدر فقط).
+   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ZakatRegulations.aspx` — تضم 4 ملفات PDF منها `ZakatRegulation_1445.pdf` (روابط مصدر فقط).
+2. **الأرشفة link-only**: كل عنصر يُسجَّل بوصف + رابط المصدر الرسمي + إسناد «هيئة الزكاة والضريبة والجمارك» دون تنزيل أو نسخ محتوى أو إعادة استضافة.
+3. **بلا تنزيل PDF تلقائي** وبلا زحف كامل عبر واجهات غير موثقة؛ الحجم الحالي (~7→3 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة) مع كاش 900s و`retries=1` يجب الإبقاء عليه.
 
-1. **صفحات HTML الرسمية التي تحتوي روابط PDF مباشرة:**
-   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx` — «القرارات والتعاميم الخاصة بضريبة الاستقطاع»، وتحتوي رابط PDF بعنوان «القرارات والتعاميم»:
-     `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/%d8%a7%d9%84%d9%82%d8%b1%d8%a7%d8%b1%d8%a7%d8%aa%20%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85%20%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9%20%d8%a8%d8%b6%d8%b1%d9%8a%d8%a8%d8%a9%20%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%82%d8%b7%d8%a7%d8%b9.pdf`
-   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/excise-tax.aspx` — تحتوي `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ExsiseRules.pdf` («القرارت والتعاميم الخاصة بالضريبة الانتقائية») وقرارًا آخر.
-   - `https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ZakatRegulations.aspx` — 4 ملفات PDF منها `ZakatRegulation_1445.pdf`.
+## قواعد HTTP الإلزامية (طبقة common.py)
+- User-Agent صادق وصفي: `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` — **يُمنع** أي انتحال متصفح مثل `Mozilla/5.0`.
+- فرض robots.txt قبل كل جلب (RFC 9309، longest-match) مع احترام Crawl-delay؛ أي مسار محظور (مثل `/_layouts/`، `/_vti_bin/`، `/_catalogs/`) يُسجَّل/يُتخطى ولا يُجلب.
+- تحقق TLS صارم دائمًا لـ zatca (نجاح TLS موثق حاليًا)؛ **لا** `curl -k` ولا fallback غير متحقق منه صامت — أي استثناء TLS مستقبلي يتطلب توثيق السبب وتفضيل تثبيت سلسلة الشهادة.
 
-2. **واجهات JSON الرسمية عبر `PortalHandler.ashx?op=LoadItems` لفهرسة كل الصفحات والإعلانات والأخبار:**
-   - الأنظمة واللوائح والتعاميم (45 عنصرًا):
-     `https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home`
-   - الإعلانات Elan (298 عنصرًا):
-     `https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default`
-   - الأخبار News (784 عنصرًا):
-     `https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home`
-   - تعاميم AEOI (11 ملف PDF):
-     `https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/InformationExchange/CircularsDocuments&viewName=Home`
-
-   حقول JSON: `Title`, `Category`, `LinkFilename` (أو `FileLeafRef`), `ArticleStartDate`, `Comments`, `Visibility`. روابط AEOI تحت `/ar/RulesRegulations/InformationExchange/CircularsDocuments/<FileLeafRef>`.
-
-تُضاف الترويسات `Accept: application/json` و`User-Agent: Mozilla/5.0` (الواجهات عملت حتى بدون User-Agent).
-
-## الأدلة والروابط المكتشفة
-- صفحة `WithholdingTax.aspx` أعادت HTTP 200 (~245KB) و29 رابطًا منها رابط PDF بعنوان «القرارات والتعاميم» تحت `/ar/RulesRegulations/Taxes/Documents/`.
-- صفحة `excise-tax.aspx` أعادت 2 PDFs منها `ExsiseRules.pdf`، وصفحة `ZakatRegulations.aspx` أعادت 4 PDFs.
-- واجهة الأنظمة واللوائح أعادت 45 عنصرًا منها `/ar/RulesRegulations/Taxes/Pages/old-zakat.aspx` («القرارات الصادرة بشأن الزكاة») و`VATLaw.aspx` و`VATImplementingRegulations.aspx`.
-- واجهة Elan أعادت 298 إعلانًا، منها `Announcment-Almugharazat-17Dec2026.aspx` و`Government-Announcement-18-Nov-2026.aspx`.
-- واجهة News أعادت 784 خبرًا، منها `Submit-VAT-Return-for-Nov-2026.aspx`.
-- واجهة CircularsDocuments أعادت 11 تعميم PDF منها:
-  - `https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_UndocumentedAccounts.pdf`
-  - `https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_Nationality_Tax_Residency.pdf`
-- توجد خلاصة RSS رسمية للأخبار:
-  `https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx`
-  لكنها بطيئة وقد تنقطع قبل الاكتمال، لذا لا تُستخدم كمصدر أساسي.
+## الأدلة التاريخية (من الفحص اليدوي)
+- `WithholdingTax.aspx` أعادت HTTP 200 (~245KB) و29 رابطًا منها رابط PDF تحت `/ar/RulesRegulations/Taxes/Documents/`.
+- `excise-tax.aspx` تضم PDFs و`ZakatRegulations.aspx` تضم 4 PDFs.
 - `/sitemap.xml` يشير إلى `sitemap0.xml` و`sitemap_mobile0.xml` وكلاهما `urlset` فارغ (0 رابط).
 - الموقع لا يحجب الطلبات (HTTP 200 دون WAF)، وTLS العادي يعمل.
 
 ## القيود
-- لا توجد صفحة تعاميم واحدة قابلة للحصر الآلي؛ التعاميم موزعة بين صفحات الأنظمة واللوائح (كل صفحة HTML ثابتة تضم PDF) وقسم تعاميم AEOI (11 ملفًا فقط) والإعلانات والأخبار.
-- صفحات القوائم مثل `Taxes/Pages/default.aspx` و`Elan/Pages/default.aspx` تعرض هيكل تحميل فقط، لذا واجهات JSON ضرورية لفهرسة العناصر.
-- بعض صفحات الأنظمة تحتوي أكثر من PDF أو نصوص روابط عامة مثل «هنا»، ويلزم استخدام العنوان من سياق الصفحة.
-- خلاصة RSS غير مستقرة والـ sitemap فارغ.
+- لا توجد صفحة تعاميم واحدة قابلة للحصر الآلي؛ التعاميم موزعة بين صفحات الأنظمة واللوائح وقسم تعاميم AEOI (11 ملفًا) والإعلانات والأخبار.
+- صفحات القوائم (مثل `Taxes/Pages/default.aspx`) تعرض عناصرها عبر JavaScript (كانت واجهة PortalHandler)؛ مع استبعاد تلك الواجهة يكتفي الحصد بالصفحات الثابتة أعلاه، وأي فهرسة أعمق تتطلب إذنًا خطيًا من الهيئة.
+- شروط الاستخدام الرسمية (`/ar/Pages/Terms.aspx`) تقصر الاستفادة على الاستخدام الشخصي غير الربحي مع الإسناد وتمنع النسخ/التوزيع/العرض العلني دون موافقة خطية مسبقة.
 
 ## أمر الإثبات
 ```bash

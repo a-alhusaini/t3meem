@@ -2,53 +2,26 @@
  "id": "zatca",
  "authority": "هيئة الزكاة والضريبة والجمارك",
  "strategy": "html-section",
- "summary": "الأنظمة واللوائح والتعاميم الرسمية منشورة في صفحات HTML ثابتة تحت /ar/RulesRegulations/Taxes/Pages/ تحتوي روابط PDF مباشرة (مثل صفحة القرارات والتعاميم الخاصة بضريبة الاستقطاع وصفحة القرارت والتعاميم الخاصة بالضريبة الانتقائية)، بينما صفحات القوائم تعرض العناصر عبر واجهة JSON الرسمية PortalHandler.ashx?op=LoadItems التي تعطي فهرس الصفحات والإعلانات والأخبار وتعاملات AEOI. الطريقة المثلى: حصد صفحات HTML الرسمية ذات ملفات PDF مباشرة، مع استخدام واجهات JSON لفهرسة كل الصفحات والإعلانات والأخبار.",
+ "summary": "الأنظمة واللوائح والتعاميم الرسمية منشورة في صفحات HTML ثابتة تحت /ar/RulesRegulations/Taxes/Pages/ تحتوي روابط PDF مباشرة. الطريقة المتوافقة: جلب الصفحات الثابتة المسموحة في robots.txt فقط، والأرشفة وصفية/رابطية فقط (link-only) مع رابط المصدر الرسمي والإسناد لهيئة الزكاة والضريبة والجمارك، دون تنزيل PDF أو إعادة نشره علنًا. واجهة PortalHandler.ashx غير الموثقة تحت /ar/_LAYOUTS/15/GAZTInternet/ استُغني عنها فعليًا (الاكتفاء بصفحات HTML الثابتة)، وخلاصة RSS تحت /_layouts/15/feed.aspx محظورة صراحةً في robots.txt (Disallow: /_layouts/) ولا تُستخدم إطلاقًا.",
  "listing": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
- "headers": [
-  "Accept: application/json"
- ],
  "fetch_urls": [
   {
    "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
    "kind": "section",
    "headers": [],
-   "note": "صفحة «القرارات والتعاميم الخاصة بضريبة الاستقطاع» (HTML ثابت) وتحتوي رابط PDF مباشر بعنوان «القرارات والتعاميم» تحت /ar/RulesRegulations/Taxes/Documents/."
+   "note": "صفحة «القرارات والتعاميم الخاصة بضريبة الاستقطاع» (HTML ثابت) وتحتوي رابط PDF مباشر بعنوان «القرارات والتعاميم» تحت /ar/RulesRegulations/Taxes/Documents/ — يُدار الرابط كمصدر رسمي فقط دون تنزيل."
   },
   {
    "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/excise-tax.aspx",
    "kind": "section",
    "headers": [],
-   "note": "صفحة الضريبة الانتقائية (HTML ثابت) وتحتوي رابط PDF مباشر «القرارت والتعاميم الخاصة بالضريبة الانتقائية» ExsiseRules.pdf وقرار آخر."
+   "note": "صفحة الضريبة الانتقائية (HTML ثابت) وتحتوي رابط PDF مباشر «القرارت والتعاميم الخاصة بالضريبة الانتقائية» ExsiseRules.pdf وقرارًا آخر — روابط المصدر فقط دون تنزيل."
   },
   {
    "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ZakatRegulations.aspx",
    "kind": "section",
    "headers": [],
-   "note": "صفحة اللائحة التنفيذية لجباية الزكاة (HTML ثابت) وتحتوي 4 روابط PDF مباشرة منها ZakatRegulation_1445.pdf."
-  },
-  {
-   "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home",
-   "kind": "api",
-   "headers": [],
-   "note": "فهرس الأنظمة واللوائح والتعاميم الرسمي (45 عنصرًا) مع Title وCategory وLinkFilename وComments؛ تشمل صفحات القرارات والتعاميم."
-  },
-  {
-   "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default",
-   "kind": "api",
-   "headers": [],
-   "note": "قائمة الإعلانات الرسمية كاملة (298 عنصرًا) مع Title وArticleStartDate وFileLeafRef."
-  },
-  {
-   "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/InformationExchange/CircularsDocuments&viewName=Home",
-   "kind": "api",
-   "headers": [],
-   "note": "قائمة ملفات تعاميم بوابة التبادل التلقائي للمعلومات AEOI (11 ملف PDF) مع Title وFileCategory وFileLeafRef."
-  },
-  {
-   "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
-   "kind": "api",
-   "headers": [],
-   "note": "قائمة الأخبار الرسمية كاملة (784 عنصرًا) مع Title وArticleStartDate وCategory وFileLeafRef."
+   "note": "صفحة اللائحة التنفيذية لجباية الزكاة (HTML ثابت) وتحتوي 4 روابط PDF مباشرة منها ZakatRegulation_1445.pdf — روابط المصدر فقط دون تنزيل."
   }
  ],
  "discovered": {
@@ -65,7 +38,8 @@
    "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Submit-VAT-Return-for-Nov-2026.aspx"
   ],
   "feeds": [],
-  "notes": "صفحة WithholdingTax.aspx تعيد HTTP 200 وتحتوي رابط PDF مباشر بعنوان «القرارات والتعاميم» (PDF واحد). صفحة excise-tax.aspx تحتوي ExsiseRules.pdf وقرارًا آخر، وصفحة ZakatRegulations.aspx تحتوي 4 ملفات PDF. واجهة RulesRegulations/Taxes/Pages أعادت 45 عنصرًا؛ وواجهة Elan أعادت 298 إعلانًا؛ وواجهة News أعادت 784 خبرًا؛ وواجهة CircularsDocuments أعادت 11 تعميمًا بصيغة PDF. توجد خلاصة RSS رسمية لصفحة الأخبار (feed.aspx) لكنها بطيئة وقد تنقطع قبل الاكتمال، لذا واجهة JSON أفضل. خريطة الموقع sitemap0.xml تعيد urlset فارغًا (0 رابط)."
+  "notes": "خلاصة RSS الرسمية للأخبار (/_layouts/15/feed.aspx) محذوفة نهائيًا: مسار /_layouts/ محظور صراحةً في robots.txt ولا يجوز جلبه. واجهة PortalHandler.ashx تحت /ar/_LAYOUTS/15/GAZTInternet/ (فهارس taxes/Elan/News/AEOI) ليست موثقة ولا يغطيها نص robots صراحة، لكنها أُزيلت من fetch_urls التزامًا بطلب التدقيق (تقليل الاعتماد على واجهات غير موثقة)؛ تبقى هذه الروابط كمعرفة اكتشفها الفحص اليدوي فقط. ملفات PDF في discovered روابط مصدر رسمي تُدار كرابط فقط دون تنزيل أو إعادة نشر."
  },
- "limits": "لا توجد صفحة واحدة شاملة لكل التعاميم؛ التعاميم موزعة بين صفحات الأنظمة واللوائح تحت /ar/RulesRegulations/Taxes/Pages/ (كل صفحة HTML ثابتة تضم PDF أو أكثر) وقسم تعاميم AEOI (11 ملفًا فقط) والإعلانات والأخبار. صفحات القوائم مثل Taxes/Pages/default.aspx وElan/Pages/default.aspx لا تتضمن العناصر في HTML الثابت بل تجلبها JavaScript من PortalHandler.ashx، لذا تُستخدم واجهات JSON للفهرسة. خلاصة RSS بطيئة/غير مستقرة. اتصال TLS العادي نجح في الاختبار، وأداة common.fetch_page تملك fallback غير متحقق منه عند الحاجة."
+ "limits": "الالتزام: الطلبات عبر common.fetch_page مع فرض robots.txt (RFC 9309) ومعرّف صادق t3meem-archive/1.0 والتحقق TLS صارم (بلا -k)؛ حجم منخفض (~3 صفحات ثابتة + حتى صفحتين مكتشفتين لكل دورة)، كاش 900s، retries=1، بلا تنزيل PDF تلقائي وبلا إعادة نشر علني (الأرشفة link-only مع الإسناد). لا تُستخدم PortalHandler.ashx ولا خلاصة RSS المحظورة. أي توسع في الفهرسة (زحف كامل عبر واجهات غير موثقة) يتطلب إذنًا خطيًا من الهيئة.",
+ "headers": []
 }
