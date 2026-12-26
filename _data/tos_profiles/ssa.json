@@ -1,0 +1,306 @@
+{
+  "id": "ssa",
+  "authority": "الهيئة السعودية للفضاء",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحص بروفايل ssa (الهيئة السعودية للفضاء / وكالة الفضاء السعودية) على المضيف الرسمي ssa.gov.sa مع docs/fetch/ssa.md ومدخل authorities.json و_data/feeds.json (لا خلاصة RSS/Atom) والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt يعيد HTTP 200 (299 byte، User-agent: * / Allow: /) مع Disallow لـ /umbraco/ و/App_Plugins/ و/bin/ و/api/ و/internalapi/ و/ar/ErrorPage/ و/en/ErrorPage/ وبلا Crawl-delay؛ جميع المسارات المستخدمة (APIGW، صفحة الأنظمة، sitemap، PDF) مسموحة وفق RFC 9309 لأن /api/ لا يطابق /APIGW/ar/api/. لكن شروط الاستخدام الرسمية (العربية والإنجليزية، HTTP 200) تنص صراحةً على حظر «نسخ أو حفظ أو إعادة استخدام أي جزء من هذا الموقع أو محتوياته أو خدماته أو مواده في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها، دون موافقة خطية مسبقة من الوكالة» / «The user is prohibited from copying, storing, or reusing any part of this website, its content, services, or materials on any other website or within any public or private electronic system for data extraction or republication purposes without prior written consent from the Agency». وهذا حظر صريح لاستخلاص البيانات/حفظها آليًا ينطبق على الجالب النشط الذي يجلب واجهات APIGW ويخزّن استجاباتها في الإطار/الكاش؛ كما أن common.UA متصفح Chrome/122 مزيف، وfetch_page يسقط صامتًا إلى curl -k (وهو مستخدم فعليًا لأن سلسلة شهادة ssa ناقصة: curl exit 60/verify code 21)، ولا توجد قراءة برمجية لـ robots/Crawl-delay. الأرشيف الحالي لا يحوي أي عنصر أو أصل من ssa (لا إعادة نشر عامة حاليًا) ولا تظهر ssa في لقطات المجمّعات arbiter/bawadir/rufof، لكن الجلب والاستخلاص الآليين نشطان الآن رغم الحظر الصريح => الحكم noncompliant.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/ssa.json + docs/fetch/ssa.md — واجهات APIGW وصفحة الأنظمة وsitemap",
+      "strategy": "json-api",
+      "urls": [
+        "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections",
+        "https://ssa.gov.sa/APIGW/ar/api/NewsSearch/GetNews",
+        "https://ssa.gov.sa/APIGW/ar/api/Search",
+        "https://ssa.gov.sa/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage",
+        "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+        "https://ssa.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://ssa.gov.sa/robots.txt يعيد HTTP 200 text/plain (299 byte، المجموعة الوحيدة User-agent: *): Allow: / ثم Disallow: /umbraco/ و/App_Plugins/ و/bin/ و/api/ و/internalapi/ و/ar/ErrorPage/ و/en/ErrorPage/ وSitemap: https://ssa.gov.sa/sitemap.xml؛ لا يوجد Crawl-delay. وفق RFC 9309 longest-match: /APIGW/ar/api/... لا يبدأ بـ /api/ (المطابقة بادئة حساسة لحالة الأحرف والمسار كاملًا)، فلا يطابق أي Disallow؛ وكل المسارات الستة (بما فيها page=/?path= وsitemap.xml) تطابق Allow: / فقط => مسموحة. strict TLS يفشل curl exit 60 (unable to get local issuer certificate؛ openssl Verify return code: 21)، وتم جلب robots بـ -k؛ www.ssa.gov.sa/robots.txt يحول 301 إلى ssa.gov.sa/robots.txt بنفس المحتوى.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/privacy-policy/",
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/freedom-of-information-policy/",
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/datasharingpolicy/",
+        "https://ssa.gov.sa/ar/informativeContentPage/?path=/introduction-to-open-data/open-data-policy/",
+        "https://ssa.gov.sa/ar/openDataContentPages/?path=/introduction-to-open-data/"
+      ],
+      "terms_findings": "الشروط والأحكام الرسمية (العربية على /ar/contentTemplate/?path=/terms-of-use/، HTTP 200 124,019 byte؛ والإنجليزية على /en/contentTemplate/?path=/terms-of-use/، HTTP 200 105,852 byte) تنص في «حقوق النشر والملكية الفكرية»: «ويتعهد المستخدم بعدم نسخ أو طباعة أو تحميل أي من محتويات الموقع أو خدماته أو مواده إلا في حال كان ذلك للاستعمال الشخصي أو للاستعمال داخل الجهة التي يعمل فيها المستخدم، وفي جميع الأحوال يجب أن تحتفظ أي نسخ تتم لهذا الغرض بجميع علامات وإشعارات حقوق النشر والملكية الخاصة بالوكالة.» ثم تنص صراحةً: «كما يحظر على مستخدم الموقع نسخ أو حفظ أو إعادة استخدام أي جزء من هذا الموقع أو محتوياته أو خدماته أو مواده في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها، دون موافقة خطية مسبقة من الوكالة ما لم يتم النص على غير ذلك.» والنسخة الإنجليزية: «The user is prohibited from copying, storing, or reusing any part of this website, its content, services, or materials on any other website or within any public or private electronic system for data extraction or republication purposes without prior written consent from the Agency, unless otherwise stated.» كما تمنع «قيود الاستخدام» «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الوكالة» و«القيام بأي إجراء يفرض تحميلاً غير معقول...». سياسة الخصوصية وحرية المعلومات ومشاركة البيانات لا تمنع الحصد الآلي؛ سياسة البيانات المفتوحة تنطبق على مجموعات البيانات المفتوحة المقروءة آليًا (CSV/XLS/JSON/XML) بنص «تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة»، وليست ترخيصًا لأخبار/إعلانات/ملفات PDF. لا توجد شروط API منشورة لواجهات APIGW، والتذييل: «© 2026 وكالة الفضاء السعودية | جميع الحقوق محفوظة». لا يرد لفظ scraping/crawling/robot صراحةً، لكن عبارة «استخلاص البيانات»/«data extraction» و«في أي نظام إلكتروني عام أو خاص» حظر صريح لاستخلاص البيانات وحفظها وهو ما يفعله الجالب النشط.",
+      "issues": [
+        "حظر صريح في الشروط على نسخ/حفظ/إعادة استخدام أي جزء من الموقع أو محتواه في أي موقع آخر أو نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها دون موافقة خطية مسبقة، والجالب النشط يستخلص ويخزن استجابات APIGW (ومنها description HTML كامل) دون موافقة.",
+        "البروفايل يسرد ثلاث واجهات POST فقط (GetNews وSearch وSpaceGovernance) ضمن fetch_urls، بينما inspect_websites.py وverify_site_profile.py يجلبان بـ GET فقط فتعيد HTTP 405 text/plain؛ الإثبات الحي سجل 405 لهذه الثلاثة و200 لـ HomepageSections/rules/sitemap.",
+        "بيانات APIGW عامة وتستخدمها واجهة الموقع لكنها غير موثقة كـ API بشروط استخدام/ترخيص منفصلة، مع كشفها من settings.json وحزم JS.",
+        "الاعتماد على TLS غير متحقق (-k) لأن سلسلة الشهادة ناقصة في بيئة الفحص، مع UA متصفح مزيف في common.UA.",
+        "لا توجد شروط/ترخيص صريح يغطي الأخبار أو التعاميم على الموقع؛ سياسة البيانات المفتوحة تخص البيانات المفتوحة فقط."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/inspect_websites.py + monitor.py — الفحص الدوري لمصادر البروفايل",
+      "strategy": "inspection",
+      "urls": [
+        "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections",
+        "https://ssa.gov.sa/APIGW/ar/api/NewsSearch/GetNews",
+        "https://ssa.gov.sa/APIGW/ar/api/Search",
+        "https://ssa.gov.sa/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage",
+        "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+        "https://ssa.gov.sa/sitemap.xml",
+        "https://ssa.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt أعلاه (HTTP 200، User-agent: * / Allow: /، Disallow لا يطابق أي من مسارات البروفايل أو /ar/home/?path=/، لا Crawl-delay). كل الطلبات تجتاز common.fetch_page الذي لا يقرأ robots.txt برمجيًا؛ السماح هنا ناتج عن المسارات المختارة لا عن فحص.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/ar/openDataContentPages/?path=/introduction-to-open-data/"
+      ],
+      "terms_findings": "الفحص الدوري يجلب مصادر البروفايل الستة تلقائيًا (ويحاول GET على الواجهات الثلاث POST فقط => 405) ويستخرج الروابط/المرشحين ويحفظ عناوين وروابط وهاشات في _data/inspection_state.json؛ هذا استخلاص وحفظ لبيانات الموقع دون موافقة كتابية مسبقة وهو ما تحظره الشروط أعلاه. لا تجاوز WAF/CAPTCHA/login/paywall؛ التغطية الحالية في inspection_state (2026-12-22) صفحة واحدة /ar/home/?path=/ بحالة ok وطريقة manual وtls_insecure=true وبلا مرشحين.",
+      "issues": [
+        "يجلب دوريًا ويستخلص بيانات ssa رغم حظر استخلاص البيانات/حفظها في الشروط دون موافقة خطية مسبقة.",
+        "يستخدم GET على واجهات POST فقط فيسجل صفحات فاشلة 405 في كل دورة بعد نجاح المصدر الأول.",
+        "لا يطبق robots.txt أو Crawl-delay برمجيًا رغم أن robots الحالي متسامح.",
+        "ينتج ذلك عبر common.UA المزيف وfallback TLS -k الصامت."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي",
+      "strategy": "verification",
+      "urls": [
+        "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections",
+        "https://ssa.gov.sa/APIGW/ar/api/NewsSearch/GetNews",
+        "https://ssa.gov.sa/APIGW/ar/api/Search",
+        "https://ssa.gov.sa/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage",
+        "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+        "https://ssa.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات مسموحة وفق robots.txt (User-agent: * / Allow: / مع Disallow لا يطابق /APIGW/ar/api/ أو /ar/informativeContentPage/ أو /sitemap.xml؛ لا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/"
+      ],
+      "terms_findings": "الأداة تجلب أول 6 مصادر بـ force=True للتحقق فقط وتحلل الاستجابة (JSON/HTML/XML) بلا نشر؛ لكنها تنفذ طلبات آلية لاستخلاص/فحص محتوى الموقع وتخزّنه مؤقتًا في كاش مؤقت، وتستخدم common.UA و-TLS -k دون فحص robots. شُغّلت الأداة حيًا في 2026-12-26 فنجحت (exit 0، proven=true) مع 405 للواجهات الثلاث POST فقط و200 لبقية المصادر وtls_insecure=true للجميع.",
+      "issues": [
+        "تشغّل جلبًا آليًا فعليًا لـ ssa (الأمر الموثق --live) رغم حظر الشروط لاستخلاص/حفظ المحتوى دون إذن.",
+        "GET على واجهات POST فقط يعيد 405؛ تنجح الأداة لأن source واحد فقط يكفي.",
+        "تستخدم common.UA المزيف وfallback -k ولا تفحص robots.txt/Crawl-delay."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة",
+      "strategy": "shared-http",
+      "urls": [
+        "https://ssa.gov.sa/",
+        "https://ssa.gov.sa/robots.txt",
+        "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على ssa.gov.sa يعيد 200 ويسمح بكل المسارات المستخدمة؛ لكن common.py لا يتضمن أي كود لقراءة robots.txt أو تطبيق RFC 9309 أو Crawl-delay (grep لم يجد robots إلا في selftest/verify_tos_profile).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/"
+      ],
+      "terms_findings": "طبقة مشتركة تستخدم UA ثابتًا «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (متصفح مزيف غير وصفي)، وترويسات Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، مع كاش 900 ثانية وretries=1 وtimeout 20–35 ثانية. عند أخطاء SSL تعيد المحاولة تلقائيًا بـ curl -k عبر insecure_fallback=True؛ التحقق الصارم لـ ssa يفشل بـ curl exit 60 (Verify return code 21 unable to verify the first certificate) والتحقق الحي وauthority_probe وinspection_state سجلوا tls_insecure=true، أي أن -k مستخدم فعليًا. اختبار UA الوصفي t3meem-archive/1.0 وcurl/8.5.0 وMozilla/5.0 أعاد HTTP 200 على الشروط وHomepageSections وrobots، فلا حاجة لانتحال متصفح. لا تجاوز CAPTCHA/login/paywall/WAF ولا ترويسات خفية.",
+      "issues": [
+        "User-Agent متصفح Chrome/122 مزيف غير وصفي رغم قبول الموقع لوكيل وصفي بـ 200.",
+        "سقوط صامت إلى curl -k (insecure_fallback=True) وهو مستخدم فعليًا مع ssa.gov.sa لنقص سلسلة الشهادة.",
+        "لا قراءة برمجية لـ robots.txt ولا تطبيق Crawl-delay قبل الطلب.",
+        "الكاش المحلي يحفظ جسم الاستجابة (متضمنًا description HTML للأخبار) وهو حفظ/استخلاص لمحتوى الموقع بلا إذن بموجب الشروط."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py + _data/authorities.json — فحص الإدراج",
+      "strategy": "listing-probe",
+      "urls": [
+        "https://ssa.gov.sa/",
+        "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+        "https://ssa.gov.sa/sitemap.xml",
+        "https://ssa.gov.sa/media/sclb0sav/ssa-training-programs-guide-ar.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://ssa.gov.sa/ يعيد 301 إلى https://ssa.gov.sa/ar/home/?path=/ (HTTP 200 بعد المتابعة)؛ المسار وsitemap.xml وصفحة الأنظمة والـPDF تحت /media/ كلها مسموحة وفق User-agent: * / Allow: / ولا تطابق أي Disallow؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/"
+      ],
+      "terms_findings": "مدخل authorities.json لـ ssa طريقة manual والإدراج https://ssa.gov.sa/ مع ملاحظات «تعاميم أنشطة الفضاء»؛ probe_authorities.py يجلب الإدراج مرة واحدة لكل تشغيل ويكتب _data/authority_probe.json وdocs/SOURCE_HEALTH.md (القيمة المسجلة: ok=true, http_status=200, tls_insecure=true, capability=page-no-circ، بلا PDF/مرشحين/خلاصات). وهو استخلاص محدود لصفحة عامة لكنه يخضع لحظر استخلاص/حفظ المحتوى في الشروط. docs/fetch/ssa.md يسرد كذلك روابط أخبار وفهرس PDF لكن لا سكربت ssa مخصص ينزلها تلقائيًا (inspect_websites يستبعد .pdf من discovery).",
+      "issues": [
+        "طلب آلي واستخلاص/حفظ بيانات صفحة الموقع ضمن _data/authority_probe.json رغم حظر الشروط دون إذن كتابي.",
+        "يعمل عبر common.UA المزيف وTLS -k الصامت بلا فحص robots.",
+        "ملف PDF إرشادي (8,090,339 byte، HTTP 200 application/pdf) مذكور في discovered.circular_urls؛ أي تنزيل/إعادة نشر له يتطلب إذنًا كتابيًا."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py + _data/sweep_log.json + _data/inspection_state.json — الإدراج والتغطية",
+      "strategy": "manual-coverage",
+      "urls": [
+        "https://ssa.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجلب ssa.gov.sa شبكيًا؛ يعامل auth:ssa كفحص يدوي ويقرأ _data/sweep_log.json (authorities.ssa: checked 2026-12-21، «لا تعاميم داخل النافذة») و_data/inspection_state.json (2026-12-22، صفحة /ar/home/?path=/، HTTP 200، tls_insecure=true، 0 مرشحين). عنوان الإدراج https://ssa.gov.sa/ مسموح في robots.txt (Allow: /) ولا Crawl-delay، لكنه ليس جلبًا آليًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+        "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/"
+      ],
+      "terms_findings": "لا يضيف هذا المكوّن جلبًا أو إعادة نشر؛ يثبت التغطية الحالية: auth:ssa candidates=1 (سجل «لا تعاميم داخل النافذة») archived=0 excluded=1 gaps=0. الأرشيف _data/circulars.json (50 عنصرًا) و_data/manual_items.json (29 عنصرًا) لا يحويان أي عنصر أو مصدر ssa.gov.sa أو «وكالة الفضاء السعودية»، ولا توجد مجلدات assets في هذه النسخة.",
+      "issues": [],
+      "severity": "none"
+    },
+    {
+      "name": "مرجع خارجي فقط — laws.boe.gov.sa (رابط تنظيم وكالة الفضاء في discovered.circular_urls)",
+      "strategy": "external-reference",
+      "urls": [
+        "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/db8ba5c5-726b-471a-aeb0-b02800a195fd/1"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://laws.boe.gov.sa/robots.txt يعيد HTTP 200 text/plain (808 byte؛ strict TLS يفشل curl 60 وتم الجلب بـ -k): User-agent: * / Crawl-delay: 10 / Disallow: /Identity/, /CHANGELOG.txt, /admin/, /comment/reply/, /filter/tips/, /node/add/, /search/, /user/register/, /user/password/...؛ مسار /BoeLaws/Laws/LawDetails/db8ba5c5-726b-471a-aeb0-b02800a195fd/1 لا يطابق أي Disallow => مسموح، لكن Crawl-delay: 10 ينطبق إن جُلب آليًا. هذا المضيف ليس ضمن fetch_urls لأي بروفايل ssa ولا يجلبه أي سكربت لـ ssa؛ مجرد رابط مرجعي مسجل في discovered.circular_urls وصفحة الأنظمة.",
+      "crawl_delay_seconds": 10,
+      "terms_urls": [],
+      "terms_findings": "لم يُجرَ فحص شروط استخدام منفصل لمضيف هيئة الخبراء لأنه غير مستخدم للجلب الآلي ضمن مكوّنات ssa؛ الرابط HTTP 200 (HTML 70,768 byte) ويشير إليه بروفايل ssa كمرجع تنظيمي. أي جلب آلي مستقبلي لهذا المضيف يتطلب فحص شروطه واحترام Crawl-delay: 10.",
+      "issues": [
+        "إن أُضيف جلب آلي لهذا المضيف لاحقًا فيجب الالتزام بـ Crawl-delay: 10 ومراجعة شروط laws.boe.gov.sa."
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "robots.txt: https://ssa.gov.sa/robots.txt يعيد HTTP 200 text/plain (299 byte) ويحتوي حرفيًا: User-agent: * / Allow: / / Disallow: /umbraco/ / Disallow: /App_Plugins/ / Disallow: /bin/ / Disallow: /api/ / Disallow: /internalapi/ / Disallow: /ar/ErrorPage/ / Disallow: /en/ErrorPage/ / Sitemap: https://ssa.gov.sa/sitemap.xml. لا يوجد Crawl-delay ولا مجموعات User-agent أخرى. وفق RFC 9309 longest-match لا يوجد أي مسار مستخدم Disallowed: /APIGW/ar/api/HomepageSections/GetHomepageSections و/APIGW/ar/api/NewsSearch/GetNews و/APIGW/ar/api/Search و/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage لا تبدأ بـ /api/ فلا يطابقها Disallow: /api/؛ وصفحة /ar/informativeContentPage/?path=/rules-regulations/ و/sitemap.xml و/media/...pdf و/ و/ar/home/?path=/ تطابق Allow: / فقط. www.ssa.gov.sa/robots.txt يحول 301 إلى ssa.gov.sa/robots.txt بنفس المحتوى.",
+    "TLS: strict curl يفشل على ssa.gov.sa بـ curl: (60) SSL certificate problem: unable to get local issuer certificate؛ openssl يعرض subject=CN=*.ssa.gov.sa issuer=DigiCert G5 TLS RSA4096 SHA384 2021 CA1 وVerify return code: 21 (unable to verify the first certificate). كل الفحوص الحية استخدمت -k؛ verify_site_profile --live وauthority_probe وinspection_state يسجلون tls_insecure=true.",
+    "جرد الـendpoints الحية: (أ) profile fetch_urls الستة: HomepageSections/GetHomepageSections GET HTTP 200 application/json 19,830 byte (21 رابطًا مستخرجًا، json_ok=true)؛ NewsSearch/GetNews GET 405 text/plain (لكن POST بالحمولة الموثقة HTTP 200 application/json 597,965 byte مع pageSize=50)؛ Search GET 405 (POST بالحمولة الموثقة HTTP 200 JSON 226 byte، totalCount=0 لـ «تعميم»)؛ SpaceGovernance/GetSpaceGovernancePage GET 405 (POST HTTP 200 JSON 9,217 byte)؛ /ar/informativeContentPage/?path=/rules-regulations/ GET 200 HTML 99,320 byte (76 رابطًا، بلا PDF في HTML)؛ /sitemap.xml GET 200 application/xml 13,182 byte (71 <loc>). (ب) الإدراج https://ssa.gov.sa/ GET 301 إلى /ar/home/?path=/ ثم 200 HTML 70,833 byte. (ج) discovered.circular_urls: رابطا خبر /ar/news/al-madinah-astronomy-association-as-winner/ و/ar/news/sari-initiative/ يعيدان 301 إلى /ar/newsItem/?path=/news/...؛ صفحة الأنظمة 200؛ ملف https://ssa.gov.sa/media/sclb0sav/ssa-training-programs-guide-ar.pdf HTTP 200 application/pdf 8,090,339 byte؛ ورابط خارجي laws.boe.gov.sa 200 HTML 70,768 byte. (د) لا خلاصات RSS/Atom (في feeds.json لا مدخل ssa؛ discovered.feeds=[] و/rss.xml و/feed و/sitemap_index.xml ليست XML وفق docs/fetch)؛ لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy؛ APIGW هو gateway الموقع الرسمي العام المستخدم من حزم JS.",
+    "الشروط والأحكام الرسمية موجودة (عربي /ar/contentTemplate/?path=/terms-of-use/ HTTP 200 124,019 byte وإنجليزي /en/contentTemplate/?path=/terms-of-use/ HTTP 200 105,852 byte، والرابط /ar/terms-of-use/ يحول 301 إليه؛ مُدرجة في sitemap وفي تذييل الرئيسية). تنص صراحةً على حظر «نسخ أو حفظ أو إعادة استخدام أي جزء من هذا الموقع أو محتوياته أو خدماته أو مواده في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها، دون موافقة خطية مسبقة من الوكالة» (EN: «The user is prohibited from copying, storing, or reusing any part of this website, its content, services, or materials on any other website or within any public or private electronic system for data extraction or republication purposes without prior written consent from the Agency»). هذا حظر صريح لاستخلاص البيانات/حفظها وليس مجرد بند حقوق نشر عام، والجالب النشط يجلب ويخزن محتوى الموقع (JSON يتضمن description HTML) دون إذن => مخالفة ToS قائمة.",
+    "بنود مساندة في الشروط: «ويتعهد المستخدم بعدم نسخ أو طباعة أو تحميل أي من محتويات الموقع أو خدماته أو مواده إلا في حال كان ذلك للاستعمال الشخصي أو للاستعمال داخل الجهة التي يعمل فيها المستخدم» (لا ينطبق على أرشيف عام ثالث)، وحظر «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الوكالة» و«القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً...». التذييل «© 2026 وكالة الفضاء السعودية | جميع الحقوق محفوظة».",
+    "السياسات الأخرى: سياسة الخصوصية (/ar/contentTemplate/?path=/privacy-policy/ HTTP 200 101,561 byte) للبيانات الشخصية؛ سياسة حرية المعلومات (/ar/contentTemplate/?path=/freedom-of-information-policy/ HTTP 200 106,076 byte) لإجراءات الطلبات؛ سياسة مشاركة البيانات (/ar/contentTemplate/?path=/datasharingpolicy/ HTTP 200 102,361 byte) لمشاركة البيانات بين الجهات؛ سياسة البيانات المفتوحة (/ar/informativeContentPage/?path=/introduction-to-open-data/open-data-policy/ HTTP 200 104,861 byte) تنطبق على «البيانات والمعلومات العامة - غير المحمية» وتشترط صيغة CSV/XLS/JSON/XML و«تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة»؛ صفحة التعريف (/ar/openDataContentPages/?path=/introduction-to-open-data/ HTTP 200 97,344 byte) تصف البيانات المفتوحة بأنها مقروءة آليًا ومتاحة مجانًا. لا تمنح هذه الصفحات ترخيصًا لأخبار/إعلانات/ملفات PDF الموقع.",
+    "سلوك الجالب: common.UA متصفح Chrome/122 مزيف غير وصفي، والبروفايل headers=[]؛ اختبار حي أثبت أن UA وصفي «t3meem-archive/1.0 (+https://t3meem.example)» و«curl/8.5.0» و«Mozilla/5.0» تعيد HTTP 200 على الشروط وHomepageSections وrobots.txt فلا حاجة لانتحال متصفح. common.fetch_page يطبق كاش TTL=900s وretries=1 وtimeout 20–35s، ولا يقرأ robots.txt ولا Crawl-delay، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k وهو مستخدم فعليًا هنا. لا تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية. الوتيرة منخفضة عادةً (6 مصادر/دورة + طلبات verify، ومعظمها تسلسلي داخل الجهة، والـThreadPool 12 على مستوى الجهات)، لكن الجلب نفسه مخالف للشروط وليس مجرد مسألة وتيرة.",
+    "APIGW ليست SharePoint _api ولا _next/data ولا Strapi ولا search proxy؛ هي واجهة JSON عامة على مسار الموقع الرسمي تُستدعى من الواجهة (CSP connect-src 'self' ... https://ssa.gov.sa/APIGW/) ومكتشفة من /style-library/ssa/common/settings.json وحزم JS. مع ذلك لا توجد لها شروط/ترخيص API منشور، والبروفايل يوثق حمولات POST بينما أدوات الفحص GET-only فتفشل الواجهات الثلاث POST فقط بـ 405 في كل دورة.",
+    "الأرشيف الحالي لا يعيد نشر أي محتوى من ssa.gov.sa: _data/circulars.json (50) و_data/manual_items.json (29) لا يحويان أي إدخال ssa أو وكالة الفضاء السعودية، ولا يوجد مجلد assets/ ولا PDF/HTML محفوظ؛ _data/coverage.json (auth:ssa) يدوي 2026-12-21 «لا تعاميم داخل النافذة»، و_data/inspection_state.json (2026-12-22) صفحة واحدة وtls_insecure=true. لا توجد إعادة استضافة عامة الآن، لكن الاستخلاص/الحفظ المحلي الآلي قائم ويثبت المخالفة بموجب بند «استخلاص البيانات».",
+    "المجمّعات: ssa غير موجود في _data/arbiter_items.json ولا _data/bawadir_window.json ولا _data/watch_state.json ولا _data/feeds.json، ولا يحمل مدخل authorities.json bawadir_id؛ لذلك لا تُدرج مكوّنات arbiter/bawadir/rufof في هذا التدقيق. ملاحظة GLOBAL/SHARED (لا تحدد حكم ssa): bawadir_probe.py يزحف آليًا إلى bawadir.io بينما البند 8 من https://bawadir.io/en/terms (HTTP 200) ينص «You agree not to: ... (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model»؛ مخالفة مشتركة تدخل في تدقيق bawadir لا في حكم ssa."
+  ],
+  "required_changes": [
+    "إيقاف الجلب الآلي لموقع ssa.gov.sa فورًا (إيقاف/تعطيل fetch_urls في _data/fetch_profiles/ssa.json، وجلب inspect_websites.py/monitor.py/verify_site_profile.py --live/probe_authorities.py لمصادر ssa، وأي POST إلى APIGW) حتى الحصول على موافقة خطية مسبقة من الهيئة السعودية للفضاء أو رأي قانوني يسمح بالاستخلاص/الأرشفة، التزامًا بالبند الصريح: «يحظر على مستخدم الموقع نسخ أو حفظ أو إعادة استخدام أي جزء من هذا الموقع أو محتوياته أو خدماته أو مواده في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها، دون موافقة خطية مسبقة من الوكالة».",
+    "بعد أي موافقة/إذن، إبقاء ssa link-only/بيانات وصفية فقط: عدم إعادة نشر PDF كامل (مثل ssa-training-programs-guide-ar.pdf) أو لقطات HTML أو وصف الأخبار الكامل علنًا دون إذن، وربط كل عنصر بمصدره الرسمي ssa.gov.sa وإسناد «الهيئة السعودية للفضاء/وكالة الفضاء السعودية» دون تعديل أو إيحاء برعاية، وعدم استخدام تجاري.",
+    "إصلاح تعارض البروفايل مع الأدوات: إما إزالة واجهات POST فقط (GetNews/Search/SpaceGovernance) من fetch_urls إن لم تكن الأدوات تدعم POST، أو تنفيذ هارفيستر مستقل يرسل POST بالحمولات الموثقة فقط بعد الإذن؛ تجنّب 405 المتكررة وعدم طلب مسارات لا يحتاجها الفحص.",
+    "استبدال User-Agent المزيف Chrome/122 في common.py بوكيل وصفي صادق مثل t3meem-archive/1.0 (+رابط/بريد تواصل) — ثبت حيًا أن الموقع يقبل UA الوصفي بـ 200 — وعدم انتحال متصفح أو إرسال ترويسات تضليل.",
+    "إضافة قراءة robots.txt وفق RFC 9309 (مطابقة UA + longest-match، ومعالجة 4xx) وتطبيق Crawl-delay إن وجد قبل كل طلب في common.fetch_page، واستدعاؤها في inspect_websites.py/verify_site_profile.py/probe_authorities.py (robots سسا الحالي بلا Crawl-delay لكن الفحص البرمجي مطلوب للمستقبل).",
+    "جعل insecure_fallback/curl -k قرارًا صريحًا اختياريًا مسجلًا لكل مضيف بدل السقوط الصامت عند أخطاء TLS، مع حل سلسلة شهادة ssa.gov.sa (DigiCert G5) أو توثيق الاستثناء؛ ومراقبة tls_insecure في inspection_state/authority_probe.",
+    "عدم الاعتماد على صفحة «سياسة البيانات المفتوحة» كترخيص لأخبار/إعلانات/تعاميم/PDF الموقع؛ إن استُخدمت مجموعات بيانات مفتوحة (CSV/XLS/JSON/XML) لاحقًا فالالتزام بترخيص البيانات المفتوحة المعلن وبشروط النسبة/عدم التحريف، والتحقق من شروط API/الاستخدام المنشورة قبل أي جلب.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io لالتزام البند 8(a)-(d) في https://bawadir.io/en/terms (لا يؤثر في حكم ssa لأن ssa غير موجود في لقطة bawadir)."
+  ],
+  "mitigations": [
+    "الإبقاء على حجم الطلبات منخفضًا حاليًا (6 مصادر بروفايل/دورة، verify لقطة واحدة، كاش 900s، retries=1، بلا تنزيل PDF تلقائي في inspect عبر EXCLUDE_EXT) وتقليلها إلى صفر لحين الإذن.",
+    "عدم إضافة أي عنصر ssa إلى الأرشيف أو assets ما لم يوجد إذن كتابي؛ الاكتفاء برابط المصدر الرسمي وإسناد الجهة إن وُجدت موافقة.",
+    "استخدام وكيل وصفي مع جهة اتصال (مقبول حيًا بـ 200) وإيقاف الترويسات الشبيهة بالمتصفح قدر الإمكان.",
+    "توثيق استثناء TLS -k في إعدادات المشروع بدل السقوط الصامت، ومراقبة انتهاء/اكتمال سلسلة شهادة الموقع.",
+    "مراجعة robots.txt والشروط والأحكام وسياسة البيانات المفتوحة دوريًا (الشروط قابلة للتعديل دون إشعار حسب نصها) وتسجيل نتيجة الفحص اليدوي في sweep_log.",
+    "عدم استخدام واجهات APIGW بوتيرة أعلى أو حمولات غير موثقة وعدم محاولة تجاوز WAF/CAPTCHA/تسجيل الدخول، والاعتماد على القنوات الرسمية للاستفسار/طلب الإذن.",
+    "إبقاء تغطية auth:ssa يدوية في coverage_audit.py بلا جلب شبكي حتى معالجة الإذن، وتوثيق أن تذبذب/405 للواجهات POST ليس فشلًا في البيانات."
+  ],
+  "evidence": [
+    {
+      "url": "https://ssa.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\n# Disallow administrative and system endpoints\nDisallow: /umbraco/\nDisallow: /App_Plugins/\nDisallow: /bin/\nDisallow: /api/\nDisallow: /internalapi/\n\n# Disallow error pages\nDisallow: /ar/ErrorPage/\nDisallow: /en/ErrorPage/\n\nSitemap: https://ssa.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (299 byte؛ strict TLS curl exit 60 وتم الجلب بـ -k)؛ لا Crawl-delay. وفق RFC 9309 longest-match، /APIGW/ar/api/... لا يطابق Disallow: /api/ (بادئة /api/ حرفية من بداية المسار) وكل المسارات المستخدمة تطابق Allow: / => مسموحة."
+    },
+    {
+      "url": "https://www.ssa.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 301 Moved Permanently\nLocation: https://ssa.gov.sa/robots.txt",
+      "note": "www يحول 301 إلى نفس robots.txt (HTTP 200، 299 byte، diff مطابق)."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+      "quote": "كما يحظر على مستخدم الموقع نسخ أو حفظ أو إعادة استخدام أي جزء من هذا الموقع أو محتوياته أو خدماته أو مواده في أي موقع آخر أو في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات أو إعادة نشرها، دون موافقة خطية مسبقة من الوكالة ما لم يتم النص على غير ذلك.",
+      "note": "الشروط والأحكام العربية، HTTP 200 HTML 124,019 byte؛ /ar/terms-of-use/ يحول 301 إلى هذا المسار. حظر صريح لاستخلاص البيانات وحفظها/إعادة نشرها بدون إذن كتابي مسبق."
+    },
+    {
+      "url": "https://ssa.gov.sa/en/contentTemplate/?path=/terms-of-use/",
+      "quote": "The user is prohibited from copying, storing, or reusing any part of this website, its content, services, or materials on any other website or within any public or private electronic system for data extraction or republication purposes without prior written consent from the Agency, unless otherwise stated.",
+      "note": "النسخة الإنجليزية الرسمية للشروط، HTTP 200 HTML 105,852 byte؛ تؤكد الحظر الصريح لـ data extraction/republication دون موافقة خطية."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+      "quote": "ويتعهد المستخدم بعدم نسخ أو طباعة أو تحميل أي من محتويات الموقع أو خدماته أو مواده إلا في حال كان ذلك للاستعمال الشخصي أو للاستعمال داخل الجهة التي يعمل فيها المستخدم، وفي جميع الأحوال يجب أن تحتفظ أي نسخ تتم لهذا الغرض بجميع علامات وإشعارات حقوق النشر والملكية الخاصة بالوكالة.",
+      "note": "قيد الاستخدام: النسخ/التحميل مسموح فقط للاستعمال الشخصي أو داخل جهة المستخدم، ولا يغطي أرشيفًا عامًا ثالثًا."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الوكالة. ... القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية لموقع الوكالة.",
+      "note": "قيود الاستخدام تمنع اعتراض التشغيل والحمل غير المعقول؛ الوتيرة الحالية منخفضة لكن الجلب نفسه محظور ببند استخلاص البيانات."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/contentTemplate/?path=/terms-of-use/",
+      "quote": "© 2026 وكالة الفضاء السعودية | جـمـيـع الـحقـوق محفـوظـة",
+      "note": "تذييل الرئيسية والشروط: جميع الحقوق محفوظة؛ النسخة الإنجليزية تعرض «© 2026 Saudi Space Agency | All rights reserved»."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/informativeContentPage/?path=/introduction-to-open-data/open-data-policy/",
+      "quote": "الصيغة المفتوحة وإمكانية القراءة آلياً: يتم إتاحة البيانات وتوفيرها بصيغة مقروءة آلياً تسمح بمعالجتها بشكل آلي بحيث يتم حفظها بصيغ الملفات شائعة الاستخدام مثل: CSV أو XLS أو JSON أو XML. ... ترخيص البيانات المفتوحة في المملكة: تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة.",
+      "note": "HTTP 200 HTML 104,861 byte؛ السياسة تخص مجموعات البيانات المفتوحة وليس أخبار/إعلانات/ملفات PDF الموقع، ولا تحدد ترخيصًا صريحًا للأخبار."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/openDataContentPages/?path=/introduction-to-open-data/",
+      "quote": "البيانات المفتوحة هي مجموعــة محــددة مــن المعلومــات العامــة – مقــروءة آليــاً - تكــون متاحــة للعمــوم مجانــاً ودون قيــود فنية أو مالية أو قانونية ويمكــن لأي فــرد أو جهــة عامــة أو خاصــة اســتخدامها أو مشــاركتها.",
+      "note": "HTTP 200 HTML 97,344 byte (و/ar/introduction-to-open-data/ يحول 301/302 إلى /ar/openDataContentPages/)؛ تعريف البيانات المفتوحة فقط ولا يشمل الأخبار/التعاميم."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections",
+      "quote": "GET HTTP 200 application/json; charset=utf-8 19,830 byte",
+      "note": "بروفايل ssa مصدره الأول؛ verify_site_profile.py --live في 2026-12-26 سجّل ok=true، json_ok=true، json_items=21، tls_insecure=true."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/NewsSearch/GetNews",
+      "quote": "GET -> HTTP 405 text/plain 536 byte؛ POST {\"filtrationCriteria\":{\"dateFrom\":null,\"dateTo\":null,\"IsAscending\":false},\"pageSize\":50,\"pageIndex\":0} -> HTTP 200 application/json 597,965 byte",
+      "note": "الواجهة الأساسية للأخبار/الإعلانات؛ GET فقط في verify_site_profile.py وinspect_websites.py يفشل بـ 405، بينما POST بالحمولة الموثقة يعمل. الاستجابة تتضمن description HTML كاملًا وقد تُخزّن في الكاش."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/Search",
+      "quote": "GET -> HTTP 405؛ POST {\"filtrationCriteria\":{\"searchTerms\":\"تعميم\"},\"pageSize\":20,\"pageIndex\":0} -> HTTP 200 JSON 226 byte totalCount=0",
+      "note": "البحث الداخلي الرسمي؛ لا تعاميم لـ «تعميم» (totalCount=0)."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage",
+      "quote": "GET -> HTTP 405؛ POST {\"ContentPath\":\"/space-governance/\",\"PageSize\":10,\"FirstPageSize\":10,\"PageIndex\":0} -> HTTP 200 application/json 9,217 byte",
+      "note": "صفحة حوكمة قطاع الفضاء؛ بيانات وصفية/محتوى ولا تحتوي تعاميم أو PDF."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+      "quote": "GET HTTP 200 text/html; charset=utf-8 99,320 byte",
+      "note": "صفحة الأنظمة واللوائح والسياسات الرسمية؛ تعرض تنظيم وكالة الفضاء وتشير إلى laws.boe.gov.sa ولا تسرد تعاميم/PDF."
+    },
+    {
+      "url": "https://ssa.gov.sa/sitemap.xml",
+      "quote": "GET HTTP 200 application/xml; charset=utf-8 13,182 byte؛ 71 <loc>",
+      "note": "خريطة الموقع المعلنة في robots.txt؛ صفحات عربية/إنجليزية ومسارات ثابتة، لا تسرد التعاميم أو ملفات PDF."
+    },
+    {
+      "url": "https://ssa.gov.sa/media/sclb0sav/ssa-training-programs-guide-ar.pdf",
+      "quote": "GET HTTP 200 application/pdf 8,090,339 byte",
+      "note": "ملف PDF وحيد مذكور في discovered.circular_urls (دليل البرامج التدريبية)؛ غير منزّل آليًا لكن أي إعادة نشر كاملة تتطلب إذنًا كتابيًا مسبقًا."
+    },
+    {
+      "url": "https://laws.boe.gov.sa/robots.txt",
+      "quote": "User-agent: *\nCrawl-delay: 10\n# Directories\nDisallow: /Identity/\nDisallow: /CHANGELOG.txt\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips/\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/register/\nDisallow: /user/password/",
+      "note": "HTTP 200 text/plain 808 byte (strict TLS curl 60 وتم الجلب بـ -k). الرابط /BoeLaws/Laws/LawDetails/... مسموح لكنه غير مستخدم للجلب الآلي ضمن ssa؛ Crawl-delay: 10 إن أُضيف جلب لاحق."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "GLOBAL/SHARED: HTTP 200 HTML 23,919 byte؛ bawadir_probe.py يخالف هذا البند، لكن ssa غير موجود في _data/bawadir_window.json ولذلك لا يُستخدم لتعيين حكم ssa."
+    },
+    {
+      "url": "https://ssa.gov.sa/robots.txt",
+      "quote": "curl: (60) SSL certificate problem: unable to get local issuer certificate / Verify return code: 21 (unable to verify the first certificate)",
+      "note": "strict TLS يفشل؛ الفحص الحي وauthority_probe وinspection_state سجلوا tls_insecure=true، أي أن common.fetch_page استخدم -k فعليًا لـ ssa."
+    }
+  ]
+}
