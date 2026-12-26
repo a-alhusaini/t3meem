@@ -531,7 +531,7 @@
   "method": "manual",
   "listing": "https://gaft.gov.sa/",
   "bawadir_id": "gaft",
-  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+  "notes": "الوصول الآلي مسموح ومتوافق: robots.txt يعيد Disallow فارغًا (كل المسارات المستخدمة مسموحة وفق RFC 9309)، والفحص يعتمد على الموقع الرسمي مباشرة عبر بروفايل _data/fetch_profiles/gaft.json (3 صفحات HTML فقط، بلا تنزيل PDF). الوكيل الوصفي t3meem-archive/1.0 فقط، فحص robots واحترام Crawl-delay، TLS صارم بلا -k (ssl_verify_result=0)، وأرشيف link-only بالإسناد للهيئة العامة للتجارة الخارجية دون إعادة استضافة PDF/HTML (سياسة الملكية الفكرية تمنع إعادة الإنتاج/التوزيع/التعديل دون إذن كتابي). لا تُستخدم نقاط API مثل /api/Survey/SubmitPageRating. بوادر يُستخدم كمصدر مقارنة داخلي فقط (bawadir_probe معطل امتثاليًا). تُراجع الشروط دوريًا: https://gaft.gov.sa/pages/شروط-الاستخدام/"
  },
  {
   "id": "gami",
