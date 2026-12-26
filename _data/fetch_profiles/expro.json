@@ -1,0 +1,98 @@
+{
+  "id": "expro",
+  "authority": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (expro.gov.sa) منصة Nuxt تعرض الصفحات كـ SSR HTML مع حمولة JSON مدمجة في <script id=\"__NUXT_DATA__\">. أفضل طريقة حصد رسمية هي صفحات «مركز المعرفة»: قسم «الاتفاقيات الإطارية للشراء الموحد» (/knowledge/sections/a-1) الذي يضم 16 كتابًا/تصنيفًا وكل كتاب يقود إلى صفحة مجلد (/knowledge/sections/books/<book>/volume-<id>) تحتوي روابط PDF/DOCX/XLSX مباشرة على /api/uploads/...، وعناوينها تعاميم صريحة (مثل «تعميم الاتفاقية الإطارية لتقديم خدمات التأمين الطبي - 2025»)، إضافة إلى قسم «الضوابط والسياسات والأدلة الارشادية» (/knowledge/sections/alsyasat-walnmadhj) لملفات السياسات والضوابط والأدلة، وصفحة الأخبار (/media-center/news) للإعلانات والأخبار. الاستكشاف يتم بجولة من القسم إلى الكتاب إلى المجلد ثم تحميل ملف PDF من نفس النطاق. خريطة الموقع (__sitemap__/ar-SA.xml) تغطي 48 صفحة ثابتة فقط ولا تشمل صفحات الكتب/المجلدات. لا توجد خلاصة RSS/Atom، ونطاق الواجهة knowledge-api-prd.expro.gov.sa غير قابل للحل العام (DNS)، لذا لا تُستخدم الواجهة الداخلية مباشرة. TLS سليم وcurl يعمل بدون ترويسات إلزامية.",
+  "listing": "https://expro.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://expro.gov.sa/knowledge/sections/a-1",
+      "kind": "section",
+      "headers": [],
+      "note": "القسم الرسمي الأول للتعاميم: «الاتفاقيات الإطارية للشراء الموحد» (16 كتابًا). HTML ثابت HTTP 200 (~148KB عند فك الضغط) ويضم وصف القسم «من أدلة وتعاميم» وروابط صفحات الكتب /knowledge/sections/books/book-*؛ الحمولة المدمجة تحتوي قائمة الكتب مع booksCount وتاريخ التحديث."
+    },
+    {
+      "url": "https://expro.gov.sa/knowledge/sections/alsyasat-walnmadhj",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم «الضوابط والسياسات والأدلة الارشادية» (6 كتب) للسياسات والضوابط واللوائح والأدلة الإرشادية والنماذج العامة؛ يضم كتاب «ضوابط التعاقد والشراء والكميات في المشتريات الحكومية» و«الأدلة الارشادية للمشتريات الحكومية» و«دعم فرق كفاءة الإنفاق»."
+    },
+    {
+      "url": "https://expro.gov.sa/knowledge/sections/books/book-16/volume-1",
+      "kind": "section",
+      "headers": [],
+      "note": "مثال صفحة مجلد (تعميم) مباشرة: «تعميم الاتفاقية الإطارية لتقديم خدمات التأمين الطبي - 2025» مع رابط تحميل PDF على /api/uploads/temym_alatfaqyt_alataryt_lltamyn_alshy_d4d2a0fb41.pdf. الحمولة تضم chapterName وvolumeName وfiles[{fileId,title,code,fileUrl}] حيث fileUrl يبدأ بـ /uploads/ ويجب تحويله إلى /api/uploads/."
+    },
+    {
+      "url": "https://expro.gov.sa/media-center/news",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «الأخبار» الرسمية (HTTP 200) وتعرض الأخبار/الإعلانات مع التاريخ والوسوم في حمولة articles-ar (title, date, tags, slug, image, body)؛ مثال أحدث خبر 2026-09-14 حول الإركاب الحكومي."
+    },
+    {
+      "url": "https://expro.gov.sa/__sitemap__/ar-SA.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع العربية الرسمية عبر sitemap_index.xml (48 رابطًا للصفحات الثابتة فقط)؛ تصلح كفهرس مساعد لكنها لا تتضمن صفحات الكتب/المجلدات الديناميكية."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://expro.gov.sa/knowledge/sections/a-1",
+      "https://expro.gov.sa/knowledge/sections/books/book-16/volume-1",
+      "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_lltamyn_alshy_d4d2a0fb41.pdf",
+      "https://expro.gov.sa/knowledge/sections/books/book-17/volume-1",
+      "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_ltamyn_almrkbat_alhkwmyt_c337b695fd.pdf",
+      "https://expro.gov.sa/knowledge/sections/books/book-24/volume-1",
+      "https://expro.gov.sa/api/uploads/EXP_LT_001954_temym_alitfaqyt_alitaryt_ltqnyt_almelwmat_33918a8198.pdf",
+      "https://expro.gov.sa/knowledge/sections/books/book-31/volume-1",
+      "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_ltwryd_almrkbat_bnzam_alajar_twyl_almda_298bbe4f00.pdf",
+      "https://expro.gov.sa/knowledge/sections/books/book-49/volume-1",
+      "https://expro.gov.sa/api/uploads/EXP_LT_001955_temym_alatfaqyt_alitaryt_lshwahn_almrkbat_alkhrbayyt_f9151b3bc5.pdf",
+      "https://expro.gov.sa/knowledge/sections/books/book-51/volume-17",
+      "https://expro.gov.sa/api/uploads/EXP_LT_001950_1_58fa46d36a.pdf"
+    ],
+    "feeds": [],
+    "notes": "المسح الحي (2026-12-26): الموقع SSR على Nuxt مع <script id=\"__NUXT_DATA__\">؛ TLS يتحقق طبيعيًا (tls_insecure=false) والطلب بـ curl/UA المتصفح يعيد HTTP 200 بدون WAF أو ترويسات إلزامية. مركز المعرفة يعرض 5 أقسام: alsyasat-walnmadhj (6 كتب)، dictionary (0)، a-1 (16 كتابًا)، almnhjyat-waladlt-alwtnyt (2)، aldrasat-walawraq-albhthyt (1). قسم a-1 يجمع كتب التعاميم: book-16..book-31 وbook-49 وbook-51 وفي كل منها مجلد يحوي PDF تعميم مباشر؛ أبرز الأمثلة: «تعميم الاتفاقية الإطارية لتقديم خدمات التأمين الطبي - 2025» (book-16/volume-1)، «تعميم الاتفاقية الإطارية - تأمين المركبات الحكومية» (book-17/volume-1)، «تعميم الإتفاقية الإطارية لتقنية المعلومات» (book-24/volume-1)، «تعميم الاتفاقية الاطارية لتوريد المركبات بنظام الإيجار» طويل وقصير المدى (book-31/volume-1)، «تعميم الاتفاقية الإطارية لشواحن المركبات الكهربائية» (book-49/volume-1)، «تعميم الاتفاقية الإطارية لرخص وبرامج البنية التحتية والبيانات» (book-51/volume-17). بقية كتب a-1 تشمل الطابعات والأحبار، الحوسبة السحابية، الدوائر الرقمية، الهواتف ورسائل المجموعات، مايكروسوفت، العمالة المساندة، المستلزمات المكتبية، القاعات والضيافة، مستهلكات النظافة، صيانة الأجهزة الطبية. في قسم alsyasat-walnmadhj: كتاب «دليل الفروقات لمواد نظام المنافسات والمشتريات الحكومية» (book-6/volume-3) بملف PDF منشور 2026-09-30، و«ضوابط وأدلة التعاقد والشراء والكميات لخدمات فئة نظافة المدن» (book-48/volume-111) مع عدة مرفقات PDF/XLSX/DOCX. قسم الأخبار يعرض 31 خبرًا في الحمولة articles-ar (أحدثها 2026-09-14). الروابط الفعلية للملفات في HTML هي /api/uploads/<name> بينما fileUrl في الحمولة /uploads/<name>؛ يجب بادئة https://expro.gov.sa. ملفات PDF تعيد HTTP 200/206 ونوع application/pdf (مثال: 1.1MB، وملف دليل الفروقات 10.1MB). sitemap_index.xml يحيل إلى __sitemap__/ar-SA.xml و__sitemap__/en-US.xml بكل منهما 48 رابطًا ثابتًا فقط. rss.xml و/feed و/atom.xml و/circulars و/regulations و/news و/announcements و/api كلها 404. نطاق المعرفة knowledge-api-prd.expro.gov.sa لا يحل عبر DNS العام ولا يمكن استدعاؤه مباشرة.",
+    "api_fields": {
+      "sections": [
+        "sections-ar[].id",
+        "sections-ar[].title",
+        "sections-ar[].slug",
+        "sections-ar[].description",
+        "sections-ar[].booksCount",
+        "sections-ar[].updatedAt"
+      ],
+      "books": [
+        "volumes-<book>-ar[].id",
+        "volumes-<book>-ar[].title",
+        "volumes-<book>-ar[].bookName",
+        "volumes-<book>-ar[].bookSlug",
+        "volumes-<book>-ar[].publishedAt",
+        "volumes-<book>-ar[].order"
+      ],
+      "volume_chapters": [
+        "chapters-<n>-<book>-ar[].chapterName",
+        "chapters-<n>-<book>-ar[].volumeName",
+        "chapters-<n>-<book>-ar[].files[].fileId",
+        "chapters-<n>-<book>-ar[].files[].title",
+        "chapters-<n>-<book>-ar[].files[].code",
+        "chapters-<n>-<book>-ar[].files[].fileUrl",
+        "chapters-<n>-<book>-ar[].bookSlug",
+        "chapters-<n>-<book>-ar[].sectionSlug"
+      ],
+      "news": [
+        "articles-ar[].id",
+        "articles-ar[].title",
+        "articles-ar[].body",
+        "articles-ar[].date",
+        "articles-ar[].tags",
+        "articles-ar[].slug",
+        "articles-ar[].image",
+        "articles-ar[].updatedAt"
+      ]
+    }
+  },
+  "limits": "لا يوجد قسم واحد باسم «التعاميم» ولا خلاصة RSS/Atom؛ التعاميم موزعة داخل صفحات المجلدات التابعة لكتب مركز المعرفة (أساسًا قسم a-1 للاتفاقيات الإطارية، وأقسام السياسات/المنهجيات للأدلة والضوابط). صفحات الكتب والمجلدات غير مدرجة في sitemap.xml (48 صفحة ثابتة فقط)، لذا وجب الاستكشاف بالتتابع: صفحة القسم → روابط /knowledge/sections/books/<slug> → روابط /knowledge/sections/books/<slug>/volume-<id> → روابط /api/uploads/...؛ عناوين وأسماء الملفات تأتي من حمولة __NUXT_DATA__ أو من HTML. واجهة knowledge-api-prd.expro.gov.sa غير متاحة عبر DNS العام، فلا يُعتمد على استدعاء JSON API مباشر. لا يمكن الاعتماد على مستخرج الروابط العام وحده لالتقاط PDF لأن الروابط داخل أزرار «تحميل المرفق» وقد يكون نصها فارغًا، وfileUrl في الحمولة يبدأ بـ /uploads/ بينما المسار الفعلي /api/uploads/؛ يلزم استخراج href /api/uploads/ أو تحويل fileUrl. الصفحات تعرض المحتوى الحالي فقط دون ترقيم تاريخي واضح للتعاميم القديمة، وبعض الملفات الكبيرة (10MB+) يُفضّل تنزيلها بطلب منفصل."
+}
