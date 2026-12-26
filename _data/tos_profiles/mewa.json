@@ -1,0 +1,301 @@
+{
+  "id": "mewa",
+  "authority": "وزارة البيئة والمياه والزراعة",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "الموقع الرسمي https://www.mewa.gov.sa/ يعمل عبر HTTPS صالح (HTTP 200، tls_verify=0) وrobots.txt يعيد 200 ويعلن sitemap.xml، لكنه ينص صراحة على «Disallow: *feed.aspx*». بروفايل mewa يستخدم كخلاصة رئيسية رابط خلاصة SharePoint feed.aspx المحظور (HTTP 200، text/xml، 15 عنصرًا)، وinspect_websites.py يجلب كل مصادر البروفايل وverify_site_profile.py --live يجلبها بـ force=True، أي استخدام فعلي لمسار محظور بـ robots.txt. كما تنص شروط الاستخدام على «يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح» و«يسمح بمشاركة الروابط الرسمية بشرط عدم إساءة استخدامها»؛ الأرشيف الحالي لا يضم أي عنصر mewa (0 إعادة استضافة) لكن أي أرشفة مستقبلية يجب أن تكتفي بالبيانات الوصفية والرابط الرسمي والإسناد. يوجد أيضًا خرق مشترك لشروط bawadir.io (البند 8(b)) لأن لقطة بوادر تضم 52 عنصر mewa، ولا يؤثر ذلك على حكم mewa. الحكم noncompliant ويجب إزالة/تعطيل رابط feed.aspx واستبداله بصفحة الإعلانات HTML + sitemap وإضافة فحص robots برمجي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mewa.json — خلاصة RSS الرسمية (SharePoint feed.aspx)",
+      "strategy": "rss",
+      "urls": [
+        "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "https://www.mewa.gov.sa/robots.txt يعيد HTTP 200 (text/plain; charset=UTF-8، 158 bytes) ويحتوي: «User-agent: * / Disallow: /_vti_bin/ / Disallow: /_catalogs/ / Disallow: *feed.aspx* / Disallow: *DispForm.aspx* / Sitemap: https://www.mewa.gov.sa/sitemap.xml». لا توجد مجموعة User-agent أخرى ولا Allow. وفق RFC 9309 (longest-match) المسار /_layouts/15/feed.aspx?... يحتوي feed.aspx فتحكم عليه القاعدة *feed.aspx* بالحظر لـ common.UA (Chrome/122) ولأي UA آخر. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx",
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/RulesAndConditions.aspx",
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyDisclaimers.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (PolicyOfUse، HTTP 200) تنص: «دارة الروابط والمحتوى: يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح / يسمح بمشاركة الروابط الرسمية بشرط عدم إساءة استخدامها»؛ ولا توجد عبارة تسمح صراحة بـ scraping/crawling، وفي «القيود على الاستخدام»: «باستخدام أي أداة أو برنامج أو إجراء يقطع أو قد يقطع تشغيل المنصة» و«القيام بأي إجراء يضع حمولة غير معقولة أو يتطلب تخزينا ضخما على البنية التحتية للمنصة». سياسة إخلاء المسؤولية تنص: «mewa.gov وجميع خدماتها ومصادر المعلومات والمواد الأخرى هي للاستخدام الشخصي دون إقرار أو ضمان». رابط feed.aspx محظور في robots.txt أصلًا بصرف النظر عن الشروط.",
+      "issues": [
+        "رابط feed.aspx في استراتيجية rss وأول fetch_urls هو مسار Disallow صريح في robots.txt (*feed.aspx*), ويُجلب فعليًا عبر inspect_websites.py وverify_site_profile.py --live",
+        "البروفايل يسمي الاستراتيجية rss ويعتمد الخلاصة كمصدر رئيسي رغم تحذير robots.txt؛ يجب جعل صفحة الإعلانات HTML وsitemap.xml هما المصدر الرئيسي",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/mewa.json — صفحتا الإعلانات والأخبار HTML",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt (HTTP 200): User-agent: * مع Disallow لـ /_vti_bin/ و/_catalogs/ و*feed.aspx* و*DispForm.aspx* فقط. المساران /ar/MediaCenter/Ads/Pages/default.aspx و/ar/MediaCenter/News/Pages/Home.aspx لا يطابقان أي Disallow (لا يحتويان feed.aspx أو DispForm.aspx) فهما مسموحان وفق RFC 9309 لـ common.UA. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx",
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/RulesAndConditions.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام تمنع «نسخ أو إعادة نشر محتوى البوابة دون تصريح» وتسمح بمشاركة الروابط الرسمية بشرط عدم إساءة الاستخدام؛ وتنهى عن أي أداة/إجراء يقطع تشغيل المنصة أو يضع حمولة غير معقولة أو تخزينًا ضخمًا. لا توجد صفحة شروط تمنع الزحف/الحصد الآلي بالاسم ولا توجد صفحة API terms؛ الوصول للقائمتين HTML مسموح في robots.txt لكن إعادة نشر المحتوى تتطلب تصريحًا.",
+      "issues": [
+        "القوائم HTML تصلح بديلًا رسميًا مسموحًا للخلاصة المحظورة، لكن يجب تحديث البروفايل ليجعلها المصدر الرئيسي",
+        "صفحتا القوائم تعتمدان ترقيم ASP.NET PostBack و12-15 بطاقة فقط؛ اكتشاف الصفحات الأقدم يعتمد على sitemap.xml"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/mewa.json — sitemap.xml وصفحات التفاصيل المكتشفة",
+      "strategy": "sitemap",
+      "urls": [
+        "https://www.mewa.gov.sa/sitemap.xml",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agricultural-cooperatives-oversight.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Mewa-Environmental-Organizational-platform.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/animal-health-guide.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/biosafety-livestock-manual.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/safe-Aquaculture-Policies.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Upd-Executive_Regulations-Protected_Areas.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Enviornmental-damage-compensation-regulations.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/Agriculture-Violations-penalties-update.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/water-pollution-protection-regulation-update.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/agriculture-regulation-import-livestock-update.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt يعلن «Sitemap: https://www.mewa.gov.sa/sitemap.xml» نفسه، والمسار /sitemap.xml لا يطابق أي Disallow فهو مسموح. صفحات التفاصيل المكتشفة تحت /ar/MediaCenter/Ads/Pages/*.aspx لا تطابق *DispForm.aspx* أو *feed.aspx* فلا قاعدة تحظرها وفق RFC 9309. لا يوجد Crawl-delay. الاستجابة الحية: sitemap.xml HTTP 200 text/xml 407,749 bytes و2681 <loc>.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام تنص على «يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح» و«يسمح بمشاركة الروابط الرسمية بشرط عدم إساءة استخدامها»؛ لذا اكتشاف الروابط وربط المصدر الرسمي مسموح، أما نسخ/إعادة نشر نص الصفحات أو مرفقاتها علنًا فيحتاج تصريحًا.",
+      "issues": [
+        "صفحة sitemap.xml كبيرة (~408KB، 2681 رابطًا) وتُجلب كاملة في كل فحص؛ يُفضّل تقييد القراءة/الفهرسة أو استخدامها عند الحاجة مع كاش أطول"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/inspect_websites.py + monitor.py / ci.sh — الفحص الدوري للبروفايل",
+      "strategy": "orchestration",
+      "urls": [
+        "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx",
+        "https://www.mewa.gov.sa/sitemap.xml",
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Pages/Policy.aspx"
+      ],
+      "robots": "partial",
+      "robots_evidence": "يجلب inspect_websites.py كل fetch_urls في البروفايل عبر _profile_sources ومنها رابط feed.aspx المحظور بـ *feed.aspx* (disallowed)، إضافة إلى مسارات مسموحة (الإعلانات، الأخبار، sitemap) وروابط اكتشاف من الصفحة الرئيسية مثل /ar/Ministry/AboutMinistry/RulesAndConditions/Pages/Policy.aspx المسموح. لا توجد قاعدة Allow تعارض *feed.aspx* ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx",
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyDisclaimers.aspx"
+      ],
+      "terms_findings": "السكربت يجلب feed.aspx رغم حظر robots.txt ويعيد استخراج روابط الصفحات؛ الشروط تمنع نسخ/إعادة نشر محتوى البوابة دون تصريح وتنهى عن أي إجراء يضع حمولة غير معقولة. السكربت لا يخزن/يعيد نشر نص الصفحات بل يستخرج الروابط والمرشحات، لكنه لا يفحص robots.txt ولا Crawl-delay برمجيًا ويستخدم UA متصفح مزيف.",
+      "issues": [
+        "مصدر البروفايل الأول (rss/feed.aspx) محظور بـ robots.txt ويُجلب في كل دورة inspect_websites (وmonitor/ci.sh يشغّلانه افتراضيًا)",
+        "لا يوجد أي تحقق برمجي من robots.txt أو Crawl-delay (RFC 9309) قبل الطلب في common.fetch_page أو inspect_websites.py",
+        "UA في common.py هو Chrome/122 مزيف وغير وصفي ولا يذكر t3meem",
+        "يُجلب sitemap.xml (~408KB) وكل مصادر البروفايل مع حتى رابطي اكتشاف بلا حد صريح لمعدل الطلبات لكل مضيف (thread pool 12 عبر السلطات، retries=1، كاش 900s فقط)"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "live-proof",
+      "urls": [
+        "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
+        "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx",
+        "https://www.mewa.gov.sa/sitemap.xml"
+      ],
+      "robots": "partial",
+      "robots_evidence": "live_proof يجلب sources[:6] بـ force=True وتجاوز الكاش، فيشمل رابط feed.aspx المحظور بـ *feed.aspx* (disallowed) والمسارات الثلاثة الأخرى المسموحة. لا فحص robots.txt ولا Crawl-delay في verify_site_profile.py.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx"
+      ],
+      "terms_findings": "أداة تحقق فقط لا تخزن محتوى، لكنها تكرر طلب feed.aspx المحظور مع force=True عند كل تشغيل حي؛ الشروط تمنع النسخ/إعادة النشر دون تصريح وتنهى عن الحمل غير المعقول، والتحقق الحي يجب ألا يتجاوز robots.txt.",
+      "issues": [
+        "يعيد جلب المسار المحظور feed.aspx بـ force=True عند كل تحقق حي",
+        "لا يفحص robots.txt ويستخدم common.UA المزيف"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (UA/Curl/TLS)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.mewa.gov.sa/robots.txt",
+        "https://www.mewa.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "common.py طبقة عميل عامة لا تقرأ robots.txt ولا تنفذ Crawl-delay؛ تقييم المسارات نفسها أعلاه (feed.aspx محظور، البقية مسموحة). لـ mewa TLS تحقق عاديًا (curl -w ssl_verify_result=0، HTTP 200) وtls_insecure=false في inspection_state.json فلا يستخدم -k فعليًا مع mewa، لكن insecure_fallback=True يسقط صامتًا إلى curl -k عند أي خطأ شهادة مستقبلي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx"
+      ],
+      "terms_findings": "UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (متصفح مزيف غير وصفي) مع Accept-Language وUpgrade-Insecure-Requests فقط. لا ترويسات تجاوز WAF/CAPTCHA/تسجيل دخول ولا وكيل بحث داخلي. مخاطر الشروط: النسخ/إعادة النشر دون تصريح والحمل غير المعقول.",
+      "issues": [
+        "User-Agent مزيف لمتصفح Chrome/122 ولا يذكر t3meem أو جهة اتصال",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k (لم يُستخدم مع mewa لأن الشهادة سليمة، لكنه مخاطرة عامة)",
+        "لا توجد قراءة/تطبيق لـ robots.txt أو Crawl-delay؛ الكاش 900s وretries=1 وtimeout=30s"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + coverage_audit.py — الإدراج اليدوي (listing /ar/)",
+      "strategy": "manual-listing",
+      "urls": [
+        "https://www.mewa.gov.sa/ar/",
+        "https://www.mewa.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.mewa.gov.sa/ar/ يعيد HTTP 301 إلى https://www.mewa.gov.sa/ ثم HTTP 200؛ لا قاعدة Disallow تطابق /ar/ أو / في robots.txt (HTTP 200) فهما مسموحان لـ common.UA. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx"
+      ],
+      "terms_findings": "coverage_audit.py لا يجلب أي URL لـ mewa؛ يقرأ sweep_log/inspection_state المحليين. الإدراج method=manual وsweep_log يقول «بحث نوفمبر–ديسمبر 2026: أخبار واتفاقيات ومشروع إطار تجريبي — لا تعاميم». الشروط تمنع نسخ/إعادة نشر المحتوى دون تصريح؛ لا إعادة نشر حالية.",
+      "issues": [
+        "الفحص اليدوي (sweep_log) يعتمد على مراجعة بشرية؛ inspect_websites هو ما يجلب البروفايل دوريًا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py + _data/authority_probe.json — مسح الإدراج",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.mewa.gov.sa/ar/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "/ar/ يعيد 301 إلى / وكلاهما مسموح في robots.txt (HTTP 200، لا Disallow لهما). authority_probe.json يسجل feeds مرشحة (/ar/Pages/SiteMap.aspx وصورة SVG للترويسة) لكن _data/feeds.json لا يحتوي أي مدخل mewa، فلا تُجلب هذه المرشحات فعليًا في الجدولة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx"
+      ],
+      "terms_findings": "probe_authorities.py يجلب الصفحة الرئيسية فقط بـ fetch_page (UA مزيف بلا فحص robots) ويكتشف روابط feed/sitemap؛ لم يضف mewa إلى feeds.json. لا يخزن محتوى ولا يعيد نشره.",
+      "issues": [
+        "يبحث عن feed/sitemap عبر regex وقد يسجل /ar/Pages/SiteMap.aspx (صفحة HTML وليست فيد) وصورة SVG كمرشحات خلاصة",
+        "لا فحص robots.txt ويستخدم common.UA المزيف"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py (مجمّع بوادر؛ يضم لقطة النافذة 52 عنصر mewa)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 bytes): «User-agent: * / Allow: /» مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=. مسار /en/regulators غير محظور. لا Crawl-delay. (لا يؤثر هذا المكوّن على حكم mewa.)",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (HTTP 200، 23,919 bytes) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» سحب bawadir_probe.py الآلي يخالف البند 8(b) (وملامس 8(a))، وهي مسألة مشتركة لا تحدد حكم mewa لأن للجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "bawadir_probe.py يزحف آليًا إلى bawadir.io رغم منع البند 8(b) من شروط الخدمة",
+        "_data/bawadir_window.json (2026-09-21..2026-12-22) يضم 52 عنصر regulator=mewa و_data/coverage.json يضم 3 مرشحات mewa من بوادر — مسألة GLOBAL/SHARED تخص تدقيق bawadir"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt حي على https://www.mewa.gov.sa/robots.txt (HTTP 200، 158 bytes) ينص «User-agent: * / Disallow: /_vti_bin/ / Disallow: /_catalogs/ / Disallow: *feed.aspx* / Disallow: *DispForm.aspx* / Sitemap: https://www.mewa.gov.sa/sitemap.xml» ولا يحتوي Crawl-delay.",
+    "رابط خلاصة الإعلانات https://www.mewa.gov.sa/_layouts/15/feed.aspx?... يعيد HTTP 200 text/xml (4,773 bytes، 15 <item>) لكنه محظور صراحة بالقاعدة *feed.aspx* وفق RFC 9309، وهو أول fetch_urls في البروفايل واستراتيجية rss.",
+    "inspect_websites.py (_profile_sources) يجلب كل fetch_urls ومنها feed.aspx المحظور، وverify_site_profile.py --live يجلب sources[:6] بـ force=True ومنها feed.aspx؛ monitor.py وci.sh يشغّلان inspect_websites افتراضيًا => استخدام فعلي لمسار Disallowed.",
+    "المسارات الأخرى المستخدمة مسموحة: /sitemap.xml (HTTP 200، 2,681 loc)، /ar/MediaCenter/Ads/Pages/default.aspx (HTTP 200)، /ar/MediaCenter/News/Pages/Home.aspx (HTTP 200)، /ar/ (301 إلى / ثم 200)، وصفحات التفاصيل /ar/MediaCenter/Ads/Pages/*.aspx، وروابط الاكتشاف مثل /ar/Ministry/AboutMinistry/RulesAndConditions/Pages/Policy.aspx.",
+    "لا مدخل mewa في _data/feeds.json؛ لا استخدام لـ SharePoint _api أو _next/data أو Strapi أو search proxy أو PDFs في البروفايل/السكربتات؛ authority_probe.json يسجل مرشحي feed غير فعليين (/ar/Pages/SiteMap.aspx وصورة SVG) ولا يُجلبان.",
+    "شروط الاستخدام (PolicyOfUse، HTTP 200) تنص صراحة: «دارة الروابط والمحتوى: يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح / يسمح بمشاركة الروابط الرسمية بشرط عدم إساءة استخدامها / لا تتحمل الوزارة مسؤولية محتوى الجهات الخارجية»، وتحت «القيود على الاستخدام»: «باستخدام أي أداة أو برنامج أو إجراء يقطع أو قد يقطع تشغيل المنصة» و«القيام بأي إجراء يضع حمولة غير معقولة أو يتطلب تخزينا ضخما على البنية التحتية للمنصة».",
+    "سياسة إخلاء المسؤولية (PolicyDisclaimers.aspx، HTTP 200) تنص: «mewa.gov وجميع خدماتها ومصادر المعلومات والمواد الأخرى هي للاستخدام الشخصي دون إقرار أو ضمان» و«لا مسؤولية» عن دقة/موثوقية المعلومات؛ سياسة الخصوصية (RulesAndConditions.aspx، HTTP 200) خاصة بالبيانات الشخصية ولا تمنع الحصد الآلي بالاسم؛ اتفاقية مستوى الخدمة (EservicesAgreement.aspx، HTTP 200) تعتبر دخول الزائر موافقة وتحظر «الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها».",
+    "البيانات المفتوحة (open-Data-Site، HTTP 200) تصف بيانات قابلة لإعادة الاستخدام «مع مراعاة متطلبات الرخصة القانونية» وتشير إلى منصة البيانات المفتوحة الوطنية وسياسة البيانات المفتوحة؛ لا تُستخدم في جلب mewa ولا تمنح رخصة لمحتوى الإعلانات/الأخبار.",
+    "الأرشيف الحالي لا يضم أي عنصر mewa (0 في _data/circulars.json و_data/manual_items.json و_data/overrides.json، ولا مجلد assets)؛ لا إعادة نشر PDF/HTML فعلية الآن، لكن أي إضافة مستقبلية يجب أن تلتزم بمنع النسخ/إعادة النشر دون تصريح والاكتفاء بالرابط الرسمي والإسناد.",
+    "السلوك: TLS سليم لـ mewa (ssl_verify_result=0، tls_insecure=false) فلا حاجة لـ curl -k؛ لا تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية؛ لكن common.UA متصفح Chrome/122 مزيف، وinsecure_fallback=True يسقط صامتًا إلى -k عند أخطاء شهادات مستقبلية، ولا فحص برمجي لـ robots/Crawl-delay.",
+    "الوتيرة: طلبات قليلة (~4 مصادر بروفايل + حتى رابطي اكتشاف لكل دورة)، كاش 900s، retries=1، معالجة متسلسلة لكل جهة داخل thread pool 12 عبر ~96 جهة، بلا تنزيل PDF تلقائي؛ sitemap.xml كبير (~408KB) يُجلب كاملًا.",
+    "GLOBAL/SHARED: mewa يظهر في _data/bawadir_window.json (52 عنصر regulator=mewa) وفي 3 مرشحات ضمن _data/coverage.json من مصدر bawadir؛ bawadir_probe.py يزحف آليًا إلى bawadir.io رغم البند 8(b) من شروط https://bawadir.io/en/terms. لا وجود لـ mewa في _data/arbiter_items.json أو _data/watch_state.json (0 مطابقة) فلا مكوّن arbiter/rufof.",
+    "الحكم على حاصد mewa الرسمي المباشر: noncompliant بسبب الاستخدام الفعلي لـ feed.aspx المحظور في robots.txt مع بقاء مخاطر حقوق النشر وUA المزيف كتغييرات مطلوبة."
+  ],
+  "required_changes": [
+    "إزالة رابط feed.aspx من _data/fetch_profiles/mewa.json (أو تعطيله/وسمه محظورًا) وتغيير الاستراتيجية من rss إلى html-listing مع جعل https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx وsitemap.xml هما المصدر الرئيسي؛ يجب ألا يجلب أي سكربت feed.aspx.",
+    "إضافة فحص برمجي لـ robots.txt وفق RFC 9309 (اختيار مجموعة User-agent المطابقة، longest-match، احترام Crawl-delay، معالجة 403/404 كـ unavailable وتسجيل النتيجة) قبل الطلبات في common.fetch_page أو inspect_websites.py/verify_site_profile.py، ورفض أي مسار Disallowed مع log واضح.",
+    "استبدال common.UA المزيف (Chrome/122) بوكيل وصفي يذكر t3meem والغرض وجهة اتصال مثل t3meem-archive/1.0 (+contact) وإزالة ترويسات المتصفح غير الضرورية.",
+    "تقييد insecure_fallback في common.py كي لا يسقط صامتًا إلى curl -k؛ الإبقاء على تحقق TLS السليم لـ mewa (ssl_verify_result=0) وعدم تجاوز أي حظر/WAF/TLS.",
+    "الالتزام ببند الشروط «يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح»: الاكتفاء في الأرشيف بالعنوان والتاريخ ورابط المصدر الرسمي والإسناد الصريح لوزارة البيئة والمياه والزراعة، وعدم نشر HTML snapshots أو PDFs كاملة لـ mewa علنًا دون إذن كتابي؛ مشاركة الروابط الرسمية مسموحة «بشرط عدم إساءة استخدامها».",
+    "إضافة حد معدل لكل مضيف (تسلسل/فاصل زمني) وعدم جلب sitemap.xml الكبير في كل دورة إلا عند الحاجة مع كاش أطول، وتفادي تكرار جلب نفس الصفحات عبر inspect_websites وprobe_authorities.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io التزامًا بالبند 8(b) (وملامس 8(a)) من شروط https://bawadir.io/en/terms؛ يُعالج في تدقيق المجمّعات المخصص ولا يحدد حكم mewa."
+  ],
+  "mitigations": [
+    "الوتيرة الحالية منخفضة نسبيًا: ~4 طلبات في البروفايل + حتى رابطي اكتشاف لكل دورة، كاش 900s، retries=1، بلا تنزيل PDF/صور تلقائي.",
+    "TLS متحقق فعليًا مع mewa دون -k (ssl_verify_result=0، tls_insecure=false)؛ لا ترويسات سرية ولا تجاوز CAPTCHA/تسجيل دخول/WAF.",
+    "لا يوجد حاليًا أي عنصر mewa في الأرشيف ولا إعادة استضافة PDF/HTML؛ الإسناد الرسمي ورابط المصدر مطلوبان لأي سند مستقبلي والامتناع عن الاستخدام التجاري والتعديل.",
+    "استخدام صفحتي الإعلانات والأخبار HTML وsitemap.xml بدلًا من الخلاصة المحظورة يلغي مخالفة robots فورًا؛ الصفحات الثلاث مسموحة وفق RFC 9309.",
+    "عدم استخدام SharePoint _api أو _next/data أو Strapi أو PDFs أو search proxies؛ لا مدخل mewa في feeds.json ولا تغطية arbiter/rufof.",
+    "مراقبة robots.txt والشروط دوريًا وإعادة التدقيق عند أي تغيير في robots أو صفحات الشروط أو عند إضافة أرشفة/مرفقات لـ mewa."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.mewa.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /_vti_bin/\nDisallow: /_catalogs/\nDisallow: *feed.aspx*\nDisallow: *DispForm.aspx*\n\nSitemap: https://www.mewa.gov.sa/sitemap.xml",
+      "note": "HTTP 200، text/plain; charset=UTF-8، 158 bytes، بلا Crawl-delay. قاعدة *feed.aspx* تحظر خلاصة feed.aspx المستخدمة في البروفايل وفق RFC 9309."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FAds&page=4cac5af2-c1f9-4e28-9ee4-29aff00c35d6&wp=8a59ae3c-f2d3-4bca-ba28-2b01b5af8c2a&pageurl=%2Far%2FMediaCenter%2FAds%2FPages%2Fdefault%2Easpx",
+      "detail": "HTTP 200، text/xml; charset=utf-8، 4,773 bytes، 15 <item>؛ مثال أحدث عنوان: «مشروع دليل الرقابة الفنية على التعاونيات الزراعية في المملكة العربية السعودية». المسار محظور في robots.txt بـ *feed.aspx* لكنه أول fetch_urls في البروفايل واستراتيجية rss."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/MediaCenter/Ads/Pages/default.aspx",
+      "detail": "HTTP 200، text/html; charset=utf-8، 278,988 bytes؛ صفحة الإعلانات الرسمية (بديل مسموح في robots.txt) وتعرض آخر 15 إعلانًا/تنظيمًا بروابط /ar/MediaCenter/Ads/Pages/*.aspx."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/MediaCenter/News/Pages/Home.aspx",
+      "detail": "HTTP 200، text/html; charset=utf-8، 295,345 bytes؛ صفحة الأخبار والأحداث الرسمية (مسموحة في robots.txt) وتعرض 12 بطاقة مع ترقيم ASP.NET PostBack."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/sitemap.xml",
+      "detail": "HTTP 200، text/xml، 407,749 bytes، 2,681 <loc>؛ مصرح بها في robots.txt وتحوي روابط الأخبار والإعلانات مع lastmod."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/",
+      "detail": "HTTP 301 Location: https://www.mewa.gov.sa/ ثم HTTP 200 text/html 279,188 bytes؛ رابط الإدراج اليدوي في authorities.json وinspected listing."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyOfUse.aspx",
+      "quote": "دارة الروابط والمحتوى: يمنع نسخ أو إعادة نشر محتوى البوابة دون تصريح — يسمح بمشاركة الروابط الرسمية بشرط عدم إساءة استخدامها — لا تتحمل الوزارة مسؤولية محتوى الجهات الخارجية. القيود على الاستخدام: ... باستخدام أي أداة أو برنامج أو إجراء يقطع أو قد يقطع تشغيل المنصة — القيام بأي إجراء يضع حمولة غير معقولة أو يتطلب تخزينا ضخما على البنية التحتية للمنصة.",
+      "note": "HTTP 200، text/html; charset=utf-8، 313,024 bytes، العنوان «شروط الاستخدام | السياسات | MEWA». لا توجد عبارة تمنع scraping/crawling بالاسم، لكن النسخ/إعادة النشر دون تصريح ممنوع صراحة والحمل غير المعقول ممنوع."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/RulesAndConditions.aspx",
+      "quote": "الخصوصية وحماية البيانات ... ويعد استخدام موقع الوزارة الرسمي أو منصة نما بمثابة موافقة من المستخدم على سياسة الخصوصية الخاصة بالمستخدم.",
+      "note": "HTTP 200، text/html; charset=utf-8، 291,915 bytes؛ سياسة خصوصية/بيانات شخصية لا تتضمن بندًا يمنع الحصد الآلي أو يذكره."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/Ministry/AboutMinistry/RulesAndConditions/Ministrypolicies/Pages/PolicyDisclaimers.aspx",
+      "quote": "التنازل عن المطالبات: mewa.gov وجميع خدماتها ومصادر المعلومات والمواد الأخرى هي للاستخدام الشخصي دون إقرار أو ضمان.",
+      "note": "HTTP 200، text/html; charset=utf-8، 287,265 bytes؛ سياسة إخلاء المسؤولية تدعم الحذر من إعادة الاستخدام التجاري/إعادة النشر دون تصريح."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/MinistryServices/Pages/EservicesAgreement.aspx",
+      "quote": "يعتبر دخول الزائر إلى بوابة وزارة البيئة و المياه و الزراعة بمثابة موافقة واقرار لكل ما تتضمنه من شروط وأحكام استخدام ... يحظر على زائر بوابة وزارة البيئة و المياه و الزراعة الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها.",
+      "note": "HTTP 200، text/html; charset=utf-8، 497,947 bytes؛ اتفاقية مستوى الخدمة لا تمنع الوصول الآلي بالاسم وتحظر الإضرار بالبوابة/محتوياتها."
+    },
+    {
+      "url": "https://www.mewa.gov.sa/ar/InformationCenter/Researchs/open-Data-Site/Pages/default.aspx",
+      "quote": "البيانات المفتوحة هي تلك البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات على أساسها.",
+      "note": "HTTP 200، text/html; charset=utf-8، 268,597 bytes؛ صفحة البيانات المفتوحة تحيل لمنصة البيانات المفتوحة الوطنية وسياسة البيانات المفتوحة ولا تمنح رخصة لمحتوى الإعلانات/الأخبار."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200، text/html; charset=UTF-8، 23,919 bytes. GLOBAL/SHARED: bawadir_probe.py يزحف آليًا إلى bawadir.io ولقطته تضم 52 عنصر mewa؛ لا يحدد حكم mewa."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...",
+      "note": "HTTP 200، text/plain; charset=utf-8، 4,099 bytes؛ /en/regulators مسموح و/_vti_bin/ غير معني؛ لا Crawl-delay."
+    }
+  ]
+}
