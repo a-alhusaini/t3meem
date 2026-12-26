@@ -1,0 +1,153 @@
+{
+  "id": "gamr",
+  "authority": "الهيئة العامة لتنظيم الإعلام",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "الموقع الرسمي gmedia.gov.sa (بدل gamr.gov.sa غير المُحلّ في DNS) تطبيق SPA يعتمد واجهة JSON عامة تحت /api/public/ دون مصادقة. robots.txt يعيد HTTP 200 ويسمح بكل المسارات عدا /admin مع عدم وجود Crawl-delay، وكل المسارات المستخدمة مسموحة وفق RFC 9309. لا توجد صفحة شروط استخدام أو إخلاء مسؤولية منشورة (HTTP 404)، وسياسة الخصوصية لا تحظر الحصد الآلي بل تحيل مرة واحدة إلى «شروط الاستخدام التابعة للهيئة» دون نشر نصها، وصفحة البيانات المفتوحة تجيز إعادة الاستخدام الحر وفق الرخصة، بينما إشعار التذييل «جميع الحقوق محفوظة». الحكم conditional: لا تعارض صريح حالي مع robots/الشروط ولا يوجد محتوى من gamr معاد استضافته في الأرشيف، لكن يلزم UA وصفي، وفحص robots برمجيًا، وتوخي حقوق النشر قبل أي إعادة نشر لملفات PDF/HTML، وتوثيق طبيعة /api/public/ غير الموثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gamr.json + _data/authorities.json — البروفايل الرسمي (json-api) والإدراج",
+      "strategy": "json-api",
+      "urls": [
+        "https://gmedia.gov.sa/",
+        "https://gmedia.gov.sa/api/public/pages/executive-regulations?lang=ar",
+        "https://gmedia.gov.sa/api/public/news?lang=ar&pageSize=500",
+        "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D8%A7%D9%84%D9%84%D8%A7%D9%8A%D9%94%D8%AD%D8%A9.pdf",
+        "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%85-%D8%A7%D9%84%D9%85%D8%B1%D9%8A%D9%94%D9%8A-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D9%85%D9%88%D8%B9.pdf",
+        "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D9%87%D9%8A%D9%8A%D9%94%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%A7%D9%95%D8%B9%D9%84%D8%A7%D9%85.pdf",
+        "https://gmedia.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://gmedia.gov.sa/robots.txt يعيد HTTP 200 text/plain (83 bytes، Last-Modified: Tue, 20 Oct 2026 18:14:50 GMT) ومحتواه: User-agent: * / Allow: / / Disallow: /admin / Sitemap: https://gmedia.gov.sa/sitemap.xml. لا يوجد Crawl-delay. وفق RFC 9309 longest-match تنطبق المجموعة على common.UA (Chrome/122) وعلى أي UA آخر لأن User-agent: *، والمسارات المستخدمة (/، /api/public/*، /media/*، /sitemap.xml) كلها مسموحة؛ المسار الوحيد المحظور /admin غير مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gmedia.gov.sa/ar/privacy-policy",
+        "https://gmedia.gov.sa/ar/open-data",
+        "https://gmedia.gov.sa/ar/service-level-agreement",
+        "https://gmedia.gov.sa/ar/accessibility",
+        "https://gmedia.gov.sa/ar/customs-procedures",
+        "https://gmedia.gov.sa/ar/terms-of-use"
+      ],
+      "terms_findings": "لا توجد صفحة Terms of Use/شروط استخدام أو إخلاء مسؤولية منشورة: /ar/terms-of-use و/ar/terms و/ar/conditions و/ar/disclaimer و/ar/usage-policy و/ar/copyright تعيد 404 (والـAPI يعيد Page.NotFound لـterms-of-use وterms وterms-and-conditions وdisclaimer وusage-policy وacceptable-use وcopyright وterms-of-service وpolicy وpolicies وlegal وprivacy-statement). صفحة /ar/privacy-policy (HTTP 200) تخص حماية البيانات الشخصية ولا تمنع الزحف/الحصد/البوتات، وتذكر «شروط الاستخدام التابعة للهيئة» مرة واحدة فقط دون رابط أو نص. صفحة /ar/open-data (HTTP 200) تنص على أن البيانات المفتوحة «يمكن إعادة استخدامها ونشرها بشكل حر، وذلك وفقاً لمتطلبات الرخصة القانونية»، بينما إشعار التذييل في /api/public/layout يقول «جميع الحقوق محفوظة للهيئة العامة لتنظيم الإعلام بالمملكة العربية السعودية». لا يوجد منع صريح للوصول الآلي في النصوص المتاحة، لكن غياب شروط الاستخدام المنشورة وإشعار الحقوق يبقيان غامضين ويتطلبان حذرًا في إعادة النشر.",
+      "issues": [
+        "البروفايل يعتمد واجهة /api/public/* الخاصة بتطبيق SPA وهي عامة وغير موثقة كواجهة API رسمية بشروط استخدام منشورة؛ صفحة البيانات المفتوحة تشير إلى نموذج/دليل تكامل API منفصل (Gmedia-Mawthoq-api.docx) بمصادقة Bearer",
+        "لا توجد صفحة شروط استخدام أو إخلاء مسؤولية منشورة (HTTP 404) وسياسة الخصوصية تحيل إلى «شروط الاستخدام التابعة للهيئة» دون رابط أو نص",
+        "إشعار التذييل «جميع الحقوق محفوظة» يجعل إعادة نشر ملفات PDF الكاملة أو لقطات HTML أو المحتوى المستخرج علنًا دون إذن/إسناد محفوفة بالمخاطر",
+        "ملفات PDF الثلاثة كبيرة (13.3MB و4.3MB و3.5MB)؛ البروفايل يكتفي بروابط fileUrl ولا يوجد أرشيف gamr في circulars.json أو manual_items.json حاليًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص الدوري لـ gamr",
+      "strategy": "http-client",
+      "urls": [
+        "https://gmedia.gov.sa/",
+        "https://gmedia.gov.sa/api/public/pages/executive-regulations?lang=ar",
+        "https://gmedia.gov.sa/api/public/news?lang=ar&pageSize=500"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200، User-agent: *، Allow: /، Disallow: /admin، بلا Crawl-delay؛ مسارا /api/public/* والإدراج https://gmedia.gov.sa/ (الذي يحوّل إلى /ar) كلاهما مسموح. لا يقرأ common.fetch_page robots.txt برمجيًا لكنه لا يستخدم أي مسار محظور.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gmedia.gov.sa/ar/privacy-policy",
+        "https://gmedia.gov.sa/ar/open-data",
+        "https://gmedia.gov.sa/ar/terms-of-use"
+      ],
+      "terms_findings": "الشروط المتاحة (سياسة الخصوصية والبيانات المفتوحة) لا تمنع الحصد الآلي؛ لا توجد صفحة Terms of Use (404). طبقة common.py لا تطبق فحص robots/Crawl-delay، وتستخدم UA متصفح Chrome/122 مزيفًا وترويسات BROWSER_HEADERS، وتحتوي insecure_fallback=True إلى curl -k عند أخطاء TLS (لم يُستخدم مع gamr لأن TLS يتحقق بنجاح ssl_verify_result=0).",
+      "issues": [
+        "common.UA مزيف (Chrome/122) وليس وكيلًا وصفيًا يذكر t3meem؛ والبروفايل نفسه بلا ترويسات",
+        "common.fetch_page لا يفحص robots.txt ولا يفرض Crawl-delay برمجيًا في inspect_websites.py أو verify_site_profile.py",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ مع أن TLS الخاص بـgmedia.gov.sa سليم ولا يحتاجه",
+        "inspect_websites.py يعمل بـThreadPoolExecutor(12) افتراضيًا (طلبان فقط لـgamr مع كاش 900s وretries=1)؛ verify_site_profile.py --live يجلب الطلبين بكاش مؤقت؛ لا تُستخدم CAPTCHA/تسجيل دخول/paywall أو ترويسات تجاوز"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المصادر: _data/fetch_profiles/gamr.json يستخدم استراتيجية json-api بالترويسات [] ويحدد عنوانين فقط: https://gmedia.gov.sa/api/public/pages/executive-regulations?lang=ar (HTTP 200، application/json، 3,617 bytes) وhttps://gmedia.gov.sa/api/public/news?lang=ar&pageSize=500 (HTTP 200، application/json، 122,478 bytes، totalCount=137، totalPages=1)، مع 3 روابط PDF في discovered.circular_urls (HTTP 200 application/pdf بأحجام 13,337,744 و4,319,134 و3,526,631 bytes). الإدراج https://gmedia.gov.sa/ يعيد 200 ويحوّل إلى /ar (69,998 bytes).",
+    "لا يحتوي _data/feeds.json أي خلاصة أو مدخل لـ gamr/gmedia، ولا توجد RSS/Atom؛ sitemap.xml يعيد 200 application/xml 250,637 bytes و427 رابطًا (صفحات/أخبار/خدمات) ولا يسرد ملفات PDF ولا تعاميم. حزمة JS الرسمية /assets/index-BHsMhoxR.js تعرّف baseURL='/api' وتظهر منها نقاط /public/layout و/home و/pages/{slug} و/news و/news/categories و/news/{slug} و/events و/services و/search؛ البروفايل لا يستخدم منها إلا نقطتين.",
+    "الاختبار الحي في 2026-12-26: robots.txt = HTTP 200 text/plain 83 bytes: «User-agent: * / Allow: / / Disallow: /admin / Sitemap: https://gmedia.gov.sa/sitemap.xml»؛ لا Crawl-delay. وفق RFC 9309 longest-match جميع مسارات gamr المستخدمة مسموحة، و/admin المحظور غير مستخدم. لا يوجد أي مسار Disallowed.",
+    "فحص الشروط الحية: صفحة الخصوصية /ar/privacy-policy (200) لا تحظر الحصد الآلي، ولا توجد صفحة شروط استخدام/إخلاء مسؤولية (404 على /ar/terms-of-use و/ar/terms و/ar/conditions و/ar/disclaimer و/ar/usage-policy و/ar/copyright وعلى واجهة API). صفحة /ar/open-data (200) تذكر أن البيانات المفتوحة يمكن «إعادة استخدامها ونشرها بشكل حر ... وفقاً لمتطلبات الرخصة القانونية»، وتحتوي رابط «طلب البيانات عبر الواجهات البرمجية (API)» إلى دليل Gmedia-Mawthoq-api.docx (نموذج/دليل تكامل بمصادقة Bearer)؛ إشعار التذييل «جميع الحقوق محفوظة للهيئة العامة لتنظيم الإعلام بالمملكة العربية السعودية».",
+    "سلوك السكربتات: لا يوجد سكربت حاصد مخصص لـ gamr؛ inspect_websites.py يقرأ البروفايل ويجلب عنواني API عبر common.fetch_page (GET، UA Chrome/122 مزيف، BROWSER_HEADERS، كاش 900s، retries=1، timeout 20s، insecure_fallback=True)، ثم لا يجلب روابط PDF (PDFs مستبعدة من discovery). verify_site_profile.py --live نجح في جلب العنوانين (EXIT=0). monitor.py يشغّل inspect_websites.py دوريًا، وprobe_authorities.py يجلب https://gmedia.gov.sa/ للإدراج، وcoverage_audit.py يقرأ حالة محفوظة/فحصًا يدويًا ولا يجلب gamr.",
+    "لا يوجد تجاوز TLS/WAF/CAPTCHA/login/paywall: TLS يتحقق بنجاح (ssl_verify_result=0) وcurl دون -k يعيد 200، والموقع لا يعيد حجبًا. لكن common.py يحتفظ بـinsecure_fallback=True كخطر عام، ولا يوجد فحص robots/Crawl-delay برمجيًا، وUA المتصفح المزيف غير وصفي.",
+    "الوتيرة والحجم مهذوبان: طلبان فقط لـ gamr لكل فحص (executive-regulations وnews) بدل 137 طلبًا، مع كاش 900s وretries=1 ومعالجة متسلسلة لكل جهة داخل ThreadPoolExecutor(12) على مستوى كل الجهات؛ لا سحب متوازٍ ثقيل للموقع.",
+    "حقوق النشر/إعادة النشر: الأرشيف الحالي _data/circulars.json و_data/manual_items.json لا يحتوي أي عنصر source/pdf/html من gamr أو gmedia (ولا ملفات gamr/gmedia في المستودع)؛ البروفايل يكتفي بروابط PDF الرسمية في discovered.circular_urls. أي إعادة استضافة كاملة لملفات PDF (~13MB) أو لقطات HTML أو بيانات مستخرجة مستقبلًا قد تتعارض مع إشعار «جميع الحقوق محفوظة» ومع غياب إذن/ترخيص صريح للمحتوى غير المفتوح، فيلزم الاكتفاء بالبيانات الوصفية والروابط مع الإسناد.",
+    "النطاق القديم gamr.gov.sa لا يُحلّ في DNS (curl exit 6 / Could not resolve host)؛ المصدر الرسمي الحالي هو gmedia.gov.sa فقط. لا توجد عناصر gamr في _data/bawadir_window.json أو _data/arbiter_items.json أو _data/watch_state.json أو _data/feeds.json، لذا لا توجد مكونات مجمّعات لهذه الجهة (bawadir_id='gmedia' مسجل في authorities.json لكنه غير موجود في snapshot المجمع)."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) وإزالة محاولة محاكاة المتصفح غير الضرورية، لأن الموقع يستجيب لـcurl/UA الوصفي بـHTTP 200.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا قبل جلب أي مسار في common.fetch_page/تعميمها على inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "تقييد أو تعطيل insecure_fallback (curl -k) لمضيف gmedia.gov.sa لأنه TLS سليم، ومنع السقوط الصامت إلى -k.",
+    "عدم إعادة استضافة ملفات PDF الكاملة أو لقطات HTML أو محتوى مستخرج علنًا من gmedia.gov.sa دون موافقة/إذن مناسب؛ الاكتفاء بالبيانات الوصفية والروابط الرسمية مع الإسناد وإشعار الحقوق.",
+    "توثيق أن /api/public/* هي واجهة التطبيق الأمامي العامة وليست API منشورة بشروط، والاكتفاء بالعنوانين المستخدمين فعليًا (executive-regulations وnews) دون نقاط أخرى، ومتابعة الهيئة لطلب توضيح شروط الاستخدام/الـAPI عند الحاجة."
+  ],
+  "mitigations": [
+    "الإبقاء على طلبين فقط لكل فحص لـ gamr مع كاش 900s وretries=1 وtimeout 20 ثانية وعدم استخدام pageSize/نقاط إضافية أو صفحات PDF داخل الفحص الدوري.",
+    "الاحتفاظ برابط المصدر الرسمي والإسناد الواضح للهيئة العامة لتنظيم الإعلام (gmedia.gov.sa) في أي عنصر مستقبلي، وعدم الإيحاء برعاية أو استخدام تجاري.",
+    "عدم نشر ملفات PDF/HTML كاملة من gamr في المستودع العلني ما لم يوجد إذن/ترخيص؛ عند النشر اكتفِ بالبيانات الوصفية والرابط الرسمي.",
+    "مراجعة دورية لـrobots.txt وصفحات الخصوصية/البيانات المفتوحة/أي شروط استخدام جديدة، وتحديث البروفايل عند صدور شروط API أو صفحة ToS.",
+    "إبقاء TLS متحققًا عاديًا دون -k والاكتفاء بالطلبات العامة GET دون أي ترويسات تجاوز أو تصريح."
+  ],
+  "evidence": [
+    {
+      "url": "https://gmedia.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: https://gmedia.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 83 bytes، Last-Modified: Tue, 20 Oct 2026 18:14:50 GMT. لا Crawl-delay ولا قواعد أخرى؛ المسار الوحيد المحظور /admin غير مستخدم."
+    },
+    {
+      "url": "https://gmedia.gov.sa/",
+      "quote": "HTTP/2 200 text/html; charset=utf-8 -> https://gmedia.gov.sa/ar 69998 bytes",
+      "note": "الإدراج الرسمي يعيد 200 ويحوّل إلى /ar؛ النطاق القديم gamr.gov.sa يفشل في DNS (curl exit 6: Could not resolve host)."
+    },
+    {
+      "url": "https://gmedia.gov.sa/api/public/pages/executive-regulations?lang=ar",
+      "quote": "{\"id\":14,\"slug\":\"executive-regulations\",\"title\":\"الأنظمة واللوائح\",...,\"sections\":[...\"fileUrl\"...]}",
+      "note": "HTTP 200 application/json; charset=utf-8 3,617 bytes؛ صفحة الأنظمة واللوائح تعيد 3 ملفات PDF. التحقق الحي verify_site_profile.py --id gamr --live نجح (http=200 bytes=3617)."
+    },
+    {
+      "url": "https://gmedia.gov.sa/api/public/news?lang=ar&pageSize=500",
+      "quote": "{\"page\":1,\"pageSize\":500,\"totalCount\":137,\"totalPages\":1}",
+      "note": "HTTP 200 application/json 122,478 bytes؛ 137 عنصراً في طلب واحد مع الحقول id/slug/title/summary/publishedAt/categories."
+    },
+    {
+      "url": "https://gmedia.gov.sa/media/gmedia-portal/Gamr_Assets/%D8%A7%D9%84%D9%84%D8%A7%D9%8A%D9%94%D8%AD%D8%A9.pdf",
+      "quote": "HTTP/2 200 content-type: application/pdf content-length: 13337744",
+      "note": "أكبر ملف PDF في discovered.circular_urls (13,337,744 bytes)؛ والملفان الآخران يعيدان 200 application/pdf بحجم 4,319,134 و3,526,631 bytes. الأرشيف الحالي لا يعيد استضافة هذه الملفات."
+    },
+    {
+      "url": "https://gmedia.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?><urlset ...> 427 <loc> entries",
+      "note": "HTTP 200 application/xml 250,637 bytes؛ يضم صفحات/أخبار/خدمات ولا يسرد ملفات PDF ولا تعاميم. لا يوجد في feeds.json أي مدخل لـ gamr."
+    },
+    {
+      "url": "https://gmedia.gov.sa/ar/privacy-policy",
+      "quote": "إذا وجب على الهيئة الإفصاح عن معلوماتك وبياناتك الشخصية أو مشاركتها من أجل التقيد بأي التزام نظامي أو تنفيذًا لشروط الاستخدام التابعة للهيئة أو تطبيقها وغير ذلك من الاتفاقيات، أو من أجل حماية حقوق الهيئة وملكياتها وسلامتها وسلامة منسوبيها أو غيرهم.",
+      "note": "HTTP 200؛ سياسة الخصوصية (آخر تحديث 21 يناير 2025) تخص البيانات الشخصية ولا تمنع الحصد الآلي. «شروط الاستخدام التابعة للهيئة» مذكورة دون رابط أو نص منشور."
+    },
+    {
+      "url": "https://gmedia.gov.sa/ar/open-data",
+      "quote": "تُعنى بالبيانات التي يمكن لأي شخص استخدامها بحرية، دون وجود أي قيود تقنية أو مالية أو قانونية. يمكن إعادة استخدامها ونشرها بشكل حر، وذلك وفقاً لمتطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها",
+      "note": "HTTP 200؛ صفحة البيانات المفتوحة تجيز إعادة الاستخدام الحر وفق الرخصة وتحتوي رابط «طلب البيانات عبر الواجهات البرمجية (API)» إلى /media/gmedia-portal/news_gamr/Gmedia-Mawthoq-api.docx (دليل تكامل Mawthoq بمصادقة Bearer)، وليس شروطًا لواجهة /api/public."
+    },
+    {
+      "url": "https://gmedia.gov.sa/api/public/layout?lang=ar",
+      "quote": "\"copyright\": \"جميع الحقوق محفوظة للهيئة العامة لتنظيم الإعلام بالمملكة العربية السعودية\"",
+      "note": "HTTP 200 JSON 10,539 bytes؛ إشعار الحقوق في تذييل الموقع، ويستدعي الحذر قبل إعادة نشر المحتوى غير المفتوح."
+    },
+    {
+      "url": "https://gmedia.gov.sa/api/public/pages/terms-of-use?lang=ar",
+      "quote": "{\"title\":\"Page 'terms-of-use' was not found.\",\"status\":404,\"code\":\"Page.NotFound\"...}",
+      "note": "HTTP 404؛ وكذلك 404 لـ terms وterms-and-conditions وconditions وdisclaimer وusage-policy وacceptable-use وcopyright وterms-of-service وpolicy وpolicies وlegal وprivacy-statement. لا توجد صفحة شروط استخدام أو إخلاء مسؤولية منشورة على الموقع."
+    },
+    {
+      "url": "https://gmedia.gov.sa/ar/service-level-agreement",
+      "quote": "HTTP/2 200 text/html; charset=utf-8 (70,709 bytes)",
+      "note": "اتفاقية مستوى الخدمات لا تتضمن منعًا للحصد الآلي؛ /ar/accessibility و/ar/customs-procedures يعيدان 200 أيضًا ولا يحملان شروط استخدام، و/ar/cinema-survey يعيد 404."
+    },
+    {
+      "url": "https://gmedia.gov.sa/",
+      "quote": "common.py: UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'; BROWSER_HEADERS = ['Accept-Language: ar,en;q=0.9','Upgrade-Insecure-Requests: 1']; fetch_page(... insecure_fallback=True, retries=1) with no robots/Crawl-delay check",
+      "note": "دليل سلوك السكربتات المشتركة: UA متصفح مزيف، لا فحص robots، fallback عام إلى -k، وكاش 900s؛ ومع ذلك الطلبات الفعلية لـ gamr طلبا GET فقط والوتيرة منخفضة."
+    }
+  ]
+}
