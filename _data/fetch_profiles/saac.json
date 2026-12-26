@@ -1,0 +1,45 @@
+{
+  "id": "saac",
+  "authority": "المركز السعودي للاعتماد (SAAC)",
+  "strategy": "html-section",
+  "summary": "لا يوجد لدى المركز قسم مخصص للتعاميم ولا خلاصة RSS/Atom؛ أفضل طريقة هي حصد صفحتين رسميتين ثابتتين (HTML كامل بدون JavaScript): صفحة الأخبار/الإعلانات /ar/media-center/news/ التي تحتوي كل البطاقات الـ151 (العنوان والتاريخ الهجري وdata-display-date الميلادي ورابط التفاصيل) في طلب واحد رغم أن الترقيم يتم في المتصفح، وصفحة مكتبة الوثائق /ar/knowledge/ التي تحتوي جميع اللوائح والسياسات والأدلة والوثائق الفنية (67 ملف PDF فريدًا) في طلب واحد. الموقع يعمل عبر HTTPS مباشرة دون -k، وwww يحوّل إلى النطاق الجذري saac.gov.sa، ويكفي User-Agent متصفح.",
+  "listing": "https://saac.gov.sa/ar/media-center/news/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://saac.gov.sa/ar/media-center/news/",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة الأخبار/الإعلانات الرسمية؛ ~941KB وتعرض جميع البطاقات (151 بطاقة .news-card-item بخصائص data-title وdata-date الهجري وdata-display-date الميلادي) وروابط /ar/media-center/news/<id>/ دفعة واحدة. الترقيم والفرز والبحث تجري في المتصفح فقط؛ لا حاجة لمعاملات ترقيم."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/knowledge/",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "مكتبة الوثائق/المركز المعرفي الرسمي؛ ~1MB وتحتوي جميع التبويبات الثابتة (12+ تصنيفًا: الأدلة الإرشادية، وثائق الاعتماد، سياسات المركز، الأنظمة واللوائح، إصدارات المركز...) مع 67 رابط PDF فريد تحت /media/<hash>/<file>.pdf ولكل وثيقة عنوان h3 ورابط عرض مباشر."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://saac.gov.sa/ar/media-center/news/161/",
+      "https://saac.gov.sa/ar/media-center/news/160/",
+      "https://saac.gov.sa/ar/media-center/news/159/",
+      "https://saac.gov.sa/ar/media-center/news/158/",
+      "https://saac.gov.sa/ar/media-center/news/157/",
+      "https://saac.gov.sa/media/odrib42y/لائحة-اعتماد-جهات-تقويم-المطابقة-المقابل-المالي-الجديد.pdf",
+      "https://saac.gov.sa/media/ukqfxa3l/a-02-11-سياسة-استخدام-شعار-وعلامة-الاعتماد-السعودي.pdf",
+      "https://saac.gov.sa/media/gbzdoorq/a-06-03-سياسة-المركز-السعودي-للاعتماد-للتقييم-عن-بعد.pdf",
+      "https://saac.gov.sa/media/2hqhrbgr/saac-transition-plan-for-iso-9001_2026.pdf",
+      "https://saac.gov.sa/media/odadtxnc/14001-2026-الخطة-الانتقالية.pdf"
+    ],
+    "feeds": [],
+    "notes": "صفحة الأخبار أعادت HTTP 200 بحجم ~941KB وفيها 151 بطاقة news-card-item و151 رابطًا فريدًا /ar/media-center/news/<id>/ (من 1 إلى 161 مع بعض الفجوات)؛ أحدثها /news/161/ بعنوان «المملكة ترأس الاجتماع السنوي الرابع للجمعية العمومية للمنتدى الإسلامي لجهات اعتماد الحلال IFHAB» وdata-date=1448-07-06 وdata-display-date=15 ديسمبر 2026. صفحة التفاصيل مثل /news/1/ تعرض العنوان وتاريخ آخر تعديل بصيغة DD-MM-YYYY (مثال 06-05-2026) ولا تتضمن PDF في بعض الأخبار. صفحة /ar/knowledge/ أعادت HTTP 200 بحجم ~1MB وفيها 67 ملف PDF فريدًا عبر /media/<hash>/... تشمل «لائحة اعتماد جهات تقويم المطابقة المقابل المالي الجديد» (200 application/pdf بحجم 563313 بايت) وسياسات المركز والأدلة الإرشادية وخطط الانتقال ISO. ملف /sitemap.xml يعيد 200 ويضم 501 عنوانًا (أخبار/مقالات/صفحات ثابتة) لكنه لا يسرد ملفات PDF؛ /robots.txt يمنع /api/ و/umbraco/؛ لا توجد خلاصات: /ar/rss و/ar/feed و/feed و/rss و/rss.xml و/atom.xml و/ar/media-center/news/rss و/feed و/ar/knowledge/rss و/feed كلها 404؛ /api و/ar/api يعيدان 404. لا يوجد قسم تعاميم منفصل في sitemap أو خريطة الموقع؛ الأخبار هي قناة الإعلانات الرسمية ومكتبة الوثائق هي قناة اللوائح/السياسات. الموقع Umbraco CMS ولا تظهر واجهة JSON عامة (فقط umbraco/surface/RatingUpdate/sendRate للتقييم)."
+  },
+  "limits": "صفحة الأخبار كبيرة (~941KB) وتعرض جميع البطاقات ثم ترقّمها بـ JavaScript (pageSizeVal=15) لذا تُستخرج البطاقات من HTML/خصائص data-* مباشرة دون تشغيل JS أو طلب صفحات ?page. التواريخ في خصائص البطاقات هجرية (data-date) مع نص ميلادي عربي (data-display-date) وفي صفحات التفاصيل تاريخ آخر تعديل فقط بصيغة DD-MM-YYYY وليس تاريخ نشر دائمًا. مكتبة الوثائق (~1MB) تجمع كل التبويبات في نفس HTML لكن عناوين الوثائق تأتي في h3 مجاورة ورابط النص «عرض» فقط، لذا يلزم ربط العنوان بالرابط من البطاقة لا من نص الرابط. لا خلاصة RSS/Atom ولا واجهة JSON/API عامة (و/api/ محجوبة في robots.txt)، وsitemap لا يسرد ملفات PDF. TLS عادي بدون -k وكل شيء عبر https://saac.gov.sa (www يحوّل 301 إلى النطاق الجذري) ويكفي User-Agent متصفح."
+}
