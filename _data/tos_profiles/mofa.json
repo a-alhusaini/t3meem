@@ -1,0 +1,264 @@
+{
+  "id": "mofa",
+  "authority": "وزارة الخارجية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "حكم خاص بسكربتات الموقع الرسمي لوزارة الخارجية (mofa): conditional. robots.txt على www.mofa.gov.sa وعلى securitycouncil.mofa.gov.sa يعيد HTTP 200 بنوع text/html (صفحة «الموقع المطلوب غير متاح / Page not found») بلا أي قواعد User-agent/Allow/Disallow/Crawl-delay، لذا فإن جميع المسارات المستخدمة مسموحة وفق RFC 9309 (لا توجد قواعد مسارية). لا يوجد منع صريح للحصد الآلي في الصفحات المتاحة، لكن صفحتي «سياسة الإستخدام» و«سياسة الخصوصية» في التذييل تعيدان صفحة soft-404 (HTTP 200 «عفواً الموقع المطلوب غير متاح»)، ولا توجد شروط استخدام موقع شاملة؛ المتاح فقط سياسة المشاركة الإلكترونية وسياسة الوصول للمعلومات/الخدمات الرقمية (14/06/2026) ولا تتضمنان منعًا للحصد أو إعادة النشر. السكربت يستخدم User-Agent منتحلًا لمتصفح (Chrome 122 في common.py و«Mozilla/5.0» في البروفايل)، ولا تفحص common.py/inspect_websites.py robots.txt أو Crawl-delay إطلاقًا، وتوجد شبكة fallback TLS بـ -k (لم تُحتج live: tls=0)، ويستدعي واجهات SharePoint _api غير الموثقة علنًا مع GUIDs ثابتة. المحتوى موسوم «جميع الحقوق محفوظة 2026» والأرشيف الحالي لا يعيد استضافة أي عنصر mofa. ملاحظة GLOBAL/SHARED: شروط bawadir.io §8(b) تمنع scrape/crawl/robot وأداة bawadir_probe.py تخالفها، لكن mofa يُجلب مباشرة عبر الموقع الرسمي ولا يُعتمد على المجمّع، لذا لا تُغيّر هذه المخالفة حكم mofa (تدقيق bawadir منفصل).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mofa.json — fetch_urls (3 واجهات SharePoint REST JSON + صفحة الأنظمة واللوائح HTML)",
+      "strategy": "json-api + html-section",
+      "urls": [
+        "https://www.mofa.gov.sa/ar/ministry/_api/web/getfolderbyserverrelativeurl('/ar/ministry/Regulations')/files?$select=Name,ServerRelativeUrl,Title,TimeLastModified&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/news/_api/web/lists(guid'a2f5fd56-e6c5-42c6-a256-ece069bc23b1')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/statements/_api/web/lists(guid'3c130fae-3068-4b55-be5b-0af566381b7f')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/Pages/Regulations.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://www.mofa.gov.sa/robots.txt (UA Chrome 122 وUA البروفايل Mozilla/5.0) → HTTP 200 text/html 2,917 bytes، <meta name=\"description\" content=\"الصفحة غير موجودة\"/> وbody «عفواً الموقع المطلوب غير متاح / Sorry, this requested page is unavailble»؛ لا سطر User-agent ولا Allow/Disallow/Crawl-delay. وفق RFC 9309 الاستجابة 2xx غير المفسّرة كـrobots تُعامل كعدم وجود قواعد، لذا لا يوجد أي Disallow مطابق (longest-match) لكل مسارات /ar/ministry/_api/... و/ar/ministry/Pages/Regulations.aspx. mofa.gov.sa/robots.txt → 301 إلى نفس الملف. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/privacy",
+        "https://www.mofa.gov.sa/ar/Pages/footer.usagePolicyUrl",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/DigitalServicesPolicy.aspx",
+        "https://www.mofa.gov.sa/opendata/ar/Pages/default.aspx"
+      ],
+      "terms_findings": "لا توجد صفحة شروط استخدام/سياسة استخدام/خصوصية متاحة: رابط «سياسة الإستخدام» (ar/digital-documents/policies/usage-policy) ورابط «سياسة الخصوصية» (ar/digital-documents/policies/privacy) وfooter.usagePolicyUrl تعيد جميعها HTTP 200 بنص «عفواً الموقع المطلوب غير متاح Sorry, this requested page is unavailble» أو «Request Rejected». الصفحتان المتاحتان: سياسة المشاركة الإلكترونية (policy.aspx) تنص «يعتبر الدخول إلى منصات المشاركة الإلكترونية قبول ضمني بشروط وضوابط هذه السياسة» و«الامتناع عن استخدام منصات الوزارة الإلكترونية لأغراض ترويجية تجارية أو إعلانية» و«عدم محاولة اختراق أو تعطيل أنظمة الوزارة أو المساس بأمانها»، وسياسة الوصول الى المعلومات والخدمات الرقمية تنص «و. الملكية الفكرية والأبحاث: الأبحاث العلمية والتطويرية والمحمية بموجب أنظمة الملكية الفكرية»؛ لا توجد فيهما عبارة تمنع scraping/crawling/automated access أو إعادة النشر (آخر تعديل 14/06/2026). التذييل يحمل «جميع الحقوق محفوظة 2026 | وزارة خارجية المملكة العربية السعودية». منصة البيانات المفتوحة تعرض بيانات «قائمة بعثات المملكة في الخارج» بلا نص ترخيص/شروط استخدام.",
+      "issues": [
+        "واجهات SharePoint _api غير موثقة علنًا في شروط الموقع وتستخدم GUIDs ثابتة للقوائم؛ تعمل بلا مصادقة لكنها ليست API عامًا موثقًا وقد تتغير أو تُقيّد",
+        "User-Agent منتحل لمتصفح: البروفايل يرسل «User-Agent: Mozilla/5.0» وcommon.UA يرسل Chrome 122 كاملًا؛ لا تعريف بـ t3meem",
+        "لا يوجد في السكربتات جلب أو احترام لـ robots.txt أو Crawl-delay",
+        "common.fetch_page يفعّل fallback TLS بـ curl -k تلقائيًا عند أخطاء شهادة/مصافحة (لم يُحتج live لـ mofa: tls=0)",
+        "لا توجد شروط استخدام منشورة/متاحة لموقع الوزارة؛ صفحتا سياسة الاستخدام والخصوصية في التذييل soft-404، والمحتوى موسوم جميع الحقوق محفوظة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py — طبقة الجلب/الفحص/المراقبة المشتركة المطبقة على mofa",
+      "strategy": "shared-fetch-layer",
+      "urls": [
+        "https://www.mofa.gov.sa/",
+        "https://www.mofa.gov.sa/ar/ministry/_api/web/getfolderbyserverrelativeurl('/ar/ministry/Regulations')/files?$select=Name,ServerRelativeUrl,Title,TimeLastModified&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/news/_api/web/lists(guid'a2f5fd56-e6c5-42c6-a256-ece069bc23b1')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/statements/_api/web/lists(guid'3c130fae-3068-4b55-be5b-0af566381b7f')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+        "https://www.mofa.gov.sa/ar/ministry/Pages/Regulations.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على www.mofa.gov.sa: HTTP 200 text/html 2,917 bytes «الصفحة غير موجودة / عفواً الموقع المطلوب غير متاح» بلا قواعد؛ لا Disallow مطابق ولا Crawl-delay. لا يوجد أي كود في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/coverage_audit.py يجلب robots.txt أو يطبّق RFC 9309/Crawl-delay (grep robots يظهر فقط في verify_tos_profile.py).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/privacy",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/DigitalServicesPolicy.aspx"
+      ],
+      "terms_findings": "لا شروط استخدام متاحة (soft-404 لروابط الاستخدام/الخصوصية)؛ السياسات المتاحة للمشاركة الإلكترونية/الوصول للمعلومات لا تذكر الوصول الآلي إلا منع «اختراق أو تعطيل أنظمة الوزارة» ومنع الاستخدام «لأغراض ترويجية تجارية أو إعلانية» في منصات المشاركة. common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» مع Accept-Language ar,en وUpgrade-Insecure-Requests، وfetch_page retries=1 (محاولتان) وcache TTL=900s وinsecure_fallback=True يضيف -k؛ inspect_websites يستخدم ThreadPoolExecutor افتراضي 12 خيطًا لكن لكل جهة 4 طلبات متسلسلة للبروفايل.",
+      "issues": [
+        "عدم وجود أي جلب/احترام برمجي لـ robots.txt أو Crawl-delay في طبقة الجلب المشتركة",
+        "UA منتحل لمتصفح وترويسات متصفح إضافية (Accept-Language, Upgrade-Insecure-Requests) بدل UA وصفي",
+        "fallback TLS غير آمن (-k) مفعّل افتراضيًا لكل المواقع (مع أن mofa يجتاز التحقق TLS: ssl_verify_result=0)",
+        "التزامن الافتراضي 12 خيطًا في inspect_websites/monitor دون حد معدل خاص بـmofa أو rate limit"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + probe_authorities.py + inspect_websites.py — الصفحة الرئيسية/قائمة الموقع (listing)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.mofa.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.mofa.gov.sa/ → HTTP 200 text/html → redirect إلى https://www.mofa.gov.sa/ar/Pages/default.aspx؛ robots.txt على same host هو HTTP 200 HTML «الصفحة غير موجودة» بلا قواعد => المسار / والتحويل /ar/Pages/default.aspx مسموحان ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/privacy",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/DigitalServicesPolicy.aspx"
+      ],
+      "terms_findings": "الصفحة الرئيسية تحمل تذييل «جميع الحقوق محفوظة 2026 | وزارة خارجية المملكة العربية السعودية» وروابط سياسة الإستخدام/سياسة الخصوصية التي تعيد soft-404 «عفواً الموقع المطلوب غير متاح». لا توجد شروط استخدام موقع شاملة؛ سياسة المشاركة الإلكترونية تذكر القبول الضمني عند الدخول لمنصات المشاركة ومنع الاستغلال التجاري وحماية أمن الأنظمة، ولم تُعثر على منع للحصد الآلي.",
+      "issues": [
+        "قائمة الموقع تُجلب بـUA متصفح منتحل وبلا فحص robots/Crawl-delay",
+        "لا توجد شروط استخدام/خصوصية متاحة للصفحة الرئيسية (soft-404)، والتذييل يصرّح بحقوق محفوظة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "inspect_websites.py (discovery follow=2، مسجّل في _data/inspection_state.json بتاريخ 2026-12-22) — المضيف الفرعي المكتشف securitycouncil.mofa.gov.sa",
+      "strategy": "html-discovery",
+      "urls": [
+        "https://securitycouncil.mofa.gov.sa/",
+        "https://securitycouncil.mofa.gov.sa/ar/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://securitycouncil.mofa.gov.sa/robots.txt → HTTP 200 text/html 77,033 bytes، <title>Page not found</title> و«The page you're looking for doesn't exist»؛ لا User-agent/Allow/Disallow/Crawl-delay. وفق RFC 9309 لا قواعد => المسارات / و/ar/Pages/default.aspx مسموحة؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx"
+      ],
+      "terms_findings": "المضيف الفرعي SharePoint تابع للجنة الدائمة المعنية بتطبيق قرارات مجلس الأمن، ولا يعرض شروط استخدام خاصة؛ يسري عليه تذييل/سياسات الوزارة ذاتها التي لا تمنع الحصد الآلي صراحةً وتحمل حقوقًا محفوظة.",
+      "issues": [
+        "مضيف فرعي (Subdomain) يُجلب عبر تتبّع الروابط من الصفحة الرئيسية بواسطة inspect_websites.py رغم أن البروفايل الحالي لا يستخدمه",
+        "robots.txt غير صالح (HTTP 200 صفحة Page not found) ولا يوجد كود يفحصه"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/mofa.json discovered + docs/fetch/mofa.md — روابط PDF/أخبار/بيانات مكتشفة (مخزّنة للجرد والاستخدام اليدوي، لا يجلبها السكربت آليًا حاليًا)",
+      "strategy": "discovered-links",
+      "urls": [
+        "https://www.mofa.gov.sa/ar/ministry/Regulations/P1.pdf",
+        "https://www.mofa.gov.sa/ar/ministry/Regulations/P2.pdf",
+        "https://www.mofa.gov.sa/ar/ministry/Regulations/P3.pdf",
+        "https://www.mofa.gov.sa/ar/ministry/Regulations/P4.pdf",
+        "https://www.mofa.gov.sa/ar/ministry/Regulations/P5.pdf",
+        "https://www.mofa.gov.sa/ar/ministry/news/Pages/بناءً-على-توجيهات-خادم-الحرمين-الشريفين-بالاستجابة-لطلب-رئيس-مجلس-القيادة-الرئاسي-اليمني..-وزارة-الداخلية-تعلن-بدء-تصحيح-أو.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/news/Pages/المملكة-وجيبوتي-توقعان-على-اتفاقية-الإعفاء-المتبادل-من-تأشيرات-الدخول-لحاملي-جوازات-السفر-الدبلوماسية-والخاصة.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/news/Pages/المملكة-وروسيا-توقعان-اتفاقية-الإعفاء-المتبادل-من-تأشيرات-الدخول-لمواطني-البلدين.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/news/Pages/وزارة-الخارجية-تعلن-آلية-الحصول-على-تأشيرة-الزيارة-الشخصية.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/statements/Pages/N5642.aspx",
+        "https://www.mofa.gov.sa/ar/ministry/statements/Pages/المملكة-تثمن-قرار-زامبيا-بإعفاء-المواطنين-السعوديين-من-تأشيرة-الدخول-لأراضيها.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الروابط على www.mofa.gov.sa تحت /ar/ministry/Regulations/ و/ar/ministry/news/Pages/ و/ar/ministry/statements/Pages/؛ robots.txt HTTP 200 HTML soft-404 بلا قواعد => لا Disallow مطابق (longest-match) ولا Crawl-delay. P1.pdf جُرّب live: HTTP 200 application/pdf 937,007 bytes «%PDF-1.3».",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+        "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx",
+        "https://www.mofa.gov.sa/opendata/ar/Pages/default.aspx"
+      ],
+      "terms_findings": "لا شروط استخدام منشورة تسمح أو تمنع تنزيل/إعادة نشر PDFs أو صفحات الأخبار/البيانات؛ التذييل يذكر «جميع الحقوق محفوظة 2026 | وزارة خارجية المملكة العربية السعودية». الأرشيف الحالي (_data/circulars.json و_data/manual_items.json) لا يحتوي أي عنصر mofa ولم يُنزّل/يُعاد استضافة أي PDF أو HTML منها؛ mofa مُصنّف manual في authorities.json وsweep_log «لا تعاميم داخل النافذة».",
+      "issues": [
+        "إعادة استضافة PDF/HTML كاملة (لو أُضيفت يدويًا إلى الأرشيف) قد تتعارض مع «جميع الحقوق محفوظة» وغياب ترخيص إعادة نشر",
+        "PDFs/صفحات الأخبار تُستخدم كمرجع يدوي ولا يوجد إسناد/رابط مصدر تلقائي في عنصر مؤرشف لعدم وجود عناصر mofa"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / common.py / _data/bawadir_window.json (bawadir.io؛ يظهر regulator=mofa بـ200 عنصر في اللقطة)",
+      "strategy": "aggregator-html",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/mofa?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/mofa-0c49cc92e643"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://bawadir.io/robots.txt → HTTP 200 text/plain 4,099 bytes؛ للمجموعة User-agent: * القواعد: Allow: / وDisallow: /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=. وفق RFC 9309 longest-match: /en/regulators و/en/regulators/mofa?from=...&to=...&sort=newest و/en/instruments/... مسموحة (Allow: / أطول/وحيد مطابق)؛ /api/ غير مستخدم. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (Effective 29 August 2026) §8 Acceptable use تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» وbawadir_probe.py يجلب bawadir.io عبر common.fetch (UA متصفح منتحل) وThreadPool 8 خيوط بلا احترام robots/Crawl-delay/شروط — خرق صريح لـ§8(b) و§8(a). هذه مخالفة GLOBAL/SHARED تخص تدقيق bawadir ولا تُستخدم لتحديد حكم mofa لأن mofa يُجلب مباشرة عبر موقعه الرسمي وليس حصريًا عبر المجمّع.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يحصد bawadir.io آليًا رغم أن شروط bawadir.io §8(b) تمنع «scrape, crawl, or use any robot or automated means to access the Service»",
+        "GLOBAL/SHARED: تخزين/نسخ محتوى bawadir (العنوان/المصدر في bawadir_window.json) قد يلامس §8(a) copy/republish/redistribute؛ الملف يحتوي 200 عنصر regulator=mofa",
+        "GLOBAL/SHARED: bawadir_probe.py يستخدم common.UA المنمّط لمتصفح و8 خيوط بلا robots/Crawl-delay"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على www.mofa.gov.sa وsecuritycouncil.mofa.gov.sa يعيد HTTP 200 text/html (صفحة 404/«الموقع المطلوب غير متاح» وPage not found) بلا أي User-agent/Allow/Disallow/Crawl-delay؛ وفق RFC 9309 لا توجد قواعد => كل المسارات المستخدمة (SharePoint _api، Regulations.aspx، الصفحة الرئيسية، PDFs، صفحات الأخبار/البيانات) مسموحة ولا يوجد Crawl-delay.",
+    "mofa.gov.sa/robots.txt يحوّل 301 إلى https://www.mofa.gov.sa/robots.txt ويعيد نفس صفحة soft-404. لا توجد خلاصات RSS/Atom ولا sitemap في _data/feeds.json أو البروفايل؛ /sitemap.xml يعيد نفس صفحة HTML 2,917 bytes.",
+    "لا توجد صفحة شروط استخدام/سياسة استخدام/سياسة خصوصية/إخلاء مسؤولية متاحة: روابط التذييل ar/digital-documents/policies/usage-policy وprivacy وfooter.usagePolicyUrl تعيد HTTP 200 «عفواً الموقع المطلوب غير متاح Sorry, this requested page is unavailble» أو «Request Rejected». المتاح: سياسة المشاركة الإلكترونية وسياسة الوصول الى المعلومات والخدمات الرقمية (14/06/2026) ولا تمنعان الحصد الآلي أو إعادة النشر؛ فيهما «يعتبر الدخول إلى منصات المشاركة الإلكترونية قبول ضمني» ومنع الاستخدام «لأغراض ترويجية تجارية أو إعلانية» ومنع «اختراق أو تعطيل أنظمة الوزارة».",
+    "صفحات الوزارة تحمل في التذييل «جميع الحقوق محفوظة 2026 | وزارة خارجية المملكة العربية السعودية»؛ لا يوجد ترخيص إعادة نشر للمحتوى. الأرشيف الحالي (_data/circulars.json و_data/manual_items.json) لا يحتوي أي عنصر mofa، وsweep_log يقول «لا تعاميم داخل النافذة»، لذا لا توجد إعادة استضافة فعلية لمحتوى mofa الآن.",
+    "البروفايل يستدعي واجهات SharePoint _api غير الموثقة علنًا مع GUIDs ثابتة (a2f5fd56-e6c5-42c6-a256-ece069bc23b1 و3c130fae-3068-4b55-be5b-0af566381b7f) وAccept: application/json;odata=verbose؛ تعمل بلا مصادقة وتعيد JSON 200 (5 ملفات، 100 خبر، 100 بيان) لكنها ليست API عامًا موثقًا وقد تتغير/تُقيّد.",
+    "سلوك الجلب: common.UA ينتحل Chrome 122 وبروفايل mofa يضيف «User-Agent: Mozilla/5.0»؛ لا يوجد أي جلب أو احترام لـ robots.txt/Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py؛ common.fetch_page يفعّل fallback -k تلقائيًا عند أخطاء TLS (لم يُحتج live: ssl_verify_result=0)؛ cache TTL=900s وretry=1 وinspect threads=12 (لكن mofa 4 مصادر متسلسلة فقط) — الحجم منخفض لكن السياسة البرمجية غائبة.",
+    "GLOBAL/SHARED: bawadir.io يعرض regulator=mofa بـ200 عنصر في _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22)؛ bawadir_probe.py يحصد bawadir.io آليًا بينما شروط bawadir.io §8(b) تنص «scrape, crawl, or use any robot or automated means to access the Service» و§8(a) تمنع copy/republish/redistribute. هذه مخالفة لمسار bawadir (تدقيق bawadir) ولا تُستخدم لتغيير حكم mofa لأن mofa يُجلب مباشرة عبر البروفايل الرسمي وليس حصريًا عبر المجمّع.",
+    "لا يوجد ذكر لـ mofa في _data/arbiter_items.json أو _data/watch_state.json (rufof) ولا في _data/feeds.json؛ لا توجد مكوّنات arbiter/rufof لهذه الجهة. المضيف الفرعي securitycouncil.mofa.gov.sa ظهر في _data/inspection_state.json (فحص 2026-12-22) عبر تتبّع روابط inspect_websites.py."
+  ],
+  "required_changes": [
+    "تغيير User-Agent إلى هوية وصفية تحمل اسم t3meem ورابط/بريد تواصل بدل انتحال متصفح في common.UA وheaders البروفايل (وإزالة ترويسات المتصفح المزيفة غير الضرورية)",
+    "إضافة جلب robots.txt قبل الطلبات واحترام قواعد RFC 9309 وCrawl-delay في طبقة الجلب المشتركة (مع أن robots الحالي بلا قواعد) وتسجيل ذلك في common.py/inspect_websites.py",
+    "تعطيل fallback TLS غير الآمن (-k) لنطاق mofa.gov.sa بعد نجاح التحقق TLS، أو قصره على حالات موثقة فقط",
+    "عدم إعادة استضافة PDFs/HTML الخاصة بـ mofa محليًا في الأرشيف (الاكتفاء بالرابط الرسمي والإسناد) أو الحصول على إذن كتابي من الوزارة؛ كما يُطلب توضيح رسمي بخصوص الاستخدام الآلي وواجهات _api",
+    "GLOBAL/SHARED (تدقيق bawadir): إيقاف bawadir_probe.py أو الحصول على إذن من bawadir.io قبل الحصد لأن شروطها §8(b) تمنع الحصد الآلي و§8(a) تمنع إعادة النشر"
+  ],
+  "mitigations": [
+    "الإبقاء على mofa كجهة manual وعدم أتمتة حصد الأخبار/التصريحات؛ استخدام اللوائح الخمس يدويًا مع الإبقاء على source URL الرسمي وإسناد الوزارة",
+    "تقليل الحجم والإبقاء على cache TTL=900s وretry=1 والاكتفاء بـ4 مصادر بروفايل بلا pagination؛ عدم رفع $top أو إضافة جولات كثيفة",
+    "توثيق أن robots.txt غير صالح فعليًا (soft-404) وأن شروط الموقع غير منشورة حاليًا، وإعادة التدقيق فور نشر سياسة استخدام/خصوصية أو تغيير robots",
+    "إبقاء مراقبة يدوية لأي تغيير في robots.txt أو سياسة الاستخدام وإيقاف الجلب الآلي فور ظهور منع صريح",
+    "الامتناع عن تخزين لقطة HTML/PDF كاملة من mofa في المستودع العام؛ الاكتفاء بالبيانات الوصفية والرابط الرسمي"
+  ],
+  "evidence": [
+    {
+      "url": "https://www.mofa.gov.sa/robots.txt",
+      "quote": "<meta name=\"description\" content=\"الصفحة غير موجودة\"/> ... عفواً الموقع المطلوب غير متاح Sorry, this requested page is unavailble",
+      "note": "HTTP 200 text/html 2,917 bytes مع Chrome UA وUA البروفايل؛ لا سطر User-agent ولا Allow/Disallow/Crawl-delay (فحص المحتوى regex). وفق RFC 9309 استجابة 2xx نص HTML غير robots تُعامل كعدم وجود قواعد => جميع مسارات www.mofa.gov.sa المستخدمة مسموحة ولا Crawl-delay."
+    },
+    {
+      "url": "https://mofa.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 301 Moved Permanently … Location: https://www.mofa.gov.sa/robots.txt",
+      "note": "المضيف بلا www يحوّل إلى www.mofa.gov.sa/robots.txt الذي يعيد نفس صفحة HTML soft-404 (2,917 bytes) بلا قواعد robots."
+    },
+    {
+      "url": "https://securitycouncil.mofa.gov.sa/robots.txt",
+      "quote": "<title>Page not found</title> ... The page you're looking for doesn't exist",
+      "note": "HTTP 200 text/html 77,033 bytes؛ لا User-agent/Disallow/Allow/Crawl-delay => / و/ar/Pages/default.aspx مسموحان ولا Crawl-delay. المضيف ظهر في discovery عبر inspect_websites.py (inspection_state 2026-12-22)."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/_api/web/getfolderbyserverrelativeurl('/ar/ministry/Regulations')/files?$select=Name,ServerRelativeUrl,Title,TimeLastModified&$format=json",
+      "quote": "{\"d\":{\"results\":[{\"__metadata\":{\"id\":\"https://www.mofa.gov.sa/ar/ministry/_api/Web/GetFileByServerRelativePath(decodedurl='/ar/ministry/Regulations/P3.pdf')\"",
+      "note": "HTTP 200 application/json;odata=verbose;charset=utf-8 3,543 bytes مع Accept: application/json;odata=verbose وUser-Agent: Mozilla/5.0؛ يعيد 5 ملفات PDF (P1..P5). بدون Accept JSON يعيد application/atom+xml. واجهة SharePoint _api غير موثقة علنًا."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/news/_api/web/lists(guid'a2f5fd56-e6c5-42c6-a256-ece069bc23b1')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+      "quote": "{\"d\":{\"results\":[{\"__metadata\":{\"id\":\"40eef21a-693b-41b9-aebc-63676a19caec\",\"uri\":\"https://www.mofa.gov.sa/ar/ministry/news/_api/Web/Lists(guid'a2f5fd56-e6c5-42c6-a256-ece069bc23b1')/Items(5122)\",\"etag\":\"\\\"9\\\"\",\"type\":\"SP.Data.PagesItem\"}",
+      "note": "HTTP 200 application/json;odata=verbose;charset=utf-8 216,350 bytes، 100 عنصر؛ أول Title «معالي نائب وزير الخارجية يلتقي نائب وزير خارجية روسيا» وFileRef «/ar/ministry/news/Pages/معالي-نائب-وزير-الخارجية-يلتقي-نائب-وزير-خارجية-روسيا-99.aspx»."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/statements/_api/web/lists(guid'3c130fae-3068-4b55-be5b-0af566381b7f')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+      "quote": "{\"d\":{\"results\":[{\"__metadata\":{\"id\":\"29101c35-593c-4651-82c8-6d06d3bd07af\",\"uri\":\"https://www.mofa.gov.sa/ar/ministry/statements/_api/Web/Lists(guid'3c130fae-3068-4b55-be5b-0af566381b7f')/Items(932)\"",
+      "note": "HTTP 200 application/json;odata=verbose;charset=utf-8 235,089 bytes، 100 عنصر؛ أول Title «نيابةً عن سمو وزير الخارجية.. معالي نائب وزير الخارجية يشارك في المنتدى العربي الروسي على المستوى الوزاري»."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/Pages/Regulations.aspx",
+      "quote": "<title>الأنظمة و اللوائح</title>",
+      "note": "HTTP 200 text/html 169,637 bytes (Chrome UA) / 169,542 bytes (profile UA)؛ صفحة HTML الرسمية البديلة بمصدرها 5 بطاقات PDF."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/Regulations/P1.pdf",
+      "quote": "%PDF-1.3",
+      "note": "HTTP 200 application/pdf 937,007 bytes؛ ملف PDF كامل متاح علنًا؛ لم يُنزّل إلى الأرشيف (لا عناصر mofa في circulars.json/manual_items.json)."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/Pages/default.aspx",
+      "quote": "جميع الحقوق محفوظة 2026 | وزارة خارجية المملكة العربية السعودية",
+      "note": "الصفحة الرئيسية (final URL من https://www.mofa.gov.sa/) HTTP 200 text/html 193,751 bytes؛ التذييل يربط «سياسة الإستخدام» بـ ar/digital-documents/policies/usage-policy و«سياسة الخصوصية» بـ ar/digital-documents/policies/privacy (الرابط يبقى نصًا/placeholder في نسخة أخرى: footer.privacyPolicyUrl)."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/digital-documents/policies/usage-policy",
+      "quote": "عفواً الموقع المطلوب غير متاح Sorry, this requested page is unavailble",
+      "note": "HTTP 200 text/html 2,917 bytes (soft-404)؛ نفس النتيجة لـ /ar/digital-documents/policies/privacy و/ar/Pages/footer.usagePolicyUrl; الأخير HTTP 200 «Request Rejected Sorry, The requested URL was rejected. Please consult with the administrator. Your support ID is: 11731091472623668913» => لا صفحة شروط استخدام/سياسة استخدام/خصوصية متاحة."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/policy.aspx",
+      "quote": "يعتبر الدخول إلى منصات المشاركة الإلكترونية قبول ضمني بشروط وضوابط هذه السياسة. ... الامتناع عن استخدام منصات الوزارة الإلكترونية لأغراض ترويجية تجارية أو إعلانية. ... عدم محاولة اختراق أو تعطيل أنظمة الوزارة أو المساس بأمانها. ... إخلاء المسؤولية : الوزارة غير مسؤولة قانوناً عن نشر أي تعليقات أو ملاحظات عبر وسائل المشاركة الإلكترونية",
+      "note": "HTTP 200 text/html 226,979 bytes، تاريخ آخر تعديل 14/06/2026؛ سياسة المشاركة الإلكترونية لا تمنع crawling/scraping ولا إعادة استخدام المحتوى؛ منع الاستغلال تجاريًا يخص منصات المشاركة."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/e-participation/Pages/DigitalServicesPolicy.aspx",
+      "quote": "و. الملكية الفكرية والأبحاث : الأبحاث العلمية والتطويرية والمحمية بموجب أنظمة الملكية الفكرية. ... تاريخ آخر تعديل: 14/06/2026 - 11:31 AM بتوقيت السعودية",
+      "note": "HTTP 200 text/html 207,753 bytes؛ سياسة الوصول للمعلومات والخدمات الرقمية لا تتضمن منعًا للوصول الآلي أو شرط إسناد/إعادة نشر صريحًا."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/opendata/ar/Pages/default.aspx",
+      "quote": "قائمة بعثات المملكة في الخارج ... إحصائية توضح أسماء بعثات المملكة بالخارج ... عرض البيانات",
+      "note": "HTTP 200 text/html 154,177 bytes؛ منصة البيانات المفتوحة لا تعرض نص ترخيص أو شروط API/إعادة استخدام (بحث «ترخيص/شروط/إعادة/نسخ/نشر» = 0 نتائج)؛ البيانات المعروضة مجموعة واحدة فقط."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes، Effective 29 August 2026. GLOBAL/SHARED: bawadir_probe.py يستخدم common.fetch (UA منتحل) ويجلب bawadir.io آليًا بلا إذن؛ يخص تدقيق bawadir ولا يغيّر حكم mofa لأن mofa له بروفايل مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مسارات bawadir_probe المستخدمة /en/regulators و/en/regulators/mofa?from=...&to=...&sort=newest و/en/instruments/... مسموحة وفق RFC 9309 longest-match؛ لا Crawl-delay. الملف يحتوي أيضاً User-agent مخصصة لـOAI/Perplexity/GPTBot/ClaudeBot/anthropic-ai/Google-Extended/CCBot/Meta-ExternalAgent/Applebot-Extended."
+    }
+  ]
+}
