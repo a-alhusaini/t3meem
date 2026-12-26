@@ -1,0 +1,303 @@
+{
+  "id": "rcrc",
+  "authority": "الهيئة الملكية لمدينة الرياض (RCRC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "تدقيق حي لموقع الهيئة الملكية لمدينة الرياض (www.rcrc.gov.sa) أظهر أن robots.txt يعيد HTTP 200 (143 بايت مفكوكة، Content-Length مضغوط 111) ويحوي User-agent: * مع Disallow: /wp-admin/ وAllow: /ajax.php وإعلان sitemap.xml وsitemap.rss، وبلا Crawl-delay؛ جميع المسارات المستخدمة فعليًا (الجذر /، /news-ar/، /wp-json/wp/v2/posts و/search، /publications/، خلاصات /publications/feed/ و/category/news-ar/feed/ و/feed/، و/sitemap.xml و/expanded feeds/ وصفحات التفاصيل وملفات PDF المكتشفة) لا تطابق أي Disallow وفق RFC 9309 longest-match => Allowed. شروط الاستخدام الرسمية (/terms-of-use-ar/ و/en/terms-of-use/، HTTP 200، آخر تعديل 01/07/2026) لا تحظر scraping/crawling/bots/data mining صراحةً، لكنها تمنح الإذن بزيارة الموقع واستخدام المحتوى «فقط للاستخدامات غير التجارية» وتنص: «يمكنك الاستفادة من محتوى الموقع لاستخدامك الخاص فقط؛ وليس لنسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة. أنت توافق على عدم الاستفادة تجارياً من محتوى الموقع» (وبالإنجليزية: «access its Contents solely for Your own private use; and not to copy, amend, reproduce or distribute the Content without obtaining Our prior written consent»). الأرشيف الحالي لا يعيد استضافة أي PDF/HTML من rcrc (0 عناصر في circulars/manual/arbiter و0 أصول في assets) والبروفايل الرسمي (json-api) وسكربتات الفحص تجلب صفحات/واجهات عامة فقط بلا حفظ محتوى كامل؛ لكن أي أرشفة/إعادة نشر مستقبلية للـPDF أو HTML أو الأخبار تتطلب موافقة كتابية مسبقة. مخاطر إضافية قابلة للإدارة: common.UA متصفح Chrome/122 مزيف، لا فحص برمجي لـ robots/Crawl-delay، insecure_fallback (-k) موجود افتراضيًا وإن لم يُستخدم لأن TLS متحقق، والاعتماد في التغطية على لقطة بوادر (87 عنصرًا) التي يخالف جلبها الآلي شروط بوادر البند 8(b) — مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم rcrc لوجود بروفايل رسمي مباشر. النطاق: مكوّنات الموقع الرسمي لـ rcrc فقط؛ الحكم conditional مع تغييرات ومتابعة موثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/rcrc.json — fetch_urls[0..5] + discovered.feeds + discovered.circular_urls عبر inspect_websites.py/verify_site_profile.py/common.py",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.rcrc.gov.sa/wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+        "https://www.rcrc.gov.sa/publications/",
+        "https://www.rcrc.gov.sa/publications/feed/",
+        "https://www.rcrc.gov.sa/category/news-ar/feed/",
+        "https://www.rcrc.gov.sa/sitemap.xml",
+        "https://www.rcrc.gov.sa/wp-json/wp/v2/search?per_page=100&page=1&subtype=post",
+        "https://www.rcrc.gov.sa/feed/",
+        "https://www.rcrc.gov.sa/sitemap.rss",
+        "https://www.rcrc.gov.sa/en/publications/feed/",
+        "https://www.rcrc.gov.sa/publications/land-subdivision-manual/",
+        "https://www.rcrc.gov.sa/static/app/uploads/2026/11/Land_Subdivision_Manual.pdf",
+        "https://www.rcrc.gov.sa/publications/mitigating-fugitive-dust-emissions-from-construction-activities-in-riyadh-2/",
+        "https://www.rcrc.gov.sa/publications/design-and-architectural-guidelines-volume-1-2/",
+        "https://www.rcrc.gov.sa/static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf",
+        "https://www.rcrc.gov.sa/publications/t-5-2-drive-thru/",
+        "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T-5.2-Drive-Thru-1.pdf",
+        "https://www.rcrc.gov.sa/tawazoun-second-year-draw-results/",
+        "https://www.rcrc.gov.sa/tawazoun-year-two-draw-results-announcement/",
+        "https://www.rcrc.gov.sa/tawazoun-second-year-land-exchange-requests/",
+        "https://www.rcrc.gov.sa/sheikh-jaber-al-thumamah-intersection-development/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.rcrc.gov.sa/robots.txt يعيد HTTP/1.1 200 text/plain (143 بايت مفكوكة، Content-Length مضغوط 111، Last-Modified Sun, 06 Sep 2026 11:15:19 GMT) بالمحتوى: User-agent: * / Disallow: /wp-admin/ / Allow: /ajax.php / Sitemap: https://www.rcrc.gov.sa/sitemap.xml / Sitemap: https://www.rcrc.gov.sa/sitemap.rss. لا يوجد Crawl-delay. وفق RFC 9309 longest-match لكل من common.UA (Chrome/122) ووكيل التدقيق الوصفي t3meem-tos-audit/1.0: لا يوجد أي قاعدة Disallow تطابق مسارات fetch_urls الستة ولا الخلاصات المكتشفة ولا صفحات التفاصيل ولا ملفات PDF (كلها لا تبدأ بـ /wp-admin/ ولا تساوي /ajax.php)؛ القاعدة الوحيدة Disallow /wp-admin/ غير مستخدمة. الحية: كل الـ6 مصادر أعادت HTTP 200 (JSON API 200 application/json ~226KB، /publications/ 200 HTML ~249KB، الخلاصتان RSS، sitemap.xml text/xml، search JSON 100 عنصر) عبر verify_site_profile.py --live مع tls_insecure=false؛ descriptive UA قُبل على جميع المسارات. /wp-json/ الجذر يعيد 403 rest_forbidden لكن مسارات wp/v2 المستخدمة تعيد 200 وليست Disallowed؛ /wp-json/wp/v2/publications يعيد 404.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcrc.gov.sa/terms-of-use-ar/",
+        "https://www.rcrc.gov.sa/en/terms-of-use/",
+        "https://www.rcrc.gov.sa/privacy-policy-ar/",
+        "https://www.rcrc.gov.sa/en/privacy-policy/",
+        "https://www.rcrc.gov.sa/disclaimer-ar/",
+        "https://www.rcrc.gov.sa/about-ar/e-participation-ar/open-data-ar/",
+        "https://www.rcrc.gov.sa/service-level-agreement-ar-2/",
+        "https://my.gov.sa/ar/content/e-participation"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية (https://www.rcrc.gov.sa/terms-of-use-ar/ وhttps://www.rcrc.gov.sa/en/terms-of-use/، HTTP 200، آخر تعديل 01/07/2026) لا تحوي أي بند يمنع scraping/crawling/bots/spider/data mining أو الوصول الآلي (بحث نصي في النسختين لم يجد robot/crawl/scrape/زاحف/روبوت). لكنها تقصر الاستخدام على غير التجاري والاستخدام الخاص وتشترط موافقة كتابية مسبقة للنسخ/إعادة الإنتاج/التوزيع: «تمنح الهيئة المستخدمين الإذن بزيارة الموقع (بما في ذلك استخدام المحتويات) فقط للاستخدامات غير التجارية» و«يمكنك الاستفادة من محتوى الموقع لاستخدامك الخاص فقط؛ وليس لنسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة. أنت توافق على عدم الاستفادة تجارياً من محتوى الموقع»؛ وبالإنجليزية: «RCRC grants Users the permission to visit the Website (including use the Contents) solely for non-commercial uses» و«You will access its Contents solely for Your own private use; and not to copy, amend, reproduce or distribute the Content without obtaining Our prior written consent. You agree not to benefit commercially from the Website Content». تستثني الشروط مراسلي الأخبار/الصحفيين للتقارير المشروعة مع استخدام عادل وإقرار كافٍ. سياسة الخصوصية (/privacy-policy-ar/ و/en/privacy-policy/، آخر تعديل 08/11/2026) تسجل جمع IP ونوع المتصفح والصفحات والكوكيز لأغراض التحليلات/الأمن دون منع الحصد. إخلاء المسؤولية (/disclaimer-ar/، آخر تعديل 30/06/2026) و«اتفاقية مستوى الخدمة» (/service-level-agreement-ar-2/، آخر تعديل 07/07/2026) لا يضيفان منع scraping؛ بند المستفيد في SLA للبيانات المفتوحة يشترط «الالتزام بقيود معدل الاستهلاك وحماية مفاتيح الوصول (إن وجدت)، والاقتصار على الاستخدام المشروع للبيانات». صفحة البيانات المفتوحة (/about-ar/e-participation-ar/open-data-ar/، آخر تعديل 17/06/2026) تجيز استخدام/إعادة نشر البيانات المفتوحة وفق شروط ترخيص البيانات المفتوحة لكنها تحيل إلى بوابة البيانات المفتوحة السعودية ولا تمنح ترخيصًا عامًا لكل محتوى الموقع. «بيان المشاركة الإلكترونية» على my.gov.sa أعاد HTTP/2 403 مع cf-mitigated: challenge (Cloudflare) ولم يُستخدم بواسطة السكربتات. تذييل الرئيسية يحمل «جميع الحقوق محفوظة للهيئة الملكية لمدينة الرياض 2026 ©».",
+      "issues": [
+        "شروط الاستخدام تقيد الاستفادة بالمحتوى للاستخدام الخاص/غير التجاري وتمنع نسخ أو تعديل أو إعادة إنتاج أو توزيع المحتوى دون موافقة خطية مسبقة؛ البروفايل يرشح حصد 572 منشورًا و196 إصدارًا وروابط PDF كاملة، لذا فإن أي إعادة استضافة أو نشر HTML/PDF/أخبار كاملة سيتعارض مع الشروط",
+        "البروفايل يوثق 3 ملفات PDF في discovered.circular_urls (/static/app/uploads/...) لكن لا يوجد سكربت يحمّلها أو يعيد نشرها حاليًا؛ يجب إبقاء الأرشيف على البيانات الوصفية/الروابط أو الحصول على إذن كتابي موثق قبل الحفظ في assets",
+        "جذر /wp-json/ يعيد 403 بينما مسارات /wp-json/wp/v2/posts و/search تعمل 200؛ هي واجهة WordPress REST عامة موثقة وليست endpoint داخليًا سريًا، لكن يلزم الالتزام بحدود per_page والترقيم دون إغراق",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py/verify_site_profile.py قبل جلب مصادر البروفايل الستة (المسارات الحالية مسموحة يدويًا)",
+        "البروفايل يوصي بجلب /publications/page/2..17 وصفحات التفاصيل وPDFs و?paged=1..58 للأخبار؛ تنفيذ ذلك دفعة واحدة أو متكررًا بلا فاصل قد يخالف روح عدم الإضرار بالخدمة ويتطلب وتيرة منخفضة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (id=rcrc, method=manual, listing=https://www.rcrc.gov.sa/) + probe_authorities.py + inspect_websites.py fallback + _data/inspection_state.json + _data/authority_probe.json + docs/fetch/rcrc.md",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcrc.gov.sa/",
+        "https://www.rcrc.gov.sa/news-ar/",
+        "https://www.rcrc.gov.sa/ar/news-ar/",
+        "https://www.rcrc.gov.sa/feed/",
+        "https://www.rcrc.gov.sa/comments/feed/",
+        "https://www.rcrc.gov.sa/sitemap/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.rcrc.gov.sa/robots.txt (HTTP 200 text/plain، 143 بايت مفكوكة، Disallow /wp-admin/ فقط وAllow /ajax.php، بلا Crawl-delay). الجذر / و/news-ar/ و/ar/news-ar/ (يحوّل 301/إلى /news-ar/ النهائي) و/feed/ و/comments/feed/ و/sitemap/ لا تطابق أي Disallow => Allowed وفق RFC 9309. الحية: https://www.rcrc.gov.sa/ أعاد HTTP 200 HTML 278,752 بايت مفكوكة، tls_insecure=false، وليس صفحة WAF/challenge؛ https://www.rcrc.gov.sa/news-ar/ و/ar/news-ar/ أعادا 200 (النهائي /news-ar/) وtls=0؛ rcrc.gov.sa يحوّل 301 إلى www.rcrc.gov.sa. _data/inspection_state.json (2026-12-22) يسجل rcrc status=ok HTTP 200 و3 صفحات ناجحة (root و/news-ar/ و/ar/news-ar/) وtls_insecure=false وkeys=[] new=[] feeds=[/feed/, /comments/feed/]؛ _data/authority_probe.json يسجل ok=true HTTP 200 size=278638 capability=page-no-circ وfeeds=[/feed/, /comments/feed/, /sitemap/]. /sitemap/ و/comments/feed/ مكتشفان في الحالة/الفحص لكن لا يجلبها أي سكربت فعليًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcrc.gov.sa/terms-of-use-ar/",
+        "https://www.rcrc.gov.sa/en/terms-of-use/",
+        "https://www.rcrc.gov.sa/privacy-policy-ar/",
+        "https://www.rcrc.gov.sa/disclaimer-ar/",
+        "https://www.rcrc.gov.sa/accessibilty-policy/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام وسياسة الخصوصية وإخلاء المسؤولية أعلاه على فحص الجذر/الأخبار: لا منع صريح لـ robots أو الحصد الآلي، لكن الاستخدام مقصور على الأغراض غير التجارية والخاصة، ويمنع النسخ/التعديل/إعادة الإنتاج/التوزيع دون موافقة خطية مسبقة، ويلزم بالإسناد/الاستخدام العادل فقط ضمن استثناء الصحفيين. الفحص الدوري الحالي طلب واحد للجذر عبر probe_authorities.py (بيانات وصفية فقط) أو حتى 3 صفحات HTML عبر inspect_websites.py، وتخزين الحالة يقتصر على العناوين/الروابط/البصمات (keys=[] وnew=[]) دون نسخ محتوى. الصفحات المطلوبة ليست شروط استخدام: /about-ar/leadership-ar/ وروابط الأخبار في pre-scan (sheikh-jaber/tawazoun/...) أعادت 200/206 وهي صفحات محتوى عادية، بينما /terms-of-use-ar/ و/en/terms-of-use/ و/disclaimer-ar/ و/privacy-policy-ar/ و/about-ar/e-participation-ar/open-data-ar/ و/service-level-agreement-ar-2/ و/accessibilty-policy/ هي صفحات السياسات ذات الصلة (HTTP 200).",
+      "issues": [
+        "الإدراج method=manual ويعتمد في sweep_log/coverage على لقطة بوادر (87 عنصرًا) لا على فحص يدوي مباشر مؤرخ؛ sweep_log.authorities.rcrc checked=2026-12-22 found=[] وملاحظته «فُحص عبر لقطة بوادر»",
+        "inspect_websites.py يسجل كلا من /news-ar/ و/ar/news-ar/ مع أن الثاني يحوّل إلى الأول ما يكرر الطلب/السجل",
+        "خلاصة /sitemap/ و/comments/feed/ تظهران في feeds المكتشفة ولا يستخدمهما البروفايل؛ /sitemap.xml و/sitemap.rss هما المعلنان في robots",
+        "عناوين/ملفات HTML الكاملة لا تُحفظ في الأرشيف الحالي؛ أي تغيير مستقبلي يحفظ نسخًا كاملة أو صورًا سيتطلب مراجعة بند عدم النسخ/إعادة النشر دون موافقة كتابية"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/feeds.json (id=rcrc_rss, authority=rcrc) + harvest_feeds.py + monitor.py — الخلاصة الرسمية /feed/",
+      "strategy": "rss",
+      "urls": [
+        "https://www.rcrc.gov.sa/feed/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.rcrc.gov.sa/robots.txt (HTTP 200 text/plain، Disallow /wp-admin/ فقط، Allow /ajax.php، بلا Crawl-delay). مسار /feed/ لا يطابق /wp-admin/ ولا /ajax.php => Allowed وفق RFC 9309 longest-match. الحية: https://www.rcrc.gov.sa/feed/ أعاد HTTP 200 application/rss+xml; charset=UTF-8 (~72KB wire) عبر common.UA/الوصف، tls_verify_result=0؛ ويظهر ضمن feeds المكتشفة في inspection_state وauthority_probe.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcrc.gov.sa/terms-of-use-ar/",
+        "https://www.rcrc.gov.sa/en/terms-of-use/",
+        "https://www.rcrc.gov.sa/privacy-policy-ar/",
+        "https://www.rcrc.gov.sa/disclaimer-ar/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام: لا حظر على قراءة الخلاصة العامة RSS، لكن المحتوى مخصص للاستخدام الخاص/غير التجاري ولا يجوز نسخه أو إعادة إنتاجه أو توزيعه دون موافقة خطية مسبقة؛ harvest_feeds.py يقرأ الخلاصة ويطبع فقط المرشحات المطابقة لكلمات التعاميم مع رابط المصدر ولا يحفظ المحتوى في الأرشيف ما لم يُدرج يدويًا لاحقًا. لا توجد شروط API منفصلة؛ /feed/ خلاصة WordPress RSS عامة معلنة ضمن المنشورات.",
+      "issues": [
+        "harvest_feeds.py يجلب كل خلاصات _data/feeds.json تتابعيًا في كل تشغيل لـ monitor.py ويشمل ذلك https://www.rcrc.gov.sa/feed/ دون فحص robots.txt أو Crawl-delay برمجيًا (1 طلب/تشغيل مع كاش 900s فهو منخفض الحجم)",
+        "الخلاصة /feed/ تعيد أحدث 10 عناصر فقط (وليست بديلًا كاملًا لـ /category/news-ar/feed/ المستخدم في البروفايل)؛ لا يوجد خطر معدل حاليًا",
+        "common.UA المزيف (Chrome/122) يُستخدم في جلب الخلاصة رغم قبول الموقع لوكيل وصفي",
+        "لا يُعيد الأرشيف الحالي نشر عناصر من الخلاصة؛ أي نشر كامل لنص الخبر/الوصف مستقبلًا يحتاج إذنًا كتابيًا أو يقتصر على العنوان/الرابط والإسناد"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py — طبقة HTTP والوتيرة والامتثال البرمجي لـ rcrc",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcrc.gov.sa/robots.txt",
+        "https://www.rcrc.gov.sa/",
+        "https://www.rcrc.gov.sa/news-ar/",
+        "https://www.rcrc.gov.sa/wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+        "https://www.rcrc.gov.sa/publications/",
+        "https://www.rcrc.gov.sa/publications/feed/",
+        "https://www.rcrc.gov.sa/category/news-ar/feed/",
+        "https://www.rcrc.gov.sa/sitemap.xml",
+        "https://www.rcrc.gov.sa/wp-json/wp/v2/search?per_page=100&page=1&subtype=post",
+        "https://www.rcrc.gov.sa/feed/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.rcrc.gov.sa/robots.txt (HTTP 200 text/plain، 143 بايت، User-agent: * / Disallow: /wp-admin/ / Allow: /ajax.php / Sitemaps، بلا Crawl-delay). جميع URLs التي تستدعيها هذه الطبقة لـ rcrc (الجذر، /news-ar/، مسارات /wp-json/wp/v2/posts و/search، /publications/، الخلاصات الثلاث، /sitemap.xml، و/robots.txt للتدقيق) لا تطابق Disallow /wp-admin/ ولا /ajax.php => Allowed وفق RFC 9309. لا يوجد مسار Disallowed مستخدم. الحية عبر common.fetch_page وverify_site_profile --live: 6/6 مصادر HTTP 200، tls_insecure=false، ssl_verify_result=0، لا صفحة WAF. لكن لا يوجد في common.py/السكربتات أي قراءة أو تطبيق برمجي لـ robots.txt أو Crawl-delay (بحث نصي: لا ذكر لـ robots/Crawl-delay في منطق الجلب).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcrc.gov.sa/terms-of-use-ar/",
+        "https://www.rcrc.gov.sa/en/terms-of-use/",
+        "https://www.rcrc.gov.sa/privacy-policy-ar/",
+        "https://www.rcrc.gov.sa/disclaimer-ar/",
+        "https://www.rcrc.gov.sa/about-ar/e-participation-ar/open-data-ar/",
+        "https://www.rcrc.gov.sa/service-level-agreement-ar-2/"
+      ],
+      "terms_findings": "شروط الاستخدام تقيد الاستخدام بالخاص/غير التجاري وتمنع النسخ/التعديل/إعادة الإنتاج/التوزيع دون موافقة خطية مسبقة؛ الطبقة الحالية تجلب صفحات/J RSS/JSON عامة فقط بلا تسجيل دخول أو POST أو CAPTCHA/login/paywall/WAF bypass أو نقاط API داخلية سرية (WordPress REST /wp-json/wp/v2 مسارات عامة موثقة؛ SharePoint _api/Next.js _next/data/Strapi/search proxy غير مستخدمة). TLS متحقق على www.rcrc.gov.sa (DigiCert G5، صالح 2026-12-10 إلى 2027-06-26) ولا يُستخدم curl -k فعليًا، لكن insecure_fallback=True يسقط صامتًا إلى -k عند أخطاء TLS. لا توجد وكيل وصفي: common.UA متصفح Chrome/122 مزيف مع BROWSER_HEADERS. الوتيرة منخفضة: 6 مصادر بروفايل لكل فحص inspect/verify، طلب واحد للجذر في probe_authorities، طلب واحد لـ /feed/ في harvest_feeds، كاش 900s، retries=1، timeout 20/25/35؛ ThreadPoolExecutor(12) موزع على كل الجهات وليس 12 اتصالًا متزامنًا على rcrc، وbawadir_probe له 8 خيوط لكنه خاص ببوادر. coverage_audit.py لا يجري اتصالًا بـ rcrc.gov.sa (يقرأ اللقطات/الحالة المحلية).",
+      "issues": [
+        "common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests)؛ الموقع يقبل وكيلًا وصفيًا t3meem-tos-audit/1.0 ويعيد 200",
+        "common.fetch_page/_curl_once لا يفحص robots.txt وفق RFC 9309 ولا يطبق Allow/Disallow/Crawl-delay برمجيًا؛ الاعتماد على هذا التدقيق اليدوي فقط",
+        "insecure_fallback=True وSSL_RCS يسقطان صامتًا إلى curl -k عند أي خطأ TLS؛ لم يُستخدم حيًا لأن TLS متحقق (tls_insecure=false)، لكنه سلوك غير مناسب كافتراضي",
+        "verify_site_profile.py --live يجلب 6 مصادر (~226KB–250KB لبعضها) دون كاش في كل تحقق؛ يجب عدم تشغيله بكثرة، وإضافة فاصل/حد معدل لكل مضيف وعدم تشغيل inspect وverify وharvest_feeds بالتوازي على rcrc",
+        "لا يوجد تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو نقاط API داخلية في أي سكربت يخص rcrc"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مكوّن مشترك GLOBAL/SHARED (rcrc مدرج في لقطة بوادر و87 عنصرًا وفي coverage auth:rcrc؛ لا يحدد حكم rcrc)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/rcrc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/rcrc?from=2026-09-21&to=2026-12-22&sort=newest&page=2",
+        "https://bawadir.io/en/instruments/rcrc-20d8109ae49e",
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (283 بايت wire) في 2026-12-26: User-agent: * / Allow: / / Disallow: /api/ ... وDisallow لمسارات signin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/*?*partial= و/*?*count=؛ لا Crawl-delay. المسارات المستخدمة /en/regulators و/en/regulators/rcrc?from=...&to=...&sort=newest[&page=2] و/en/instruments/rcrc-* و/en/terms لا تطابق أي Disallow وفق RFC 9309 => Allowed. الحية: صفحة regulator أعادت HTTP 200 HTML 11,268 بايت wire مع data-pages=\"2\" و50 رابط أداة rcrc-* في الصفحة 1؛ الصفحة 2 أعادت 200 و37 رابطًا (المجموع 87)؛ /en/terms أعاد 200 HTML 7,786 بايت wire.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 7,786 بايت wire) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9: «The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors... The underlying official documents remain the property of their respective sources.» تشغيل bawadir_probe.py الذي يجلب /en/regulators/rcrc آليًا ضمن 78 جهة (صفحتان لـ rcrc) يخالف البند 8(b) صراحةً، كما أن حفظ 87 عنصرًا مشتقًا من البوابة في لقطة محلية قد يلامس 8(a)؛ هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم rcrc لأن rcrc له بروفايل رسمي مباشر وفحص مستقل.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators/rcrc (الصفحة 1 و2) آليًا ضمن 78 جهة في كل تشغيل رغم أن شروط بوادر البند 8(b) تحظر scrape/crawl/use any robot or automated means to access the Service",
+        "rcrc يوجد في _data/bawadir_window.json بـ87 عنصرًا داخل النافذة 2026-09-21..2026-12-22 (كلها RCRC · Press Release، 87 رابط أداة فريدًا) وفي _data/coverage.json المصدر auth:rcrc («فُحص عبر لقطة بوادر (النافذة): 87 إصدارًا — other×87؛ لا تعاميم/Circular»)",
+        "coverage_audit.py لا يجري طلب HTTP إلى rcrc.gov.sa أو bawadir.io؛ يقرأ اللقطة المحلية ويكتب auth:rcrc في coverage.json/COVERAGE.md، لكن مصدر التغطية الوحيد فعليًا لهذا الإدراج هو لقطة بوادر لا فحص رسمي مباشر",
+        "حقوق النشر: اللقطة وصفية وتحتوي source الرسمي لكل عنصر ولا تعيد استضافة أصول rcrc، والخطر في الجلب الآلي من بوادر وفي نشر اللقطة/المخرجات المشتقة علنًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر: المضيف الرسمي الوحيد المستخدم مباشرة هو www.rcrc.gov.sa (rcrc.gov.sa يحوّل 301 إليه؛ http على www لم يستجب ضمن الـ20 ثانية). لا يوجد حاصد تعاميم مخصص في sources.py/auto_ingest.py ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy. البروفايل _data/fetch_profiles/rcrc.json (strategy=json-api) يستخدم 6 fetch_urls: /wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt (JSON، 572 منشورًا/6 صفحات)، /publications/ (HTML، 196 إصدارًا/17 صفحة عبر /publications/page/2..17)، /publications/feed/ (RSS، ?paged=1..20)، /category/news-ar/feed/ (RSS، ?paged=1..58)، /sitemap.xml (فهرس خرائط)، /wp-json/wp/v2/search?per_page=100&page=1&subtype=post (JSON مسطح، 100/صفحة). discovered.feeds تضيف /feed/ و/sitemap.rss و/en/publications/feed/؛ discovered.circular_urls توثق 4 صفحات تفاصيل (/publications/land-subdivision-manual/، /publications/mitigating-fugitive-dust-emissions-from-construction-activities-in-riyadh-2/، /publications/design-and-architectural-guidelines-volume-1-2/، /publications/t-5-2-drive-thru/) و3 ملفات PDF (/static/app/uploads/2026/11/Land_Subdivision_Manual.pdf، /static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf، /static/app/uploads/2025/04/T-5.2-Drive-Thru-1.pdf) و4 صفحات أخبار (/tawazoun-second-year-draw-results/، /tawazoun-year-two-draw-results-announcement/، /tawazoun-second-year-land-exchange-requests/، /sheikh-jaber-al-thumamah-intersection-development/). authority listing وprobe/inspection يستخدمان / و/news-ar/ و/ar/news-ar/ (يحوّل إلى /news-ar/) ويسجلان feeds /feed/ و/comments/feed/ و/sitemap/. feeds.json (rcrc_rss) يستخدم /feed/ عبر harvest_feeds.py في monitor.py. التحقق الحي: جميع مسارات البروفايل الستة أعادت HTTP 200 عبر verify_site_profile.py --live (proven=true، tls_insecure=false)؛ /sitemap.rss و/en/publications/feed/ و/news-ar/ و/ar/news-ar/ وصفحات التفاصيل وملفات PDF (200 application/pdf، tls=0) متاحة؛ /wp-json/ الجذر 403 rest_forbidden و/wp-json/wp/v2/publications 404.",
+    "robots.txt: https://www.rcrc.gov.sa/robots.txt يعيد HTTP/1.1 200 text/plain (143 بايت مفكوكة، Content-Length 111 مضغوط، Last-Modified Sun, 06 Sep 2026 11:15:19 GMT) ويحوي: User-agent: * / Disallow: /wp-admin/ / Allow: /ajax.php / Sitemap: https://www.rcrc.gov.sa/sitemap.xml / Sitemap: https://www.rcrc.gov.sa/sitemap.rss. لا يوجد Crawl-delay. وفق RFC 9309 longest-match لكل من common.UA المزيف (Chrome/122) ولوكيل تدقيق وصفي t3meem-tos-audit/1.0: المسارات المستخدمة فعليًا (/، /news-ar/، /wp-json/wp/v2/posts، /wp-json/wp/v2/search، /publications/، /publications/feed/، /category/news-ar/feed/، /feed/، /sitemap.xml، /sitemap.rss، /en/publications/feed/، /publications/<slug>/، /static/app/uploads/**/*.pdf، وصفحات السياسات) لا تبدأ بـ /wp-admin/ ولا تطابق /ajax.php، وبالتالي لا يوجد Disallow مطابق => Allowed بموجب الافتراض الافتراضي للسماح. القاعدة الوحيدة Disallow /wp-admin/ غير مستخدمة. لا مسار Disallowed مستخدم. robots على المضيفين الآخرين: bawadir.io robots 200 (Disallow /api/ وبعض مسارات الحساب، بلا Crawl-delay؛ مساراتنا مسموحة)؛ my.gov.sa غير مستخدم بواسطة أي سكربت ولم يُفحص robots له (الصفحة نفسها 403 Cloudflare).",
+    "شروط الاستخدام: الصفحتان الرسميتان https://www.rcrc.gov.sa/terms-of-use-ar/ (HTTP 200 HTML ~244KB مفكوكة، آخر تعديل 01/07/2026 - 1:07 ص) وhttps://www.rcrc.gov.sa/en/terms-of-use/ (HTTP 200 HTML ~231KB، آخر تعديل 01/07/2026 - 1:08 am) لا تحويان أي بند يمنع scraping/crawling/bots/spider/data mining أو الوصول الآلي (بحث نصي في النسختين). تنصان على أن الإذن بزيارة الموقع واستخدام المحتوى «فقط للاستخدامات غير التجارية» و«You will access its Contents solely for Your own private use; and not to copy, amend, reproduce or distribute the Content without obtaining Our prior written consent. You agree not to benefit commercially from the Website Content»؛ وبالعربية «يمكنك الاستفادة من محتوى الموقع لاستخدامك الخاص فقط؛ وليس لنسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة. أنت توافق على عدم الاستفادة تجارياً من محتوى الموقع». يحق للهيئة تعليق/تقييد/رفض وصول أي مستخدم في أي وقت بما في ذلك أي استخدام ينتهك الشروط. توجد استثناءات الصحفيين للتقارير المشروعة باستخدام عادل وإقرار كافٍ. إخلاء المسؤولية (/disclaimer-ar/، 200، آخر تعديل 30/06/2026) يخلي مسؤولية الهيئة عن دقة/موثوقية المحتوى والاستخدام؛ سياسة الخصوصية (/privacy-policy-ar/ و/en/privacy-policy/، 200، آخر تعديل 08/11/2026) تسجل IP ونوع المتصفح والصفحات والكوكيز لأغراض التحليلات/الأمن ولا تمنع الحصد؛ اتفاقية مستوى الخدمة (/service-level-agreement-ar-2/، 200، آخر تعديل 07/07/2026) تشترط في بند مسؤوليات المستفيد لبوابة/واجهات البيانات المفتوحة «الالتزام بقيود معدل الاستهلاك وحماية مفاتيح الوصول (إن وجدت)، والاقتصار على الاستخدام المشروع للبيانات»؛ صفحة البيانات المفتوحة (/about-ar/e-participation-ar/open-data-ar/، 200، آخر تعديل 17/06/2026) تجيز استخدام/إعادة نشر البيانات المفتوحة وفق شروط ترخيص البيانات المفتوحة عبر بوابة البيانات المفتوحة السعودية ولا تمنح ترخيصًا لكل محتوى الموقع. تذييل الرئيسية: «جميع الحقوق محفوظة للهيئة الملكية لمدينة الرياض 2026 ©». «بيان المشاركة الإلكترونية» على https://my.gov.sa/ar/content/e-participation أعاد HTTP/2 403 مع cf-mitigated: challenge (Cloudflare 'Just a moment...') وليس مستخدمًا في أي سكربت.",
+    "حقوق النشر وإعادة الاستضافة الحالية: الأرشيف الحالي لا يعيد استضافة أي أصل من rcrc.gov.sa — لا عناصر rcrc في _data/circulars.json ولا _data/manual_items.json ولا _data/arbiter_items.json (0)، ولا ملفات rcrc في assets/ (81 ملفًا بلا مطابقة rcrc/riyadh/tawazoun/subdivision/artery). _data/coverage.json يسجل auth:rcrc مرشحًا واحدًا excluded («فُحص عبر لقطة بوادر: 87 إصدارًا — other×87؛ لا تعاميم/Circular») و0 archived. _data/inspection_state.json (2026-12-22) يحفظ فقط عناوين/روابط/بصمات 3 صفحات (root /news-ar/ /ar/news-ar/) وkeys=[] new=[]؛ _data/sweep_log.json authorities.rcrc checked=2026-12-22 found=[] وملاحظته مستندة إلى لقطة بوادر. البروفايل وdocs/fetch/rcrc.md ينزّلان/يوثقان روابط 3 PDFs لكن الفحص البرمجي الحالي لا ينزّل PDFs ولا يخزن محتوى HTML الكامل في الأرشيف العام (الكاش مؤقت). ومع ذلك فإن أي أرشفة مستقبلية تنشر PDF/HTML كاملًا أو أخبارًا/صورًا معاد استضافتها ستلامس بند الشروط (منع النسخ/التعديل/إعادة الإنتاج/التوزيع دون موافقة خطية مسبقة، وتقييد الاستخدام بالخاص/غير التجاري) وبند «جميع الحقوق محفوظة»؛ يجب الاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع الإسناد أو الحصول على إذن كتابي موثق مسبقًا.",
+    "سلوك السكربتات: common.UA متصفح Chrome/122 مزيف مع Accept-Language وUpgrade-Insecure-Requests وليس وكيلًا وصفيًا؛ الموقع يستجيب HTTP 200 لوكيل التدقيق الوصفي t3meem-tos-audit/1.0 (اختُبر حيًا على robots/terms/البروفايل). لا يوجد فحص robots.txt أو Crawl-delay برمجيًا في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py أو harvest_feeds.py. لا يوجد تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو POST/auth؛ الطلبات GET عامة لصفحات HTML وJSON API (WordPress REST العام) وRSS/sitemap. TLS متحقق على www.rcrc.gov.sa (DigiCert G5 TLS RSA4096 SHA384 2021 CA1، CN=www.rcrc.gov.sa، O=Royal Commission For Riyadh City، صالح 2026-12-10..2027-06-26، ssl_verify_result=0، tls_insecure=false)، ولا يُستخدم curl -k فعليًا؛ لكن common.fetch_page يحتفظ insecure_fallback=True الذي يسقط صامتًا إلى -k عند أخطاء TLS. الوتيرة منخفضة: inspect يجلب 6 مصادر بروفايل (وقد يتتبع حتى صفحتين إضافيتين)، verify --live 6 مصادر دون كاش، probe_authorities طلب واحد للجذر، harvest_feeds طلب واحد لـ /feed/ في كل تشغيل monitor، كاش 900s، retries=1، timeout 20–35؛ ThreadPoolExecutor(12) موزع على كل الجهات وليس 12 اتصالًا متزامنًا على rcrc، ولا حد معدل لكل مضيف. /wp-json/ الجذر 403 لكن مسارات wp/v2 المستخدمة 200؛ هي واجهة عامة وليست endpoint داخليًا/مبيعات.",
+    "اتساق السجل المحفوظ والتحقق الحي: _data/inspection_state.json (2026-12-22) يسجل rcrc status=ok HTTP 200 و3 صفحات ناجحة (/، /news-ar/، /ar/news-ar/) وtls_insecure=false وnew=[]؛ _data/authority_probe.json يسجل ok=true HTTP 200 size=278638 capability=page-no-circ feeds=[/feed/, /comments/feed/, /sitemap/]؛ _data/coverage_summary.json يسجل auth:rcrc candidates=1 archived=0 excluded=1 gaps=0؛ _data/feeds.json يسجل rcrc_rss=/feed/؛ docs/fetch/rcrc.md موجود (7417 بايت) وverify_site_profile.py --repo . --id rcrc --live أعاد PROFILES: total=1 passed=1 failed=0 live=True مع 6/6 مصادر HTTP 200 وtls_insecure=false (لكن element proof_ok=false لـ JSON API posts لأن signals لا تعدّ الروابط، بينما overall proven=true).",
+    "ملاحظة Pre-scan: الصفحات المرشحة «قيادات الهيئة» /about-ar/leadership-ar/ والأخبار /sheikh-jaber-al-thumamah-intersection-development/ و/tawazoun-second-year-land-exchange-requests/ و/tawazoun-second-year-draw-results/ ليست صفحات شروط استخدام بل محتوى/قيادات وأخبار؛ أعادت 200/206 وهي ضمن discovered.circular_urls/روابط الموقع. صفحات الشروط الفعلية مكتشفة من تذييل الرئيسية: terms-of-use-ar (والإنجليزية en/terms-of-use)، privacy-policy-ar (والإنجليزية en/privacy-policy)، disclaimer-ar، accessibilty-policy، service-level-agreement-ar-2، open-data-ar. رابط «بيان المشاركة الإلكترونية» يشير إلى my.gov.sa وأعاد 403 Cloudflare؛ لا يعتمد عليه أي سكربت.",
+    "GLOBAL/SHARED — بوادر: rcrc مدرج ضمن 78 جهة في https://bawadir.io/en/regulators وفي _data/bawadir_window.json بـ87 عنصرًا داخل النافذة 2026-09-21..2026-12-22 (كلها RCRC · Press Release، مع source الرسمي إلى rcrc.gov.sa) وفي coverage auth:rcrc؛ صفحة /en/regulators/rcrc?from=2026-09-21&to=2026-12-22&sort=newest أعادت حيًا HTTP 200 HTML 11,268 بايت wire مع data-pages=\"2\" و50 أداة في الصفحة 1 و37 في الصفحة 2 (المجموع 87). bawadir_probe.py يجلب صفحتي rcrc آليًا ضمن كل تشغيل. شروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» و8(a) تحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي. هذا خرق GLOBAL/SHARED مسجل في تدقيق id=bawadir؛ لا يحدد حكم rcrc لأن id=rcrc له method=manual وبروفايل رسمي مباشر وفحص مستقل ولا يُعدّ scraped exclusively via aggregator. لا يظهر rcrc في arbiter_items/watch_state/uqn_issues.",
+    "اتساق الاتجاه: لا يوجد حظر صريح للحصد الآلي في شروط rcrc، ولا مسار Disallowed، ولا إعادة استضافة حالية؛ لذلك الحكم conditional لا compliant بسبب قيد عدم النسخ/إعادة التوزيع دون إذن كتابي، وUA المزيف، وغياب فحص robots/Crawl-delay البرمجي، وinsecure_fallback، والاعتماد على لقطة بوادر. لا يوجد سبب noncompliant حاليًا لأن أي بند منع صريح للحصد غير موجود ولا يوجد إعادة نشر فعلية من rcrc في الأرشيف.",
+    "تنبيه تنفيذ: لم تُعدّل أي سكربتات/بروفايلات/ملفات بيانات في هذا التدقيق؛ التوصيات أدناه فقط."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)»؛ www.rcrc.gov.sa يقبل وكيل التدقيق الوصفي t3meem-tos-audit/1.0 ويعيد 200 على robots/terms/البروفايل.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + مجموعات + longest-match + Allow/Disallow) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة تُستدعى قبل inspect_websites.py/verify_site_profile.py/probe_authorities.py/harvest_feeds.py؛ رفض أي مسار Disallowed تلقائيًا (حاليًا /wp-admin/ هو الوحيد الممنوع وغير مستخدم).",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا في common.fetch_page أو جعله صريحًا اختياريًا مع تسجيل سبب الاستخدام؛ TLS لـ www.rcrc.gov.sa يتحقق سليمًا (DigiCert G5 حتى 2027-06-26، ssl_verify_result=0) فلا حاجة لأي -k.",
+    "عدم إعادة استضافة أو نشر ملفات PDF/HTML/صور/نصوص الأخبار كاملة من rcrc.gov.sa علنًا دون موافقة خطية مسبقة من الهيئة التزامًا بشروط الاستخدام («ليس لنسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة» و«You will access its Contents solely for Your own private use» وتقييد الاستخدام بغير التجاري). الاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع إسناد ظاهر وعدم تحريف أو إيحاء بغير الهيئة، والاستخدام في حدود غير تجارية/خاصة؛ أي إضافة مستقبلية لعناصر rcrc إلى الأرشيف يجب أن تقتصر على الميتاداتا/الرابط أو تحصل على إذن كتابي موثق قبل حفظ الأصل في assets/pdf أو assets/html.",
+    "إبقاء البروفايل على الصفحات/الواجهات العامة فقط وعدم تنزيل أصول /static/app/uploads/**/*.pdf أو حفظ HTML كامل برمجيًا دون إذن؛ توثيق ذلك في docs/fetch/rcrc.md، وعدم تشغيل الحصد الكامل لـ572 منشورًا/196 إصدارًا/58 صفحة RSS دفعة واحدة.",
+    "إضافة حد معدل/فاصل زمني لكل مضيف (مثل تأخير 1–2 ثانية وحد تزامن 1 لـ www.rcrc.gov.sa) وتقليل تكرار verify_site_profile --live (6 مصادر دون كاش) وinspect_websites (6 مصادر) وعدم تشغيلها مع monitor/harvest_feeds في نفس اللحظة؛ احترام حدود per_page=100 في WordPress REST وعدم إجراء طلبات متوازية كثيرة على rcrc.",
+    "إزالة التكرار في inspect_websites بين /news-ar/ و/ar/news-ar/ (الثاني يحوّل 301 إلى الأول) ومراجعة الخلاصات المكتشفة غير المستخدمة (/sitemap/ و/comments/feed/) وتقييد discovery للصفحات ذات الصلة فقط.",
+    "عدم الاعتماد على لقطة بوادر وحدها في تغطية auth:rcrc؛ تسجيل فحص يدوي/رسمي مؤرخ في sweep_log.authorities.rcrc أو اعتماد نتيجة الفحص الرسمي المباشر، مع الإبقاء على الأولوية للمصدر الرسمي www.rcrc.gov.sa.",
+    "معالجة مخالفة شروط بوادر ضمن تدقيق id=bawadir (إيقاف bawadir_probe.py/الوصول الآلي أو الحصول على إذن كتابي من hello@bawadir.io)؛ المخالفة GLOBAL/SHARED لا تُنسب لحكم rcrc لكن يجب تتبعها في تدقيق المجمّع.",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو شروط الاستخدام/الخصوصية/إخلاء المسؤولية/البيانات المفتوحة أو عند إضافة عناصر rcrc إلى الأرشيف العام أو استخدام أي API/خلاصة جديدة أو تغيير إعدادات UA/TLS."
+  ],
+  "mitigations": [
+    "الإبقاء على وتيرة الجلب المنخفضة الحالية (~6 مصادر بروفايل لكل فحص، طلب واحد للجذر، طلب واحد لـ /feed/، كاش 900s، retries=1) وعدم تنفيذ حصد كامل متزامن أو متكرر على www.rcrc.gov.sa؛ /publications/feed/ و/category/news-ar/feed/ بدائل خفيفة عبر ?paged عند الحاجة.",
+    "الإبقاء على TLS متحقق (بلا -k فعلي) وعدم استخدام أي تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو نقاط API داخلية؛ WordPress REST /wp-json/wp/v2/posts و/search مسارات عامة موثقة والجذر 403 لا يُتجاوز.",
+    "الاكتفاء بالصفحات والواجهات العامة المسموحة في robots (/، /news-ar/، /publications/، /wp-json/wp/v2/*، الخلاصات، sitemap) وعدم جلب /wp-admin/ أو أي مسار ممنوع، وعدم حفظ PDFs/HTML كاملة في الأرشيف العام.",
+    "الاكتفاء بالبيانات الوصفية/الروابط والإسناد ورابط المصدر الرسمي في أي مرجع مستقبلي، وعدم تعديل المحتوى أو نسبته لغير الهيئة، وتجنب أي استخدام تجاري دون موافقة خطية مسبقة، وتوثيق ذلك في docs/fetch/rcrc.md.",
+    "طلب موافقة كتابية من الهيئة (info@rcrc.gov.sa) قبل أي أرشفة/إعادة نشر لملفات PDF أو HTML أو صور أو نصوص أخبار كاملة؛ حتى ذلك الحين عدم إضافة rcrc إلى assets/pdf أو assets/html.",
+    "تسجيل مخالفة شروط bawadir (البند 8(b)/(a)) كمسألة GLOBAL/SHARED ومتابعة إصلاحها في تدقيق id=bawadir؛ لا تُستخدم لتحديد حكم rcrc الحالي.",
+    "مراجعة شروط الاستخدام الدورية (آخر تعديل 01/07/2026) وسياسة الخصوصية (08/11/2026) وإخلاء المسؤولية (30/06/2026) قبل أي توسيع للحصد؛ وتجنب الاعتماد على my.gov.sa/ar/content/e-participation لأنه يحجب بـCloudflare 403."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.rcrc.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /wp-admin/\nAllow: /ajax.php\n\nSitemap: https://www.rcrc.gov.sa/sitemap.xml\nSitemap: https://www.rcrc.gov.sa/sitemap.rss",
+      "note": "HTTP/1.1 200 text/plain; 143 بايت مفكوكة (Content-Length مضغوط 111); Last-Modified Sun, 06 Sep 2026 11:15:19 GMT. لا Crawl-delay. RFC 9309 longest-match: جميع المسارات المستخدمة (/، /news-ar/، /wp-json/wp/v2/posts، /wp-json/wp/v2/search، /publications/، الخلاصات، sitemap، صفحات التفاصيل وPDF) لا تطابق Disallow /wp-admin/ => Allowed؛ /ajax.php مسموح وغير مستخدم."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/terms-of-use-ar/",
+      "quote": "تمنح الهيئة المستخدمين الإذن بزيارة الموقع (بما في ذلك استخدام المحتويات) فقط للاستخدامات غير التجارية. … يمكنك الاستفادة من محتوى الموقع لاستخدامك الخاص فقط؛ وليس لنسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة. أنت توافق على عدم الاستفادة تجارياً من محتوى الموقع.",
+      "note": "HTTP 200 text/html; 72,991 بايت wire (~244KB مفكوكة); آخر تعديل 01/07/2026 - 1:07 ص. لا يوجد أي بند يمنع scraping/crawling/bots/data mining؛ القيد الأساسي استخدام خاص/غير تجاري ومنع النسخ/إعادة الإنتاج/التوزيع دون موافقة خطية."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/en/terms-of-use/",
+      "quote": "RCRC grants Users the permission to visit the Website (including use the Contents) solely for non-commercial uses. … You will access its Contents solely for Your own private use; and not to copy, amend, reproduce or distribute the Content without obtaining Our prior written consent. You agree not to benefit commercially from the Website Content.",
+      "note": "HTTP 200 text/html; 70,800 بايت wire; Last Modified 01/07/2026 - 1:08 am Saudi Time. الترجمة الإنجليزية الرسمية لشروط الاستخدام؛ لا حظر صريح على الروبوتات/الحصد الآلي."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/terms-of-use-ar/",
+      "quote": "يستثنى من قيود استخدام الموقع الإلكتروني في البند (1) أعلاه مراسلي الأخبار والصحفيين والمراسلين شريطة أن يكون الغرض الحقيقي هو إعداد التقارير الصحفية عن فعاليات الهيئة أو الترويج لها؛ واستخدام المحتوى بشكل عادل؛وأن يكون استخدام المحتوى مصحوباً بإقرار كافٍ عن الغرض.",
+      "note": "الاستثناء الوحيد الوارد لإعادة استخدام المحتوى يخص الصحفيين بشرط الاستخدام العادل والإقرار الكافي؛ لا ينطبق تلقائيًا على أرشفة عامة."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/privacy-policy-ar/",
+      "quote": "عند زيارة موقعنا الإلكتروني، فإننا وبشكل تلقائي نقوم بجمع البيانات التي يرسلها إلينا جهاز الحاسب الخاص بك أو هاتفك المتنقل أو أي جهاز آخر تستخدمه في تصفح موقعنا. وتتضمن هذه البيانات: عنوان بروتوكول الإنترنت (IP)، وبيانات جهازك ... ونوع المتصفح المستخدم والصفحات التي تتصفحها.",
+      "note": "HTTP 200 text/html; 74,816 بايت wire; آخر تعديل 08/11/2026 - 2:58 م. تسجيل بيانات تقنية وكوكيز للتحليلات/الأمن دون منع الحصد أو بند API؛ النسخة الإنجليزية en/privacy-policy/ 200 أيضًا."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/disclaimer-ar/",
+      "quote": "موقع (www.rcrc.gov.sa) هو أحد المواقع الإلكترونية التابعة للهيئة الملكية لمدينة الرياض (الهيئة)، التي تقوم على إدارة وتحديث محتواه بدقة عالية. وعلى الرغم من ذلك فإن الهيئة لا يمكن لها ضمان موثوقية محتوى الموقع ولا تتحمل المسؤولية الناتجة عن استخدام المعلومات الواردة فيه.",
+      "note": "HTTP 200 text/html; 68,525 بايت wire; آخر تعديل 30/06/2026 - 11:24 م. إخلاء مسؤولية عن دقة/موثوقية المحتوى؛ لا حظر حصد."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/about-ar/e-participation-ar/open-data-ar/",
+      "quote": "تمكنهم من استخدامها وإعادة نشرها وتطويرها بحرية كاملة، دون أية قيود تقنية أو مالية أو قانونية، شريطة التزام المستخدمين بـ شروط ترخيص البيانات المفتوحة ... يمكنكم الاطلاع على البيانات المفتوحة الخاصة بالهيئة من خلال بوابة البيانات المفتوحة السعودية",
+      "note": "HTTP 200 text/html; 69,752 بايت wire; آخر تعديل 17/06/2026 - 1:46 م. ترخيص إعادة الاستخدام يخص البيانات المفتوحة المنشورة عبر البوابة الوطنية وليس ترخيصًا عامًا لكل PDF/أخبار الموقع."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/service-level-agreement-ar-2/",
+      "quote": "بوابة وواجهات البيانات المفتوحة: الالتزام بقيود معدل الاستهلاك وحماية مفاتيح الوصول (إن وجدت)، والاقتصار على الاستخدام المشروع للبيانات.",
+      "note": "HTTP 200 text/html; 72,118 بايت wire; آخر تعديل 07/07/2026 - 10:04 ص. بند مسؤوليات المستفيد في اتفاقية مستوى الخدمة؛ يخص بوابة/واجهات البيانات المفتوحة ولا يوجد بند API عام لـWordPress REST."
+    },
+    {
+      "url": "https://my.gov.sa/ar/content/e-participation",
+      "quote": "HTTP/2 403; content-type: text/html; cf-mitigated: challenge; body: <title>Just a moment...</title> ... Enable JavaScript and cookies to continue",
+      "note": "رابط «بيان المشاركة الإلكترونية» في تذييل الرئيسية (my.gov.sa/ar/content/e-participation#section-1) أعاد Cloudflare managed challenge 403؛ لا يجلب أي سكربت هذا الرابط."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/",
+      "quote": "جميع الحقوق محفوظة للهيئة الملكية لمدينة الرياض 2026 ©",
+      "note": "HTTP 200 text/html; 278,752 بايت مفكوكة; TLS صالح DigiCert G5 (CN=www.rcrc.gov.sa، صالح 2026-12-10..2027-06-26); الوكيل الوصفي t3meem-tos-audit/1.0 قُبل؛ rcrc.gov.sa يحوّل 301 إلى www.rcrc.gov.sa. تذييل الرئيسية يحوي روابط شروط الاستخدام وسياسة الخصوصية وإخلاء المسؤولية وسياسة سهولة الوصول واتفاقية مستوى الخدمة."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+      "quote": "HTTP 200 application/json; charset=UTF-8; verify_site_profile.py --live proven=true; tls_insecure=false; 6/6 profile sources HTTP 200",
+      "note": "أحد مصادر البروفايل الستة (WordPress REST الرسمي، التصنيف العربي 70). اختبار حي أعاد 200 (~226KB مفكوكة) بلا -k؛ /wp-json/ الجذر 403 rest_forbidden و/wp-json/wp/v2/publications 404."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/publications/",
+      "quote": "HTTP 200 text/html; charset=UTF-8 (bytes=249289 in verify_site_profile.py --live); 83 links; sample candidates: /publications/land-subdivision-manual/",
+      "note": "قسم الإصدارات الرسمي (196 إصدارًا عربيًا في 17 صفحة وفق البروفايل)؛ 200 وtls_insecure=false. لا يجلب السكربت الحالي صفحات 2..17 ولا PDFs تلقائيًا."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/static/app/uploads/2026/11/Land_Subdivision_Manual.pdf",
+      "quote": "HTTP 200 application/pdf; ssl_verify_result=0",
+      "note": "أحد 3 روابط PDF الموثقة في discovered.circular_urls مع Artery_Manual_Volume1_20260619.pdf وT-5.2-Drive-Thru-1.pdf؛ لم يُنزّلها/يعِد استضافتها أي سكربت حالي."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/feed/",
+      "quote": "HTTP 200 application/rss+xml; charset=UTF-8 (~72KB wire); feeds.json id=rcrc_rss authority=rcrc",
+      "note": "الخلاصة الرسمية المكتشفة آليًا والمستخدمة في harvest_feeds.py عبر monitor.py؛ 1 طلب/تشغيل مع كاش 900s ومسموحة في robots."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml; charset=UTF-8; verify_site_profile.py --live bytes=1680; sitemap index",
+      "note": "فهرس خرائط معلن في robots.txt ومستخدم في fetch_urls؛ يضم post/page/publications/projects/archive/category sitemaps وفق البروفايل."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/",
+      "quote": "Local archive check: 0 rcrc items in circulars.json/manual_items.json/arbiter_items.json; 0 rcrc assets in git ls-files assets; coverage auth:rcrc candidates=1 archived=0 excluded=1; inspection_state pages=/ /news-ar/ /ar/news-ar/ keys=[] new=[]; sweep_log.authorities.rcrc found=[]",
+      "note": "لا إعادة استضافة حالية لمحتوى rcrc؛ التغطية قائمة على 87 عنصرًا من لقطة بوادر (Press Release) لا فحص رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nSitemap: https://bawadir.io/sitemap.xml",
+      "note": "HTTP 200 text/plain; charset=utf-8; 283 بايت wire; بلا Crawl-delay. مسارات /en/regulators و/en/regulators/rcrc?... و/en/terms لا تطابق أي Disallow => Allowed."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html; 7,786 بايت wire. مخالفة صريحة للبند 8(b) من bawadir_probe.py؛ GLOBAL/SHARED لا تحدد حكم rcrc."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/rcrc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html; 11,268 بايت wire; data-pages=\"2\"; 50 instrument links on page 1; page 2 HTTP 200 with 37 links (total 87); snapshot _data/bawadir_window.json count=87 RCRC · Press Release",
+      "note": "rcrc مدرج فعليًا في لقطة بوادر وتغطيتها (87 عنصرًا، 87 رابط أداة فريدًا، source إلى rcrc.gov.sa)؛ لذلك يُدرج مكوّن بوادر هنا كمكوّن مشترك."
+    }
+  ]
+}
