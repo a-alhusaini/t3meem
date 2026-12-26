@@ -1,0 +1,49 @@
+{
+  "id": "sera",
+  "authority": "الهيئة السعودية لتنظيم الكهرباء (SERA)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي https://www.sera.gov.sa/ منصة Sitecore JSS، وصفحات الأقسام (/ar/systems-and-regulations/* و/ar/media-center/news) تعيد HTML بهيكل الصفحة فقط بينما تُجلب القوائم في المتصفح من واجهة JSON رسمية على /sitecore/api/ssc/aggregate/content/Items بمفتاح sc_apikey عام مضمّن في /dist/wera/static/js/main.<hash>.js. الطريقة الأفضل هي استدعاء الواجهة مباشرة بـ $expand=FieldValues و$filter=TemplateName eq 'Rule Item' (الأنظمة واللوائح، 8 عناصر) و'Guideline Item' (القواعد والأدلة والأطر التنظيمية، 23 عنصرًا) و'News Item' (أخبار/إعلانات المركز الإعلامي، 67 عنصرًا) و'Standard Item' (أكواد ومعايير، 5 عناصر)، مع $orderby=FieldValues/PublishDate desc. تعيد application/json وتتضمن Title وPublishDate وFileLink (رابط PDF عبر /-/media/<hash>.ashx) وPath وShortDescription. لا يوجد قالب أو صفحة باسم Circular/تعاميم ولا خلاصة RSS/Atom، وsitemap.xml لا يسرد الوثائق.",
+  "listing": "https://www.sera.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Rule%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة Sitecore SSC الرسمية لقسم «الأنظمة واللوائح» (/ar/systems-and-regulations/systems-and-regulations): JSON نحو 17KB يعيد 8 عناصر TemplateName='Rule Item' مرتبة بالأحدث، بحقول FieldValues.Title وPublishDate (مثل 20261104T122400Z) وFileLink (PDF عبر /-/media/<hash>.ashx) وType وShortDescription."
+    },
+    {
+      "url": "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Guideline%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+      "kind": "json-api",
+      "headers": [],
+      "note": "نفس الواجهة لقسم «القواعد والأدلة والأطر التنظيمية» (/ar/systems-and-regulations/rules-guidelines-and-organizational-frameworks): JSON نحو 44KB يعيد 23 عنصرًا TemplateName='Guideline Item' مع GuidelineType وStartDate/EndDate وFileLink (رابط PDF)."
+    },
+    {
+      "url": "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27News%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+      "kind": "json-api",
+      "headers": [],
+      "note": "إعلانات/أخبار المركز الإعلامي (/ar/media-center/news): JSON نحو 535KB يعيد 67 عنصرًا TemplateName='News Item' بحقول Title وPublishDate وFullDescription/ListBrief وImage وPath؛ تُستخرج منه الإعلانات التنظيمية والتعاميم المنشورة كأخبار."
+    },
+    {
+      "url": "https://www.sera.gov.sa/sitecore/api/ssc/aggregate/content/Items?sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A&language=ar&$filter=TemplateName%20eq%20%27Standard%20Item%27&$orderby=FieldValues/PublishDate%20desc&$expand=FieldValues",
+      "kind": "json-api",
+      "headers": [],
+      "note": "اختياري: قسم «الأكواد والمعايير» (/ar/systems-and-regulations/codes-and-standards): JSON نحو 6KB يعيد 5 عناصر TemplateName='Standard Item' بحقل File (PDF) وTitle وPublishDate."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.sera.gov.sa/-/media/e1f0fefa39cb416da93e242053fe8137.ashx",
+      "https://www.sera.gov.sa/-/media/702975b14f3c48ac846214944b2785b5.ashx",
+      "https://www.sera.gov.sa/-/media/b283819b344547d492472756c76bf275.ashx",
+      "https://www.sera.gov.sa/-/media/06dfd2d4c9d544f6b5eb8baee6f7218e.ashx",
+      "https://www.sera.gov.sa/-/media/b9388de57065490191c0a6d673a08e8f.ashx",
+      "https://www.sera.gov.sa/-/media/0275b1e5066d464db88aacec997c739b.ashx",
+      "https://www.sera.gov.sa/-/media/152046171adc41018ccb3b28903d3083.ashx",
+      "https://www.sera.gov.sa/-/media/a2cf0464401f484ab6ff77ee269879fc.ashx"
+    ],
+    "feeds": [],
+    "notes": "التحقق الحي (2026-12-26): robots.txt يسمح بالكل ويعلن https://www.sera.gov.sa/sitemap.xml (166 رابطًا ar/en) الذي يشمل /ar/systems-and-regulations/systems-and-regulations و/rules-guidelines-and-organizational-frameworks و/codes-and-standards و/electric-tariff و/forms و/ar/media-center/news، ولا يوجد فيه أي مسار circulars/تعاميم. /rss و/ar/rss و/sitemap_index.xml تعيد صفحة Page not found. HTML أقسام الأنظمة/اللوائح يعيد HTTP 200 (~140KB) لكن القائمة فارغة في SSR لأن المكوّنات في main.b4e44339.js تستدعي الواجهة؛ استعلامات TemplateName eq 'Decision Item' و'Circular Item' و'Announcement Item' وcontains(FieldValues/Title,'تعميم') تعيد value=[] (لا يوجد قسم تعاميم منفصل). الحقول: Name, Path, Language, TemplateName, Created, Updated, Id, ParentId, Url, FieldValues{Title, PublishDate, ShortDescription, FileLink, FileLinkText, TargetedAudience, GuidelineType|Type, StartDate, EndDate}. FileLink نص XML يحتوي src=\"-/media/<hash>.ashx\" فيُستخرج بـ regex ويُبنى على https://www.sera.gov.sa. أحدث Rule Item: «لائحة الطاقة المتجددة للاستهلاك الذاتي» (20261104T122400Z، PDF 6,066,724 بايت) ثم «لائحة ضبط مخالفات أحكام نظام الكهرباء والفصل فيها» (20250518T210000Z). أحدث Guideline Item: «دليل تقديم خدمة تبريد المناطق» (20261104T100000Z) ثم «قواعد ومعايير جودة الطاقة الكهربائية» (20261006T074800Z). أحدث News Item: مشاركة الهيئة في المؤتمر السعودي للشبكات الذكية 2026 (20261214T094400Z) ثم إصدار دليل تبريد المناطق (20261114T142300Z). ملفات PDF تُخدم application/pdf مع accept-ranges (Range يعيد 206)؛ TLS صالح عادي دون -k ولا يلزم User-Agent أو ترويسات خاصة (curl الافتراضي يعيد 200). المفتاح sc_apikey=2E30A104-B0E2-4337-94A2-0143D02F6B7A عام ومضمّن في main.b4e44339.js؛ بدونه تعيد الواجهة HTTP 400."
+  },
+  "limits": "لا يوجد على الموقع قالب أو صفحة باسم «التعاميم» (Circular)؛ المتاح رسميًا هو الأنظمة واللوائح (Rule Item، 8) والقواعد والأدلة (Guideline Item، 23) وأخبار/إعلانات المركز الإعلامي (News Item، 67) والأكواد والمعايير (Standard Item، 5)، فيجب حصدها وتصفية ما يلزم. النماذج (Form Item، 7) بدون تاريخ نشر ولا تخص التعاميم غالبًا. صفحات HTML للأقسام تعيد قوائم فارغة للزوار غير المنفّذين لـJavaScript (أو محتوى لا يسرد العناصر) فلا تصلح كـfetch_url مباشر. واجهة aggregate تتطلب sc_apikey العام (بدونه HTTP 400) وقد يتغير عند إعادة نشر الموقع؛ يُستخرج من /dist/wera/static/js/main.<hash>.js عند الحاجة. لا توجد خلاصة RSS/Atom ولا يفصّل sitemap.xml الوثائق أو ملفات PDF. روابط PDF بصيغة /-/media/<hash>.ashx وتعمل مع Range، وتاريخ النشر PublishDate مضغوط YYYYMMDDThhmmssZ. أخبار المركز الإعلامي لا تعني تعاميم تنظيمية بالضرورة. لا حاجة إلى TLS غير آمن أو ترويسات خاصة."
+}
