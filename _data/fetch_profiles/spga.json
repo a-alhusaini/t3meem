@@ -1,0 +1,75 @@
+{
+  "id": "spga",
+  "authority": "الهيئة العامة لعقارات الدولة",
+  "strategy": "json-api",
+  "summary": "موقع الهيئة (spga.gov.sa) تطبيق Vue SPA لا يعرض المحتوى في HTML الثابت (صفحة /regulations-and-policies تعيد هيكل التطبيق فقط 5808 بايت). المصدر الرسمي الكامل هو بوابة JSON على https://www.spga.gov.sa/ApiGateway/api/؛ واجهة RegulationsPolicies/PublicGetAll (POST) تعيد 15 مستندًا تنظيميًا عربيًا (أنظمة ولوائح وقواعد وضوابط وتعليمات وسياسات) مع روابط PDF مباشرة تحت ApiGateway/temp، وNews/PublicGetAll تعيد 69 خبرًا/إعلانًا وTenderAnnouncement/PublicGetAll تعيد 89 إعلان منافسة. لا يوجد قسم منفصل باسم «التعاميم» ولا خلاصة RSS/Atom. يكفي User-Agent متصفح عادي لتجاوز WAF (بدونه يعيد 500 صفحة حجب/خطأ)، وTLS يتحقق بنجاح دون -k. واجهات GetLatest وsitemap تعمل عبر GET وتُستخدم للإثبات الحي، بينما القائمة الكاملة للوائح تتطلب POST.",
+  "listing": "https://spga.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.spga.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (72 رابطًا)؛ تعمل بـ GET وتكشف المسارات الثابتة /regulations-and-policies و/News و/en/regulations-and-policies لكنها لا تسرد المستندات أو ملفات PDF ولا يوجد فيها مسار تعاميم."
+    },
+    {
+      "url": "https://www.spga.gov.sa/regulations-and-policies",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية «الأنظمة واللوائح»؛ تُخدم عبر GET (200) كهيكل SPA فقط ثم يستدعي المتصفح ApiGateway، لذا تُستخدم كمرجع بشري/تحقق وليست مصدر الحصد."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/News/GetLatest",
+      "kind": "api",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Referer: https://www.spga.gov.sa/News",
+        "Origin: https://www.spga.gov.sa",
+        "Accept: application/json, text/plain, */*",
+        "Accept-Language: ar,en;q=0.9",
+        "lang: ar"
+      ],
+      "note": "واجهة GET رسمية تعيد JSON فيها Total=5 وأحدث الأخبار (منها خبر 2026-12-22 عن اللائحة التنفيذية لنظام نزع الملكية) بحقول Data[].Id/TitleAr/TitleEn/Slug/ShortDescriptionAr/NewsDateFormat؛ تعمل للإثبات الحي ولا تتطلب POST."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/TenderAnnouncement/GetLatest",
+      "kind": "api",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Referer: https://www.spga.gov.sa/tenders",
+        "Origin: https://www.spga.gov.sa",
+        "Accept: application/json, text/plain, */*",
+        "Accept-Language: ar,en;q=0.9",
+        "lang: ar"
+      ],
+      "note": "واجهة GET رسمية تعيد أحدث 5 إعلانات منافسات (Total=5، حقول Data[].TitleAr/Date/Slug)؛ القائمة الكاملة 89 إعلانًا عبر TenderAnnouncement/PublicGetAll (POST)."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll",
+      "kind": "api",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Referer: https://www.spga.gov.sa/regulations-and-policies",
+        "Origin: https://www.spga.gov.sa",
+        "Content-Type: application/json",
+        "Accept: application/json, text/plain, */*",
+        "Accept-Language: ar,en;q=0.9",
+        "lang: ar"
+      ],
+      "note": "المصدر الأساسي للوائح والأنظمة (15 مستندًا مع PDF): POST فقط وGET يعيد 405. الحمولة: {\"PageNumber\":1,\"PageSize\":100,\"Filter\":[],\"Order\":{\"FieldName\":\"Id\",\"SortType\":2}}، والنتيجة Data[].{Id,TitleAr,TitleEn,AttachmentArFilePath,AttachmentEnFilePath} مع Total=15."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.spga.gov.sa/ApiGateway/temp/2026/12/b9236c15-4e3c-48f1-af62-b324dece65db.pdf",
+      "https://www.spga.gov.sa/ApiGateway/temp/2025/8/75970f5a-b4c8-4111-bd35-fafbc1cd6e41.pdf",
+      "https://www.spga.gov.sa/ApiGateway/temp/2025/8/15426114-874e-4ca8-8da7-2b5791ca0267.pdf",
+      "https://www.spga.gov.sa/ApiGateway/temp/2022/11/948592cb-e95b-4195-919e-96b08a077ef0.pdf",
+      "https://www.spga.gov.sa/ApiGateway/temp/2022/11/d22f30a1-2d85-4648-825b-1735ae553688.pdf",
+      "https://www.spga.gov.sa/News"
+    ],
+    "feeds": [],
+    "notes": "فحص حي 2026-12-26: robots.txt يعلن sitemap.xml (72 رابطًا ثابتًا) ويسمح بالزحف عدا /error. الموقع SPA (Vue) وحزمته /js/app.7bb17255.js تكشف VUE_APP_APIEndPoint=https://www.spga.gov.sa/ApiGateway/api/ ونحو 70 مسارًا رسميًا. لا توجد خلاصة RSS/Atom (rss.xml/feed/atom.xml تعيد هيكل SPA نفسه 5808 بايت). واجهة POST RegulationsPolicies/PublicGetAll بحمولة {\"PageNumber\":1,\"PageSize\":100,\"Filter\":[],\"Order\":{\"FieldName\":\"Id\",\"SortType\":2}} أعادت HTTP 200 وTotal=15: «لائحة التصرف في عقارات الدولة لعام 1445هـ الإصدار الثالث»، «تنظيم الهيئة العامة لعقارات الدولة»، «قواعد مراقبة عقارات الدولة وإزالة التعديات»، «تعليمات بشأن تطبيق لائحة التصرف في عقارات الدولة»، «ضوابط استئجار الجهات الحكومية للعقارات خارج المملكة»، «قواعد وآلية عمل لجان النظر في طلبات تملك العقارات»، «نظام استئجار الدولة للعقار»، «اللائحة التنفيذية لنظام استئجار الدولة للعقار»، «ضوابط تملك الدولة للعقار»، «ضوابط تخصيص عقارات الدولة لمصلحة القطاع غير الربحي»، «ضوابط تخصيص عقارات الدولة واستردادها»، «الملامح العامة لنظام نزع الملكية ووضع اليد المؤقت على العقارات»، «نظام نزع ملكية العقارات للمصلحة العامة ووضع اليد المؤقت على العقارات»، «قواعد وإجراءات سجل عقارات الدولة»، و«سياسة تعارض المصالح في تطبيق أحكام نظام المنافسات والمشتريات الحكومية ولائحته التنفيذية» (أحدث PDF 2026/12 بحجم 786,887 بايت). News/PublicGetAll أعادت Total=69 بحقول TitleAr/TitleEn/Slug/ShortDescriptionAr/NewsDate/NewsDateFormat ومنها أخبار ذات صلة تنظيمية (اعتماد ضوابط تملك الدولة 2023-02-21، اعتماد ضوابط تخصيص القطاع غير الربحي 2024-08-30، تحديث ضوابط التخصيص والاسترداد 2024-10-07، تحديث 2026-12-22). TenderAnnouncement/PublicGetAll أعادت Total=89 بحقول TitleAr/Date/Slug وروابط صور/ملفات. واجهات GetLatest للأخبار (5) والمنافسات (5) تعمل GET، أما Rules/PublicGetAll فتعيد 404. ملفات PDF تُخدم مباشرة HTTP 200 application/pdf. TLS يتحقق عاديًا (ssl_verify_result=0)، والترويسات المطلوبة فعليًا هي User-Agent متصفح فقط؛ بدونها يرد WAF بـ HTTP 500 صفحة حجب/خطأ، ويُضاف Referer/Origin/lang للاتساق مع المتصفح."
+  },
+  "limits": "لا يوجد على الموقع قسم أو واجهة مخصصة باسم «التعاميم»؛ المحتوى التنظيمي الرسمي المتاح هو 15 مستندًا في RegulationsPolicies/PublicGetAll (أنظمة ولوائح وقواعد وضوابط وتعليمات وسياسات) والأخبار (69) وإعلانات المنافسات (89)، ويلزم تصفية العناوين/المحتوى لتمييز ما يصلح للتعاميم عن الإعلانات والأخبار المؤسسية. واجهة القائمة الكاملة RegulationsPolicies/PublicGetAll (وكذلك News/PublicGetAll وTenderAnnouncement/PublicGetAll) لا تقبل GET (HTTP 405) وتتطلب POST بحمولة JSON، لذا لا يستطيع verify_site_profile (المكتفي بـGET) إثباتها مباشرة ويُثبت الوصول عبر sitemap.xml وNews/GetLatest وTenderAnnouncement/GetLatest؛ يجب على الحاصد المخصص إرسال POST. WAF يحجب curl بدون User-Agent متصفح (HTTP 500 صفحة خطأ/حجب) ويحتاج الهارفيستر إرسال ترويسة User-Agent على الأقل. البيانات التنظيمية لا تتضمن تاريخ نشر في الحقول (فقط Id/TitleAr/TitleEn/AttachmentArFilePath/AttachmentEnFilePath) لذا يلزم استخراج التاريخ من PDF أو مسار temp/YYYY/M إن لزم. لا توجد خلاصة RSS/Atom ولا sitemap للمستندات؛ sitemap.xml يضم 72 مسارًا ثابتًا فقط. TLS سليم (ssl_verify_result=0) فلا حاجة إلى -k؛ ملفات PDF كبيرة (بعضها ~13MB مثل لائحة التصرف) وروابطها على النطاق نفسه www.spga.gov.sa/ApiGateway/temp/."
+}
