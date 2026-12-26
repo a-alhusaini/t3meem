@@ -1,0 +1,361 @@
+{
+  "id": "gosi",
+  "authority": "المؤسسة العامة للتأمينات الاجتماعية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر المؤسسة العامة للتأمينات الاجتماعية (gosi) في _data/fetch_profiles/gosi.json وdocs/fetch/gosi.md ومدخل gosi في _data/authorities.json (_data/feeds.json بلا خلاصة لـ gosi)، مع السكربتات المشتركة common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، إضافةً إلى تغطية bawadir.io للجهة في _data/bawadir_window.json (15 عنصر regulator=gosi). robots.txt على www.gosi.gov.sa يعيد HTTP 200 (79 بايت) بـ User-agent: * وDisallow فارغ (كل المسارات مسموحة) وبلا Crawl-delay، وعلى beta.gosi.gov.sa يعيد 200 بـ Allow: / وبلا Crawl-delay، وrobots على cmsapi.gosi.gov.sa وcmsgosi.gosi.gov.sa يعيد 404 بلا قواعد (وفق RFC 9309 يمكن الزحف إذن)؛ وكل المسارات المستخدمة مسموحة. شروط الاستخدام (اتفاقية الاستخدام) والشروط والأحكام على beta.gosi.gov.sa لا تمنع الحصد الآلي أو الزحف أو الروبوتات صراحةً، لكنها تمنع صريحًا توزيع المواد على الآخرين وأي استخدام آخر إلا بإذن خطي مسبق، وتمنع استخدام أي قسم من الموقع في موقع آخر أو ربط موقع آخر بالموقع دون إذن خطي مسبق، وتشترط عدم التلاعب بالمعرّفات لإخفاء المصدر. السلوك المباشر عبر واجهة CMS الرسمية JSON (cmsapi.gosi.gov.sa/api/SharePoint/*) خفيف ومتسلسل مع كاش، ولا يجلب PDFs آليًا أثناء الفحص، لكنه يستخدم UA متصفح Chrome 122 مزيفًا، ولا يفحص robots/Crawl-delay برمجيًا، وcommon.py يملك سقوط TLS -k صامتًا محتملًا رغم نجاح التحقق حاليًا. الأرشيف الحالي لا يحتوي أي PDF/HTML/لقطة من gosi.gov.sa (العنصر الوحيد gosi-service-improvements مصدره okaz.com.sa)، فلا توجد إعادة استضافة فعلية لمحتوى GOSI. الحكم conditional لأن المخاطر قائمة وقابلة للإدارة، إضافةً إلى خرق GLOBAL/SHARED لشروط bawadir.io بسبب bawadir_probe.py (لا يحدد حكم gosi لوجود مكشطة رسمية مباشرة).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gosi.json + docs/fetch/gosi.md — واجهة CMS الرسمية JSON على cmsapi.gosi.gov.sa",
+      "strategy": "json-api",
+      "urls": [
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetHomeNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetMediaReleasesList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetNewsContent?lang=ar&pageName=0002122026",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=en"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://cmsapi.gosi.gov.sa/robots.txt → HTTP 404 (0 bytes، بلا قواعد robots). وفق RFC 9309 فإن 4xx تعني أن robots.txt غير متاح ويمكن للزاحف الوصول إلى أي مسار، ولا يوجد Crawl-delay. الطلبات الحية: GetAllNewsList?lang=ar HTTP 200 application/json (291,007 بايت مفكوكة؛ ItemsCount=390 و381 عنصرًا)، GetHomeNewsList HTTP 200 (1,408 بايت)، GetMediaReleasesList HTTP 200 (1,303 بايت)، GetNewsContent?pageName=0002122026 HTTP 200 (PageContent HTML)، GetAllNewsList?lang=en HTTP 200 (33,120 بايت منقولة). كلها ssl_verify_result=0 بلا -k، مع cache-control: public, max-age=14400 وcf-cache-status: HIT، ولا ترويسات/مفاتيح خاصة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use",
+        "https://beta.gosi.gov.sa/terms-and-conditions",
+        "https://beta.gosi.gov.sa/en/terms-and-conditions",
+        "https://beta.gosi.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "اتفاقية الاستخدام (https://beta.gosi.gov.sa/terms-of-use و/en/terms-of-use، HTTP 200، آخر تحديث 2026/06/07 وآخر تعديل 21 ديسمبر 2026) لا تذكر الحصد الآلي أو الزحف أو الروبوتات أو data mining أو API إطلاقًا. تنص على أن حقوق الطبع للمؤسسة وأنه «يمكن طباعة أو نسخ أو تحميل أو التخزين مؤقتاً من الموقع أو أي صفحة فرعية لأجل المعلومات الشخصية»، ثم: «ولا يمكن تعديل أو تغيير أي مواد تقوم بطباعتها أو تحميلها من الموقع أو الصفحات الفرعية ... ولا يمكن توزيع هذه المواد على الآخرين، ويمنع أي استخدام آخر لها إلا إذا طلبت إذناً خطياً مسبقاً بذلك وحصلت عليه. لا يجوز لأي شخص استخدام أي قسم من أقسام الموقع في أي موقع آخر أو ربط أي موقع آخر بالموقع أو صفحاته الفرعية دون الحصول على إذن خطي مسبق بذلك أو موافقة المؤسسة العامة للتأمينات الاجتماعية». النسخة الإنجليزية: «This material may not be distributed to others, and any other use of it is prohibited unless you request and obtain prior written permission. No person may use any part of the site on any other site or link any other site to the site or its sub-pages without prior written permission or the approval of the General Organization for Social Insurance.» كما يلتزم المستخدم «عدم التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات يتم نقلها من خلال الإنترنت» (EN: «Not to manipulate identifiers to disguise the origin of any content transmitted over the Internet»)، وتحتفظ المؤسسة بحق إلغاء الدخول إذا تجاوز الاستهلاك «الاستخدام المألوف والمعقول لهذه الخدمة». الشروط والأحكام (/terms-and-conditions) تغطي الموقع والتطبيقات وتذكر في قسم شبكات التواصل أن إعادة نشر مشاركات المؤسسة جائزة «شريطة ألا يتم التعديل عليها أو العبث بها، وأن يذكر اسم حساب مالك تلك المشاركات»، وتمنع نسخ المواد أو استخدامها لأغراض تجارية دون موافقة مسبقة. سياسة الخصوصية (/privacy-policy) تخص البيانات الشخصية ولا تمنع الحصد الآلي. لا يرد في أي من الصفحات منع صريح للزحف/الحصد الآلي، لكن منع التوزيع وإعادة الاستخدام والربط دون إذن خطي مسبق قوي ويجب إدارته قبل أي إعادة نشر.",
+      "issues": [
+        "واجهات /api/SharePoint/* مسمّاة بأسلوب SharePoint لكنها واجهة JSON رسمية غير موثقة بشروط API عامة؛ لا يجوز افتراض ترخيص إعادة استخدام أو توسيع الاستدعاءات خارج الحاجة",
+        "البروفايل يوثّق GetNewsContent لجلب PageContent HTML كاملًا وروابط PDF من GetMediaReleasesList؛ إعادة استضافة النص الكامل أو PDF/لقطات HTML علنًا تخالف منع التوزيع والاستخدام الآخر دون إذن خطي مسبق",
+        "الشروط تمنع استخدام أي قسم من الموقع في موقع آخر أو الربط دون إذن خطي مسبق؛ يجب الحذر قبل نشر روابط gosi.gov.sa في الموقع العام",
+        "لا يوجد فحص برمجي لـ robots.txt/Crawl-delay، والبروفايل لا يضبط UA وصفيًا",
+        "الاستجابة الكاملة تأتي في طلب واحد (~291KB مفكوكة، 381 عنصرًا)؛ الاستخدام الحالي للفحص فقط خفيف لكن يجب عدم استدعاء GetNewsContent لكل العناصر دفعة واحدة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "shared-http",
+      "urls": [
+        "https://www.gosi.gov.sa/",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+        "https://beta.gosi.gov.sa/news/0002122026"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.py لا يقرأ robots.txt إطلاقًا؛ كل المسارات التي يصلها لهذا الموقع مسموحة حاليًا: www.gosi.gov.sa/robots.txt (200، User-agent: * / Disallow: فارغ)، beta.gosi.gov.sa/robots.txt (200، User-agent: * / Allow: /)، وcmsapi/cmsgosi robots 404 بلا قواعد؛ لا Crawl-delay. الطلبات الحية لكل المضيفين نجحت بتحقق TLS عادي ssl_verify_result=0.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use"
+      ],
+      "terms_findings": "common.UA هو «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» وهو متصفح مزيف غير وصفي؛ اتفاقية الاستخدام تمنع «التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات» (Not to manipulate identifiers to disguise the origin of any content) وهو ما يستدعي استبداله بوكيل وصفي. الشروط لا تمنع الحصد الآلي صراحةً لكنها تقيد التوزيع والاستخدام والربط.",
+      "issues": [
+        "User-Agent مزيف ينتحل Chrome 122 ولا يذكر t3meem أو الغرض أو جهة اتصال، مع بند شروط يمنع التلاعب بالمعرّفات لإخفاء المصدر",
+        "لا توجد قراءة/فرض برمجي لـ robots.txt أو Crawl-delay قبل الجلب؛ إن تغير robots مستقبلًا سيستمر الجلب بلا حماية",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة دون تسجيل بارز، رغم أن www.gosi.gov.sa وcmsapi.gosi.gov.sa وbeta.gosi.gov.sa وcmsgosi.gosi.gov.sa تتحقق شهاداتها الآن بلا -k",
+        "الوتيرة مهذبة: كاش 900 ثانية، retries=1، مهلة 20-35 ثانية، ولا ترويسات إضافية؛ لكن TTL=900 أقصر من max-age=14400 لواجهة CMS"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "docs/fetch/gosi.md + inspect_websites.py + monitor.py — الفحص الدوري (www.gosi.gov.sa وcmsapi.gosi.gov.sa)",
+      "strategy": "json-api-monitor",
+      "urls": [
+        "https://www.gosi.gov.sa/",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/024122026",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/24122026",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/002412202600",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/0024122026",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/0002122026",
+        "https://www.gosi.gov.sa/ar/MediaCenter/News",
+        "https://www.gosi.gov.sa/ar/SystemsAndRegulations",
+        "https://www.gosi.gov.sa/assets/sitemap.xml",
+        "https://www.gosi.gov.sa/sitemap.xml",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetHomeNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetMediaReleasesList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetNewsContent?lang=ar&pageName=0002122026"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gosi.gov.sa/robots.txt → HTTP 200 text/plain (79 بايت): «User-agent: *\\nDisallow:\\nSitemap: https://www.gosi.gov.sa/assets/sitemap.xml»؛ قاعدة Disallow فارغة تعني السماح بكل المسارات تحت User-agent: *، ولا Crawl-delay. https://cmsapi.gosi.gov.sa/robots.txt → HTTP 404 (0 بايت) بلا قواعد (RFC 9309 يسمح بالوصول)، وhttps://beta.gosi.gov.sa/robots.txt → HTTP 200: «User-Agent: *\\nAllow: /» بلا Crawl-delay. وفق RFC 9309 longest-match، القائمة www.gosi.gov.sa، مسارات NewsDetails و/ar/MediaCenter/News و/ar/SystemsAndRegulations، وsitemap.xml (200 application/xml، 47 رابطًا)، وكل استدعاءات cmsapi أعلاه مسموحة. الطلبات الحية: www listing HTTP 200 HTML (14,560 بايت قوقعة SPA)، صفحات الأخبار القديمة HTTP 200 قوقعة ~12.8KB، sitemaps 200، وواجهات cmsapi 200 JSON. كل مضيفي الموقع يتحققون TLS بلا -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use",
+        "https://beta.gosi.gov.sa/terms-and-conditions",
+        "https://beta.gosi.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "اتفاقية الاستخدام والشروط والأحكام على beta.gosi.gov.sa (HTTP 200) لا تمنع الحصد/الزحف الآلي صراحةً، لكنها تمنع توزيع مواد الموقع واستخدام أي قسم منه في موقع آخر أو ربطه دون إذن خطي مسبق، وتمنع التلاعب بالمعرّفات لإخفاء المصدر. لا يجلب inspect_websites.py محتوى الأخبار إلى الأرشيف؛ يبني state/تقريرًا ومرشحات فقط، وmonitor.py يستدعي inspect_websites.py (12 خيطًا على مستوى الجهات مع جلب متسلسل لمصادر كل جهة).",
+      "issues": [
+        "inspect_websites.py يجلب كل مصادر البروفايل الأربعة (GetAllNewsList وGetHomeNewsList وGetMediaReleasesList وGetNewsContent) في كل دورة فحص عبر common دون فحص robots، لكنها 4 طلبات متسلسلة فقط للجهة وضمن حدود مهذبة",
+        "last inspection_state.json (2026-12-22) يسجل www.gosi.gov.sa كصفحة listing واحدة 14,560 بايت capability=page-no-circ قبل/دون مصادر API؛ monitor.py الآن سيستخدم البروفايل ويجلب واجهة cmsapi",
+        "EXCLUDE_EXT في inspect_websites.py يستبعد .pdf فلا تُنزّل ملفات PDF تلقائيًا من روابط GetMediaReleasesList، وهذا جيد",
+        "لا صفحات RSS/Atom فعلية: /rss و/ar/rss يعيدان HTTP 200 قوقعة SPA HTML (~4.3KB) لا خلاصة؛ _data/feeds.json لا يضم gosi، والـ sitemaps لا تتضمن الأخبار/التعاميم",
+        "صفحات www القديمة (/ar/MediaCenter/News و/ar/SystemsAndRegulations وصفحات NewsDetails وTermsAndConditions/TermsOfUse) ترجع قوقعة SPA فارغة ولا تحوي نصًا قانونيًا قابلًا للقراءة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "docs/fetch/gosi.md — النسخة الرسمية الجديدة beta.gosi.gov.sa (روابط SSR للأخبار) وصفحات الشروط",
+      "strategy": "html-detail",
+      "urls": [
+        "https://beta.gosi.gov.sa/",
+        "https://beta.gosi.gov.sa/news/0002122026",
+        "https://beta.gosi.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://beta.gosi.gov.sa/robots.txt → HTTP 200 text/plain (24 بايت): «User-Agent: *\\nAllow: /» بلا Crawl-delay، لذا كل مسارات beta.gosi.gov.sa مسموحة. الطلبات الحية: /news/0002122026 HTTP 200 text/html (SSR كامل)، /sitemap.xml HTTP 200 application/xml (182 رابطًا ثابتًا لا يتضمن الأخبار)، / Terms_of_use وغيرها 200. TLS ssl_verify_result=0 بلا -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use",
+        "https://beta.gosi.gov.sa/terms-and-conditions",
+        "https://beta.gosi.gov.sa/en/terms-and-conditions",
+        "https://beta.gosi.gov.sa/privacy-policy",
+        "https://beta.gosi.gov.sa/taqdeer-terms",
+        "https://beta.gosi.gov.sa/platform-security-policy"
+      ],
+      "terms_findings": "صفحات beta.gosi.gov.sa هي المصدر الحي لصفحات الشروط (الفوتر يعرض اتفاقية الاستخدام والخصوصية والشروط والأحكام وغيرها، وكلها HTTP 200): اتفاقية الاستخدام تحكم «استخدام موقع المؤسسة العامة للتأمينات الاجتماعية على شبكة الإنترنت» وتعرف الموقع بـ www.gosi.gov.sa، وتنص على منع التوزيع والاستخدام الآخر والربط دون إذن خطي مسبق. لا يوجد منع صريح للحصد الآلي؛ وbrowser-rendered SSR للخبر يجعل نص الخبر متاحًا HTML كاملًا، فأي حفظ كامل له في الأرشيف يحتاج حذرًا/إذنًا.",
+      "issues": [
+        "البروفايل يذكر beta.gosi.gov.sa/news/<PageName> كبديل SSR للنص الكامل؛ ليست ضمن fetch_urls ولا يجلبها inspect_websites.py تلقائيًا (لأن مصدره الرئيسي JSON API على مضيف cmsapi)",
+        "أي أرشفة لنسخة الخبر SSR كاملة أو إعادة نشرها علنًا تلامس منع التوزيع/استخدام الموقع في موقع آخر دون إذن خطي مسبق",
+        "صفحات /terms و/terms-conditions و/terms-of-use و/terms-and-conditions تعيد 200؛ /terms تعرض «المصطلحات» و/terms-conditions تعرض الشروط والأحكام، فلا يُخلط بينها"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "docs/fetch/gosi.md + GetMediaReleasesList — روابط PDF على cmsgosi.gosi.gov.sa",
+      "strategy": "pdf-links",
+      "urls": [
+        "https://cmsgosi.gosi.gov.sa/MediaCenter/MediaReleases/Documents/OccupationalSafetyandHealthv3.pdf",
+        "https://cmsgosi.gosi.gov.sa/MediaCenter/MediaReleases/Documents/SANED.pdf",
+        "https://cmsgosi.gosi.gov.sa/MediaCenter/MediaReleases/Documents/Taqdeer.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://cmsgosi.gosi.gov.sa/robots.txt → HTTP 404 text/html (1,620 بايت صفحة SharePoint «PageNotFoundError» بها meta Robots NOINDEX) بلا قواعد robots؛ وفق RFC 9309 فإن 4xx تعني robots غير متاح ويمكن للزاحف الوصول لأي مسار ولا يوجد Crawl-delay. الطلبات الحية: عناوين PDF مستخرجة من GetMediaReleasesList؛ HEAD للملف الأول HTTP 200 application/pdf وطلب Range أعاد HTTP 206 application/pdf يبدأ بـ %PDF-1.6، مع ssl_verify_result=0 بلا -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use"
+      ],
+      "terms_findings": "ملفات PDF منشورة على cmsgosi.gosi.gov.sa المرتبط رسميًا بالمؤسسة؛ اتفاقية الاستخدام تمنع «توزيع هذه المواد على الآخرين، ويمنع أي استخدام آخر لها إلا إذا طلبت إذناً خطياً مسبقاً بذلك وحصلت عليه» وتمنع استخدام أي قسم من الموقع في موقع آخر أو الربط دون إذن خطي مسبق. لا ترخيص مفتوح أو API terms للـ PDFs.",
+      "issues": [
+        "الحفاظ على PDF كامل/إعادة استضافته في assets/pdf علنًا يتطلب إذنًا خطيًا مسبقًا أو الاكتفاء برابط رسمي ومقتطف قصير",
+        "السكربتات لا تنزّل PDFs في الفحص (EXCLUDE_EXT .pdf) لكن البروفايل/الدليل يورد روابط PDF كاملة؛ يجب منع أي auto_ingest مستقبلي لـ gosi يحفظ الملف الأصلي دون إذن"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py — فحص قائمة الجهة www.gosi.gov.sa",
+      "strategy": "authority-probe",
+      "urls": [
+        "https://www.gosi.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gosi.gov.sa/robots.txt → HTTP 200: «User-agent: *\\nDisallow:\\nSitemap: https://www.gosi.gov.sa/assets/sitemap.xml»؛ مسار / مسموح ضمن User-agent: * ولا Crawl-delay. الجلب الحي لـ https://www.gosi.gov.sa/ أعاد HTTP 200 HTML (14,560 بايت) بلا حجب WAF وtls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/terms-and-conditions"
+      ],
+      "terms_findings": "يجلب الصفحة العامة الرئيسية فقط لفحص القدرة؛ الشروط لا تمنع قراءة الصفحة العامة، لكنها تقيد إعادة استخدام/توزيع مواد الموقع والربط دون إذن خطي مسبق، وتستدعي UA وصفيًا وعدم إخفاء المصدر.",
+      "issues": [
+        "يرث عن common.py: UA مزيف وعدم فحص robots/Crawl-delay وسقوط TLS -k المحتمل",
+        "_data/authority_probe.json يسجل gosi capability=page-no-circ وkw_hits=0 لأن HTML قوقعة Angular فارغة؛ لا يعكس واجهة cmsapi"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "profile-proof",
+      "urls": [
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetHomeNewsList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetMediaReleasesList?lang=ar",
+        "https://cmsapi.gosi.gov.sa/api/SharePoint/GetNewsContent?lang=ar&pageName=0002122026"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "يستدعي sources[:6] من البروفايل (4 استدعاءات cmsapi) عبر common.fetch_page؛ cmsapi.gosi.gov.sa/robots.txt HTTP 404 بلا قواعد (RFC 9309 يسمح بالوصول) وبلا Crawl-delay. الإثبات الحي بتاريخ 2026-12-26 أعاد: «[OK ] gosi (المؤسسة العامة للتأمينات الاجتماعية) | http=200 bytes=291007 candidates=0 kw=8» و«PROFILES: total=1 passed=1 failed=0 live=True» وEXIT=0، بلا TLS -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://beta.gosi.gov.sa/terms-of-use",
+        "https://beta.gosi.gov.sa/en/terms-of-use"
+      ],
+      "terms_findings": "الإثبات يجلب واجهات JSON العامة فقط في كاش مؤقت ويحذفه؛ لا يعيد نشر محتوى. يرث قيود الشروط العامة (منع التوزيع/الربط دون إذن) ومخاطر UA/robots/TLS من common.py.",
+      "issues": [
+        "يرث عن common.py: UA مزيف، عدم فحص robots/Crawl-delay، واحتمال سقوط TLS -k صامت",
+        "يخزن مؤقتًا استجابات API في مجلد temp ثم ينظفها، فليس إعادة استضافة لكن يجب عدم تحويل مخرجاته إلى نشر تلقائي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py — سجل التغطية (بدون جلب مباشر لـ gosi)",
+      "strategy": "ledger",
+      "urls": [
+        "https://www.gosi.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجلب www.gosi.gov.sa ولا cmsapi.gosi.gov.sa مباشرة؛ يقرأ _data/inspection_state.json و_data/bawadir_window.json و_data/sweep_log.json و_data/circulars.json فقط، لذا لا يوجد طلب HTTP على الموقع لينطبق عليه robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [],
+      "terms_findings": "لا يتصل بموقع gosi؛ لا ينطبق فحص الشروط على جلب مباشر. يعرض حالة الفحص اليدوي auth:gosi (عنصر gosi-service-improvements مؤرشف) ومقارنة عناصر regulator=gosi الموجودة في لقطة bawadir.",
+      "issues": [
+        "لا يضيف أي طلبات HTTP جديدة إلى gosi.gov.sa أو مضيفاته"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json على bawadir.io (regulator gosi)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gosi",
+        "https://bawadir.io/en/regulators/gosi?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/gosi-240a29a7acf2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt → HTTP 200 text/plain; charset=utf-8 (4,099 بايت): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (ونفس القواعد لعدد من وكلاء AI). مسارات /en/regulators و/en/regulators/gosi?from=...&to=...&sort=newest و/en/instruments/... لا تطابق أي Disallow فهي مسموحة وبلا Crawl-delay. الصفحة الحية /en/regulators/gosi?from=2026-09-21&to=2026-12-22&sort=newest أعادت HTTP 200 HTML و15 مقالة (data-pages=1).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (https://bawadir.io/en/terms، HTTP 200 HTML 23,919 بايت) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.»",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لـ 78 جهة منها gosi؛ _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22) يضم 15 عنصر regulator=gosi (14 GOSI · Press Release و1 GOSI · Unclassified)، والصفحة الحية 200 HTML 15 مقالة؛ البند 8(b) يمنع scrape/crawl/automated means والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي",
+        "لا يُستخدم هذا الخرق وحده لتحديد حكم gosi لأن للموقع مكشطة رسمية مباشرة (الاستثناء في قواعد التدقيق لا ينطبق)",
+        "العناصر الخمسة عشر في اللقطة تحمل روابط مصدر وصفية إلى www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/... لكن bawadir_probe.py لا يجلب موقع gosi ولا يعيد نشر النص الكامل؛ _data/coverage.json يدرج أحد عناصر bawadir (gosi-240a29a7acf2) كمستبعد"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "Robots مسموح بالكامل للموقع الرسمي: www.gosi.gov.sa/robots.txt يعيد HTTP 200 (79 بايت) بـ User-agent: * وDisallow فارغ وبلا Crawl-delay؛ beta.gosi.gov.sa/robots.txt يعيد 200 بـ Allow: / وبلا Crawl-delay؛ cmsapi.gosi.gov.sa/cmsgosi.gosi.gov.sa robots يعيدان 404 بلا قواعد (RFC 9309 4xx = غير متاح ويمكن الوصول). لا يوجد أي مسار مستخدم محظور وفق RFC 9309، وcrawl_delay_seconds=null.",
+    "الشروط (اتفاقية الاستخدام والشروط والأحكام) لا تمنع الحصد الآلي/الزحف/الروبوتات/Data Mining/API صراحةً، لكنها تمنع صريحًا توزيع مواد الموقع على الآخرين وأي استخدام آخر إلا بإذن خطي مسبق، وتمنع «استخدام أي قسم من أقسام الموقع في أي موقع آخر أو ربط أي موقع آخر بالموقع أو صفحاته الفرعية دون الحصول على إذن خطي مسبق»؛ النسخة الإنجليزية تؤكد ذلك.",
+    "الشروط تلتزم «عدم التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات يتم نقلها من خلال الإنترنت»؛ واستخدام common.UA (Chrome 122 مزيف) يخفي هوية t3meem ويلمس هذا البند، ويخالف مبدأ UA الوصفي.",
+    "الشروط في قسم شبكات التواصل تسمح بإعادة نشر مشاركات المؤسسة «شريطة ألا يتم التعديل عليها أو العبث بها، وأن يذكر اسم حساب مالك تلك المشاركات»، وتمنع نسخ المواد أو استخدامها لأغراض تجارية دون موافقة مسبقة؛ الشروط والأحكام تغطي الموقع والتطبيقات.",
+    "السلوك الفعلي: البروفايل والسكربتات تستخدم واجهة JSON الرسمية cmsapi.gosi.gov.sa/api/SharePoint/* (GetAllNewsList، GetHomeNewsList، GetMediaReleasesList، GetNewsContent) وصفحات www/beta العامة. لا WAF/CAPTCHA/login/paywall bypass، لا ترويسات خاصة أو مفاتيح، لا TLS -k مستخدم فعليًا (ssl_verify_result=0 لكل المضيفين)، لكن common.py يحوي insecure_fallback=True الذي قد يسقط إلى curl -k صامتًا عند خطأ شهادة مستقبلًا.",
+    "لا فحص برمجي لـ robots.txt أو Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/probe_authorities.py/monitor.py؛ grep لا يجد أي قراءة لـ robots.txt في كود الحصد. السماح الحالي متحقق لأن robots يسمح بكل المسارات أو يعيد 404 وبلا Crawl-delay.",
+    "الوتيرة مهذبة: inspect_websites.py يجلب مصادر البروفايل الأربعة متسلسلة للجهة (4 طلبات API) ضمن 12 خيطًا على مستوى جميع الجهات، كاش 900 ثانية، retries=1، timeout 20-30 ثانية؛ verify_site_profile.py يثبت حيًا 4 طلبات في كاش مؤقت ثم ينظفه؛ API يعيد cache-control: public, max-age=14400 مع cf-cache-status: HIT.",
+    "واجهات /api/SharePoint/* غير موثقة بشروط API عامة (تسمية SharePoint لكنها JSON مخصص يعيد PageContent HTML وروابط PDF)؛ استخدامها للفحص خفيف ومقبول مبدئيًا، لكن لا يوجد ترخيص صريح لإعادة الاستخدام أو للتوسع إلى زحف تفصيلي شامل.",
+    "الأرشيف الحالي لا يعيد نشر أي محتوى من gosi.gov.sa: العنصر الوحيد gosi-service-improvements مصدره https://www.okaz.com.sa/economy/na/2275795 ولقطته HTML من عكاظ (assets/html/gosi-service-improvements.html) وليس من GOSI؛ لا توجد ملفات PDF/HTML/لقطات من gosi.gov.sa في circulars.json أو manual_items.json ولا عناصر gosi في arbiter_items.json.",
+    "خطر مستقبلي: البروفايل يوثّق GetNewsContent (PageContent HTML كامل) وPDFs من cmsgosi.gosi.gov.sa؛ أي إعادة استضافة علنية مستقبلية لهذه المواد أو لنص الخبر SSR من beta ستصطدم بمنع التوزيع/الاستخدام/الربط دون إذن خطي مسبق، فيجب الاكتفاء بالرابط الرسمي والإسناد أو طلب إذن كتابي.",
+    "لا خلاصة RSS/Atom ولا تغطية arbiter/rufof لـ gosi: /rss و/ar/rss يعيدان قوقعة SPA HTML لا XML؛ sitemap القديم (47 رابطًا) والجديد (182 رابطًا) لا يتضمنان الأخبار/التعاميم؛ _data/feeds.json و_data/arbiter_items.json و_data/watch_state.json بلا gosi؛ watch_indexes.py لا يشمل gosi.",
+    "صفحات www القديمة (الرئيسية و/ar/MediaCenter/News و/ar/SystemsAndRegulations وNewsDetails و/en/Pages/TermsofUse وTermsAndConditions وOpenedData/policy) تعيد HTTP 200 بقوقعة Angular ~12.8KB (14,560 بايت للرئيسية) بلا محتوى؛ الشروط الحية على beta.gosi.gov.sa. صفحة open.data.gov.sa/ar/terms تعيد 200 text/html 247 بايت «Request Rejected» (WAF) ولا يستخدمها السكربت.",
+    "GLOBAL/SHARED — bawadir.io: bawadir_probe.py يسحب bawadir.io آليًا (robots يسمح بالمسار وبلا Crawl-delay) لكن شروط bawadir.io البند 8(b) تمنع scrape/crawl/automated means والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي؛ _data/bawadir_window.json يضم 15 عنصر regulator=gosi. تُسجَّل كمخالفة مشتركة في تدقيق المجمّع ولا تحدد حكم gosi لوجود مكشطة رسمية مباشرة.",
+    "coverage_audit.py لا يجلب أي مضيف من مضيفي gosi؛ يقرأ الحالة واللقطات المحفوظة فقط، لذا لا يضيف طلبات HTTP على الموقع."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "استبدال common.UA (Chrome/122 المزيف) بوكيل وصفي مثل t3meem-archive/1.0 (+contact) وعدم انتحال متصفح؛ الشروط تمنع التلاعب بالمعرّفات لإخفاء المصدر والواجهة تعمل بلا ترويسات خاصة.",
+    "إضافة فحص برمجي لـ robots.txt في common.fetch_page يطبق RFC 9309 longest-match وCrawl-delay لكل مضيف قبل الجلب، مع التعامل مع 404 كـ«غير متاح/مسموح» وتسجيل نتائج www/beta/cmsapi/cmsgosi ومراقبة تغيّرها دوريًا (حاليًا كل المسارات مسموحة وبلا Crawl-delay).",
+    "تقييد insecure_fallback في common.py وتسجيل سبب أي استخدام لـ curl -k لكل مضيف بدل السقوط الصامت؛ والإبقاء على تحقق TLS مفعّلًا للمضيفات الأربعة (ناجح حاليًا ssl_verify_result=0 بلا -k).",
+    "الإبقاء على استخدام GET البسيط بلا ترويسات/مفاتيح لواجهة cmsapi الرسمية وعدم توسيع الاستدعاءات إلى واجهات غير موثقة أو تجاوز WAF/CAPTCHA/login؛ ومراعاة cache-control max-age=14400 وعدم استدعاء GetNewsContent لكل PageName دفعة واحدة.",
+    "عدم إعادة استضافة أي PDF من cmsgosi.gosi.gov.sa أو PageContent HTML كامل أو لقطة SSR من beta.gosi.gov.sa علنًا دون إذن خطي مسبق؛ الاكتفاء برابط المصدر الرسمي وإسناد «المؤسسة العامة للتأمينات الاجتماعية» ومقتطف قصير، أو طلب موافقة كتابية قبل أي أرشفة كاملة.",
+    "مراجعة شرط الروابط في اتفاقية الاستخدام (منع استخدام أي قسم من الموقع في موقع آخر أو ربط أي موقع آخر بالموقع دون إذن خطي مسبق) قبل نشر روابط gosi.gov.sa في مواد t3meem العامة؛ الأفضل طلب إذن كتابي أو الاكتفاء بالمرجع النصي/التحقق اليدوي.",
+    "عند إضافة أي سند GOSI مستقبلًا من مصدر رسمي: حفظ source الرسمي ورابط الصفحة/الملف وإسناد الجهة وعدم الإيحاء بالصفة الرسمية، ومراعاة منع التعديل/العبث ومنع الاستخدام التجاري وشرط الإسناد في قسم شبكات التواصل إن استُخدمت مشاركات اجتماعية.",
+    "الإبقاء على الوتيرة المنخفضة: جلب مصادر البروفايل الأربعة متسلسلًا للجهة، كاش 900 ثانية (أو احترام 14400 للـ API)، retries=1، وعدم تنزيل PDFs آليًا (EXCLUDE_EXT .pdf قائم) وعدم إضافة auto_ingest لـ gosi.",
+    "عدم إضافة RSS/Atom مزعوم من /rss أو /ar/rss (قوقعة SPA HTML) وعدم توسيع الفهرسة إلى الـ sitemaps الثابتة التي لا تحوي أخبارًا؛ وعدم محاولة تجاوز WAF على open.data.gov.sa/ar/terms.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي التزامًا بالبند 8(a)-(c) من شروطه، ومعالجة ذلك في تدقيق المجمّعات المستقل دون تعليق حكم gosi عليه."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gosi.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow:\nSitemap: https://www.gosi.gov.sa/assets/sitemap.xml",
+      "note": "HTTP 200 text/plain (79 بايت). Disallow فارغ = السماح بكل المسارات ضمن User-agent: *؛ لا Crawl-delay؛ https://www.gosi.gov.sa/sitemap.xml يعيد نفس الملف."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nAllow: /",
+      "note": "HTTP 200 text/plain (24 بايت)؛ السماح بكل مسارات beta.gosi.gov.sa وبلا Crawl-delay."
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/robots.txt",
+      "note": "HTTP 404 (0 bytes) بلا أي قواعد robots؛ وفق RFC 9309 فإن 4xx تعني robots غير متاح ويمكن للزاحف الوصول لأي مسار؛ لا Crawl-delay."
+    },
+    {
+      "url": "https://cmsgosi.gosi.gov.sa/robots.txt",
+      "note": "HTTP 404 text/html (1,620 بايت) صفحة SharePoint PageNotFoundError بها meta Robots NOINDEX؛ بلا قواعد robots (RFC 9309 4xx/غير متاح) وبلا Crawl-delay."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/terms-of-use",
+      "quote": "ولا يمكن تعديل أو تغيير أي مواد تقوم بطباعتها أو تحميلها من الموقع أو الصفحات الفرعية، بما فيها وليس حصراً، استبعاد أي علامات تعريفية أو عناوين تتعلق بهذه المواد. ولا يمكن توزيع هذه المواد على الآخرين، ويمنع أي استخدام آخر لها إلا إذا طلبت إذناً خطياً مسبقاً بذلك وحصلت عليه. لا يجوز لأي شخص استخدام أي قسم من أقسام الموقع في أي موقع آخر أو ربط أي موقع آخر بالموقع أو صفحاته الفرعية دون الحصول على إذن خطي مسبق بذلك أو موافقة المؤسسة العامة للتأمينات الاجتماعية.",
+      "note": "HTTP 200 (اتفاقية الاستخدام؛ آخر تحديث 2026/06/07 وآخر تعديل 21 ديسمبر 2026). لا تذكر الحصد/الزحف الآلي صراحةً لكنها تمنع التوزيع والاستخدام الآخر والربط دون إذن خطي مسبق."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/terms-of-use",
+      "quote": "عدم التلاعب بالمعرّفات بهدف إخفاء مصدر أي محتويات يتم نقلها من خلال الإنترنت. عدم التدخل أو تعطيل الخدمة أو الخادم أو الشبكات المرتبطة مع الخدمة أو عدم الامتثال لأي متطلبات أو إجراءات أو سياسات أو لوائح الشبكات التي ترتبط مع الخدمة.",
+      "note": "بند تجنب سوء الاستخدام؛ يستدعي UA وصفيًا وعدم إخفاء مصدر الطلبات. وبند آخر: تحتفظ المؤسسة بحق إلغاء الدخول إذا تجاوز الاستهلاك «الاستخدام المألوف والمعقول لهذه الخدمة»."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/en/terms-of-use",
+      "quote": "This material may not be distributed to others, and any other use of it is prohibited unless you request and obtain prior written permission. No person may use any part of the site on any other site or link any other site to the site or its sub-pages without prior written permission or the approval of the General Organization for Social Insurance.",
+      "note": "HTTP 200 English Terms of Use؛ يؤكد منع التوزيع والاستخدام الآخر والربط دون إذن كتابي مسبق. ويؤكد أيضًا: «Not to manipulate identifiers to disguise the origin of any content transmitted over the Internet.»"
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/terms-and-conditions",
+      "quote": "يجوز إعادة نشر مشاركات المؤسسة عبر صفحاتها في شبكات التواصل الاجتماعي وإبداء الرأي حيالها شريطة ألا يتم التعديل عليها أو العبث بها، وأن يذكر اسم حساب مالك تلك المشاركات. إن جميع العلامات التجارية والشعارات والصور المستخدمة في حساباتنا على مواقع التواصل الاجتماعي وحقوق النشر في المحتوى الذي ننشره عبر حساباتنا هي ملكية فكرية للمؤسسة العامة للتأمينات الاجتماعية، ولا يجوز نسخ هذه المواد أو إساءة استخدامها بأي طريقة كانت، أو حتى استخدامها لأغراض تجارية دون الحصول على موافقة مسبقة من المؤسسة، ما لم يُنَصّ على خلاف ذلك.",
+      "note": "HTTP 200؛ يغطي شبكات التواصل والموقع والتطبيقات، ويشترط عدم التعديل والإسناد عند إعادة نشر المشاركات ويمنع الاستخدام التجاري دون موافقة مسبقة."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/privacy-policy",
+      "quote": "تعتبر بياناتك الشخصية من أهم حقوقك في المؤسسة، وقد أولينا سرية البيانات اهتماماً بالغاً من خلال وسائل الحفاظ على الخصوصية",
+      "note": "HTTP 200؛ سياسة الخصوصية تخص البيانات الشخصية وفق نظام حماية البيانات ولا تمنع قراءة الصفحات العامة أو الحصد الآلي."
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+      "note": "HTTP 200 application/json; charset=utf-8؛ 291,007 بايت مفكوكة، ItemsCount=390 وNewsList يحوي 381 عنصرًا بحقول ID وTitle وArticleAbstract وArticleDate وPageName وArticleUrlImage؛ cache-control: public, max-age=14400 مع cf-cache-status: HIT؛ ssl_verify_result=0. نسخة lang=en أعادت HTTP 200 (33,120 بايت منقولة)."
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetNewsContent?lang=ar&pageName=0002122026",
+      "note": "HTTP 200 application/json (1,587 بايت منقولة) يعيد PageContent HTML لنص الخبر الكامل؛ وGetHomeNewsList أعاد 200 (1,408 بايت) وGetMediaReleasesList أعاد 200 (1,303 بايت) بثلاث نشرات وروابط PDF على cmsgosi.gosi.gov.sa."
+    },
+    {
+      "url": "https://cmsgosi.gosi.gov.sa/MediaCenter/MediaReleases/Documents/OccupationalSafetyandHealthv3.pdf",
+      "note": "HEAD HTTP 200 application/pdf (ssl_verify_result=0) وطلب Range أعاد HTTP 206 application/pdf يبدأ بـ %PDF-1.6؛ روابط PDF مستخرجة من GetMediaReleasesList (OccupationalSafetyandHealthv3.pdf وSANED.pdf وTaqdeer.pdf)."
+    },
+    {
+      "url": "https://www.gosi.gov.sa/",
+      "quote": "المؤسسة العامة للتأمينات الاجتماعية",
+      "note": "HTTP 200 text/html (14,560 بايت قوقعة Angular SPA)؛ authority_probe.json يسجل capability=page-no-circ وkw_hits=0؛ صفحات /ar/MediaCenter/News و/ar/SystemsAndRegulations وNewsDetails و/en/Pages/TermsofUse وTermsAndConditions وOpenedData/policy كلها 200 بقوقعة ~12.8KB بلا محتوى."
+    },
+    {
+      "url": "https://www.gosi.gov.sa/assets/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+      "note": "HTTP 200 application/xml (6,441 بايت) بـ47 رابطًا ثابتًا لا يتضمن الأخبار/التعاميم؛ https://beta.gosi.gov.sa/sitemap.xml أعاد HTTP 200 (83,823 بايت مفكوكة) بـ182 رابطًا ثابتًا لا يتضمن الأخبار. /rss و/ar/rss يعيدان 200 text/html قوقعة SPA لا XML."
+    },
+    {
+      "url": "https://beta.gosi.gov.sa/news/0002122026",
+      "note": "HTTP 200 text/html; charset=utf-8 (224,234 بايت منقولة، SSR كامل للنص)؛ البروفايل يذكر /news/<PageName> كبديل قراءة بشرية للنص الكامل. beta.gosi.gov.sa/terms و/terms-conditions و/terms-of-use و/terms-and-conditions و/terms-conditions كلها 200."
+    },
+    {
+      "url": "https://open.data.gov.sa/ar/terms",
+      "quote": "Request Rejected",
+      "note": "HTTP 200 text/html (247 بايت) صفحة WAF «The requested URL was rejected»؛ لا يستخدمها السكربت. رابط policy البيانات المفتوحة على www.gosi.gov.sa يعيد قوقعة SPA فارغة (4,327 بايت منقولة)."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\n...\nSitemap: https://bawadir.io/sitemap.xml",
+      "note": "HTTP 200 text/plain; charset=utf-8 (4,099 بايت)؛ مسارات /en/regulators و/en/regulators/gosi?from=...&to=...&sort=newest و/en/instruments/... مسموحة وبلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML (23,919 بايت)؛ شروط bawadir.io تمنع الحصد الآلي والنسخ/إعادة التوزيع خارج الاستخدام الداخلي."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gosi?from=2026-09-21&to=2026-12-22&sort=newest",
+      "note": "HTTP 200 text/html; charset=UTF-8 (HTML ~42.4KB) و15 مقالة (data-pages=1)؛ _data/bawadir_window.json يضم 15 عنصر regulator=gosi (14 Press Release و1 Unclassified) مع روابط مصدر وصفية إلى www.gosi.gov.sa؛ _data/coverage.json يدرج gosi-240a29a7acf2 كمستبعد."
+    },
+    {
+      "url": "https://www.okaz.com.sa/economy/na/2275795",
+      "note": "مصدر العنصر الوحيد المرتبط بـ gosi في _data/circulars.json (gosi-service-improvements) هو okaz.com.sa ولقطته HTML من عكاظ (assets/html/gosi-service-improvements.html)؛ لا يوجد أي عنصر مصدره gosi.gov.sa أو cmsgosi.gosi.gov.sa في الأرشيف الحالي."
+    },
+    {
+      "url": "https://www.gosi.gov.sa/robots.txt",
+      "quote": "Disallow:",
+      "note": "دليل إضافي على عدم وجود قواعد حظر؛ أداة التحقق الحية verify_site_profile.py --live أعادت: [OK ] gosi (المؤسسة العامة للتأمينات الاجتماعية) | http=200 bytes=291007 candidates=0 kw=8 | PROFILES: total=1 passed=1 failed=0 live=True | EXIT=0."
+    }
+  ]
+}
