@@ -1,0 +1,302 @@
+{
+  "id": "gdcd",
+  "authority": "المديرية العامة للدفاع المدني (GDCD)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي للمديرية العامة للدفاع المدني (998.gov.sa) عبر البروفايل _data/fetch_profiles/gdcd.json (3 أقسام HTML + sitemap + روابط مكتشفة)، ومدخل gdcd في _data/authorities.json، و_data/feeds.json (لا خلاصة gdcd)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt يعيد HTTP 200 (259 بايت) بقاعدة User-agent: * وAllow للملفات الثابتة وDisallow فقط لـ /HajReadiness/، بلا Crawl-delay؛ جميع المسارات المستخدمة (الأقسام الثلاثة، sitemap.xml، صفحات الأخبار، وروابط PDF المعلنة/المكتشفة) مسموحة وفق RFC 9309 ولا يستخدم السكربت /HajReadiness/. شروط الاستخدام الفعلية في /ar/SitePages/Policy/ (HTTP 200) لا تمنع الحصد/الزحف/الروبوتات صراحةً ولا توجد شروط API أو بيانات مفتوحة، لكنها تقصر الموقع على «استخدامك الشخصي» وتمنع اعتراض التشغيل أو فرض حمل غير معقول أو كبير، وتمنع في المادة 8 صراحةً البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/إنشاء أعمال مشتقة للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة. الأرشيف الحالي لا يحوي أي عنصر أو ملف gdcd (0 في circulars.json وmanual_items.json وarbiter_items.json ولا مجلد assets) فلا توجد إعادة استضافة علنية قائمة. الحكم conditional بسبب مخاطر مدارة: UA متصفح مزيف (Chrome/120 في البروفايل وChrome/122 في common.UA)، غياب فحص robots/Crawl-delay برمجيًا، سقوط TLS الصامت العام إلى curl -k (لم يُستخدم هنا؛ TLS متحقق tls_insecure=false)، وحذر حقوق النشر/الاستخدام الشخصي لأي أرشفة مستقبلية كاملة. كما يُسجّل خرق GLOBAL/SHARED لشروط bawadir.io (البند 8(a)-(b)) في bawadir_probe.py ولقطة _data/bawadir_window.json التي تضم 31 عنصرًا regulator=gdcd، دون استخدامه لتحديد حكم gdcd لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gdcd.json — بروفايل الجلب الرسمي (3 أقسام HTML + sitemap + الروابط المكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+        "https://998.gov.sa/ar/Page/News/",
+        "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+        "https://998.gov.sa/sitemap.xml",
+        "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/1.pdf",
+        "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%B1%20%D9%81%D9%8A%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%20%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A.pdf",
+        "https://998.gov.sa/Ar/Documents/%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%D8%A9.pdf",
+        "https://998.gov.sa/ar/Page/News/2763/",
+        "https://998.gov.sa/ar/Page/News/2755/",
+        "https://998.gov.sa/ar/Page/News/2807/",
+        "https://998.gov.sa/en/Page/News/",
+        "https://998.gov.sa/en/page/civil_defense_lists_data/web/civildefenselists/",
+        "https://www.998.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://998.gov.sa/robots.txt أعاد HTTP 200 text/plain 259 بايت (وhttps://www.998.gov.sa/robots.txt أعاد HTTP 200 final=https://998.gov.sa/robots.txt بنفس المحتوى). المحتوى: User-agent: * مع Allow لـ /js/*.js و/css/*.css و/lib/* و/themes/* و/images/*.png|jpg|svg|webp، وSitemap: https://998.gov.sa/sitemap.xml، وDisallow: /HajReadiness/ فقط، بلا Crawl-delay. وفق RFC 9309 longest-match: لا تنطبق أي Allow على مسارات الأقسام/الأخبار/sitemap/الصفحات/PDF، ولا ينطبق أي Disallow عليها (Disallow الوحيد /HajReadiness/ غير مستخدم)، والافتراضي هو السماح؛ لذلك كل مسارات البروفايل والروابط المكتشفة مسموحة. تم التحقق بنفس الطلبات مع UA البروفايل (Chrome/120) وUA common.UA (Chrome/122) وكلاهما أعاد 200. الروابط تحت www.998.gov.sa في الصفحات (مثل _files/*.pdf) ليست في fetch_urls ولا يجلبها السكربت (EXCLUDE_EXT يستبعد .pdf)، وwww.998.gov.sa/robots.txt يحوّل إلى نفس robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://998.gov.sa/ar/SitePages/Policy/",
+        "https://998.gov.sa/ar/SitePages/Terms/",
+        "https://998.gov.sa/ar/SitePages/SLA/",
+        "https://998.gov.sa/Ar/Page/Electronic-Participation-Policy",
+        "https://998.gov.sa/Ar/Page/Accessibility-Policy"
+      ],
+      "terms_findings": "شروط الاستخدام الفعلية في https://998.gov.sa/ar/SitePages/Policy/ (HTTP 200، نص 65,053 بايت مفكوك، آخر تحديث 2025-04-07 07:17؛ رابط التذييل «شروط الاستخدام»): المادة 1 تقول «هذا الموقع الإلكتروني ... متاح لاستخدامك الشخصي ويخضع دخولك واستخدامك لهذا الموقع لبنود وشروط الاستخدام هذه»؛ المادة 2 تمنع «استخدام أي وسيلة أو برنامج لاعتراض أو محاولة اعتراض التشغيل الصحيح للموقع» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للموقع»؛ المادة 8 «حقوق الملكية» تمنع البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/إنشاء أعمال مشتقة من أي مواد أو محتويات «للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من المديرية العامة للدفاع المدني» و«يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع». صفحة /ar/SitePages/Terms/ (رابط التذييل «سياسة الاستخدام»، HTTP 200، آخر تحديث 2025-04-07 07:18) هي إشعار خصوصية/بيانات شخصية ولا تمنع الحصد الآلي؛ و/ar/SitePages/SLA/ اتفاقية مستوى خدمة؛ و/Ar/Page/Electronic-Participation-Policy تنص على «الامتناع عن إساءة استخدام أنظمة المديرية بما يؤثر سلباً على أدائها، أو سرعة استجابتها، أو استمراريتها»؛ و/Ar/Page/Accessibility-Policy سياسة وصول؛ ولا يوجد نص صريح عن scraping/crawling/robot/bot/data mining ولا شروط API أو بيانات مفتوحة، والتذييل «جميع الحقوق محفوظة للمديرية العامة للدفاع المدني © 2026». لا عناصر gdcd في الأرشيف حاليًا فلا إعادة نشر قائمة، لكن إعادة استضافة PDF/HTML علنًا أو نسخ/توزيع/تعديل تجاري/علني مستقبلًا يتعارض مع المادة 8 والاستخدام الشخصي دون إذن كتابي.",
+      "issues": [
+        "ترويسات البروفايل ترسل User-Agent متصفح مزيف «Mozilla/5.0 (X11; Linux x86_64) ... Chrome/120 Safari/537.36» بلا تعريف t3meem أو جهة اتصال، بينما common.UA مزيف Chrome/122",
+        "شروط الاستخدام تقصر الموقع على الاستخدام الشخصي وتمنع في المادة 8 النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع/العرض العلني/التعديل/الأعمال المشتقة للجمهور أو تجاريًا دون موافقة خطية مسبقة؛ أي إعادة استضافة كاملة مستقبلية لـPDF/HTML/الأخبار ستكون عالية الخطورة",
+        "لا يوجد فحص robots.txt/Crawl-delay برمجيًا في common.fetch_page؛ السماح الحالي يعتمد على تسامح robots.txt",
+        "common.fetch_page يحتفظ بـ insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء شهادة؛ جميع الطلبات الحية لـgdcd تحققت بشهادة صالحة (tls_insecure=false) ولم يُستخدم -k",
+        "أحد الروابط المكتشفة في البروفايل للـPDF العربي (لائحة النظر في مخالفات نظام ولوائح الدفاع المدني.pdf) يعيد حاليًا 302 إلى /_files/.../ ثم HTTP 200 application/pdf 1,000 بايت يحتوي صفحة SharePoint «File Not Found» (SharePointError) لا PDF؛ لا يجلبها أي سكربت لكن الرابط يحتاج تصحيحًا/تحققًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py + ci.sh — الفحص الدوري الآلي لمصادر البروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+        "https://998.gov.sa/ar/Page/News/",
+        "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+        "https://998.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://998.gov.sa/robots.txt (HTTP 200، 259 بايت، User-agent: *، Disallow فقط /HajReadiness/، بلا Crawl-delay). كل المصادر الأربعة في fetch_urls مسموحة وفق RFC 9309 longest-match. _profile_sources يعيد مصادر البروفايل بدل رابط القائمة / عند وجود البروفايل، وselect_discovery_links يختار من الصفحة الرئيسية (CivilDefenseLists) رابط /ar/Page/News/ فقط وهو مكرر ومستبعد، فلا يضيف طلبًا خامسًا حاليًا. الفحص الحي للأربعة أعاد HTTP 200 (CivilDefenseLists 72,092 بايت، News 119,002، Safety 63,251، sitemap 18,574) وtls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://998.gov.sa/ar/SitePages/Policy/",
+        "https://998.gov.sa/Ar/Page/Electronic-Participation-Policy"
+      ],
+      "terms_findings": "الفحص يقرأ 4 صفحات HTML/XML عامة فقط ولا يتجاوز WAF/CAPTCHA/تسجيل دخول/paywall ولا يستخدم PDFs؛ لا منع صريح للحصد الآلي في الشروط، لكن المادة 2 تمنع اعتراض التشغيل وحمل البنية التحتية غير المعقول و/أو الكبير، وسياسة المشاركة تمنع إساءة الاستخدام المؤثرة على الأداء أو الاستمرارية. الوتيرة منخفضة ومتوافقة مع ذلك.",
+      "issues": [
+        "يعتمد على common.fetch_page: UA مزيف Chrome/122 (أو Chrome/120 من البروفايل)، بلا فحص robots/Crawl-delay، ومع insecure_fallback=True غير مستخدم هنا",
+        "ThreadPoolExecutor بـ12 خيطًا على مستوى جميع الجهات، لكن كل جهة تُعالج بطلبات متسلسلة (4 طلبات لـgdcd) مع كاش 900 ثانية وretries=1 وtimeouts 20-30 ثانية",
+        "لا ينزّل PDFs (EXCLUDE_EXT وcircular_candidates للتسجيل فقط)؛ حالة الفحص القديمة 2026-12-22 سجلت صفحتين فقط / و/ar/Page/News/ (hashes وروابط وعناوين) ولا تخزن HTML كاملًا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+        "https://998.gov.sa/ar/Page/News/",
+        "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+        "https://998.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt أعلاه (HTTP 200، User-agent: *، Disallow /HajReadiness/ فقط، بلا Crawl-delay)؛ المصادر الأربعة المجلوبة في live_proof كلها مسموحة. تم تشغيل live_proof فعليًا فنجحت المصادر الأربعة HTTP 200 وtls_insecure=false وstrategy=html-section proven=true.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://998.gov.sa/ar/SitePages/Policy/"
+      ],
+      "terms_findings": "جلب المصادر الأربعة للتحقق من البروفايل لا يخالف بندًا مانعًا (لا منع صريح للحصد الآلي)، مع الالتزام بمنع الحمل غير المعقول وبعدم إعادة نشر المحتوى علنًا/تجاريًا دون إذن وفق المادة 8.",
+      "issues": [
+        "يستخدم common.fetch_page (UA مزيف وسقوط TLS -k المحتمل وغياب فحص robots)؛ لا ينزّل PDFs ولا يستدعي API داخلي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "probe_authorities.py / _data/authority_probe.json — فحص القدرة واكتشاف الخلاصة",
+      "strategy": "html-listing",
+      "urls": [
+        "https://998.gov.sa/",
+        "https://998.gov.sa/ar/Page/SiteMap"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الصفحة الرئيسية / ليست تحت /HajReadiness/ ومسموحة (لا Disallow مطابق)؛ /ar/Page/SiteMap مسموح كذلك. robots.txt HTTP 200 259 بايت بلا Crawl-delay. الطلب الحي للرئيسية أعاد HTTP 200 HTML 123,034 بايت (البروفايل السجل 121,271 بايت) وtls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://998.gov.sa/ar/SitePages/Policy/"
+      ],
+      "terms_findings": "قراءة الصفحة الرئيسية لا تخالف الشروط؛ ولا يظهر أي طلب آخر إلا إذا شُغّل --update-feeds مع رابط /ar/Page/SiteMap المستخرج كـfeed hint، وهو ليس RSS/Atom ولا يُضاف إلى feeds.json. لا منع صريح للحصد الآلي، مع الالتزام بعدم الحمل غير المعقول.",
+      "issues": [
+        "يستخدم common.fetch_page (UA مزيف Chrome/122، بلا robots/Crawl-delay، insecure_fallback=True غير مستخدم)",
+        "يسجل hints=[api-hint] بسبب _api/ الداخلي في HTML لكنه لا يستدعي _api ولا أي endpoint داخلي؛ الـfeed hint /ar/Page/SiteMap ليس خلاصة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لكل طلبات 998.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+        "https://998.gov.sa/ar/Page/News/",
+        "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+        "https://998.gov.sa/sitemap.xml",
+        "https://998.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://998.gov.sa/robots.txt (HTTP 200 text/plain 259 بايت، User-agent: * / Disallow: /HajReadiness/ فقط، Sitemap: https://998.gov.sa/sitemap.xml، بلا Crawl-delay). جميع الطلبات الفعلية لـgdcd عبر common على المسارات أعلاه لا تطابق /HajReadiness/ فهي Allowed وفق RFC 9309 longest-match. common.py لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا أصلًا؛ السماح الحالي ناتج عن سياسة robots المتسامحة. TLS متحقق بلا -k (tls_insecure=false) في اختبار verify_site_profile --live.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://998.gov.sa/ar/SitePages/Policy/",
+        "https://998.gov.sa/Ar/Page/Electronic-Participation-Policy"
+      ],
+      "terms_findings": "common.fetch_page يجلب GET عامًا بترويسات BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) وUA متصفح؛ لا تسجيل/تجاوز CAPTCHA/WAF/paywall ولا ترويسات سرية ولا API. لا منع صريح للحصد الآلي، لكن الشروط تمنع الحمل غير المعقول/الكبير أو اعتراض التشغيل (المادة 2)، وسياسة المشاركة تمنع الإضرار بالأداء؛ الافتراضيات (كاش 900s، retries=1، timeout 30/35، insecure_fallback=True) مهذبة عدا UA المزيف وغياب robots وfallback TLS الصامت.",
+      "issues": [
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 وهو متصفح مزيف غير وصفي؛ وترويسة البروفايل تضيف Chrome/120",
+        "common.fetch_page لا يحترم robots.txt ولا يطبق RFC 9309 longest-match أو Crawl-delay برمجيًا قبل الطلبات",
+        "insecure_fallback=True مع SSL_RCS يسقط تلقائيًا إلى curl -k عند أي فشل شهادة ويعلّم tls_insecure فقط؛ لم يُستخدم فعليًا مع gdcd لأن كل الطلبات تحققت بشهادة صالحة (tls_insecure=false)",
+        "لا تجاوز WAF/CAPTCHA/login/paywall؛ الوتيرة منخفضة (4-5 طلبات لكل دورة فحص) مع كاش وretries، لكن لا يوجد حد معدل صريح لكل مضيف"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json / coverage_audit.py (regulator=gdcd، 31 عنصرًا) — لا يحدد حكم gdcd",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/gdcd?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/gdcd?from=2026-09-21&to=2026-12-22&sort=newest&page=2",
+        "https://bawadir.io/en/regulators/gdcd",
+        "https://bawadir.io/en/instruments/gdcd-05bf38acb551"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain 4,099 بايت: User-agent: * / Allow: / ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (مجموعات بوتات إضافية بالقواعد نفسها) وبلا Crawl-delay. مسارات /en/regulators و/en/regulators/gdcd... و/en/instruments/... لا تطابق أي Disallow وفق RFC 9309 longest-match فهي Allowed. الطلب الحي لـ/en/regulators/gdcd أعاد HTTP 200 HTML 11,320 بايت (ذكر 59 إصدارًا على السجل) و/en/terms 200 HTML 23,919 بايت.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يوضح أن الخدمة وتصميمها وبرمجتها وتصنيفاتها مملوكة لبوادر بينما الوثائق الرسمية الأصلية تبقى ملكًا لمصادرها. bawadir_probe.py يجلب بوادر آليًا (8 خيوط، حتى 4 صفحات لـ78 جهة منها gdcd) ويحفظ اللقطة في المستودع العام؛ هذا خرق GLOBAL/SHARED للبند 8(b) ويلامس 8(a) عبر حفظ/إتاحة 31 عنصر gdcd (عناوين وروابط ومصادر 998.gov.sa/News/Page/News/<id>/) في _data/bawadir_window.json وملخصات في docs/COVERAGE.md. لا يُستخدم هذا الخرق لتحديد حكم gdcd لأن للجهة بروفايل رسمي مباشر وفحصًا يدويًا/آليًا للموقع الرسمي؛ gdcd غير موجود في _data/arbiter_items.json ولا _data/watch_state.json (rufof).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) من شروط bawadir.io بالزحف الآلي إلى الخدمة، ويشمل regulator=gdcd",
+        "GLOBAL/SHARED: حفظ 31 عنصر gdcd في _data/bawadir_window.json داخل مستودع عام وتمرير ملخصها في docs/COVERAGE.md يلامس البند 8(a) (copy/republish/redistribute outside internal use)؛ التغيير مطلوب على مستوى المجمّع لا على حكم gdcd",
+        "gdcd مدرج في _data/authorities.json بـbawadir_id=gdcd، وسجل coverage/sweep اليدوي يعتمد على لقطة بوادر (31 Press Release، لا تعاميم)؛ لا يؤثر ذلك على وجود بروفايل رسمي مباشر يفحصه inspect_websites.py"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على 998.gov.sa يعيد HTTP 200 (259 بايت) بقاعدة User-agent: * وAllow للملفات الثابتة وDisallow فقط لـ /HajReadiness/، بلا Crawl-delay؛ www.998.gov.sa/robots.txt يحوّل إلى نفس الملف. وفق RFC 9309 longest-match جميع المسارات المستخدمة في البروفايل والمكتشفة (أقسام HTML، sitemap.xml، صفحات الأخبار /ar/Page/News/<id>/، وروابط /Ar/CivilDefenseLists/Documents/2027/ و/Ar/Documents/ و/files) مسموحة، و/HajReadiness/ غير مستخدم.",
+    "المضيف الرسمي الوحيد المجلوب فعليًا هو 998.gov.sa (مع www.998.gov.sa كتحويل/روابط PDF في HTML لا تجلبها السكربتات). لا RSS/Atom ولا JSON API ولا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا PDF تنزّلها السكربتات؛ _data/feeds.json لا يحوي أي خلاصة لـgdcd؛ روابط _api الداخلية في HTML تشير إلى http://10.16.19.60:8080 أو 10.16.19.61:8080 (شبكة داخلية) ولا يستدعيها أي سكربت؛ sitemap.xml فيه 100 رابط ولا يحوي /HajReadiness/.",
+    "الروابط الحية للبروفايل الأربعة تعمل HTTP 200: CivilDefenseLists (72,092 بايت، 28 رابط PDF)، News (119,002 بايت، مرشحان)، Safety-instructions (63,251 بايت، 13 رابط PDF)، sitemap.xml (18,574 بايت، 100 loc). عيّنات التفاصيل /ar/Page/News/2763 و2755 و2807 تعيد 200. sample PDF 1.pdf يحوّل 302 إلى /_files/... ثم 200 application/pdf 484,265 بايت؛ بينما أحد روابط discovered للـPDF العربي يعيد 200 application/pdf 1,000 بايت تحتوي صفحة SharePoint «File Not Found» ولا يجلبها أي سكربت.",
+    "صفحة الشروط الفعلية هي /ar/SitePages/Policy/ (HTTP 200، 65,053 بايت مفكوك، آخر تحديث 2025-04-07 07:17) رغم أن رابط التذييل «سياسة الاستخدام» يشير إلى /ar/SitePages/Terms/ (إشعار خصوصية/بيانات شخصية، آخر تحديث 2025-04-07 07:18). بقية صفحات التذييل: SLA، سياسة المشاركة الإلكترونية، سياسة سهولة الوصول، وكلها HTTP 200؛ النسختان الإنجليزية /en/SitePages/Terms/ و/en/SitePages/Policy/ تعيدان 200 بصفحة فارغة تقريبًا بلا شروط. لا يوجد نص صريح يمنع الحصد/الزحف/الروبوتات/استخراج البيانات ولا توجد شروط API أو بيانات مفتوحة.",
+    "شروط الاستخدام تقصر الموقع على الاستخدام الشخصي، وتمنع في المادة 2 «استخدام أي وسيلة أو برنامج لاعتراض أو محاولة اعتراض التشغيل الصحيح للموقع» و«أي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية»، وفي المادة 8 تمنع صراحةً البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/إنشاء أعمال مشتقة من المحتوى «للجمهور أو لأغراض تجارية» دون موافقة خطية مسبقة، وتمنع منعًا باتًا أي تعديل. التذييل «جميع الحقوق محفوظة للمديرية العامة للدفاع المدني © 2026».",
+    "سياسة المشاركة الإلكترونية تنص على «الامتناع عن إساءة استخدام أنظمة المديرية بما يؤثر سلباً على أدائها، أو سرعة استجابتها، أو استمراريتها»؛ وهذا يؤيد وجوب إبقاء الوتيرة منخفضة وعدم إساءة الاستخدام.",
+    "لا توجد حاليًا أي إعادة استضافة علنية لمحتوى gdcd: _data/circulars.json (50) و_data/manual_items.json (29) و_data/arbiter_items.json (21) بها 0 ذكر لـgdcd أو 998.gov.sa، ولا يوجد مجلد assets، و_data/inspection_state.json يخزن فقط هاش/عناوين/روابط ومرشحين (2) دون نص HTML أو PDF، و_data/coverage.json يسجل auth:gdcd مستبعدًا واحدًا «لا تعاميم داخل النافذة» و0 مؤرشف. لذلك لا يوجد نشاط حالي ينتهك بند إعادة النشر، لكن أي إضافة مستقبلية كاملة لـPDF/HTML/الأخبار يجب أن تتوقف على إذن كتابي أو تقتصر على البيانات الوصفية/مقتطف قصير مع رابط المصدر والإسناد.",
+    "السلوك: بروفايل gdcd يمرر User-Agent مزيف Chrome/120 وcommon.UA مزيف Chrome/122 مع BROWSER_HEADERS المحاكية؛ common.fetch_page لا يفحص robots.txt ولا يطبق Crawl-delay برمجيًا؛ insecure_fallback=True قد يسقط صامتًا إلى curl -k، لكن جميع اختبارات 998.gov.sa الحية نجحت بشهادة صالحة (tls_insecure=false) دون -k. لا توجد تجاوزات WAF/CAPTCHA/تسجيل دخول/paywall أو ترويسات خفية؛ الترويسات فقط UA/Accept-Language/Upgrade-Insecure-Requests.",
+    "الوتيرة مهذبة نسبيًا: inspect_websites.py يجلب 4 مصادر فقط لـgdcd (الروابط المكتشفة تكرر /ar/Page/News/ المستبعد) بالتسلسل داخل الجهة رغم ThreadPoolExecutor(12) على مستوى الجهات؛ verify_site_profile.py يجلب 4 مصادر؛ probe_authorities.py يجلب الرئيسية فقط؛ coverage_audit.py محلي بلا طلبات؛ monitor.py يمرر نفس inspect_websites؛ harvest_feeds.py/watch_indexes.py/harvest_*.py لا تلمس gdcd. الكاش 900s، retries=1، timeout 20-30s، ولا تنزيل آلي لـPDF.",
+    "GLOBAL/SHARED (لا يحدد حكم gdcd): bawadir_probe.py يزحف bawadir.io آليًا ويشمل regulator=gdcd؛ شروط bawadir.io البند 8(b) تحظر scrape/crawl/robot/automated means والبند 8(a) تحظر copy/republish/redistribute خارج الاستخدام الداخلي. _data/bawadir_window.json يحوي 31 عنصرًا regulator=gdcd (كلها Press Release، 2026-09-22..2026-12-20، ومصادرها https://998.gov.sa/News/Page/News/<id>/) وdocs/COVERAGE.md يلخص الفحص اليدوي عبر اللقطة؛ gdcd غير موجود في arbiter_items أو watch_state (rufof). وجود بروفايل رسمي مباشر يجعل حكم gdcd مستقلًا.",
+    "التحقق الحي: python3 verify_site_profile.py --repo . --id gdcd --live نجح (proven=true) والمصادر الأربعة HTTP 200 وtls_insecure=false؛ authority_probe.json يسجل gdcd HTTP 200 ok=true tls_insecure=false capability=page-no-circ مع hint=api-hint لكن دون استدعاء API."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف في common.py (Chrome/122) وترويسة User-Agent في _data/fetch_profiles/gdcd.json (Chrome/120) بوكيل وصفي مثل t3meem-archive/1.0 (+رابط/بريد تواصل) وعدم انتحال متصفح.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (مطابقة UA + longest-match + wildcards) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page أو طبقة مشتركة تُستخدم في inspect_websites.py وverify_site_profile.py وprobe_authorities.py؛ رفض/تسجيل أي مسار Disallowed مثل /HajReadiness/.",
+    "جعل insecure_fallback صريحًا ومعطلًا افتراضيًا أو مسجلًا لكل مضيف بدل السقوط الصامت إلى curl -k؛ 998.gov.sa يعمل بشهادة صالحة (tls_insecure=false) ولا يحتاج -k.",
+    "عدم إعادة نشر/استضافة PDF أو HTML الكامل أو الأخبار علنًا أو تعديلها أو بيعها/ترخيصها/توزيعها/عرضها للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة من المديرية العامة للدفاع المدني وفق المادة 8؛ الاكتفاء بالبيانات الوصفية/مقتطف قصير عند الحاجة مع رابط المصدر الرسمي وإسناد «المديرية العامة للدفاع المدني» وعدم الإطارات أو الإيحاء برعاية غير مصرح بها.",
+    "الحفاظ على وتيرة منخفضة متوافقة مع منع «الحمل غير المعقول أو الكبير»: الإبقاء على ~4 مصادر HTML/XML لكل فحص، كاش 900s، retries=1، معالجة متسلسلة لكل جهة، وعدم تنزيل PDFs آليًا أو زيادة التزامن/التكرار.",
+    "تصحيح أو إزالة رابط PDF العربي المشوّه/غير الصالح في discovered.circular_urls بعد التحقق الحي (يعيد حاليًا صفحة SharePoint File Not Found بحجم 1,000 بايت ونوع application/pdf).",
+    "مراجعة شروط الاستخدام (/ar/SitePages/Policy/) وسياسة الخصوصية (/ar/SitePages/Terms/) وسياسة المشاركة الإلكترونية دوريًا لرصد أي تحديث يضيف قيدًا على الحصد الآلي أو إعادة النشر.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة نشر/توزيع محتوى بوادر خارج الاستخدام الداخلي (البند 8(a)-(c)) ومعالجة اللقطة في تدقيق المجمّع المستقل."
+  ],
+  "mitigations": [
+    "الأرشيف الحالي خالٍ من محتوى gdcd (0 عناصر في circulars/manual/arbiter، لا assets)؛ الإبقاء على نموذج الروابط/البيانات الوصفية فقط وعدم إعادة استضافة PDF/HTML كامل، مع رابط المصدر الرسمي وإسناد الجهة عند أي إضافة مستقبلية.",
+    "الوتيرة منخفضة: 4 مصادر فقط في inspect_websites/verify، والرئيسية فقط في probe_authorities، وcoverage_audit محلي؛ كاش 900s، retries=1، timeouts 20-30s، ومعالجة متسلسلة لكل جهة؛ لا تنزيل PDFs آليًا.",
+    "عدم تجاوز CAPTCHA أو تسجيل الدخول أو WAF أو paywall وعدم استخدام endpoints داخلية (_api الداخلي 10.16.19.x غير مستخدم)؛ الاكتفاء بمسارات GET عامة والترويسات الافتراضية.",
+    "TLS متحقق فعليًا لكل مصادر gdcd (tls_insecure=false) فلا يُسقط common.py إلى curl -k؛ إبقاء المراقبة لكي لا يُفعّل fallback غير الآمن مستقبلًا.",
+    "robots.txt يعيد 200 ويسمح بكل المسارات المستخدمة بلا Crawl-delay؛ /HajReadiness/ الممنوع الوحيد غير مستخدم في أي سكربت أو بروفايل.",
+    "توثيق أن صفحة الشروط الفعلية هي /ar/SitePages/Policy/ وليس /ar/SitePages/Terms/ (الأخيرة إشعار خصوصية) لتجنب سوء القراءة مستقبلًا، ومراجعة النصوص العربية المعتمدة دوريًا.",
+    "فصل مخالفة بوادر GLOBAL/SHARED عن حكم gdcd لأن للجهة بروفايل رسمي مباشر وفحصًا دوريًا؛ معالجة المخالفة في تدقيق bawadir المستقبلي."
+  ],
+  "evidence": [
+    {
+      "url": "https://998.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /js/*.js\nAllow: /css/*.css\nAllow: /lib/*\nAllow: /themes/*\nAllow: /images/*.png\nAllow: /images/*.jpg\nAllow: /images/*.svg\nAllow: /images/*.webp\nSitemap: https://998.gov.sa/sitemap.xml\nDisallow: /HajReadiness/",
+      "note": "HTTP 200 text/plain 259 بايت (مع UA Chrome/122 وChrome/120)؛ www.998.gov.sa/robots.txt أعاد HTTP 200 final=https://998.gov.sa/robots.txt. لا Crawl-delay. Disallow الوحيد /HajReadiness/ لا يطابق أي مسار مستخدم (الأقسام، sitemap، صفحات الأخبار، PDFs، /) وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://998.gov.sa/",
+      "quote": "الرئيسية - الدفاع المدني السعودي",
+      "note": "HTTP 200 HTML 123,034 بايت (TLS متحقق بلا -k). التذييل يربط سياسة الاستخدام /ar/SitePages/Terms/ وشروط الاستخدام /ar/SitePages/Policy/ واتفاقية مستوى الخدمة /ar/SitePages/SLA/ وسياسة المشاركة الإلكترونية /Ar/Page/Electronic-Participation-Policy وسياسة سهولة الوصول /Ar/Page/Accessibility-Policy، ونص الحقوق «جميع الحقوق محفوظة للمديرية العامة للدفاع المدني © 2026»."
+    },
+    {
+      "url": "https://998.gov.sa/ar/SitePages/Policy/",
+      "quote": "هذا الموقع الإلكتروني للمديرية العامة للدفاع المدني بالمملكة العربية السعودية ... متاح لاستخدامك الشخصي، ويخضع دخولك واستخدامك لهذا الموقع لبنود وشروط الاستخدام هذه، ولأنظمة المملكة العربية السعودية، وكذلك يعد وصولك ودخولك إلى الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام",
+      "note": "HTTP 200 text/html (21,665 بايت Content-Length / 65,053 بايت مفكوك)، العنوان «Policy»، آخر تحديث 2025-04-07 07:17؛ هذا هو نص شروط الاستخدام الفعلي المرتبط بتذييل «شروط الاستخدام»."
+    },
+    {
+      "url": "https://998.gov.sa/ar/SitePages/Policy/",
+      "quote": "استخدام أي وسيلة أو برنامج لاعتراض أو محاولة اعتراض التشغيل الصحيح للموقع. • القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للموقع.",
+      "note": "المادة 2 «القيود على الاستخدام»؛ لا ذكر لـscraping/crawling/robot/bot/data mining في النص، لكنها تمنع اعتراض التشغيل والحمل غير المعقول/الكبير."
+    },
+    {
+      "url": "https://998.gov.sa/ar/SitePages/Policy/",
+      "quote": "المواد المتوفرة في هذا الموقع محمية بموجب حقوق النشر والعلامات التجارية، وأشكال حقوق الملكية الأخرى. لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذا الموقع للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من المديرية العامة للدفاع المدني بالمملكة العربية السعودية. يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع",
+      "note": "المادة 8 «حقوق الملكية»؛ قيد صريح واسع على النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع/العرض العلني/التعديل/الأعمال المشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ لذلك أي إعادة استضافة PDF/HTML مستقبلية عالية الخطورة."
+    },
+    {
+      "url": "https://998.gov.sa/ar/SitePages/Terms/",
+      "quote": "إذا قمت باستخدام التطبيق المباشر أو أرسلت لنا بريداً إلكترونيًا عبر الموقع الإلكتروني للمديرية العامة للدفاع المدني تزودنا فيه ببيانات شخصية، فإننا قد نتقاسم البيانات الضرورية مع جهات أو إدارات أخرى ... ولن نتقاسم بياناتك الشخصية مع الجهات غير الحكومية إلا إذا كانت من الجهات المصرح لها",
+      "note": "HTTP 200 text/html (18,559 بايت Content-Length / 57,719 بايت مفكوك)، آخر تحديث 2025-04-07 07:18؛ رغم أن التذييل يسميه «سياسة الاستخدام» فمحتواه إشعار خصوصية/بيانات شخصية ولا يمنع الحصد الآلي."
+    },
+    {
+      "url": "https://998.gov.sa/Ar/Page/Electronic-Participation-Policy",
+      "quote": "الامتناع عن إساءة استخدام أنظمة المديرية بما يؤثر سلباً على أدائها، أو سرعة استجابتها، أو استمراريتها",
+      "note": "HTTP 200 text/html (18,977 بايت curl / 59,449 بايت مفكوك)، آخر تحديث 2026-01-01 10:20؛ سياسة المشاركة الإلكترونية تدعم ضبط الوتيرة وعدم الإضرار بالأداء/الاستمرارية."
+    },
+    {
+      "url": "https://998.gov.sa/ar/SitePages/SLA/",
+      "quote": "الاتفاقية إلى توضيح معايير تقديم الخدمة، ومستويات توفرها، ووقت الاستجابة، وحقوق ومسؤوليات كل من الدفاع المدني والمستفيد",
+      "note": "HTTP 200 (18,607 بايت curl)، آخر تحديث 2025-05-29 22:18؛ اتفاقية مستوى الخدمة وليست شروط استخدام. كذلك /Ar/Page/Accessibility-Policy و/ar/Survey/ يعيدان 200 وليسا شروطًا؛ /en/SitePages/Terms/ و/en/SitePages/Policy/ يعيدان 200 HTML 15,280/15,276 بايت بعنوان فارغ وبلا محتوى شروط."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+      "quote": "لوائح الدفاع المدني - الدفاع المدني السعودي",
+      "note": "HTTP 200 HTML 72,092 بايت (verify_site_profile --live؛ tls_insecure=false)؛ 77 رابطًا و28 رابط PDF ومرشح واحد. الرابط الأول في fetch_urls وselect_discovery_links يختار منه /ar/Page/News/ (مكرر كمصدر ثانٍ)."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/News/",
+      "quote": "الاخبار - الدفاع المدني السعودي",
+      "note": "HTTP 200 HTML 119,002 بايت (tls_insecure=false)؛ 87 رابطًا ومرشحان (أحدهما /ar/Page/News/2807/) وروابط PDF في www.998.gov.sa/_files. المصدر الثاني في fetch_urls."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+      "quote": "التعليمات الخاصة بأعمال السلامة - الدفاع المدني السعودي",
+      "note": "HTTP 200 HTML 63,251 بايت (tls_insecure=false)؛ 62 رابطًا و13 رابط PDF تحت /Ar/Documents/ و/Ar/Safety/Documents/new_editions/؛ المصدر الثالث في fetch_urls."
+    },
+    {
+      "url": "https://998.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> ... <loc>/Page/News/</loc>",
+      "note": "HTTP 200 text/xml 18,574 بايت؛ 100 عنصر <loc>، لا يذكر /HajReadiness/؛ معلن في robots.txt؛ المصدر الرابع في fetch_urls (المحلل لا يستخرج روابط <url><loc> لكنه لا يتبعه السكربت)."
+    },
+    {
+      "url": "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/1.pdf",
+      "quote": "%PDF-1.7",
+      "note": "GET يحوّل 302 إلى https://998.gov.sa/_files/Ar/CivilDefenseLists/Documents/2027/1.pdf/ ثم HTTP 200 application/pdf 484,265 بايت؛ لا يجلب أي سكربت PDFs تلقائيًا."
+    },
+    {
+      "url": "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%B1%20%D9%81%D9%8A%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%20%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A.pdf",
+      "quote": "SharePointError ... File Not Found ... window.location.replace(\"http://10.16.19.61:8080/Pages/PageNotFoundError.aspx?requestUrl=...\")",
+      "note": "رابط discovered في البروفايل؛ يعيد 302 إلى /_files/.../ ثم HTTP 200 application/pdf 1,000 بايت لكن المحتوى صفحة خطأ SharePoint وليس PDF. لا يستدعيه أي سكربت؛ يلزم تصحيحه/إزالته."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/News/2763/",
+      "quote": "HTTP 200 text/html 63,783 بايت",
+      "note": "عيّنة رابط discovered (2763) تعيد 200؛ كذلك /ar/Page/News/2755/ (62,103 بايت) و/ar/Page/News/2807/ (65,436 بايت) تعيد 200، و/News/Page/News/2808/ (المسار الأقدم في مصدر بوادر) يعيد 200 HTML 55,021 بايت، و/en/Page/News/ و/en/page/civil_defense_lists_data/web/civildefenselists/ يعيدان 200 (68,270 و45,673 بايت)."
+    },
+    {
+      "url": "https://998.gov.sa/",
+      "quote": "proven=true; 4/4 sources HTTP 200; tls_insecure=false",
+      "note": "نتيجة تشغيل python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id gdcd --live --json: total=1 passed=1 strategy=html-section proven=true؛ المصادر الأربعة HTTP 200 وtls_insecure=false؛ لا يُنزّل PDFs. authority_probe.json يسجل gdcd ok=true http_status=200 tls_insecure=false capability=page-no-circ."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/News/",
+      "quote": "0 gdcd / 0 998.gov.sa في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json؛ لا مجلد assets",
+      "note": "فحص محلي للمستودع: circulars.json 50 عنصرًا وmanual_items.json 29 وarbiter_items.json 21 كلها 0 ذكر لـgdcd/998.gov.sa؛ _data/coverage.json يسجل auth:gdcd بمرشح مستبعد واحد «لا تعاميم داخل النافذة» و0 مؤرشف؛ _data/inspection_state.json يسجل صفحتين فقط (الرئيسية و/ar/Page/News/) بهاشات وعناوين/روابط دون HTML كامل. _data/feeds.json (6 خلاصات) لا يحوي gdcd."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/SiteMap",
+      "quote": "probe_authorities.py: feeds hint https://998.gov.sa/ar/Page/SiteMap; hints=[api-hint]",
+      "note": "_data/authority_probe.json لـgdcd: ok=true http_status=200 size=121,271 tls_insecure=false title=الرئيسية - الدفاع المدني السعودي kw_hits=0 pdf_links=8 candidates=[] feeds=[/ar/Page/SiteMap] hints=[api-hint] capability=page-no-circ. الـhint ليس خلاصة RSS/Atom ولا يُستدعى فعليًا في التشغيل العادي."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin ...\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 بايت، بلا Crawl-delay؛ مسارات /en/regulators و/en/regulators/gdcd... و/en/instruments/... مسموحة وفق RFC 9309 longest-match (لا تطابق أي Disallow). GLOBAL/SHARED فقط."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت، Effective 29 August 2026. GLOBAL/SHARED: bawadir_probe.py يخالف 8(b) ويشمل gdcd؛ حفظ 31 عنصرًا في _data/bawadir_window.json يلامس 8(a)؛ لا يُستخدم لتحديد حكم gdcd لوجود بروفايل رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gdcd",
+      "quote": "General Directorate of Civil Defense (GDCD): latest circulars, regulations & decisions | Bawadir ... 59 issuances on record",
+      "note": "HTTP 200 HTML 11,320 بايت. _data/bawadir_window.json يحوي 31 عنصر regulator=gdcd (كلها GDCD · Press Release، تواريخ 2026-09-22..2026-12-20، ومصادرها كلها https://998.gov.sa/News/Page/News/<id>/)؛ gdcd غائب عن _data/arbiter_items.json و_data/watch_state.json (rufof)."
+    }
+  ]
+}
