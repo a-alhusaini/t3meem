@@ -1,0 +1,167 @@
+{
+  "id": "pp",
+  "authority": "النيابة العامة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "pp.gov.sa يُخدَم حاليًا كموقع Drupal ثابت/مصدّر: الصفحة الرئيسية https://www.pp.gov.sa/ فقط (HTTP 200، 50,218 bytes، TLS متحقق ssl_verify_result=0) هي المسار الرسمي الوحيد الذي يجلبْه البروفايل والسكربتات، ولا توجد خلاصات RSS/Atom ولا sitemap ولا JSON API ولا SharePoint/Next/Strapi/search proxy ولا روابط تعاميم أو PDF (كل بطاقات الصفحة href=\"#\" والأقسام /news و/prosecution-education و/documents-library و/knowledge و/ar/... تعيد 404). robots.txt يعيد HTTP 404 على www.pp.gov.sa وpp.gov.sa (743 bytes) بلا أي Disallow أو Crawl-delay؛ وفق RFC 9309 (4xx) لا توجد قيود والمسار المستخدم \"/\" غير محظور. صفحة الشروط الحالية غير منشورة (رابط التذييل «الشروط والأحكام» href=\"#\" و/ar/terms-of-use و/terms 404)، وسياسة الخصوصية الحية (200، 70,505 bytes) للبيانات الشخصية فقط ولا تمنع الحصد؛ النسخة الرسمية المؤرشفة للشروط (Wayback 2021-10-28) تحصر الاستفادة في الاستخدام الشخصي غير الربحي مع الإسناد وتمنع النسخ/النسخ/إعادة النشر/التوزيع العلني أو التجاري والتعديل دون موافقة خطية مسبقة، مع منع الإجراءات التي تفرض حملًا غير معقول على البنية التحتية، ولا تذكر scraping/crawling/bots صراحةً. الأرشيف الحالي خالٍ تمامًا من عناصر pp/pp.gov.sa ولا يعيد استضافة PDF/HTML. الحكم conditional: لا مسار robots محظور ولا منع صريح قائم للحصد ولا إعادة نشر حالية، لكن يلزم توضيح/متابعة الشروط الحالية (الرابط مكسور والنسخة المؤرشفة مقيّدة)، واستخدام UA وصفي بدل Chrome/122 المزيف، وفحص robots/Crawl-delay برمجيًا، وتعطيل سقوط -k الافتراضي، والبقاء link-only. كما يوجد خرق GLOBAL/SHARED مستقل في مجمّع bawadir_probe.py (14 عنصر pp في لقطة bawadir) لا يحدد حكم pp لوجود جالب رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/pp.json + docs/fetch/pp.md + _data/authorities.json — بروفايل html-listing والإدراج الرسمي",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.pp.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الفحص الحي 2026-12-26: GET https://www.pp.gov.sa/robots.txt يعيد HTTP 404 Content-Type: text/html بحجم 743 bytes (صفحة 404 من Drupal: '<title>404 Not Found</title>')، وكذلك https://pp.gov.sa/robots.txt. جُرّب common.UA (Chrome/122) وcurl/8.5.0 وt3meem-archive/1.0 والنتيجة نفسها 404/743. وفق RFC 9309 استجابة 4xx تعني robots غير متاح (unavailable) ولا توجد قواعد Disallow ولا Crawl-delay. المسار الوحيد المستخدم فعليًا \"/\" غير محظور. sitemap.xml وsitemap_index.xml يعيدان 404 أيضًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pp.gov.sa/privacy-policy",
+        "https://www.pp.gov.sa/ar/terms-of-use",
+        "https://web.archive.org/web/20211028113146id_/http://pp.gov.sa/ar/terms-of-use"
+      ],
+      "terms_findings": "الشروط الحالية غير متاحة: تذييل الصفحة الرئيسية يحوي «الشروط والأحكام» برابط href=\"#\"، وكل مسارات الشروط الحية (/ar/terms-of-use و/terms-of-use و/terms و/terms-and-conditions و/usage-policy و/disclaimer و/copyright و/open-data) تعيد HTTP 404 (743 bytes). صفحة سياسة الخصوصية الحية https://www.pp.gov.sa/privacy-policy (و/ar/privacy-policy/) تعيد 200 (70,505 bytes) لكنها تنظم البيانات الشخصية فقط ولا تذكر scraping/crawling/bots أو حقوق النشر. النسخة الرسمية المؤرشفة لصفحة «الشروط والأحكام» (Wayback 2021-10-28، HTTP 200، 12,897 bytes) تنص في البند 2 على الامتناع عن «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة النيابة العامة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وفي البند 3 على أنه «يمنع نقل أو نسخ أي من محتويات بوابة النيابة العامة أو إنشاء أية روابط إلكترونية خاصة بها أو عرض أي منها في إطار» مع السماح بوضع روابط في مواقع لا تتعارض أهدافها، وفي البند 10: «فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة النيابة العامة هي مصدر ذلك المحتوى وتلك المعلومات» و«فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من النيابة العامة» و«ويمنع منعا باتا أي تعديل لأي من محتويات البوابة». لا يوجد لفظ scraping/crawling/bots/data mining صراحةً، لكن النسخة المؤرشفة مقيّدة ولا يمكن الجزم بسريانها على الموقع الحالي 2024/2026.",
+      "issues": [
+        "الشروط الحالية غير منشورة فعليًا: رابط «الشروط والأحكام» في التذييل href=\"#\" وجميع مسارات الشروط الحية تعيد 404؛ النسخة المؤرشفة 2021 هي أحدث نص رسمي متاح ولا يمكن تأكيد سريانه الحرفي على الموقع الحالي",
+        "النسخة المؤرشفة من الشروط تحصر الاستفادة في الاستخدام الشخصي غير الربحي مع الإسناد، وتمنع النسخ وإعادة النشر والتوزيع العلني أو التجاري دون موافقة خطية مسبقة، وتمنع التعديل منعًا باتًا — يجب إبقاء أرشيف pp link-only وعدم إعادة نشر PDF/HTML",
+        "common.UA متصفح Chrome/122 مزيف رغم أن وكيلًا وصفيًا t3meem-archive/1.0 يعيد 200 (50,218 bytes) للصفحة الرئيسية",
+        "لا يوجد فحص برمجي لـrobots.txt أو Crawl-delay في common.py (robots هنا 404 بلا قواعد أصلًا)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص لـ pp",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.pp.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 404 text/html 743 bytes على https://www.pp.gov.sa/robots.txt وhttps://pp.gov.sa/robots.txt لجميع الوكلاء المجرّبة (common.UA وcurl/8.5.0 وt3meem-archive/1.0)؛ وفق RFC 9309 لا قواعد ولا Crawl-delay والمسار المستخدم \"/\" مسموح. لا يوجد أي مسار Disallowed مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pp.gov.sa/privacy-policy",
+        "https://www.pp.gov.sa/ar/terms-of-use",
+        "https://web.archive.org/web/20211028113146id_/http://pp.gov.sa/ar/terms-of-use"
+      ],
+      "terms_findings": "السكربتات تجلب فقط الصفحة الرئيسية https://www.pp.gov.sa/ عبر common.fetch_page (GET واحد للصفحة ~50KB لكل دورة فحص). inspect_websites.py يقرأ fetch_urls من البروفايل (مسار واحد) ثم لا يجد روابط داخلية تتبعها لأن كل بطاقات الصفحة href=\"#\"؛ verify_site_profile.py --live يجلب نفس المسار؛ probe_authorities.py يجلب الإدراج؛ monitor.py يشغّل inspect_websites.py دوريًا؛ coverage_audit.py يعامل pp كفحص يدوي auth:pp ولا يجلب الموقع. common.py يستخدم UA متصفح Chrome/122 مزيفًا وBROWSER_HEADERS، ولا يقرأ robots.txt أو يفرض Crawl-delay، وinsecure_fallback=True افتراضيًا يسقط إلى curl -k عند أخطاء TLS (لم يُستخدم لأن TLS متحقق ssl_verify_result=0). لا CAPTCHA/login/paywall bypass ولا نقاط SharePoint/_api أو Next _next/data أو Strapi أو search proxy. الشروط الحالية مفقودة/مكسورة الرابط والنسخة المؤرشفة تقيّد النسخ وإعادة النشر العلني/التجاري والتعديل.",
+      "issues": [
+        "common.fetch_page يستخدم User-Agent متصفح Chrome/122 مزيفًا وترويسات BROWSER_HEADERS بدل وكيل وصفي يذكر t3meem؛ الوكيل الوصفي يعمل حيًا على الصفحة الرئيسية",
+        "common.fetch_page لا يطبق RFC 9309 robots.txt ولا Crawl-delay برمجيًا قبل أي طلب (ورغم أن robots 404 حاليًا فلا قواعد، يبقى خطر عند تغيير الموقع)",
+        "insecure_fallback=True يمكّن السقوط الصامت إلى curl -k عند أخطاء TLS؛ TLS الخاص بـpp.gov.sa متحقق (ssl_verify_result=0) ولا حاجة لـ-k",
+        "النسخة المؤرشفة من شروط الاستخدام تمنع النسخ/إعادة النشر/التوزيع العلني أو التجاري والتعديل دون موافقة خطية مسبقة؛ أي إعادة استضافة مستقبلية PDF/HTML/نصوص كاملة تتطلب إذنًا أو اكتفاءً بالربط والإسناد",
+        "رابط «الشروط والأحكام» في التذييل href=\"#\" و/ar/terms-of-use يعيد 404، فيلزم متابعة/توضيح الشروط الحالية يدويًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json (مجمّع bawadir.io؛ يضم 14 عنصر regulator=pp)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/pp?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/pp-35b4ec44047d"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الفحص الحي 2026-12-26: https://bawadir.io/robots.txt يعيد HTTP 200 text/plain; charset=utf-8 بحجم 4,099 bytes: 'User-agent: * / Allow: / / Disallow: /api/ / Disallow: /en/signin / Disallow: /ar/signin / Disallow: /en/verify ... / Disallow: /en/browse? / Disallow: /*?*partial= / Disallow: /*?*count= ...'. مسار /en/regulators و/en/regulators/pp?... لا يطابق أي Disallow (Allowed) ولا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "الفحص الحي 2026-12-26: https://bawadir.io/en/terms يعيد HTTP 200 text/html; charset=UTF-8 بحجم 23,919 bytes. البند 8 (Acceptable use) ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» وbawadir_probe.py يزحف bawadir.io آليًا بـThreadPoolExecutor(8) ويحفظ اللقطة _data/bawadir_window.json في المستودع، بما يخالف §8(b) و§8(a). هذه مسألة GLOBAL/SHARED لا تُستخدم لتحديد حكم pp لأن للنيابة العامة جالبًا رسميًا مباشرًا، لكنها تُسجّل هنا لأن pp يظهر فعلًا في لقطة بوادر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يزحف bawadir.io آليًا بـ8 خيوط ويحفظ لقطة في المستودع بما يخالف شروط bawadir §8(b) (scrape/crawl/automated means) و§8(a) (copy/republish/redistribute)",
+        "14 عنصر regulator=pp (كلها Press Release، تواريخ 2026-09-22..2026-10-21) في _data/bawadir_window.json مصادرها pp.gov.sa/ar/news/4698..4711؛ تُستخدم للمقارنة/التغطية فقط وليست مصدرًا رسميًا ولا مبررًا لإعادة النشر"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: _data/fetch_profiles/pp.json يستخدم عنوانًا حيًا واحدًا فقط https://www.pp.gov.sa/ (kind=listing، بلا ترويسات خاصة)، وهو نفس الإدراج في _data/authorities.json. النطاق المجرد https://pp.gov.sa/ يعيد نفس الصفحة الثابتة (200، 50,218 bytes) لكن لا يستخدمه أي سكربت. _data/feeds.json لا يحتوي pp. discovered.circular_urls وfeeds فارغان. لا توجد خلاصة RSS/Atom ولا sitemap.xml/sitemap_index.xml (كلها 404) ولا JSON API/SharePoint _api/Next _next/data/Strapi/search proxy. المسارات /news و/pronews و/prosecution-education و/documents-library و/knowledge و/gallery و/faq و/events و/ar/... تعيد 404 (743 bytes) و/ar/ يعيد 403، و/ar/news/4711 يعيد 404، و/sites/default/files/2019-12/employee_rules_1438.pdf يعيد 404.",
+    "الفحص الحي 2026-12-26: robots.txt يعيد HTTP 404 (text/html 743 bytes) على https://www.pp.gov.sa/robots.txt وhttps://pp.gov.sa/robots.txt مع common.UA وcurl/8.5.0 وt3meem-archive/1.0. وفق RFC 9309 استجابة 4xx تعني عدم توفر الملف بلا قواعد؛ لا يوجد Disallow ولا Crawl-delay. المسار المستخدم الوحيد \"/\" مسموح؛ لا يوجد أي مسار Disallowed.",
+    "الشروط الحية غير منشورة: تذييل الصفحة الرئيسية يضع «الشروط والأحكام» على href=\"#\"، وكل مسارات /terms و/terms-of-use و/terms-and-conditions و/ar/... و/usage-policy و/disclaimer و/copyright و/open-data تعيد 404 (743 bytes). صفحة سياسة الخصوصية الحية https://www.pp.gov.sa/privacy-policy تعيد 200 (70,382 bytes) و/ar/privacy-policy/ تعيد 200 (70,505 bytes) لكنها سياسة بيانات شخصية فقط (تذكر «إن استخدامك لخدمات النيابة العامة يعني اطلاعك وموافقتك على سياسة الخصوصية» ولا تذكر الحصد الآلي أو حقوق النشر).",
+    "النسخة الرسمية المؤرشفة لصفحة «الشروط والأحكام» (https://web.archive.org/web/20211028113146id_/http://pp.gov.sa/ar/terms-of-use، Wayback 2021-10-28، HTTP 200) تنص في البند 2 على منع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة النيابة العامة» ومنع «القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وفي البند 3 على منع «نقل أو نسخ أي من محتويات بوابة النيابة العامة أو إنشاء أية روابط إلكترونية خاصة بها أو عرض أي منها في إطار» مع السماح بوضع روابط في مواقع لا تتعارض أهدافها، وفي البند 10 على أن الاستفادة «فقط للمستخدم الشخصي وللاستخدام غير الربحي... مع ضرورة الإشارة إلى أن بوابة النيابة العامة هي مصدر ذلك المحتوى» ومنع البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/إنشاء أعمال مشتقة «للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة»، ومنع التعديل «منعا باتا». لا تذكر النصوص scraping/crawling/bots/data mining صراحةً، وسريان نسخة 2021 على الموقع الحالي غير مؤكد لأن الرابط الحالي مكسور.",
+    "سلوك السكربتات: common.py يستخدم UA = Mozilla/5.0 ... Chrome/122.0 Safari/537.36 مع BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1) وهو وكيل متصفح مزيف؛ لكن الفحص الحي أثبت أن UA وصفي t3meem-archive/1.0 يعيد 200 (50,218 bytes) للصفحة الرئيسية فلا حاجة للانتحال. لا CAPTCHA/login/paywall bypass ولا WAF bypass ولا نقاط داخلية غير موثقة. TLS متحقق (ssl_verify_result=0) ولم يُستخدم -k؛ لكن common.fetch_page يحتفظ بـinsecure_fallback=True الذي يسقط صامتًا إلى curl -k عند أخطاء TLS. لا يوجد فحص robots/Crawl-delay برمجيًا في common.py أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py.",
+    "الوتيرة والحجم: البروفايل يحتوي مصدرًا واحدًا فقط (الصفحة الرئيسية ~50KB)، ويُجلب GET واحد لكل دورة فحص عبر inspect_websites.py/verify_site_profile.py/probe_authorities.py، مع كاش TTL=900s وretries=1 وtimeout 20–35s؛ monitor.py يستخدم ThreadPoolExecutor(12) على مستوى الجهات لا على مستوى طلبات pp؛ coverage_audit.py يعامل pp كفحص يدوي auth:pp ولا يجلب الموقع. لا تنزيل PDF ولا تتبع روابط ولا طلبات API. الوتيرة مهذوبة.",
+    "حقوق النشر/إعادة النشر والإسناد: لا توجد أي عناصر pp/pp.gov.sa في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json ولا مجلد assets أو ملفات PDF محلية؛ الأرشيف الحالي link-only/بيانات وصفية فقط (inspection_state.json يحفظ hash وعنوان وروابط الصفحة الرئيسية فقط). لا إعادة استضافة حالية لمحتوى pp. النسخة المؤرشفة من الشروط تمنع النسخ وإعادة النشر العلني أو التجاري والتعديل دون موافقة خطية مسبقة وتشترط الإسناد للاستخدام الشخصي غير الربحي، لذا أي أرشفة/نشر مستقبلي لـPDF/HTML/نصوص كاملة يتطلب حذرًا/إذنًا.",
+    "المجمّعات: pp غير موجود في _data/arbiter_items.json ولا _data/watch_state.json (rufof) ولا _data/coverage.json لمجمّع، لكنه يظهر في _data/bawadir_window.json بـ14 عنصرًا regulator=pp (Press Release، 2026-09-22..2026-10-21، مصادرها pp.gov.sa/ar/news/4698..4711). شروط bawadir.io §8(a)/(b) تمنع الزحف الآلي والنسخ/إعادة النشر، وbawadir_probe.py يخالفها (GLOBAL/SHARED)؛ لا يُستخدم ذلك لتحديد حكم pp لوجود جالب رسمي مباشر.",
+    "حالات محفوظة متسقة: verify_site_profile.py --repo . --id pp --live أعاد proven=true (http=200 bytes=50218 tls_insecure=false candidates=0 feeds=0)؛ inspection_state.json (2026-12-22) يسجل status=ok http_status=200 bytes=50218 title=\"| النيابة العامة\" total_links=12 circular_links=0؛ authority_probe.json يسجل ok=true size=50218 pdf_links=0 candidates=[]؛ sweep_log.json (2026-12-21) يسجل «لا تعاميم داخل النافذة»."
+  ],
+  "required_changes": [
+    "إبقاء أرشيف pp link-only/بيانات وصفية: عدم تنزيل أو إعادة نشر PDF/HTML/نصوص كاملة للنيابة العامة علنًا أو لأغراض تجارية دون موافقة خطية مسبقة من النيابة العامة؛ أي استخدام مستقبلي يجب أن يلتزم بالاستخدام الشخصي/غير الربحي مع الإسناد الواضح «النيابة العامة — pp.gov.sa» وعدم التعديل أو الإيحاء برعاية رسمية",
+    "استخدام User-Agent وصفي صادق مثل t3meem-archive/1.0 (+رابط/بريد تواصل) بدل common.UA المزيف Chrome/122؛ الفحص الحي أثبت أن الوكيل الوصفي يعيد 200 (50,218 bytes) للصفحة الرئيسية فلا حاجة لانتحال متصفح",
+    "إضافة قراءة robots.txt وتقييم RFC 9309 (مطابقة User-Agent + longest-match) ودعم Crawl-delay برمجيًا في common.fetch_page قبل كل طلب (مع معاملة 404 كـunavailable/بلا قواعد وتسجيلها) وتعميمها على inspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+    "تعطيل/تقييد insecure_fallback (curl -k) افتراضيًا وجعله قرارًا صريحًا مسجلًا لكل مضيف؛ TLS الخاص بـpp.gov.sa متحقق (ssl_verify_result=0) فلا حاجة لـ-k",
+    "متابعة الشروط الحالية للنيابة العامة يدويًا: رابط «الشروط والأحكام» في التذييل href=\"#\" و/ar/terms-of-use يعيد 404؛ توثيق/طلب نسخة حالية أو إذن قبل أي توسيع مستقبلي للحصد خارج الصفحة الرئيسية",
+    "GLOBAL/SHARED (مجمّع bawadir): إيقاف bawadir_probe.py أو الحصول على إذن كتابي من Bawadir قبل أي زحف/وصول آلي، والامتناع عن نسخ/إعادة نشر لقطة bawadir خارج الاستخدام الداخلي وفق شروطها §8(a)/(b)، وعدم استخدام لقطة bawadir كمصدر رسمي لـpp"
+  ],
+  "mitigations": [
+    "الوتيرة منخفضة جدًا: مصدر واحد فقط https://www.pp.gov.sa/ (~50KB) بطلب GET واحد لكل دورة فحص، كاش 900s، retries=1، timeout 20–35s، ومعالجة متسلسلة لموارد pp؛ لا تنزيل PDF ولا تتبع روابط ولا طلبات API",
+    "لا إعادة استضافة حالية: الأرشيف خالٍ من عناصر pp/pp.gov.sa ولا توجد أصول PDF/HTML محلية؛ البروفايل link-only/بيانات وصفية فقط",
+    "TLS متحقق (ssl_verify_result=0) و-k غير مستخدم؛ لا CAPTCHA/login/paywall bypass ولا WAF bypass ولا نقاط داخلية غير موثقة",
+    "UA وصفي t3meem-archive/1.0 يعمل حيًا على الصفحة الرئيسية (HTTP 200، 50,218 bytes) فيمكن إزالة انتحال Chrome/122 دون فقدان الوصول",
+    "robots.txt يعيد 404 بلا قواعد ولا Crawl-delay وفق RFC 9309، والمسار المستخدم الوحيد \"/\" غير محظور",
+    "coverage_audit.py يعامل pp كفحص يدوي auth:pp ولا يجلب الموقع؛ monitor.py يستدعي inspect_websites.py بدورة واحدة خفيفة",
+    "عند عودة الأقسام التفصيلية مستقبلًا: إعادة فحص robots والشروط الحالية أولًا، والإبقاء على طلبات منخفضة ومهذوبة، وعدم إعادة نشر المحتوى الكامل دون إذن/إسناد"
+  ],
+  "evidence": [
+    {
+      "url": "https://www.pp.gov.sa/robots.txt",
+      "quote": "HTTP 404 text/html 743 bytes — <html> <head> <base href=\"/error_path/\"> <title>404 Not Found</title> </head> ...",
+      "note": "الفحص الحي 2026-12-26: 404 على www.pp.gov.sa/robots.txt وpp.gov.sa/robots.txt مع common.UA (Chrome/122) وcurl/8.5.0 وt3meem-archive/1.0. لا قواعد Disallow ولا Crawl-delay؛ RFC 9309 4xx = unavailable/بلا قيود، والمسار المستخدم \"/\" مسموح."
+    },
+    {
+      "url": "https://www.pp.gov.sa/",
+      "quote": "HTTP/2 200 | content-type: text/html | content-length: 50218 | server: Apache | ssl_verify_result=0 | generator=pp",
+      "note": "الفحص الحي 2026-12-26: الصفحة الرئيسية تعمل مع common.UA وt3meem-archive/1.0 (نفس الحجم 50,218 bytes) وhttps://pp.gov.sa/ يعيد نفس الصفحة؛ TLS متحقق دون -k؛ HEAD يعيد 400 بينما GET يعيد 200. verify_site_profile.py --live: proven=true http=200 bytes=50218 tls_insecure=false candidates=0 feeds=0."
+    },
+    {
+      "url": "https://www.pp.gov.sa/",
+      "quote": "<li><a href=\"https://www.pp.gov.sa/privacy-policy\" target=\"_blank\">سياسة الخصوصية</a></li> <li><a href=\"#\">الشروط والأحكام</a></li> ... Copyright © 2024 Public Prosecution",
+      "note": "تذييل الصفحة الرئيسية الحية: رابط الشروط والأحكام href=\"#\" (غير منشور)، وكل البطاقات الداخلية href=\"#\" ولا روابط تعاميم أو PDF؛ الصفحة تعرض عناوين أخبار/إعلانات/مركز المعرفة فقط."
+    },
+    {
+      "url": "https://www.pp.gov.sa/privacy-policy",
+      "quote": "إن استخدامك لخدمات النيابة العامة يعني اطلاعك وموافقتك على سياسة الخصوصية، على ما نص عليه، وما يتم عليه من تعديلات. ... آخر تحديث لهذا الإشعار بتاريخ 15/ 5 / 1445هـ",
+      "note": "الفحص الحي 2026-12-26: HTTP 200 text/html 70,382 bytes (و/ar/privacy-policy/ 200 بحجم 70,505 bytes). سياسة خصوصية للبيانات الشخصية فقط؛ لا تذكر scraping/crawling/bots ولا تمنع الحصد ولا تحدد حقوق نشر المحتوى."
+    },
+    {
+      "url": "https://www.pp.gov.sa/ar/terms-of-use",
+      "quote": "HTTP 404 text/html 743 bytes — <title>404 Not Found</title>",
+      "note": "الفحص الحي 2026-12-26: مسارات الشروط الحالية (/ar/terms-of-use، /terms-of-use، /terms، /ar/terms، /terms-and-conditions، /ar/terms-and-conditions، /usage-policy، /disclaimer، /copyright، /open-data) كلها 404 بحجم 743 bytes؛ لا توجد صفحة شروط حالية قابلة للقراءة."
+    },
+    {
+      "url": "https://web.archive.org/web/20211028113146id_/http://pp.gov.sa/ar/terms-of-use",
+      "quote": "2. القيود على الاستخدام ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة النيابة العامة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة النيابة العامة. 3. الروابط إلى بوابتنا ... يمنع نقل أو نسخ أي من محتويات بوابة النيابة العامة أو إنشاء أية روابط إلكترونية خاصة بها أو عرض أي منها في إطار. ... 10. حقوق الملكية ... فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة النيابة العامة هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من النيابة العامة بالمملكة العربية السعودية. ويمنع منعا باتا أي تعديل لأي من محتويات البوابة.",
+      "note": "Wayback 20211028113146 (آخر لقطة 2021-10-28؛ HTTP 200، 12,897 bytes) لصفحة «الشروط والأحكام» الرسمية القديمة. لا يوجد ذكر scraping/crawling/bots/data mining صراحةً؛ النسخة الحالية غير منشورة (الرابط href=\"#\" و/ar/terms-of-use 404) فلا يمكن تأكيد سريان هذا النص الحرفي اليوم."
+    },
+    {
+      "url": "https://www.pp.gov.sa/news",
+      "quote": "HTTP 404 text/html 743 bytes — <title>404 Not Found</title>",
+      "note": "الفحص الحي: /news و/pronews و/prosecution-education و/documents-library و/knowledge و/gallery و/faq و/events و/ar/prosecution-education و/ar/documents-library و/ar/news/4711 و/sites/default/files/2019-12/employee_rules_1438.pdf كلها 404 (743 bytes)؛ /ar/ يعيد 403 (760 bytes)؛ لا RSS/Atom ولا sitemap ولا API (كلها 404)."
+    },
+    {
+      "url": "https://www.pp.gov.sa/",
+      "quote": "common.py: UA = 'Mozilla/5.0 ... Chrome/122.0 Safari/537.36'; BROWSER_HEADERS = ['Accept-Language: ar,en;q=0.9', 'Upgrade-Insecure-Requests: 1']; fetch_page(... insecure_fallback: bool = True, retries: int = 1); لا يوجد robots/Crawl-delay في common.py",
+      "note": "دليل سلوك الجالب: common.UA متصفح مزيف؛ لا قراءة لـrobots.txt أو Crawl-delay؛ insecure_fallback=True متاح لكن TLS متحقق (ssl_verify_result=0) ولم يُستخدم -k؛ البروفايل بلا ترويسات مخصصة؛ inspect_websites.py/verify_site_profile.py/probe_authorities.py يجلبون الصفحة الرئيسية فقط؛ coverage_audit.py لا يجلب."
+    },
+    {
+      "url": "https://www.pp.gov.sa/",
+      "quote": "inspection_state.json 2026-12-22: status=ok http_status=200 bytes=50218 title=\"| النيابة العامة\" total_links=12 circular_links=0; authority_probe.json: ok=true size=50218 pdf_links=0 candidates=[]; sweep_log.json 2026-12-21: found=[] notes=\"لا تعاميم داخل النافذة.\"",
+      "note": "الحالة المحفوظة متسقة مع الفحص الحي؛ لا مرشحات تعاميم ولا عناصر pp في _data/circulars.json أو manual_items.json أو arbiter_items.json ولا أصول PDF/HTML محلية (0 عناصر)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "الفحص الحي 2026-12-26: HTTP 200 text/html 23,919 bytes. bawadir_probe.py يزحف bawadir.io آليًا بـThreadPoolExecutor(8) ويحفظ اللقطة في المستودع => خرق §8(b) و§8(a). GLOBAL/SHARED لا يحدد حكم pp لوجود جالب رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\\nAllow: /\\nDisallow: /api/\\nDisallow: /en/signin\\nDisallow: /ar/signin\\n...\\nDisallow: /en/browse?\\nDisallow: /*?*partial=\\nDisallow: /*?*count=",
+      "note": "الفحص الحي: HTTP 200 text/plain; charset=utf-8 4,099 bytes، بلا Crawl-delay. مسار /en/regulators/pp?from=...&to=...&sort=newest لا يطابق أي Disallow (Allowed)، لكن شروط bawadir §8 تمنع الزحف الآلي صراحةً."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/pp?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "_data/bawadir_window.json: 14 items with regulator=pp (PP · Press Release, dates 2026-09-22..2026-10-21, sources https://pp.gov.sa/ar/news/4698..4711)",
+      "note": "pp يظهر فعلًا في لقطة مجمّع بوادر (14 عنصرًا) لذا يُدرج مكوّن bawadir_probe.py كمسألة GLOBAL/SHARED؛ pp غير موجود في arbiter_items.json ولا watch_state.json (rufof)."
+    }
+  ]
+}
