@@ -1,11 +1,18 @@
 # الهيئة العامة للمنشآت الصغيرة والمتوسطة (monshaat)
 
+## الامتثال (2026-12-26 — verdict: conditional/mitigated)
+- الجلب عبر `common.fetch_page` فقط: وكيل صادق `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` (لا انتحال متصفح)، وفحص `robots.txt` برمجياً وفق RFC 9309 longest-match مع تخطي أي Disallowed وتسجيله، وحد معدل مهذب لكل مضيف، وتحقق TLS صارم بلا `-k`/`insecure_fallback` (الشهادة سليمة `ssl_verify_result=0`).
+- المضيف `monshaat.gov.sa`/`www.monshaat.gov.sa` غير مدرج في `_data/compliance_blocklist.json`؛ كل مسارات `fetch_urls` مسموحة وفق robots.txt (الحظر يقتصر على `/core/`, `/profiles/`, `/search/`, `/user/login`, والمسارات الإدارية).
+- **الأرشيف link-only**: 0 عناصر و0 أصول محلية. لا تنزيل آلي لملفات PDF (`EXCLUDE_EXT`) ولا إعادة استضافة علنية لـ PDF/HTML كاملة أو لقطات أو صور/رسومات دون إذن خطي مسبق من الهيئة (Info@monshaat.gov.sa). أي إضافة مستقبلية: بيانات وصفية/مقتطف قصير + رابط المصدر الرسمي + إسناد «الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)» + استخدام شخصي غير تجاري، دون تعديل المحتوى ودون إيحاء برعاية رسمية.
+- أخف استخدام ممكن من JSON:API: طلب واحد لكل endpoint، واتباع `links.next` ضمن النافذة فقط عند الحاجة، وعدم الزحف الكامل لـ `sitemap.xml` (1,145 رابطاً). واجهة `pservices.monshaat.gov.sa` Real Time API غير مستخدمة ولا تعتمد عليها إلا وفق ترخيص البيانات المفتوحة. لا اعتماد على arbiter/bawadir/rufof لهذه الجهة.
+- مراجعة دورية لشروط الاستخدام (آخر تحديث 9 أكتوبر 2026) وسياسة إخلاء المسؤولية (27 أكتوبر 2026) وسياسة البيانات المفتوحة وتسجيل التاريخ في `_data/sweep_log.json`.
+
 ## الطريقة الأفضل
 الموقع الرسمي <https://monshaat.gov.sa/> مبني على **Drupal** ويكشف واجهة **JSON:API** الرسمية على:
 
 <https://monshaat.gov.sa/jsonapi>
 
-(فهرس كامل يعيد HTTP 200 ونوع `application/vnd.api+json` ويضم 1013 نوع مورد). الطريقة المفضلة للحصد الرسمي هي استخدام واجهتي JSON:API التاليتين:
+(ملاحظة تصحيحية: الفحص الحي الأحدث أظهر أن `/jsonapi` يعيد HTTP 200 `application/vnd.api+json` مع `data=[]` بعد التحويل إلى `/ar/jsonapi`؛ لا تعتمد على وصف «1013 نوع مورد». الواجهتان المستخدمتان فعلياً هما التاليتان، وتعتبران واجهتين عامتين للقراءة بلا شروط API مستقلة فيُطبق عليهما أخف استخدام ممكن):
 
 1. **الأنظمة واللوائح** (18 عنصرًا):
    <https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50>
@@ -31,7 +38,7 @@
   - 2026-11-21 — «"منشآت" تختتم فعالية "مجتمع المركبات" بالرياض» — <https://monshaat.gov.sa/ar/node/532050>
 - **لا يوجد قسم تعاميم**: المسار `/ar/circulars` يعيد 404، وفلترة JSON:API بالعنوان أو المتن (`filter[title][operator]=CONTAINS` و`filter[body.value][operator]=CONTAINS`) عن «تعميم» أو «تعاميم» في `node/regulate` و`node/content_type_news` أعادت **0 نتائج**. `node/release_content_type` يعيد بيانات فارغة (غير منشور) و`media/document` يعيد 15 مستندًا (تقارير رضا/وثائق) وليست تعاميم.
 - **الخلاصات**: `rss.xml` و`/ar/rss.xml` يعيدان HTTP 500، و`/feed` و`/atom.xml` و`/ar/feed` و`/api` ترجع 404، ولا توجد `<link rel="alternate">` للخلاصات في الصفحات.
-- **الترويسات وTLS**: TLS يتحقق طبيعيًا (`tls_insecure=false`)؛ `curl` و`User-Agent: Mozilla/5.0` وبدون ترويسات مخصصة كلها تعيد 200، و`Accept: application/vnd.api+json` مستحسن للواجهات. لا يوجد WAF. `robots.txt` يمنع `/core/` و`/profiles/` و`/search/` فقط ولا يحجب `/jsonapi` أو صفحات الأنظمة/الأخبار.
+- **الترويسات وTLS**: TLS يتحقق طبيعيًا (`tls_insecure=false`)، ولا حاجة إلى `-k`. المضيف يعيد 200 للوكيل الصادق `t3meem-archive/1.0` (المستخدم في كل الجلب) ولـ `curl`، و`Accept: application/vnd.api+json` مستحسن للواجهات. لا يوجد WAF. `robots.txt` يمنع `/core/` و`/profiles/` و`/search/` والمسارات الإدارية فقط ولا يحجب `/jsonapi` أو صفحات الأنظمة/الأخبار؛ يُفحص برمجياً في `common.fetch_page` قبل كل طلب.
 
 ## القيود
 - **لا يوجد على موقع منشآت قسم تعاميم مستقل** ولا كلمة «تعميم/تعاميم» في المحتوى المنشور ضمن الأنظمة/الأخبار؛ المتاح رسميًا هو «الأنظمة واللوائح» (18 عنصرًا فقط) و«أخبار منشآت» (545+ عنصرًا تخلط الأخبار الصحفية بالإعلانات والاستبيانات).
