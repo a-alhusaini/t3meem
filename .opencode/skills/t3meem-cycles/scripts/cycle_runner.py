@@ -57,11 +57,12 @@ def do_job(job, repo, S, logf):
         rc, out = run([sys.executable, S / 'harvest_feeds.py', '--repo', repo, '--save'], repo, 180)
         return 'feeds: ' + (out.strip().splitlines()[-1] if out.strip() else '')
     if job == 'bawadir':
-        rc, out = run([sys.executable, S / 'bawadir_probe.py', '--repo', repo], repo, 600)
-        return 'bawadir probe: ' + (out.strip().splitlines()[-1] if out.strip() else '')
+        # Compliance: bawadir.io ToS §8(b) forbids scraping; host is in
+        # _data/compliance_blocklist.json and the snapshot was scrubbed.
+        return 'bawadir: disabled by compliance policy (ToS §8(b)); no requests made'
     if job == 'rufof':
-        rc, out = run([sys.executable, S / 'watch_indexes.py', '--repo', repo], repo, 300)
-        return 'rufof watcher: ' + (out.strip().splitlines()[-1] if out.strip() else '')
+        # Compliance: rufof.com is in _data/compliance_blocklist.json.
+        return 'rufof: disabled by compliance policy (blocklist); no requests made'
     if job == 'roll':
         wp = repo / '_data/window.json'
         w = json.load(open(wp, encoding='utf-8'))
