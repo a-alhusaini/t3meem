@@ -1,0 +1,36 @@
+{
+  "id": "tga",
+  "authority": "الهيئة العامة للنقل",
+  "strategy": "html-with-headers",
+  "summary": "صفحة «التعليمات والتعاميم» البحرية في موقع الهيئة العامة للنقل لا تعرض القائمة في HTML الأولي؛ تعرضها عبر طلب AJAX رسمي إلى /ar/MediaCenter/MediaContent بمعرّف recordId=27 ونوع ActivitiesServices مع ترويسة X-Requested-With: XMLHttpRequest. استخدام pagesize=100 مع sortType=descending يعيد جميع التعاميم (84 تعميمًا) في استجابة HTML واحدة مرتّبة من الأحدث، وكل تعميم يحتوي عنوانه ورقم التعميم وسنته ورابط ملف PDF على /ar/WebSiteFile/<guid>. لا توجد خلاصة RSS/Atom أو واجهة JSON؛ هذا الطلب الرسمي هو أفضل طريقة مباشرة.",
+  "listing": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://tga.gov.sa/ar/MediaCenter/MediaContent?page=1&recordId=27&recordType=ActivitiesServices&isFile=true&sortType=descending&pagesize=100",
+      "kind": "section",
+      "headers": [
+        "X-Requested-With: XMLHttpRequest"
+      ],
+      "note": "طلب AJAX الرسمي الذي تستدعيه صفحة التعليمات والتعاميم (recordId=27). مع pagesize=100 يعيد 84 بطاقة تعميم كاملة في صفحة واحدة: العنوان (div.fs-18.fw-bold)، رقم التعميم، سنة التعميم، ورابط «تحميل الملف» إلى /ar/WebSiteFile/<guid> (PDF). sortType=descending يرتّب من الأحدث (تعميم 84 لسنة 2026) إلى الأقدم (تعميم 1 لسنة 2019)."
+    },
+    {
+      "url": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة القسم الرسمية (مرجع بشري/اكتشاف)؛ HTML الأولي يحتوي فقط على النص التعريفي وتحمّل القائمة عبر الطلب أعلاه. بدون الترويسة X-Requested-With يعيد المسار /ar/MediaCenter/MediaContent هيكل الصفحة الكامل دون بطاقات التعاميم."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://tga.gov.sa/ar/WebSiteFile/1e6e52cb-236c-410b-a0dd-7f6bd0d42322",
+      "https://tga.gov.sa/ar/WebSiteFile/eb8cecd3-f4c6-4373-91bd-24e5f0f2dd64",
+      "https://tga.gov.sa/ar/WebSiteFile/509a9f74-4b0d-4fd0-ba2e-277442284190",
+      "https://tga.gov.sa/ar/WebSiteFile/32ca270b-83f9-48cc-8f2f-438faf0ac67b",
+      "https://tga.gov.sa/ar/WebSiteFile/9bf94449-f437-4639-b346-500d12e232e3"
+    ],
+    "feeds": [],
+    "notes": "الطلب الرسمي أعاد 84 تعميمًا بحريًا (6 بطاقات لكل صفحة افتراضيًا على 14 صفحة، أو 84 دفعة واحدة مع pagesize=100)؛ أحدثها التعميم 84 لسنة 2026 «الحد من نداءات الاستغاثة الخاطئة ورفع مستوى الوعي بإجراءات استخدام أجهزة الاتصال اللاسلكية»، ثم 83 لسنة 2026 «الدليل المحدث المتعلق بمصطلح قناعة الإدارة»، و82 لسنة 2026 عن المتطلبات الوطنية لنقل المواد النووية/المشعة بحرًا، و81 لسنة 2026 عن تأشيرات البحارة، و80 لسنة 2026 عن الخطوط التوجيهية HSSC، و79 لسنة 2025 عن الدروس المستفادة من الحوادث البحرية. روابط الملفات /ar/WebSiteFile/<guid> تعيد application/pdf (مثال 5 صفحات). لا توجد خلاصة RSS/Atom (‎/ar/rss و‎/rss.xml يعيدان 404)، وsitemap.xml الرسمي (‎https://tga.gov.sa/sitemap.xml، 983 رابطًا) يضم صفحة maritime-circulars فقط دون صفحات تفاصيل التعاميم. توجد أيضًا نسخة إنجليزية من الطلب على /en/MediaCenter/MediaContent بنفس المعرّفات (6 بطاقات افتراضيًا)."
+  },
+  "limits": "يجب إرسال ترويسة X-Requested-With: XMLHttpRequest للحصول على جزء القائمة (HTML fragment بحجم ~222KB لـ 84 تعميمًا)؛ بدونها يعيد المسار صفحة الهيكل الكامل (~186KB) دون بطاقات. الاستجابة HTML وليست JSON، وتحتاج تحليل بطاقات div.card (العنوان، رقم التعميم، سنة التعميم، رابط WebSiteFile) مع فك ترميز HTML entities للأحرف العربية. الصفحة الافتراضية تعرض 6 تعاميم فقط وتحتاج ترقيم page=1..14 ما لم يُمرّر pagesize=100. لا يوجد تاريخ نشر منفصل في البطاقة (رقم التعميم والسنة فقط)، وتاريخ ملف PDF يجب استخراجه من المستند عند الحاجة. القسم المسمّى «التعليمات والتعاميم» يغطي التعاميم البحرية فقط (النقل البحري)؛ تعاميم أنشطة النقل الأخرى قد تُنشر ضمن الأخبار/الأنظمة. الموقع متاح عبر HTTPS عادي دون مشاكل TLS."
+}
