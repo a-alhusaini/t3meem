@@ -305,7 +305,7 @@
   "name": "الهيئة العامة لتنظيم الإعلام",
   "method": "manual",
   "listing": "https://gmedia.gov.sa/",
-  "notes": "تعاميم وتراخيص الإعلام — الهيئة العامة لتنظيم الإعلام — البوابة الرسمية gmedia.gov.sa بدل النطاق القديم gamr.gov.sa.",
+  "notes": "تعاميم وتراخيص الإعلام — الهيئة العامة لتنظيم الإعلام — البوابة الرسمية gmedia.gov.sa بدل النطاق القديم gamr.gov.sa. امتثال conditional: robots يسمح بمسارين API فقط (UA وصفي، فحص robots برمجيًا، TLS صارم)، وأي عنصر يبقى link-only بإسناد الهيئة دون إعادة استضافة PDF/HTML.",
   "bawadir_id": "gmedia"
  },
  {
