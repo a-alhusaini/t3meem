@@ -1,0 +1,38 @@
+{
+  "id": "hasi",
+  "authority": "الهيئة العليا للأمن الصناعي (HASI)",
+  "strategy": "html-section",
+  "summary": "موقع الهيئة العليا للأمن الصناعي (sais.gov.sa) موقع ثابت (HTML) بلا WAF؛ الصفحة الرسمية للوائح /ar/regulations-ar.html تجمع اللوائح والاشتراطات الصادرة بقرارات إدارية مع روابط PDF مباشرة، وصفحة /ar/news-main-ar.html تجمع أخبار الهيئة وإعلاناتها. تُجلب الصفحتان مباشرة عبر curl دون رؤوس خاصة.",
+  "listing": "https://sais.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://sais.gov.sa/ar/regulations-ar.html",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية للوائح والاشتراطات؛ تحتوي بطاقات قرارات إدارية وروابط PDF مباشرة (/assets/images/regulation1.pdf وregulation2.pdf)"
+    },
+    {
+      "url": "https://sais.gov.sa/ar/news-main-ar.html",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة أخبار الهيئة وإعلاناتها مع روابط صفحات الأخبار التفصيلية"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://sais.gov.sa/ar/regulations-ar.html",
+      "https://sais.gov.sa/ar/news-main-ar.html",
+      "https://sais.gov.sa/assets/images/regulation1.pdf",
+      "https://sais.gov.sa/assets/images/regulation2.pdf",
+      "https://sais.gov.sa/ar/news-autherity-stratigic.html",
+      "https://sais.gov.sa/ar/news-autherity-program.html",
+      "https://sais.gov.sa/ar/news-cooperation-agreement.html",
+      "https://sais.gov.sa/ar/news-commission-Industrial.html",
+      "https://sais.gov.sa/ar/news-signing-cooperation-king-saud-university.html"
+    ],
+    "feeds": [],
+    "notes": "الموقع ثابت بلا RSS/Atom ولا JSON API ولا sitemap.xml فعلي (أي مسار غير موجود يعيد صفحة الرئيسية 200 HTML). لا توجد صفحة تعاميم منفصلة؛ التعاميم/القرارات تظهر كبطاقات لوائح في regulations-ar.html مع PDFs. روابط PDF في الصفحة نسبية (../../assets/images/regulation1.pdf) وتُحل إلى https://sais.gov.sa/assets/images/regulation1.pdf. صفحة الأخبار تعرض 5 أخبار روابطها ../ar/news-*.html. الجذر https://sais.gov.sa/ يعيد 302 إلى /ar/."
+  },
+  "limits": "الموقع ثابت وخفيف ولا يتطلب رؤوسًا خاصة أو حل TLS؛ لكن عدد اللوائح/الأخبار المعروضة محدود (لوائحان PDF و5 أخبار في الصفحات الحالية) ولا يوجد أرشيف/ترقيم صفحات أو خلاصة RSS، وبعض بطاقات اللوائح المعطلة (href=\"#\") لا تحتوي ملفًا. لا توجد صفحة تعاميم دورية منفصلة، لذا يجب متابعة تغيّر regulations-ar.html وnews-main-ar.html."
+}
