@@ -1,0 +1,285 @@
+{
+  "id": "zatca",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت جميع مسارات موقع zatca.gov.sa المستخدمة في البروفايل (_data/fetch_profiles/zatca.json)، والإدراج في _data/authorities.json، وسكربتات common/inspect_websites/verify_site_profile/monitor/coverage_audit، وخلاصة RSS في _data/feeds.json. robots.txt على zatca.gov.sa يعيد HTTP 200 ويحظر /_layouts/ و/_vti_bin/ و/_catalogs/ بلا Crawl-delay؛ وخلاصة RSS في feeds.json تستخدم المسار https://zatca.gov.sa/_layouts/15/feed.aspx... المحظور صراحةً، وharvest_feeds.py (الذي يستدعيه monitor.py وci.sh تلقائيًا) يجلبه دون فحص robots — مخالفة robots قائمة. كذلك شروط الاستخدام الرسمية (/ar/Pages/Terms.aspx و/en/Pages/Terms.aspx) لا تمنع الحصد الآلي بعبارة صريحة لكنها تحظر اعتراض التشغيل/التحميل غير المعقول، وتقصر الاستفادة على الاستخدام الشخصي وغير الربحي مع الإسناد، وتمنع نسخ/توزيع/عرض المحتوى علنًا دون موافقة خطية مسبقة؛ والمشروع يعيد نشر نسختين HTML كاملتين من الموقع علنًا في assets/html. سُجلت كذلك مخالفة شروط bawadir.io (المادة 8) كمسألة GLOBAL/SHARED لأن لقطة بوادر تضم 18 عنصر zatca، لكن الحكم noncompliant قائم أصلًا على مسار robots المحظور في الموقع الرسمي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/zatca.json + inspect_websites.py — البروفايل الرسمي (صفحات HTML ثابتة + واجهات PortalHandler JSON + PDFs/sitemap مكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/excise-tax.aspx",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ZakatRegulations.aspx",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/InformationExchange/CircularsDocuments&viewName=Home",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ExsiseRules.pdf",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ZakatRegulation_1445.pdf",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/Implmenting%20Regulations%20of%20the%20VAT%20Law.pdf",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/%d8%a7%d9%84%d9%82%d8%b1%d8%a7%d8%b1%d8%a7%d8%aa%20%d9%88%d8%a7%d9%84%d8%aa%d8%b9%d8%a7%d9%85%d9%8a%d9%85%20%d8%a7%d9%84%d8%ae%d8%a7%d8%b5%d8%a9%20%d8%a8%d8%b6%d8%b1%d9%8a%d8%a8%d8%a9%20%d8%a7%d9%84%d8%a7%d8%b3%d8%aa%d9%82%d8%b7%d8%a7%d8%b9.pdf",
+        "https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_UndocumentedAccounts.pdf",
+        "https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_Nationality_Tax_Residency.pdf",
+        "https://zatca.gov.sa/sitemap.xml",
+        "https://zatca.gov.sa/sitemap0.xml",
+        "https://zatca.gov.sa/sitemap_mobile0.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://zatca.gov.sa/robots.txt أعاد HTTP 200 (text/plain، 134 bytes): «User-agent: *\\nDisallow: /_layouts/\\nDisallow: /_vti_bin/\\nDisallow: /_catalogs/\\nSitemap: https://zatca.gov.sa:443/sitemap.xml». لا توجد Allow ولا Crawl-delay. وفق RFC 9309 longest-match: كل مسارات البروفايل تبدأ بـ /ar/ (صفحات /ar/RulesRegulations/... وواجهات /ar/_LAYOUTS/15/... وPDFs تحت /ar/...)، ولا تبدأ بأي من البادئات الثلاثة المحظورة، لذلك لا تنطبق عليها أي قاعدة Disallow والافتراضي مسموح. مجموعتا UA (common.UA = Chrome/122 ومتصفح البروفايل Mozilla/5.0) تطابقان User-agent: *، والنتيجة نفسها. المسار /sitemap.xml غير محظور.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx",
+        "https://zatca.gov.sa/en/Pages/Terms.aspx",
+        "https://zatca.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية متاحة على /ar/Pages/Terms.aspx (HTTP 200، 318,152 bytes، آخر تحديث 09 يونيو 2026) و/en/Pages/Terms.aspx (HTTP 200، 312,496 bytes، آخر تحديث 26 Aug 2026)، وسياسة الخصوصية على /ar/Pages/PrivacyPolicy.aspx (HTTP 200، آخر تحديث 29 يناير 2025) وتشير إلى أن السياسة جزء من «شروط وأحكام استخدام الموقع». لا يرد نص صريح يمنع الحصد/الزحف/الروبوتات/data mining، لكن «قيود استخدام البوابة» تمنع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح لبوابة…» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبيرًا أو بصورة غير مناسبة على البنية التحتية…». و«حقوق الملكية» تسمح فقط بالاستفادة الشخصية وغير الربحية مع الإشارة إلى البوابة كمصدر، وتمنع «بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو استنساخ، أو إعادة طبع، أو تحميل، أو إعلان، أو نقل، أو توزيع، أو العرض علنًا، أو تحرير، أو إنشاء أعمال مشتقة … للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». واجهة PortalHandler.ashx مسار SharePoint داخلي غير موثق بلا شروط API عامة.",
+      "issues": [
+        "البروفايل يستخدم ترويسة «User-Agent: Mozilla/5.0» (متصفح مزيف غير وصفي) ويتغلب على common.UA (Chrome/122)؛ لا معرّف t3meem أو جهة اتصال",
+        "واجهة PortalHandler.ashx?op=LoadItems تحت /ar/_LAYOUTS/15/GAZTInternet/ مسار SharePoint مخصص داخلي/غير موثق بلا سياسة API عامة؛ يُستخدم لفهرسة 45+298+784+11 عنصرًا",
+        "لا يفحص common.fetch_page ولا inspect_websites.py ملف robots.txt أو Crawl-delay برمجيًا (السماح الحالي للبروفايل صدفةً)",
+        "البروفايل يوسم روابط PDF كاملة للتنزيل/الأرشفة اليدوية؛ inspect/verify لا ينزلان PDF تلقائيًا (EXCLUDE_EXT)، لكن أي أرشفة أو إعادة نشر لاحقة تتطلب موافقة خطية مسبقة وفق شروط الاستخدام"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/feeds.json (zatca_rss) + harvest_feeds.py + monitor.py — خلاصة RSS تحت /_layouts/ (المسار المحظور في robots.txt)",
+      "strategy": "rss",
+      "urls": [
+        "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt على https://zatca.gov.sa/robots.txt (HTTP 200، 134 bytes) يحتوي «User-agent: *\\nDisallow: /_layouts/». مسار الخلاصة هو /_layouts/15/feed.aspx (يبدأ بـ /_layouts/)، وأطول قاعدة مطابقة له هي Disallow: /_layouts/ (لا توجد Allow أطول)؛ لذلك هو **Disallowed** لكلٍّ من common.UA (Chrome/122) وUA البروفايل (Mozilla/5.0) لأن كليهما يطابق المجموعة *. لا يوجد Crawl-delay. جلب الخلاصة فعليًا أعاد HTTP 200 text/xml (12–14 KB) لكن curl انقطع بـ OpenSSL unexpected eof (exit 56) وهو ما يفسر عدم استقرار الخلاصة، ومع ذلك الطلب نفسه يقع على مسار محظور.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx",
+        "https://zatca.gov.sa/en/Pages/Terms.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام لا تذكر RSS أو الحصد صراحة، لكنها تمنع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للبوابة» والتحميل غير المعقول، وتشترط الإسناد للاستخدام الشخصي/غير الربحي وتمنع النسخ/إعادة النشر للجمهور دون موافقة. المخالفة الحاسمة هنا هي robots.txt لا الشروط.",
+      "issues": [
+        "مخالفة robots.txt قائمة: harvest_feeds.py يجلب كل مدخل في _data/feeds.json، ومدخل zatca_rss هو https://zatca.gov.sa/_layouts/15/feed.aspx... المحظور بـ Disallow: /_layouts/",
+        "monitor.py (الخطوة 8) يستدعي harvest_feeds.py تلقائيًا كل دورة، وci.sh يشغّل monitor.py؛ لذلك الطلب المحظور يتكرر آليًا",
+        "common.fetch_page لا يقرأ robots.txt ولا يمنع المسارات المحظورة",
+        "الخلاصة بطيئة/تنقطع (OpenSSL unexpected eof) ويجري إعادة محاولة واحدة (retries=1) عبر common.fetch"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لطلبات zatca",
+      "strategy": "http-client",
+      "urls": [
+        "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default"
+      ],
+      "robots": "partial",
+      "robots_evidence": "common.fetch_page يُستخدم لجلب المسارات المسموحة (/ar/...) ولجلب مسار الخلاصة المحظور (/_layouts/15/feed.aspx) معًا. robots.txt: User-agent: * / Disallow: /_layouts/ / Disallow: /_vti_bin/ / Disallow: /_catalogs/؛ لا Crawl-delay. لا يوجد في common.py أي قراءة أو تطبيق لـ robots.txt، لذا مروره على مسار محظور غير محجوب.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx"
+      ],
+      "terms_findings": "الطلبات الفردية خفيفة (HTML ~190–290KB، JSON 22KB–574KB) مع كاش 900 ثانية وretries=1؛ لا تجاوز WAF/CAPTCHA/login ولا ترويسات خفية. لكن UA المتصفح المزيف (Mozilla/5.0/Chrome) غير وصفي، ولا احترام لـ robots.txt. سقوط TLS غير المتحقق (-k) مُفعّل كـ fallback عام لكنه لم يُستخدم مع zatca (tls_insecure=false في inspection_state؛ TLS العادي نجح).",
+      "issues": [
+        "لا يقرأ robots.txt ولا يحترم Disallow (المسار /_layouts/15/feed.aspx يُجلب فعليًا)",
+        "User-Agent مزيف/غير وصفي (common.UA = Chrome/122، وترويسة البروفايل Mozilla/5.0)",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أي خطأ TLS (غير مُفعّل حاليًا لـ zatca لكنه خطر مشترك)",
+        "لا حدود معدل صريحة/تأخير بين الطلبات؛ يعتمد على الكاش وretries=1"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل (أول 6 مصادر)",
+      "strategy": "html-section",
+      "urls": [
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/excise-tax.aspx",
+        "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/ZakatRegulations.aspx",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default",
+        "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/InformationExchange/CircularsDocuments&viewName=Home"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الستة المفحوصة في live_proof كلها تحت /ar/ و/ar/_LAYOUTS/... ولا تبدأ بأي بادئة Disallow في robots.txt (/_layouts/, /_vti_bin/, /_catalogs/)، فلا تنطبق عليها قاعدة والافتراضي مسموح وفق RFC 9309. لا Crawl-delay. live_proof يجلب أول 6 مصادر فقط بـ force=True.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx"
+      ],
+      "terms_findings": "6 طلبات HTML/JSON خفيفة لكل تحقق حي بلا PDF، فلا تخالف بند التحميل غير المعقول؛ لكنها ترث UA المزيف من common.py/البروفايل ولا تفحص robots.txt.",
+      "issues": [
+        "force=True يتجاوز الكاش في كل تحقق (حجم 6 مصادر فقط)",
+        "لا يفحص robots.txt برمجيًا ويستخدم UA متصفح مزيفًا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py + inspect_websites.py — الإدراج والصفحات المكتشفة",
+      "strategy": "html-listing",
+      "urls": [
+        "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+        "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Submit-VAT-Return-for-Nov-2026.aspx",
+        "https://zatca.gov.sa/ar/MediaCenter/Pages/default.aspx",
+        "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx",
+        "https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Government-Announcement-18-Nov-2026.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل هذه الصفحات تحت /ar/MediaCenter/... ولا تبدأ بأي بادئة محظورة (/_layouts/, /_vti_bin/, /_catalogs/)؛ robots.txt HTTP 200 بلا Crawl-delay، لذلك جميعها allowed وفق RFC 9309. probe_authorities.py يجلب listing عبر common.fetch_page؛ inspect_websites.py يستخدم مصادر البروفايل أولًا عند وجوده ثم يتبع حتى صفحتين داخليتين مكتشفتين.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx"
+      ],
+      "terms_findings": "جلب الصفحات الإعلامية العامة خفيف ولا يتعارض مع قيود الاستخدام ما لم يُعد نشر المحتوى للجمهور؛ الشروط تمنع النسخ/التوزيع/العرض العلني دون موافقة خطية مسبقة وتشترط الإسناد للاستخدام غير الربحي/الشخصي.",
+      "issues": [
+        "inspect_websites.py يكتشف رابط RSS في <link> ويخزنه في feeds لكنه لا يجلبه؛ الجلب الفعلي يقع في harvest_feeds.py على المسار المحظور",
+        "probe_authorities.py يستخدم common.fetch_page بلا فحص robots وUA مزيف"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/circulars.json + _data/manual_items.json + assets/html/zatca-*.html — إعادة استضافة نسختين HTML كاملتين علنًا",
+      "strategy": "snapshot-archive",
+      "urls": [
+        "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx",
+        "https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Government-Announcement-18-Nov-2026.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "صفحتا المصدر تحت /ar/MediaCenter/... وكلتاهما HTTP 200 (254,516 و250,765 bytes) ومسموحتان في robots.txt (لا قاعدة Disallow مطابقة، لا Crawl-delay). إعادة الاستضافة نفسها محلية في assets/html ولا يجريها سكربت شبكي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://zatca.gov.sa/ar/Pages/Terms.aspx",
+        "https://zatca.gov.sa/en/Pages/Terms.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (حقوق الملكية) تنص: «لا يجوز بأي شكل من الأشكال بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو استنساخ، أو إعادة طبع، أو تحميل، أو إعلان، أو نقل، أو توزيع، أو العرض علنًا، أو تحرير، أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من هيئة الزكاة والضريبة والجمارك»؛ وتسمح فقط بالاستخدام الشخصي وغير الربحي مع الإشارة إلى البوابة كمصدر. المشروع يحفظ ويعرض علنًا نسختين HTML كاملتين (zatca-topup-tax.html ~254KB وzatca-1118.html ~250KB) مع رابط المصدر والإسناد، وهذا يلامس منع النسخ/العرض العلني دون موافقة خطية مسبقة.",
+      "issues": [
+        "إعادة نشر HTML كامل للصفحتين علنًا في assets/html دون موافقة خطية مسبقة من الهيئة — تعارض محتمل/قائم مع بند حقوق الملكية (العرض/النسخ للجمهور دون إذن)",
+        "الإسناد موجود (entity + source link) لكنه لا يعفي من شرط الموافقة الخطية المسبقة للنشر العلني",
+        "يجب حذف النسخ الكاملة أو الاكتفاء ببيانات وصفية/مقتطف قصير ورابط رسمي، أو الحصول على موافقة كتابية"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + coverage_audit.py (لقطة _data/bawadir_window.json تضم 18 عنصر zatca)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/zatca?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 (text/plain 4,099 bytes): User-agent: * مع Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=؛ مسارات /en/regulators و/en/regulators/zatca?... مسموحة ولا Crawl-delay. الحظر هنا في شروط خدمة بوادر لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.».",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا عبر common.fetch وThreadPoolExecutor(8) — يخالف البند 8(b) صراحةً؛ لا يُستخدم هذا كأساس لحكم zatca لأن لديها سكربت/بروفايل رسمي مباشر، لكنه مخالفة مشتركة مسجلة",
+        "GLOBAL/SHARED: لقطة _data/bawadir_window.json تضم 18 عنصرًا لـ regulator=zatca (Press Release) وتقرأها coverage_audit.py؛ النسخ/الاستخدام خارج الاستخدام الداخلي يلامس البند 8(a)",
+        "arbiter وrufof لا يُستخدمان لـ zatca: لا عنصر لـ zatca في _data/arbiter_items.json، وwatch_indexes.py يغطي sama/ia/moj/momah/hrsd فقط"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://zatca.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 134 bytes): User-agent: * / Disallow: /_layouts/ / Disallow: /_vti_bin/ / Disallow: /_catalogs/ / Sitemap: https://zatca.gov.sa:443/sitemap.xml؛ لا Allow ولا Crawl-delay. www.zatca.gov.sa/robots.txt يعيد 200 بنفس الحجم 134 bytes، وeservices.zatca.gov.sa/robots.txt يعيد 404 (المضيف غير مستخدم في أي سكربت/بروفايل لـ zatca؛ مذكور فقط في docs/sources.md وbacklog).",
+    "وفق RFC 9309 (longest-match، مطابقة المسار SHOULD case-sensitive): مسارات البروفايل والإدراج والتغطية على zatca.gov.sa تبدأ بـ /ar/ (صفحات HTML تحت /ar/RulesRegulations/...، واجهات JSON تحت /ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx، PDFs تحت /ar/...) ولا تطابق أي بادئة Disallow → مسموحة. المسار https://zatca.gov.sa/_layouts/15/feed.aspx... في _data/feeds.json يطابق Disallow: /_layouts/ → Disallowed لكل من common.UA وUA البروفايل (كلاهما ضمن User-agent: *).",
+    "مخالفة robots قائمة: harvest_feeds.py يقرأ _data/feeds.json ويجلب مدخل zatca_rss المحظور عبر common.fetch؛ monitor.py يستدعي harvest_feeds.py تلقائيًا في كل دورة (الخطوة 8) وci.sh يشغّل monitor.py، ولا يفحص common.fetch_page robots.txt. هذا سبب كافٍ لحكم noncompliant.",
+    "الشروط الرسمية موجودة فعليًا: https://zatca.gov.sa/ar/Pages/Terms.aspx (HTTP 200، 318,152 bytes، «شروط الاستخدام»، آخر تحديث 09 يونيو 2026) وhttps://zatca.gov.sa/en/Pages/Terms.aspx (HTTP 200، 312,496 bytes، «Terms of Use»، آخر تحديث 26 Aug 2026). الصفحة غير مرتبطة من تذييل الصفحة الرئيسية/الأخبار (الرابط الظاهر فقط سياسة الخصوصية /ar/Pages/PrivacyPolicy.aspx) لكنها صفحة رسمية حية، وسياسة الخصوصية (آخر تحديث 29 يناير 2025) تنص أن السياسة «جزءًا لا يتجزأ من شروط وأحكام استخدام الموقع».",
+    "لا يوجد في شروط الاستخدام نص صريح يمنع الحصد/الزحف/الروبوتات/data mining. الموجود: منع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للبوابة»، ومنع «أي إجراء يفرض حملًا غير معقول أو كبيرًا أو بصورة غير مناسبة على البنية التحتية»، وشرط الروابط: يحظر نقل/نسخ محتويات البوابة أو إنشاء روابط إلكترونية لها إلا بوضع روابط صفحات البوابة في مواقع لا تتعارض مع أهدافها.",
+    "حقوق الملكية في الشروط تقصر الاستفادة على «المستخدم الشخصي وللاستخدام غير الربحي» مع الإشارة إلى البوابة كمصدر، وتمنع صراحةً البيع/الترخيص/الإيجار/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض علنًا/التحرير/الأعمال المشتقة «للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». كما «يمنع منعًا باتًا أي تعديل لأي من محتويات البوابة».",
+    "المشروع يعيد استضافة نسختين HTML كاملتين علنًا: assets/html/zatca-topup-tax.html (~254KB) وassets/html/zatca-1118.html (~250KB) المرتبطتين بعنصرين في _data/circulars.json و_data/manual_items.json بمصدر رسمي وإسناد entity «هيئة الزكاة والضريبة والجمارك». الإسناد موجود لكن النشر العلني الكامل يلامس بند حقوق الملكية الذي يشترط موافقة خطية مسبقة للنسخ/العرض للجمهور.",
+    "واجهات PortalHandler.ashx?op=LoadItems تحت /ar/_LAYOUTS/15/GAZTInternet/ (أربع نقاط: Taxes/Pages، Elan/Pages، CircularsDocuments، News/Pages) تعيد HTTP 200 application/json بأحجام 22,485 / 150,578 / 4,963 / 574,479 bytes. هي SharePoint HTTP handler مخصص غير موثق ولا توجد شروط API عامة؛ استخدامها لفهرسة مئات العناصر خارج الواجهات العلنية المنشورة قد يكون هشًا/غير مصرح به صراحة في أي سياسة API.",
+    "سلوك الطلبات: common.fetch_page يستخدم UA متصفح مزيف Chrome/122، والبروفايل يفرض «User-Agent: Mozilla/5.0» و«Accept: application/json» (غير وصفيين). لا يوجد تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية. سقوط TLS -k موجود في common.py كـ fallback لكن لم يُستخدم مع zatca (TLS العادي ناجح، tls_insecure=false).",
+    "المعدل/الحجم مهذب نسبيًا: inspect_websites يفحص ~7 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة، thread pool 12 على مستوى الجهات مع معالجة متسلسلة لكل جهة، كاش 900 ثانية، retries=1، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا؛ verify_site_profile يجلب 6 مصادر بـ force؛ harvest_feeds يجلب خلاصة واحدة بطيئة/تنقطع (OpenSSL unexpected eof).",
+    "خلاصة RSS: جلب https://zatca.gov.sa/_layouts/15/feed.aspx?... أعاد HTTP 200 text/xml (12–14KB، بداية RSS صحيحة) مع انقطاع curl 56؛ sitemap.xml يعيد فهرسًا إلى sitemap0.xml وsitemap_mobile0.xml وكلاهما urlset فارغ (0 رابط، ~161–225 bytes).",
+    "GLOBAL/SHARED: bawadir_probe.py يزحف إلى bawadir.io (بما فيه /en/regulators/zatca) عبر ThreadPoolExecutor(8) وcommon.fetch، بينما البند 8(b) من شروط bawadir.io يمنع scrape/crawl/robot/automated means والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي؛ _data/bawadir_window.json يضم 18 عنصر zatca وcoverage_audit.py يقرأ اللقطة. هذه مخالفة مشتركة مسجلة ولا تُستخدم وحدها لتحديد حكم zatca.",
+    "arbiter وrufof غير مستخدمين لـ zatca (لا ذكر لـ zatca في arbiter_items.json/circulars، وwatch_indexes.py يغطي خمس جهات أخرى فقط). لا توجد إعادة استضافة PDF لـ zatca في assets/pdf؛ الأرشيف يحتوي فقط نسختي HTML المذكورتين."
+  ],
+  "required_changes": [
+    "إزالة مدخل zatca_rss من _data/feeds.json أو استبداله بمصدر غير محظور، والتوقف عن أي طلب إلى https://zatca.gov.sa/_layouts/15/feed.aspx... لأن مسار /_layouts/ محظور صراحةً في robots.txt (Disallow: /_layouts/) — يجب تنفيذ ذلك قبل أي تشغيل لـ monitor.py/ci.sh.",
+    "إضافة فحص robots.txt برمجيًا في common.fetch_page (أو طبقة قبل الطلبات) يحترم RFC 9309 ويطبق Disallow وCrawl-delay قبل الجلب، مع تسجيل/تخطي أي مسار محظور بدل جلبه.",
+    "معالجة إعادة الاستضافة العلنية للمحتوى: حذف نسختي assets/html/zatca-topup-tax.html وzatca-1118.html الكاملتين أو تقليصهما إلى بيانات وصفية/مقتطف قصير مع رابط المصدر الرسمي والإسناد، أو الحصول على موافقة خطية مسبقة من هيئة الزكاة والضريبة والجمارك قبل النشر/النسخ العلني وفق بند حقوق الملكية في /ar/Pages/Terms.aspx.",
+    "استبدال User-Agent المزيف («Mozilla/5.0» في البروفايل وChrome/122 في common.UA) بمعرّف وصفي يذكر t3meem والغرض وجهة اتصال، وتقييد/تسجيل سقوط TLS -k بدل تفعيله الصامت.",
+    "توثيق/تقليل الاعتماد على واجهة PortalHandler.ashx غير الموثقة تحت /ar/_LAYOUTS/15/GAZTInternet/ (مثلًا الاكتفاء بصفحات HTML الثابتة أو طلب توضيح/إذن من الهيئة)، والبقاء على معدل منخفض وكاش وعدم تنزيل PDF تلقائيًا.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي؛ إزالة الاعتماد على _data/bawadir_window.json في coverage_audit.py إن أمكن."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض للطلبات الرسمية (~7 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة، كاش 900s، retries=1، بلا تنزيل PDF تلقائي) وعدم توسيع الفهرسة إلى زحف كامل عبر PortalHandler.",
+    "إبقاء الإسناد الرسمي ورابط المصدر في كل عنصر (entity «هيئة الزكاة والضريبة والجمارك» وsource إلى zatca.gov.sa) وعدم تعديل المحتوى أو الإيحاء برعاية رسمية.",
+    "طلب موافقة كتابية من الهيئة قبل أي إعادة نشر علني كامل لأي صفحة/PDF، والامتناع عن أي استخدام تجاري.",
+    "مراقبة robots.txt دوريًا (خصوصًا /_layouts/ و/_catalogs/ و/_vti_bin/) وعدم إضافة مضيف/مسار جديد دون تقييم RFC 9309.",
+    "توثيق سبب أي استثناء TLS مستقبلًا وتفضيل تثبيت سلسلة الشهادة بدل curl -k، مع إبقاء التحقق TLS مفعّلًا لـ zatca (ناجح حاليًا).",
+    "معالجة GLOBAL/SHARED الخاصة ببوادر بشكل منفصل ضمن تدقيق المجمّعات (arbiter/bawadir/rufof) دون تعليق حكم zatca عليها."
+  ],
+  "evidence": [
+    {
+      "url": "https://zatca.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /_layouts/\nDisallow: /_vti_bin/\nDisallow: /_catalogs/\n\n\nSitemap: https://zatca.gov.sa:443/sitemap.xml",
+      "note": "HTTP 200، text/plain، 134 bytes، عبر curl -A Mozilla/5.0؛ لا Allow ولا Crawl-delay. www.zatca.gov.sa/robots.txt يعيد 200 بنفس 134 bytes؛ eservices.zatca.gov.sa/robots.txt يعيد HTTP 404 (host غير مستخدم في السكربتات)."
+    },
+    {
+      "url": "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?><rss version=\"2.0\"><channel><title>هيئة الزكاة والضريبة والجمارك</title>...",
+      "note": "HTTP 200 text/xml (12,288–14,336 bytes) مع انقطاع curl: (56) OpenSSL SSL_read unexpected eof. مساره /_layouts/15/feed.aspx مطابق لـ Disallow: /_layouts/ في robots.txt → محظور لكل UA ضمن *. وهو المدخل zatca_rss في _data/feeds.json والمجلوب عبر harvest_feeds.py."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/Pages/Terms.aspx",
+      "quote": "استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الزكاة والضريبة والجمارك.\nالقيام بأي إجراء يفرض حملًا غير معقول أو كبيرًا أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الزكاة والضريبة والجمارك.",
+      "note": "HTTP 200 text/html 318,152 bytes، العنوان «شروط الاستخدام»، آخر تحديث 09 يونيو 2026 11:05 م. بند «قيود استخدام البوابة»؛ لا يذكر الحصد/الزحف صراحة."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/Pages/Terms.aspx",
+      "quote": "فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأي معلومات منشورة عليها، مع ضرورة الإشارة إلى أن بوابة هيئة الزكاة والضريبة والجمارك هي مصدر ذلك المحتوى وتلك المعلومات.\nوعلى الجانب الآخر لا يجوز بأي شكل من الأشكال بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو استنساخ، أو إعادة طبع، أو تحميل، أو إعلان، أو نقل، أو توزيع، أو العرض علنًا، أو تحرير، أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من هيئة الزكاة والضريبة والجمارك بالمملكة العربية السعودية.",
+      "note": "بند «حقوق الملكية». يسمح بالاستخدام الشخصي/غير الربحي مع الإسناد، ويمنع النسخ/التحميل/العرض العلني/التوزيع للجمهور أو تجاريًا دون موافقة خطية مسبقة. يليه: «ويمنع منعًا باتًا أي تعديل لأي من محتويات البوابة»."
+    },
+    {
+      "url": "https://zatca.gov.sa/en/Pages/Terms.aspx",
+      "quote": "Furthermore, it is not allowed under any circumstances to sell, license, rent, modify, copy, imitate, re-print, download, advertise, transfer, distribute, publicly display, edit, or create works derived from any of this portal's materials or content for audience or commercial purposes without obtaining a previous written acceptance from the Zakat, Tax and Customs Authority (ZATCA) in the Kingdom of Saudi Arabia.",
+      "note": "HTTP 200 text/html 312,496 bytes، العنوان «Terms of Use»، آخر تحديث 26 Aug 2026 01:34 PM. تأكيد إنجليزي لبند حقوق الملكية؛ وقبله يقتصر الاستخدام على personal and non-profit usage مع الإشارة إلى البوابة كمصدر. وبند Links يمنع نقل/نسخ أي محتوى أو إنشاء روابط إلا بالشروط المذكورة."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/Pages/PrivacyPolicy.aspx",
+      "quote": "وتعد سياسة الخصوصية هذه جزءًا لا يتجزأ من شروط وأحكام استخدام الموقع وجميع المنصات والتطبيقات التابعة له والخدمات المباشرة الموجودة على الموقع.",
+      "note": "HTTP 200 text/html 344,055 bytes، العنوان «سياسة الخصوصية»، آخر تحديث 29 يناير 2025م؛ النسخة الإنجليزية /en/Pages/PrivacyPolicy.aspx HTTP 200 330,986 bytes. لا تتضمن منعًا صريحًا للحصد الآلي."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home",
+      "quote": "[{\"DocIcon\":\"aspx\",\"LinkFilename\":\"ZakatRegulations.aspx\",...}]",
+      "note": "HTTP 200 application/json 22,485 bytes؛ واجهات أخرى: Elan 150,578 bytes، CircularsDocuments 4,963 bytes، News 574,479 bytes. المسار تحت /ar/_LAYOUTS/15/GAZTInternet/ لا يبدأ بـ /_layouts/ لذلك غير محظور في robots.txt، لكنه SharePoint handler داخلي/غير موثق بلا شروط API عامة."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
+      "quote": "HTTP 200 SIZE:249414 CT:text/html; charset=utf-8",
+      "note": "صفحة HTML ثابتة من البروفايل، تحتوي رابط PDF بعنوان «القرارات والتعاميم». الصفحات المماثلة excise-tax.aspx وZakatRegulations.aspx أعادت 200 (260,267 و249,792 bytes)."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Documents/ExsiseRules.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf 430,113 bytes. البروفايل يوسم روابط PDF للتنزيل اليدوي؛ inspect_websites.py لا ينزل PDFs تلقائيًا لأن EXCLUDE_EXT يتضمن .pdf."
+    },
+    {
+      "url": "https://zatca.gov.sa/sitemap.xml",
+      "quote": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"><sitemap><loc>https://zatca.gov.sa:443/sitemap0.xml</loc></sitemap><sitemap><loc>https://zatca.gov.sa:443/sitemap_mobile0.xml</loc></sitemap></sitemapindex>",
+      "note": "HTTP 200 text/xml 351 bytes. sitemap0.xml (161 bytes) وsitemap_mobile0.xml (225 bytes) كلاهما urlset فارغ بـ 0 رابط؛ robots.txt يشير إلى sitemap.xml."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Domestic-Minimum-Top-Up-Tax-on-MNEs.aspx",
+      "quote": "assets/html/zatca-topup-tax.html (254,498 bytes) وassets/html/zatca-1118.html (250,747 bytes)",
+      "note": "صفحتا المصدر HTTP 200 (254,516 و250,765 bytes). العنصران في _data/circulars.json و_data/manual_items.json يحتويان source الرسمي وentity «هيئة الزكاة والضريبة والجمارك» وhtml إلى نسخة كاملة محفوظة علنًا في assets/html — إعادة استضافة HTML كامل دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مسارات /en/regulators و/en/regulators/zatca?from=...&to=...&sort=newest غير محظورة في robots، لا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes، Effective 29 August 2026. GLOBAL/SHARED: bawadir_probe.py يزحف آليًا إلى bawadir.io؛ لقطة _data/bawadir_window.json تضم 18 عنصر regulator=zatca تُقرأ في coverage_audit.py."
+    },
+    {
+      "url": "https://eservices.zatca.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 404 ... HTTP:404 SIZE:101",
+      "note": "مضيف eservices.zatca.gov.sa غير مستخدم في أي بروفايل/سكربت لـ zatca (مذكور فقط في docs/sources.md وcycle-backlog كمرشح مستقبلي يدوي)؛ robots.txt يعيد 404. لم يُجرَ أي طلب آخر لهذا المضيف."
+    }
+  ]
+}
