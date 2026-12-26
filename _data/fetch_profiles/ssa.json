@@ -1,0 +1,67 @@
+{
+  "id": "ssa",
+  "authority": "الهيئة السعودية للفضاء",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي ssa.gov.sa (Umbraco + مكوّنات Angular) لا يعرض قوائم الأخبار/الإعلانات في HTML الثابت؛ مصدره الرسمي هو بوابة JSON تحت https://ssa.gov.sa/APIGW/<lang>/api/. لا يوجد قسم مخصص للتعاميم ولا خلاصة RSS/Atom؛ البحث الرسمي عن «تعميم» و«التعاميم» يعيد 0 نتائج، وصفحة الأنظمة واللوائح تحيل فقط إلى تنظيم الوكالة على موقع هيئة الخبراء (laws.boe.gov.sa). أفضل طريقة حصد رسمية هي POST /APIGW/ar/api/NewsSearch/GetNews (يعيد كل 210 أخبار/إعلانات بحقول title/url/date/brief/description) وPOST /APIGW/ar/api/Search للبحث الداخلي، مع GET /APIGW/ar/api/HomepageSections/GetHomepageSections كفحص خفيف يعيد أحدث 6 أخبار وأقسام الرئيسية. تُستخدم صفحة الأنظمة واللوائح وsitemap.xml للاكتشاف والتحقق. الموقع يحتاج TLS غير متحقق منه تلقائيًا (سلسلة الشهادة غير مكتملة في بيئة الفحص) ولا يحتاج ترويسات خاصة سوى Content-Type/Accept لطلبات POST.",
+  "listing": "https://ssa.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/HomepageSections/GetHomepageSections",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة GET رسمية تعيد JSON (~20KB، HTTP 200) فيه sections[]: أبرزها قسم type=1 مع parentUrl=/ar/news/ وأحدث 6 أخبار بحقول title وbrief وurl وdate (أحدثها 2026-12-09)، وقسم type=0 (بوابة المعرفة/المسابقات) وقسم type=5 لحوكمة الفضاء. تعمل بدون ترويسات وتصلح للفحص الدوري السريع والإثبات الحي."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/NewsSearch/GetNews",
+      "kind": "json-api",
+      "headers": [
+        "Content-Type: application/json",
+        "Accept: application/json"
+      ],
+      "note": "الواجهة الأساسية (POST فقط؛ GET يعيد 405). الحمولة: {\"filtrationCriteria\":{\"dateFrom\":null,\"dateTo\":null,\"IsAscending\":false},\"pageSize\":300,\"pageIndex\":0}. تعيد كل 210 أخبار/إعلانات (totalCount=210، pagesCount=1، ~2.4MB) تحت data.searchResult.items[] بحقول id وurl (مثل /ar/news/<slug>/) وdate (ISO) وtitle وbrief وdescription (HTML) وtags وupdateDate. pageSize=50 يعيد 5 صفحات (pageIndex=0..4)."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/Search",
+      "kind": "json-api",
+      "headers": [
+        "Content-Type: application/json",
+        "Accept: application/json"
+      ],
+      "note": "البحث الداخلي الرسمي (POST فقط). الحمولة: {\"filtrationCriteria\":{\"searchTerms\":\"<كلمة>\"},\"pageSize\":20,\"pageIndex\":0}. النتائج تحت data.result.items[] بحقول title/brief (ونص كامل داخل brief). «تعميم» و«التعاميم» يعيدان totalCount=0؛ «أنشطة الفضاء» يعيد 417 نتيجة؛ «تنظيم» 54؛ «ترخيص» 2."
+    },
+    {
+      "url": "https://ssa.gov.sa/APIGW/ar/api/SpaceGovernance/GetSpaceGovernancePage",
+      "kind": "json-api",
+      "headers": [
+        "Content-Type: application/json",
+        "Accept: application/json"
+      ],
+      "note": "واجهة POST فقط لصفحة «حوكمة قطاع الفضاء»: الحمولة {\"ContentPath\":\"/space-governance/\",\"PageSize\":10,\"FirstPageSize\":10,\"PageIndex\":0}. تعيد data.spaceGovernancePageViewModel مع title/brief/sectors[3] (المجلس الأعلى للفضاء، وكالة الفضاء السعودية، هيئة الاتصالات والفضاء والتقنية) وupdateDate=2024-12-29؛ لا تحتوي تعاميم أو ملفات PDF."
+    },
+    {
+      "url": "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الأنظمة واللوائح والسياسات» الرسمية (GET، HTTP 200، ~99KB) تعرض تنظيم وكالة الفضاء السعودية الصادر بقرار مجلس الوزراء رقم (821) وتاريخ 1444/11/24هـ، وتحيل عبر رابط خارجي إلى موقع هيئة الخبراء. لا توجد فيها قائمة تعاميم ولا ملفات PDF."
+    },
+    {
+      "url": "https://ssa.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (GET، HTTP 200، 71 رابطًا): صفحات عربية/إنجليزية ومسارات ثابتة فقط؛ لا تسرد تعاميم ولا مستندات PDF ولا مسار /circulars."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://ssa.gov.sa/ar/news/al-madinah-astronomy-association-as-winner/",
+      "https://ssa.gov.sa/ar/news/sari-initiative/",
+      "https://ssa.gov.sa/ar/informativeContentPage/?path=/rules-regulations/",
+      "https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/db8ba5c5-726b-471a-aeb0-b02800a195fd/1",
+      "https://ssa.gov.sa/media/sclb0sav/ssa-training-programs-guide-ar.pdf"
+    ],
+    "feeds": [],
+    "notes": "لم يُعثر على أي تعميم منشور على الموقع الرسمي الحالي: البحث الرسمي (/APIGW/ar/api/Search) عن «تعميم» و«التعاميم» يعيد 0، ولا يوجد مسار /circulars أو /regulations أو /announcements (تعيد صفحة 404)، وقائمة sitemap (71 رابطًا) لا تتضمن تعاميم أو PDF. صفحة الأنظمة واللوائح تعرض فقط تنظيم وكالة الفضاء السعودية (قرار مجلس الوزراء 821) برابط إلى laws.boe.gov.sa. واجهة NewsSearch/GetNews تعيد 210 أخبار/إعلانات من 2018-12-27 إلى 2026-12-09؛ أحدثها خبر فوز الجمعية الفلكية بالمدينة المنورة بجائزة «مدار الأثر 2026» (2026-12-09)، وخبر فوز فريق فلكسات بجامعة الملك فهد في مبادرة «ساري» (2026-12-02)، وخبر مشاركة الوكالة في الحدث العالمي لاتصال الفضاء واستدامته 2026 (2026-10-22). لا توجد ضمن الأخبار عناوين تعاميم؛ وملف PDF وحيد ظهر داخل وصف خبر هو دليل البرامج التدريبية https://ssa.gov.sa/media/sclb0sav/ssa-training-programs-guide-ar.pdf. خلاصات RSS/Atom غير متوفرة: /rss.xml و/feed و/sitemap_index.xml تعيد صفحة HTML للرئيسية (Content-Type: text/html) وليست XML، و/ar/rss.xml يعيد HTTP 500. واجهات APIGW مكتشفة من /style-library/ssa/common/settings.json ومن حزم JS الرسمية (news-listing.min.js وsearch-listing.min.js وspace-goverence.min.js)؛ واجهة /api/Announcements/GetAnnouncementsList و/api/NewsSearch/GetLatestNews/ تعيد 404. صفحة /ar/news/?path=/news/ هي قوقعة Angular فقط (لا تحتوي الأخبار في HTML) وتُحمّل عبر GetNews."
+  },
+  "limits": "شهادة TLS للموقع لا تكتمل سلسلتها في بيئة الفحص (curl الصارم يفشل بـ unable to get local issuer certificate)؛ cm.fetch_page يعيد المحاولة تلقائيًا بخيار -k (tls_insecure=true) والعمل يكتمل. واجهات GetNews وSearch وSpaceGovernance تقبل POST فقط (GET يعيد HTTP 405)، وأداة verify_site_profile تجرب GET فقط، لذا يعتمد الإثبات الحي على GET HomepageSections/sitemap/صفحة الأنظمة بينما تُستدعى واجهات POST بالحمولات الموثقة. استجابة GetNews بحجم ~2.4MB عند pageSize=300 (210 عناصر)؛ يمكن استخدام pageSize=50 مع pageIndex=0..4 لتقليل الحجم، وdescription يحتوي HTML كاملًا للخبر. لا حاجة لترويسات خاصة لـ GET، وللـ POST يكفي Content-Type: application/json (مع Accept: application/json). الموقع لا ينشر تعاميم حاليًا حسب البحث الرسمي، لذا يجب تصفية الأخبار/الإعلانات التنظيمية يدويًا أو الاعتماد على رابط التنظيم في laws.boe.gov.sa للنصوص التنظيمية."
+}
