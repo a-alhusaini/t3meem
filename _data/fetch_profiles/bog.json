@@ -1,0 +1,82 @@
+{
+  "id": "bog",
+  "authority": "ديوان المظالم",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي https://www.bog.gov.sa/ مبني على SharePoint ولا يحتوي قسمًا مستقلًا بعنوان «تعاميم»، بل تُنشر القرارات والإعلانات والأنظمة والتعليمات في: مكتبة صفحات «أخبار الديوان» (/MediaCenter/news/Pages) وعددها 1,709 عنصرًا، وصفحة اللوائح الرسمية (/knowledge-center/JudicialSystems/Regulations/Pages/default.aspx) التي تتضمن ملف PDF مجمّعًا للقرارات والتعاميم المرتبطة بنظام المرافعات، وصفحة القواعد واللوائح الصادرة عن مجلس القضاء الإداري (/AdministrativeJusticeCouncil/RulesAndRegulations/Pages/default.aspx)، وصفحات الأنظمة القضائية. أفضل طريقة مباشرة للحصد هي واجهة SharePoint REST الرسمية لمكتبة صفحات الأخبار (HTTP 200 بصيغة JSON) إذ تعيد العنوان والتاريخ ورابط الصفحة في طلب واحد مع دعم $skip للترقيم، وتُستكمل بصفحات HTML الرسمية للوائح والقواعد وإعلانات المنقولات. لا توجد خلاصة RSS/Atom صالحة، وخريطة الموقع تحتوي 500 رابط فقط ولا تسرد أرشيف التعاميم كاملًا.",
+  "listing": "https://www.bog.gov.sa/",
+  "headers": [
+    "Accept: application/json;odata=verbose",
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.bog.gov.sa/MediaCenter/news/_api/web/lists/getbytitle('%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA')/items?$select=Title,ArticleStartDate,File/ServerRelativeUrl,File/ListItemAllFields/Title&$expand=File,File/ListItemAllFields&$orderby=ArticleStartDate%20desc&$top=100",
+      "kind": "api",
+      "headers": [
+        "Accept: application/json;odata=verbose",
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "واجهة SharePoint REST الرسمية لمكتبة صفحات «أخبار الديوان» (/MediaCenter/news/Lists/الصفحات)؛ تعيد d.results بعنوان الصفحة (Title) وتاريخ النشر (ArticleStartDate) والمسار (File/ServerRelativeUrl). استخدم $top=100 مع $skip=0,100,200... لاسترجاع كل العناصر، وأضف PublishingPageContent لمحتوى الخبر عند الحاجة. تعمل دون مصادقة أو كوكيز."
+    },
+    {
+      "url": "https://www.bog.gov.sa/MediaCenter/news/Pages/default.aspx",
+      "kind": "listing",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "قائمة أخبار الديوان الرسمية (HTML ثابت)؛ تعرض 15 بطاقة تقريبًا في الصفحة مع التاريخ الهجري ورابط /MediaCenter/news/Pages/<slug>.aspx والترقيم من الخادم عبر ?PageIndex=N."
+    },
+    {
+      "url": "https://www.bog.gov.sa/knowledge-center/JudicialSystems/Regulations/Pages/default.aspx",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة «اللوائح» الرسمية؛ تضم روابط صفحات محتوى اللوائح (RegulationsContent.aspx) و4 ملفات PDF منها «نظام المرافعات أمام ديوان المظالم ولائحته التنفيذية والقرارات والتعاميم المرتبطة بهما.pdf» (14.7MB) و«مدونة قواعد السلوك الوظيفي...»، ونصوص تتضمن إشارات (تعميم)."
+    },
+    {
+      "url": "https://www.bog.gov.sa/AdministrativeJusticeCouncil/RulesAndRegulations/Pages/default.aspx",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة «القواعد واللوائح الصادرة عن المجلس»؛ تضم 9 صفحات قواعد/لوائح/آليات منها آلية النظر في التظلمات من قرارات نزع ملكية العقارات للمنفعة العامة وضوابط الاستعانة بمقدمي خدمات التنفيذ أمام ديوان المظالم."
+    },
+    {
+      "url": "https://www.bog.gov.sa/knowledge-center/JudicialSystems/Pages/JudicalSystems.aspx",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة «الأنظمة القضائية»؛ تجمع 10 أنظمة/آليات (نظام ديوان المظالم، نظام المرافعات، نظام التنفيذ أمام ديوان المظالم، آلية العمل التنفيذية...) وروابط محتوى كل نظام."
+    },
+    {
+      "url": "https://www.bog.gov.sa/MediaCenter/Ads/MoveableItems/Pages/default.aspx",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة إعلانات المنقولات الرسمية؛ تحتوي فعليًا على 5 تعاميم/إعلانات بصيغة «تعميم لجميع الوزارات...» مع روابط صفحاتها وتواريخها. أما صفحة الإعلانات الرئيسية /MediaCenter/Ads/Pages/Default.aspx فتعرض التصنيفات فقط، ولكل تصنيف فرعي واجهة REST خاصة بمكتبة صفحاته."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/Court-rulings.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/The-judges.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/Cdevelopmental.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/Judicial-inspection-list.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/Digital-judge-rules.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/news-1058.aspx",
+      "https://www.bog.gov.sa/MediaCenter/news/Pages/news-596.aspx",
+      "https://www.bog.gov.sa/MediaCenter/Ads/MoveableItems/Pages/circular-ministries-utilization-surplus-furniture.aspx",
+      "https://www.bog.gov.sa/MediaCenter/Ads/MoveableItems/Pages/-تعميم-لجميع-الوزارات-والمصالح-الحكومية-بشأن-الاستفادة-من-أصناف-رجيع-عدد-(52)-سيارة.aspx",
+      "https://www.bog.gov.sa/knowledge-center/JudicialSystems/Regulations/PDFs/نظام المرافعات أمام ديوان المظالم ولائحته التنفيذية والقرارات والتعاميم المرتبطة بهما.pdf",
+      "https://www.bog.gov.sa/knowledge-center/JudicialSystems/ArrangementRules/Pages/DecisionNo111_1438.aspx",
+      "https://www.bog.gov.sa/AdministrativeJusticeCouncil/RulesAndRegulations/Pages/RulesAndRegulations-10.aspx",
+      "https://www.bog.gov.sa/AdministrativeJusticeCouncil/RulesAndRegulations/Pages/RulesAndRegulations-14.aspx"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: الموقع SharePoint (الرئيسية https://www.bog.gov.sa/ تحوّل 302 إلى /Pages/default.aspx، وترويسات X-SharePointHealthScore وSPRequestGuid). لا يوجد في خريطة الموقع (/Pages/SiteMap.aspx) ولا في /sitemap.xml قسم مستقل للتعاميم. واجهة REST: GET https://www.bog.gov.sa/MediaCenter/news/_api/web/lists/getbytitle('الصفحات')/items مع Accept: application/json;odata=verbose تعيد HTTP 200 (~164KB لـ100 عنصر) وبها d.results بحقول Title وArticleStartDate (مثل 2026-10-26T21:00:00Z لخبر «مجلس القضاء الإداري يعقد جلسته... القرارات القضائية والتنظيمية» /MediaCenter/news/Pages/Court-rulings.aspx) وFile.ServerRelativeUrl؛ مكتبة الصفحات تضم 1709 عنصرًا، وطلب $top=1709 أعاد 1593 نتيجة (يلزم $skip للترقيم)، وطلب $top=100&$orderby=ArticleStartDate desc أعاد 100 نتيجة وأحدثها 2026-12-23. HTML أخبار الديوان يعيد 200 (~224KB) بـ15 بطاقة/صفحة وترقيم يعمل من الخادم (PageIndex=2 و5 و10). صفحة اللوائح تعيد 200 (~216KB) و4 روابط PDF، والملف المجمّع «نظام المرافعات أمام ديوان المظالم ولائحته التنفيذية والقرارات والتعاميم المرتبطة بهما.pdf» أعاد HTTP 200 بحجم 14,747,614 بايت ونوع application/pdf؛ صفحة RegulationsContent.aspx تعيد 200 (~340KB) وتحوي نصًا يتضمن «( تعميم )» داخل مواد اللائحة. صفحة القواعد واللوائح لمجلس القضاء الإداري تعيد 200 (~213KB) وفيها 9 صفحات قواعد منها RulesAndRegulations-10.aspx (آلية النظر في التظلمات من قرارات نزع الملكية) وRulesAndRegulations-14.aspx (ضوابط الاستعانة بمقدمي خدمات التنفيذ). صفحة الأنظمة القضائية تعيد 200 (~214KB) بـ10 أنظمة. صفحة إعلانات المنقولات تعيد 200 (~216KB) وفيها 5 تعاميم بعناوين صريحة منها circular-ministries-utilization-surplus-furniture.aspx بتاريخ 2026-06-21. تصنيفات الإعلانات الفرعية متاحة عبر REST أيضًا: CouncilAds (7 صفحات)، EmployeeAffairsAds (36)، TenderAds (370)، MoveableItems (9 منها 5 تعاميم)، BuildingRent (2)، OtherAds (2). robots.txt يعلن Sitemap: https://www.bog.gov.sa/sitemap.xml وهو فهرس لـsitemap0.xml (500 رابط فقط) وsitemap_mobile0.xml؛ لا يسرد ملفات التعاميم كاملة. لا توجد خلاصة RSS/Atom: /MediaCenter/news/_layouts/15/RssFeed.aspx?List=... يعيد صفحة WAF «Request Rejected» بحجم 247 بايت مع HTTP 200، و/_layouts/15/feed.aspx?xsl=1... يعيد HTTP 400 فارغًا، و/_api/search/query محجوب WAF («Request Rejected»). TLS صالح دون -k، و User-Agent المتصفح اختياري (يعمل curl الافتراضي أيضًا)."
+  },
+  "limits": "لا يوجد قسم رسمي مخصص «تعاميم المحاكم الإدارية»؛ يجب تجميع الأخبار/القرارات (REST أو HTML) مع صفحات اللوائح والأنظمة وقواعد مجلس القضاء الإداري وتصفية العناوين بالكلمات المفتاحية (تعميم/قرار/آلية/ضوابط/تنظيم/لائحة). معظم عناصر أخبار الديوان أخبار إدارية وليست تعاميم، وبعض القرارات تُنشر كخبر دون ملف PDF منفصل. واجهة REST ترجع النصوص العربية بصيغة \\uXXXX مع odata=verbose، ولا يعرض حقل FileRef مباشرة في مستخرج JSON لذا نستخدم $expand=File,File/ListItemAllFields و File/ServerRelativeUrl؛ وعند طلب 1709 عنصرًا دفعة واحدة أعادت 1593 فقط لذا يجب الترقيم بـ$skip (100 أو 500 لكل دفعة). التصنيفات الفرعية للإعلانات منفصلة (CouncilAds/EmployeeAffairsAds/TenderAds/BuildingRent/MoveableItems/OtherAds) وصفحة الإعلانات الرئيسية لا تسرد عناصرها، ومعظم إعلاناتها منافسات/توظيف وليست تعاميمًا (تعاميم المنقولات فقط 5). الملف المجمّع للتعاميم المرتبطة بنظام المرافعات كبير (14.7MB). لا توجد RSS/Atom ولا واجهة بحث SharePoint متاحة (WAF) وsitemap ناقص (500 رابط) ولا يغني عن REST/الصفحات. TLS يعمل دون -k ولا حاجة لترويسات خاصة سوى Accept: application/json;odata=verbose لواجهة REST وUser-Agent متصفح اختياريًا."
+}
