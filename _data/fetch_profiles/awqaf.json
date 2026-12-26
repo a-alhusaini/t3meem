@@ -1,0 +1,52 @@
+{
+  "id": "awqaf",
+  "authority": "الهيئة العامة للأوقاف",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي الجديد (awqaf.gov.sa) واجهة Angular تُخدم HTML مع بيانات SSR، لكن المصدر الأكمل والأفضل هو JSON:API الرسمي لخلفية Drupal على digitalcms.awqaf.gov.sa: مجموعة node/rules_and_regulations تعيد 34 مستندًا عربيًا (أنظمة ولوائح وأدلة إرشادية) مع تواريخ وملف PDF مباشر عبر include=field_pdf، ومجموعة node/media_communication تعيد الأخبار والإعلانات العربية. تعمل الطلبات عبر HTTPS بشهادة متحققة، دون ترويسات أو مفاتيح. صفحة «التعاميم» القديمة web.awqaf.gov.sa/ar/Regulations/التعاميم موجودة لكنها نص تعريفي فقط بلا قائمة تعاميم، لذا لا تُستخدم للحصد.",
+  "listing": "https://www.awqaf.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://digitalcms.awqaf.gov.sa/ar/jsonapi/node/rules_and_regulations?filter%5Blangcode%5D=ar&page%5Blimit%5D=50&sort=-created&include=field_pdf",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي: 34 مستندًا عربيًا (2026-12-22 أحدثها «دليل الالتزام للأوقاف») بحقول attributes.title/created/langcode وrelationships.field_pdf وincluded[file--file].attributes.uri.url لروابط PDF المباشرة"
+    },
+    {
+      "url": "https://digitalcms.awqaf.gov.sa/ar/jsonapi/node/media_communication?filter%5Blangcode%5D=ar&page%5Blimit%5D=50&sort=-created",
+      "kind": "api",
+      "headers": [],
+      "note": "أخبار وإعلانات الهيئة بالعربية (161 عنصرًا على 4 صفحات عبر links.next) مع attributes.title/created/body وروابط الصفحة /ar/media-center/news/<uuid>"
+    },
+    {
+      "url": "https://awqaf.gov.sa/ar/rules-and-regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "بديل HTML رسمي محدود (8 ملفات PDF للأنظمة واللوائح) من الموقع الجديد؛ يُستخدم للتحقق/الاحتياط فقط"
+    },
+    {
+      "url": "https://awqaf.gov.sa/ar/knowledge-center/guidelines",
+      "kind": "section",
+      "headers": [],
+      "note": "بديل HTML رسمي للأدلة الإرشادية (26 ملف PDF تقريبًا) مع روابط digitalcms.awqaf.gov.sa/sites/default/files"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-12/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85%20%D9%84%D9%84%D8%A7%D9%94%D9%88%D9%82%D8%A7%D9%81.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-11/%D9%82%D9%88%D8%A7%D8%B9%D8%AF%20%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9%20%D8%B9%D9%84%D9%89%20%D8%AD%D8%B3%D8%A7%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A7%D9%94%D9%88%D9%82%D8%A7%D9%81_1.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-10/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%20%D9%85%D9%8A%D8%AB%D8%A7%D9%82%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D8%A7%D9%84%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%D8%A9%20%D9%84%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D9%88%D9%82%D9%81%D9%8A.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-09/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A5%D8%AD%D9%8A%D8%A7%D8%A1%20%D8%A7%D9%84%D8%A3%D9%88%D9%82%D8%A7%D9%81%20%D8%A7%D9%84%D9%85%D8%AC%D9%87%D9%88%D9%84%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B9%D8%B7%D9%84%D8%A9.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-08/%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%AE%D8%AA%D8%B5%D8%B1%20%D9%84%D9%85%D9%87%D9%85%D8%A7%D8%AA%20%D9%88%D9%85%D8%B3%D8%A4%D9%88%D9%84%D9%8A%D8%A7%D8%AA%20%D9%86%D8%A7%D8%B8%D8%B1%20%D8%A7%D9%84%D9%88%D9%82%D9%81.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-04/%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D8%B1%D8%A9.pdf",
+      "https://digitalcms.awqaf.gov.sa/sites/default/files/2026-04/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A7%D9%88%D9%82%D8%A7%D9%81.pdf",
+      "https://awqaf.gov.sa/ar/media-center/news/96e92dd6-8c23-4101-aa27-bbdc0a308ebd",
+      "https://awqaf.gov.sa/ar/media-center/news/3c997bf9-c53d-42c6-803b-8482a0a675d1"
+    ],
+    "feeds": [
+      "https://web.awqaf.gov.sa/ar/rss.xml"
+    ],
+    "notes": "فحص حي 2026-12-26: digitalcms.awqaf.gov.sa/jsonapi متاح عامًا (200 application/vnd.api+json) ويعرض أنواع المحتوى ومنها node--rules_and_regulations وnode--media_communication وnode--knowledge_center وnode--alm_rft_alwqfyt؛ لا يوجد نوع محتوى للتعاميم. استعلام rules_and_regulations مع filter[langcode]=ar يعيد 34 عنصرًا و34 ملف PDF مرفقًا (أحدثها 2026-12-22) منها «لائحة تنظيم أعمال النظارة» و«جدول المخالفات والجزاءات» و«نظام الهيئة العامة للأوقاف» و«لائحة إحياء الأوقاف المجهولة والمعطلة» و«قواعد الرقابة المالية على حسابات الأوقاف». استعلام media_communication يعيد 161 خبرًا/إعلانًا عربيًا (50 لكل صفحة، links.next للبقية) أحدثها 2026-10-26 ولا يحمل أي منها كلمة تعميم في العنوان/النص. صفحة التعاميم القديمة web.awqaf.gov.sa/ar/Regulations/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85 (200) نص تعريفي فقط بلا بطاقات أو PDFs، وصفحات /ar/Regulations النشطة تعرض 19 مستندًا في الفئتين 33/35 عبر HTML. الموقع الجديد يعرض /ar/rules-and-regulations (8 PDFs) و/ar/knowledge-center/guidelines (بقية الأدلة) و/ar/media-center/news (12 خبرًا في الصفحة). sitemap الجديد يعرض 13 مسارًا ثابتًا فقط ولا يشمل المستندات؛ sitemap القديم يحتوي 400 رابطًا. خلاصة /ar/rss.xml القديمة تعمل لكنها تعيد 4 عناصر «وقف نموذجي» فقط وليست خلاصة تعاميم. لا توجد خلاصة RSS/Atom للأخبار أو التعاميم على الموقع الجديد (rss.xml/feed تعيد 404). JSON:API يرمّز العربية كـ \\uXXXX لذا يلزم json.loads/فك الترميز عند الحصد؛ روابط PDF تأتي في included عبر attributes.uri.url وتُدمج مع relationships.field_pdf.data.id."
+  },
+  "limits": "لا توجد حاليًا صفحة تعاميم رسمية تحتوي قائمة تعاميم قابلة للحصد: صفحة «التعاميم» القديمة تعرض مقدمة نصية فقط، ولا يوجد نوع محتوى تعاميم في Drupal. المحتوى التنظيمي المتاح رسميًا هو الأنظمة واللوائح والأدلة (34 مستند PDF عبر JSON:API) والأخبار/الإعلانات (161 عنصرًا)، ويلزم تصفية العناوين بالكلمات المفتاحية (تعميم/قرار/لائحة/قواعد/ضوابط/دليل) وتمييز التعاميم عن الأدلة التشغيلية. JSON:API يحدد 50 عنصرًا كحد أقصى للصفحة ويتطلب تتبع links.next لبقية الأخبار؛ الاستعلام unfiltered يخلط الإنجليزية والعربية لذا يُفضّل filter[langcode]=ar. TLS يتحقق بنجاح على نطاقات awqaf.gov.sa وdigitalcms.awqaf.gov.sa (ssl_verify_result=0) فلا يلزم سقوط TLS غير المتحقق، وإن كان متاحًا احتياطيًا في الحاصد. صفحة web.awqaf.gov.sa robots.txt تمنع الزحف (Disallow: /) لذا يُعتمد على digitalcms/awqaf.gov.sa. الموقع الجديد SPA ويُخدم SSR لكن صفحاته تعرض عددًا محدودًا من العناصر (8 أنظمة/12 خبرًا) مقارنة بالـ JSON:API الكامل."
+}
