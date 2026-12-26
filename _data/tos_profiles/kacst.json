@@ -1,0 +1,220 @@
+{
+  "id": "kacst",
+  "authority": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت المكشطة الرسمية لموقع مدينة الملك عبدالعزيز للعلوم والتقنية (kacst.gov.sa): البروفايل يستخدم استراتيجية json-api عبر أربعة مصادر ثابتة عامة (app_pages.json وnews_events.json وapp_pages_routes.json وsitemap.xml)، مع 7 روابط PDF مكتشفة تحت /docs/ لا يتضمنها fetch_urls ولا يجلبها أي سكربت. robots.txt يعيد HTTP 200 بلا أي Disallow لأي مسار مستخدم وبلا Crawl-delay. شروط الاستخدام (صفحة terms-and-conditions المضمّنة في app_pages.json) لا تمنع الحصد أو الزحف الآلي صراحةً، لكنها تمنع بيع/نسخ/إعادة طبع/تحميل/نشر/توزيع/عرض محتوى الموقع علنًا أو تحريره للأغراض التجارية دون موافقة خطية مسبقة، وتستثني الأغراض العلمية والبحثية ونشر الوعي بشرط الاقتباس والإحالة إلى الموقع، وتمنع أي تعديل للمحتوى. لا يوجد حاليًا أي سند kacst في الأرشيف العام (circulars.json/manual_items.json) ولا ملفات KACST مُعاد استضافتها، فلا يوجد خرق فعلي. الحكم conditional بسبب غموض بند حقوق النشر (الاقتباس مقابل إعادة النشر الكامل) عند إضافة أي سند مستقبلًا، ولأن common.UA وكيل متصفح Chrome مزيف ولا يوجد فحص برمجي لـ robots/Crawl-delay وسقوط TLS إلى curl -k متاح. كما تُسجَّل مخالفة شروط bawadir.io البند 8(b) كمسألة GLOBAL/SHARED فقط لأن bawadir_probe.py يزور صفحة kacst ضمن 78 جهة (0 نتائج) ولا تُستخدم وحدها لتحديد حكم kacst.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/kacst.json — البروفايل الرسمي (json-api: ملفات JSON الثابتة + sitemap.xml)",
+      "strategy": "json-api",
+      "urls": [
+        "https://kacst.gov.sa/assets/data/1/app_pages.json",
+        "https://kacst.gov.sa/assets/data/1/news_events.json",
+        "https://kacst.gov.sa/assets/data/1/app_pages_routes.json",
+        "https://kacst.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://kacst.gov.sa/robots.txt يعيد HTTP 200 text/plain (304 bytes): «User-agent: *» ثم Disallow لـ /search-result و/404 و/500 و/error و/not-found و/internal-server-error و/admin/ و/cms/ و/login و/auth/ و/api/ و/backend/، ثم «Sitemap: https://kacst.gov.sa/sitemap.xml». وفق RFC 9309 (longest-match) لا يطابق أي Disallow المسارات /assets/data/1/app_pages.json و/assets/data/1/news_events.json و/assets/data/1/app_pages_routes.json و/sitemap.xml، ولا توجد قاعدة Allow أو Crawl-delay. تنطبق المجموعة User-agent: * على common.UA (Chrome 122) وعلى أي ترويسة في البروفايل (headers=[]). الطلبات الحية بـ UA المشترك أعادت: app_pages.json HTTP 200 application/json 3,512,432 bytes؛ news_events.json HTTP 200 application/json 1,153,412 bytes؛ app_pages_routes.json HTTP 200 application/json 7,123 bytes؛ sitemap.xml HTTP 200 text/xml 42,590 bytes. TLS يتحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://kacst.gov.sa/ar/internal/terms-and-conditions",
+        "https://kacst.gov.sa/en/internal/terms-and-conditions",
+        "https://kacst.gov.sa/ar/internal/privacy-policy",
+        "https://kacst.gov.sa/ar/internal/open-data"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (/ar/internal/terms-and-conditions، internal_name=terms-and-conditions، id=161169 في app_pages.json) لا تمنع الحصد أو الزحف الآلي أو البوتات صراحةً. بند «حقوق الملكية الفكرية» ينص: «لا يجوز بيع محتوى الموقع وترخيصه وتأجيره وتعديله ونسخه وإعادة طبعه أو تحميلها أو الإعلان عنه و نقله وتوزيعه وعرضه بصورة علنية أو تحريره للأغراض التجارية، دون الحصول على الموافقة الخطية المسبقة من مسؤولي الموقع ويستثنى من ذلك الأغراض العلمية والبحثية، ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع. يمنع منعاً باتاً أي تعديل لمحتويات الموقع.» والنسخة الإنجليزية: «Content of the site cannot be sold, licensed, rented, modified, copied, reprinted, downloaded, advertised, transferred, distributed, publicly displayed, or edited for commercial purposes without prior written consent from site officials. Exceptions are made for scientific, research, and awareness purposes, with proper citation to the site. Modification of site content is strictly prohibited.» كما يتضمن بند «قيود الاستخدام»: «رفع أو تحميل الملفات التي تحتوي على البرمجيات والمواد والمعلومات غير المملوكة لك ولا يوجد ترخيصاً بشأنها» و«استخدام الوسائل أو البرامج أو الإجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع المدينة». سياسة الخصوصية (id=161211، آخر تحديث 10/02/2025) لا تتضمن منعًا للحصد الآلي. صفحة البيانات المفتوحة (id=161130) تصف بيانات إحصائية غير ربحية مجانية وترخيصًا للبيانات المفتوحة ولا تحظر القراءة الآلية. الاستخدام البحثي/التوثيقي غير التجاري مع الإحالة إلى الموقع يبدو داخل الاستثناء، لكن إعادة النشر الكامل للمحتوى أو التعديل قد يتجاوز «الاقتباس» ويتطلب موافقة خطية مسبقة عند أي استعمال تجاري.",
+      "issues": [
+        "بند حقوق النشر يشترط الموافقة الخطية المسبقة للاستعمال التجاري ويسمح بالأغراض العلمية/البحثية/نشر الوعي مع «الاقتباس بشرط الإحالة»؛ إعادة النشر الكامل المحتملة مستقبلًا تحتاج مراجعة ترخيص وإسناد واضح",
+        "ملفات JSON الثابتة تحت /assets/data/1/ ليست واجهة API موثقة لكنها أصول عامة مباشرة غير محجوبة في robots.txt ولا تتطلب ترويسات أو مفاتيح",
+        "البروفايل لا يحدد User-Agent وصفيًا ولا يفحص robots.txt برمجيًا (يستخدم common.py المشترك)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/kacst.json — روابط PDF المكتشفة تحت /docs/ (discovered.circular_urls — غير مجلوبة في fetch_urls)",
+      "strategy": "discovered-pdfs",
+      "urls": [
+        "https://kacst.gov.sa/docs/KACST_Regulations.pdf",
+        "https://kacst.gov.sa/docs/LivingOrganisms_ResearchEthics.pdf",
+        "https://kacst.gov.sa/docs/ResearchEthics_ImplementingRegulations.pdf",
+        "https://kacst.gov.sa/docs/StemCellResearch_2026.pdf",
+        "https://kacst.gov.sa/docs/SamplesAbroad_2026.pdf",
+        "https://kacst.gov.sa/docs/LivingOrganisms_EmergencyResearch_2026.pdf",
+        "https://kacst.gov.sa/docs/LunarMonths_FirstDay.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 304 bytes) لا يحتوي أي Disallow يطابق /docs/ أو /docs/*.pdf ولا Crawl-delay. فحص حي بطلب Range: كل الملفات السبعة أعادت HTTP 206 application/pdf (16 bytes) وبدأت بـ %PDF-1.6 أو %PDF-1.7، وTLS متحقق. هذه الملفات مدرجة في discovered.circular_urls فقط ولا تظهر في fetch_urls، ولذلك لا يجلبها inspect_websites.py أو verify_site_profile.py آليًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://kacst.gov.sa/ar/internal/terms-and-conditions",
+        "https://kacst.gov.sa/ar/internal/open-data"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام نفسها: يُمنع النسخ وإعادة الطبع والتحميل والنشر والتوزيع والعرض العلني للأغراض التجارية دون موافقة خطية مسبقة، مع استثناء الأغراض العلمية والبحثية ونشر الوعي بشرط الإحالة إلى الموقع، ويمنع تعديل المحتوى. هذه الملفات أنظمة ولوائح وضوابط رسمية غير مؤرخة كتعاميم، وليست مستضافة في الأرشيف حاليًا؛ إعادة نشرها كاملة مستقبلًا تتطلب إسنادًا واضحًا والتزامًا بعدم التعديل واستخدامًا غير تجاري أو موافقة.",
+      "issues": [
+        "الروابط مكتشفة في البروفايل فقط وغير مجلوبة حاليًا؛ أي أرشفة مستقبلية كاملة لـ PDF قد تدخل تحت قيد النسخ/إعادة النشر في الشروط رغم استثناء البحث/الوعي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py / probe_authorities.py / coverage_audit.py / monitor.py — صفحة الإدراج الرسمية https://kacst.gov.sa/",
+      "strategy": "html-listing",
+      "urls": [
+        "https://kacst.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسار / لا يطابق أي Disallow في robots.txt (الممنوع فقط /search-result و/404 و/500 و/error و/not-found و/internal-server-error و/admin/ و/cms/ و/login و/auth/ و/api/ و/backend/)؛ لا Crawl-delay. الطلب الحي أعاد HTTP 200 text/html 1,725 bytes (قوقعة Angular SPA فيها <app-root></app-root> وmain-V5QF4NIG.js) بلا روابط أو محتوى. تحليل probe_authorities.py في _data/authority_probe.json يصنف kacst كـ page-no-circ مع hint=js-app.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://kacst.gov.sa/ar/internal/terms-and-conditions",
+        "https://kacst.gov.sa/ar/internal/privacy-policy"
+      ],
+      "terms_findings": "الصفحة الرئيسية عامة ومتاحة لاستخدامك الشخصي وفق شروط الاستخدام؛ لا يوجد بند يمنع الزيارات الآلية للصفحة العامة. المحتوى الفعلي لا يظهر في HTML الساكن (SPA) بل في ملفات JSON، والبروفايل الرسمي يتجاوز صفحة الإدراج. لا تعديل على المحتوى ولا تجاوز حجب.",
+      "issues": [
+        "صفحة الإدراج وحدها ترجع قوقعة SPA فارغة (1,725 bytes) فلا تنتج مرشحات؛ لهذا يعتمد البروفايل على JSON الثابت"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + probe_authorities.py + monitor.py (طبقة HTTP المشتركة وسلوك الطلبات)",
+      "strategy": "http-client",
+      "urls": [
+        "https://kacst.gov.sa/assets/data/1/app_pages.json",
+        "https://kacst.gov.sa/assets/data/1/news_events.json",
+        "https://kacst.gov.sa/assets/data/1/app_pages_routes.json",
+        "https://kacst.gov.sa/sitemap.xml",
+        "https://kacst.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات التي يستدعيها common.fetch_page لـ kacst مسموحة في robots.txt (User-agent: * بلا Disallow مطابق وبلا Crawl-delay). common.fetch_page لا يقرأ robots.txt ولا يطبّق Crawl-delay برمجيًا؛ الامتثال الحالي ناتج عن تسامح robots.txt. tls_insecure=false في كل الفحوص الحية لـ kacst.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://kacst.gov.sa/ar/internal/terms-and-conditions",
+        "https://kacst.gov.sa/ar/internal/privacy-policy"
+      ],
+      "terms_findings": "لا يوجد بند في شروط الاستخدام يمنع القراءة الآلية للصفحات/الملفات العامة. السلوك الحالي خفيف: inspect_websites.py يجلب 4 مصادر للبروفايل فقط (لا يتابع روابط اكتشاف لأن JSON/العنوان لا ينتج روابط قابلة للتتبع)، verify_site_profile.py يجلب 4 مصادر، وكاش common.py افتراضي 900 ثانية وretries=1 وtimeout 20–35 ثانية وthreads=12 على مستوى الجهات (طلبات متسلسلة لكل جهة)؛ probe_authorities.py يجلب الصفحة الرئيسية مرة واحدة. لا CAPTCHA/تسجيل دخول/تجاوز WAF. لكن common.UA متصفح Chrome 122 مزيف، وBROWSER_HEADERS يضيف ترويسات متصفح، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة، ولا يوجد احترام برمجي لـ robots/Crawl-delay.",
+      "issues": [
+        "User-Agent غير وصفي/مزيف (Mozilla/5.0 ... Chrome/122.0) ولا يذكر t3meem أو جهة اتصال",
+        "لا قراءة برمجية لـ robots.txt ولا التزام Crawl-delay في common.fetch_page",
+        "insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء TLS (مخاطرة عامة لم تُستدعَ على kacst لأن الشهادة صحيحة)",
+        "ترويسات BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) تحاكي المتصفح لكنها ليست تجاوزًا لحجب",
+        "لا يوجد توقف مبكر عند 429/403 أو احترام Retry-After"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io، يظهر kacst ضمن 78 جهة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/kacst?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 bytes): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= ومسارات حسابية مشابهة. مسار /en/regulators وكذا /en/regulators/kacst?from=...&to=...&sort=newest لا يطابق أي Disallow (لا contains /browse? ولا partial/count)؛ لا Crawl-delay. الطلب الحي لصفحة kacst أعاد HTTP 200 text/html 23,572 bytes مع data-pages=\"1\" و0 results.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (HTTP 200 HTML 23,919 bytes) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لكل الجهات في قائمة /en/regulators (78 جهة من بينها kacst) بينما البند 8(b) من شروط bawadir.io يمنع scrape/crawl/automated means صراحةً",
+        "kacst مدرج في authorities.json بحقل bawadir_id=kacst ويُفحص ضمن لقطة بوادر، لكن _data/bawadir_window.json يحتوي 0 عنصر لـ kacst؛ لا يُستخدم هذا الخرق وحده لتحديد حكم kacst لأن للموقع مكشطة رسمية مباشرة",
+        "لا توجد عناصر kacst في _data/arbiter_items.json ولا وكالة kacst في watch_indexes.py (rufof يغطي جهات محددة غير kacst)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ kacst.gov.sa يعيد HTTP 200 (304 bytes) بسياسة User-agent: * تمنع /search-result و/404 و/500 و/error و/not-found و/internal-server-error و/admin/ و/cms/ و/login و/auth/ و/api/ و/backend/ وتعلن Sitemap: https://kacst.gov.sa/sitemap.xml؛ لا توجد قاعدة Disallow لأي مسار مستخدم فعليًا (/، /assets/data/1/*.json، /sitemap.xml، /docs/*.pdf) ولا Crawl-delay.",
+    "المصادر الرسمية المستخدمة هي ملفات JSON ثابتة عامة (app_pages.json وnews_events.json وapp_pages_routes.json) وsitemap.xml وصفحة الإدراج؛ لا RSS/Atom ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy. sitemap.xml يسرد 83 صفحة /ar|/en/internal/* وtechLicense ولا يسرد PDFs.",
+    "شروط الاستخدام (id=161169) لا تمنع الحصد/الزحف/البوتات صراحةً، لكن بند حقوق الملكية الفكرية يمنع بيع/ترخيص/تأجير/تعديل/نسخ/إعادة طبع/تحميل/نقل/توزيع/عرض علني/تحرير المحتوى للأغراض التجارية دون موافقة خطية مسبقة، ويستثني الأغراض العلمية والبحثية ونشر الوعي مع الاقتباس والإحالة إلى الموقع، ويمنع أي تعديل للمحتوى.",
+    "بند قيود الاستخدام يتضمن «رفع أو تحميل الملفات ... غير المملوكة لك ولا يوجد ترخيصاً بشأنها» و«استخدام الوسائل أو البرامج أو الإجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع المدينة»؛ لم يُستخدم أي وسيلة اعتراض أو تجاوز، ولا يوجد CAPTCHA/تسجيل دخول/حجب WAF.",
+    "الأرشيف العام لا يحتوي حاليًا أي سند أو أصل لـ kacst (_data/circulars.json وmanual_items.json بلا kacst، ولا ملفات ضمن assets/)، وملفات PDF السبعة مدرجة فقط في discovered.circular_urls ولا يجلبها أي سكربت؛ فلا إعادة نشر فعلية لمحتوى KACST.",
+    "في حال أُضيفت سندات KACST مستقبلًا فإن رفع PDFs كاملة أو لقطات HTML إلى الأرشيف العلني قد يتجاوز إذن «الاقتباس بشرط الإحالة» ويتطلب موافقة خطية مسبقة أو اكتفاءً بالربط الرسمي وإسناد الجهة دون تعديل.",
+    "common.py يستخدم User-Agent مزيفًا لمتصفح Chrome/122 ولا يقرأ robots.txt/Crawl-delay برمجيًا، وinsecure_fallback=True قد يسقط إلى curl -k؛ الطلبات الحالية قليلة ومخبّأة (TTL 900s، retries=1، timeout 20–35s) وTLS يتحقق على kacst دون -k.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا رغم أن البند 8(b) من شروط bawadir.io يمنع scrape/crawl/automated means؛ قائمة الجهات تضم kacst (78 جهة) وصفحة /en/regulators/kacst حية 200 لكن _data/bawadir_window.json فيه 0 عنصر لـ kacst. تُسجَّل كمسألة مشتركة منفصلة ولا تحدد حكم kacst.",
+    "لا توجد مسارات KACST في _data/feeds.json ولا في بيانات arbiter/rufof؛ سلوك الفحص الحالي يقتصر على 4 ملفات JSON/XML رسمية + الصفحة الرئيسية."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "تغيير User-Agent في common.py (أو عبر ترويسة في بروفايل kacst) إلى وكيل وصفي مثل t3meem-archive/1.0 (+contact) بدلًا من Mozilla/Chrome/122 المزيف.",
+    "إضافة قراءة برمجية لـ robots.txt وتطبيق RFC 9309 وCrawl-delay وRetry-After قبل الطلبات في common.fetch_page، مع تسجيل نتيجة الفحص وعدم متابعة 429/403.",
+    "تقييد insecure_fallback أو تسجيل سبب السقوط إلى curl -k لكل مضيف؛ على kacst الشهادة صحيحة ولا حاجة إلى -k.",
+    "عند أرشفة أي تعميم KACST مستقبلًا: الإبقاء على رابط المصدر الرسمي وإسناد «مدينة الملك عبدالعزيز للعلوم والتقنية» وعدم تعديل النص؛ تفضيل الاقتباس/الربط الرسمي على إعادة نشر PDF/HTML كامل إلى أن يُحصل على إذن كتابي مسبق أو يتضح نطاق استثناء البحث/نشر الوعي.",
+    "الاستمرار في الاعتماد على ملفات JSON/XML الرسمية العامة فقط وعدم استدعاء /api/ أو /backend/ أو /cms/ أو /search-result المحظورة في robots.txt، وعدم إضافة endpoints داخلية غير معلنة.",
+    "إبقاء الوتيرة منخفضة (كاش 900 ثانية، retries=1، عدم تنزيل PDFs تلقائيًا أثناء الفحص، وعدم تتبع روابط PDF من discovered).",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن/Terms تسمح بالحصد الآلي من bawadir.io التزامًا بالبند 8(b)."
+  ],
+  "evidence": [
+    {
+      "url": "https://kacst.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /search-result\nDisallow: /404\nDisallow: /500\nDisallow: /error\nDisallow: /not-found\nDisallow: /internal-server-error\nDisallow: /admin/\nDisallow: /cms/\nDisallow: /login\nDisallow: /auth/\nDisallow: /api/\nDisallow: /backend/\n\nSitemap: https://kacst.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 304 bytes؛ لا Disallow يطابق / أو /assets/data/1/*.json أو /sitemap.xml أو /docs/*.pdf؛ لا Crawl-delay. تنطبق User-agent: * على common.UA وعلى ترويسات البروفايل الفارغة."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages.json",
+      "quote": "لا يجوز بيع محتوى الموقع وترخيصه وتأجيره وتعديله ونسخه وإعادة طبعه أو تحميلها أو الإعلان عنه و نقله وتوزيعه وعرضه بصورة علنية أو تحريره للأغراض التجارية، دون الحصول على الموافقة الخطية المسبقة من مسؤولي الموقع ويستثنى من ذلك الأغراض العلمية والبحثية، ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع. يمنع منعاً باتاً أي تعديل لمحتويات الموقع.",
+      "note": "HTTP 200 application/json 3,512,432 bytes؛ الصفحة id=161169 internal_name=terms-and-conditions «شروط الاستخدام»، المادة articles_list[0].content_ar. النص الكامل قابل للوصول أيضًا عبر https://kacst.gov.sa/ar/internal/terms-and-conditions (HTTP 200 قوقعة SPA 1,725 bytes) و/en/internal/terms-and-conditions."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages.json",
+      "quote": "Content of the site cannot be sold, licensed, rented, modified, copied, reprinted, downloaded, advertised, transferred, distributed, publicly displayed, or edited for commercial purposes without prior written consent from site officials. Exceptions are made for scientific, research, and awareness purposes, with proper citation to the site. Modification of site content is strictly prohibited.",
+      "note": "النسخة الإنجليزية articles_list[0].content_en لنفس صفحة شروط الاستخدام id=161169؛ تؤكد قصر المنع على الأغراض التجارية واستثناء البحث/الوعي مع الإحالة ومنع التعديل."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages.json",
+      "quote": "رفع أو تحميل الملفات التي تحتوي على البرمجيات والمواد والمعلومات غير المملوكة لك ولا يوجد ترخيصاً بشأنها. ... استخدام الوسائل أو البرامج أو الإجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع المدينة.",
+      "note": "HTTP 200؛ صفحة terms-and-conditions id=161169 — قيود الاستخدام. لا يوجد منع صريح للزحف/الحصد الآلي أو البوتات."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages.json",
+      "quote": "البيانات المفتوحة: هي بيانات إحصائية غير ربحية متاحة لجميع زوّار ومستخدمي البوابة الإلكترونية لـ \"كاكست\" ... المبدأ السادس: بدون مقابل مالي ... ترخيص البيانات المفتوحة في المملكة",
+      "note": "صفحة open-data id=161130 ضمن app_pages.json؛ لا تتضمن منعًا للقراءة الآلية وتصف بيانات إحصائية مجانية."
+    },
+    {
+      "url": "https://kacst.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" ...>",
+      "note": "HTTP 200 text/xml 42,590 bytes؛ 83 مدخل <loc> لصفحات /ar|/en/internal/* وtechLicense؛ لا يسرد PDFs ولا خلاصات. المسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/news_events.json",
+      "quote": "{\"id\": ...}",
+      "note": "HTTP 200 application/json 1,153,412 bytes؛ 124 عنصر أخبار/إعلانات؛ مسار مسموح في robots.txt؛ لا يُستخدم كخلاصة RSS."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages_routes.json",
+      "quote": "[{\"id\": 160948, \"internal_name\": \"laws-regulations\", ...}]",
+      "note": "HTTP 200 application/json 7,123 bytes؛ 59 مسارًا؛ يربط internal_name بمعرفات الصفحات مثل terms-and-conditions=161169 وprivacy-policy=161211."
+    },
+    {
+      "url": "https://kacst.gov.sa/",
+      "quote": "<app-root></app-root>",
+      "note": "HTTP 200 text/html 1,725 bytes (قوقعة Angular SPA)؛ صفحة الإدراج في authorities.json؛ مسار / مسموح في robots.txt. inspect_websites/probe_authorities تجلبها فقط."
+    },
+    {
+      "url": "https://kacst.gov.sa/docs/KACST_Regulations.pdf",
+      "quote": "%PDF-1.6",
+      "note": "HTTP 206 application/pdf (Range 0-15)؛ وسبعة ملفات /docs/*.pdf كلها PDF صالحة (KACST_Regulations وLivingOrganisms_ResearchEthics وResearchEthics_ImplementingRegulations وStemCellResearch_2026 وSamplesAbroad_2026 وLivingOrganisms_EmergencyResearch_2026 وLunarMonths_FirstDay)؛ مدرجة في discovered فقط ولا يجلبها fetch_urls."
+    },
+    {
+      "url": "https://kacst.gov.sa/ar/internal/privacy-policy",
+      "quote": "سياسة الخصوصية ... آخر تحديث لهذه السياسة كان في 10/02/2025",
+      "note": "HTTP 200 قوقعة SPA 1,725 bytes؛ المحتوى في app_pages.json id=161211؛ لا يتضمن منعًا للحصد الآلي."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\n...",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مسار /en/regulators/kacst?from=...&to=...&sort=newest غير محظور في robots ولا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 bytes؛ يمنع الحصد الآلي صراحةً. bawadir_probe.py يجلب /en/regulators/kacst ضمن 78 جهة (صفحة حية 200، 0 results، 0 عنصر kacst في _data/bawadir_window.json) — مسألة GLOBAL/SHARED لا تحدد حكم kacst."
+    },
+    {
+      "url": "https://kacst.gov.sa/ar/internal/terms-and-conditions",
+      "quote": "HTTP 200 text/html 1725 bytes (SPA shell) — terms-and-conditions id=161169 in /assets/data/1/app_pages.json",
+      "note": "رابط صفحة الشروط الرسمية المعلن في routes؛ المحتوى يُقرأ من JSON الثابت لأن كل مسارات HTML تعيد قوقعة Angular."
+    }
+  ]
+}
