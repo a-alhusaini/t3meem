@@ -1,765 +1,765 @@
 [
-  {
-    "id": "cma",
-    "name": "هيئة السوق المالية",
-    "method": "auto",
-    "listing": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
-    "coverage_sources": [
-      "cma_circulars",
-      "cma_pr",
-      "cma_news"
-    ],
-    "notes": "تعاميم مرقّمة CircularNNN.pdf + بيانات صحفية PR + أخبار NEWS"
-  },
-  {
-    "id": "sama",
-    "name": "البنك المركزي السعودي",
-    "method": "auto",
-    "listing": "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
-    "coverage_sources": [
-      "sama"
-    ],
-    "notes": "كتيب القواعد — تعاميم البنك المركزي",
-    "automated": false
-  },
-  {
-    "id": "sfda",
-    "name": "الهيئة العامة للغذاء والدواء",
-    "method": "auto",
-    "listing": "https://www.sfda.gov.sa/ar/circulars",
-    "coverage_sources": [
-      "sfda"
-    ],
-    "notes": "القرارات والتعاميم — يُدرج «تعميم/آلية» وتُستبعد قرارات الحظر"
-  },
-  {
-    "id": "uqn",
-    "name": "جريدة أم القرى (الجريدة الرسمية)",
-    "method": "auto",
-    "listing": "https://portal.uqn.gov.sa/",
-    "coverage_sources": [
-      "uqn"
-    ],
-    "notes": "أعداد الجمعة — التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات",
-    "automated": false
-  },
-  {
-    "id": "arbiter",
-    "name": "فهرس آربيتر (مجمّع)",
-    "method": "aggregator",
-    "listing": "https://law.arbiter.sa/circulars",
-    "coverage_sources": [
-      "arbiter"
-    ],
-    "notes": "يغطي وزارة العدل، الموانئ، السياحة، الغذاء والدواء، ساما، هيئة السوق، المراجعين والمحاسبين، أمانة جدة؛ آخر تحديث له 2026-11-18",
-    "automated": false
-  },
-  {
-    "id": "zatca",
-    "name": "هيئة الزكاة والضريبة والجمارك",
-    "method": "manual",
-    "ledger": false,
-    "sweep_key": "zatca",
-    "listing": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
-    "notes": "الإعلانات التوجيهية في News وElan؛ لا توجد صفحة تعاميم قابلة للحصر الآلي"
-  },
-  {
-    "id": "chambers",
-    "name": "الغرف التجارية (تعاميم منقولة)",
-    "method": "manual",
-    "ledger": false,
-    "sweep_key": "chambers",
-    "listing": "https://www.chamber.org.sa/chamber-service/isc/memos",
-    "notes": "تعاميم الوزارات المنقولة للقطاع الخاص (مثل وزارة التجارة)"
-  },
-  {
-    "id": "ia",
-    "name": "هيئة التأمين",
-    "method": "manual",
-    "listing": "https://www.ia.gov.sa/Regulations",
-    "notes": "تبويب «التعاميم» في صفحة اللوائح (يُحمَّل ديناميكيًا) + إفصاحات تداول السعودية + مجمّعا رفوف/ريحان",
-    "automated": false
-  },
-  {
-    "id": "chi",
-    "name": "مجلس الضمان الصحي",
-    "method": "manual",
-    "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
-    "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024. حصد وصفي link-only عبر بروفايل chi.json (SharePoint REST بأقل الطلبات)؛ User-Agent وصفي t3meem-archive/1.0؛ robots.txt مطبق RFC 9309 وبرمجيًا؛ TLS مفعّل بلا سقوط صامت إلى -k؛ الأرشيف روابط وصفية فقط مع الإسناد الرسمي دون إعادة استضافة؛ أي أرشفة/نشر علني يتطلب موافقة خطية من المجلس (portal@cchi.gov.sa / info@chi.gov.sa). bawadir_id مرجعي فقط — تجميع بوادر معطل عالميًا لحظر ToS.",
-    "bawadir_id": "cchi"
-  },
-  {
-    "id": "mc",
-    "name": "وزارة التجارة",
-    "method": "manual",
-    "listing": "https://mc.gov.sa/",
-    "notes": "البرقيات والتعاميم تظهر في الأخبار وغرف التجارة",
-    "bawadir_id": "moci"
-  },
-  {
-    "id": "hrsd",
-    "name": "وزارة الموارد البشرية والتنمية الاجتماعية",
-    "method": "manual",
-    "listing": "https://www.hrsd.gov.sa/media-center/news",
-    "notes": "قرارات وتعاميم التوطين والعمل — تُراجع الأخبار وقرارات الوزير",
-    "bawadir_id": "mhrsd"
-  },
-  {
-    "id": "momah",
-    "name": "وزارة البلديات والإسكان",
-    "method": "manual",
-    "listing": "https://momah.gov.sa/",
-    "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة",
-    "bawadir_id": "momrah"
-  },
-  {
-    "id": "moh",
-    "name": "وزارة الصحة",
-    "method": "manual",
-    "listing": "https://www.moh.gov.sa/",
-    "notes": "تعاميم الوزارة للمنشآت الصحية",
-    "automated": false
-  },
-  {
-    "id": "moe",
-    "name": "وزارة التعليم",
-    "method": "manual",
-    "listing": "https://moe.gov.sa/",
-    "notes": "تعاميم الوزارة للجامعات والتعليم العام"
-  },
-  {
-    "id": "mot",
-    "name": "وزارة النقل والخدمات اللوجستية",
-    "method": "manual",
-    "listing": "https://mot.gov.sa/",
-    "notes": "تعاميم النقل البري والبحري والسككي"
-  },
-  {
-    "id": "tga",
-    "name": "الهيئة العامة للنقل",
-    "method": "manual",
-    "listing": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
-    "notes": "تعاميم أنشطة النقل ووسطاء الشحن"
-  },
-  {
-    "id": "mof",
-    "name": "وزارة المالية",
-    "method": "manual",
-    "listing": "https://www.mof.gov.sa/ar/announcements-and-circulars",
-    "notes": "التعاميم المالية والمشتريات الحكومية + ما ينشر في أم القرى"
-  },
-  {
-    "id": "muhu",
-    "name": "وزارة الحج والعمرة",
-    "method": "manual",
-    "listing": "https://haj.gov.sa/",
-    "notes": "تعاميم الحج والعمرة",
-    "bawadir_id": "mohu"
-  },
-  {
-    "id": "saso",
-    "name": "الهيئة السعودية للمواصفات والمقاييس والجودة",
-    "method": "manual",
-    "listing": "https://www.saso.gov.sa/",
-    "notes": "التعاميم الفنية واللوائح الفنية"
-  },
-  {
-    "id": "rega",
-    "name": "الهيئة العامة للعقار",
-    "method": "manual",
-    "listing": "https://rega.gov.sa/",
-    "notes": "تعاميم الأنشطة العقارية"
-  },
-  {
-    "id": "gosi",
-    "name": "المؤسسة العامة للتأمينات الاجتماعية",
-    "method": "manual",
-    "listing": "https://www.gosi.gov.sa/",
-    "notes": "تعاميم التأمينات للمنشآت"
-  },
-  {
-    "id": "gaca",
-    "name": "الهيئة العامة للطيران المدني",
-    "method": "manual",
-    "listing": "https://gaca.gov.sa/",
-    "notes": "تعاميم الطيران المدني والناقلين"
-  },
-  {
-    "id": "cst",
-    "name": "هيئة الاتصالات والفضاء والتقنية",
-    "method": "manual",
-    "listing": "https://www.cst.gov.sa/regulations-and-licenses",
-    "notes": "التعاميم التنظيمية لمقدمي الخدمة",
-    "bawadir_id": "citc"
-  },
-  {
-    "id": "scfhs",
-    "name": "الهيئة السعودية للتخصصات الصحية",
-    "method": "manual",
-    "listing": "https://scfhs.org.sa/",
-    "notes": "تعاميم الممارسين الصحيين"
-  },
-  {
-    "id": "gac",
-    "name": "الهيئة العامة للمنافسة",
-    "method": "manual",
-    "listing": "https://gac.gov.sa/",
-    "notes": "تعاميم المنافسة والامتثال"
-  },
-  {
-    "id": "nca",
-    "name": "الهيئة الوطنية للأمن السيبراني",
-    "method": "manual",
-    "listing": "https://nca.gov.sa/",
-    "notes": "تعاميم وضوابط الأمن السيبراني (نُشر أحدها في أم القرى 2 أكتوبر 2026)"
-  },
-  {
-    "id": "sdaia",
-    "name": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
-    "method": "manual",
-    "listing": "https://sdaia.gov.sa/",
-    "notes": "تعاميم حماية البيانات والذكاء الاصطناعي"
-  },
-  {
-    "id": "saip",
-    "name": "الهيئة السعودية للملكية الفكرية",
-    "method": "manual",
-    "listing": "https://saip.gov.sa/",
-    "notes": "تعاميم الملكية الفكرية",
-    "automated": false
-  },
-  {
-    "id": "edaa",
-    "name": "مركز إيداع الأوراق المالية وتداول السعودية",
-    "method": "manual",
-    "listing": "https://www.saudiexchange.sa/",
-    "notes": "تعاميم السوق وإيداع للشركات المدرجة",
-    "automated": false
-  },
-  {
-    "id": "gae",
-    "name": "الهيئة العامة للترفيه",
-    "method": "manual",
-    "listing": "https://gea.gov.sa/",
-    "notes": "تعاميم الترفيه"
-  },
-  {
-    "id": "moc",
-    "name": "وزارة الثقافة",
-    "method": "manual",
-    "listing": "https://www.moc.gov.sa/",
-    "notes": "تعاميم القطاع الثقافي"
-  },
-  {
-    "id": "spga",
-    "name": "الهيئة العامة لعقارات الدولة",
-    "method": "manual",
-    "listing": "https://spga.gov.sa/",
-    "notes": "تعاميم عقارات الدولة"
-  },
-  {
-    "id": "monshaat",
-    "name": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
-    "method": "manual",
-    "listing": "https://monshaat.gov.sa/",
-    "notes": "تعاميم المنشآت"
-  },
-  {
-    "id": "mewa",
-    "name": "وزارة البيئة والمياه والزراعة",
-    "method": "manual",
-    "listing": "https://www.mewa.gov.sa/ar/",
-    "notes": "تعاميم الزراعة والأعلاف والصيد والبيئة"
-  },
-  {
-    "id": "mim",
-    "name": "وزارة الصناعة والثروة المعدنية",
-    "method": "manual",
-    "listing": "https://mim.gov.sa/",
-    "notes": "تعاميم المصانع والتعدين",
-    "bawadir_id": "moim"
-  },
-  {
-    "id": "misa",
-    "name": "وزارة الاستثمار",
-    "method": "manual",
-    "listing": "https://misa.gov.sa/circulars/",
-    "notes": "تعاميم المستثمرين والتراخيص"
-  },
-  {
-    "id": "wera",
-    "name": "هيئة تنظيم المياه والكهرباء",
-    "method": "manual",
-    "listing": "https://www.sera.gov.sa/ar/",
-    "notes": "تعاميم مقدمي خدمات المياه والكهرباء — أُعيدت تسميتها إلى الهيئة السعودية لتنظيم الكهرباء (سيرا) — البوابة الرسمية sera.gov.sa (مكررة وظيفيًا مع sera؛ تُفحص آليًا معها)."
-  },
-  {
-    "id": "weqaya",
-    "name": "هيئة الصحة العامة (وقاية)",
-    "method": "manual",
-    "listing": "https://pha.gov.sa/",
-    "notes": "تعاميم الصحة العامة والوقاية — أُعيدت تسميتها إلى هيئة الصحة العامة (PHA) — البوابة الرسمية pha.gov.sa بدل النطاق القديم weqaya.gov.sa."
-  },
-  {
-    "id": "gamr",
-    "name": "الهيئة العامة لتنظيم الإعلام",
-    "method": "manual",
-    "listing": "https://gmedia.gov.sa/",
-    "notes": "تعاميم وتراخيص الإعلام — الهيئة العامة لتنظيم الإعلام — البوابة الرسمية gmedia.gov.sa بدل النطاق القديم gamr.gov.sa.",
-    "bawadir_id": "gmedia"
-  },
-  {
-    "id": "srca",
-    "name": "هيئة الهلال الأحمر السعودي",
-    "method": "manual",
-    "listing": "https://www.srca.org.sa/",
-    "notes": "تعاميم الإسعاف والسلامة — نطاق srca.org.sa يحلّ لكن الخادم لا يستجيب حاليًا — يبقى فحص يدوي مؤرّخ في sweep_log حتى يعود."
-  },
-  {
-    "id": "awqaf",
-    "name": "الهيئة العامة للأوقاف",
-    "method": "manual",
-    "listing": "https://www.awqaf.gov.sa/",
-    "notes": "تعاميم الأوقاف والنظار"
-  },
-  {
-    "id": "lcgpa",
-    "name": "هيئة المحتوى المحلي والمشتريات الحكومية",
-    "method": "manual",
-    "listing": "https://lcgpa.gov.sa/",
-    "notes": "تعاميم المحتوى المحلي والقوائم الإلزامية"
-  },
-  {
-    "id": "taqeem",
-    "name": "الهيئة السعودية للمقيمين المعتمدين",
-    "method": "manual",
-    "listing": "https://taqeem.gov.sa/",
-    "notes": "تعاميم التقييم العقاري"
-  },
-  {
-    "id": "gastat",
-    "name": "الهيئة العامة للإحصاء",
-    "method": "manual",
-    "listing": "https://www.stats.gov.sa/",
-    "notes": "تعاميم الإحصاءات والبيانات"
-  },
-  {
-    "id": "dga",
-    "name": "هيئة الحكومة الرقمية",
-    "method": "manual",
-    "listing": "https://dga.gov.sa/",
-    "notes": "تعاميم الحكومة الرقمية والخدمات"
-  },
-  {
-    "id": "nazaha",
-    "name": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
-    "method": "manual",
-    "listing": "https://www.nazaha.gov.sa/",
-    "notes": "تعاميم النزاهة والشفافية"
-  },
-  {
-    "id": "bog",
-    "name": "ديوان المظالم",
-    "method": "manual",
-    "listing": "https://www.bog.gov.sa/",
-    "notes": "تعاميم المحاكم الإدارية"
-  },
-  {
-    "id": "pp",
-    "name": "النيابة العامة",
-    "method": "manual",
-    "listing": "https://www.pp.gov.sa/",
-    "notes": "تعاميم النيابة العامة"
-  },
-  {
-    "id": "sba",
-    "name": "الهيئة السعودية للمحامين",
-    "method": "manual",
-    "listing": "https://sba.gov.sa/",
-    "notes": "تعاميم مهنة المحاماة"
-  },
-  {
-    "id": "hrc",
-    "name": "هيئة حقوق الإنسان",
-    "method": "manual",
-    "listing": "https://hrc.gov.sa/",
-    "notes": "تعاميم حقوق الإنسان"
-  },
-  {
-    "id": "modon",
-    "name": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
-    "method": "manual",
-    "listing": "https://www.modon.gov.sa/",
-    "notes": "تعاميم المدن الصناعية"
-  },
-  {
-    "id": "ssa",
-    "name": "الهيئة السعودية للفضاء",
-    "method": "manual",
-    "listing": "https://ssa.gov.sa/",
-    "notes": "تعاميم أنشطة الفضاء",
-    "automated": false
-  },
-  {
-    "id": "sago",
-    "name": "الهيئة العامة للأمن الغذائي",
-    "method": "manual",
-    "listing": "https://www.gfsa.gov.sa/",
-    "notes": "تعاميم الأمن الغذائي — أُعيدت تسميتها إلى الهيئة العامة للأمن الغذائي (GFSA) — البوابة الرسمية gfsa.gov.sa بدل النطاق القديم sago.gov.sa.",
-    "bawadir_id": "gfsa"
-  },
-  {
-    "id": "mwan",
-    "name": "المركز الوطني لإدارة النفايات (موان)",
-    "method": "manual",
-    "listing": "https://mwan.gov.sa/",
-    "notes": "تعاميم إدارة النفايات"
-  },
-  {
-    "id": "mos",
-    "name": "وزارة الرياضة",
-    "method": "manual",
-    "listing": "https://mos.gov.sa/",
-    "notes": "تعاميم الرياضة والأندية"
-  },
-  {
-    "id": "moi",
-    "name": "وزارة الداخلية",
-    "method": "manual",
-    "listing": "https://www.moi.gov.sa/",
-    "notes": "تعاميم الأحوال المدنية والمنافذ والأمن"
-  },
-  {
-    "id": "mofa",
-    "name": "وزارة الخارجية",
-    "method": "manual",
-    "listing": "https://www.mofa.gov.sa/",
-    "notes": "تعاميم البعثات والتأشيرات"
-  },
-  {
-    "id": "scega",
-    "name": "الهيئة العامة للمعارض والمؤتمرات",
-    "method": "manual",
-    "listing": "https://www.scega.gov.sa/",
-    "notes": "تعاميم المعارض والمؤتمرات — تصحيح المضيف إلى www.scega.gov.sa (شهادة النطاق القديم scega.gov.sa غير مطابقة).",
-    "automated": false
-  },
-  {
-    "id": "bawadir",
-    "name": "مجمّع بوادر (78 جهة — مقارنة)",
-    "method": "aggregator",
-    "listing": "https://bawadir.io/en/regulators",
-    "coverage_sources": [
-      "bawadir"
-    ],
-    "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py.",
-    "automated": false
-  },
-  {
-    "id": "mt",
-    "name": "وزارة السياحة",
-    "method": "auto",
-    "listing": "https://mt.gov.sa/ar/guidelines-and-regulations",
-    "coverage_sources": [
-      "mt"
-    ],
-    "notes": "صفحة الأطر التنظيمية — قسم التعاميم (حصد وصفي link-only عبر harvest_mt.py؛ User-Agent وصفي t3meem-archive/1.0؛ أي 403 = عدم إذن بلا تجاوز؛ الأرشيف روابط فقط دون إعادة استضافة وفق شروط الاستخدام)"
-  },
-  {
-    "id": "mawani",
-    "name": "الهيئة العامة للموانئ",
-    "method": "auto",
-    "listing": "https://mawani.gov.sa/regulations/circulars",
-    "coverage_sources": [
-      "mawani"
-    ],
-    "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)",
-    "automated": false
-  },
-  {
-    "id": "balady",
-    "name": "منصة بلدي (BALADY)",
-    "method": "manual",
-    "listing": "https://balady.gov.sa/ar",
-    "bawadir_id": "balady",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "bkc",
-    "name": "لجنة الإفلاس (BKC)",
-    "method": "manual",
-    "listing": "https://bankruptcy.gov.sa/ar/",
-    "bawadir_id": "bkc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي. تدقيق 2026-12-26: conditional — robots مسموح (RFC 9309)، الوصول الآلي مقيد بالواجهات العلنية للقراءة فقط بحجم منخفض عبر common.fetch_page (UA صفي + robots + Crawl-delay + TLS صارم)، والأرشيف link-only بوصف/مقتطفات قصيرة مع الإسناد «لجنة الإفلاس (إيسار)»؛ أي إعادة نشر علنية لمحتوى الموقع تتطلب موافقة خطية مسبقة (البند 10)، ولا يُستخدم bawadir.io (محجوب على مستوى المشروع)."
-  },
-  {
-    "id": "boe",
-    "name": "هيئة الخبراء بمجلس الوزراء (BOE)",
-    "method": "manual",
-    "listing": "https://www.boe.gov.sa/",
-    "bawadir_id": "boe",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة)؛ التغطية موثقة بالفحص المباشر للموقع الرسمي (www.boe.gov.sa + laws.boe.gov.sa) بتاريخ 2026-12-26 عبر بروفايل _data/fetch_profiles/boe.json، لا بلقطة بوادر. الحصد آلي وفق robots.txt/RFC 9309 مع Crawl-delay: 10 لـ laws ووكيل صادق، والأرشفة رابط فقط بلا إعادة استضافة عامة."
-  },
-  {
-    "id": "dgda",
-    "name": "هيئة تطوير بوابة الدرعية (DGDA)",
-    "method": "manual",
-    "listing": "https://www.dgda.gov.sa/ar/",
-    "bawadir_id": "dgda",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
-    "automated": false
-  },
-  {
-    "id": "ecza",
-    "name": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
-    "method": "manual",
-    "listing": "https://www.ecza.gov.sa/ar/",
-    "bawadir_id": "ecza",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة). الامتثال: يُفحص الإدراج الرسمي https://www.ecza.gov.sa/ar/ (308→301 إلى https://ecza.gov.sa/ar) يدويًا مع البروفايل الرسمي — جميع المسارات المستخدمة مسموحة وفق robots.txt (RFC 9309 longest-match) ويُفرض ذلك برمجيًا في common.fetch_page بوكيل وصفي t3meem-archive/1.0. لا يُستخدم bawadir.io (محجوب في _data/compliance_blocklist.json لشروط الاستخدام §8(b)). أي أرشفة مستقبلية يجب أن تكون link-only مع الإسناد الصريح «هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)» ورابط المصدر الرسمي، دون إعادة استضافة PDF/HTML كامل ودون استخدام الشعار أو الإيحاء باعتماد رسمي (البند 5 من شروط الاستخدام، تدقيق 2026-12-26)."
-  },
-  {
-    "id": "expro",
-    "name": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
-    "method": "manual",
-    "listing": "https://expro.gov.sa/",
-    "bawadir_id": "expro",
-    "notes": "إدراج يدوي. الوصول الآلي مقيد ومتوافق: وكيل وصفي t3meem-archive/1.0 فقط، فحص robots.txt (RFC 9309) واحترام Crawl-delay، TLS صارم بلا fallback، طلبات متسلسلة مهذبة، والأرشيف link-only بلا إعادة استضافة PDF/HTML (شروط الموقع تقصر النسخ على الاستخدام الشخصي وتمنع التجاري دون ترخيص). لا يُستخدم بوادر/rufof (معطّلان امتثاليًا) ولا knowledge-api-prd.expro.gov.sa. تُراجع الشروط دوريًا: https://expro.gov.sa/terms-conditions"
-  },
-  {
-    "id": "gaft",
-    "name": "الهيئة العامة للتجارة الخارجية (GAFT)",
-    "method": "manual",
-    "listing": "https://gaft.gov.sa/",
-    "bawadir_id": "gaft",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "gami",
-    "name": "الهيئة العامة للصناعات العسكرية (GAMI)",
-    "method": "manual",
-    "listing": "https://www.gami.gov.sa/ar/",
-    "bawadir_id": "gami",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "gca",
-    "name": "الديوان العام للمحاسبة (GCA)",
-    "method": "manual",
-    "listing": "https://gca.gov.sa/",
-    "bawadir_id": "gca",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "gdcd",
-    "name": "المديرية العامة للدفاع المدني (GDCD)",
-    "method": "manual",
-    "listing": "https://998.gov.sa/",
-    "bawadir_id": "gdcd",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "geosa",
-    "name": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
-    "method": "manual",
-    "listing": "https://geosa.gov.sa/ar",
-    "bawadir_id": "geosa",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "gso",
-    "name": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
-    "method": "manual",
-    "listing": "https://www.gso.org.sa/ar/",
-    "bawadir_id": "gso",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
-    "automated": false
-  },
-  {
-    "id": "hasi",
-    "name": "الهيئة العليا للأمن الصناعي (HASI)",
-    "method": "manual",
-    "listing": "https://sais.gov.sa/",
-    "bawadir_id": "hasi",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "infath",
-    "name": "مركز الإسناد والتصفية (إنفاذ) (INFATH)",
-    "method": "manual",
-    "listing": "https://infath.gov.sa/ar/",
-    "bawadir_id": "infath",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "kacst",
-    "name": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
-    "method": "manual",
-    "listing": "https://kacst.gov.sa/",
-    "bawadir_id": "kacst",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "mcit",
-    "name": "وزارة الاتصالات وتقنية المعلومات (MCIT)",
-    "method": "manual",
-    "listing": "https://www.mcit.gov.sa/ar",
-    "bawadir_id": "mcit",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "mda",
-    "name": "هيئة تطوير منطقة المدينة المنورة (MDA)",
-    "method": "manual",
-    "listing": "https://mda.gov.sa/",
-    "bawadir_id": "mda",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "moj",
-    "name": "وزارة العدل (MOJ)",
-    "method": "manual",
-    "listing": "https://www.moj.gov.sa/ar/",
-    "bawadir_id": "moj",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي. امتثال: الأرشيف link-only فقط (شروط الاستخدام المادة 4 تمنع النسخ/التحميل/التوزيع/العرض العلني دون إذن خطي مسبق؛ أُزيلت إعادة الاستضافة العامة PDF/HTML). laws-gateway.moj.gov.sa في blocklist (إسناد سلبي فقط). الجلب المهذب الوحيد المسموح: طلب واحد لبوابة :444 وفق robots المسموح — التفاصيل في docs/fetch/moj.md."
-  },
-  {
-    "id": "ncosh",
-    "name": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
-    "method": "manual",
-    "listing": "https://ncosh.gov.sa/ar",
-    "bawadir_id": "ncosh",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "nhic",
-    "name": "المركز الوطني للتأمين الصحي (NHIC)",
-    "method": "manual",
-    "listing": "https://www.cnhi.gov.sa/ar/",
-    "bawadir_id": "nhic",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "nrrc",
-    "name": "هيئة الرقابة النووية والإشعاعية (NRRC)",
-    "method": "manual",
-    "listing": "https://nrrc.gov.sa/",
-    "bawadir_id": "nrrc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "rcjy",
-    "name": "الهيئة الملكية للجبيل وينبع (RCJY)",
-    "method": "manual",
-    "listing": "https://www.rcjy.gov.sa/ar/",
-    "bawadir_id": "rcjy",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "rcmc",
-    "name": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
-    "method": "manual",
-    "listing": "https://www.rcmc.gov.sa/",
-    "bawadir_id": "rcmc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "rcrc",
-    "name": "الهيئة الملكية لمدينة الرياض (RCRC)",
-    "method": "manual",
-    "listing": "https://www.rcrc.gov.sa/",
-    "bawadir_id": "rcrc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "rcu",
-    "name": "الهيئة الملكية لمحافظة العلا (RCU)",
-    "method": "manual",
-    "listing": "https://www.rcu.gov.sa/",
-    "bawadir_id": "rcu",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "rdia",
-    "name": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
-    "method": "manual",
-    "listing": "https://rdia.gov.sa/",
-    "bawadir_id": "rdia",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "saac",
-    "name": "المركز السعودي للاعتماد (SAAC)",
-    "method": "manual",
-    "listing": "https://www.saac.gov.sa/ar",
-    "bawadir_id": "saac",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "sce",
-    "name": "الهيئة السعودية للمهندسين (SCE)",
-    "method": "manual",
-    "listing": "https://www.saudieng.sa/Arabic/",
-    "bawadir_id": "sce",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "sera",
-    "name": "الهيئة السعودية لتنظيم الكهرباء (SERA)",
-    "method": "manual",
-    "listing": "https://www.sera.gov.sa/",
-    "bawadir_id": "sera",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "sgs",
-    "name": "هيئة المساحة الجيولوجية السعودية (SGS)",
-    "method": "manual",
-    "listing": "https://sgs.gov.sa/",
-    "bawadir_id": "sgs",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
-    "automated": false
-  },
-  {
-    "id": "sjc",
-    "name": "المجلس الأعلى للقضاء (SJC)",
-    "method": "manual",
-    "listing": "https://www.scj.gov.sa/",
-    "bawadir_id": "sjc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "socpa",
-    "name": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
-    "method": "auto",
-    "listing": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
-    "bawadir_id": "socpa",
-    "notes": "جدول «تعاميم لمكاتب المحاسبة» الرسمي — حصد مباشر (coverage_audit) مع تحويل التاريخ الهجري.",
-    "coverage_sources": [
-      "socpa"
-    ]
-  },
-  {
-    "id": "srsa",
-    "name": "الهيئة السعودية للبحر الأحمر (SRSA)",
-    "method": "manual",
-    "listing": "https://redsea.gov.sa/",
-    "bawadir_id": "srsa",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "swa",
-    "name": "الهيئة السعودية للمياه (SWA)",
-    "method": "manual",
-    "listing": "https://www.swa.gov.sa/ar/",
-    "bawadir_id": "swa",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  },
-  {
-    "id": "tvtc",
-    "name": "المؤسسة العامة للتدريب التقني والمهني (TVTC)",
-    "method": "manual",
-    "listing": "https://tvtc.gov.sa/ar",
-    "bawadir_id": "tvtc",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
-  }
+ {
+  "id": "cma",
+  "name": "هيئة السوق المالية",
+  "method": "auto",
+  "listing": "https://cma.gov.sa/RulesRegulations/circulars/Pages/default.aspx",
+  "coverage_sources": [
+   "cma_circulars",
+   "cma_pr",
+   "cma_news"
+  ],
+  "notes": "تعاميم مرقّمة CircularNNN.pdf + بيانات صحفية PR + أخبار NEWS"
+ },
+ {
+  "id": "sama",
+  "name": "البنك المركزي السعودي",
+  "method": "auto",
+  "listing": "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+  "coverage_sources": [
+   "sama"
+  ],
+  "notes": "كتيب القواعد — تعاميم البنك المركزي",
+  "automated": false
+ },
+ {
+  "id": "sfda",
+  "name": "الهيئة العامة للغذاء والدواء",
+  "method": "auto",
+  "listing": "https://www.sfda.gov.sa/ar/circulars",
+  "coverage_sources": [
+   "sfda"
+  ],
+  "notes": "القرارات والتعاميم — يُدرج «تعميم/آلية» وتُستبعد قرارات الحظر"
+ },
+ {
+  "id": "uqn",
+  "name": "جريدة أم القرى (الجريدة الرسمية)",
+  "method": "auto",
+  "listing": "https://portal.uqn.gov.sa/",
+  "coverage_sources": [
+   "uqn"
+  ],
+  "notes": "أعداد الجمعة — التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات",
+  "automated": false
+ },
+ {
+  "id": "arbiter",
+  "name": "فهرس آربيتر (مجمّع)",
+  "method": "aggregator",
+  "listing": "https://law.arbiter.sa/circulars",
+  "coverage_sources": [
+   "arbiter"
+  ],
+  "notes": "يغطي وزارة العدل، الموانئ، السياحة، الغذاء والدواء، ساما، هيئة السوق، المراجعين والمحاسبين، أمانة جدة؛ آخر تحديث له 2026-11-18",
+  "automated": false
+ },
+ {
+  "id": "zatca",
+  "name": "هيئة الزكاة والضريبة والجمارك",
+  "method": "manual",
+  "ledger": false,
+  "sweep_key": "zatca",
+  "listing": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+  "notes": "الإعلانات التوجيهية في News وElan؛ لا توجد صفحة تعاميم قابلة للحصر الآلي"
+ },
+ {
+  "id": "chambers",
+  "name": "الغرف التجارية (تعاميم منقولة)",
+  "method": "manual",
+  "ledger": false,
+  "sweep_key": "chambers",
+  "listing": "https://www.chamber.org.sa/chamber-service/isc/memos",
+  "notes": "تعاميم الوزارات المنقولة للقطاع الخاص (مثل وزارة التجارة)"
+ },
+ {
+  "id": "ia",
+  "name": "هيئة التأمين",
+  "method": "manual",
+  "listing": "https://www.ia.gov.sa/Regulations",
+  "notes": "تبويب «التعاميم» في صفحة اللوائح (يُحمَّل ديناميكيًا) + إفصاحات تداول السعودية + مجمّعا رفوف/ريحان",
+  "automated": false
+ },
+ {
+  "id": "chi",
+  "name": "مجلس الضمان الصحي",
+  "method": "manual",
+  "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
+  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024. حصد وصفي link-only عبر بروفايل chi.json (SharePoint REST بأقل الطلبات)؛ User-Agent وصفي t3meem-archive/1.0؛ robots.txt مطبق RFC 9309 وبرمجيًا؛ TLS مفعّل بلا سقوط صامت إلى -k؛ الأرشيف روابط وصفية فقط مع الإسناد الرسمي دون إعادة استضافة؛ أي أرشفة/نشر علني يتطلب موافقة خطية من المجلس (portal@cchi.gov.sa / info@chi.gov.sa). bawadir_id مرجعي فقط — تجميع بوادر معطل عالميًا لحظر ToS.",
+  "bawadir_id": "cchi"
+ },
+ {
+  "id": "mc",
+  "name": "وزارة التجارة",
+  "method": "manual",
+  "listing": "https://mc.gov.sa/",
+  "notes": "البرقيات والتعاميم تظهر في الأخبار وغرف التجارة",
+  "bawadir_id": "moci"
+ },
+ {
+  "id": "hrsd",
+  "name": "وزارة الموارد البشرية والتنمية الاجتماعية",
+  "method": "manual",
+  "listing": "https://www.hrsd.gov.sa/media-center/news",
+  "notes": "قرارات وتعاميم التوطين والعمل — تُراجع الأخبار وقرارات الوزير",
+  "bawadir_id": "mhrsd"
+ },
+ {
+  "id": "momah",
+  "name": "وزارة البلديات والإسكان",
+  "method": "manual",
+  "listing": "https://momah.gov.sa/",
+  "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة",
+  "bawadir_id": "momrah"
+ },
+ {
+  "id": "moh",
+  "name": "وزارة الصحة",
+  "method": "manual",
+  "listing": "https://www.moh.gov.sa/",
+  "notes": "تعاميم الوزارة للمنشآت الصحية",
+  "automated": false
+ },
+ {
+  "id": "moe",
+  "name": "وزارة التعليم",
+  "method": "manual",
+  "listing": "https://moe.gov.sa/",
+  "notes": "تعاميم الوزارة للجامعات والتعليم العام"
+ },
+ {
+  "id": "mot",
+  "name": "وزارة النقل والخدمات اللوجستية",
+  "method": "manual",
+  "listing": "https://mot.gov.sa/",
+  "notes": "تعاميم النقل البري والبحري والسككي"
+ },
+ {
+  "id": "tga",
+  "name": "الهيئة العامة للنقل",
+  "method": "manual",
+  "listing": "https://tga.gov.sa/ar/activities-services/maritime-circulars",
+  "notes": "تعاميم أنشطة النقل ووسطاء الشحن"
+ },
+ {
+  "id": "mof",
+  "name": "وزارة المالية",
+  "method": "manual",
+  "listing": "https://www.mof.gov.sa/ar/announcements-and-circulars",
+  "notes": "التعاميم المالية والمشتريات الحكومية + ما ينشر في أم القرى"
+ },
+ {
+  "id": "muhu",
+  "name": "وزارة الحج والعمرة",
+  "method": "manual",
+  "listing": "https://haj.gov.sa/",
+  "notes": "تعاميم الحج والعمرة",
+  "bawadir_id": "mohu"
+ },
+ {
+  "id": "saso",
+  "name": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+  "method": "manual",
+  "listing": "https://www.saso.gov.sa/",
+  "notes": "التعاميم الفنية واللوائح الفنية"
+ },
+ {
+  "id": "rega",
+  "name": "الهيئة العامة للعقار",
+  "method": "manual",
+  "listing": "https://rega.gov.sa/",
+  "notes": "تعاميم الأنشطة العقارية"
+ },
+ {
+  "id": "gosi",
+  "name": "المؤسسة العامة للتأمينات الاجتماعية",
+  "method": "manual",
+  "listing": "https://www.gosi.gov.sa/",
+  "notes": "تعاميم التأمينات للمنشآت"
+ },
+ {
+  "id": "gaca",
+  "name": "الهيئة العامة للطيران المدني",
+  "method": "manual",
+  "listing": "https://gaca.gov.sa/",
+  "notes": "تعاميم الطيران المدني والناقلين"
+ },
+ {
+  "id": "cst",
+  "name": "هيئة الاتصالات والفضاء والتقنية",
+  "method": "manual",
+  "listing": "https://www.cst.gov.sa/regulations-and-licenses",
+  "notes": "التعاميم التنظيمية لمقدمي الخدمة",
+  "bawadir_id": "citc"
+ },
+ {
+  "id": "scfhs",
+  "name": "الهيئة السعودية للتخصصات الصحية",
+  "method": "manual",
+  "listing": "https://scfhs.org.sa/",
+  "notes": "تعاميم الممارسين الصحيين"
+ },
+ {
+  "id": "gac",
+  "name": "الهيئة العامة للمنافسة",
+  "method": "manual",
+  "listing": "https://gac.gov.sa/",
+  "notes": "تعاميم المنافسة والامتثال"
+ },
+ {
+  "id": "nca",
+  "name": "الهيئة الوطنية للأمن السيبراني",
+  "method": "manual",
+  "listing": "https://nca.gov.sa/",
+  "notes": "تعاميم وضوابط الأمن السيبراني (نُشر أحدها في أم القرى 2 أكتوبر 2026)"
+ },
+ {
+  "id": "sdaia",
+  "name": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+  "method": "manual",
+  "listing": "https://sdaia.gov.sa/",
+  "notes": "تعاميم حماية البيانات والذكاء الاصطناعي"
+ },
+ {
+  "id": "saip",
+  "name": "الهيئة السعودية للملكية الفكرية",
+  "method": "manual",
+  "listing": "https://saip.gov.sa/",
+  "notes": "تعاميم الملكية الفكرية",
+  "automated": false
+ },
+ {
+  "id": "edaa",
+  "name": "مركز إيداع الأوراق المالية وتداول السعودية",
+  "method": "manual",
+  "listing": "https://www.saudiexchange.sa/",
+  "notes": "تعاميم السوق وإيداع للشركات المدرجة",
+  "automated": false
+ },
+ {
+  "id": "gae",
+  "name": "الهيئة العامة للترفيه",
+  "method": "manual",
+  "listing": "https://gea.gov.sa/",
+  "notes": "تعاميم الترفيه — الأرشيف رابط-فقط فقط (بدون pdf/html/img)؛ الجلب الآلي عبر common.fetch_page بوكيل t3meem-archive/1.0 الصادق وفحص robots/TLS صارم؛ أي أرشفة كاملة تتطلب موافقة كتابية مسبقة من الهيئة (شروط الاستخدام القسم 9)"
+ },
+ {
+  "id": "moc",
+  "name": "وزارة الثقافة",
+  "method": "manual",
+  "listing": "https://www.moc.gov.sa/",
+  "notes": "تعاميم القطاع الثقافي"
+ },
+ {
+  "id": "spga",
+  "name": "الهيئة العامة لعقارات الدولة",
+  "method": "manual",
+  "listing": "https://spga.gov.sa/",
+  "notes": "تعاميم عقارات الدولة"
+ },
+ {
+  "id": "monshaat",
+  "name": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+  "method": "manual",
+  "listing": "https://monshaat.gov.sa/",
+  "notes": "تعاميم المنشآت"
+ },
+ {
+  "id": "mewa",
+  "name": "وزارة البيئة والمياه والزراعة",
+  "method": "manual",
+  "listing": "https://www.mewa.gov.sa/ar/",
+  "notes": "تعاميم الزراعة والأعلاف والصيد والبيئة"
+ },
+ {
+  "id": "mim",
+  "name": "وزارة الصناعة والثروة المعدنية",
+  "method": "manual",
+  "listing": "https://mim.gov.sa/",
+  "notes": "تعاميم المصانع والتعدين",
+  "bawadir_id": "moim"
+ },
+ {
+  "id": "misa",
+  "name": "وزارة الاستثمار",
+  "method": "manual",
+  "listing": "https://misa.gov.sa/circulars/",
+  "notes": "تعاميم المستثمرين والتراخيص"
+ },
+ {
+  "id": "wera",
+  "name": "هيئة تنظيم المياه والكهرباء",
+  "method": "manual",
+  "listing": "https://www.sera.gov.sa/ar/",
+  "notes": "تعاميم مقدمي خدمات المياه والكهرباء — أُعيدت تسميتها إلى الهيئة السعودية لتنظيم الكهرباء (سيرا) — البوابة الرسمية sera.gov.sa (مكررة وظيفيًا مع sera؛ تُفحص آليًا معها)."
+ },
+ {
+  "id": "weqaya",
+  "name": "هيئة الصحة العامة (وقاية)",
+  "method": "manual",
+  "listing": "https://pha.gov.sa/",
+  "notes": "تعاميم الصحة العامة والوقاية — أُعيدت تسميتها إلى هيئة الصحة العامة (PHA) — البوابة الرسمية pha.gov.sa بدل النطاق القديم weqaya.gov.sa."
+ },
+ {
+  "id": "gamr",
+  "name": "الهيئة العامة لتنظيم الإعلام",
+  "method": "manual",
+  "listing": "https://gmedia.gov.sa/",
+  "notes": "تعاميم وتراخيص الإعلام — الهيئة العامة لتنظيم الإعلام — البوابة الرسمية gmedia.gov.sa بدل النطاق القديم gamr.gov.sa.",
+  "bawadir_id": "gmedia"
+ },
+ {
+  "id": "srca",
+  "name": "هيئة الهلال الأحمر السعودي",
+  "method": "manual",
+  "listing": "https://www.srca.org.sa/",
+  "notes": "تعاميم الإسعاف والسلامة — نطاق srca.org.sa يحلّ لكن الخادم لا يستجيب حاليًا — يبقى فحص يدوي مؤرّخ في sweep_log حتى يعود."
+ },
+ {
+  "id": "awqaf",
+  "name": "الهيئة العامة للأوقاف",
+  "method": "manual",
+  "listing": "https://www.awqaf.gov.sa/",
+  "notes": "تعاميم الأوقاف والنظار"
+ },
+ {
+  "id": "lcgpa",
+  "name": "هيئة المحتوى المحلي والمشتريات الحكومية",
+  "method": "manual",
+  "listing": "https://lcgpa.gov.sa/",
+  "notes": "تعاميم المحتوى المحلي والقوائم الإلزامية"
+ },
+ {
+  "id": "taqeem",
+  "name": "الهيئة السعودية للمقيمين المعتمدين",
+  "method": "manual",
+  "listing": "https://taqeem.gov.sa/",
+  "notes": "تعاميم التقييم العقاري"
+ },
+ {
+  "id": "gastat",
+  "name": "الهيئة العامة للإحصاء",
+  "method": "manual",
+  "listing": "https://www.stats.gov.sa/",
+  "notes": "تعاميم الإحصاءات والبيانات"
+ },
+ {
+  "id": "dga",
+  "name": "هيئة الحكومة الرقمية",
+  "method": "manual",
+  "listing": "https://dga.gov.sa/",
+  "notes": "تعاميم الحكومة الرقمية والخدمات"
+ },
+ {
+  "id": "nazaha",
+  "name": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
+  "method": "manual",
+  "listing": "https://www.nazaha.gov.sa/",
+  "notes": "تعاميم النزاهة والشفافية"
+ },
+ {
+  "id": "bog",
+  "name": "ديوان المظالم",
+  "method": "manual",
+  "listing": "https://www.bog.gov.sa/",
+  "notes": "تعاميم المحاكم الإدارية"
+ },
+ {
+  "id": "pp",
+  "name": "النيابة العامة",
+  "method": "manual",
+  "listing": "https://www.pp.gov.sa/",
+  "notes": "تعاميم النيابة العامة"
+ },
+ {
+  "id": "sba",
+  "name": "الهيئة السعودية للمحامين",
+  "method": "manual",
+  "listing": "https://sba.gov.sa/",
+  "notes": "تعاميم مهنة المحاماة"
+ },
+ {
+  "id": "hrc",
+  "name": "هيئة حقوق الإنسان",
+  "method": "manual",
+  "listing": "https://hrc.gov.sa/",
+  "notes": "تعاميم حقوق الإنسان"
+ },
+ {
+  "id": "modon",
+  "name": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+  "method": "manual",
+  "listing": "https://www.modon.gov.sa/",
+  "notes": "تعاميم المدن الصناعية"
+ },
+ {
+  "id": "ssa",
+  "name": "الهيئة السعودية للفضاء",
+  "method": "manual",
+  "listing": "https://ssa.gov.sa/",
+  "notes": "تعاميم أنشطة الفضاء",
+  "automated": false
+ },
+ {
+  "id": "sago",
+  "name": "الهيئة العامة للأمن الغذائي",
+  "method": "manual",
+  "listing": "https://www.gfsa.gov.sa/",
+  "notes": "تعاميم الأمن الغذائي — أُعيدت تسميتها إلى الهيئة العامة للأمن الغذائي (GFSA) — البوابة الرسمية gfsa.gov.sa بدل النطاق القديم sago.gov.sa.",
+  "bawadir_id": "gfsa"
+ },
+ {
+  "id": "mwan",
+  "name": "المركز الوطني لإدارة النفايات (موان)",
+  "method": "manual",
+  "listing": "https://mwan.gov.sa/",
+  "notes": "تعاميم إدارة النفايات"
+ },
+ {
+  "id": "mos",
+  "name": "وزارة الرياضة",
+  "method": "manual",
+  "listing": "https://mos.gov.sa/",
+  "notes": "تعاميم الرياضة والأندية"
+ },
+ {
+  "id": "moi",
+  "name": "وزارة الداخلية",
+  "method": "manual",
+  "listing": "https://www.moi.gov.sa/",
+  "notes": "تعاميم الأحوال المدنية والمنافذ والأمن"
+ },
+ {
+  "id": "mofa",
+  "name": "وزارة الخارجية",
+  "method": "manual",
+  "listing": "https://www.mofa.gov.sa/",
+  "notes": "تعاميم البعثات والتأشيرات"
+ },
+ {
+  "id": "scega",
+  "name": "الهيئة العامة للمعارض والمؤتمرات",
+  "method": "manual",
+  "listing": "https://www.scega.gov.sa/",
+  "notes": "تعاميم المعارض والمؤتمرات — تصحيح المضيف إلى www.scega.gov.sa (شهادة النطاق القديم scega.gov.sa غير مطابقة).",
+  "automated": false
+ },
+ {
+  "id": "bawadir",
+  "name": "مجمّع بوادر (78 جهة — مقارنة)",
+  "method": "aggregator",
+  "listing": "https://bawadir.io/en/regulators",
+  "coverage_sources": [
+   "bawadir"
+  ],
+  "notes": "مجمّع مستقل يرصد إصدارات 78 جهة بتاريخها ونوعها؛ يُستخدم للمقارنة لا كمصدر وحيد. اللقطة في _data/bawadir_window.json عبر bawadir_probe.py.",
+  "automated": false
+ },
+ {
+  "id": "mt",
+  "name": "وزارة السياحة",
+  "method": "auto",
+  "listing": "https://mt.gov.sa/ar/guidelines-and-regulations",
+  "coverage_sources": [
+   "mt"
+  ],
+  "notes": "صفحة الأطر التنظيمية — قسم التعاميم (حصد وصفي link-only عبر harvest_mt.py؛ User-Agent وصفي t3meem-archive/1.0؛ أي 403 = عدم إذن بلا تجاوز؛ الأرشيف روابط فقط دون إعادة استضافة وفق شروط الاستخدام)"
+ },
+ {
+  "id": "mawani",
+  "name": "الهيئة العامة للموانئ",
+  "method": "auto",
+  "listing": "https://mawani.gov.sa/regulations/circulars",
+  "coverage_sources": [
+   "mawani"
+  ],
+  "notes": "واجهة Strapi /api/circulars (حصد مباشر harvest_mawani.py)",
+  "automated": false
+ },
+ {
+  "id": "balady",
+  "name": "منصة بلدي (BALADY)",
+  "method": "manual",
+  "listing": "https://balady.gov.sa/ar",
+  "bawadir_id": "balady",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "bkc",
+  "name": "لجنة الإفلاس (BKC)",
+  "method": "manual",
+  "listing": "https://bankruptcy.gov.sa/ar/",
+  "bawadir_id": "bkc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي. تدقيق 2026-12-26: conditional — robots مسموح (RFC 9309)، الوصول الآلي مقيد بالواجهات العلنية للقراءة فقط بحجم منخفض عبر common.fetch_page (UA صفي + robots + Crawl-delay + TLS صارم)، والأرشيف link-only بوصف/مقتطفات قصيرة مع الإسناد «لجنة الإفلاس (إيسار)»؛ أي إعادة نشر علنية لمحتوى الموقع تتطلب موافقة خطية مسبقة (البند 10)، ولا يُستخدم bawadir.io (محجوب على مستوى المشروع)."
+ },
+ {
+  "id": "boe",
+  "name": "هيئة الخبراء بمجلس الوزراء (BOE)",
+  "method": "manual",
+  "listing": "https://www.boe.gov.sa/",
+  "bawadir_id": "boe",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة)؛ التغطية موثقة بالفحص المباشر للموقع الرسمي (www.boe.gov.sa + laws.boe.gov.sa) بتاريخ 2026-12-26 عبر بروفايل _data/fetch_profiles/boe.json، لا بلقطة بوادر. الحصد آلي وفق robots.txt/RFC 9309 مع Crawl-delay: 10 لـ laws ووكيل صادق، والأرشفة رابط فقط بلا إعادة استضافة عامة."
+ },
+ {
+  "id": "dgda",
+  "name": "هيئة تطوير بوابة الدرعية (DGDA)",
+  "method": "manual",
+  "listing": "https://www.dgda.gov.sa/ar/",
+  "bawadir_id": "dgda",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
+ },
+ {
+  "id": "ecza",
+  "name": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+  "method": "manual",
+  "listing": "https://www.ecza.gov.sa/ar/",
+  "bawadir_id": "ecza",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة). الامتثال: يُفحص الإدراج الرسمي https://www.ecza.gov.sa/ar/ (308→301 إلى https://ecza.gov.sa/ar) يدويًا مع البروفايل الرسمي — جميع المسارات المستخدمة مسموحة وفق robots.txt (RFC 9309 longest-match) ويُفرض ذلك برمجيًا في common.fetch_page بوكيل وصفي t3meem-archive/1.0. لا يُستخدم bawadir.io (محجوب في _data/compliance_blocklist.json لشروط الاستخدام §8(b)). أي أرشفة مستقبلية يجب أن تكون link-only مع الإسناد الصريح «هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)» ورابط المصدر الرسمي، دون إعادة استضافة PDF/HTML كامل ودون استخدام الشعار أو الإيحاء باعتماد رسمي (البند 5 من شروط الاستخدام، تدقيق 2026-12-26)."
+ },
+ {
+  "id": "expro",
+  "name": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+  "method": "manual",
+  "listing": "https://expro.gov.sa/",
+  "bawadir_id": "expro",
+  "notes": "إدراج يدوي. الوصول الآلي مقيد ومتوافق: وكيل وصفي t3meem-archive/1.0 فقط، فحص robots.txt (RFC 9309) واحترام Crawl-delay، TLS صارم بلا fallback، طلبات متسلسلة مهذبة، والأرشيف link-only بلا إعادة استضافة PDF/HTML (شروط الموقع تقصر النسخ على الاستخدام الشخصي وتمنع التجاري دون ترخيص). لا يُستخدم بوادر/rufof (معطّلان امتثاليًا) ولا knowledge-api-prd.expro.gov.sa. تُراجع الشروط دوريًا: https://expro.gov.sa/terms-conditions"
+ },
+ {
+  "id": "gaft",
+  "name": "الهيئة العامة للتجارة الخارجية (GAFT)",
+  "method": "manual",
+  "listing": "https://gaft.gov.sa/",
+  "bawadir_id": "gaft",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gami",
+  "name": "الهيئة العامة للصناعات العسكرية (GAMI)",
+  "method": "manual",
+  "listing": "https://www.gami.gov.sa/ar/",
+  "bawadir_id": "gami",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gca",
+  "name": "الديوان العام للمحاسبة (GCA)",
+  "method": "manual",
+  "listing": "https://gca.gov.sa/",
+  "bawadir_id": "gca",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gdcd",
+  "name": "المديرية العامة للدفاع المدني (GDCD)",
+  "method": "manual",
+  "listing": "https://998.gov.sa/",
+  "bawadir_id": "gdcd",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "geosa",
+  "name": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+  "method": "manual",
+  "listing": "https://geosa.gov.sa/ar",
+  "bawadir_id": "geosa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "gso",
+  "name": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+  "method": "manual",
+  "listing": "https://www.gso.org.sa/ar/",
+  "bawadir_id": "gso",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
+ },
+ {
+  "id": "hasi",
+  "name": "الهيئة العليا للأمن الصناعي (HASI)",
+  "method": "manual",
+  "listing": "https://sais.gov.sa/",
+  "bawadir_id": "hasi",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "infath",
+  "name": "مركز الإسناد والتصفية (إنفاذ) (INFATH)",
+  "method": "manual",
+  "listing": "https://infath.gov.sa/ar/",
+  "bawadir_id": "infath",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "kacst",
+  "name": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+  "method": "manual",
+  "listing": "https://kacst.gov.sa/",
+  "bawadir_id": "kacst",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "mcit",
+  "name": "وزارة الاتصالات وتقنية المعلومات (MCIT)",
+  "method": "manual",
+  "listing": "https://www.mcit.gov.sa/ar",
+  "bawadir_id": "mcit",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "mda",
+  "name": "هيئة تطوير منطقة المدينة المنورة (MDA)",
+  "method": "manual",
+  "listing": "https://mda.gov.sa/",
+  "bawadir_id": "mda",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "moj",
+  "name": "وزارة العدل (MOJ)",
+  "method": "manual",
+  "listing": "https://www.moj.gov.sa/ar/",
+  "bawadir_id": "moj",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي. امتثال: الأرشيف link-only فقط (شروط الاستخدام المادة 4 تمنع النسخ/التحميل/التوزيع/العرض العلني دون إذن خطي مسبق؛ أُزيلت إعادة الاستضافة العامة PDF/HTML). laws-gateway.moj.gov.sa في blocklist (إسناد سلبي فقط). الجلب المهذب الوحيد المسموح: طلب واحد لبوابة :444 وفق robots المسموح — التفاصيل في docs/fetch/moj.md."
+ },
+ {
+  "id": "ncosh",
+  "name": "المجلس الوطني للسلامة والصحة المهنية (NCOSH)",
+  "method": "manual",
+  "listing": "https://ncosh.gov.sa/ar",
+  "bawadir_id": "ncosh",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "nhic",
+  "name": "المركز الوطني للتأمين الصحي (NHIC)",
+  "method": "manual",
+  "listing": "https://www.cnhi.gov.sa/ar/",
+  "bawadir_id": "nhic",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "nrrc",
+  "name": "هيئة الرقابة النووية والإشعاعية (NRRC)",
+  "method": "manual",
+  "listing": "https://nrrc.gov.sa/",
+  "bawadir_id": "nrrc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcjy",
+  "name": "الهيئة الملكية للجبيل وينبع (RCJY)",
+  "method": "manual",
+  "listing": "https://www.rcjy.gov.sa/ar/",
+  "bawadir_id": "rcjy",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcmc",
+  "name": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+  "method": "manual",
+  "listing": "https://www.rcmc.gov.sa/",
+  "bawadir_id": "rcmc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcrc",
+  "name": "الهيئة الملكية لمدينة الرياض (RCRC)",
+  "method": "manual",
+  "listing": "https://www.rcrc.gov.sa/",
+  "bawadir_id": "rcrc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rcu",
+  "name": "الهيئة الملكية لمحافظة العلا (RCU)",
+  "method": "manual",
+  "listing": "https://www.rcu.gov.sa/",
+  "bawadir_id": "rcu",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "rdia",
+  "name": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+  "method": "manual",
+  "listing": "https://rdia.gov.sa/",
+  "bawadir_id": "rdia",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "saac",
+  "name": "المركز السعودي للاعتماد (SAAC)",
+  "method": "manual",
+  "listing": "https://www.saac.gov.sa/ar",
+  "bawadir_id": "saac",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sce",
+  "name": "الهيئة السعودية للمهندسين (SCE)",
+  "method": "manual",
+  "listing": "https://www.saudieng.sa/Arabic/",
+  "bawadir_id": "sce",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sera",
+  "name": "الهيئة السعودية لتنظيم الكهرباء (SERA)",
+  "method": "manual",
+  "listing": "https://www.sera.gov.sa/",
+  "bawadir_id": "sera",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "sgs",
+  "name": "هيئة المساحة الجيولوجية السعودية (SGS)",
+  "method": "manual",
+  "listing": "https://sgs.gov.sa/",
+  "bawadir_id": "sgs",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي.",
+  "automated": false
+ },
+ {
+  "id": "sjc",
+  "name": "المجلس الأعلى للقضاء (SJC)",
+  "method": "manual",
+  "listing": "https://www.scj.gov.sa/",
+  "bawadir_id": "sjc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "socpa",
+  "name": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
+  "method": "auto",
+  "listing": "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+  "bawadir_id": "socpa",
+  "notes": "جدول «تعاميم لمكاتب المحاسبة» الرسمي — حصد مباشر (coverage_audit) مع تحويل التاريخ الهجري.",
+  "coverage_sources": [
+   "socpa"
+  ]
+ },
+ {
+  "id": "srsa",
+  "name": "الهيئة السعودية للبحر الأحمر (SRSA)",
+  "method": "manual",
+  "listing": "https://redsea.gov.sa/",
+  "bawadir_id": "srsa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "swa",
+  "name": "الهيئة السعودية للمياه (SWA)",
+  "method": "manual",
+  "listing": "https://www.swa.gov.sa/ar/",
+  "bawadir_id": "swa",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ },
+ {
+  "id": "tvtc",
+  "name": "المؤسسة العامة للتدريب التقني والمهني (TVTC)",
+  "method": "manual",
+  "listing": "https://tvtc.gov.sa/ar",
+  "bawadir_id": "tvtc",
+  "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+ }
 ]

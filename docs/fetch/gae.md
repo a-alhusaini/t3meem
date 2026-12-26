@@ -1,70 +1,46 @@
-# الهيئة العامة للترفيه (`gae`) — الجلب عبر قسم الأنظمة واللوائح وصفحة الأخبار بترويسة Googlebot
+# الهيئة العامة للترفيه (`gae`) — الجلب المتوافق: رابط-فقط بوكيل صادق وبدون انتحال
 
-## الطريقة الأفضل
-الموقع الرسمي <https://www.gea.gov.sa/> (يحوّل `gea.gov.sa` إلى `www.gea.gov.sa`) محمي بجدار Cloudflare WAF يعيد HTTP 403 بصفحة «تعذر الوصول إلى الصفحة | Access Unavailable» لجميع المتصفحات وcurl. الطلب ينجح (HTTP 200) عند إرسال ترويسة `User-Agent` خاصة بعناكب البحث:
+## الوضع الامتثالي الحالي
+- **المضيف:** <https://www.gea.gov.sa/> (يحوّل `gea.gov.sa` إلى `www.gea.gov.sa`).
+- **robots.txt:** HTTP 200 (2,776 بايت، آخر تعديل 24 يونيو 2026): `User-agent: *` / `Allow: /` مع `Sitemap` وكل `Disallow` معلّقة، بلا `Crawl-delay`. جميع المسارات المستخدمة (regulations/news/sitemap/api/News/GetNews/media/*.pdf) **مسموحة** وفق RFC 9309 longest-match.
+- **شروط الاستخدام (القسم 9 — حقوق الملكية، آخر تعديل 10 سبتمبر 2026):** تقصر الاستفادة على الاستخدام الشخصي غير الربحي، وتمنع صراحةً البيع/الترخيص/التعديل/الإعادة العلنية دون موافقة. **لذلك الأرشيف رابط-فقط فقط.**
+- **الوكيل:** `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` عبر `common.fetch_page` فقط، مع فحص robots.txt برمجيًا (RFC 9309) وCrawl-delay إن وُجد وTLS صارم (لا `-k`، لا `insecure_fallback`).
+- **ممنوع منعًا باتًا:** انتحال Googlebot أو أي متصفح (Chrome/122 أو `Mozilla/5.0 (compatible; Googlebot/2.1; ...)`) لتجاوز Cloudflare WAF. تاريخيًا كان WAF يعيد HTTP 403 «تعذر الوصول إلى الصفحة» (1,410 بايت، `data-rate-005-429`) للمتصفحات وcurl، وتُستخدم ترويسة منتحلة كانت تجتازه — **هذا لم يعد متبعًا ولا يجوز**. إذا أعاد الـ WAF 403 للوكيل الصادق: يُسجَّل الرفض (`robots_unavailable`/403) ويُكتفى بالروابط الرسمية، أو يُطلب إذن/قناة رسمية من الهيئة، أو يتحول البروفايل إلى `strategy="blocked"`.
 
-```
-User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)
-```
+## الطريقة المتوافقة
+1. **الجلب الآلي (المصدران الإعلانيان):** يمر حصرًا عبر `common.fetch_page` في `.opencode/skills/t3meem-expand/scripts/common.py`:
+   - `https://www.gea.gov.sa/ar/regulations/` — صفحة «الأنظمة واللوائح» (~113KB HTML خادمي) تسرد 6 بطاقات اللوائح/الضوابط.
+   - `https://www.gea.gov.sa/ar/media-center/news/` — صفحة الأخبار (~150KB، 10 بطاقات HTML خادمي مع روابط وتواريخ).
+   - `https://www.gea.gov.sa/sitemap-ar-sa.xml` — فهرس احتياطي (1,750 عنوانًا مع `lastmod`) للاكتشاف فقط.
+   - قبل كل طلب: تقييم robots.txt للوكيل الصادق؛ أي مسار غير مسموح أو robots غير قابلة للقراءة = منع وتسجيل. الوتيرة منخفضة: 3 مصادر + حتى صفحتين مكتشفتين، كاش TTL=900 ثانية، retries=1، timeout 20-35 ثانية، معالجة تسلسلية، `EXCLUDE_EXT` يمنع تنزيل PDF. **لا تُوسَّع الزحف ولا تُزد الطلبات.**
 
-لا يوجد قسم مخصص للتعاميم على الموقع (`/ar/circulars` و`/ar/announcements` و`/ar/media-center/announcements` تعيد 404)، ولا توجد خلاصة RSS/Atom. أفضل طريقة مباشرة رسمية هي:
+2. **الأرشفة رابط-فقط ( إلزامي):** لكل عنصر تُحفظ بيانات وصفية/مقتطف قصير فقط مع:
+   - رابط المصدر الرسمي (الصفحة أو PDF على gea.gov.sa)،
+   - إسناد «الهيئة العامة للترفيه (GEA)» بدون إيحاء برعاية رسمية،
+   - `link_only=true` و`pdf/html/img=null` — **لا تنزيل ولا إعادة استضافة لملفات PDF (/media/*.pdf) أو HTML كامل أو content كامل** (ويُعطَّل مسارا `sync_originals`/`auto_ingest`/`uqn_issue` لهذا المضيف). أي أرشفة كاملة تتطلب موافقة كتابية مسبقة من الهيئة وفق القسم 9.
 
-1. **قسم الأنظمة واللوائح (اللوائح والضوابط الرسمية):**
-   ```bash
-   curl -sS -L --compressed \
-     -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
-     'https://www.gea.gov.sa/ar/regulations/'
-   ```
-   تعيد HTTP 200 وHTML خادمي كامل (~113KB) فيه 6 بطاقات و6 ملفات PDF مباشرة تحت `/media/<id>/<slug>.pdf`. النسخة الإنجليزية `/en/regulations/` تعيد 200 (~99KB) بالملفات نفسها.
+3. **واجهة الأخبار `POST /api/News/GetNews`:** موصوفة للتوثيق فقط ولا تُستدعى آليًا في fetch_urls أو السكربتات. إن استُخدمت مستقبلًا: احترام robots (مسموحة حاليًا)، وتيرة منخفضة، كاش، عدم إعادة نشر `content` كاملًا، وتفضيل الصفحات HTML المعلنة إن كانت كافية. (GET يعيد HTML وليس JSON؛ حجم الصفحة 9 عناصر، `pageSize` غير قابل للتمرير عمليًا.)
 
-2. **صفحة الأخبار/الإعلانات الرسمية:**
-   ```bash
-   curl -sS -L --compressed \
-     -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
-     'https://www.gea.gov.sa/ar/media-center/news/'
-   ```
-   تعيد HTTP 200 (~150KB) وتعرض 10 بطاقات أخبار/إعلانات في HTML الخادمي مع روابط `/ar/media-center/news/<slug>/` وتواريخها. للحصول على الأرشيف الكامل (1,673 عنصرًا) تستخدم الصفحة واجهة JSON رسمية عبر POST:
-
-   ```bash
-   curl -sS -L --compressed \
-     -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
-     -H 'Content-Type: application/json' -H 'Accept: application/json' \
-     -X POST 'https://www.gea.gov.sa/api/News/GetNews' \
-     -d '{"Keyword":"","NewsType":null,"DateFilterBy":null,"StartDate":null,"EndDate":null,"SortBy":0,"CurrentPage":1}'
-   ```
-   الاستجابة `application/json` بحقول `items[]` (`pageTitle`, `header`, `subHeader`, `summary`, `content`, `newsType`, `createDateTime`, `createDateTimeDisplay`, `imageCropUrl`, `url`) و`pagesCount=186` و`pageNumber=1` و`pageSize=9` و`totalCount=1673`. حقل `Keyword` إلزامي ولو سلسلة فارغة (غيابه يعيد 400 بصيغة `application/problem+json`). البحث بـ `Keyword=لائحة` أعاد 5 نتائج، و`Keyword=تعميم` نتيجة واحدة، و`Keyword=إعلان` 119 نتيجة.
-
-3. **فهرس احتياطي — خريطة الموقع:**
-   ```bash
-   curl -sS -L --compressed \
-     -A 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' \
-     'https://www.gea.gov.sa/sitemap-ar-sa.xml'
-   ```
-   تعيد HTTP 200 (`application/xml`، ~255KB) وفيها 1,750 عنوانًا مع `lastmod`، منها 1,556 رابط أخبار تحت `/ar/media-center/news/`. لا تسرد صفحة `/ar/regulations/` ولا ملفات PDF. الجذر `sitemap.xml` فهرس يضم `sitemap-ar-sa.xml` و`sitemap-en-us.xml`.
-
-## الأدلة والروابط المكتشفة
-- **ملفات اللوائح/الضوابط الستة (PDF، كلها HTTP 200 و`application/pdf`):**
-  - تنظيم الهيئة — <https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf> (636,182 بايت)
+## الأدلة والروابط المكتشفة (روابط فقط)
+- **ملفات اللوائح/الضوابط الستة (روابط رسمية فقط، لا تُنزل):**
+  - تنظيم الهيئة — <https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf>
   - لائحة التراخيص والإشراف على الأنشطة الترفيهية والمساندة — <https://www.gea.gov.sa/media/dfqnzbzu/licensing-and-supervision-regulations.pdf>
   - اشتراطات الأنشطة الترفيهية والمساندة — <https://www.gea.gov.sa/media/zufbdxgx/entertainment-and-supporting-activities-requirements.pdf>
   - ضوابط الأنشطة الترفيهية والمساندة — <https://www.gea.gov.sa/media/kisfso23/recreational-and-supportive-activities-regulations.pdf>
-  - جدول المخالفات والعقوبات — <https://www.gea.gov.sa/media/srrjms2s/violations-and-sanctions.pdf> (7,620,951 بايت)
+  - جدول المخالفات والعقوبات — <https://www.gea.gov.sa/media/srrjms2s/violations-and-sanctions.pdf>
   - اشتراطات الحفلات والمهرجانات الموسيقية والغنائية — <https://www.gea.gov.sa/media/f1yhtxp1/musical-concerts-and-festivals-requirements.pdf>
-- **أمثلة أخبار/إعلانات من الصفحة الأولى (ديسمبر 2026):**
-  - «كريم عبدالعزيز يلتقي جمهور موسم الرياض في العمدة غدًا.. ويسرا تختتم ديسمبر بمسرحية الديفا» — <https://www.gea.gov.sa/ar/media-center/news/karim-abdel-aziz-yousra-riyadh-season/>
-  - «"بوابة الترفيه" تسجل أكثر من 4.3 ملايين زيارة وتتجاوز 156 ألف إجراء خلال العام الجاري» — <https://www.gea.gov.sa/ar/media-center/news/entertainment-portal-4-3-million-visits/>
-  - أمثلة إعلانات تنظيمية من البحث: «الهيئة العامة للترفيه تطرح مشروع اللائحة التنفيذية لنظام الأنشطة الترفيهية عبر "استطلاع"» (28 نوفمبر 2026) — <https://www.gea.gov.sa/ar/media-center/news/gea-draft-implementing-regulations/>، و«"هيئة الترفيه" تصدر لائحة التراخيص المحدثة للأنشطة الترفيهية والمساندة» — <https://www.gea.gov.sa/ar/media-center/news/list-of-licenses/>.
 - **لا خلاصات RSS/Atom:** `/rss.xml` و`/ar/rss.xml` و`/feed` و`/ar/feed` تعيد 404.
-- **لا قسم تعاميم:** `/ar/circulars` و`/ar/announcements` و`/ar/media-center/announcements` تعيد 404؛ `/ar/search/?q=تعميم` يعرض «لا توجد نتائج». الموقع ينشر الإعلانات ضمن الأخبار ويجمع اللوائح في `/ar/regulations/`.
-- **`llms.txt` الرسمي:** <https://www.gea.gov.sa/llms.txt> (HTTP 200، 6,672 بايت) يصف الموقع وأقسامه ولا يذكر قسم تعاميم. و`robots.txt` (HTTP 200، 2,776 بايت) يسمح بالزحف العام ويعلن `sitemap.xml`.
+- **لا قسم تعاميم:** `/ar/circulars` و`/ar/announcements` و`/ar/media-center/announcements` تعيد 404؛ الموقع ينشر الإعلانات ضمن الأخبار ويجمع اللوائح في `/ar/regulations/`.
+- **`llms.txt` الرسمي:** <https://www.gea.gov.sa/llms.txt> (HTTP 200، 6,672 بايت) ولا يذكر قسم تعاميم.
+- **الحالة الحالية:** الأرشيف لا يحوي أي عنصر أو أصل من gea.gov.sa/www.gea.gov.sa حاليًا؛ تُراجع بند حقوق الملكية قبل أي إضافة مستقبلية.
 
 ## القيود
-- **جدار Cloudflare:** أي User-Agent متصفح (Chrome/Safari)، `curl`، أو `Mozilla/5.0` مختصر يعيد HTTP 403 بصفحة 1,410 بايت (رمز أصل `data-rate-005-429`) حتى مع ترويسات متصفح كاملة و`__cf_bm` cookie. يجب تثبيت ترويسة Googlebot UA أعلاه لكل الطلبات بما فيها PDF؛ لا حاجة لترويسات إضافية.
-- **الواجهة POST فقط:** `/api/News/GetNews` لا يستجيب لـ GET (يعيد صفحة HTML)، وتحتاج `Content-Type: application/json` وجسمًا يحتوي كل المفاتيح أعلاه. حجم الصفحة الواحد 9 عناصر (186 صفحة)، ولا يدعم تغيير `pageSize` في الجسم المجرّب.
-- **محتوى الأخبار مختلط:** الإعلامي يجمع الأخبار الصحفية والتصريحات والإعلانات التنظيمية دون تصنيف «تعاميم» جاهز؛ يلزم تصفية بالكلمات المفتاحية أو العنوان/المحتوى.
-- **صفحة اللوائح ثابتة:** 6 ملفات PDF فقط دون تواريخ نشر أو أرشيف للتعاميم الدورية؛ لا توجد صفحات تفاصيل لكل لائحة.
-- **sitemap ناقص:** لا يسرد `/ar/regulations/` ولا ملفات PDF، وروابط الأخبار فيه (1,556) أقل من إجمالي واجهة الأخبار (1,673).
-- **TLS:** يعمل عاديًا دون `-k` (`tls_insecure=false`). لا حاجة لـ fallback.
+- **جدار Cloudflare WAF:** قد يعيد HTTP 403 للوكيل الصادق؛ الحل الوحيد المشروع هو طلب إذن/قناة رسمية من الهيئة أو الاكتفاء بالروابط — **لا محاكاة هوية**.
+- **TLS:** يعمل عاديًا دون `-k` (`ssl_verify_result=0`, `tls_insecure=false`)؛ لا يُفعَّل `insecure_fallback` لـ gae.
+- **محتوى الأخبار مختلط:** لا يوجد تصنيف «تعاميم» جاهز؛ يلزم تصفية بالكلمات المفتاحية على الروابط/العناوين فقط.
+- **صفحة اللوائح ثابتة:** 6 ملفات PDF فقط دون تواريخ نشر أو أرشيف تعاميم دورية.
+- **sitemap ناقص:** لا يسرد `/ar/regulations/` ولا ملفات PDF.
+- **مراجعة دورية:** robots.txt وشروط الاستخدام وسياسة البيانات المفتوحة (لا ترخص اللوائح/الأخبار/PDF)؛ تُسجَّل نتيجة الفحص في `_data/sweep_log.json` قبل أي توسيع.
 
 ## أمر الإثبات
 ```bash
