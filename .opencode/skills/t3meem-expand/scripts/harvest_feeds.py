@@ -13,7 +13,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import fetch, find_archived
+from common import fetch, find_archived, is_blocked_page
 
 CIRC_KW = ('تعميم', 'تعميمية', 'ضوابط', 'توجيه', 'تعليمات', 'آلية', 'circular', 'directions', 'instructions',
            'guidance', 'controls')
@@ -73,7 +73,14 @@ def main():
     dismissed = [d.get('title', '') for d in (sweeps.get('dismissed') or []) if d.get('title')]
     allrows, gaps = [], []
     for f in feeds:
+        if f.get('disabled') or f.get('automated_disabled') or f.get('compliance_blocked'):
+            print(f"{f['id']:12} SKIPPED (disabled by compliance policy)")
+            continue
         xml = fetch(f['url'])
+        if is_blocked_page(xml):
+            print(f"{f['id']:12} BLOCKED: WAF/challenge page detected (F5/TSPD or Request Rejected) "
+                  f"— not treated as an empty feed; request formal access before re-enabling")
+            continue
         its = parse_feed(xml)
         for x in its:
             x['feed'] = f['id']; x['authority'] = f.get('authority', '')
