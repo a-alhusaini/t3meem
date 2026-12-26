@@ -230,13 +230,20 @@ def _extract_json_links(page: str, base_url: str) -> tuple[list[dict[str, Any]],
     except Exception:
         return [], ''
     links: list[dict[str, Any]] = []
-    url_keys = ('url', 'link', 'href', 'pdf', 'file', 'fileUrl', 'document', 'attachment')
-    title_keys = ('title', 'name', 'subject', 'heading', 'label', 'description')
+    url_keys = {'url', 'link', 'href', 'pdf', 'file', 'fileurl', 'document', 'attachment',
+                'serverrelativeurl', 'serverrelativepath', 'decodedurl', 'path', 'downloadurl'}
+    title_keys = {'title', 'name', 'subject', 'heading', 'label', 'description'}
+
+    def pick(d: dict[str, Any], wanted: set[str]) -> str:
+        for k, v in d.items():
+            if k.lower() in wanted and isinstance(v, str) and v.strip():
+                return v.strip()
+        return ''
 
     def walk(x: Any) -> None:
         if isinstance(x, dict):
-            u = next((x.get(k) for k in url_keys if isinstance(x.get(k), str) and x.get(k)), '')
-            t = next((x.get(k) for k in title_keys if isinstance(x.get(k), str) and x.get(k)), '')
+            u = pick(x, url_keys)
+            t = pick(x, title_keys)
             if u and t and not u.startswith(('#', 'mailto:', 'javascript:')):
                 href = up.urljoin(base_url, html.unescape(u))
                 if href.startswith(('http://', 'https://')):
