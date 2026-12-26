@@ -1,0 +1,213 @@
+{
+  "id": "hasi",
+  "authority": "الهيئة العليا للأمن الصناعي (HASI)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي الوحيد المستخدم https://sais.gov.sa/ عبر الجلب الحي (curl) بتاريخ 2026-12-26: البروفايل _data/fetch_profiles/hasi.json (استراتيجية html-section لصفحتي اللوائح /ar/regulations-ar.html والأخبار /ar/news-main-ar.html)، الإدراج في _data/authorities.json (method=manual، bawadir_id=hasi، listing=https://sais.gov.sa/ الذي يعيد 302 إلى /ar/)، ولا يوجد مدخل hasi في _data/feeds.json ولا RSS/Atom/API/sitemap فعلي. robots.txt على sais.gov.sa يعيد HTTP 200 لكنه صفحة HTML عامة (Content-Type text/html، 112,724 بايت) بلا أي توجيهات User-agent/Allow/Disallow، فلا توجد مسارات محظورة ولا Crawl-delay وفق RFC 9309؛ ومضيف www.sais.gov.sa لا يُحل (DNS). صفحة شروط الاستخدام الرسمية /ar/secure-usage-policies.html تنص على أن الموقع «متاح لاستخدامك الشخصي» وتقول «يُمنع نسخ أو نقل محتويات الموقع.» و«تعطيل أي جانب من الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع.» و«حقوق الملكية: تحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة.» ولا يوجد منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling، كما أن الأرشيف الحالي لا يحوي أي عنصر أو PDF/HTML مصدره sais.gov.sa والبروفايل يجلب الصفحتين العامتين فقط ولا ينزّل ملفات PDF (روابط discovered فقط). المخاطر القابلة للإدارة: UA متصفح Chrome/122 مزيف، غياب فحص robots/Crawl-delay برمجيًا، insecure_fallback افتراضي إلى curl -k رغم أن TLS سليم (ssl_verify_result=0 ولم يُستخدم)، وقيود النسخ/النقل والاستخدام الشخصي تمنع أي إعادة استضافة كاملة مستقبلية؛ ومخالفة مجمّع بوادر المشترك (GLOBAL/SHARED، تدقيق منفصل id=bawadir) لا تحدد حكم hasi لوجود جالب رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/hasi.json + _data/authorities.json — fetch_urls وlisting (صفحتا اللوائح والأخبار على sais.gov.sa)",
+      "strategy": "html-section",
+      "urls": [
+        "https://sais.gov.sa/",
+        "https://sais.gov.sa/ar/",
+        "https://sais.gov.sa/ar/regulations-ar.html",
+        "https://sais.gov.sa/ar/news-main-ar.html"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://sais.gov.sa/robots.txt عبر curl (TLS متحقق ssl_verify_result=0) أعاد HTTP 200 مع Content-Type: text/html وContent-Length: 112,724 بايت، ونصه صفحة HTML عامة للموقع («<!DOCTYPE html> ... <title>الهيئة العليا للأمن الصناعي</title> ... <meta name=\"robots\" content=\"index, follow\">») بلا أي سطور User-agent أو Allow أو Disallow أو Crawl-delay؛ فهو ليس robots.txt صالحًا وفق RFC 9309، ولا توجد أي قاعدة تمنع مسارات / أو /ar/ أو /ar/regulations-ar.html أو /ar/news-main-ar.html، لذا تُعامل جميعها كـ Allowed (لا قواعد = سماح شامل) ولا يوجد أي مسار Disallowed. المضيف البديل https://www.sais.gov.sa/robots.txt فشل في DNS (curl exit 6: Could not resolve host) ولا يستخدمه أي سكربت. الجلب الحي: https://sais.gov.sa/ يعيد HTTP 302 إلى https://sais.gov.sa/ar/ ثم 200 text/html (145,845 بايت)، و/ar/regulations-ar.html يعيد HTTP 200 text/html 127,750 بايت، و/ar/news-main-ar.html يعيد HTTP 200 text/html 139,480 بايت.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sais.gov.sa/ar/secure-usage-policies.html",
+        "https://sais.gov.sa/ar/policy.html"
+      ],
+      "terms_findings": "صفحة التذييل «سياسات الاستخدام الأمن» https://sais.gov.sa/ar/secure-usage-policies.html (HTTP 200 text/html 124,771 بايت) هي شروط الاستخدام الفعلية وتنص: «الموقع الإلكتروني متاح لاستخدامك الشخصي، ويخضع دخولك واستخدامك له لبنود وشروط الاستخدام هذه، وللأنظمة المعمول بها في المملكة، وكذلك يعد وصولك ودخولك إلى الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام، سواء أكنت مستخدماً مسجلاً أم لا». وتحت «القيود على الاستخدام»: «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع» و«المساهمة في أو استخدام الموقع للوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح». وتحت «الروابط»: «يُمنع نسخ أو نقل محتويات الموقع. يُسمح بوضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها». وتحت «حقوق الملكية»: «تحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة»، وفي التذييل «جميع الحقوق محفوظة للهيئة العليا للأمن الصناعي ©». لا يرد منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling/data mining، ولا توجد شروط API أو بيانات مفتوحة منفصلة. صفحة «سياسة الخصوصية» https://sais.gov.sa/ar/policy.html (HTTP 200 text/html 146,153 بايت) سياسة بيانات شخصية تذكر جمع «أي بيانات يتم جمعها تلقائيا أثناء استخدام المنصة الشاملة، مثل ملفات تعريف الارتباط (Cookies) وعناوين بروتوكول الإنترنت (IP address)» ولا تمنع الحصد الآلي. مسارا /ar/terms.html و/en/terms.html يعيدان صفحة HTML عامة 200 (30,896 بايت مضغوطًا/صفحة غير موجودة) وليستا صفحة شروط.",
+      "issues": [
+        "بند «يُمنع نسخ أو نقل محتويات الموقع» مع «متاح لاستخدامك الشخصي» يقيد أي نسخ/نقل/إعادة استضافة عامة كاملة لصفحات HTML أو ملفات PDF من الموقع دون إذن خطي مسبق من الهيئة",
+        "بند «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع» يوجب إبقاء الوتيرة منخفضة وعدم إضافة تتبّع كثيف",
+        "لا يوجد robots.txt صالح على الموقع (يعيد HTML 200) وcommon.fetch_page لا يفحص robots.txt أو Crawl-delay برمجيًا",
+        "الأرشيف الحالي لا يحوي أي عنصر من sais.gov.sa؛ أي إضافة مستقبلية يجب أن تلتزم بالاكتفاء بالرابط/البيانات الوصفية والإسناد وليس إعادة نشر المحتوى"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/hasi.json + docs/fetch/hasi.md — discovered.circular_urls (روابط PDFs رسمية وصفحات أخبار تفصيلية غير محمّلة آليًا)",
+      "strategy": "html-detail-and-static-pdf",
+      "urls": [
+        "https://sais.gov.sa/assets/images/regulation1.pdf",
+        "https://sais.gov.sa/assets/images/regulation2.pdf",
+        "https://sais.gov.sa/ar/news-autherity-stratigic.html",
+        "https://sais.gov.sa/ar/news-autherity-program.html",
+        "https://sais.gov.sa/ar/news-cooperation-agreement.html",
+        "https://sais.gov.sa/ar/news-commission-Industrial.html",
+        "https://sais.gov.sa/ar/news-signing-cooperation-king-saud-university.html"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt غير الصالح (HTTP 200 text/html 112,724 بايت بلا أي Allow/Disallow/Crawl-delay). وفق RFC 9309 لا توجد قاعدة تمنع /assets/images/regulation1.pdf أو /assets/images/regulation2.pdf أو أي من مسارات /ar/news-*.html، لذا كلها Allowed. الجلب الحي: regulation1.pdf يعيد HTTP 200 application/pdf بطول 1,449,291 بايت، وregulation2.pdf يعيد HTTP 200 application/pdf بطول 1,487,847 بايت، وصفحات الأخبار الخمس تعيد HTTP 200 text/html بأحجام 139,082–139,766 بايت. هذه الروابط في discovered فقط؛ inspect_websites.py يستبعد .pdf عبر EXCLUDE_EXT ولا ينزّل ملفات PDF، وverify_site_profile.py --live يفحص fetch_urls فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sais.gov.sa/ar/secure-usage-policies.html"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام الرسمية على كل محتوى الموقع بما فيه ملفات PDF وصفحات الأخبار: «يُمنع نسخ أو نقل محتويات الموقع» و«الموقع الإلكتروني متاح لاستخدامك الشخصي» و«تحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة» و«جميع الحقوق محفوظة للهيئة العليا للأمن الصناعي ©». لا يمنع وضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها: «يُسمح بوضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها».",
+      "issues": [
+        "ملفات PDF كبيرة (~1.45MB و~1.49MB) لا يجوز تنزيلها وإعادة استضافتها علنًا أو نشر محتواها كاملًا دون إذن خطي مسبق من الهيئة وفق بند منع النسخ/النقل والاستخدام الشخصي",
+        "الروابط في discovered فقط ولا تنزلها السكربتات آليًا حاليًا؛ يجب الإبقاء على الاكتفاء بالرابط الرسمي والبيانات الوصفية والإسناد إلى الهيئة العليا للأمن الصناعي (HASI)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة الجلب والفحص الدوري لـ hasi",
+      "strategy": "http-client",
+      "urls": [
+        "https://sais.gov.sa/",
+        "https://sais.gov.sa/ar/",
+        "https://sais.gov.sa/ar/regulations-ar.html",
+        "https://sais.gov.sa/ar/news-main-ar.html"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://sais.gov.sa/robots.txt يعيد HTTP 200 text/html 112,724 بايت (صفحة HTML عامة بلا User-agent/Allow/Disallow/Crawl-delay) وليس robots.txt صالحًا؛ لا توجد أي قاعدة Disallow مطابقة لمسار / أو /ar/ أو /ar/regulations-ar.html أو /ar/news-main-ar.html أو لروابط discovered، فلا يوجد أي مسار Disallowed. sitemap.xml وsitemap-ar.html وrss و/ar/rss تعيد جميعها HTTP 200 text/html (صفحة الموقع العامة/غير الموجودة) وليست XML/خلاصة؛ probe_authorities.py سجّل رابط sitemap-ar.html كإشارة فقط ولا يجلبه كسكربت خلاصات، ولا يوجد مدخل hasi في _data/feeds.json. الجلب الحي للصفحتين عبر نفس الترويسات أعاد HTTP 200 وTLS متحقق (ssl_verify_result=0).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sais.gov.sa/ar/secure-usage-policies.html",
+        "https://sais.gov.sa/ar/policy.html"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام نفسها على الفحص الدوري والإدراج: الوصول إلى الموقع موافقة غير مشروطة على «بنود وشروط الاستخدام»؛ ويُحظر «تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع» و«الوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح» و«نسخ أو نقل محتويات الموقع». الطلبات الحالية GET مجهولة لصفحات ثابتة عامة تستخدمها واجهة الموقع، دون أي API داخلي أو تجاوز حماية. لا يرد منع صريح للحصد الآلي.",
+      "issues": [
+        "common.UA متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال، مع BROWSER_HEADERS تحاكي المتصفح (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1)",
+        "common.fetch_page لا يفحص robots.txt (ولا وجود ملف صالح أصلًا) ولا يطبق Crawl-delay برمجيًا؛ inspect_websites.py وverify_site_profile.py وprobe_authorities.py تستدعيه مباشرة",
+        "common.fetch_page يستخدم insecure_fallback=True افتراضيًا وقد يسقط إلى curl -k عند خطأ TLS؛ لكن sais.gov.sa يجتاز التحقق الطبيعي (ssl_verify_result=0 وtls_insecure=false في inspection_state) ولم يُستخدم -k فعليًا",
+        "coverage_audit.py لا يجري طلبًا شبكيًا لـ sais (فحص يدوي auth:hasi يعتمد سجل sweep_log ولقطة بوادر) بينما inspect_websites.py (يستدعيه monitor.py وci.sh بـ12 خيطًا عالميًا وبعمق تتبع 2) يجلب الصفحتين دوريًا",
+        "verify_site_profile.py وinspect_websites.py يفحصان الصفحتين فقط دون تنزيل PDF؛ يجب الإبقاء على ذلك وعدم توسيع الجلب إلى صفحات/ملفات إضافية دون مراجعة شروط النسخ"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مجمّع بوادر المشترك (hasi مدرج ضمن 78 جهة وظهر في صفحات/تغطية بوادر) [GLOBAL/SHARED]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/hasi?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/hasi"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain; charset=utf-8 بطول 4,099 بايت، ويضم User-agent: * مع Allow: / وDisallow لمسارات /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=، ولا Crawl-delay. مسار /en/regulators وصفحة /en/regulators/hasi?from=2026-09-21&to=2026-12-22&sort=newest وصفحة /en/regulators/hasi لا تطابق أي Disallow وأطول قاعدة مطابقة Allow: / فهي Allowed وفق RFC 9309 لكل UA مطابق لـ *. الجلب الحي: /en/regulators/hasi?from=...&to=...&sort=newest يعيد HTTP 200 text/html 6,522 بايت (0 أدوات داخل النافذة)، و/en/regulators/hasi بلا نافذة يعيد HTTP 200 text/html 6,777 بايت ويذكر «2 instruments tracked · Last May 22, 2025».",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML، Effective 29 August 2026) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» تشغيل bawadir_probe.py (يستخرج 78 جهة من /en/regulators ويسحب صفحاتها ومنها hasi) يخالف البند 8(b) صراحةً، ونشر لقطة/تغطية مبنية على بوادر يلامس 8(a). هذا خلل مشترك GLOBAL/SHARED مسجل هنا ولا يحدد حكم hasi لأن للهيئة جالبًا رسميًا مباشرًا في _data/fetch_profiles/hasi.json ولا تعتمد حصريًا على المجمّع (ولدى بوادر تدقيق منفصل id=bawadir حكمه noncompliant).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) من شروط بوادر بسحب الجهات آليًا ومنها hasi؛ يُصحح ضمن تدقيق bawadir ولا يغير حكم hasi",
+        "GLOBAL/SHARED: docs/COVERAGE.md و_data/coverage.json يحويان فحصًا يدويًا auth:hasi مبنيًا على لقطة بوادر، مما يلامس البند 8(a) لبوادر عند نشر المشتقات علنًا",
+        "لا يحوي _data/bawadir_window.json الحالي أي عنصر regulator=hasi داخل النافذة 2026-09-21..2026-12-22 (0 عنصر)، بينما صفحة بوادر الحية لـ hasi تعرض «2 instruments tracked» حتى 2025-05-22؛ وجود hasi في تغطية/صفحات بوادر يبرر إدراج المكوّن كـ GLOBAL/SHARED فقط"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المضيفين والـURLs الحية: المضيف الرسمي النشط الوحيد هو sais.gov.sa (ومضيف www.sais.gov.sa لا يُحل DNS، وخدمة eservices.sais.gov.sa مذكورة كرابط خارجي في الموقع ولا يستدعيها أي سكربت). _data/authorities.json يحوي id=hasi، method=manual، listing=https://sais.gov.sa/، bawadir_id=hasi؛ الجذر يعيد HTTP 302 إلى https://sais.gov.sa/ar/ (200 text/html 145,845 بايت). البروفايل _data/fetch_profiles/hasi.json يستخدم fetch_urls فقط: https://sais.gov.sa/ar/regulations-ar.html (200، 127,750 بايت) وhttps://sais.gov.sa/ar/news-main-ar.html (200، 139,480 بايت). discovered.circular_urls يضم الصفحتين + PDFs (regulation1.pdf 1,449,291 بايت وregulation2.pdf 1,487,847 بايت، application/pdf) + خمس صفحات أخبار (200 text/html 139,082–139,766 بايت) لكن inspect_websites.py يستبعد .pdf عبر EXCLUDE_EXT ولا تنزلها السكربتات. لا يوجد مدخل hasi في _data/feeds.json، ولا RSS/Atom أو JSON API أو SharePoint _api أو _next/data أو Strapi أو search proxy أو sitemap فعلي؛ sitemap.xml/sitemap-ar.html/rss/ar/rss تعيد HTML عامًا 200؛ probe_authorities.py سجّل sitemap-ar.html كإشارة فقط.",
+    "robots.txt الحي: https://sais.gov.sa/robots.txt يعيد HTTP 200 مع Content-Type: text/html وContent-Length: 112,724 بايت ونصه صفحة HTML عامة للموقع فيها <meta name=\"robots\" content=\"index, follow\"> وبلا أي سطر User-agent/Allow/Disallow/Crawl-delay؛ ليس ملف robots صالحًا وفق RFC 9309 (لا قواعد قابلة للتفسير = سماح شامل). وفق RFC 9309 longest-match لا توجد قاعدة Disallow مطابقة لأي مسار مستخدم: /، /ar/، /ar/regulations-ar.html، /ar/news-main-ar.html، /assets/images/regulation*.pdf، /ar/news-*.html؛ لذلك كلها Allowed ولا يوجد أي مسار Disallowed ولا Crawl-delay. www.sais.gov.sa/robots.txt غير قابل للحل (curl exit 6).",
+    "الشروط الرسمية: صفحة التذييل «سياسات الاستخدام الأمن» https://sais.gov.sa/ar/secure-usage-policies.html (HTTP 200 text/html 124,771 بايت) هي شروط الاستخدام، وتنص على «الموقع الإلكتروني متاح لاستخدامك الشخصي» وأن الدخول موافقة غير مشروطة، وتحت «القيود على الاستخدام» تمنع إضعاف الخدمة أو «أي تصرف يضع حملاً غير مناسب أو مفرط على الموقع» والوصول غير المصرح به أو البحث عن ثغرات، وتحت «الروابط» تنص «يُمنع نسخ أو نقل محتويات الموقع» مع السماح بوضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها، وتحت «حقوق الملكية» «تحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة»، والتذييل «جميع الحقوق محفوظة للهيئة العليا للأمن الصناعي ©». لا يرد منع صريح للزحف/الحصد الآلي أو bots/scraping/crawling/data mining، ولا توجد شروط API أو ترخيص بيانات مفتوحة منفصل. صفحة «سياسة الخصوصية» https://sais.gov.sa/ar/policy.html (HTTP 200 text/html 146,153 بايت) للبيانات الشخصية (Cookies/IP) ولا تمنع الحصد. /ar/terms.html و/en/terms.html و/ar/privacy.html تعيد صفحات HTML عامة 200 وليست شروطًا.",
+    "سلوك السكربتات: common.py يستخدم UA ثابتًا مزيفًا «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» مع BROWSER_HEADERS «Accept-Language: ar,en;q=0.9» و«Upgrade-Insecure-Requests: 1»، والبروفايل لا يضيف أي ترويسات. لا يوجد تجاوز CAPTCHA/تسجيل دخول/WAF/paywall ولا ترويسات خفية ولا نقاط API داخلية أو غير موثقة؛ فقط صفحات HTML ثابتة عامة. common.fetch_page يملك insecure_fallback=True افتراضيًا قد يسقط إلى curl -k على أخطاء TLS، لكن sais.gov.sa يجتاز التحقق عاديًا (curl ssl_verify_result=0 وinspection_state tls_insecure=false) ولم يُستخدم -k. لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay (ولا يوجد ملف robots صالح أصلًا).",
+    "الوتيرة والحجم: inspect_websites.py يشغّل ThreadPoolExecutor بسعة 12 على مستوى جميع الجهات (لا لكل جهة) ويعالج مصادر الجهة تسلسليًا وبعمق تتبع 2؛ verify_site_profile.py --live يجلب الصفحتين مرة واحدة؛ probe_authorities.py يجلب الإدراج فقط؛ كاش common TTL=900 ثانية وretries=1. عدد الطلبات للجهة منخفض (صفحتان HTML وروابط داخلية محدودة) ولا تنزيل PDF. الوتيرة منخفضة ومهذبة عمليًا وتتوافق مع منع الحمل المفرط.",
+    "الملكية الفكرية وإعادة النشر: الأرشيف الحالي (_data/circulars.json وmanual_items.json وarbiter_items.json) لا يحوي أي عنصر مصدره sais.gov.sa (grep = 0)، ولا يوجد مجلد assets، وindex.html لا يذكر hasi/sais؛ البروفايل يجلب الصفحتين ليستخرج الروابط/المرشحين فقط، وinspection_state يخزن عناوين/أحجام/hash فقط لا HTML كاملًا، ولا تنزّل السكربتات ملفات PDF. لذلك لا توجد إعادة استضافة عامة حالية. أي إضافة/أرشفة مستقبلية تنزّل PDFs أو تنشر HTML/محتوى كاملًا ستتعارض مع «يُمنع نسخ أو نقل محتويات الموقع» و«متاح لاستخدامك الشخصي»؛ يجب الاكتفاء بالرابط الرسمي والبيانات الوصفية/مقتطف محدود مع الإسناد إلى الهيئة العليا للأمن الصناعي (HASI).",
+    "المجمّعات (GLOBAL/SHARED): hasi مدرج في قائمة 78 جهة لدى بوادر ويظهر في صفحة https://bawadir.io/en/regulators/hasi الحية (HTTP 200، «2 instruments tracked · Last May 22, 2025»؛ 0 داخل النافذة 2026-09-21..2026-12-22) وفي فحص auth:hasi بملف coverage. _data/bawadir_window.json الحالي لا يحوي أي عنصر regulator=hasi. bawadir_probe.py المجمّع المشترك يسحب /en/regulators ثم صفحات الجهات ومنها hasi، وشروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع copy/republish/redistribute خارج الاستخدام الداخلي؛ هذه مخالفة GLOBAL/SHARED مسجلة ولا تحدد حكم hasi لأن للهيئة جالبًا رسميًا مباشرًا. لا وجود لـ hasi في _data/arbiter_items.json أو _data/watch_state.json (rufof) أو _data/feeds.json."
+  ],
+  "required_changes": [
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (مطابقة UA ومجموعة * + longest-match + wildcards) في common.fetch_page واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، مع التعامل الصريح مع حالة robots.txt غير الصالح/HTML 200 كـ«لا قواعد = سماح شامل» وتسجيل ذلك، واحترام أي Crawl-delay إن ظهر مستقبلًا",
+    "استبدال User-Agent المزيف Chrome/122 في common.py بوكيل وصفي مثل t3meem-archive/1.0 (+رابط/بريد تواصل) بدل انتحال متصفح، وإبقاء الترويسات في الحد الأدنى المطلوب",
+    "الالتزام ببند شروط الاستخدام «يُمنع نسخ أو نقل محتويات الموقع» و«الموقع الإلكتروني متاح لاستخدامك الشخصي»: عدم تنزيل أو إعادة استضافة ملفات PDF (regulation1.pdf/regulation2.pdf) أو نشر HTML/محتوى كامل من sais.gov.sa علنًا دون إذن خطي مسبق من الهيئة؛ الاكتفاء بالرابط الرسمي والبيانات الوصفية/مقتطف قصير مع الإسناد إلى «الهيئة العليا للأمن الصناعي (HASI)» وعدم الإيحاء برعاية رسمية",
+    "إبقاء insecure_fallback صريحًا ومسجلًا لكل مضيف بدل السقوط الصامت إلى curl -k (رغم أن sais.gov.sa يجتاز TLS طبيعيًا حاليًا)، وعدم إضافة أي headers/تجاوزات غير ضرورية",
+    "تسجيل مخالفة بوادر 8(b)/8(a) كمسألة GLOBAL/SHARED ضمن تدقيق id=bawadir وإيقاف/تصحيح bawadir_probe.py ونشر لقطة/مشتقات _data/bawadir_window.json وفق تدقيق بوادر (لا تؤثر في حكم hasi)"
+  ],
+  "mitigations": [
+    "إبقاء الحصد على صفحتي HTML الثابتتين المسموحتين في البروفايل فقط (/ar/regulations-ar.html و/ar/news-main-ar.html) وعدم تفعيل أي endpoint آخر أو API أو sitemap/RSS غير موجود",
+    "عدم تنزيل PDFs أو تخزين HTML كامل في الأرشيف؛ الروابط في discovered فقط وEXCLUDE_EXT في inspect_websites.py يستبعد .pdf، وinspection_state يخزن hash/عنوان/حجم فقط",
+    "الوتيرة منخفضة: كاش 900 ثانية، retries=1، معالجة متسلسلة لمصادر الجهة، 12 خيطًا على مستوى جميع الجهات، وعدم وجود CAPTCHA/تسجيل دخول/تجاوز WAF أو TLS غير متحقق",
+    "في حال إضافة أي عنصر hasi مستقبلي: الإبقاء على رابط المصدر الرسمي وإسناد «الهيئة العليا للأمن الصناعي (HASI)» ومقتطف/بيانات وصفية محدودة فقط، والرجوع إلى الهيئة (info@hcis.gov.sa كما في تذييل الموقع) قبل أي أرشفة كاملة أو نشر تجاري",
+    "الإبقاء على سلوك hasi مستقلًا عن مجمّع بوادر وعدم الاعتماد على لقطة بوادر كمصدر نشر لمحتوى الهيئة، ومراجعة robots.txt دوريًا لأنه قد يتغير من HTML 200 إلى ملف صالح بقواعد"
+  ],
+  "evidence": [
+    {
+      "url": "https://sais.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 112724\n<!DOCTYPE html> <html lang=\"ar\" dir=\"rtl\"> ... <meta name=\"robots\" content=\"index, follow\">",
+      "note": "ليس robots.txt صالحًا: صفحة HTML عامة بلا أي User-agent/Allow/Disallow/Crawl-delay؛ وفق RFC 9309 لا قواعد = سماح شامل لجميع المسارات المستخدمة. TLS متحقق (ssl_verify_result=0)."
+    },
+    {
+      "url": "https://www.sais.gov.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: www.sais.gov.sa",
+      "note": "المضيف البديل www.sais.gov.sa لا يُحل DNS ولا يستخدمه أي سكربت؛ المضيف الوحيد النشط هو sais.gov.sa."
+    },
+    {
+      "url": "https://sais.gov.sa/",
+      "quote": "HTTP 302 → https://sais.gov.sa/ar/ (HTTP 200 text/html 145,845 بايت)",
+      "note": "الإدراج في _data/authorities.json وprofile.listing؛ يجذبه probe_authorities.py، والصفحة الرئيسية فيها روابط التذييل policy.html وsecure-usage-policies.html."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/regulations-ar.html",
+      "quote": "HTTP 200 text/html 127,750 بايت — روابط PDF: ../../assets/images/regulation1.pdf و../../assets/images/regulation2.pdf",
+      "note": "fetch_urls[0] في البروفايل؛ يجذبه inspect_websites.py وverify_site_profile.py --live."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/news-main-ar.html",
+      "quote": "HTTP 200 text/html 139,480 بايت — روابط الأخبار الخمس ../ar/news-*.html",
+      "note": "fetch_urls[1] في البروفايل؛ يجذبه inspect_websites.py وverify_site_profile.py --live."
+    },
+    {
+      "url": "https://sais.gov.sa/assets/images/regulation1.pdf",
+      "quote": "HTTP 200 Content-Type: application/pdf Content-Length: 1449291",
+      "note": "رابط في discovered.circular_urls فقط؛ لا تنزّله السكربتات (EXCLUDE_EXT .pdf). إعادة استضافته كاملة تعارض بند «يُمنع نسخ أو نقل محتويات الموقع»."
+    },
+    {
+      "url": "https://sais.gov.sa/assets/images/regulation2.pdf",
+      "quote": "HTTP 200 Content-Type: application/pdf Content-Length: 1487847",
+      "note": "رابط في discovered.circular_urls فقط؛ لا تنزّله السكربتات."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/secure-usage-policies.html",
+      "quote": "الموقع الإلكتروني متاح لاستخدامك الشخصي، ويخضع دخولك واستخدامك له لبنود وشروط الاستخدام هذه، وللأنظمة المعمول بها في المملكة، وكذلك يعد وصولك ودخولك إلى الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام، سواء أكنت مستخدماً مسجلاً أم لا",
+      "note": "HTTP 200 text/html 124,771 بايت؛ شروط الاستخدام الرسمية في تذييل الموقع. تقيد الاستخدام بالشخصي وتعتبر الوصول موافقة غير مشروطة."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/secure-usage-policies.html",
+      "quote": "تعطيل أي جانب من جوانب الخدمة أو القيام بأي تصرف يضع حملاً غير مناسب أو مفرط على الموقع. • المساهمة في أو استخدام الموقع للوصول إلى أي خدمة أو نظام أو البحث في نقاط الضعف فيه دون تصريح، بما في ذلك، على سبيل المثال لا الحصر، الانتهاكات أو عمليات مسح الثغرات الأمنية.",
+      "note": "بند «القيود على الاستخدام»؛ يمنع الحمل المفرط والوصول/المسح غير المصرح به. لا يذكر الزحف أو الحصد الآلي صراحةً."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/secure-usage-policies.html",
+      "quote": "يُمنع نسخ أو نقل محتويات الموقع. • يُسمح بوضع روابط للمواقع التابعة للهيئة بشرط عدم التعارض مع أهدافها، ولا تتحمل الهيئة مسؤولية أي محتويات أو مصداقية المواقع التي يمكن الوصول إليها من خلاله.",
+      "note": "بند «الروابط»؛ منع صريح لنسخ/نقل محتويات الموقع مع السماح بالربط. يمنع أي إعادة نشر كاملة مستقبلية لـ PDF/HTML دون إذن."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/secure-usage-policies.html",
+      "quote": "حقوق الملكية: تحظر أي تعديلات على محتويات الموقع دون الحصول على إذن خطي مسبق من الهيئة. ... جميع الحقوق محفوظة للهيئة العليا للأمن الصناعي ©",
+      "note": "بند حقوق الملكية وتذييل حقوق النشر؛ أي تعديل أو إعادة نشر تجارية/كاملة تتطلب إذنًا خطيًا مسبقًا."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/policy.html",
+      "quote": "أي بيانات ﻳﺘﻢ ﺟﻤﻌﻬﺎ تلقائيا أﺛﻨﺎء اﺳﺘﺨﺪام المنصة الشاملة، ﻣﺜﻞ ﻣﻠﻔﺎت ﺗﻌﺮﻳﻒ اﻻرﺗﺒﺎط (Cookies) وﻋﻨﺎوﻳﻦ بروتوكول اﻹﻧﺘﺮﻧﺖ (IP address).",
+      "note": "HTTP 200 text/html 146,153 بايت؛ سياسة الخصوصية للبيانات الشخصية وملفات الارتباط ولا تمنع الحصد الآلي."
+    },
+    {
+      "url": "https://sais.gov.sa/ar/sitemap-ar.html",
+      "quote": "HTTP 200 text/html (صفحة HTML عامة، ليست XML sitemap)؛ وكذلك https://sais.gov.sa/sitemap.xml وhttps://sais.gov.sa/rss وhttps://sais.gov.sa/ar/rss تعيد HTTP 200 text/html",
+      "note": "لا توجد خرائط موقع أو خلاصات RSS/Atom فعلية، ولا يوجد مدخل hasi في _data/feeds.json؛ sitemap-ar.html ظهر كإشارة في authority_probe فقط."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...",
+      "note": "HTTP 200 text/plain; charset=utf-8 بطول 4,099 بايت؛ /en/regulators/hasi غير محظور ولا يوجد Crawl-delay (سياق GLOBAL/SHARED)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML (Effective 29 August 2026)؛ مخالفة GLOBAL/SHARED لـ bawadir_probe.py الذي يسحب أيضاً regulator=hasi، ولا تحدد حكم hasi."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/hasi?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html 6,522 بايت — 0 أدوات داخل النافذة؛ وصفحة https://bawadir.io/en/regulators/hasi بلا نافذة تعرض «2 instruments tracked · Last May 22, 2025»",
+      "note": "إثبات ظهور hasi في تغطية/صفحات بوادر الحية؛ _data/bawadir_window.json الحالي يحوي 0 عنصر regulator=hasi داخل النافذة."
+    }
+  ]
+}
