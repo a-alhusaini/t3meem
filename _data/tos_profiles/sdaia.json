@@ -1,0 +1,310 @@
+{
+  "id": "sdaia",
+  "authority": "الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص بروفايل sdaia الحي على المضيف الوحيد sdaia.gov.sa: robots.txt (HTTP 200، تحديث 2026-09-30) يسمح بجميع المسارات المستخدمة وفق RFC 9309 ولا يوجد Crawl-delay، وTLS صالح ومتحقق دون -k. لكن الموقع خلف WAF يرفض UA curl الافتراضي وUA المختصر، والبروفايل يتجاوزه بترويسة User-Agent متصفح Chrome/131 مزيفة غير وصفية (وcommon.UA = Chrome/122)، ولا يوجد فحص برمجي لـ robots/Crawl-delay. صفحات شروط الاستخدام الرسمية (TermsAndConditions) وسياسة حقوق الملكية الفكرية تنص صراحةً على عدم جواز نسخ/استنساخ/تحميل/نقل/توزيع/نشر مواد الموقع أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، وتمنع الاعتراض أو التحميل غير المعقول وإنشاء روابط للموقع خارج شروط. لا يوجد حاليًا أي محتوى sdaia مُعاد استضافته في الأرشيف (لا عناصر في circulars.json/manual_items.json ولا ملفات assets)، لذا الحكم conditional مع إلزام الإبقاء link-only وعدم إعادة نشر PDF/HTML علنًا دون إذن كتابي مسبق، واستبدال UA المزيف وإضافة تطبيق robots برمجيًا.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sdaia.json — صفحة الأنظمة واللوائح (ع/إ) + DataSource الأرشيف + روابط PDF المكتشفة",
+      "strategy": "html-with-headers",
+      "urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalDataProtectionLawAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/ImplementingRegulationPersonalDataProtectionLawAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataManagementPersonalDataProtectionStandardsAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataClassificationPolicyAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/DataSharingPolicyAR.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/FreedomOfInformationPolicyAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Documents/OpenDataPolicyAr.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenerativeAIPublicAR.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Files/File0001.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/Files/AIAdoptionFramework.pdf",
+        "https://sdaia.gov.sa/ar/SDAIA/about/ArchivesRegulationsAndPolicies/PersonalDataProtectionPolicy.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://sdaia.gov.sa/robots.txt يعيد HTTP 200 (text/plain؛ 3,169 بايت بعد فك gzip/1,134 منقولة؛ تحديث 2026-09-30) ويتضمن مجموعة واحدة User-agent: * بـ64 قاعدة Allow/Disallow ولا Crawl-delay. وفق RFC 9309 longest-match: لا يطابق أي مسار مستخدم أي Disallow. قواعد /Document/ و/*/Document/ و/*listform.aspx و/Lists/ و/*/_layouts/ و/*/Search لا تنطبق (المسارات الفعلية /Documents/ و/Files/ و/ArchivesRegulationsAndPolicies/ بحالة أحرف مختلفة؛ RFC 9309 حساس لحالة الأحرف)، وصفحات RegulationsAndPolicies.aspx وArchivesRegulationsAndPolicies.aspx غير مدرجة في قوائم الصفحات المخفية (المحظور مثلًا LegalDocuments.aspx وSdaiaProjects.aspx). الوكيلان common.UA (Chrome/122) وUA البروفايل (Chrome/131) يقعان تحت User-agent: * والمسارات مسموحة لهما.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/CopyrightPolicy.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/AboutPortal/Pages/CopyrightPolicy.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/UseAndDisclaimer.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة الشروط والأحكام الرسمية (https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx، HTTP 200، 52,486 بايت؛ والإنجليزية 55,219 بايت) تقرر أن استخدام الموقع قبول ضمني بالشروط، وتنص في بند حقوق الملكية الفكرية: «ولا يجوز للمستخدم بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من موقع الهيئة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الجهة المشرفة. ويمنع إجراء أي تعديل في محتويات موقع الهيئة». كما تمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية لموقع الهيئة» و«إنشاء أي روابط إلكترونية خاصة بموقع الهيئة أو عرضها أو وضعها في أي موقع» باستثناء مواقع لا تتعارض أهدافها. سياسة حقوق الملكية الفكرية (CopyrightPolicy ar/en) تكرر بند منع النسخ/الاستنساخ/النشر/التوزيع للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة. لا يرد ذكر صريح للحصد/الزحف/الروبوتات/data mining، لكن بند الملكية الفكرية يمنع صراحةً النسخ وإعادة النشر العامة؛ وسياسة الخصوصية (آخر تحديث 1444/6/5هـ) للبيانات الشخصية فقط، وصفحة إخلاء المسؤولية لا تمنع الوصول الآلي. لا توجد صفحة API terms مستقلة؛ وثيقة سياسة البيانات المفتوحة PDF منشورة ضمن صفحة الأنظمة وليست رخصة عامة لبقية الموقع.",
+      "issues": [
+        "البروفايل يستخدم User-Agent متصفح Chrome/131 مزيفًا كاملًا مع Accept لتجاوز WAF يرفض UA curl الافتراضي وUA المختصر؛ وكيل غير وصفي ولا يذكر t3meem أو جهة اتصال",
+        "بند حقوق الملكية الفكرية يمنع صراحةً نسخ/استنساخ/تحميل/نشر/توزيع مواد الموقع أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ أي إعادة استضافة علنية لملفات PDF أو لقطات HTML لاحقًا ستخالف البند",
+        "بند الروابط يقيّد إنشاء/عرض روابط الموقع خارج ما لا يتعارض أهدافه مع أهداف سدايا، فيلزم الاكتفاء بالربط الرسمي والإسناد وعدم الإيحاء بالرعاية",
+        "يعتمد على DataSource داخلي (ArchivesRegulationsAndPolicies.aspx XML/HTML fragment) تستدعيه صفحة الأرشيف عبر AJAX؛ وهو عام ومسموح في robots لكنه ليس مسارًا معروضًا للمستخدم مباشرة",
+        "لا يفحص البروفايل أو common.py robots.txt برمجيًا قبل الطلب؛ السماح حالي ناتج عن شكل المسارات",
+        "ملفات PDF كثيرة (~35 مسارًا فريدًا في الصفحة العربية و~37 في الإنجليزية وقت الفحص) والبروفايل يسجل 12 رابطًا فقط في discovered.circular_urls؛ لا يجوز تنزيلها وإعادة نشرها علنًا دون إذن"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لطلبات sdaia.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/",
+        "https://sdaia.gov.sa/ar/MediaCenter/Pages/ai-year.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل طلبات sdaia تمر عبر common.fetch_page/_curl_once؛ المسارات المذكورة وكل مسارات البروفايل مسموحة في robots.txt (HTTP 200) تحت User-agent: * بلا Disallow مطابق ولا Crawl-delay. common.py لا يقرأ robots.txt ولا يطبق RFC 9309 أو Crawl-delay برمجيًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/CopyrightPolicy.aspx"
+      ],
+      "terms_findings": "الطلبات الحالية قليلة وبلا تسجيل دخول أو CAPTCHA أو paywall ولا تستخدم curl -k لـ sdaia (التحقق الصارم ناجح verify=0 وtls_insecure=false)، ولا تستخدم SharePoint _api. لكن common.UA = Chrome/122 مزيف والبروفايل يضيف UA Chrome/131 مزيفًا ليتجاوز WAF (curl الافتراضي يفشل unexpected eof، وUA «Mozilla/5.0» يعيد صفحة Request Rejected 244 بايت)، وهو ما يلامس بند «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح» روحًا ويخالف الشفافية. البند نفسه يمنع التحميل غير المعقول؛ الحمل الحالي منخفض (كاش 900 ثانية، retries=1، بلا تنزيل PDF تلقائيًا).",
+      "issues": [
+        "common.UA ينتحل متصفح Chrome/122 غير وصفي، والبروفايل يعطي ترويسة User-Agent: Chrome/131 لتجاوز WAF بدل التعريف الصادق بـ t3meem",
+        "لا قراءة لـ robots.txt ولا تطبيق Disallow/Crawl-delay برمجيًا في fetch_page",
+        "insecure_fallback=True متاح عالميًا ويسقط تلقائيًا إلى curl -k عند أخطاء SSL؛ لم يُستخدم فعليًا لـ sdaia (tls_insecure=false) لكنه يبقى خطرًا صامتًا",
+        "لا حد معدل/مهلة لكل مضيف؛ يعتمد على الكاش 900 ثانية وretries=1 وقلة الطلبات"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري للجهة وخط الأساس (profile sources + discovery)",
+      "strategy": "html-section",
+      "urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/",
+        "https://sdaia.gov.sa/ar/default.aspx",
+        "https://sdaia.gov.sa/ar/MediaCenter/Pages/ai-year.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "مصادر البروفايل الثلاثة والرئيسية (https://sdaia.gov.sa/ → /ar/default.aspx) وصفحة ai-year.aspx المكتشفة سابقًا في inspection_state كلها مسموحة في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay. inspect_websites.py يتبع حتى صفحتين داخليتين ذات صلة لكل دورة دون فحص robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/CopyrightPolicy.aspx"
+      ],
+      "terms_findings": "inspect_websites يجلب صفحات HTML/XML فقط (EXCLUDE_EXT يتضمن .pdf فلا ينزل PDF تلقائيًا) عبر common.fetch_page بترويسات البروفايل المزيفة؛ monitor.py يستدعي iw.run(threads=12, follow=2) مع كاش 900 ثانية وretries=1. الحمل الفعلي على sdaia منخفض (3 مصادر + حتى صفحتين) ولا يلامس بند التحميل غير المعقول، لكنه يرث UA المزيف ولا يفحص robots ولا يمنع إعادة نشر أي نص/HTML.",
+      "issues": [
+        "inspect_websites.py يتبع صفحات مكتشفة (مثل /ar/MediaCenter/Pages/ai-year.aspx) دون فحص robots.txt/Crawl-delay",
+        "monitor.py يستدعي threads=12 على مستوى جميع الجهات مع معالجة متوازية؛ الطلبات الفعلية لسدايا قليلة لكن بلا مهلة بين الطلبات",
+        "يرث UA المزيف والاعتماد على تجاوز WAF عبر محاكاة متصفح"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي لبروفايل sdaia",
+      "strategy": "live-proof",
+      "urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+        "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الثلاثة المستخدمة في live_proof هي fetch_urls في البروفايل وكلها مسموحة في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay؛ verify_site_profile.py لا يفحص robots.txt برمجيًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx"
+      ],
+      "terms_findings": "ثلاثة طلبات GET فقط لكل إثبات حي (force=True يتجاوز الكاش) بلا تنزيل PDF، فلا يلامس بند التحميل غير المعقول؛ لكنه يرث ترويسة UA المزيفة من البروفايل ولا يفحص robots.",
+      "issues": [
+        "force=True يجلب المصادر الثلاثة في كل تحقق دون فحص robots",
+        "يرث User-Agent المزيف والاعتماد على تجاوز WAF"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py — تسجيل الجهة وفحص الإدراج",
+      "strategy": "html-listing",
+      "urls": [
+        "https://sdaia.gov.sa/",
+        "https://sdaia.gov.sa/ar/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الرابط الرئيسي https://sdaia.gov.sa/ (يحوّل إلى /ar/default.aspx) مسموح في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay؛ المضيف sdaia.gov.sa فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx"
+      ],
+      "terms_findings": "probe_authorities.py يجلب صفحة الإدراج فقط (طلب واحد، ttl=3600) عبر common.fetch_page بـ UA Chrome/122 المزيف؛ authority_probe.json يسجل ok=true وhttp_status=200 وtls_insecure=false وfeeds=[] ولا يوجد مدخل sdaia في _data/feeds.json أو feeds_window.json. الطلب الواحد خفيف ولا يخالف بند التحميل غير المعقول.",
+      "issues": [
+        "UA مزيف بلا فحص robots",
+        "authority_probe.json يسجل feeds=[] ولا توجد خلاصة RSS/Atom لسدايا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/sweep_log.json — دفتر التغطية اليدوي (auth:sdaia، بلا اتصال مباشر للموقع)",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://sdaia.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "coverage_audit.py لا يجلب sdaia.gov.sa مباشرةً؛ يكتفي بقراءة _data/sweep_log.json و_inspection_state.json. مدخل auth:sdaia يدوي والرابط المسجل https://sdaia.gov.sa/ مسموح في robots.txt (HTTP 200) تحت User-agent: * بلا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx"
+      ],
+      "terms_findings": "لا ينفذ أي طلبات شبكة لسدايا ولا يخالف أي بند؛ sweep_log.sdaia (checked 2026-12-21) يقول «لا تعاميم داخل النافذة» مع found=[]، وinspection_state.sdaia يسجل فحصًا آليًا ناجحًا 2026-12-22 (HTTP 200، صفحتان، tls_insecure=false، بلا مرشحات جديدة).",
+      "issues": [
+        "التغطية تعتمد على سجل يدوي/فحص مخزّن ولا تتحقق برمجيًا من robots قبل الفحص"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "المضيف الوحيد المستخدم هو sdaia.gov.sa. البروفايل يستخدم ثلاثة fetch_urls: صفحة الأنظمة واللوائح العربية (HTTP 200، 91,941 بايت)، الإنجليزية (HTTP 200، 89,939 بايت)، وDataSource الأرشيف (HTTP 200، 12,588 بايت، 5 عناصر <site>)؛ ويضم discovered.circular_urls 12 رابط PDF، بينما الصفحة الحية تعرض ~35 مسار PDF فريدًا بالعربية و~37 بالإنجليزية. لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy مستخدم.",
+    "كل مسارات sdaia المستخدمة (صفحات الأنظمة/الأرشيف/الدعم، الرئيسية، الصفحة المكتشفة ai-year، وملفات PDF تحت /Documents/ و/Files/ و/ArchivesRegulationsAndPolicies/، وصفحات TermsAndConditions/CopyrightPolicy/PrivacyPolicy/UseAndDisclaimer، و/sitemap.xml) مسموحة في robots.txt وفق RFC 9309 longest-match للوكيلين common.UA (Chrome/122) وUA البروفايل (Chrome/131). لا يوجد Disallow مطابق ولا Crawl-delay. robots.txt يعيد HTTP 200 (text/plain، 3,169 بايت بعد فك gzip، تحديث 2026-09-30)؛ لا 403/404 ولا robots غير متاح.",
+    "الموقع خلف WAF: curl بـ User-Agent الافتراضي يفشل باتصال فارغ/unexpected eof، وUA المختصر «Mozilla/5.0» يعيد HTTP 200 بصفحة WAF «Request Rejected» (244 بايت)، بينما UA Chrome كامل يعيد 200. البروفايل يعتمد على ترويسة User-Agent: Chrome/131.0.0.0 مزيفة وAccept، وcommon.UA = Chrome/122 مزيف؛ هذا تجاوز WAF بمحاكاة متصفح غير صادقة وغير وصفية. TLS صالح ومتحقق (verify=0؛ tls_insecure=false في inspection_state وauthority_probe)، ولا يُستخدم curl -k فعليًا لسدايا.",
+    "صفحات الشروط الرسمية موجودة: TermsAndConditions.aspx (ar/en)، CopyrightPolicy.aspx (ar/en)، UseAndDisclaimer.aspx (ar/en)، PrivacyPolicy.aspx (ar/en) — كلها HTTP 200 ومسموحة في robots.txt، وموثقة في sitemap.xml (226 loc). لا يوجد ذكر صريح لـ scraping/crawling/bots/data mining، لكن TermsAndConditions تنص: «ولا يجوز للمستخدم بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من موقع الهيئة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الجهة المشرفة. ويمنع إجراء أي تعديل في محتويات موقع الهيئة». الإنجليزية تؤكد: «The user may not sell, license, rent, modify, copy, reproduce, upload, advertise, transfer, distribute, edit, or create works derived from any materials or contents from the Authority’s Website for public or commercial purposes without obtaining prior written approval of the supervising authority.»",
+    "TermsAndConditions تمنع أيضًا «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية لموقع الهيئة» و«إنشاء أي روابط إلكترونية خاصة بموقع الهيئة أو عرضها أو وضعها في أي موقع» إلا في مواقع لا تتعارض أهدافها مع أهداف سدايا. CopyrightPolicy تكرر بند الملكية الفكرية حرفيًا، وUseAndDisclaimer تنص أن المعلومات عامة/إرشادية فقط ويستثنى الأنظمة واللوائح من نطاق عدم الاستخدام لغرض آخر، وPrivacyPolicy تعنى بالبيانات الشخصية (آخر تحديث 1444/6/5هـ) ولا تمنع الوصول الآلي.",
+    "سلوك الحاصد: common.py يحترم فعليًا الروابط والحجم المنخفض لكنه لا يفحص robots.txt/Crawl-delay برمجيًا. الكاش 900 ثانية وretries=1؛ inspect/monitor يفحص 3 مصادر + حتى صفحتين بـ threads=12 على مستوى الجهات؛ verify يطلب 3 مصادر بـ force=True؛ probe يطلب الرئيسية مرة واحدة (ttl=3600)؛ EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا. لا توجد مهلة صريحة لكل مضيف ولا ترويسات خفية أخرى غير UA المتصفح.",
+    "نقطة DataSource الأرشيف (ArchivesRegulationsAndPolicies.aspx) هي fragment AJAX عام/مصرح به في صفحة الأرشيف وليس SharePoint _api؛ مسارات _api مثل /ar/_api/web/lists تُرجع WAF «Request Rejected» (200 بحجم 246 بايت) ولا يستخدمها أي سكربت. /sdaiaapi/api/home/getinternalpagenavdata يعيد JSON (200 application/json، 7,918 بايت منقولة/29,268 مفكوكة) لقائمة التنقل فقط ولا يسرد الوثائق ولا يستخدمه أي سكربت. /ar/rss و/ar/rss.xml و/ar/feed.xml و/ar/atom.xml تعيد 404، وsitemap_index.xml يعيد WAF Rejected، ولا يوجد أي مدخل sdaia في _data/feeds.json.",
+    "حقوق النشر/إعادة النشر: لا يوجد حاليًا أي عنصر لـ sdaia في _data/circulars.json أو _data/manual_items.json ولا ملفات sdaia في assets أو في الموقع المنشور؛ البروفايل يحفظ روابط وبيانات وصفية فقط، وكل رابط PDF/صفحة يشير إلى sdaia.gov.sa. لذلك لا توجد إعادة استضافة علنية فعلية الآن (غير noncompliant)، لكن أي تنزيل ونشر علني لاحق لملفات PDF أو لقطات HTML/نصوص كاملة أو أعمال مشتقة يتطلب موافقة خطية مسبقة من سدايا بموجب بند الملكية الفكرية، أو يبقى link-only مع إسناد رسمي.",
+    "لا يظهر sdaia كمصدر/منظم في لقطات المجمّعات: لا مدخل regulator=sdaia في _data/bawadir_window.json (يوجد فقط خبر لمجلس المظالم يذكر SDAIA ومصدره bog.gov.sa)، ولا في _data/arbiter_items.json، ولا في _data/watch_state.json (rufof). لذلك لم تُدرج مكوّنات arbiter/bawadir/rufof؛ ولا يوجد خرق GLOBAL/SHARED معروف مرتبط بهذه الجهة."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف (common.UA = Chrome/122 وترويسة البروفايل Chrome/131) بوكيل وصفي صادق مثل t3meem-archive/1.0 (+contact) يوضح الغرض وجهة الاتصال، وعدم الاعتماد على محاكاة متصفح لتجاوز WAF؛ إن رفض WAF الوكيل الصادق فيلزم طلب إذن/قناة رسمية أو الاكتفاء بروابط رسمية بدل التخفي.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 longest-match وCrawl-delay برمجيًا في common.fetch_page (أو قبل كل طلب) لكل مضيف ومسار، بدل الاعتماد على المصادفة.",
+    "الإبقاء على sdaia link-only: عدم إعادة نشر ملفات PDF أو لقطات HTML كاملة أو نصوص مستنسخة أو أعمال مشتقة علنًا دون موافقة خطية مسبقة من سدايا وفق بند حقوق الملكية الفكرية، وعدم تعديل المحتوى، وربط المصدر الرسمي وإسناد الهيئة في كل عنصر.",
+    "عدم استخدام أي واجهة غير موثقة (sdaiaapi أو SharePoint _api) والاكتفاء بالصفحة العامة RegulationsAndPolicies.aspx وDataSource الأرشيف المعلن من صفحة الأرشيف؛ ومراعاة بند الروابط بعدم الإيحاء برعاية سدايا أو استخدام تجاري.",
+    "إضافة حد معدل/مهلة مهذبة لكل مضيف والاحتفاظ بالكاش 900 ثانية وretries=1 وعدم توسيع الزحف أو تنزيل PDF تلقائيًا، وتقييد insecure_fallback/curl -k بإقرار صريح بدل السقوط الصامت."
+  ],
+  "mitigations": [
+    "الإبقاء على حجم الطلبات الحالي المنخفض: 3 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة، verify 3 طلبات، probe طلب واحد، كاش 900 ثانية، retries=1، وبلا تنزيل آلي لملفات PDF.",
+    "الحفاظ على التحقق الصارم من TLS (verify=0 ناجح لسدايا؛ لا حاجة إلى -k) ومراقبة عدم تفعيل tls_insecure.",
+    "إبراز الإسناد «الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)» ورابط الصفحة/PDF الرسمي في أي عرض أو فهرس، وعدم الإيحاء برعاية رسمية أو استخدام تجاري أو تعديل المحتوى.",
+    "مراجعة robots.txt (تحديث 2026-09-30) وصفحات الشروط/حقوق الملكية الفكرية دوريًا وتسجيل نتيجة الفحص في _data/sweep_log.json قبل أي توسيع للمسارات أو إضافة مضيف.",
+    "الاكتفاء بالصفحة العامة للأنظمة واللوائح وDataSource الأرشيف الرسمي، وعدم استدعاء /sdaiaapi أو SharePoint _api أو محاولة تجاوز WAF.",
+    "طلب موافقة كتابية مسبقة من الجهة المشرفة (سدايا) قبل أي أرشفة/إعادة نشر علنية كاملة لأي وثيقة PDF أو محتوى HTML، مع خيار الاكتفاء بالروابط والبيانات الوصفية."
+  ],
+  "evidence": [
+    {
+      "url": "https://sdaia.gov.sa/robots.txt",
+      "quote": "#\n# robots.txt - https://sdaia.gov.sa\n# Updated: 2026-09-30\n#\n\nUser-agent: *\n\n# Extensions\nDisallow: /*.crt$\nDisallow: /*.crl$\nDisallow: /*.cer$\nDisallow: /ar/MediaCenter/identificationSdaiaItems/0191.svg\n\n# Directories & General Files\nDisallow: /core/\nDisallow: /profiles/\nDisallow: /README.md\nDisallow: /DataForum.pdf\nDisallow: /*listform.aspx\nDisallow: /underMaintenance.aspx\nDisallow: /ndmo/Files/PoliciesAr.pdf\n\n# SharePoint system directories\nDisallow: /Lists/\nDisallow: /*/Lists/\nDisallow: /Document/\nDisallow: /*/Document/\nDisallow: /_layouts/\nDisallow: /*/_layouts/\n\nSitemap: https://sdaia.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain؛ 3,169 بايت بعد فك gzip (1,134 منقولة)؛ تحديث معلن 2026-09-30؛ مجموعة واحدة User-agent: * بـ64 قاعدة ولا Crawl-delay. بقية القواعد صفحات مخفية محددة (LegalDocuments.aspx، SdaiaProjects.aspx، FindYourWay.aspx...) وملفات NIC محددة؛ لا تطابق أي مسار مستخدم."
+    },
+    {
+      "url": "https://sdaia.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /ar/SDAIA/about/Pages/LegalDocuments.aspx\nDisallow: /Lists/\nDisallow: /*/Lists/\nDisallow: /Document/\nDisallow: /*/Document/\nDisallow: /_layouts/\nDisallow: /*/_layouts/",
+      "note": "تقييم RFC 9309 longest-match لكل مسارات sdaia المستخدمة (الأنظمة/الأرشيف/الملفات PDF/الرئيسية/ai-year/TermsAndConditions/CopyrightPolicy/sitemap/sdaiaapi) للوكيلين Chrome/122 وChrome/131: الكل ALLOWED؛ لا تنطبق قواعد /Document/ (المسار /Documents/) ولا الصفحات المخفية ولا SharePoint. لا Crawl-delay. robots يجلب بنجاح بنفس محتوى UAين."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+      "quote": "يلتزم مستخدم موقع الهيئة بالحفاظ على حقوق الملكية الفكرية لموقع الهيئة التي تتضمن على سبيل المثال لا الحصر ما يلي: جميع محتويات الموقع من خدمات ومعلومات تعد محمية بالكامل طبقاً لأنظمة المملكة العربية السعودية، ولا يجوز للمستخدم بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من موقع الهيئة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الجهة المشرفة. ويمنع إجراء أي تعديل في محتويات موقع الهيئة، كما أن الرسوم والصور في موقع الهيئة محمية بموجب الأنظمة، ولا يجوز استنساخها أو استغلالها بأي طريقة كانت، دون موافقة خطية مسبقة من الهيئة السعودية للبيانات والذكاء الاصطناعي.",
+      "note": "HTTP 200 text/html، 52,486 بايت؛ «الشروط والأحكام والسياسات | بوابة سدايا الإلكترونية». بند حقوق الملكية الفكرية يمنع صراحةً النسخ/الاستنساخ/التحميل/النشر/التوزيع أو إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+      "quote": "باستخدامك لموقع الهيئة، تقر بالامتناع عن الآتي: ... استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. القيام بأي إجراء يفرض تحميلاً غير معقول أو يكون حجم التحميل كبيراً أو يستخدم بصورة غير مناسبة على البنية التحتية لموقع الهيئة. ... إنشاء أي روابط إلكترونية خاصة بموقع الهيئة أو عرضها أو وضعها في أي موقع، ما عدا وضع الروابط الخاصة بالخدمات في مواقع لا تتعارض في أهدافها وتوجهها العام مع أهداف وسياسات وأطر عمل الخدمات الإلكترونية التابعة لسدايا.",
+      "note": "قيود الاستخدام: لا ذكر صريح لـ scraping/crawling/bots/data mining، لكن حظر الاعتراض والتحميل غير المعقول وتقييد الروابط واجب الاعتبار. تنطبق الشروط على الاستخدام بـ «قبول ضمني»."
+    },
+    {
+      "url": "https://sdaia.gov.sa/en/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+      "quote": "The user of the Authority's Website is committed to preserving the intellectual property rights of the Authority's Website, which include, for example, the following: All contents of the Website, including services and information, are fully protected in accordance with the regulations of the Kingdom of Saudi Arabia. The user may not sell, license, rent, modify, copy, reproduce, upload, advertise, transfer, distribute, edit, or create works derived from any materials or contents from the Authority’s Website for public or commercial purposes without obtaining prior written approval of the supervising authority. It is prohibited to make any modification to the contents of the Authority’s Website...",
+      "note": "HTTP 200 text/html، 55,219 بايت؛ النسخة الإنجليزية الرسمية تؤكد المنع الصريح للنسخ/إعادة الإنتاج/النشر/التوزيع للجمهور أو لأغراض تجارية دون موافقة كتابية مسبقة."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/CopyrightPolicy.aspx",
+      "quote": "يلتزم مستخدم موقع الهيئة بالحفاظ على حقوق الملكية الفكرية لهذه البوابة التي تتضمن على سبيل المثال لا الحصر ما يلي: جميع محتويات البوابة من خدمات ومعلومات تعد محمية بالكامل طبقاً لأنظمة المملكة العربية السعودية، ولا يجوز للمستخدم بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من موقع الهيئة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الجهة المشرفة.",
+      "note": "HTTP 200 text/html، 38,842 بايت؛ «سياسة حقوق الملكية الفكرية» تكرر حرفيًا بند منع النسخ/الاستنساخ/النشر/التوزيع العام أو التجاري دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/UseAndDisclaimer.aspx",
+      "quote": "تعد جميع المعلومات التي تتضمنها صفحات موقع الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) على موقعها الإلكتروني معلومات عامة وإرشادية فقط، ولا تقدم سدايا أي إقرارات أو ضمانات سواء بشكل صريح أو ضمني حول اكتمال أو دقة أو موثوقية أو ملاءمة أو توفر هذه البيانات أو المعلومات أو المواد ذوات الصلة الواردة في الموقع ولا يجوز استخدامها لغرض آخر بأي شكل من الأشكال ويستثنى مما سبق ما تضمنه الموقع من أنظمة أو لوائح وما في حكمها.",
+      "note": "HTTP 200 text/html، 38,628 بايت؛ «إخلاء المسؤولية وشروط استخدام موقع سدايا» لا يمنع الحصد الآلي ولا يضيف ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/PrivacyPolicy.aspx",
+      "quote": "تم إجراء آخر تحديث على سياسة الخصوصية بتاريخ 1444/6/5ه.",
+      "note": "HTTP 200 text/html، 55,001 بايت؛ سياسة الخصوصية للبيانات الشخصية وحقوق صاحب البيانات فقط ولا تتضمن منعًا للوصول الآلي أو ترخيص إعادة النشر."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "quote": "أنظمة سدايا ولوائحها | الهيئة السعودية للبيانات والذكاء الاصطناعي",
+      "note": "HTTP 200 text/html، 91,941 بايت بعد فك gzip؛ ~35 مسار PDF فريدًا مستخرجًا من href (والبروفايل يسجل 39 رابطًا فريدًا سابقًا)؛ بلا RSS/Atom وبلا تواريخ نشر لكل وثيقة؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://sdaia.gov.sa/en/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "quote": "SDAIA Laws &amp; Regulations | Saudi Data &amp; AI Authority",
+      "note": "HTTP 200 text/html، 89,939 بايت بعد فك gzip؛ ~37 مسار PDF فريدًا؛ النسخة الإنجليزية المطابقة؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/DataSources/ArchivesRegulationsAndPolicies.aspx",
+      "quote": "<site ID=\"4\" Title=\"سياسة حماية البيانات الشخصية\" URL=\"/ar/SDAIA/about/ArchivesRegulationsAndPolicies/PersonalDataProtectionPolicy.pdf\" ItemSort=\"1\">",
+      "note": "HTTP 200 text/html، 12,588 بايت؛ DataSource الأرشيف يحتوي 5 عناصر <site> (سياسة حماية البيانات الشخصية، مشاركة البيانات، حماية بيانات الأطفال، القواعد العامة للنقل خارج الحدود، لائحة نقل البيانات)؛ fragment تستدعيه صفحة الأرشيف وليس SharePoint _api؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Documents/PersonalDataProtectionLawAr.pdf",
+      "quote": "%PDF-1.x (PDF header)",
+      "note": "HTTP 200 application/pdf، 772,297 بايت، TLS متحقق verify=0 (بلا -k)؛ عينة PDF من discovered.circular_urls؛ مسار /Documents/ مسموح في robots.txt (قاعدة /Document/ المفردة لا تنطبق)."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Files/GenAIGuidelinesForGovernmentARCompressed.pdf",
+      "quote": "%PDF-1.x (PDF header)",
+      "note": "HTTP 200 application/pdf، 4,243,386 بايت، TLS متحقق verify=0؛ عينة PDF ثانية."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/ArchivesRegulationsAndPolicies/PersonalDataProtectionPolicy.pdf",
+      "quote": "%PDF-1.x (PDF header)",
+      "note": "HTTP 200 application/pdf، 250,515 بايت، TLS متحقق verify=0؛ عينة وثيقة من الأرشيف."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "quote": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: ...</body></html>",
+      "note": "سلوك WAF الحي: curl بـ UA افتراضي يفشل (curl: (56) OpenSSL ... unexpected eof)، وUA «Mozilla/5.0» يعيد HTTP 200 بحجم 244 بايت «Request Rejected»، بينما UA Chrome كامل يعيد 200. البروفايل يستخدم UA Chrome/131 كاملًا لهذا السبب (ترويسة مزيفة)."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx",
+      "quote": "الشروط والأحكام والسياسات | بوابة سدايا الإلكترونية",
+      "note": "HTTP 200 text/html؛ عناوين الصفحات القانونية الأربع ar/en كلها 200: TermsAndConditions (52,486/55,219)، CopyrightPolicy (38,842/44,354)، UseAndDisclaimer (38,628/44,081)، PrivacyPolicy (55,001/57,152)؛ جميعها مسموحة في robots.txt."
+    },
+    {
+      "url": "https://sdaia.gov.sa/sitemap.xml",
+      "quote": "<loc>https://sdaia.gov.sa/ar/SDAIA/AboutPortal/Pages/TermsAndConditions.aspx</loc>",
+      "note": "HTTP 200 text/xml، 27,884 بايت، 226 رابط <loc>؛ يضم صفحات AboutPortal القانونية (TermsAndConditions/CopyrightPolicy/PrivacyPolicy/UseAndDisclaimer) وصفحتي الأنظمة والأرشيف ولا يسرد ملفات PDF؛ معلن في robots.txt وغير مستخدم لاستخراج التعاميم."
+    },
+    {
+      "url": "https://sdaia.gov.sa/sdaiaapi/api/home/getinternalpagenavdata",
+      "quote": "{\"Data\":{\"menu\":[{\"id\":1,\"title\":\"الرئيسية\",\"url\":\"/ar/default.aspx\",\"hasChild\":\"false\"...",
+      "note": "HTTP 200 application/json؛ 7,918 بايت منقولة/29,268 مفكوكة؛ قائمة تنقل فقط ولا تسرد الوثائق؛ مذكور في notes البروفايل وغير مستخدم في أي سكربت."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/_api/web/lists",
+      "quote": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.",
+      "note": "HTTP 200 text/html، 246 بايت WAF «Request Rejected»؛ لا SharePoint _api مستخدم في الحاصد."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/rss.xml",
+      "quote": "HTTP 404 Not Found",
+      "note": "HTTP 404 text/html (~647 بايت)؛ كذلك /ar/rss و/ar/feed.xml و/ar/atom.xml تعيد 404، و/sitemap_index.xml يعيد WAF Rejected 246 بايت؛ لا خلاصة RSS/Atom ولا مدخل sdaia في _data/feeds.json."
+    },
+    {
+      "url": "https://sdaia.gov.sa/",
+      "quote": "سدايا | الهيئة السعودية للبيانات والذكاء الاصطناعي",
+      "note": "HTTP 200 بعد التحويل إلى https://sdaia.gov.sa/ar/default.aspx (11,983 بايت)؛ authority_probe.sdaia يسجل ok=true وhttp_status=200 وtls_insecure=false وfeeds=[]؛ sweep_log.sdaia (2026-12-21) found=[] «لا تعاميم داخل النافذة»؛ inspection_state.sdaia (2026-12-22) صفحتان بلا مرشحات جديدة."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/MediaCenter/Pages/ai-year.aspx",
+      "quote": "عام الذكاء الاصطناعي 2026 في المملكة العربية السعودية",
+      "note": "HTTP 200 text/html، 65,716 بايت في inspection_state.sdaia كصفحة discovered (circular_links=1)؛ مسار مسموح في robots.txt؛ مثال على متابعة inspect_websites لصفحات مكتشفة بلا فحص robots."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/Research/Pages/DataProtection.aspx",
+      "quote": "HTTP 200 text/html 19,043 bytes",
+      "note": "صفحة مساندة مذكورة في docs/fetch/sdaia.md تعرض نظام حماية البيانات الشخصية ولائحته؛ غير مستخدمة في fetch_urls الحالية، ومسارها مسموح في robots.txt."
+    },
+    {
+      "url": "https://sdaia.gov.sa/ar/SDAIA/about/Pages/RegulationsAndPolicies.aspx",
+      "quote": "لا يوجد حاليًا أي عنصر sdaia في _data/circulars.json أو _data/manual_items.json ولا ملفات sdaia في assets",
+      "note": "فحص المستودع: circulars.json (50 عنصرًا) وmanual_items.json (29 عنصرًا) لا يحتويان sdaia/سدايا؛ لا مجلد assets ولا ملفات sdaia محلية؛ البروفايل يحفظ روابط وبيانات وصفية فقط، لذا لا توجد إعادة استضافة علنية فعلية الآن."
+    }
+  ]
+}
