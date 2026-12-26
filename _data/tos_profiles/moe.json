@@ -1,0 +1,280 @@
+{
+  "id": "moe",
+  "authority": "وزارة التعليم",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت المصادر المباشرة لجهة moe على الموقع الرسمي moe.gov.sa: البروفايل _data/fetch_profiles/moe.json (قائمة المركز الإعلامي /ar/updates-and-media/updates، البحث ?q=تعميم، وsitemap.xml)، وسجل _data/authorities.json، والسكربتات المشتركة التي تجلب الموقع (inspect_websites.py وverify_site_profile.py وmonitor.py وcommon.py وprobe_authorities.py) وcoverage_audit.py. لا توجد خلاصات RSS/Atom لـ moe في _data/feeds.json ولا واجهات JSON/API أو نقاط SharePoint _api أو _next/data أو Strapi أو بحث غير معلن مستخدمة. robots.txt يعيد HTTP 200 (74 bytes) وفيه User-agent: * / Allow: / بلا أي Disallow وبلا Crawl-delay، ووفق RFC 9309 longest-match فإن جميع المسارات المستخدمة مسموحة لكل من common.UA (Chrome 122) وUser-Agent البروفايل (Mozilla/5.0)؛ لكن Sitemap directive يشير إلى portal-new.moe.gov.sa غير القابل للحل عبر DNS بينما الخريطة الفعلية تستخدم https://moe.gov.sa/sitemap.xml ويُعاد كتابة مضيف روابطها. صفحة الشروط والأحكام الرسمية /ar/terms-and-conditions (ونسختها الإنجليزية) وصفحتا الخصوصية والكوكيز متاحة HTTP 200 ولا تمنع صراحةً الحصد الآلي أو الزحف أو البوتات أو تعدين البيانات، لكنها تصف مواد البوابة بأنها للاستخدام الشخصي «كما هي» وغير هادفة للربح، وتذييل الموقع يقول «جميع الحقوق محفوظة لوزارة التعليم © 2026»، وسياسة البيانات المفتوحة تسمح بإعادة استخدام مجموعات البيانات الإحصائية المنشورة على البوابة الوطنية فقط. لا توجد حاليًا أي سندات لـ moe في الأرشيف (_data/circulars.json و_data/manual_items.json) ولا إعادة استضافة PDF/HTML لصفحات الوزارة. المخاطر المتبقية إدارية: User-Agent متصفح مزيف أو غير وصفي، غياب فحص robots/Crawl-delay برمجيًا، وجود insecure_fallback (curl -k) صامت في common.py وإن لم يُستخدم مع moe، واحتمال حقوق النشر إذا أُعيد نشر نصوص/ملفات الوزارة كاملة لاحقًا. لذلك الحكم conditional بلا خرق robots أو بند تعاقدي صريح حالي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/moe.json — البروفايل الرسمي (قائمة المركز الإعلامي + بحث ?q= + sitemap.xml)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://moe.gov.sa/",
+        "https://moe.gov.sa/ar/updates-and-media/updates",
+        "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+        "https://moe.gov.sa/sitemap.xml",
+        "https://moe.gov.sa/ar/updates-and-media/updates/m-g-u",
+        "https://moe.gov.sa/ar/updates-and-media/updates/w-p-1443-1",
+        "https://moe.gov.sa/ar/updates-and-media/updates/s-a-1440-3",
+        "https://moe.gov.sa/ar/updates-and-media/updates/d1-sh",
+        "https://moe.gov.sa/ar/updates-and-media/updates/moe-books",
+        "https://moe.gov.sa/ar/updates-and-media/updates/medical-ansurance-"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "curl -sS -L https://moe.gov.sa/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 بحجم 74 bytes: «User-agent: *\\nAllow: /\\n\\nSitemap: http://portal-new.moe.gov.sa/sitemap.xml». لا يوجد أي سطر Disallow ولا Crawl-delay، والحكم وفق RFC 9309 longest-match: المجموعة الوحيدة * تطابق common.UA (Mozilla/5.0 ... Chrome/122.0 Safari/537.36) وUser-Agent البروفايل (Mozilla/5.0)، والقاعدة الوحيدة Allow: / بطول 1 وبلا منافس Disallow، لذا فإن كل مسارات moe.gov.sa المستخدمة (/ و/ar/updates-and-media/updates و?q=تعميم و/sitemap.xml و/ar/updates-and-media/updates/<slug>) مسموحة. www.moe.gov.sa/robots.txt أعاد نفس المحتوى 200/74 bytes. portal-new.moe.gov.sa/robots.txt غير قابل للحل عبر DNS (curl exit 6: Could not resolve host). الطلبات الحية: https://moe.gov.sa/ يعيد 200 وينتهي إلى https://moe.gov.sa/ar (500,202 bytes، TLS متحقق بلا -k)، والقائمة 200 text/html 276,498 bytes، و?q=تعميم 200 text/html 250,394 bytes، وsitemap.xml 200 application/xml 1,365,567 bytes، وست صفحات عناصر تعاميم 200 HTML بلا PDF مرفق مباشر. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moe.gov.sa/ar/terms-and-conditions",
+        "https://moe.gov.sa/en/terms-and-conditions",
+        "https://moe.gov.sa/ar/privacy-policy",
+        "https://moe.gov.sa/ar/cookie-policy",
+        "https://moe.gov.sa/ar/services/data-and-statistics-center/opendata",
+        "https://moe.gov.sa/ar/contact-and-participation/e-participation/termsandconditions"
+      ],
+      "terms_findings": "صفحة «الشروط والأحكام والسياسات» https://moe.gov.sa/ar/terms-and-conditions (HTTP 200، 278,452 bytes) ونسختها الإنجليزية https://moe.gov.sa/en/terms-and-conditions (HTTP 200، 258,682 bytes) لا تحتويان أي بند يمنع الحصد الآلي أو الزحف أو العناكب أو البوتات أو استخراج البيانات أو استخدام واجهات API؛ لم ترد كلمات scrap/crawl/spider/bot/data mining/automated ولا زحف/حصد/روبوت/بوت في النص. البنود العامة تمنع أفعالًا غير قانونية أو محتوى مسيئًا أو انتحال شخصية أو فيروسات/برمجيات خبيثة أو «تغيير أو إتلاف أو شطب أي محتوى على الموقع» أو «تعطيل خطوط الاتصال الاعتيادية» أو نشر إعلانات أو «نشر أي مادة تتنافى أو تتعارض مع حقوق الملكية الفكرية للآخرين، أو جمع أو تخزين المعلومات الشخصية عن الآخرين». قسم إخلاء المسؤولية يقول إن خدمات البوابة ومعلوماتها وموادها «يتم توفيرها لاستخدامكم الشخصي \"كما هي\" و \"كما هي متاحة\"»، والشروط العامة تقول «إن كل المواد والمعلومات والخدمات المتوفرة على البوابة الإلكترونية إرشادية تتعلق بالمجال العلمي وغير هادفة للربح»؛ وتذييل الصفحة الرئيسية يحمل «جميع الحقوق محفوظة لوزارة التعليم © 2026». سياسة الخصوصية /ar/privacy-policy (200) وسياسة الكوكيز /ar/cookie-policy (200) لا تمنعان الحصد الآلي. صفحة البيانات المفتوحة /ar/services/data-and-statistics-center/opendata (200) تقول «وقد تم اعتماد البيانات المفتوحة القابلة للاستخدام، كما يمكن للزوار إعادة استخدامها، وهي متوفرة على شكل ملفات (XML, XLS)» لكن ذلك يخص مجموعات البيانات الإحصائية المنشورة على البوابة الوطنية للبيانات المفتوحة (data.gov.sa/open.data.gov.sa) ولا يمنح ترخيصًا لإعادة نشر أخبار/إعلانات/تعاميم moe.gov.sa كاملة. شروط وضوابط المشاركة الإلكترونية /ar/contact-and-participation/e-participation/termsandconditions (200) تذكر «احترام قوانين وحقوق الملكية الفكرية» وهي خاصة بالتعليقات والمشاركات. لا يوجد إذن صريح بإعادة نشر محتوى الأخبار/التعاميم؛ الصمت حول الحصد + إشعار الحقوق المحفوظة يستدعي حذرًا في إعادة الاستضافة.",
+      "issues": [
+        "البروفايل يستخدم الترويسة «User-Agent: Mozilla/5.0» وهي غير وصفية ولا تحمل هوية t3meem أو جهة اتصال",
+        "البروفايل يوثق 5,390 تحديثًا على 225 صفحة (?page=) ويحيل إلى sitemap.xml بلا حد معدل أو تأخير واضح؛ أي اجتياز كامل لاحق يجب أن يتقيد بتأخير مهذب",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في البروفايل/السكربتات (السماح الحالي ناتج عن Allow: /)",
+        "روابط sitemap تستخدم المضيف الداخلي غير القابل للحل portal-new.moe.gov.sa ويجب إعادة كتابتها إلى https://moe.gov.sa، وبعض روابط العناصر العربية تحتاج ترميز URL",
+        "لا يوجد بند يسمح صراحةً بإعادة نشر نصوص/ملفات الوزارة، والإشعار يقول جميع الحقوق محفوظة والمواد للاستخدام الشخصي/غير هادفة للربح؛ إعادة الاستضافة الكاملة لاحقًا قد تخالف حقوق النشر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + verify_site_profile.py + monitor.py — الفحص الدوري والإثبات الحي للجهة",
+      "strategy": "html-listing",
+      "urls": [
+        "https://moe.gov.sa/ar/updates-and-media/updates",
+        "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+        "https://moe.gov.sa/sitemap.xml",
+        "https://moe.gov.sa/ar/ministry/about-ministry",
+        "https://moe.gov.sa/ar/updates-and-media/updates/مجلس-شؤون-التعليم-العام-يقرّ-اللائحة-المنظمة-للمؤسسات-التعليمية-الخاصة",
+        "https://moe.gov.sa/ar/business-and-investment/business-and-partners-portal"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 74 bytes، User-agent: * / Allow: /، بلا Disallow وبلا Crawl-delay). وفق RFC 9309 longest-match جميع مسارات الفحص مسموحة: /ar/updates-and-media/updates و?q=تعميم و/sitemap.xml، بالإضافة إلى الصفحتين المكتشفتين عبر select_discovery_links (about-ministry وصفحة أحدث عنصر تحديث؛ والفحص السابق في inspection_state سجل about-ministry وbusiness-and-partners-portal) وكلها تحت / المشمول بـ Allow: / لـ common.UA (Chrome 122) ولـ User-Agent البروفايل (Mozilla/5.0). لا توجد قاعدة Disallow مطابقة ولا Crawl-delay. الطلبات الحية للثلاثة مصادر في verify_site_profile.py --live نجحت 200/tls_insecure=false وproven=true.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moe.gov.sa/ar/terms-and-conditions",
+        "https://moe.gov.sa/en/terms-and-conditions",
+        "https://moe.gov.sa/ar/privacy-policy",
+        "https://moe.gov.sa/ar/cookie-policy"
+      ],
+      "terms_findings": "هذه السكربتات تجلب صفحات HTML عامة وسيطة (قائمة الأخبار/الإعلانات، نتيجة بحث q=تعميم، وsitemap.xml) وصفحتين داخليتين مكتشفتين، دون تسجيل دخول أو PDF أو واجهة API. لا يوجد في الشروط والأحكام أو الخصوصية أو الكوكيز منع للحصد الآلي أو الزحف؛ لكن لا يوجد ترخيص صريح لإعادة نشر المحتوى، والأخبار/الإعلانات محمية بإشعار «جميع الحقوق محفوظة لوزارة التعليم © 2026»، والمواد موصوفة بأنها للاستخدام الشخصي وغير هادفة للربح.",
+      "issues": [
+        "inspect_websites.py يتبع حتى صفحتين إضافيتين (follow=2) عبر select_discovery_links دون فحص robots.txt أو Crawl-delay",
+        "inspect_websites.py/monitor.py يستخدمان 12 خيطًا افتراضيًا (threads=12) على مستوى جميع الجهات، مع كاش 900 ثانية وretries=1؛ الطلبات لكل جهة متسلسلة ومحدودة لكنها بلا تأخير مصرّح به",
+        "الصفحات المكتشفة تُجلب بلا ترويسات البروفايل فترث common.UA المزيف (Chrome 122)، والمصادر المعلنة تستخدم User-Agent: Mozilla/5.0 غير الوصفي",
+        "monitor.py يعيد تشغيل inspect_websites.py دوريًا؛ لا يوجد تسجيل لنتيجة فحص robots في sweep_log",
+        "coverage_audit.py لا يجلب moe.gov.sa مباشرة؛ يعتمد على _data/sweep_log.json و_data/inspection_state.json فقط"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://moe.gov.sa/",
+        "https://moe.gov.sa/ar/updates-and-media/updates",
+        "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+        "https://moe.gov.sa/sitemap.xml",
+        "https://moe.gov.sa/ar/ministry/about-ministry",
+        "https://moe.gov.sa/ar/updates-and-media/updates/m-g-u"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page/_curl_once يجلب مسارات moe.gov.sa عبر curl -sS -L --compressed مع -A common.UA وإضافة ترويسات البروفايل مثل User-Agent: Mozilla/5.0؛ جميع المسارات المستخدمة تحت / و/ar/updates-and-media/updates و/sitemap.xml مسموحة في robots.txt (HTTP 200، 74 bytes، User-agent: * / Allow: /، بلا Disallow وبلا Crawl-delay) وفق RFC 9309 longest-match. الطلبات الحية لـ moe.gov.sa نجحت مع تحقق TLS عادي (ssl_verify_result=0، remote_ip=46.49.187.235) دون -k، وسجل inspection_state يظهر tls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moe.gov.sa/ar/terms-and-conditions",
+        "https://moe.gov.sa/en/terms-and-conditions",
+        "https://moe.gov.sa/ar/privacy-policy"
+      ],
+      "terms_findings": "الطبقة لا تقرأ robots.txt ولا تلتزم بـ Crawl-delay، وتستخدم UA متصفح Chrome 122 مزيّفًا غير وصفي، وتتيح insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ شهادة TLS (لم يُستخدم فعليًا مع moe لأن TLS متحقق). لا يوجد في شروط moe منع صريح للوصول الآلي، لكن إشعار جميع الحقوق محفوظة والاستخدام الشخصي يبقيان قيدًا على إعادة النشر. الكاش 900 ثانية وretries=1 وتايم أوت 30-35 ثانية تجعل الحمل خفيفًا.",
+      "issues": [
+        "لا يوجد فحص برمجي لـ robots.txt ولا التزام بـ Crawl-delay (السماح الحالي صدفةً بسبب Allow: /)",
+        "User-Agent متصفح Chrome 122 مزيّف غير وصفي بلا هوية t3meem أو جهة اتصال؛ وترويسة البروفايل Mozilla/5.0 أكثر غموضًا",
+        "insecure_fallback=True يتيح curl -k صامتًا عند فشل TLS؛ لم يُرصد استخدامه لـ moe لكنه مخاطرة عامة",
+        "تتبع إعادة التوجيه -L مقبول لـ / إلى /ar، ولا توجد ترويسات تجاوز WAF أو Referer مزيف أو كسر CAPTCHA/تسجيل دخول"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py + _data/authority_probe.json — فحص صحة المصدر الرسمي",
+      "strategy": "http-client",
+      "urls": [
+        "https://moe.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "probe_authorities.py يجلب رابط الإدراج https://moe.gov.sa/ عبر common.fetch_page الذي يعيد التوجيه إلى https://moe.gov.sa/ar (HTTP 200، 500,202 bytes). المسار / مسموح في robots.txt (User-agent: * / Allow: /) لكل من common.UA والبروفايل، بلا Disallow وبلا Crawl-delay وفق RFC 9309.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moe.gov.sa/ar/terms-and-conditions",
+        "https://moe.gov.sa/ar/privacy-policy"
+      ],
+      "terms_findings": "الفحص يجلب الصفحة الرئيسية العلنية فقط لقياس الحالة والعنوان وإشارات التعاميم؛ لا تسجيل دخول ولا تجاوز حماية. لا يوجد بند شروط يمنع هذا الفحص الآلي، لكن الأداء يقع تحت الشروط العامة وإشعار الحقوق المحفوظة، ولا يوجد ترخيص لإعادة نشر المحتوى.",
+      "issues": [
+        "يستخدم common.UA المزيف (Chrome 122) ولا يفحص robots.txt/Crawl-delay",
+        "يرث insecure_fallback الخاص بـ common.py (curl -k) رغم أن moe.gov.sa يتحقق عبر TLS عادي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json + _data/feeds.json + coverage_audit.py — سجل الجهة والتغطية (لا اتصال مباشر)",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://moe.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الرابط المدرج في _data/authorities.json هو https://moe.gov.sa/ ويعيد 302 إلى https://moe.gov.sa/ar ثم HTTP 200، وهو مسموح تحت User-agent: * / Allow: / بلا Disallow وبلا Crawl-delay. coverage_audit.py لا يجلب موقع moe؛ يقرأ فقط _data/sweep_log.json و_data/inspection_state.json ويعرض رابط الإدراج. _data/feeds.json لا يحتوي أي خلاصة RSS/Atom لجهة moe، و_data/fetch_profiles/moe.json يؤكد أن /rss.xml و/feed و/atom.xml و/ar/rss و/api و/api/news و/api/updates أعادت 404 عند الفحص السابق.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moe.gov.sa/ar/terms-and-conditions",
+        "https://moe.gov.sa/en/terms-and-conditions"
+      ],
+      "terms_findings": "السجل اليدوي لا ينفذ طلبات شبكة ولا يخالف أي بند؛ لا توجد خلاصة RSS/Atom أو واجهة API لـ moe في feeds.json. لا توجد سندات مؤرشفة لـ moe.gov.sa في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا توجد نسخ PDF/HTML معادة الاستضافة في المستودع. لا تظهر جهة وزارة التعليم في لقطات arbiter أو rufof أو في تغطية bawadir (مفتاح regulator «moe» في _data/bawadir_window.json يعود لمصادر moenergy.gov.sa أي وزارة الطاقة وليس وزارة التعليم)، لذلك لا تُضاف مكوّنات مجمّعة لهذه الجهة.",
+      "issues": [
+        "التغطية تعتمد على فحص يدوي/آلي غير موقّع الهوية ولا يوجد تحقق برمجي من robots قبل الفحص",
+        "لا يوجد سجل robots/Crawl-delay في _data/sweep_log.json لجهة moe"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية لجهة moe: المضيف الرئيسي moe.gov.sa (مع alias www.moe.gov.sa) ويُستخدم عبر / و/ar و/ar/updates-and-media/updates و?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85 و/sitemap.xml وصفحات العناصر /ar/updates-and-media/updates/<slug> وصفحتي الاكتشاف /ar/ministry/about-ministry و/ar/business-and-investment/business-and-partners-portal. لا توجد واجهات JSON/API أو RSS/Atom أو SharePoint _api أو _next/data أو Strapi أو search proxy أو PDF مستخدمة؛ صفحات العناصر الست المفحوصة لا تحتوي روابط PDF.",
+    "مضيفون آخرون مذكورون وليسوا مجلوبين: portal-new.moe.gov.sa هو مضيف روابط sitemap.xml (6,011 loc) وSitemap directive في robots.txt لكنه غير قابل للحل عبر DNS (curl exit 6) لذا يُعاد كتابته إلى https://moe.gov.sa؛ وienarch.t4edu.com مذكور في ملاحظات البروفايل كنظام «عين الوثائق» الخارجي وغير قابل للحل أيضًا وغير مستخدم في أي طلب. data.gov.sa/open.data.gov.sa/od.data.gov.sa بوابات وطنية خارجية مرتبطة بصفحة البيانات المفتوحة وليست مصادر جلب للجهة.",
+    "robots.txt على https://moe.gov.sa/robots.txt (وwww.moe.gov.sa/robots.txt) يعيد HTTP 200 text/plain بحجم 74 bytes: «User-agent: *\\nAllow: /\\n\\nSitemap: http://portal-new.moe.gov.sa/sitemap.xml». وفق RFC 9309 longest-match لا توجد قاعدة Disallow منافسة، والقاعدة Allow: / تطابق كل مسارات moe.gov.sa المستخدمة لكل من common.UA (Chrome 122) وUser-Agent البروفايل (Mozilla/5.0). لا يوجد Crawl-delay. robots.txt على portal-new.moe.gov.sa غير قابل للوصول بسبب فشل DNS.",
+    "صفحة الشروط الرسمية الفعلية موجودة في تذييل الموقع: https://moe.gov.sa/ar/terms-and-conditions (HTTP 200، 278,452 bytes) وEnglish /en/terms-and-conditions (200، 258,682 bytes). لا تمنع صراحةً الحصد الآلي أو الزحف أو العناكب أو البوتات أو تعدين البيانات أو استخدام API؛ لكنها تمنع الأفعال غير القانونية والفيروسات وتغيير/إتلاف/شطب المحتوى وتعطيل خطوط الاتصال وانتحال الشخصية ونشر الإعلانات ونشر ما يتعارض مع حقوق الملكية الفكرية وجمع بيانات الآخرين الشخصية.",
+    "الشروط تصف مواد البوابة في إخلاء المسؤولية بأنها «يتم توفيرها لاستخدامكم الشخصي \"كما هي\" و \"كما هي متاحة\"» وتقول في الشروط العامة «إن كل المواد والمعلومات والخدمات المتوفرة على البوابة الإلكترونية إرشادية تتعلق بالمجال العلمي وغير هادفة للربح»، بينما تذييل الصفحة الرئيسية يحمل «جميع الحقوق محفوظة لوزارة التعليم © 2026». لا يوجد ترخيص صريح بإعادة نشر الأخبار/الإعلانات/التعاميم أو ملفاتها.",
+    "صفحة البيانات المفتوحة https://moe.gov.sa/ar/services/data-and-statistics-center/opendata (200) تذكر أن البيانات المفتوحة معتمدة وقابلة لإعادة الاستخدام بصيغ XML/XLS، لكنها تشير إلى البوابة الوطنية للبيانات المفتوحة (data.gov.sa) لمجموعات البيانات الإحصائية، ولا تنطبق على محتوى المركز الإعلامي/التعاميم. مسار سياسات البوابة الوطنية od.data.gov.sa/ar/policies أعاد صفحة «Request Rejected» (WAF) بحجم 244 bytes، وهو خارج نطاق شروط moe.",
+    "صفحات المرشحات المسبقة لصفحات الشروط على moe.gov.sa كلها HTTP 200 لكنها ليست شروط استخدام: القيادة والهيكل التنظيمي، مركز البيانات والإحصاء، مركز بحوث سياسات التعليم، عن الوزارة، حول الخدمات ومستوى الأداء، مكتبة الوثائق الموحدة (وصفحة documentcenter)، وسياسة الخصوصية وسياسة الكوكيز وسياسة إخلاء المسؤولية/الشروط والأحكام. data.gov.sa هو بنك البيانات الوطني الخارجي وليس شروط وزارة التعليم. مسارات مثل /terms و/privacy و/copyright و/disclaimer و/ar/terms و/ar/privacy و/ar/usage-policy و/ar/terms-of-use و/ar/copyright و/ar/disclaimer أعادت 404.",
+    "البروفايل يستخدم «User-Agent: Mozilla/5.0» وcommon.py يستخدم Chrome 122 مزيّفًا غير وصفي؛ لا هوية t3meem ولا جهة اتصال. لا يوجد في البروفايل أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py أي فحص برمجي لـ robots.txt أو Crawl-delay؛ السماح الحالي ناتج عن سياسة robots المتسامحة.",
+    "common.fetch_page يتيح insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ شهادة TLS؛ لم يُستخدم فعليًا مع moe (الطلب الحي تحقق TLS بنجاح ssl_verify_result=0، والحالة tls_insecure=false) لكن الخطر العام قائم لأي تشغيل مستقبلي.",
+    "لا توجد مؤشرات على تجاوز WAF أو CAPTCHA أو تسجيل دخول أو paywall أو ترويسات مزيفة أخرى أو استخدام نقاط داخلية غير معلنة؛ الطلبات تجلب صفحات HTML عامة وsitemap.xml علنيًا وتتبع -L للتوجيه / إلى /ar فقط.",
+    "معدل الطلبات الحالي مهذب نسبيًا: البروفايل يحدد 3 مصادر فقط، inspect_websites.py يضيف حتى صفحتين مكتشفتين (follow=2) لكل دورة، والكاش 900 ثانية وretries=1 (محاولتان كحد أقصى) وتايم أوت 20-35 ثانية؛ monitor.py يستخدم threads=12 على مستوى جميع الجهات. لا يوجد اجتياز آلي لصفحات الترقيم الـ225 في السكربتات الحالية، لكن أي اجتياز كامل مستقبلي يتطلب تأخيرًا مهذبًا وإطار معدل.",
+    "الأرشيف الحالي لا يحتوي أي سند لـ moe.gov.sa في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا ملفات معادة الاستضافة له؛ لذلك لا توجد حاليًا إعادة نشر عامة لمحتوى الوزارة. عند إضافة سندات مستقبلًا يجب ربط كل عنصر برابط المصدر الرسمي canonical على https://moe.gov.sa/ar/updates-and-media/updates/<slug> (لا portal-new.moe.gov.sa) وإسناد وزارة التعليم، وتجنب نشر PDF/HTML كامل رغم غياب ترخيص صريح ومع إشعار جميع الحقوق محفوظة.",
+    "sitemap.xml على https://moe.gov.sa/sitemap.xml يعيد HTTP 200 application/xml بحجم 1,365,567 bytes وفيه 6,011 رابطًا كلها بمضيف portal-new.moe.gov.sa؛ منها 5,390 رابط تحديث فريدًا تحت /ar/updates-and-media/updates/ (مطابقة لعنوان البروفايل) و5,048 lastmod و0 روابط PDF. القائمة ?q=تعميم تعيد 6 نتائج تعاميم قديمة (m-g-u، w-p-1443-1، s-a-1440-3، d1-sh، moe-books، medical-ansurance-) وصفحاتها الست 200 HTML.",
+    "التغطية المجمعة: _data/arbiter_items.json لا يذكر moe.gov.sa، وrufof في watch_indexes.py يغطي sama/ia/moj/momah/hrsd فقط، و_data/bawadir_window.json يحتوي 32 بندًا بمفتاح regulator=\"moe\" لكن جميع مصادرها moenergy.gov.sa (وزارة الطاقة) وليست وزارة التعليم؛ لذلك لا تنطبق أي مسؤولية مجمّع مشتركة (arbiter/bawadir/rufof) على جهة moe ولا تُضاف مكوّنات مجمّعة."
+  ],
+  "required_changes": [
+    "استبدال User-Agent غير الوصفي «Mozilla/5.0» في البروفايل والمزيف Chrome 122 في common.py/probe_authorities.py بوكيل وصفي مثل «t3meem-archive/1.0 (+رابط/بريد التواصل)» قبل أي طلب آلي إلى moe.gov.sa.",
+    "إضافة فحص برمجي لـ robots.txt يطبق RFC 9309 longest-match لكل مضيف ويحترم Crawl-delay؛ منع الطلب إذا كان المسار Disallowed، مع كاش لسياسة robots وتسجيل نتيجة الفحص.",
+    "تقييد insecure_fallback في common.py بحيث لا يُسمح بـ curl -k إلا باستثناء موثق ومسجّل لكل جهة (moe.gov.sa لا يحتاجه) وعدم استخدامه افتراضيًا.",
+    "إضافة تأخير مهذب وحد معدل واضح عند أي اجتياز لصفحات ?page= أو sitemap.xml أو صفحات العناصر (225 صفحة/5,390 تحديثًا)، وتقليل follow أو جعله واعيًا بـ robots.",
+    "عدم إعادة نشر نصوص الأخبار/الإعلانات/التعاميم أو ملفاتها كاملة علنًا دون إذن؛ الاكتفاء برابط المصدر الرسمي canonical والإسناد الوصفي لوزارة التعليم، وإن لزم حفظ لقطة داخلية للتوثيق فتبقى غير منشورة أو بمقتطف مشروع مع إشعار الحقوق.",
+    "تطبيع كل روابط sitemap والعناصر من portal-new.moe.gov.sa إلى https://moe.gov.sa وترميز المسارات العربية، وتوجيه حقل source في أي سند مستقبلي إلى صفحة العنصر الرسمية لا إلى القائمة العامة."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض للطلبات: ثلاثة مصادر معلنة في البروفايل فقط + حد أقصى صفحتين مكتشفتين لكل دورة، مع كاش 900 ثانية وretries=1 وتايم أوت 20-35 ثانية.",
+    "حصر الحصد في HTML العلني وsitemap.xml فقط وعدم إضافة أي نقاط API داخلية أو بحث غير معلن أو تجاوز WAF/TLS/CAPTCHA/تسجيل دخول.",
+    "مراجعة دورية لـ robots.txt وصفحات /ar/terms-and-conditions و/ar/privacy-policy و/ar/services/data-and-statistics-center/opendata وتسجيل النتيجة في _data/sweep_log.json.",
+    "إبقاء الأرشيف الحالي بلا أي نسخ PDF/HTML معادة الاستضافة لـ moe.gov.sa، والاكتفاء بالإشارة إلى المصدر الرسمي مع إسناد وزارة التعليم في أي بطاقة مستقبلية."
+  ],
+  "evidence": [
+    {
+      "url": "https://moe.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nSitemap: http://portal-new.moe.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain; charset=utf-8 بحجم 74 bytes؛ لا Disallow ولا Crawl-delay؛ www.moe.gov.sa/robots.txt يعيد نفس المحتوى 200/74 bytes؛ القاعدة Allow: / تطابق كل مسارات moe المستخدمة وفق RFC 9309 لكل من Chrome 122 وMozilla/5.0."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/terms-and-conditions",
+      "quote": "ما تقدمه البوابة الإلكترونية لوزارة التعليم من خدمات ومعلومات ومواد ووظائف، يتم توفيرها لاستخدامكم الشخصي \"كما هي\" و \"كما هي متاحة\" دون أي إقرار أو وعود أو ضمانات من أي نوع.",
+      "note": "HTTP 200 text/html 278,452 bytes؛ «الشروط والأحكام والسياسات» تتضمن إخلاء مسؤولية وحماية من الفيروسات وإنهاء استخدام وشروط عامة وخصوصية ومشاركة إلكترونية وبيانات مفتوحة؛ لا توجد أي عبارة تمنع الحصد الآلي/الزحف/البوتات/تعدين البيانات/API."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/terms-and-conditions",
+      "quote": "إن كل المواد والمعلومات والخدمات المتوفرة على البوابة الإلكترونية إرشادية تتعلق بالمجال العلمي وغير هادفة للربح.",
+      "note": "HTTP 200؛ الشروط العامة تحدد الطابع العلمي وغير الربحي، كما تمنع «نشر أي مادة تتنافى أو تتعارض مع حقوق الملكية الفكرية للآخرين، أو جمع أو تخزين المعلومات الشخصية عن الآخرين» و«تغيير أو إتلاف أو شطب أي محتوى على الموقع»."
+    },
+    {
+      "url": "https://moe.gov.sa/en/terms-and-conditions",
+      "quote": "The services, information, materials, and functions supplied by the Ministry of Education portal are provided for your personal use \"as it is\" and \"as available\" without any endorsement, promises, or guarantees of any kind.",
+      "note": "HTTP 200 text/html 258,682 bytes؛ النسخة الإنجليزية تعيد نفس البنود العامة وتذكر «only dedicated to educational purposes. They are not for profit»؛ لا توجد كلمة scrap/crawl/spider/bot/data mining/automated في صفحة الشروط."
+    },
+    {
+      "url": "https://moe.gov.sa/",
+      "quote": "جميع الحقوق محفوظة لوزارة التعليم © 2026",
+      "note": "HTTP 200 ينتهي إلى https://moe.gov.sa/ar بحجم 500,202 bytes؛ التذييل يحمل إشعار الحقوق وروابط «الشروط والأحكام» و«سياسة الخصوصية» و«سياسة ملفات الارتباط» و«سياسة إخلاء المسؤولية»."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/privacy-policy",
+      "quote": "إن زيارتك لموقع وزارة التعليم واستخدامك للمنصات التابعة لها يعني اطلاعك وموافقتك على ما ورد في اشعار الخصوصية هذا وعلى أي تحديثات تتم عليه",
+      "note": "HTTP 200 text/html 249,566 bytes؛ إشعار الخصوصية يتعلق بحماية البيانات الشخصية ولا يمنع الحصد الآلي أو إعادة استخدام الصفحات العامة؛ النسخة الإنجليزية /en/privacy-policy أعادت 200/239,856 bytes."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/cookie-policy",
+      "quote": "الصفحات العامة في هذه البوابة لا تنشئ ملفات ارتباط (Cookies).",
+      "note": "HTTP 200 text/html 234,734 bytes؛ سياسة الكوكيز تشرح التخزين المحلي للإعدادات ولا تمنع الزحف/الحصد الآلي."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/services/data-and-statistics-center/opendata",
+      "quote": "وقد تم اعتماد البيانات المفتوحة القابلة للاستخدام، كما يمكن للزوار إعادة استخدامها، وهي متوفرة على شكل ملفات (XML, XLS)",
+      "note": "HTTP 200 text/html 280,768 bytes؛ الصفحة تشير إلى البوابة الوطنية open.data.gov.sa وبيانات إحصائية فقط؛ لا تمنح ترخيصًا لإعادة نشر أخبار/إعلانات/تعاميم الوزارة."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/contact-and-participation/e-participation/termsandconditions",
+      "quote": "احترام قوانين وحقوق الملكية الفكرية.",
+      "note": "HTTP 200 text/html 223,625 bytes؛ شروط وضوابط المشاركة الإلكترونية والتعليقات، وليست ترخيصًا لحصد الموقع أو إعادة نشر محتواه."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/updates-and-media/updates",
+      "quote": "الأخبار | وزارة التعليم",
+      "note": "HTTP 200 text/html 276,498 bytes؛ القائمة الرئيسية للبروفايل وفيها 219 رابطًا مستخرجًا؛ select_discovery_links(follow=2) اختار حيًا /ar/ministry/about-ministry وأحدث صفحة تحديث."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/updates-and-media/updates?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+      "quote": "وزير التعليم يصدر تعميم \"البروتوكولات الوقائية\" لعودة التعليم حضورياً",
+      "note": "HTTP 200 text/html 250,394 bytes؛ بحث «تعميم» يعيد 6 عناصر قديمة: w-p-1443-1 وs-a-1440-3 وd1-sh وm-g-u وmoe-books وmedical-ansurance-."
+    },
+    {
+      "url": "https://moe.gov.sa/sitemap.xml",
+      "quote": "<loc>http://portal-new.moe.gov.sa/ar/updates-and-media/updates/m-t-1441-yt</loc>",
+      "note": "HTTP 200 application/xml; charset=utf-8 بحجم 1,365,567 bytes؛ 6,011 loc جميعها بمضيف portal-new.moe.gov.sa غير القابل للحل، منها 5,390 رابط تحديث فريدًا و5,048 lastmod و0 PDF؛ تُجلب الخريطة فعليًا من moe.gov.sa وتُعاد كتابة المضيف."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/updates-and-media/updates/m-g-u",
+      "quote": "og:url content=\"http://portal-new.moe.gov.sa/ar/updates-and-media/updates/m-g-u\"",
+      "note": "HTTP 200 text/html 230,081 bytes؛ صفحة تعميم 2017 بلا أي روابط PDF/download/uploads؛ الصفحات الست للتعاميم المفحوصة كلها 200 ولا تحتوي PDFs."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/ministry/leadership-and-organization",
+      "quote": "القيادة والهيكل التنظيمي | وزارة التعليم",
+      "note": "HTTP 200 text/html 245,552 bytes؛ أحد مرشحات pre-scan لصفحة الشروط، وتبيّن أنه صفحة تعريفية تنظيمية وليست شروط استخدام."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/ministry/about-ministry",
+      "quote": "عن الوزارة | وزارة التعليم",
+      "note": "HTTP 200 text/html 240,629 bytes؛ صفحة «عن الوزارة» وليست شروطًا؛ كما يجري اكتشافها أحيانًا عبر select_discovery_links ولا تزال مسموحة في robots."
+    },
+    {
+      "url": "https://moe.gov.sa/ar/reference-and-support/unified-document-library",
+      "quote": "مكتبة الوثائق الموحدة | وزارة التعليم",
+      "note": "HTTP 200 text/html 232,653 bytes (وصفحة documentcenter أعادت 200/230,138)؛ مرشح pre-scan وليس شروط استخدام."
+    },
+    {
+      "url": "https://data.gov.sa/",
+      "quote": "الرئيسية | بنك البيانات الوطني",
+      "note": "HTTP 200 text/html 211,134 bytes؛ بوابة وطنية خارجية للبيانات المفتوحة (robots.txt يعيد 200: User-Agent: * / Allow: / / Disallow: /private/) وليست صفحة شروط وزارة التعليم."
+    },
+    {
+      "url": "https://od.data.gov.sa/ar/policies",
+      "quote": "Request Rejected",
+      "note": "استجابة WAF بحجم 244 bytes عند طلب سياسات البيانات المفتوحة للبوابة الوطنية؛ خارج نطاق moe.gov.sa ولم تُعتمد كترخيص لمحتوى الأخبار/التعاميم."
+    },
+    {
+      "url": "https://portal-new.moe.gov.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: portal-new.moe.gov.sa",
+      "note": "المضيف الداخلي المستخدم في روابط sitemap.xml وفي Sitemap directive غير قابل للحل عبر DNS؛ لا يجلب السكربتات هذا المضيف بل تستخدم https://moe.gov.sa/sitemap.xml وتعيد كتابة الأصل."
+    },
+    {
+      "url": "https://ienarch.t4edu.com/",
+      "quote": "curl: (6) Could not resolve host: ienarch.t4edu.com",
+      "note": "نظام «عين الوثائق» الخارجي المذكور في ملاحظات البروفايل غير متاح عبر DNS ولا يستخدمه أي سكربت أو بروفايل لجهة moe."
+    },
+    {
+      "url": "https://moe.gov.sa/terms",
+      "quote": "HTTP 404 (Not Found)",
+      "note": "المسار /terms أعاد HTTP 404 text/html ~224 KB؛ وكذلك /privacy و/copyright و/disclaimer و/ar/terms و/ar/privacy و/ar/usage-policy و/ar/terms-of-use و/ar/copyright و/ar/disclaimer أعادت 404؛ الصفحة الرسمية الصحيحة هي /ar/terms-and-conditions."
+    }
+  ]
+}
