@@ -1,0 +1,60 @@
+{
+  "id": "mofa",
+  "authority": "وزارة الخارجية",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي www.mofa.gov.sa مبني على SharePoint، ويوفّر واجهات REST رسمية مباشرة في /ar/ministry: مجلد الأنظمة واللوائح (5 ملفات PDF مع العناوين وتاريخ التعديل)، وقائمة صفحات أخبار الوزارة (5048 صفحة) وقائمة صفحات البيانات والتصريحات (884 صفحة) بحقول منظمة Title وArticleStartDate وFileRef. تُطلب الواجهة بصيغة JSON عبر ترويسة Accept: application/json;odata=verbose مع $format=json (بدونها يعيد SharePoint خلاصة Atom). يُستخدم $orderby=Id%20desc للأحدث لأن الترتيب الافتراضي تصاعدي، و$expand=File لإرجاع رابط كل صفحة. صفحة الأنظمة واللوائح الرسمية HTML تبقى كمرجع/احتياطي. لا توجد خلاصة RSS/Atom ولا sitemap مفيدان.",
+  "listing": "https://www.mofa.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/_api/web/getfolderbyserverrelativeurl('/ar/ministry/Regulations')/files?$select=Name,ServerRelativeUrl,Title,TimeLastModified&$format=json",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json;odata=verbose"
+      ],
+      "note": "واجهة REST الرسمية لمجلد الأنظمة واللوائح: تعيد 5 ملفات PDF (P1.pdf..P5.pdf) مع Title عربي وServerRelativeUrl وTimeLastModified، وتشمل الضوابط المنظمة للجان والمشاركة والاتفاقيات الدولية."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/news/_api/web/lists(guid'a2f5fd56-e6c5-42c6-a256-ece069bc23b1')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json;odata=verbose"
+      ],
+      "note": "قائمة صفحات أخبار الوزارة الرسمية (قائمة الصفحات في الموقع الفرعي /ar/ministry/news): أحدث 100 عنصر بترتيب Id تنازلي، مع العنوان والتاريخ ورابط الصفحة؛ تحوي الإعلانات والأخبار المتعلقة بالتأشيرات والبعثات (وتُدرج آخر 5048 صفحة)."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/statements/_api/web/lists(guid'3c130fae-3068-4b55-be5b-0af566381b7f')/items?$select=Id,Title,ArticleStartDate,FileRef,File/Name,File/ServerRelativeUrl&$expand=File&$orderby=Id%20desc&$top=100&$format=json",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json;odata=verbose"
+      ],
+      "note": "قائمة صفحات البيانات والتصريحات الرسمية في /ar/ministry/statements: أحدث 100 عنصر بترتيب Id تنازلي بنفس الحقول (العنوان/التاريخ/الرابط)؛ تضم إعلانات وتصريحات ومواقف رسمية."
+    },
+    {
+      "url": "https://www.mofa.gov.sa/ar/ministry/Pages/Regulations.aspx",
+      "kind": "html-section",
+      "headers": [],
+      "note": "صفحة الأنظمة واللوائح الرسمية HTML (5 بطاقات بعناوين عربية وروابط مباشرة /ar/ministry/Regulations/P1.pdf..P5.pdf)؛ مرجع بشري واحتياطي إن تعطلت واجهة REST."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.mofa.gov.sa/ar/ministry/Regulations/P1.pdf",
+      "https://www.mofa.gov.sa/ar/ministry/Regulations/P2.pdf",
+      "https://www.mofa.gov.sa/ar/ministry/Regulations/P3.pdf",
+      "https://www.mofa.gov.sa/ar/ministry/Regulations/P4.pdf",
+      "https://www.mofa.gov.sa/ar/ministry/Regulations/P5.pdf",
+      "https://www.mofa.gov.sa/ar/ministry/news/Pages/بناءً-على-توجيهات-خادم-الحرمين-الشريفين-بالاستجابة-لطلب-رئيس-مجلس-القيادة-الرئاسي-اليمني..-وزارة-الداخلية-تعلن-بدء-تصحيح-أو.aspx",
+      "https://www.mofa.gov.sa/ar/ministry/news/Pages/المملكة-وجيبوتي-توقعان-على-اتفاقية-الإعفاء-المتبادل-من-تأشيرات-الدخول-لحاملي-جوازات-السفر-الدبلوماسية-والخاصة.aspx",
+      "https://www.mofa.gov.sa/ar/ministry/news/Pages/المملكة-وروسيا-توقعان-اتفاقية-الإعفاء-المتبادل-من-تأشيرات-الدخول-لمواطني-البلدين.aspx",
+      "https://www.mofa.gov.sa/ar/ministry/news/Pages/وزارة-الخارجية-تعلن-آلية-الحصول-على-تأشيرة-الزيارة-الشخصية.aspx",
+      "https://www.mofa.gov.sa/ar/ministry/statements/Pages/N5642.aspx",
+      "https://www.mofa.gov.sa/ar/ministry/statements/Pages/المملكة-تثمن-قرار-زامبيا-بإعفاء-المواطنين-السعوديين-من-تأشيرة-الدخول-لأراضيها.aspx"
+    ],
+    "feeds": [],
+    "notes": "واجهة مجلد /ar/ministry/Regulations/files أعادت HTTP 200 بصيغة application/json;odata=verbose وفيها 5 ملفات: P1.pdf «تنظيم اجراءات زيارة الوفود الرسمية الأجنبية»، P2.pdf «تنظيم مشاركة الوفود الرسمية في الاجتماعات»، P3.pdf «إجراءات عقد الاتفاقيات الدولية»، P4.pdf «ضوابط إنشاء اللجان المشتركة وعقد الاجتماعات والمشاركة في اللجان المشتركة مع الدول الأخرى»، P5.pdf «ضوابط مشاركة الجهات الحكومية في المعارض الخارجية والفعاليات المصاحبة لها» (آخر تعديل 2025-05/2025-05-07، وملفات PDF تُخدم application/pdf بحجم ~937KB لـ P1.pdf). قائمة الصفحات في /ar/ministry/news تحوي 5048 عنصرًا (أحدثها 2026-12-22) وفي /ar/ministry/statements تحوي 884 عنصرًا (أحدثها 2026-12-22) بحقول Title وArticleStartDate وFileRef وFile/Name/File/ServerRelativeUrl. عناوين ذات صلة بالتأشيرات/البعثات ظهرت في الأخبار والبيانات مثل: «بناءً على توجيهات خادم الحرمين الشريفين… وزارة الداخلية تعلن بدء تصحيح أوضاع…» (2026-10-06)، «وزارة الخارجية تعلن آلية الحصول على تأشيرة الزيارة الشخصية» (2022-11-28)، «المملكة وجيبوتي توقعان اتفاقية الإعفاء المتبادل من تأشيرات الدخول» (2026-09-14)، وبيان عن قرار الخارجية الأمريكية بعدم منح تأشيرة (2025-08-29). لا توجد عناوين تحمل كلمة «تعميم» حرفيًا في المحتوى المنشور. الخلاصات غير متاحة: /ar/ministry/news/Pages/rss.aspx و/sitemap.xml و/robots.txt ترجع صفحة 404 الرسمية، و/_layouts/15/RssFeed.aspx يرجع صفحة خطأ SharePoint. معاملات OData مثل $filter=substringof(...) و$orderby=ArticleStartDate%20desc ترجع صفحة HTML 404 (تُتجنّب)، بينما $orderby=Id%20desc و$top و$expand=File تعمل؛ وبدون ترويسة Accept: application/json;odata=verbose يعيد $format=json خلاصة Atom بدلًا من JSON. مسارات /_api/web/lists في /ar و/ar/ministry تعمل وتعيد تعريف القوائم، لكن /ar/ministry/news/_api/web/lists(guid'...')/items المباشر مع $filter/$orderby بالتاريخ محجوب/غير مدعوم."
+  },
+  "limits": "واجهة SharePoint REST تعتمد على ترويسة Accept: application/json;odata=verbose للحصول على JSON فعلي (وإلا ترجع Atom XML). يجب ترميز الفراغ في $orderby=Id%20desc؛ الصيغة الافتراضية للقائمة تصاعدية بالمعرّف لذا استخدم $orderby=Id%20desc لجلب الأحدث مع $top=100 (يمكن رفع $top حتى 5000 لكن الاستجابة ~5MB). معامل $filter غير متاح لعمليات substringof على العنوان (يرجع 404 HTML) و$orderby=ArticleStartDate%20desc يرجع 404؛ استخدم تصفية محلية بعد الجلب. روابط FileRef عربية وتحتاج urllib.parse.quote عند طلب الصفحات. واجهة مجلد الأنظمة لا تعيد نص PDF بل رابط الملف فقط، والقائمة المنفصلة «الأنظمة و اللائحة» تعيد عناوين بدون رابط الملف لذا استخدم getfolderbyserverrelativeurl. صفحة الأخبار HTML تعتمد news-pagination.js ولا تعرض كل العناصر في طلب واحد. TLS يعمل عادةً دون -k مع احتمال خطأ مصافحة متقطع؛ يطبّق common.py تلقائيًا fallback بـ -k للقراءة العامة. لا توجد RSS/Atom أو sitemap رسمي للتعاميم، والموقع يخلو من تعاميم بصيغة «تعميم» حرفية؛ المحتوى الرسمي المتاح هو 5 لوائح/ضوابط PDF إضافة إلى أخبار وتصريحات مؤرخة."
+}
