@@ -1,0 +1,253 @@
+{
+  "id": "gac",
+  "authority": "الهيئة العامة للمنافسة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر الهيئة العامة للمنافسة المستخدمة: البروفايل _data/fetch_profiles/gac.json (سبع صفحات أقسام SSR وروابط تفاصيل وملفات PDF)، الإدراج https://gac.gov.sa/ في _data/authorities.json، وفحوص _data/authority_probe.json و_data/inspection_state.json و_data/coverage.json، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt على gac.gov.sa وgacbep.gac.gov.sa يعيد HTTP 200 (203 bytes) ويسمح بالمسارات النشطة كافةً (Allow: / مع Disallow لقواعد login/userProfile/forgotPassword/preview/search و/api/) ولا يوجد Crawl-delay؛ الواجهة /api/ موثقة كبديل تقني فقط وليست في fetch_urls ولا يجلبها أي سكربت. سياسة حقوق الملكية والنشر الرسمية تمنع منعًا باتًا نسخ أو إعادة إنتاج أو تعديل أو توزيع أو نشر أو نقل أو إنشاء أعمال مشتقة من أي جزء من المحتوى بأي وسيلة، تجاريًا أو غير تجاري، دون إذن كتابي مسبق، والأرشيف لا يحوي حاليًا أي عنصر أو PDF من gac.gov.sa فلا توجد إعادة استضافة علنية قائمة؛ لكن المخاطر قائمة من UA متصفح مزيف، وسقوط TLS تلقائي إلى curl -k، وغياب فحص robots/Crawl-delay برمجيًا، وقوة بند حقوق الملكية لأي إرشفة مستقبلية.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gac.json — fetch_urls (7 صفحات أقسام SSR على gac.gov.sa)",
+      "strategy": "html-section",
+      "urls": [
+        "https://gac.gov.sa/ar/page/board-decisions",
+        "https://gac.gov.sa/ar/page/violations",
+        "https://gac.gov.sa/ar/page/regulation",
+        "https://gac.gov.sa/ar/page/rules",
+        "https://gac.gov.sa/ar/page/compliance",
+        "https://gac.gov.sa/ar/page/news",
+        "https://gac.gov.sa/ar/page/guides-and-procedures"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gac.gov.sa/robots.txt عبر curl -k أعاد HTTP 200 text/plain (203 bytes، Last-Modified Thu, 24 Sep 2026 06:50:57 GMT): «User-agent: *\\nAllow: /\\nDisallow: /*/login\\nDisallow: /*/userProfile\\nDisallow: /*/forgotPassword\\nDisallow: /*/preview\\nDisallow: /*/search\\nDisallow: /api/\\nSitemap: https://gac.gov.sa/sitemap.xml». لا Crawl-delay ولا قواعد خاصة بـ UA. وفق RFC 9309 longest-match، كل المسارات /ar/page/* المستخدمة لا تطابق أي بادئة Disallow (ولا الأنماط ذات النجمة /*/login أو /*/userProfile أو /*/forgotPassword أو /*/preview أو /*/search)، وأطول قاعدة مطابقة هي Allow: / فجميعها Allowed لكل UA مطابق لـ * ومنه common.UA (Chrome/122) وcurl الافتراضي. الجلب الحي أعاد HTTP 200 text/html: board-decisions (374,756 bytes في جلب سابق و424,006 bytes في جلب لاحق)، violations، regulation، rules، compliance، news، guides-and-procedures.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gac.gov.sa/ar/page/Copyright-Policy",
+        "https://gac.gov.sa/en/page/Copyright-Policy",
+        "https://gac.gov.sa/ar/page/privacy-policy",
+        "https://gac.gov.sa/en/page/privacy-policy",
+        "https://gac.gov.sa/ar/page/-privacy-policy",
+        "https://gac.gov.sa/ar/page/open-data",
+        "https://gac.gov.sa/en/page/open-data"
+      ],
+      "terms_findings": "صفحة «حقوق الملكية والنشر» (HTTP 200، 176,938 bytes) تنص: «ويُمنع منعًا باتًا نسخ أو إعادة إنتاج أو تعديل أو توزيع أو نشر أو نقل أو إنشاء أعمال مشتقة من أي جزء من محتوى هذا الموقع بأي وسيلة كانت، سواء لأغراض تجارية أو غير تجارية، إلا بعد الحصول على إذن كتابي مسبق من الهيئة العامة للمنافسة»؛ ونسختها الإنجليزية (173,883 bytes): «It is strictly prohibited to copy, reproduce, modify, distribute, publish, transmit, or create derivative works from any part of this website’s content by any means, whether for commercial or non-commercial purposes, without obtaining prior written permission from the General Authority for Competition». صفحة «سياسة الاستخدام الآمن» (HTTP 200، 193,110 bytes؛ /en/page/privacy-policy 190,768 bytes) تشترط الالتزام بالشروط عند الدخول وتنص على أن الصفحات والمعلومات خاضعة لقوانين حقوق الملكية الفكرية وتحتفظ الهيئة بحقوقها القانونية تجاه أي مخالفة، ولا تذكر الزحف/الحصد الآلي أو الروبوتات أو scraping/crawling/bots صراحةً. صفحة «سياسة الخصوصية» /ar/page/-privacy-policy (225,826 bytes) للبيانات الشخصية فقط ولا تمنع الحصد الآلي. صفحة «البيانات المفتوحة» /ar/page/open-data (626,208 bytes) تتحدث عن معلومات عامة مقروءة آليًا عبر المنصة الوطنية للبيانات المفتوحة «مع مراعاة متطلبات الرخصة القانونية» وتحيل سياسة البيانات المفتوحة إلى ملف SDAIA خارجي، ولا ترخص أخبار الهيئة أو قراراتها.",
+      "issues": [
+        "بند حقوق الملكية يمنع صراحةً النسخ وإعادة الإنتاج والنشر والتوزيع بأي وسيلة سواء لأغراض تجارية أو غير تجارية دون إذن كتابي مسبق؛ الأرشيف لا يعيد استضافة محتوى gac.gov.sa حاليًا لكن أي أرشفة/نشر كامل مستقبلي للمستندات أو الصفحات سيتعارض معه",
+        "common.fetch_page لا يفحص robots.txt ولا Crawl-delay برمجيًا؛ السماح لهذه المسارات حاليًا صدفةً لعدم تطابق أي Disallow",
+        "البروفايل لا يحدد User-Agent وصفيًا، فيستخدم common.UA (Chrome 122 مزيف) بلا ذكر t3meem أو جهة اتصال",
+        "موقع gac.gov.sa يفشل في التحقق الافتراضي TLS (curl exit 60 unable to get local issuer certificate)، وcommon.fetch_page يسقط تلقائيًا إلى curl -k عبر insecure_fallback=True"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — الجالب العام والإدراج https://gac.gov.sa/ والفحص الدوري",
+      "strategy": "http-client",
+      "urls": [
+        "https://gac.gov.sa/",
+        "https://gac.gov.sa/ar/page/board-decisions",
+        "https://gac.gov.sa/ar/page/violations",
+        "https://gac.gov.sa/ar/page/regulation",
+        "https://gac.gov.sa/ar/page/rules",
+        "https://gac.gov.sa/ar/page/compliance",
+        "https://gac.gov.sa/ar/page/news",
+        "https://gac.gov.sa/ar/page/guides-and-procedures",
+        "https://gac.gov.sa/ar/page/board-decisions/details/9da178bf-fe49-42c1-8588-7a74a0188e49",
+        "https://gac.gov.sa/ar/page/board-decisions/details/ec1377e3-d785-4169-8aa2-8c8a78a264f1",
+        "https://gac.gov.sa/ar/page/violations/details/1cdd47ea-db96-4a88-846f-aef45085fbe0",
+        "https://gac.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على https://gac.gov.sa/robots.txt (HTTP 200، 203 bytes) فيه User-agent: * وAllow: / وDisallow للقواعد /*/login و/*/userProfile و/*/forgotPassword و/*/preview و/*/search و/api/ وبلا Crawl-delay. الإدراج / والصفحات السبع /ar/page/... وروابط التفاصيل /ar/page/.../details/<uuid> و/sitemap.xml لا تطابق أي قاعدة Disallow؛ أطول قاعدة مطابقة Allow: / فكلها Allowed لكل UA مطابق لـ * (common.UA وcurl). الجلب الحي: https://gac.gov.sa/ أعاد 200 text/html 34,463 bytes (قشرة SPA)، وsitemap.xml أعاد 200 application/xml 1,703,473 bytes ويضم 2,840 رابط <loc>، وصفحات الأقسام 200 text/html. لا توجد خلاصات RSS/Atom: /rss.xml و/feed و/atom.xml تعيد 200 text/html بحجم 34,463 bytes (قشرة SPA) وليست XML؛ ولا يوجد مدخل gac في _data/feeds.json. inspect_websites.py يجلب جميع fetch_urls السبع (وسابقًا الإدراج فقط كما في inspection_state) ويتبع حتى صفحتين داخليتين مكتشفتين، وverify_site_profile.py --live يجلب sources[:6] (ستة من سبعة) وprobe_authorities.py يجلب الإدراج فقط؛ coverage_audit.py يعامل gac كفحص يدوي auth:gac بلا طلب شبكي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gac.gov.sa/ar/page/Copyright-Policy",
+        "https://gac.gov.sa/en/page/Copyright-Policy",
+        "https://gac.gov.sa/ar/page/privacy-policy",
+        "https://gac.gov.sa/ar/page/-privacy-policy",
+        "https://gac.gov.sa/ar/page/open-data"
+      ],
+      "terms_findings": "تنطبق شروط الموقع نفسها على الإدراج والصفحات وsitemap: سياسة حقوق الملكية والنشر تمنع «نسخ أو إعادة إنتاج أو تعديل أو توزيع أو نشر أو نقل أو إنشاء أعمال مشتقة من أي جزء من محتوى هذا الموقع بأي وسيلة كانت، سواء لأغراض تجارية أو غير تجارية، إلا بعد الحصول على إذن كتابي مسبق». لا يوجد منع صريح للزحف الآلي بعبارة scraping/crawling/bots، لكن النسخ/النشر/التوزيع ممنوعان دون إذن كتابي، وسياسة الاستخدام الآمن تحتفظ بالحقوق القانونية تجاه أي مخالفة.",
+      "issues": [
+        "غياب فحص robots.txt/Crawl-delay برمجيًا في common.fetch_page وinspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+        "User-Agent غير وصفي/مزيف في common.UA (Chrome 122) ولا يذكر t3meem أو جهة اتصال",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند خطأ شهادة TLS؛ gac.gov.sa يعيد curl exit 60 بدون -k وinspection_state يسجل tls_insecure=true",
+        "inspect_websites.py يصنف gac كـ method=manual في authorities.json لكنه يجلبه آليًا عبر البروفايل؛ هذا ليس مخالفة بحد ذاته لكنه يزيد تكرار الطلبات بلا فحص robots",
+        "الأرشيف لا يحوي عناصر أو أصول PDF/HTML مصدرها gac.gov.sa حاليًا، لذا لا توجد إعادة استضافة علنية؛ يجب الحفاظ على ذلك أو الحصول على إذن كتابي"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "gacbep.gac.gov.sa — ملفات PDF الرسمية المكتشفة (/cms/)",
+      "strategy": "static-pdf",
+      "urls": [
+        "https://gacbep.gac.gov.sa/cms/025da83c-1efb-4bae-8047-bd4f0d6c76dd.pdf",
+        "https://gacbep.gac.gov.sa/cms/78a50852-c494-4862-8925-842a1c4ae1a2.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://gacbep.gac.gov.sa/robots.txt عبر curl -k أعاد HTTP 200 text/plain (203 bytes) بنفس محتوى robots.txt على gac.gov.sa: «User-agent: *\\nAllow: /\\nDisallow: /*/login\\nDisallow: /*/userProfile\\nDisallow: /*/forgotPassword\\nDisallow: /*/preview\\nDisallow: /*/search\\nDisallow: /api/\\nSitemap: https://gac.gov.sa/sitemap.xml». المسارات /cms/*.pdf لا تطابق أي Disallow وأطول قاعدة مطابقة Allow: / فهي Allowed لكل UA مطابق لـ *. الفحص الحي HEAD أعاد HTTP 200 application/pdf: 025da83c...pdf بطول 694,877 bytes (Last-Modified Tue, 14 Jul 2026 09:47:09 GMT) و78a50852...pdf بطول 539,767 bytes (Last-Modified Sun, 28 Jul 2024 11:46:40 GMT). لا يوجد Crawl-delay. السكربتات لا تنزل PDF تلقائيًا (EXCLUDE_EXT في inspect_websites.py) وهذه الروابط في discovered فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gac.gov.sa/ar/page/Copyright-Policy",
+        "https://gac.gov.sa/en/page/Copyright-Policy"
+      ],
+      "terms_findings": "ملفات PDF على gacbep.gac.gov.sa محتوى تابع للهيئة ويشمله بند حقوق الملكية والنشر على gac.gov.sa الذي يمنع نسخ أو إعادة إنتاج أو نشر أو توزيع أي جزء من المحتوى بأي وسيلة تجاريًا أو غير تجاريًا دون إذن كتابي مسبق؛ أي إعادة استضافة أو تنزيل آلي لأصول PDF كاملة يستلزم مراجعة/إذنًا.",
+      "issues": [
+        "روابط PDF رسمية مسموحة في robots لكن إعادة نشر ملفاتها كاملة علنًا قد تخالف بند حقوق الملكية الصارم",
+        "الملفات في discovered فقط ولا تنزلها السكربتات تلقائيًا حاليًا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/gac.json + docs/fetch/gac.md — واجهة JSON الخلفية الموثقة كبديل تقني فقط (غير مستخدمة في fetch_urls)",
+      "strategy": "api",
+      "urls": [
+        "https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan",
+        "https://gacbep.gac.gov.sa/api/PageDetails/GetPageContentById?id=<uuid>",
+        "https://gacbep.gac.gov.sa/api/PageSetting/Get?slogan=board-decisions"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt على https://gacbep.gac.gov.sa/robots.txt (HTTP 200، 203 bytes) يحتوي «User-agent: *\\nAllow: / ...\\nDisallow: /api/». جميع مسارات هذه الواجهة تبدأ بـ /api/؛ أطول قاعدة مطابقة هي Disallow: /api/ (طول 5) مقابل Allow: / (طول 1)، لذلك هي Disallowed وفق RFC 9309 لكل UA مطابق لـ * ومنه common.UA. لا Crawl-delay. الفحص الحي: GET على https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan أعاد HTTP 403 «Request rejected.»، وPOST بجسم {\"slogan\":\"board-decisions\",\"page\":1,\"take\":1,\"skip\":0} مع Origin/Referer أعاد HTTP 200 application/json 10,233 bytes (totalRequests=37)، وبدون Origin/Referer أعاد 403. الواجهة غير موجودة في fetch_urls ولا يستدعيها أي سكربت (inspect_websites/verify_site_profile يقرآن fetch_urls فقط)، لكن docs/fetch/gac.md يعرض أمر curl لها كبديل تقني موثق.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://gac.gov.sa/ar/page/Copyright-Policy",
+        "https://gac.gov.sa/en/page/Copyright-Policy",
+        "https://gac.gov.sa/ar/page/open-data"
+      ],
+      "terms_findings": "لا توجد شروط API عامة منشورة لهذه الواجهة الخلفية، وهي مسار /api/ محظور في robots.txt ويتطلب ترويستي Origin وReferer لموقع الهيئة ليقبل الطلب (بدونهما 403). بند حقوق الملكية يمنع النسخ/النشر/التوزيع دون إذن كتابي، وسياسة البيانات المفتوحة تحيل للرخصة القانونية للمنصة الوطنية ولا تغطي واجهة /api/ الداخلية.",
+      "issues": [
+        "المسارات تحت /api/ محظورة صراحةً في robots.txt على gacbep.gac.gov.sa (Disallow: /api/)",
+        "الواجهة غير مستخدمة حاليًا في fetch_urls أو أي سكربت، لكن docs/fetch/gac.md يوثق أمر POST ويعتبرها بديلًا تقنيًا؛ يجب عدم تفعيلها لتفادي مخالفة robots",
+        "الواجهة تتطلب محاكاة Origin/Referer لموقع gac.gov.sa لتعمل (بدونهما 403) وهي غير موثقة بسياسة API عامة"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "robots.txt لجذرَي gac.gov.sa وgacbep.gac.gov.sa يعيد HTTP 200 text/plain (203 bytes، Last-Modified Thu, 24 Sep 2026 06:50:57 GMT) ونصه: User-agent: * / Allow: / / Disallow: /*/login / Disallow: /*/userProfile / Disallow: /*/forgotPassword / Disallow: /*/preview / Disallow: /*/search / Disallow: /api/ / Sitemap: https://gac.gov.sa/sitemap.xml؛ لا Crawl-delay.",
+    "وفق RFC 9309 longest-match، جميع المسارات النشطة المستخدمة (الإدراج /، الصفحات السبع /ar/page/* في fetch_urls، روابط التفاصيل /ar/page/.../details/<uuid> المكتشفة، sitemap.xml، وملفات PDF /cms/*.pdf على gacbep.gac.gov.sa) مسموحة لكل UA مطابق لـ * (common.UA وcurl)؛ فلا يوجد مسار نشط Disallowed.",
+    "المسارات /api/Page/GetPublishedBySlogan و/api/PageDetails/GetPageContentById و/api/PageSetting/Get على gacbep.gac.gov.sa محظورة بـ Disallow: /api/، لكنها غير موجودة في fetch_urls ولا يجلبها أي سكربت؛ هي موثقة كبديل تقني فقط في profile.discovered وdocs/fetch/gac.md. يجب الإبقاء عليها غير مستخدمة.",
+    "الفحص الحي: الإدراج https://gac.gov.sa/ يعيد 200 (قشرة SPA 34,463 bytes)، sitemap.xml يعيد 200 application/xml 1,703,473 bytes و2,840 رابطًا، وصفحات الأقسام السبع تعيد 200 text/html بمحتوى SSR (board-decisions 374,756/424,006 bytes، violations 391,513، regulation 606,851، rules 230,996، compliance 346,161، news 358,559، guides-and-procedures 250,449).",
+    "لا توجد خلاصات RSS/Atom: /rss.xml و/feed و/atom.xml تعيد 200 text/html 34,463 bytes (قشرة SPA)، ولا يوجد أي مدخل gac في _data/feeds.json؛ لذلك harvest_feeds.py لا يجلب الموقع.",
+    "صفحة الشروط الرسمية «سياسة الاستخدام الآمن» على https://gac.gov.sa/ar/page/privacy-policy (HTTP 200، 193,110 bytes) وhttps://gac.gov.sa/en/page/privacy-policy (190,768 bytes، Privacy policy, terms of use, and safe use): تلزم المستخدم بالشروط عند الدخول، وتقر أن الصفحات والمعلومات خاضعة لقوانين حقوق الملكية الفكرية، وتحتفظ الهيئة بحقوقها القانونية تجاه أي مخالفة؛ ولا ترد فيها عبارات scraping/crawling/bots/data mining أو ما يمنع الحصد الآلي صراحةً.",
+    "صفحة «حقوق الملكية والنشر» على https://gac.gov.sa/ar/page/Copyright-Policy (HTTP 200، 176,938 bytes) و/en/page/Copyright-Policy (173,883 bytes): «جميع المحتويات المعروضة في هذا الموقع الإلكتروني ... هي ملك للهيئة العامة للمنافسة» و«ويُمنع منعًا باتًا نسخ أو إعادة إنتاج أو تعديل أو توزيع أو نشر أو نقل أو إنشاء أعمال مشتقة من أي جزء من محتوى هذا الموقع بأي وسيلة كانت، سواء لأغراض تجارية أو غير تجارية، إلا بعد الحصول على إذن كتابي مسبق من الهيئة العامة للمنافسة». هذا بند قوي يقيّد النسخ وإعادة النشر حتى غير التجاري.",
+    "صفحة «سياسة الخصوصية» على https://gac.gov.sa/ar/page/-privacy-policy (HTTP 200، 225,826 bytes) و/en/page/-privacy-policy (213,988 bytes) تخص البيانات الشخصية ولا تحظر الحصد الآلي. صفحة «البيانات المفتوحة» https://gac.gov.sa/ar/page/open-data (626,208 bytes) تتحدث عن معلومات عامة مقروءة آليًا متاحة عبر المنصة الوطنية للبيانات المفتوحة «مع مراعاة متطلبات الرخصة القانونية» وتحيل «سياسة البيانات المفتوحة» إلى PDF على sdaia.gov.sa؛ لا ترخص أخبار الهيئة أو قرارات مجلس الإدارة أو اللوائح.",
+    "سلوك الجالب: common.UA هو «Mozilla/5.0 ... Chrome/122.0 Safari/537.36» (متصفح مزيف غير وصفي)، ولا يوجد UA مخصص في البروفايل أو السكربتات. common.fetch_page يستخدم insecure_fallback=True فيسقط تلقائيًا إلى curl -k لأن gac.gov.sa وgacbep.gac.gov.sa يفشلان التحقق الافتراضي (curl exit 60 unable to get local issuer certificate)؛ inspection_state يسجل tls_insecure=true. لا يوجد تجاوز CAPTCHA/تسجيل دخول/WAF/paywall ولا ترويسات خفية في المسارات النشطة.",
+    "الوتيرة منخفضة نسبيًا: inspect_websites.py بمعالج ThreadPool بسعة 12 على مستوى جميع الجهات (وليس لكل جهة) ويجلب مصادر الجهة تسلسليًا (7 fetch_urls + حتى صفحتين مكتشفتين)، كاش TTL=900s، retries=1، timeout=20-35s، EXCLUDE_EXT يمنع تنزيل PDF آليًا. لكن لا يوجد أي فحص robots.txt أو Crawl-delay برمجيًا في common.fetch_page ولا inspect_websites.py ولا verify_site_profile.py ولا probe_authorities.py.",
+    "الأرشيف لا يحوي أي عنصر مصدره gac.gov.sa أو gacbep.gac.gov.sa في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا توجد أصول PDF/HTML للهيئة في المستودع؛ لذلك لا توجد إعادة استضافة/نشر علني لمحتوى gac حاليًا. أي أرشفة كاملة للمستندات مستقبلًا تتطلب إذنًا كتابيًا مسبقًا أو الاكتفاء ببيانات وصفية/روابط.",
+    "المجمّعات: لا يوجد عنصر للهيئة العامة للمنافسة في _data/bawadir_window.json ولا في _data/arbiter_items.json ولا في _data/watch_state.json (لا gac.gov.sa ولا regulator=gac)، ومدخل authorities.json لا يحمل bawadir_id أو coverage_sources؛ لذلك لا توجد مكوّنات مجمّعة ضمن هذا التدقيق."
+  ],
+  "required_changes": [
+    "الإبقاء على واجهات /api/ على gacbep.gac.gov.sa غير مستخدمة (هي محظورة بـ Disallow: /api/)؛ إزالة/تعديل أمر curl في docs/fetch/gac.md أو وسمه صراحةً كمسار محظور لا يجوز استدعاؤه، وتأكيد عدم إضافته إلى fetch_urls.",
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (مطابقة UA + longest-match + دعم wildcards) قبل الطلبات في common.fetch_page، وتخطي/تسجيل أي مسار محظور، واحترام Crawl-delay إن وجد، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "استبدال User-Agent المزيف Chrome/122 في common.py بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) بدل انتحال متصفح.",
+    "جعل insecure_fallback صريحًا ومسجلًا لكل مضيف (أو إصلاح سلسلة شهادة gac.gov.sa/gacbep) بدل السقوط التلقائي الصامت إلى curl -k.",
+    "عدم نشر أو إعادة استضافة ملفات PDF أو صفحات HTML كاملة من gac.gov.sa/gacbep.gac.gov.sa علنًا دون الحصول على إذن كتابي مسبق من الهيئة العامة للمنافسة؛ الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي والإسناد، أو الحصول على إذن كتابي مسبق قبل أي أرشفة كاملة."
+  ],
+  "mitigations": [
+    "إبقاء الحصد على المسارات المسموحة فقط (الصفحات السبع وsitemap والتفاصيل) والوتيرة منخفضة: كاش 900s، retries=1، timeout 20-35s، معالجة متسلسلة لمصادر الجهة، وعدم تنزيل PDF آليًا (EXCLUDE_EXT).",
+    "عدم تفعيل واجهة /api/ المحظورة وعدم استخدام ترويسات Origin/Referer لمحاكاة الموقع، وعدم تجاوز CAPTCHA/تسجيل الدخول/WAF/paywall.",
+    "إسناد الهيئة العامة للمنافسة ورابط المصدر الرسمي في أي سند أو تقرير مستقبلي، والامتناع عن الإيحاء برعاية رسمية أو الاستخدام التجاري، وعدم اعتبار صفحة البيانات المفتوحة ترخيصًا للأخبار/القرارات.",
+    "توثيق أن الأرشيف الحالي لا يحوي عناصر أو ملفات من gac.gov.sa/gacbep.gac.gov.sa وأن أي إضافة مستقبلية تخضع لمراجعة بند حقوق الملكية قبل النشر العلني."
+  ],
+  "evidence": [
+    {
+      "url": "https://gac.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /*/login\nDisallow: /*/userProfile\nDisallow: /*/forgotPassword\nDisallow: /*/preview\nDisallow: /*/search\nDisallow: /api/\n\nSitemap: https://gac.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (203 bytes، Last-Modified Thu, 24 Sep 2026 06:50:57 GMT) عبر curl -k؛ curl بدون -k يفشل exit 60. لا Crawl-delay ولا قواعد UA خاصة."
+    },
+    {
+      "url": "https://gacbep.gac.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /*/login\nDisallow: /*/userProfile\nDisallow: /*/forgotPassword\nDisallow: /*/preview\nDisallow: /*/search\nDisallow: /api/\n\nSitemap: https://gac.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (203 bytes)؛ نفس القواعد. Disallow: /api/ يحظر واجهات JSON الموثقة على هذا المضيف، بينما /cms/*.pdf مسموح."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/Copyright-Policy",
+      "quote": "جميع المحتويات المعروضة في هذا الموقع الإلكتروني (بما في ذلك النصوص، والصور، والتصاميم، والبرمجيات، وقواعد البيانات، وأي مواد أخرى)، هي ملك للهيئة العامة للمنافسة، وهي محمية بموجب الأنظمة الوطنية وقوانين حقوق الملكية الفكرية في المملكة العربية السعودية، ما لم يُنص صراحةً على خلاف ذلك. ويُمنع منعًا باتًا نسخ أو إعادة إنتاج أو تعديل أو توزيع أو نشر أو نقل أو إنشاء أعمال مشتقة من أي جزء من محتوى هذا الموقع بأي وسيلة كانت، سواء لأغراض تجارية أو غير تجارية، إلا بعد الحصول على إذن كتابي مسبق من الهيئة العامة للمنافسة.",
+      "note": "HTTP 200 text/html 176,938 bytes؛ صفحة «حقوق الملكية والنشر» من تذييل الموقع."
+    },
+    {
+      "url": "https://gac.gov.sa/en/page/Copyright-Policy",
+      "quote": "It is strictly prohibited to copy, reproduce, modify, distribute, publish, transmit, or create derivative works from any part of this website’s content by any means, whether for commercial or non-commercial purposes, without obtaining prior written permission from the General Authority for Competition.",
+      "note": "HTTP 200 text/html 173,883 bytes؛ Intellectual Property and Copyright Policy (النسخة الإنجليزية)."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/privacy-policy",
+      "quote": "نرجو قراءة هذه الشروط والبنود بعناية. بدخولك إلى هذا الموقع أو أي صفحات منه فإن ذلك يعني بأنك ملزم بالتقيد بالبنود والشروط الموضحة أدناه. وفي حالة عدم موافقتك على هذه الشروط والبنود نرجو عدم الدخول إلى هذا الموقع أو الإطلاع على أي صفحات منه ... جميع حقوق الطبع محفوظة للهيئة العامة للمنافسة تخضع الصفحات وشاشات عرض هذه الصفحات وكذلك المعلومات والمواد الواردة في هذه الصفحات والشاشات لقوانين حقوق الملكية الفكرية، وتحتفظ الهيئة العامة للمنافسة بحقوقها القانونية تجاه أي مخالفة لذلك.",
+      "note": "HTTP 200 text/html 193,110 bytes؛ «سياسة الاستخدام الآمن» (رابط التذييل). لا تذكر الحصد/الزحف/الروبوتات صراحةً."
+    },
+    {
+      "url": "https://gac.gov.sa/en/page/privacy-policy",
+      "quote": "Privacy policy, terms of use, and safe use ... By logging in this website or any of its pages, this means that you are committed to the articles and terms stated in it. ... All Copyrights are reserved by the General Authority for Competition The pages and display monitors of these pages, information and materials shown at these pages and monitors, are subject to the laws of the intellectual property rights.",
+      "note": "HTTP 200 text/html 190,768 bytes؛ النسخة الإنجليزية لسياسة الاستخدام الآمن."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/-privacy-policy",
+      "quote": "خصوصيتك هي أولويتنا ... لا تجمع عنك الهيئة سوى البيانات التي تقوم بإدخالها",
+      "note": "HTTP 200 text/html 225,826 bytes؛ «سياسة الخصوصية» للبيانات الشخصية فقط، ولا تحظر الحصد الآلي."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/open-data",
+      "quote": "تمثل مجموعة محددة من المعلومات العامة مقروءة آلياً تكون متاحة للعموم مجاناً ودون قيود من خلال منصة وطنية للبيانات المفتوحة، ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها.",
+      "note": "HTTP 200 text/html 626,208 bytes؛ صفحة «البيانات المفتوحة» تحيل «سياسة البيانات المفتوحة» إلى PDF على sdaia.gov.sa؛ لا ترخص أخبار/قرارات الهيئة."
+    },
+    {
+      "url": "https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan",
+      "quote": "GET -> HTTP 403 «Request rejected.»؛ POST مع Origin: https://gac.gov.sa وReferer: https://gac.gov.sa/ -> HTTP 200 application/json 10,233 bytes {\"data\":{...,\"totalRequests\":37}}؛ POST بدون الترويستين -> HTTP 403 «Request rejected.»",
+      "note": "مسار /api/ محظور في robots.txt؛ غير مستخدم في fetch_urls أو السكربتات لكنه موثق كبديل في docs/fetch/gac.md."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/board-decisions",
+      "quote": "HTTP 200 text/html 374,756 bytes (وجلب لاحق 424,006 bytes) — صفحة «قرارات مجلس الإدارة» SSR بروابط /details/<uuid>",
+      "note": "أول fetch_url في البروفايل؛ مسار /ar/page/board-decisions مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/violations",
+      "quote": "HTTP 200 text/html 391,513 bytes — سجل المخالفين لأحكام النظام",
+      "note": "من fetch_urls؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/regulation",
+      "quote": "HTTP 200 text/html 606,851 bytes — اللائحة التنفيذية لنظام المنافسة",
+      "note": "من fetch_urls؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/rules",
+      "quote": "HTTP 200 text/html 230,996 bytes — الأنظمة واللوائح والأدلة",
+      "note": "من fetch_urls؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/compliance",
+      "quote": "HTTP 200 text/html 346,161 bytes — الامتثال لنظام المنافسة",
+      "note": "من fetch_urls؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/news",
+      "quote": "HTTP 200 text/html 358,559 bytes — أخبار الهيئة والإعلانات",
+      "note": "من fetch_urls؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/guides-and-procedures",
+      "quote": "HTTP 200 text/html 250,449 bytes — الأدلة والإجراءات",
+      "note": "سابع fetch_urls؛ مسار مسموح في robots.txt. verify_site_profile.py --live يفحص sources[:6] فقط فلا يشمل هذا المصدر."
+    },
+    {
+      "url": "https://gac.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml 1,703,473 bytes؛ 2,840 رابط <loc> تشمل ar/page وen/page وتفاصيل board-decisions/violations/news وغيرها",
+      "note": "معلن في robots.txt وموثق في البروفايل/الدليل لاكتشاف التفاصيل؛ مسموح وغير مستخدم في fetch_urls النشطة."
+    },
+    {
+      "url": "https://gacbep.gac.gov.sa/cms/025da83c-1efb-4bae-8047-bd4f0d6c76dd.pdf",
+      "quote": "HTTP 200 application/pdf Content-Length: 694877 Last-Modified: Tue, 14 Jul 2026 09:47:09 GMT",
+      "note": "ملف PDF رسمي في profile.discovered؛ مسار /cms/ مسموح في robots.txt ولا تنزله السكربتات آليًا."
+    },
+    {
+      "url": "https://gac.gov.sa/rss.xml",
+      "quote": "HTTP 200 text/html; charset=UTF-8 34,463 bytes (SPA shell, not RSS)",
+      "note": "لا توجد خلاصات RSS/Atom؛ /feed و/atom.xml يعيدان نفس قشرة SPA، ولا يوجد gac في _data/feeds.json."
+    },
+    {
+      "url": "https://gac.gov.sa/",
+      "quote": "curl -k -> HTTP 200 text/html 34,463 bytes؛ curl بدون -k -> exit 60 «SSL certificate problem: unable to get local issuer certificate»",
+      "note": "الإدراج في authorities.json؛ قشرة SPA بلا محتوى. common.fetch_page يسقط تلقائيًا إلى curl -k وinspection_state يسجل tls_insecure=true."
+    }
+  ]
+}
