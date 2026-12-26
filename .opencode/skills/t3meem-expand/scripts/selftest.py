@@ -8,7 +8,9 @@ cached HTTP fetcher (against a local ephemeral HTTP server, no internet).
 """
 from __future__ import annotations
 
+import argparse
 import http.server
+import shutil
 import sys
 import tempfile
 import threading
@@ -19,6 +21,7 @@ SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
 import common as cm
+import expand as exp
 import inspect_websites as iw
 import sources as src
 
@@ -209,6 +212,76 @@ class FetchPageTest(unittest.TestCase):
             cm.CACHE_DIR, cm.TTL = old_dir, old_ttl
             srv.shutdown()
             srv.server_close()
+
+
+class ExpandWorkflowTest(unittest.TestCase):
+    def _args(self, **kw):
+        defaults = dict(since='2026-12-08', until='2026-12-21', recent_start=None,
+                        collected='2026-12-22', label=None, skip_harvest=False,
+                        refresh=False, no_build=True, no_audit=False)
+        defaults.update(kw)
+        return argparse.Namespace(**defaults)
+
+    def test_window_config(self):
+        win = exp.window_config(self._args())
+        self.assertEqual(win['since'], '2026-12-08')
+        self.assertEqual(win['until'], '2026-12-21')
+        self.assertEqual(win['recent_start'], '2026-12-08')  # until - 13 days
+        self.assertEqual(win['collected'], '2026-12-22')
+        self.assertIn('2026-12-08', win['label_ar'])
+        self.assertEqual(exp.window_config(self._args(recent_start='2026-12-10', label='X'))['label_ar'], 'X')
+        self.assertEqual(exp.window_config(self._args(recent_start='2026-12-10'))['recent_start'], '2026-12-10')
+        for bad in (dict(recent_start='2026-12-25'), dict(since='2026-12-22'),
+                    dict(until='2026-12-07'), dict(collected='invalid'),
+                    dict(since='not-a-date'), dict(recent_start='2026-99-99')):
+            with self.subTest(bad=bad), self.assertRaises(SystemExit):
+                exp.window_config(self._args(**bad))
+
+    def test_step_plan_order_and_fatal_flags(self):
+        repo, cache = Path('/tmp/repo'), Path('/tmp/cache')
+        steps, audits = exp.pipeline(self._args(), repo, cache)
+        self.assertEqual([Path(s.cmd[1]).name for s in steps],
+                         ['harvest_arbiter.py', 'sync_originals.py',
+                          'update_arbiter_data.py', 'rebuild.py', 'verify.py'])
+        self.assertTrue(all(s.fatal for s in steps))
+        self.assertEqual([Path(s.cmd[1]).name for s in audits], ['audit_gaps.py', 'coverage_audit.py'])
+        self.assertTrue(all(not s.fatal for s in audits))
+        steps, _ = exp.pipeline(self._args(skip_harvest=True), repo, cache)
+        self.assertEqual(Path(steps[0].cmd[1]).name, 'sync_originals.py')
+        if shutil.which('jekyll'):
+            jekyll = [s for s in exp.pipeline(self._args(no_build=False), repo, cache)[0]
+                      if s.cmd[0] == 'jekyll']
+            self.assertEqual(len(jekyll), 1)
+            self.assertEqual(jekyll[0].cwd, repo)
+
+    def test_write_sweep(self):
+        with tempfile.TemporaryDirectory() as td:
+            root, cache = Path(td), Path(td) / 'new-cache'
+            data = root / '_data'
+            data.mkdir()
+            cm.save_json(data / 'circulars.json', [
+                dict(greg='2026-12-11', id='cma-1', entity='هيئة السوق المالية', title='تعميم أول'),
+            ])
+            cm.save_json(data / 'uqn_issues.json', [
+                dict(date='2026-12-11', issue='44900', found=[]),
+            ])
+            cm.save_json(data / 'authorities.json', [
+                dict(id='ia', name='هيئة التأمين', method='manual', listing='https://ia.gov.sa', notes=''),
+                dict(id='sama', name='البنك المركزي', method='auto'),
+            ])
+            out = exp.write_sweep(cache, '2026-12-08', '2026-12-21', '2026-12-08', root)
+            text = out.read_text(encoding='utf-8')
+            self.assertEqual(out, cache / 'SWEEP.md')
+            self.assertIn('- [x] 2026-12-11', text)
+            self.assertIn('- [ ] 2026-12-18', text)
+            self.assertIn('(reviewed: 44900)', text)
+            self.assertIn('(NOT REVIEWED)', text)
+            self.assertIn('`ia`', text)
+            self.assertNotIn('`sama`', text)
+            self.assertIn('ديسمبر 2026', text)
+            self.assertIn('cma-1', text)
+            self.assertIn('RESULT: 0 gap(s)', text)
+            self.assertIn('CLEAN', text)
 
 
 if __name__ == '__main__':

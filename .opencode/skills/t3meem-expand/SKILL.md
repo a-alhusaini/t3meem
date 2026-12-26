@@ -33,7 +33,8 @@ python3 .opencode/skills/t3meem-expand/scripts/expand.py --since 2026-12-08 --un
 ```
 
 This runs: window.json update → arbiter harvest → originals sync → arbiter data merge → rebuild → `jekyll build`
-→ `verify.py` → `audit_gaps.py` → `coverage_audit.py` (ledger → `docs/COVERAGE.md`) → writes `/tmp/t3meem-harvest/SWEEP.md`.
+→ `verify.py` (must print `OK`; a failure aborts) → writes `/tmp/t3meem-harvest/SWEEP.md` → `audit_gaps.py`
+→ `coverage_audit.py` (ledger → `docs/COVERAGE.md`, advisory so GAPs can be worked through).
 It is safe to re-run; it uses the cache unless you add `--refresh`.
 
 ## Full workflow (same as expand.py, for when you need control)

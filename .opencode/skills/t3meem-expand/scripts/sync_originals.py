@@ -69,10 +69,10 @@ def main():
 
     def work(r):
         slug = r['slug']
+        prev = orig.get(slug, {})
         df = det / f'{slug}.html'
         if not df.exists() or df.stat().st_size < 200:
             if not curl(f'{BASE}/circular/{slug}', df, timeout=30):
-                prev = orig.get(slug)
                 if prev:
                     return slug, prev
                 return slug, dict(source=None, file_url=None, local=None, html=None,
@@ -117,6 +117,9 @@ def main():
                 break
         if tmp.exists():
             tmp.unlink()
+        # Keep an existing local original when a transient download fails (re-runs stay idempotent).
+        if not local and prev.get('local') and (repo / prev['local'].lstrip('/')).exists():
+            local = prev['local']
         # snapshot: MOJ shares one merged detail snapshot (no per-slug duplicates)
         if 'laws-gateway.moj.gov.sa' in (src or '').lower() or 'exportdocument/pdf' in (src or '').lower():
             snap = repo / 'assets/html/moj-monthly-report-91.html'
