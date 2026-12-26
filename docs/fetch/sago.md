@@ -57,6 +57,12 @@ GET https://www.gfsa.gov.sa/blog/khbr-lhyy-1/page/2
 - `sitemap.xml` كبير (967 عنوانًا) وبلا عناوين أو تصنيف، ومستخرج الخلاصات لا يقرأ `<urlset>` مباشرة.
 - النطاق القديم `sago.gov.sa` و`www.sago.gov.sa` لا يُحلّان (DNS)، لذا لا يوجد مسار قديم للاعتماد عليه.
 
+## الامتثال (ToS/robots) — إلزامي
+- **رابط فقط (link-only):** يُحفظ من gfsa.gov.sa كبيانات وصفية ورابط مصدر رسمي فقط؛ لا تُنسخ ملفات PDF (بما فيها `/web/content/10882`) ولا لقطات HTML كاملة ولا صور إلى المستودع، ولا تُعاد استضافتها علنًا (لا حقول pdf/html/img). أي سند sago مستقبلي يجب أن يحمل الإسناد «الهيئة العامة للأمن الغذائي ©» مع رابط المصدر الرسمي.
+- **ممنوع إعادة النشر الكامل** لمحتوى الموقع (نسخ/نشر/استغلال لمصلحة شخصية) دون إذن خطي مسبق من الهيئة، وفق سياسة الخصوصية وسياسة الاستخدام الآمن؛ تُراجعان دوريًا لأن صفحة `/terms` الحالية قالب Odoo غير مستكمل.
+- **الجلب الآلي المتوافق:** عبر طبقة `common.fetch_page` فقط — User-Agent وصفي `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)`، فحص robots.txt وفق RFC 9309 قبل كل طلب، احترام Crawl-delay، وتيرة منخفضة مع كاش 900 ثانية وretries=1، TLS صارم بلا `curl -k`، ولا تنزيل تلقائي لـ PDFs أثناء الفحص. لا تُستخدم متصفحات مزيفة ولا JSON-RPC الداخلي (`/web/dataset/call_kw`) ولا أي API غير معلن.
+- **الاعتماد على** خلاصة Atom الرسمية وصفحات HTML الثابتة (`/regulations`، `/announcements`، `/blog/khbr-lhyy-1` وصفحات ترقيمها) فقط — جميعها مسموحة وفق robots.txt الحالي (`User-agent: *`, `Allow: /`، بلا Disallow ولا Crawl-delay).
+
 ## أمر الإثبات
 ```bash
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id sago --live
