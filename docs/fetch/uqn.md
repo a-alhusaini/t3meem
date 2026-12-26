@@ -1,32 +1,49 @@
-# جريدة أم القرى (uqn) — أعداد الجمعة PDF عبر RSS الرسمية
+# جريدة أم القرى (uqn) — محظور آليًا: link-only فقط
 
-## الطريقة
-التعاميم والبرقيات التعميمية والأوامر الملكية التعميمية والآليات تُنشر في أعداد الجمعة من الجريدة الرسمية. الطريقة الرسمية المباشرة:
+## الحالة
+**Blocked — لا يجوز أي وصول آلي.** شروط الاستخدام في
+<https://www.uqn.gov.sa/terms-and-conditions> تحظر صراحةً «استخدام عملية آلية
+لمعالجة، مراقبة، نسخ، استخراج أي صفحات… دون الحصول على الموافقة الخطية المسبقة»،
+ومنع robots.txt في <https://www.uqn.gov.sa/robots.txt> المسارين
+`/pdf-download/` و`/cdn/?url=uploads/pdf/...pdf`. لذلك:
 
-1. اقرأ خلاصة RSS الرسمية لأعداد الجريدة: `https://www.uqn.gov.sa/rssFeed/pdf` (آخر 20 عددًا، كل عنصر برابط `https://www.uqn.gov.sa/digital?date=YYYY-MM-DD`).
-2. اجلب صفحة العدد `https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD` واستخرج رابط التحميل الرسمي `/pdf-download/<id>` (أو رابط CDN `uploads/pdf/.../ummalqura_pdf-YYYYMMDD-1.pdf`).
-3. نزّل ملف PDF الرسمي، مثال العدد 5203 بتاريخ 2026-12-25:
-   - صفحة العدد: `https://www.uqn.gov.sa/digital?date=2026-12-25`
-   - رابط التحميل: `https://www.uqn.gov.sa/pdf-download/163`
-   - النوع: `application/pdf`، الحجم 5,614,982 بايت، يبدأ بـ `%PDF`.
-4. لمتابعة القرارات والتعاميم الفردية: خلاصة RSS الرسمية `https://www.uqn.gov.sa/rssFeed/21` (آخر 50 عنصرًا، روابط `/decisions-and-regulations/...`) وصفحة `https://www.uqn.gov.sa/decisions`.
+- البروفايل `_data/fetch_profiles/uqn.json`: `strategy=blocked`,
+  `fetch_urls=[]`, `automated_disabled=true`, `compliance_blocked=true`.
+- المضيفان `uqn.gov.sa` و`www.uqn.gov.sa` (ومضيفات فرعية تابعة لها، مثل `portal.uqn.gov.sa`)
+  مدرجان في `_data/compliance_blocklist.json`؛ أي طلب عبر `common.fetch_page`
+  أو `check_url_compliance` يُحجب.
+- `uqn_issue.py` و`inspect_websites.py` و`verify_site_profile.py` لا تجلب
+  `/pdf-download/` ولا `/digital` ولا RSS anymore؛ أي مسار جلب فعلي محجوب.
+- `bawadir_probe.py` معطّل (bawadir.io ToS §8(b)) و`_data/bawadir_window.json`
+  لا يعتمد على uqn.
 
-## الأدلة وما اكتُشف
-- `rssFeed/pdf`: عناصر مثل «العدد 5203» (`https://www.uqn.gov.sa/digital?date=2026-12-25`).
-- صفحة العدد 5203 تضم `pdf-download/163` ورابط CDN:
-  `https://www.uqn.gov.sa/cdn/?url=uploads/pdf/2026/12/25/ummalqura_pdf-20261225-1.pdf&ts=122312`
-- `rssFeed/21`: عناوين مثل «تعديلات وثيقة دليل تقديم الخدمة الكهربائية» (`https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002698`) و«آلية معالجة أوضاع التراخيص السياحية...» (`https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002687`).
-- خلاصات أخرى: `rssFeed/19` (إعلانات)، `rssFeed/20` (أخبار)، `rssFeed/23` (إنفوجرافيك).
-- `robots.txt` يشير إلى `https://www.uqn.gov.sa/sitemap_0.xml`.
+## الطريقة الممتثلة (المعتمدة حاليًا)
+1. **بدون جلب**: تُدرج أعداد أم القرى كسجلات **link-only** في
+   `_data/manual_items.json` / `_data/arbiter_items.json`:
+   `pdf=null`, `html=null`, `img=null`, مع `link_only=true` ورابط المصدر الرسمي
+   (مثل `https://www.uqn.gov.sa/decisions-and-regulations/<id>` أو
+   `https://portal.uqn.gov.sa/digital?date=YYYY-MM-DD`).
+2. **إسناد إلزامي**: ذكر «جريدة أم القرى (الجريدة الرسمية)» كمصدر في كل سند،
+   مع عدم الإيحاء برعاية رسمية وعدم تعديل المحتوى.
+3. **لا إعادة استضافة**: ممنوع تنزيل أو إعادة نشر ملفات PDF أو لقطات HTML
+   لأعداد الجريدة في `assets/` دون إذن خطي مسبق.
+4. **استخدام غير تجاري** فقط.
 
-## القيود
-- معرّف `/pdf-download/<id>` يتغير لكل عدد، لذا يلزم اكتشافه من صفحة `/digital?date=...` أو خلاصة `rssFeed/pdf`.
-- `robots.txt` يستثني مؤقتًا `/pdf-download/` من الفهرسة (ديسمبر 2026).
-- ملفات PDF كبيرة (نحو 5.6MB) وتحتاج قراءة بصرية للصفحات لاستخراج التعاميم.
-- خلاصة `rssFeed/21` تعرض آخر 50 عنصرًا فقط.
-- يلزم `User-Agent` عادي، والموقع يحوّل `portal.uqn.gov.sa` إلى `www.uqn.gov.sa`.
+## في حال الحصول على إذن خطي
+عند استلام موافقة خطية مسبقة من جريدة أم القرى: يُسجَّل نص الإذن وتاريخه في
+ملف التدقيق `_data/tos_profiles/uqn.md`-المرفق بالقرار، ويُحدَّث البروفايل
+(`strategy`، `fetch_urls`) والحكم، مع بقاء الالتزامات: robots.txt، معرّف
+`UA=t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)`، TLS صارم،
+تأخير مهذب، طلبات متسلسلة، TTL=900s وretries=1.
 
-## أمر الإثبات
+## ملاحظة التقييم
+- `Crawl-delay: 25` في robots.txt يخص `Twitterbot` فقط ولا ينطبق على معرّفنا
+  الصريح؛ لا توجد عقوبة تأخير لمجموعة `User-agent: *`.
+- تم تعطيل السقوط الصامت إلى `curl -k` (insecure_fallback) لهذا الموقع؛
+  التثبيت يتم بسلسلة شهادات صارمة.
+
+## أمر الإثبات (يدوي/بموافقة خطية فقط)
 ```bash
-python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id uqn --live
+# لا يُنفَّذ حاليًا: أي فحص حي لـ uqn.gov.sa محظور آليًا
+# python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id uqn --live
 ```

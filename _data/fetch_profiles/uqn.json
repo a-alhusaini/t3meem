@@ -2,7 +2,7 @@
  "id": "uqn",
  "authority": "جريدة أم القرى (الجريدة الرسمية)",
  "strategy": "blocked",
- "summary": "التعاميم والبرقيات والأوامر الملكية التعميمية والآليات تُنشر في أعداد الجمعة من الجريدة الرسمية. أفضل طريقة هي قراءة خلاصة RSS لأعداد الجريدة (rssFeed/pdf) ثم جلب صفحة العدد /digital?date=YYYY-MM-DD واستخراج رابط PDF الرسمي /pdf-download/<id> وتنزيله، مع خلاصة RSS للقرارات والأنظمة (rssFeed/21) لمتابعة القرارات والتعاميم الفردية المنشورة.",
+ "summary": "محظور آليًا: شروط استخدام جريدة أم القرى تمنع أي معالجة آلية للصفحات دون موافقة خطية مسبقة، وrobots.txt يحظر /pdf-download/ و/cdn/?url=uploads/pdf/*.pdf. الطريقة الممتثلة: link-only فقط — سجلات وصفية برابط المصدر الرسمي وإسناد «جريدة أم القرى» دون تنزيل أو إعادة استضافة ملفات PDF/HTML.",
  "listing": "https://www.uqn.gov.sa/decisions",
  "headers": [],
  "fetch_urls": [],
@@ -18,7 +18,7 @@
    "https://www.uqn.gov.sa/rssFeed/pdf"
   ]
  },
- "limits": "معرّف /pdf-download/<id> يتغير مع كل عدد، لذا يجب اكتشافه من صفحة /digital?date=... أو خلاصة rssFeed/pdf أولًا. robots.txt يستثني مؤقتًا /pdf-download/ من الفهرسة (ديسمبر 2026) لكنه يبقى الرابط الرسمي للتحميل. ملفات PDF كبيرة (نحو 5.6MB) وتتطلب قراءة بصرية للصفحات لاستخراج التعاميم. خلاصة rssFeed/21 تعرض آخر 50 عنصرًا فقط. الموقع يحوّل portal.uqn.gov.sa إلى www.uqn.gov.sa ويلزم User-Agent عادي.",
+ "limits": "لا يجوز أي جلب آلي (fetch_urls فارغة). المضيف www.uqn.gov.sa (وشبكته الفرعية) محظور في _data/compliance_blocklist.json؛ robots.txt يحظر /pdf-download/ و/cdn/*url=uploads/pdf/*.pdf، وشروط الاستخدام تمنع الاستخراج الآلي دون موافقة خطية مسبقة. الاقتصار على سجلات link-only في manual_items/arbiter_items برابط المصدر الرسمي وإسناد «جريدة أم القرى» واستخدام غير تجاري. إن صدر إذن خطي لاحقًا: تسجيله في ملف التدقيق ثم إعادة تقييم البروفايل مع robots/TLS صارم/UA وصفي/تأخير مهذب/TTL=900s وretries=1.",
  "automated_disabled": true,
  "compliance_blocked": true,
  "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/uqn.json"
