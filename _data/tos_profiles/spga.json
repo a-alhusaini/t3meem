@@ -1,0 +1,182 @@
+{
+  "id": "spga",
+  "authority": "الهيئة العامة لعقارات الدولة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص جالب الهيئة العامة لعقارات الدولة (spga.gov.sa / www.spga.gov.sa): robots.txt يسمح بجميع المسارات المستخدمة عدا /error و/en/error غير المستخدمين ولا يوجد Crawl-delay؛ واجهات ApiGateway عامة ويستدعيها المتصفح ولا توجد endpoints داخلية مخفية. لكن الجالب يستخدم User-Agent متصفح مزيفًا (Chrome/122) وترويسات محاكاة متصفح لتجاوز WAF رغم أن UA وصفي يعمل 200، ولا يفحص robots/Crawl-delay برمجيًا، وصفحتا شروط الاستخدام وإخلاء المسؤولية الرسميتان تعيدان API بخطأ HTTP 400 ItemNotExist فلا يمكن قراءة نصهما، بينما سياسة الاستخدام الآمن والخصوصية تمنع نسخ/نشر المواد أو استخدامها على نحو يخالف غرض النشر أو لمصالح شخصية دون إذن خطي مسبق، وسياسة البيانات المفتوحة تشترط موافقة الهيئة لإعادة النشر والإسناد وعدم التحريف. الأرشيف حاليًا بلا أي عنصر من spga (لا إعادة استضافة PDF/HTML)، والوتيرة منخفضة، لذا الحكم شرطي مع تغييرات إلزامية موثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/spga.json (json-api)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.spga.gov.sa/sitemap.xml",
+        "https://www.spga.gov.sa/regulations-and-policies",
+        "https://www.spga.gov.sa/News",
+        "https://www.spga.gov.sa/ApiGateway/api/News/GetLatest",
+        "https://www.spga.gov.sa/ApiGateway/api/TenderAnnouncement/GetLatest",
+        "https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll",
+        "https://www.spga.gov.sa/ApiGateway/temp/2026/12/b9236c15-4e3c-48f1-af62-b324dece65db.pdf",
+        "https://www.spga.gov.sa/ApiGateway/temp/2025/8/75970f5a-b4c8-4111-bd35-fafbc1cd6e41.pdf",
+        "https://www.spga.gov.sa/ApiGateway/temp/2025/8/15426114-874e-4ca8-8da7-2b5791ca0267.pdf",
+        "https://www.spga.gov.sa/ApiGateway/temp/2022/11/948592cb-e95b-4195-919e-96b08a077ef0.pdf",
+        "https://www.spga.gov.sa/ApiGateway/temp/2022/11/d22f30a1-2d85-4648-825b-1735ae553688.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://spga.gov.sa/robots.txt وhttps://www.spga.gov.sa/robots.txt كلاهما HTTP 200 text/plain (97 bytes، Last-Modified Wed, 16 Dec 2026 10:20:44 GMT) ومحتواهما متطابق: User-agent: * / Disallow: /error / Disallow: /en/error / Sitemap: https://www.spga.gov.sa/sitemap.xml. وفق RFC 9309 longest-match تنطبق المجموعة * على common.UA (Chrome/122) وعلى UA الوصفي t3meem-archive/1.0؛ جميع المسارات المستخدمة (/sitemap.xml، /regulations-and-policies، /News، /ApiGateway/api/*، /ApiGateway/temp/*.pdf، /) لا تطابق /error أو /en/error فهي مسموحة. لا يوجد Crawl-delay. ملاحظة: WAF أعاد HTTP 500 لـ curl/8.5.0 على كل المسارات حتى robots.txt، لكن UA الوصفي وUA الفارغ وcommon.UA أعادوا 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.spga.gov.sa/terms-of-use",
+        "https://www.spga.gov.sa/en/terms-of-use",
+        "https://www.spga.gov.sa/ApiGateway/api/UseTerms/PublicGetone",
+        "https://www.spga.gov.sa/disclaimer",
+        "https://www.spga.gov.sa/ApiGateway/api/Disclaimer/PublicGetone",
+        "https://www.spga.gov.sa/privacy",
+        "https://www.spga.gov.sa/en/privacy",
+        "https://www.spga.gov.sa/ApiGateway/api/PrivacyManagement/PublicGetone",
+        "https://www.spga.gov.sa/open-data-policy",
+        "https://www.spga.gov.sa/en/open-data-policy",
+        "https://www.spga.gov.sa/ApiGateway/api/OpenData/PublicGetAll/",
+        "https://www.spga.gov.sa/service-level-agreement",
+        "https://www.spga.gov.sa/ApiGateway/api/ServiceLevelAgreement/PublicGetone"
+      ],
+      "terms_findings": "صفحتا /terms-of-use و/disclaimer تعيدان HTTP 200 لهيكل SPA (5808 bytes) لكن واجهتيهما UseTerms/PublicGetone وDisclaimer/PublicGetone تعيدان HTTP 400 {\"ErrorMessage\":\"ItemNotExist\"} بالعربية والإنجليزية، فلا يوجد نص شروط استخدام أو إخلاء مسؤولية قابل للقراءة. صفحة /privacy تحمّل المحتوى من PrivacyManagement/PublicGetone (HTTP 200، 21,367 bytes): البند 4/6 «الاستخدام الآمن» يمنع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض التشغيل الصحيح للموقع» (لا يمنع الزحف/الحصد صراحة)، والبند 5/7 «حقوق الملكية» ينص: «ويُمنَع منعاً باتاً نسخها، أو نشرها، أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة» / «It is strictly forbidden to copy, publish or use them in a way that violates what was published for or exploited for personal interests and gains without prior written permission from the Authority». سياسة البيانات المفتوحة عبر POST OpenData/PublicGetAll (HTTP 200، 6,687 bytes) تشترط: «يجب أخذ موافقة الهيئة في حال إعادة نشرها أو نشر البيانات التي تم استخراجها بالاعتماد عليها» و«يجب الإشارة إلى مصدر البيانات المذكورة أو إلى اسم الهيئة» و«عدم تحريفها أو تغيير سماتها أو تاريخها»، وبالإنجليزية: «Permission from the authority must be obtained for republication or publication of data extracted based on it» و«The data source mentioned or the name of the authority should be attributed if used». اتفاقية مستوى الخدمة HTTP 200 (23,793 bytes) لا ترخّص الحصد.",
+      "issues": [
+        "common.UA وترويسات البروفايل تستخدم متصفح Chrome/122 مزيفًا وReferer/Origin/Accept-Language/lang لمحاكاة المتصفح وتجاوز WAF؛ التحقق الحي أظهر أن UA وصفيًا مثل t3meem-archive/1.0 يعمل HTTP 200 على robots وsitemap والـAPI والرئيسية، بينما curl/8.5.0 فقط يُحجب 500، فانتحال المتصفح غير ضروري.",
+        "common.fetch_page لا يفحص robots.txt وفق RFC 9309 ولا يفرض Crawl-delay ويحتوي insecure_fallback=True يسقط إلى curl -k عند أخطاء الشهادة (لم يُستخدم مع spga لأن ssl_verify_result=0).",
+        "سياسة الاستخدام الآمن والخصوصية تمنع نسخ/نشر المواد أو استخدامها بما يخالف غرض النشر أو لمصالح شخصية دون إذن خطي مسبق، وسياسة البيانات المفتوحة تشترط موافقة الهيئة لإعادة نشر البيانات المستخرجة؛ أي إعادة استضافة كاملة لملفات PDF/HTML أو بيانات مستخرجة علنًا تتطلب إذنًا كتابيًا وإسنادًا.",
+        "صفحتا شروط الاستخدام وإخلاء المسؤولية معطلتان فعليًا (واجهتا API تعيدان HTTP 400 ItemNotExist) فالشروط الرسمية غامضة/غير متاحة ويجب متابعتها يدويًا.",
+        "البروفايل يوثّق واجهتي POST كاملتي القوائم (News/PublicGetAll وTenderAnnouncement/PublicGetAll) وحاصدًا مخصصًا مستقبليًا قد ينزّل ملفات PDF كبيرة (بعضها ~13MB)؛ لا يوجد سكربت حاصد مخصص لـ spga في المستودع حاليًا.",
+        "الأرشيف الحالي بلا أي عنصر من spga (صفر في circulars.json وmanual_items.json) فلا إعادة استضافة قائمة الآن."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (spga) + common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py + coverage_audit.py",
+      "strategy": "http-client",
+      "urls": [
+        "https://spga.gov.sa/",
+        "https://www.spga.gov.sa/",
+        "https://www.spga.gov.sa/robots.txt",
+        "https://www.spga.gov.sa/sitemap.xml",
+        "https://www.spga.gov.sa/regulations-and-policies",
+        "https://www.spga.gov.sa/ApiGateway/api/News/GetLatest",
+        "https://www.spga.gov.sa/ApiGateway/api/TenderAnnouncement/GetLatest",
+        "https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على spga.gov.sa وwww.spga.gov.sa (HTTP 200 text/plain 97 bytes): User-agent: * / Disallow: /error / Disallow: /en/error / Sitemap: https://www.spga.gov.sa/sitemap.xml. كل مسارات الفحص (/، /robots.txt، /sitemap.xml، /regulations-and-policies، /ApiGateway/api/*) مسموحة وفق RFC 9309 longest-match لكل من common.UA وUA الوصفي؛ /error و/en/error محظوران وغير مستخدمين. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.spga.gov.sa/terms-of-use",
+        "https://www.spga.gov.sa/ApiGateway/api/UseTerms/PublicGetone",
+        "https://www.spga.gov.sa/disclaimer",
+        "https://www.spga.gov.sa/ApiGateway/api/Disclaimer/PublicGetone",
+        "https://www.spga.gov.sa/privacy",
+        "https://www.spga.gov.sa/ApiGateway/api/PrivacyManagement/PublicGetone",
+        "https://www.spga.gov.sa/open-data-policy",
+        "https://www.spga.gov.sa/ApiGateway/api/OpenData/PublicGetAll/"
+      ],
+      "terms_findings": "تنطبق الشروط نفسها على السكربتات الدورية التي تجلب spga.gov.sa آليًا: لا يوجد منع صريح للزحف/الحصد الآلي في النصوص المتاحة، لكن سياسة الاستخدام الآمن والخصوصية (PrivacyManagement/PublicGetone) تمنع نسخ/نشر المواد أو استغلالها لأهداف شخصية دون إذن خطي مسبق، وسياسة البيانات المفتوحة تشترط موافقة الهيئة لإعادة نشر البيانات المستخرجة مع الإسناد وعدم التحريف. شروط الاستخدام وإخلاء المسؤولية غير متاحين (HTTP 400 ItemNotExist من UseTerms/Disclaimer).",
+      "issues": [
+        "common.py يستخدم UA متصفح Chrome/122 مزيفًا وinsecure_fallback=True (curl -k) عامًا، ولا يفحص robots.txt أو Crawl-delay برمجيًا.",
+        "inspect_websites.py يجلب كل مصادر البروفايل بـGET (بما فيها رابط POST RegulationsPolicies/PublicGetAll الذي يعيد 405) ثم حتى صفحتين مكتشفتين، عبر ThreadPoolExecutor(12) على مستوى الجهات ومعالجة متسلسلة لكل جهة؛ الوتيرة منخفضة لكن غياب فحص robots برمجي مسؤولية عامة.",
+        "verify_site_profile.py --live يجلب حتى 6 مصادر بـGET فقط؛ monitor.py يشغّل inspect_websites.py افتراضيًا؛ probe_authorities.py يجلب https://spga.gov.sa/؛ coverage_audit.py يعامل spga كفحص يدوي auth:spga بلا طلب شبكي.",
+        "لا توجد إعادة استضافة حالية لملفات spga في الأرشيف، لكن أي حصد مستقبلي كامل لـPDF/HTML علنًا قد يخالف بند حقوق الملكية وسياسة البيانات المفتوحة."
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "robots.txt على spga.gov.sa وwww.spga.gov.sa يعيد HTTP 200 text/plain (97 bytes، Last-Modified Wed, 16 Dec 2026 10:20:44 GMT) ومحتواه: User-agent: * / Disallow: /error / Disallow: /en/error / Sitemap: https://www.spga.gov.sa/sitemap.xml. لا توجد Disallow لأي مسار مستخدم ولا Crawl-delay؛ المسارات /sitemap.xml و/regulations-and-policies و/News و/ApiGateway/api/* و/ApiGateway/temp/*.pdf و/ مسموحة وفق RFC 9309 longest-match لكل من common.UA والـUA الوصفي. المساران المحظوران /error و/en/error غير مستخدمين.",
+    "WAF: طلب أي مسار (حتى robots.txt وsitemap.xml) بوكيل curl الافتراضي curl/8.5.0 أعاد HTTP 500 صفحة خطأ SPGA (72,011 bytes)، بينما UA وصفي t3meem-archive/1.0 وUA فارغ وcommon.UA (Chrome/122) أعادوا HTTP 200 لنفس الموارد. لذا WAF يحجب UA curl الافتراضي لا كل وكيل غير متصفح، وانتحال متصفح Chrome/122 في common.UA والبروفايل ليس ضروريًا للوصول.",
+    "شروط الاستخدام /terms-of-use و/en/terms-of-use وإخلاء المسؤولية /disclaimer و/en/disclaimer أغلفة SPA (HTTP 200 text/html 5808 bytes) لكن واجهتي UseTerms/PublicGetone وDisclaimer/PublicGetone تعيدان HTTP 400 application/json {\"exCode\":\"...\",\"message\":\"{\\\"MemberNames\\\":[],\\\"ErrorMessage\\\":\\\"ItemNotExist\\\"}\",\"type\":\"Business\"} بالعربية والإنجليزية؛ لا يوجد نص شروط استخدام أو إخلاء مسؤولية قابل للقراءة حاليًا.",
+    "سياسة الاستخدام الآمن والخصوصية متاحة عبر PrivacyManagement/PublicGetone (HTTP 200 application/json 21,367 bytes، وتُعرض في /privacy و/en/privacy): البند 4/6 يمنع «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض التشغيل الصحيح للموقع» / «use any means, program, or procedure to intercept the proper operation of the site» (ليس منعًا صريحًا للزحف/الحصد)، والبند 5/7 «حقوق الملكية» ينص: «ويُمنَع منعاً باتاً نسخها، أو نشرها، أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة» / «It is strictly forbidden to copy, publish or use them in a way that violates what was published for or exploited for personal interests and gains without prior written permission from the Authority». آخر تحديث 2024/11/12.",
+    "سياسة البيانات المفتوحة متاحة عبر POST OpenData/PublicGetAll (HTTP 200 application/json 6,687 bytes، وتُعرض في /open-data-policy): تشترط «يجب أخذ موافقة الهيئة في حال إعادة نشرها أو نشر البيانات التي تم استخراجها بالاعتماد عليها» / «Permission from the authority must be obtained for republication or publication of data extracted based on it»، و«يجب الإشارة إلى مصدر البيانات المذكورة أو إلى اسم الهيئة» / «The data source mentioned or the name of the authority should be attributed if used»، و«عدم تحريفها أو تغيير سماتها أو تاريخها»، وتذكر أن الهيئة غير مسؤولة عن استخدام البيانات. اتفاقية مستوى الخدمة API تعيد HTTP 200 (23,793 bytes) لكنها لا ترخّص الحصد.",
+    "جرد المسارات: البروفايل fetch_urls = sitemap.xml، regulations-and-policies، News/GetLatest، TenderAnnouncement/GetLatest، RegulationsPolicies/PublicGetAll (POST)؛ discovered.circular_urls = 5 روابط PDF تحت ApiGateway/temp + /News؛ الوثيقة docs/fetch/spga.md تضيف News/PublicGetAll (POST، Total=69) وTenderAnnouncement/PublicGetAll (POST، Total=89) وRules/PublicGetAll (404) و/js/app.7bb17255.js؛ قائمة السلطة = https://spga.gov.sa/؛ feeds.json لا يحتوي spga؛ rss.xml/feed/atom.xml/feed.xml تعيد هيكل SPA HTML 5808 bytes؛ sitemap.xml يعيد HTTP 200 text/xml 31,538 bytes و72 رابطًا ثابتًا فقط (يشمل terms/privacy/disclaimer/open-data-policy) بلا مستندات أو PDF. حزم SPA تكشف ~70 مسار ApiGateway رسميًا لكن الجالب يستخدم منها فقط 3 واجهات + sitemap + صفحة قسم. لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy.",
+    "تحقق حي للواجهات: POST RegulationsPolicies/PublicGetAll بحمولة PageNumber/PageSize/Filter/Order أعاد HTTP 200 application/json 7,955 bytes وTotal=15 مع مسارات PDF؛ تنزيل أول 1024 bytes من PDF 2026/12 أعاد HTTP 206 application/pdf Content-Range bytes 0-1023/786887 ويبدأ %PDF-1.7، وPDF 2025/8 بحجم 13,430,886 bytes؛ News/GetLatest HTTP 200 Total=5؛ TenderAnnouncement/GetLatest HTTP 200 Total=5؛ News/PublicGetAll HTTP 200 108,941 bytes Total=69؛ TenderAnnouncement/PublicGetAll HTTP 200 359,576 bytes Total=89؛ GET على RegulationsPolicies/PublicGetAll يعيد 405؛ Rules/PublicGetAll يعيد 404. TLS يتحقق عاديًا (ssl_verify_result=0) بلا -k.",
+    "سلوك الجالب: common.UA = Mozilla/5.0 ... Chrome/122.0 Safari/537.36 (متصفح مزيف غير وصفي)، والبروفايل يضيف Referer وOrigin وAccept-Language وlang وAccept لمحاكاة المتصفح. common.fetch_page لا يقرأ robots.txt ولا يفرض Crawl-delay، ويستخدم curl -sS -L --compressed مع cache 900s وretries=1 وtimeout 20-35s وinsecure_fallback=True (لم يُفعّل لأن TLS سليم). لا تجاوز CAPTCHA/تسجيل دخول/paywall ولا ترويسات خفية؛ الوتيرة منخفضة: inspect_websites يفحص 5 مصادر لكل جهة متسلسلة داخل ThreadPoolExecutor(12) ثم حتى صفحتين مكتشفتين، وverify_site_profile حتى 6 مصادر، وmonitor يشغّل inspect افتراضيًا.",
+    "الأرشيف الحالي: صفر عناصر من spga.gov.sa في _data/circulars.json و_data/manual_items.json ولا ملفات أصول من spga في المستودع، فلا إعادة استضافة PDF/HTML قائمة الآن. لكن البروفايل يوثّق تنزيل PDF وتخزينه محليًا عند الحصد المخصص، وأي إعادة نشر علنية للمواد أو بيانات مستخرجة تتطلب إذنًا خطيًا مسبقًا وإسنادًا وفق سياسة الخصوصية وسياسة البيانات المفتوحة.",
+    "المجمّعات: لا يوجد أي أثر لـ spga في _data/bawadir_window.json ولا _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json، لذلك لا تُدرج مكوّنات مجمّعات مستقلة ولا توجد مخالفة GLOBAL/SHARED مرتبطة بـ spga."
+  ],
+  "required_changes": [
+    "استبدال User-Agent متصفح Chrome/122 المزيف في common.py/البروفايل بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) وإزالة ترويسات محاكاة المتصفح (Referer/Origin/Accept-Language/lang) قدر الإمكان، لأن الاختبار الحي أثبت أن UA الوصفي يعيد HTTP 200 بلا حاجة إلى انتحال متصفح.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا في common.fetch_page قبل الطلبات، مع معالجة 403/404/5xx بحذر؛ حاليًا لا يوجد أي فحص آلي.",
+    "إيقاف/تقييد insecure_fallback=False لمضيفي spga.gov.sa صراحةً (الشهادة صالحة، ssl_verify_result=0) ومنع السقوط الصامت إلى curl -k.",
+    "الإبقاء على أرشفة spga كبيانات وصفية ورابط رسمي فقط وعدم إعادة نشر ملفات PDF كاملة أو لقطات HTML أو بيانات مستخرجة علنًا دون موافقة كتابية مسبقة من الهيئة وفق بند حقوق الملكية وسياسة البيانات المفتوحة؛ عند الحصول على إذن يلزم الإسناد لـ«الهيئة العامة لعقارات الدولة» وعدم التحريف أو التغيير.",
+    "متابعة الهيئة كتابيًا (cs@spga.gov.sa أو OD@spga.gov.sa أو it.support@spga.gov.sa) لطلب توضيح/نسخة من شروط الاستخدام وإخلاء المسؤولية (واجهتاهما تعيدان 400 ItemNotExist) وطلب إذن/ترخيص للوصول الآلي والأرشفة غير التجارية، وحفظ الرد في سجل التدقيق."
+  ],
+  "mitigations": [
+    "إبقاء spga ضمن الفحص اليدوي/منخفض الوتيرة (coverage_audit auth:spga) وعدم تشغيل حاصد آلي عالي الحجم؛ الكاش 900s وretries=1 وtimeout 20-35s ومعالجة متسلسلة لكل جهة.",
+    "الاكتفاء حاليًا بروابط المصدر الرسمية والبيانات الوصفية (العناوين والتواريخ وروابط PDF على www.spga.gov.sa) دون تنزيل/إعادة استضافة الملفات الكاملة في المستودع العلني.",
+    "عرض إسناد واضح «الهيئة العامة لعقارات الدولة — spga.gov.sa» وحفظ رابط المصدر وإشعار الحقوق في أي صفحة مستقبلية، وعدم الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "مراجعة /terms-of-use و/disclaimer و/privacy و/open-data-policy دوريًا لرصد أي تحديث أو إصلاح لواجهة UseTerms/Disclaimer والعمل حسب أحدث نص منشور.",
+    "عدم استغلال WAF أو إرسال ترويسات انتحال متصفح لتجاوز الحجب؛ إذا حجب الخادم UA الوصفي فيجب اعتباره رفضًا للوصول الآلي والتوقف ومتابعة الجهة."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.spga.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /error\nDisallow: /en/error\n\nSitemap: https://www.spga.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 97 bytes، Last-Modified Wed, 16 Dec 2026 10:20:44 GMT؛ نفس المحتوى على https://spga.gov.sa/robots.txt؛ لا Crawl-delay؛ /error و/en/error فقط محظوران وغير مستخدمين. UA وصفي t3meem-archive/1.0 أعاد 200؛ curl/8.5.0 أعاد 500 صفحة WAF."
+    },
+    {
+      "url": "https://www.spga.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" ...> ... 72 <loc> entries including https://www.spga.gov.sa/terms-of-use, /privacy, /disclaimer, /open-data-policy, /service-level-agreement",
+      "note": "HTTP 200 text/xml 31,538 bytes بوكيل Chrome/122؛ 72 رابطًا ثابتًا فقط ولا يسرد المستندات أو PDF؛ معلن في robots.txt."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/UseTerms/PublicGetone",
+      "quote": "{\"exCode\":\"3af1a2f8-06c5-458a-91ae-9ac7a9c701f6\",\"message\":\"{\\\"MemberNames\\\":[],\\\"ErrorMessage\\\":\\\"ItemNotExist\\\"}\",\"type\":\"Business\"}",
+      "note": "HTTP 400 application/json 134 bytes بالعربية والإنجليزية؛ صفحة /terms-of-use تعيد HTTP 200 هيكل SPA فقط 5808 bytes؛ لا يوجد نص شروط استخدام قابل للقراءة."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/Disclaimer/PublicGetone",
+      "quote": "{\"exCode\":\"549f84ce-4ad0-44c7-bdcc-f01ac2b4ae37\",\"message\":\"{\\\"MemberNames\\\":[],\\\"ErrorMessage\\\":\\\"ItemNotExist\\\"}\",\"type\":\"Business\"}",
+      "note": "HTTP 400 application/json 134 bytes؛ صفحة /disclaimer و/en/disclaimer هيكل SPA 5808 bytes؛ لا يوجد نص إخلاء مسؤولية منشور عبر الـAPI."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/PrivacyManagement/PublicGetone",
+      "quote": "5.حقوق الملكية\nحقوق الطبع والنشر والبيانات والمواد وكافة حقوق الملكية الفكرية المتوفرة والموجودة على موقعنا هي أصول تعود ملكيتها للهيئة أو جهات أخرى تابعة أو تتعامل مع الهيئة، ويُمنَع منعاً باتاً نسخها، أو نشرها، أو استخدامها بطريقة تخالف ما نشرت لأجله، أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة.\n4.الاستخدام الآمن للموقع والخدمات المقدمة ... يمنع استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض التشغيل الصحيح للموقع.",
+      "note": "HTTP 200 application/json 21,367 bytes؛ المحتوى العربي لسياسة الاستخدام الآمن والخصوصية المعروضة في /privacy؛ آخر تحديث 2024/11/12. الإنجليزية §7: «It is strictly forbidden to copy, publish or use them in a way that violates what was published for or exploited for personal interests and gains without prior written permission from the Authority» و§6 «It is not allowed to use any means, program, or procedure to intercept the proper operation of the site»."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/OpenData/PublicGetAll/",
+      "quote": "شروط الاستخدام: ... يجب أخذ موافقة الهيئة في حال إعادة نشرها أو نشر البيانات التي تم استخراجها بالاعتماد عليها. ... يجب الإشارة إلى مصدر البيانات المذكورة أو إلى اسم الهيئة في حال تم استخدامها.",
+      "note": "POST بحمولة Filter code=OpenDataPolicy أعاد HTTP 200 application/json 6,687 bytes؛ الإنجليزية: «Permission from the authority must be obtained for republication or publication of data extracted based on it» و«The data source mentioned or the name of the authority should be attributed if used»؛ تاريخ النشر/السياق يجب عدم تحريفه."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll",
+      "quote": "POST RegulationsPolicies/PublicGetAll -> HTTP 200 application/json 7,955 bytes Total=15 Data[0].TitleAr=\"سياسة تعارض المصالح في تطبيق أحكام نظام المنافسات والمشتريات الحكومية ولائحته التنفيذية\"",
+      "note": "GET يعيد HTTP 405؛ POST فقط بحمولة PageNumber/PageSize/Filter/Order؛ روابط PDF تحت ApiGateway/temp/. واجهة رسمية عامة يستدعيها SPA وليست endpoint داخليًا مخفيًا."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/temp/2026/12/b9236c15-4e3c-48f1-af62-b324dece65db.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 206 Partial Content application/pdf، Content-Range: bytes 0-1023/786887، TLS متحقق ssl_verify_result=0؛ ملف PDF مباشر رسمي. ملف لائحة التصرف 2025/8 حجمه 13,430,886 bytes؛ تحميل/إعادة نشر الملفات كاملة علنًا قد يتطلب إذنًا كتابيًا."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/News/GetLatest",
+      "quote": "HTTP 200 application/json 9,386 bytes Total=5; News/PublicGetAll HTTP 200 108,941 bytes Total=69; TenderAnnouncement/GetLatest HTTP 200 Total=5; TenderAnnouncement/PublicGetAll HTTP 200 359,576 bytes Total=89",
+      "note": "واجهات الأخبار والمنافسات الرسمية تعمل بوكيل Chrome/122؛ GetLatest بـGET وPublicGetAll بـPOST؛ Rules/PublicGetAll يعيد 404؛ TLS متحقق."
+    },
+    {
+      "url": "https://www.spga.gov.sa/",
+      "quote": "HTTP 200 text/html 5808 bytes; /regulations-and-policies HTTP 200 5808 bytes; /News HTTP 200 5808 bytes; rss.xml/feed/atom.xml/feed.xml HTTP 200 text/html 5808 bytes; /js/app.7bb17255.js HTTP 200 application/javascript 289,470 bytes",
+      "note": "الموقع Vue SPA؛ صفحات HTML وخلاصات RSS/Atom المزعومة تعيد هيكل التطبيق نفسه 5808 bytes بلا محتوى؛ حزمة JS تكشف VUE_APP_APIEndPoint=https://www.spga.gov.sa/ApiGateway/api/ ونحو 70 مسارًا رسميًا."
+    },
+    {
+      "url": "https://www.spga.gov.sa/ApiGateway/api/ServiceLevelAgreement/PublicGetone",
+      "quote": "{\"Id\":0,\"Total\":0,...,\"Data\":{\"Id\":1,\"ContentAr\":\"...تسعى الهيئة العامة لعقارات الدولة إلى تحقيق رضا المستفيدين...\"}}",
+      "note": "HTTP 200 application/json 23,793 bytes؛ اتفاقية مستوى خدمة ولا تمنح ترخيص حصد أو إعادة نشر."
+    },
+    {
+      "url": "https://www.spga.gov.sa/robots.txt",
+      "quote": "descriptive UA t3meem-archive/1.0 -> HTTP 200 text/plain 97 bytes on robots.txt; curl/8.5.0 -> HTTP 500 text/html 72,011 bytes; common.UA Chrome/122 -> HTTP 200",
+      "note": "اختبار حي متكرر يثبت أن WAF يحجب وكيل curl الافتراضي فقط؛ UA الوصفي والـUA الفارغ وChrome/122 كلها تعيد 200، لذا انتحال المتصفح في common.UA غير ضروري."
+    },
+    {
+      "url": "https://www.spga.gov.sa/privacy",
+      "quote": "HTTP 200 text/html 5808 bytes (SPA shell); rendered content comes from PrivacyManagement/PublicGetone",
+      "note": "صفحة /privacy الرسمية المربوطة من التذييل تعرض سياسة الاستخدام الآمن والخصوصية عبر API؛ /terms-of-use و/disclaimer تعيدان نفس الهيكل لكن بلا بيانات من الـAPI (400)."
+    }
+  ]
+}
