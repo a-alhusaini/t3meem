@@ -1,46 +1,46 @@
 {
   "id": "hrsd",
   "authority": "وزارة الموارد البشرية والتنمية الاجتماعية",
-  "strategy": "json-api",
-  "summary": "أفضل طريقة للحصد الرسمي هي واجهة JSON الداخلية للموقع (Stelios Views عبر /api/proxy) لقسم «القرارات العامة» (ministerial-decisions) وصفحات «الإعلانات» (announcements). الصفحة HTML تعرض أول 12 عنصرًا فقط والترقيم يتم عبر JavaScript، بينما واجهة /api/proxy?path=/api/v1/stelios/view/decision/compiled&page=N&langcode=ar تعيد كل الدفعات (3 صفحات × 12/12/9 = 33 قرارًا) في JSON، وتتضمن كل بطاقة رابط القرار والعنوان والتاريخ الهجري/الميلادي والوسوم. تُستخدم صفحات HTML الرسمية كبديل/مرجع للتحقق. لا حاجة لترويسات خاصة ولا يوجد حجب TLS.",
+  "strategy": "html-section",
+  "summary": "الطريقة الممتثلة: الاعتماد أساسًا على الصفحات HTML الرسمية (قسم القرارات العامة وقسم الإعلانات) وخلاصة RSS العامة /rss.xml كمصدر إضافي موثق، والاكتفاء في الأرشيف بالروابط الرسمية والبيانات الوصفية فقط (link-only) مع إسناد صريح للوزارة دون إعادة نشر PDF أو لقطات HTML. واجهة /api/proxy الداخلية غير الموثقة تُستخدم SECONDARY بشكل مقيد (صفحات 0..6 كحد أقصى، طلبات متسلسلة بتأخير مهذب، سقف صفحات ثابت لا يُزوَّد) أو عند تعذر HTML فقط. robots.txt يعيد Allow: / لجميع المسارات المستخدمة (RFC 9309)، وTLS يُتحقق منه دون insecure fallback.",
   "listing": "https://www.hrsd.gov.sa/media-center/news",
   "headers": [],
   "fetch_urls": [
     {
-      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
-      "kind": "json-api",
-      "headers": [],
-      "note": "الصفحة الأولى من واجهة قرارات الوزير/القرارات العامة (12 عنصرًا). تُقرأ العناصر من commands[0].data.rows[0].rows[].content.content.slots، ورابط القرار داخل #markup للحقل title/link، والتاريخ في date.start_gregorian/start_hijri."
-    },
-    {
-      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=1&langcode=ar",
-      "kind": "json-api",
-      "headers": [],
-      "note": "الصفحة الثانية من قرارات الوزير (12 عنصرًا)."
-    },
-    {
-      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=2&langcode=ar",
-      "kind": "json-api",
-      "headers": [],
-      "note": "الصفحة الثالثة والأخيرة من قرارات الوزير (9 عناصر)؛ page=3 وما بعدها يعيد مصفوفة فارغة."
-    },
-    {
-      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/announcement/compiled&page=0&langcode=ar&view_args=all",
-      "kind": "json-api",
-      "headers": [],
-      "note": "الصفحة الأولى من واجهة الإعلانات الرسمية (12 عنصرًا). تُكرر pages=0..6 (12/12/12/12/12/12/11 = 83 إعلانًا)؛ نفس بنية slots مع حقول title/date/tags/link."
-    },
-    {
       "url": "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions",
       "kind": "section",
       "headers": [],
-      "note": "صفحة HTML الرسمية لقسم القرارات العامة (تعرض أول 12 قرارًا فقط في HTML؛ الترقيم عبر JS يستدعي واجهة JSON أعلاه). صالحة كمرجع/بديل واستخراج روابط أولية."
+      "note": "صفحة HTML الرسمية لقسم القرارات العامة (تعرض أول 12 قرارًا فقط في HTML؛ الترقيم عبر JS يستدعي واجهة JSON أعلاه). صالحة كمرجع/بديل واستخراج روابط أولية. المصدر الأساسي الموثق؛ تُستخرج الروابط والعناوين فقط ولا يُنزَّل أي PDF."
     },
     {
       "url": "https://www.hrsd.gov.sa/media-center/announcements",
       "kind": "section",
       "headers": [],
-      "note": "صفحة HTML الرسمية للإعلانات (تعرض أول 12 إعلانًا؛ بقية الصفحات 0..6 عبر واجهة JSON أعلاه)، وتصلح كبديل عند تعذر الواجهة."
+      "note": "صفحة HTML الرسمية للإعلانات (تعرض أول 12 إعلانًا؛ بقية الصفحات 0..6 عبر واجهة JSON أعلاه)، وتصلح كبديل عند تعذر الواجهة. المصدر الأساسي الموثق؛ تُستخرج الروابط والعناوين فقط ولا يُنزَّل أي PDF."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
+      "kind": "json-api-secondary",
+      "headers": [],
+      "note": "واجهة /api/proxy غير موثقة رسميًا — SECONDARY ومقيدة: لا تتجاوز page=0..6، طلبات متسلسلة بتأخير مهذب (>=5 ثوانٍ) وسقف ثابت، والنتيجة تُخزن كروابط وبيانات وصفية فقط دون تنزيل ملفات."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=1&langcode=ar",
+      "kind": "json-api-secondary",
+      "headers": [],
+      "note": "واجهة /api/proxy غير موثقة رسميًا — SECONDARY ومقيدة: لا تتجاوز page=0..6، طلبات متسلسلة بتأخير مهذب (>=5 ثوانٍ) وسقف ثابت، والنتيجة تُخزن كروابط وبيانات وصفية فقط دون تنزيل ملفات."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=2&langcode=ar",
+      "kind": "json-api-secondary",
+      "headers": [],
+      "note": "واجهة /api/proxy غير موثقة رسميًا — SECONDARY ومقيدة: لا تتجاوز page=0..6، طلبات متسلسلة بتأخير مهذب (>=5 ثوانٍ) وسقف ثابت، والنتيجة تُخزن كروابط وبيانات وصفية فقط دون تنزيل ملفات."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/announcement/compiled&page=0&langcode=ar&view_args=all",
+      "kind": "json-api-secondary",
+      "headers": [],
+      "note": "واجهة /api/proxy غير موثقة رسميًا — SECONDARY ومقيدة: لا تتجاوز page=0..6، طلبات متسلسلة بتأخير مهذب (>=5 ثوانٍ) وسقف ثابت، والنتيجة تُخزن كروابط وبيانات وصفية فقط دون تنزيل ملفات."
     }
   ],
   "discovered": {
@@ -59,5 +59,23 @@
     ],
     "notes": "الواجهة الحية /api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0..2&langcode=ar تعيد HTTP 200 application/json بحجم ~130-155KB لكل صفحة، وفيها 33 قرارًا إجمالًا. أحدث قرار (2026-12-02): «إلغاء القرار الوزاري رقم (134309)...» مع PDF /sites/default/files/2026-12/110550.pdf؛ ومن الأمثلة «خطاب تعميم على الجهات الحكومية نسب التوطين في عقود التشغيل والصيانة 94175» و«قرار وزاري توطين عقود التشغيل والصيانة 35490» و«قرار تحديث بيانات ومواقع المنشآت 145268» (PDF /sites/default/files/2024-05/145268.pdf) و«قرار اعتماد القواعد والإجراءات المنظمة للتسوية الودية في الخلافات العمالية». قسم regulation-and-procedures يجمع الأنظمة/اللوائح/الأدلة/الإجراءات/المخالفات، وقسم media-center/announcements يعيد 83 إعلانًا عبر 7 صفحات (page=0..6). خلاصة RSS على /rss.xml تعمل (50 عنصرًا) لكن عناصرها روابطها تشير إلى http://backend-prod.backend.svc.cluster.local (رابط داخلي غير قابل للوصول) والعنوان يحمل رابط https://www.hrsd.gov.sa داخل HTML، وهي أخبار عامة وليست خاصة بالتعاميم. sitemap.xml هو فهرس Drupal من 2 صفحات urlset (~915KB/873KB) عام وغير مفيد مقارنة بالواجهة. مسارات /api/v2/mobile/decisions و/api/v1/stelios/view/decision/compiled المباشر تعيد صفحة 404 HTML؛ المسار الصحيح هو عبر /api/proxy."
   },
-  "limits": "الواجهة /api/proxy غير موثقة رسميًا وقد تتغير بنيتها (Stelios AJAX commands/rows/slots)؛ يجب استخراج href من HTML المُهرَّب داخل #markup وليس من مفاتيح JSON مباشرة. صفحة HTML للقرارات تعرض أول 12 فقط والترقيم ديناميكي عبر JS، لذا لا يكفي جلب HTML وحده للحصول على كل الـ33 قرارًا. الملاحظات تطلب مراجعة الأخبار وقرارات الوزير المتعلقة بالتوطين والعمل، لذا يلزم تصفية العناصر حسب الكلمات المفتاحية (توطين/تعميم/عمل/عمالة/ضوابط) واستبعاد الإعلانات الخدمية غير ذات الصلة. خلاصة RSS عامة وروابطها الداخلية معطوبة (backend-prod)؛ لا توجد خلاصة خاصة بالتعاميم. TLS يعمل مباشرة دون الحاجة إلى insecure fallback ولا يلزم User-Agent خاص (يكفي المتصفح/الافتراضي مع Accept: application/json)."
+  "limits": "تعديل الامتثال: لا يوجد تنزيل تلقائي لملفات PDF؛ كل عنصر في الأرشيف link-only (pdf/html/img=null) مع رابط المصدر الرسمي وإسناد ministry. الواجهة /api/proxy غير موثقة وقد تتغير؛ لا تُستخدم إلا ثانوية وبحد page=0..6 مع تأخير مهذب لا يتجاوز سقف الصفحات الثابت. كاش 900 ثانية، retries=1، طلبات متسلسلة للجهة. خلاصة RSS عامة وروابطها الداخلية معطوبة (backend-prod)؛ تُستخدم بوصف مصدر إخباري مساند. TLS يعمل مباشرة دون insecure fallback ولا يُسمح بـ curl -k إلا باستثناء موثق.",
+  "compliance": {
+    "link_only": true,
+    "no_rehost": true,
+    "no_pdf_download": true,
+    "attribution": "وزارة الموارد البشرية والتنمية الاجتماعية + رابط المصدر الرسمي (البوابة/الوثيقة) في كل عنصر",
+    "robots_enforced": true,
+    "strict_tls_no_insecure_fallback": true,
+    "honest_ua": "t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)",
+    "api_proxy_max_pages": 6,
+    "api_proxy_pages_range": "0..6",
+    "sequential_requests": true,
+    "min_host_delay_seconds": 5,
+    "cache_seconds": 900,
+    "retries": 1,
+    "periodic_review": "مراجعة دورية لـ /how-use وrobots.txt وأي تحديث للشروط، وتسجيل النتيجة في _data/sweep_log.json",
+    "aggregators": "bawadir.io وrufof.com محجوبان (GLOBAL/SHARED) — لا سحب آلي لـ mhrsd عبرهما",
+    "written_permission_required_for": "إعادة نشر ملفات PDF أو لقطات HTML كاملة لأي محتوى hrsd"
+  }
 }
