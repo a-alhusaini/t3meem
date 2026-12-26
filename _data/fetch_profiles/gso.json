@@ -1,0 +1,44 @@
+{
+  "id": "gso",
+  "authority": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي منشور على WordPress ويعرض واجهة REST قياسية مفتوحة بلا ترويسات خاصة أو WAF. أفضل طريقة للحصد هي واجهة wp-json/wp/v2/posts?categories=221 التي تعيد كل الأخبار/الإعلانات/القرارات العربية (241 عنصرًا حتى 2026-12-26) بصيغة JSON مع العنوان والتاريخ والرابط والمقتطف على 3 صفحات (per_page=100)، إضافة إلى wp-json/wp/v2/pages?slug=guides-and-policies لجلب صفحة لوائح وسياسات وروابط ملفات PDF الرسمية. خلاصة RSS /ar/feed/ تعمل لكنها لا تعرض سوى أحدث 3 أخبار فتصلح للمراقبة السريعة فقط. لا يوجد قسم تعاميم مخصص ولا نوع محتوى مخصص؛ التعاميم/القرارات تُنشر ضمن أخبار وإعلانات الهيئة.",
+  "listing": "https://www.gso.org.sa/ar/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي: كل الأخبار والإعلانات والقرارات العربية (تصنيف أخبار id=221، 241 عنصرًا، X-WP-TotalPages=3)؛ استبدل page=1 بالصفحات 1..3. الحقول: id, date, link, title.rendered, excerpt.rendered."
+    },
+    {
+      "url": "https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content",
+      "kind": "api",
+      "headers": [],
+      "note": "صفحة لوائح وسياسات الرسمية (id=8054) مع محتوى HTML وروابط 4 ملفات PDF للسياسات/الوثائق (سياسة الجودة، إدارة المعرفة، حقوق الملكية الفكرية، استمرارية الأعمال)."
+    },
+    {
+      "url": "https://www.gso.org.sa/ar/feed/",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS رسمية عربية لأحدث 3 منشورات فقط (application/rss+xml)؛ مناسبة للفحص السريع الدوري وليست بديلًا عن واجهة REST الكاملة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.gso.org.sa/ar/about-gso/guides-and-policies/",
+      "https://www.gso.org.sa/ar/media/2026/09/gso-technical-council-concludes-63rd-meeting-in-riyadh/",
+      "https://www.gso.org.sa/ar/media/2025/10/the-ministerial-committee-for-standardization-holds-its-10th-meeting-in-kuwait/",
+      "https://www.gso.org.sa/ar/media/2024/05/the-ministerial-committee-for-standardization-affairs-approves-17-gulf-technical-regulations-for-a-number-of-goods-and-products/",
+      "https://www.gso.org.sa/ar/media/2024/02/the-technical-council-of-gso-approves-365-gulf-standards-and-technical-regulations/",
+      "https://www.gso.org.sa/wp-content/uploads/2026/11/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9-%D8%A7%D9%84%D8%A5%D8%B5%D8%AF%D8%A7%D8%B1-3.pdf"
+    ],
+    "feeds": [
+      "https://www.gso.org.sa/ar/feed/",
+      "https://www.gso.org.sa/en/feed/"
+    ],
+    "notes": "واجهة wp-json/wp/v2/types تُظهر أنواع المحتوى: post وpage وattachment فقط (لا يوجد custom post type للتعاميم). التصنيفات العربية: أخبار id=221 (241 منشورًا)، أخبار الهيئة في الصحافة id=216 (223 منشورًا، معظمها روابط إعلامية خارجية). واجهة /wp-json/wp/v2/posts?categories=221&per_page=100 تعيد 100 عنصر في الصفحة (X-WP-Total=241، X-WP-TotalPages=3). أحدث المنشورات: 2026-12-03 «هيئة التقييس الخليجية تعزز التعاون الفني مع جمهورية كوريا…» (id=10351)، ومن العناصر المتعلقة بالقرارات/اللوائح: «المجلس الفني… يختتم اجتماعه الـ(63) ويعلن حزمة من القرارات» (2026-09-18)، «اللجنة الوزارية… تعتمد 14 مشروع لائحة فنية خليجية» (2025-10-30)، «اعتماد 17 لائحة فنية خليجية» (2024-05-02). البحث في REST عن «تعميم/تعاميم/circular» لا يعيد منشورات؛ لا توجد إعلانات مناقصات ديناميكية (صفحة /ar/contact-gso/tenders/ ثابتة). الخلاصة /ar/feed/ و/en/feed/ تعملان بـ RSS 2.0 لكن بهما 3 عناصر فقط. خرائط الموقع: wp-sitemap.xml (sitemap_index) وpost-sitemap.xml (503 رابطًا عربي/إنجليزي) وpage-sitemap.xml (152 رابطًا). صفحة لوائح وسياسات تعرض 4 PDF عربية و4 إنجليزية. لا حاجة لترويسات أو مفتاح API؛ TLS مباشر يعمل على www.gso.org.sa وgso.org.sa (HTTP/2 200، Apache)."
+  },
+  "limits": "لا يوجد قسم تعاميم/أنظمة مخصص ولا تصنيف خاص بالتعاميم؛ القرارات واللوائح تُنشر ضمن الأخبار/الإعلانات (categories=221) فيجب تصفية العناوين/المقتطفات بكلمات مثل تعميم/قرار/قرارات/لائحة/لوائح/مواصفة/نظام/سياسة/دليل. تصنيف 216 هو تغطية صحافية خارجية غالبًا وليس إصدارات رسمية. حد per_page الأقصى 100 لذا يلزم 3 طلبات لتغطية 241 منشورًا، والخلاصة RSS تعرض أحدث 3 فقط. واجهة posts لا تشمل الصفحات الثابتة، لذا تُجلب لوائح وسياسات عبر pages?slug=guides-and-policies (تعيد نسختين عربية وإنجليزية). بعض عناصر «اللوائح الفنية الخليجية» في الأخبار لا تتضمن رابط PDF مباشرًا للائحة نفسها بل خبرًا عن اعتمادها؛ ملفات السياسات PDF على wp-content/uploads وتعمل مباشرة. لا WAF ولا Cloudflare ظاهر ولا حاجة لمتصفح أو TLS fallback."
+}
