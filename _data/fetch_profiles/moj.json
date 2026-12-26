@@ -1,0 +1,32 @@
+{
+  "id": "moj",
+  "authority": "وزارة العدل (MOJ)",
+  "strategy": "html-listing",
+  "summary": "بوابة التعاميم الرسمية تعمل على منفذ 444 (https://www.moj.gov.sa:444/) وتعيد HTML ثابتًا فيه جدول واحد يضم جميع التعاميم الـ339 (رقم التعميم، تاريخ هجري، الموضوع، نص مختصر، الرقم التسلسلي) دون JavaScript أو ترويسات خاصة. الصفحة الرسمية /TameemPortal/Pages/default.aspx مجرد إطار iframe لهذا العنوان، وتفاصيل التعميم تُطلب بـ postback من WebForms. لا توجد خلاصة RSS/Atom أو واجهة JSON، وصفحة الإعلانات لا تحتوي تعاميم.",
+  "listing": "https://www.moj.gov.sa/ar/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.moj.gov.sa:444/",
+      "kind": "listing",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "بوابة التعاميم الرسمية (iframe الخاص بـ /TameemPortal/Pages/default.aspx)؛ تعيد ~1MB HTML فيه جدول id=datatable_responsive بجميع الـ339 تعميمًا مع رابط العرض TameemList.aspx?id=<الرقم التسلسلي>، بترتيب من الأقدم (25921) إلى الأحدث (38726)."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.moj.gov.sa:444/TameemList.aspx?id=38726",
+      "https://www.moj.gov.sa:444/TameemList.aspx?id=38605",
+      "https://www.moj.gov.sa:444/TameemList.aspx?id=38568",
+      "https://www.moj.gov.sa:444/TameemList.aspx?id=38559",
+      "https://www.moj.gov.sa:444/TameemList.aspx?id=38535"
+    ],
+    "feeds": [],
+    "notes": "من الصفحة الرئيسية (196KB) وُجد رابط «التعاميم» في قائمة الأنظمة والتعاميم: https://www.moj.gov.sa/TameemPortal/Pages/default.aspx (15KB، إطار iframe src=https://www.moj.gov.sa:444/ بلا محتوى). صفحة المنفذ 444 أعادت HTTP 200 (~985KB بعد فك الضغط، 339 صفًا) بعنوان «التعاميم» وبدون ترويسات (يعمل حتى دون User-Agent)، وتحقّق TLS ينجح دون -k. الصفوف تحمل spans: Label_TameemNo (رقم التعميم مثل 13/ت/9244)، Label_Hdate (تاريخ هجري مثل 1445/10/13)، Label_SubjectText (الموضوع)، Label_Text (نص مختصر)، Label_TameemID (الرقم التسلسلي 25921..38726)، وزر «عرض» يستدعي WebForm_DoPostBackWithOptions نحو https://www.moj.gov.sa:444/TameemList.aspx?id=<ID> (الطلب المباشر GET له يعيد نفس جدول القائمة). الترقيم يتم في المتصفح عبر DataTables ولا توجد معاملات ?page. sitemap.xml (sitemap0.xml، 432 عنوانًا) يسرد TameemPortal فقط وليس التعاميم. صفحة الإعلانات https://www.moj.gov.sa/ar/MediaCenter/Announcements/Pages/default.aspx أعادت 200 (~181KB) وفيها 15 ذكر «إعلان» ولا تعاميم فيها. لا feeds ولا JSON API ظاهر في HTML."
+  },
+  "limits": "المنفذ غير القياسي 444 مطلوب (العنوان الرئيسي :443 لا يعرض الجدول). الصفحة كبيرة (~1MB مضغوطة/قابلة للتوسع) وتعرض كل الـ339 دفعة واحدة؛ استخدم طلبًا واحدًا وتخزينًا مؤقتًا. نص التعميم الكامل والملفات المرفقة غير موجودة في القائمة (نص مختصر فقط)، وفتح التفاصيل يعتمد على ASP.NET WebForms postback (__VIEWSTATE/__EVENTPOSTBACK) لذا الطلب المباشر لـ TameemList.aspx?id= لا يعرض صفحة تفصيل منفصلة. التواريخ هجرية (أم القرى) بصيغة YYYY/MM/DD. لا RSS/Atom ولا API ولا sitemap للتعاميم. TLS سليم ولا تحتاج ترويسات خاصة."
+}
