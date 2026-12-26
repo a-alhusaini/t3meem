@@ -1,0 +1,69 @@
+{
+  "id": "srca",
+  "authority": "هيئة الهلال الأحمر السعودي",
+  "strategy": "json-api",
+  "summary": "النطاق القديم www.srca.org.sa لم يعد يعمل (www غير قابل للحل وsrca.org.sa مهلة اتصال)، بينما الموقع الرسمي الحالي https://www.srca.gov.sa/ (WordPress) يعمل بـ HTTP 200. أفضل طريقة رسمية مباشرة هي واجهات WordPress REST العامة (wp-json/wp/v2) التي تعيد إعلانات الهيئة (announcements، عنصران) وأخبارها (news، 160 عنصرًا على صفحتين) والوثائق التنظيمية المفتوحة (open-source، 13 عنصرًا تشمل أنظمة ولوائح وبروتوكولات) بصيغة JSON كاملة مع id/date/modified/link/title/excerpt، إضافة إلى خلاصتي RSS الرسميتين للإعلانات والأخبار للفحص السريع، وصفحة «أنظمة ولوائح الهيئة» التي تسرد روابط PDF مباشرة. لا يوجد قسم تعاميم مخصص على الموقع (البحث عن «تعميم» يعيد 0 نتائج)؛ تُحصد الإعلانات والأخبار والوثائق التنظيمية وتُصفّى.",
+  "listing": "https://www.srca.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/announcements?per_page=100&_fields=id,date,modified,link,title,excerpt,content",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة الإعلانات الرسمية (X-WP-Total: 2): تعيد كل الإعلانات مع العنوان والتاريخ ورابط التفاصيل والمحتوى، ومنها روابط PDF. الحقول: id, date, modified, link, title.rendered, excerpt.rendered, content.rendered."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/news?per_page=100&page=1&_fields=id,date,modified,link,title,excerpt",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة أخبار الهيئة الرسمية (X-WP-Total: 160، X-WP-TotalPages: 2): الصفحة الأولى 100 خبر مرتّبة تنازليًا بالتاريخ، والصفحة الثانية ?page=2 تعيد المتبقي (60 خبرًا؛ حتى 2025-05). تُستخدم لاكتشاف الإعلانات/التعاميم المنشورة ضمن الأخبار."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/open-source?per_page=100&_fields=id,date,modified,link,title,excerpt",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة الوثائق التنظيمية المفتوحة (X-WP-Total: 13): تشمل «تنظيم هيئة الهلال الأحمر السعودي»، «نظام استخدام وحماية شارة واسم الهلال الأحمر»، «قانون ممارسة المهن الصحية»، «نطاق العمل الوطني لممارسة الخدمات الإسعافية الطارئة»، «نظام الفرز في مرحلة ما قبل المستشفى»، «البروتوكول الطبي»، والتقارير السنوية."
+    },
+    {
+      "url": "https://www.srca.gov.sa/announcements/feed/",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية للإعلانات (2 عنصر، title/link/pubDate) للفحص الدوري السريع؛ يقابلها prss إعلاني في HTML في /announcements/."
+    },
+    {
+      "url": "https://www.srca.gov.sa/news/feed/",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية لأخبار الهيئة (آخر 6 عناصر، title/link/pubDate) للفحص الدوري السريع؛ ملاحظة: خلاصة الجذر /feed/ فارغة (0 عنصر)."
+    },
+    {
+      "url": "https://www.srca.gov.sa/open-sources/rules-and-regulations-of-the-authority-ar/",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «أنظمة ولوائح الهيئة» الرسمية: HTML ثابت فيه 4 روابط PDF مباشرة (نظام الشارة، تنظيم الهيئة، قانون ممارسة المهن الصحية، دليل الخدمات الرقمي) وروابط الوثائق التنظيمية."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.srca.gov.sa/announcements/%d8%a7%d9%84%d9%84%d8%ac%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%84%d9%8a%d8%a9-%d9%84%d8%a3%d8%ae%d9%84%d8%a7%d9%82%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%ad%d9%88%d8%ab/",
+      "https://www.srca.gov.sa/announcements/%d9%85%d9%86%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d9%82%d9%88%d9%84%d8%a7%d8%aa/",
+      "https://www.srca.gov.sa/open-source/%d9%86%d8%b8%d8%a7%d9%85-%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a/",
+      "https://www.srca.gov.sa/open-source/law-of-practicing-healthcare-professions/",
+      "https://www.srca.gov.sa/open-source/national-scope-of-practice-version-1-2-2022/",
+      "https://www.srca.gov.sa/open-source/clinical-practice-guidelines-of-ems/",
+      "https://www.srca.gov.sa/wp-content/uploads/2025/07/%d9%86%d8%b8%d8%a7%d9%85-%d8%a7%d9%84%d8%b4%d8%a7%d8%b1%d8%a9.pdf",
+      "https://www.srca.gov.sa/wp-content/uploads/2025/07/%d9%86%d8%b8%d8%a7%d9%85-%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a.pdf",
+      "https://www.srca.gov.sa/wp-content/uploads/2025/06/executive-regulations-health-profession.pdf"
+    ],
+    "feeds": [
+      "https://www.srca.gov.sa/announcements/feed/",
+      "https://www.srca.gov.sa/news/feed/",
+      "https://www.srca.gov.sa/open-sources/rules-and-regulations-of-the-authority-ar/feed/",
+      "https://www.srca.gov.sa/feed/"
+    ],
+    "notes": "تم الفحص الحي: www.srca.org.sa غير قابل للحل (NXDOMAIN) وsrca.org.sa (149.3.172.101) ينتهي بالمهلة على 80/443 بينما https://www.srca.gov.sa/ وhttps://srca.gov.sa/ (212.138.134.102) يعيدان HTTP 200 (~434KB، WordPress). WordPress REST متاح بلا مصادقة: /wp-json/ يعلن wp/v2 ومسارات announcements وnews وopen-source وnewsletters. announcements API: إجمالي 2 (اللجنة المحلية لأخلاقيات البحوث 2025-08-24، منصة المنقولات 2025-08-24 معدّل 2026-11-12)؛ news API: إجمالي 160 على صفحتين (أحدثها 2026-11-30 «الهلال الأحمر السعودي يفوز بعضوية مجلس إدارة الاتحاد الدولي لجمعيات الصليب الأحمر والهلال» والأقدم 2025-05-13)؛ open-source API: إجمالي 13 (أحدثها 2026-07-19 التقرير السنوي 2025، ومنها تنظيم الهيئة وقانون ممارسة المهن الصحية ونطاق العمل والبروتوكول الطبي). خلاصة الإعلانات RSS: 2 عنصر، ~3.1KB؛ خلاصة الأخبار RSS: 6 عناصر، ~7.9KB؛ /feed/ الجذرية: 0 عنصر؛ /open-source/feed/ يعيد HTML وليس RSS. sitemap_index.xml (Yoast) يعرض 19 خريطة فرعية؛ announcements-sitemap.xml فيه 7 <loc> مكررة ar/en، news-sitemap.xml 324 <loc>، open-source-sitemap.xml 25 <loc>، page-sitemap.xml 44 <loc> (لا مسار circulars/تعاميم). صفحة أنظمة ولوائح الهيئة تعيد HTTP 200 (~329KB) وفيها 4 ملفات PDF مباشرة و8 روابط PDF مكررة. البحث /wp-json/wp/v2/search?search=تعميم يعيد []. robots.txt يعيد 404؛ TLS سليم (ssl_verify_result=0) ولا حاجة إلى -k؛ الطلب يعمل بلا User-Agent (HTTP 200) ونستخدم Mozilla/5.0."
+  },
+  "limits": "لا يوجد على موقع هيئة الهلال الأحمر السعودي قسم منفصل للتعاميم الدورية (تعاميم الإسعاف والسلامة) ولا خلاصة تعاميم مخصصة؛ الإعلانات الرسمية عنصران فقط وهما إعلانات عامة (أخلاقيات البحوث ومنصة المنقولات)، والأخبار (160) أخبار مؤسسية/إعلامية غالبًا، والوثائق التنظيمية (13) أنظمة ولوائح وبروتوكولات وتقارير. لذا تُجمع المصادر الثلاثة وتُصفّى عناوينها/نصوصها بكلمات مثل تعميم/تعليمات/ضوابط/آلية/سلامة. الترقيم في WP REST بحد أقصى 100 عنصر/صفحة؛ الأخبار تحتاج ?page=1 ثم ?page=2 (160 عنصرًا). خلاصة RSS لا تعيد إلا آخر 6 أخبار وكل الإعلانات (2) ولا تدعم الترقيم. /feed/ للجذر فارغة و/open-source/feed/ ليس RSS. بعض روابط PDF داخل إعلان اللجنة المحلية تشير إلى نطاق اختباري uatportal.srca.org.sa بدل www.srca.gov.sa. النطاق القديم srca.org.sa/www.srca.org.sa غير قابل للاستخدام حاليًا؛ يجب الاعتماد على srca.gov.sa. robots.txt مفقود (404) ولا قيود معلنة، ويلزم فاصل زحف مهذّب عند الجدولة."
+}
