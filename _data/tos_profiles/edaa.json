@@ -1,0 +1,195 @@
+{
+  "id": "edaa",
+  "authority": "مركز إيداع الأوراق المالية وتداول السعودية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "الموقع الرسمي https://www.saudiexchange.sa/ محجوب بالكامل من بيئة الفحص عبر Akamai WAF (HTTP 403 Access Denied) لكل المسارات والمضيفات، بما فيها robots.txt وصفحات الشروط؛ لذلك لا يمكن تقييم Disallow/Crawl-delay حيًا ولا يوجد أي مسار محظور مثبت. الشروط الرسمية (الإخطار القانوني) تنص صراحةً على منع نسخ/حفظ أي جزء من الموقع في موقع آخر أو نظام استرجاع إلكتروني عام/خاص أو لاستخلاص البيانات دون موافقة خطية مسبقة، لكن الأرشيف لا يعيد استضافة محتوى تداول حاليًا والبروفايل استراتيجيته blocked ولا يوجد سكربت زحف ناجح. الحكم conditional: المخاطر (شروط حقوق نشر صريحة، robots غير قابل للتحقق، UA متصفح مزيف، غياب فحص robots برمجيًا، fallback TLS -k) قائمة لكنها مُدارة بعدم تجاوز الحجب وعدم إعادة النشر؛ يلزم تحقق يدوي من شبكة غير محجوبة قبل أي تشغيل مستقبلي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/edaa.json + _data/authorities.json — البروفايل الرسمي (استراتيجية blocked) والإدراج",
+      "strategy": "blocked",
+      "urls": [
+        "https://www.saudiexchange.sa/",
+        "https://www.saudiexchange.sa/robots.txt",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=ar",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/sitemap?locale=en",
+        "https://www.saudiexchange.sa/sitemap.xml"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://www.saudiexchange.sa/robots.txt يعيد HTTP 403 text/html (388 bytes) من Akamai: «Access Denied ... You don't have permission to access \"http://www.saudiexchange.sa/robots.txt\" on this server. Reference #18...» مع akamai-cache-status: Error from child. لا يمكن قراءة أي User-agent/Allow/Disallow/Crawl-delay؛ نسخة Wayback المؤرشفة 20261002071127 هي أيضًا صفحة WAF «Request Rejected» (718 bytes) وليست robots.txt صالحًا. UA المستخدم في common.UA وترويسات البروفايل هو Chrome/122 وهو يطابق User-agent: * لو وُجد، لكن لا قواعد قابلة للتقييم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=ar",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/acceptable-use-policy?locale=en",
+        "https://www.saudiexchange.sa/wps/portal/tadawulgroup/hidden/disclaimer?locale=ar",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/trading/invest-wisely?locale=ar"
+      ],
+      "terms_findings": "صفحات الشروط الرسمية تعيد HTTP 403 مباشرة من بيئة الفحص (مثل legal_notice 403 وacceptable-use-policy 403)، لكن نص الإخطار القانوني الرسمي مؤكد عبر لقطة Wayback 20230601012549 (HTTP 200، 397,290 bytes) وفهرس البحث لصفحة الموقع الحية: «You do not have any right to copy, print or download any content from this website other than for personal use ... You must not reproduce or store any part of this website or its content in any other website or include it in any public or private electronic retrieval system or service without the prior written consent of Tadawul.» والنسخة العربية: «يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات بدون موافقة خطية مسبقة من تداول.» سياسة الاستخدام المقبول تحظر «أي نشاط غير مصرح به ... فحص نقاط الضعف أو اختبار الاختراق للحصول على موارد غير مصرح بها» ولا تذكر scraping/crawling صراحةً. صفحة مراقبة السوق تشترط أن يكون استخدام الأفراد شخصيًا وغير تجاري، وتحظر على الشركات/المؤسسات إعادة التوزيع أو النشر أو الاستخدام بأي شكل (بما في ذلك التحليل والبيانات المشتقة) بلا ترخيص.",
+      "issues": [
+        "robots.txt غير قابل للوصول (HTTP 403) فلا يمكن التحقق من Disallow/Crawl-delay قبل أي جلب مستقبلي",
+        "الشروط الرسمية تمنع صراحةً نسخ/حفظ محتوى الموقع في أي موقع آخر أو نظام استرجاع إلكتروني أو لاستخلاص البيانات دون موافقة خطية مسبقة من تداول",
+        "ترويسات البروفايل تستخدم User-Agent متصفح مزيف Chrome/122 وليس وكيلًا وصفيًا يذكر t3meem",
+        "البروفايل يوصي عند إتاحة الشبكة بالجلب بترويسات متصفح دون خطة لفحص robots برمجيًا أو إذن كتابي"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + probe_authorities.py + monitor.py + coverage_audit.py — طبقة HTTP والفحص الدوري لـ edaa",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.saudiexchange.sa/",
+        "https://www.saudiexchange.sa/robots.txt"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "كل نداءات common.fetch_page على https://www.saudiexchange.sa/ تعيد HTTP 403 (Access Denied، 374 bytes) في هذه البيئة، وprobe_authorities.py يسجل fetch-failed/403 وinspection_state.json يسجل status=failed وerror=http_403 بتاريخ 2026-12-22. robots.txt نفسه يعيد 403 (388 bytes) فلا قواعد متاحة للتقييم ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=ar",
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/acceptable-use-policy?locale=en"
+      ],
+      "terms_findings": "لا يوجد أي جلب ناجح لـ edaa لأن الاستراتيجية blocked وكل الطلبات تفشل بـ 403. common.UA مزيف (Chrome/122) وBROWSER_HEADERS ترسل Accept-Language وUpgrade-Insecure-Requests؛ لا يوجد فحص robots/Crawl-delay برمجيًا في common.fetch_page أو inspect_websites.py. common.fetch_page فيه insecure_fallback=True يسقط إلى curl -k عند أخطاء TLS، لكن TLS هنا سليم (curl بدون -k يعيد 403 وليس خطأ شهادة) وtls_insecure غير مستخدم فعليًا. الوتيرة منخفضة: كاش 900s، retries=1، مصدر واحد لكل جهة (الإدراج)، وcoverage_audit.py يعمل على البيانات المحفوظة فقط ولا يجلب الموقع.",
+      "issues": [
+        "غياب احترام robots.txt/Crawl-delay برمجيًا في common.fetch_page (المسار الحالي blocked فقط هو ما يمنع الطلب الناجح)",
+        "User-Agent غير وصفي (Chrome/122) في common.UA",
+        "وجود insecure_fallback إلى curl -k كخطر عام رغم أن TLS لا يحتاجه هنا",
+        "monitor.py/ci.sh يشغلان inspect_websites.py دوريًا على الإدراج فيعيد 403 متكررًا بلا أي نجاح"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "المضيفات الرسمية البديلة المذكورة في البروفايل — www.tadawul.com.sa / www.edaa.sa / www.edaa.com.sa / fi.saudiexchange.sa",
+      "strategy": "blocked-host-check",
+      "urls": [
+        "https://www.tadawul.com.sa/robots.txt",
+        "https://www.edaa.sa/robots.txt",
+        "https://www.edaa.com.sa/robots.txt",
+        "https://fi.saudiexchange.sa/robots.txt"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://www.tadawul.com.sa/robots.txt يعيد 301/302 إلى https://www.saudiexchange.sa/wps/portal/tadawul/home/ ثم HTTP 403 (414 bytes)؛ https://www.edaa.sa/robots.txt يعيد HTTP 403 (379 bytes)؛ https://www.edaa.com.sa/robots.txt يعيد 302 إلى https://www.edaa.sa/robots.txt ثم 403 (379 bytes)؛ https://fi.saudiexchange.sa/robots.txt يعيد HTTP 403 (387 bytes). كلها Akamai Access Denied ولا تحتوي robots.txt قابلًا للقراءة ولا Crawl-delay. النطاق الجذري saudiexchange.sa وapi.saudiexchange.sa لا يُحلان في DNS.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=ar"
+      ],
+      "terms_findings": "المضيفات البديلة تحوّل أو تعيد نفس صفحة Akamai 403 المرتبطة بمجموعة تداول السعودية، وتنطبق عليها شروط الإخطار القانوني المعلنة على www.saudiexchange.sa التي تمنع نسخ/حفظ المحتوى أو استخلاص البيانات بدون موافقة خطية مسبقة. لا يوجد أي سكربت يستخدم هذه المضيفات؛ ذكرت فقط في ملاحظات البروفايل وتم التحقق منها يدويًا في هذه التدقيق.",
+      "issues": [
+        "كل المضيفات البديلة محجوبة 403 ولا توفر مسارًا رسميًا بديلًا قابلًا للاستخدام",
+        "لا يجوز محاولة تجاوز حجب Akamai أو تغيير الشبكة للوصول دون إذن والتحقق من robots والشروط"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/circulars.json + _data/manual_items.json — العنصر اليدوي ia-reinsurance-cession (source=tداول)",
+      "strategy": "manual-archive",
+      "urls": [
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "رابط التفاصيل يعيد HTTP 403 (Akamai Access Denied، 525 bytes)، وrobots.txt على نفس المضيف يعيد 403 (388 bytes) — لا قواعد قابلة للتقييم ولا Crawl-delay. العنصر أُدرج يدويًا ولا يجلب أي سكربت هذا الرابط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=ar"
+      ],
+      "terms_findings": "العنصر يستشهد برابط تداول السعودية كمصدر رسمي، لكن ملاحظته تنص صراحةً أن النسخة المحفوظة من تغطية أرقام لأن الرابط الرسمي يحجب الوصول الآلي. لا يوجد محتوى منشور منقول مباشرةً عن www.saudiexchange.sa؛ ومع ذلك فإن الإخطار القانوني لتداول يمنع نسخ/حفظ/إعادة نشر محتواه دون إذن، لذا يجب عدم استبدال نسخة أرقام بنسخة من تداول أو محاولة تجاوز حجبه.",
+      "issues": [
+        "الأرشيف يحتفظ بعنصر مصدره رابط تداول لكن نسخته HTML الكاملة (~548,100 bytes) من موقع أرقام؛ يجب توضيح الإسناد وحقوق الطرف الثالث",
+        "لا يجوز محاولة جلب صفحة تداول للتحقق أو استبدال اللقطة بسبب حجب 403 وشروط عدم النسخ/الحفظ"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "جرد المصادر: البروفايل _data/fetch_profiles/edaa.json يستخدم أربعة عناوين على www.saudiexchange.sa فقط (صفحة إعلانات المصدرين، نموذج تفاصيل إعلان anId=99310، robots.txt، sitemap الداخلي hidden/sitemap)؛ authority listing هو https://www.saudiexchange.sa/؛ لا مدخل لـ edaa في _data/feeds.json؛ لا خلاصة RSS/Atom أو API مؤكد (api.saudiexchange.sa غير موجود في DNS).",
+    "الاختبار الحي في 2026-12-26: كل العناوين المذكورة وrobots.txt وsitemap.xml تعيد HTTP 403 من Akamai (Access Denied) بأحجام 374–525 bytes؛ لا يوجد أي جلب ناجح ولا يمكن التحقق من محتوى الصفحات أو صيغة sitemap/feed.",
+    "المضيفات البديلة www.tadawul.com.sa (301→saudiexchange ثم 403)، www.edaa.sa (403)، www.edaa.com.sa (302→edaa.sa ثم 403)، fi.saudiexchange.sa (403)، وtadawulgroup.sa/robots.txt (403) كلها محجوبة. لا يعمل أي مسار لتجاوز الحجب، ولم يُستخدم أي تجاوز WAF/CAPTCHA/login/TLS -k في هذه الجلسة.",
+    "robots.txt غير قابل للوصول على جميع المضيفات (HTTP 403). لا يمكن تقييم RFC 9309 longest-match ولا Crawl-delay؛ النسخة المؤرشفة 20261002071127 هي صفحة WAF Request Rejected وليست robots.txt. الحالة لكل مكوّن: unreachable، وcrawl_delay_seconds=null.",
+    "صفحات الشروط الرسمية (legal_notice، acceptable-use-policy، disclaimer، invest-wisely) تعيد HTTP 403 حيًا، لكن نص الإخطار القانوني الرسمي تم التحقق منه عبر لقطة Wayback 20230601012549 (HTTP 200، 397,290 bytes) وفهرس البحث لصفحة الموقع الحية: «You must not reproduce or store any part of this website or its content in any other website or include it in any public or private electronic retrieval system or service without the prior written consent of Tadawul.» — بند حقوق نشر صريح يقيّد النسخ/الحفظ/إعادة النشر واستخلاص البيانات.",
+    "سياسة الاستخدام المقبول (acceptable-use-policy) لا تمنع scraper لم يصرّح باسمه، لكنها تذكر أن المستخدم مسؤول عن جميع الإجراءات بما فيها التصفح وتنزيل المواد، وتحظر أي نشاط غير مصرح به مثل فحص الثغرات أو اختبار الاختراق؛ إخطار الاستخدام في مراقبة السوق يحصر استخدام الأفراد في الأغراض الشخصية غير التجارية ويمنع الشركات/المؤسسات من إعادة التوزيع أو النشر أو التحليل أو إنتاج بيانات مشتقة دون ترخيص.",
+    "سلوك السكربتات الرسمي: لا يوجد أي سكربت مخصص لـ edaa؛ inspect_websites.py/verify_site_profile.py/probe_authorities.py تجلب الإدراج فقط لأن البروفايل strategy=blocked، وmonitor.py/ci.sh يشغلان inspect_websites.py دوريًا. common.UA وترويسات البروفايل تستخدم Chrome/122 مزيفًا، ولا يوجد فحص robots/Crawl-delay برمجيًا، وcommon.fetch_page يملك insecure_fallback=True إلى curl -k لكنه لم يُستخدم هنا (TLS يعيد 403 لا خطأ شهادة). الوتيرة منخفضة: كاش 900s، retries=1، معالجة متسلسلة، بلا تنزيل PDF آلي.",
+    "إعادة النشر/الإسناد: لا توجد ملفات PDF أو HTML من www.saudiexchange.sa معاد استضافتها في الأرشيف. العنصر اليدوي ia-reinsurance-cession يشير إلى رابط تداول كمصدر لكن ملاحظته تقول إن اللقطة من تغطية أرقام (assets/html/ia-reinsurance-cession.html، 548,100 bytes)؛ هذا لا يخالف حقوق تداول لكنه يستدعي توضيح إسناد الطرف الثالث وحقوق أرقام.",
+    "المجمّعات: لا توجد عناصر لجهة edaa في _data/bawadir_window.json ولا _data/arbiter_items.json ولا _data/watch_state.json، ولا مدخل في feeds.json؛ إشارة «nca-edaaeb400ac0» في bawadir_window هي لجهة NCA وليست لتداول/إيداع. لا مكوّن مجمّع لهذه الجهة.",
+    "بيانات الفحص المحفوظة متسقة مع الفحص الحي: _data/inspection_state.json (edaa: status=failed، http_status=403، error=http_403، 2026-12-22)، _data/sweep_log.json (فحص يدوي 2026-12-21 بلا تعاميم داخل النافذة)، _data/coverage.json (auth:edaa فحص يدوي)."
+  ],
+  "required_changes": [
+    "إبقاء استراتيجية edaa = blocked وعدم محاولة تجاوز حجب Akamai (لا تغيير IP/شبكة/ترويسات خفية/curl -k) للحصول على robots.txt أو الصفحات؛ توثيق أن الوصول مرفوض 403.",
+    "عند توفر شبكة غير محجوبة أو إذن كتابي من تداول السعودية: جلب https://www.saudiexchange.sa/robots.txt أولًا وتقييم كل مسار وفق RFC 9309 واحترام أي Disallow/Crawl-delay قبل أي جلب آلي، وتحديث البروفايل فقط بعد التحقق.",
+    "الحصول على موافقة كتابية مسبقة من تداول السعودية قبل أي زحف آلي أو أرشفة/إعادة نشر لمحتوى الموقع، لأن الإخطار القانوني يحظر نسخ أو حفظ أي جزء من الموقع أو محتواه في موقع آخر أو نظام استرجاع إلكتروني أو لاستخلاص البيانات بدون موافقة خطية مسبقة.",
+    "استبدال User-Agent المزيف (Chrome/122) في common.UA وترويسات البروفايل بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL)، وإضافة فحص robots/Crawl-delay برمجيًا في common.fetch_page، وتوثيق/تقييد أي سقوط TLS -k بدل تفعيله الصامت.",
+    "عدم إعادة استضافة أي PDF أو HTML من www.saudiexchange.sa علنًا دون إذن؛ الاكتفاء ببيانات وصفية/مقتطف قصير مع رابط المصدر والإسناد، وتوضيح أن لقطة ia-reinsurance-cession مصدرها أرقام لا تداول."
+  ],
+  "mitigations": [
+    "الاكتفاء حاليًا بالاستراتيجية blocked والإدراج الرسمي دون أي جلب ناجح أو محاولة تجاوز؛ الوتيرة منخفضة (كاش 900s، retries=1، مصدر واحد، بلا PDF).",
+    "الاحتفاظ بالإسناد الرسمي «مركز إيداع الأوراق المالية وتداول السعودية» ورابط المصدر في كل عنصر، وعدم إعادة استضافة محتوى تداول.",
+    "مراقبة توفر robots.txt والشروط دوريًا من مصدر شبكة غير محجوب أو عبر الجهة الرسمية، وإضافة أي نتيجة إلى هذا الملف قبل تغيير البروفايل.",
+    "عدم إضافة مسارات /api أو _api أو SharePoint _api أو _next/data غير موثقة لأي مستقبل؛ والاكتفاء بالمسارات العلنية المعلنة عند الحصول على إذن.",
+    "تقييد سقوط TLS -k وتفضيل التحقق الطبيعي (TLS هنا سليم؛ الفشل 403 من WAF وليس شهادة)."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.saudiexchange.sa/robots.txt",
+      "quote": "<HTML><HEAD><TITLE>Access Denied</TITLE></HEAD><BODY><H1>Access Denied</H1> You don't have permission to access \"http://www.saudiexchange.sa/robots.txt\" on this server. Reference #18...",
+      "note": "HTTP 403، text/html، 388 bytes، akamai-cache-status: Error from child؛ لا robots.txt صالح ولا Crawl-delay. (GET/HEAD كلاهما 403)."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/",
+      "quote": "HTTP/2 403 text/html 374 bytes — Access Denied (Reference #18...)",
+      "note": "الإدراج الرسمي محجوب؛ كل نداءات inspect_websites.py/probe_authorities.py/verify_site_profile.py تفشل بـ http_403 ولا يوجد جلب ناجح."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=ar",
+      "quote": "HTTP/2 403 text/html 479 bytes — Access Denied",
+      "note": "صفحة إعلانات المصدرين الرسمية في البروفايل؛ محجوبة 403 ولا يمكن التحقق من وجود إعلانات أو روابط PDF."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
+      "quote": "HTTP/2 403 text/html 525 bytes — Access Denied",
+      "note": "نموذج تفاصيل الإعلان في البروفايل وفي العنصر اليدوي ia-reinsurance-cession؛ محجوب 403."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/sitemap?locale=en",
+      "quote": "HTTP/2 403 text/html 434 bytes — Access Denied; https://www.saudiexchange.sa/sitemap.xml -> HTTP 403 389 bytes",
+      "note": "sitemap الداخلي وsitemap.xml كلاهما 403؛ لا يمكن تأكيد وجود feed أو خريطة موقع."
+    },
+    {
+      "url": "https://www.edaa.sa/robots.txt",
+      "quote": "HTTP/2 403 text/html 379 bytes — Access Denied؛ www.edaa.com.sa/robots.txt -> 302 Location: https://www.edaa.sa/robots.txt ثم 403؛ www.tadawul.com.sa/robots.txt -> 302/301 إلى https://www.saudiexchange.sa/wps/portal/tadawul/home/ ثم 403؛ fi.saudiexchange.sa/robots.txt -> 403 387 bytes",
+      "note": "جميع المضيفات الرسمية البديلة المذكورة في البروفايل محجوبة بـ Akamai 403 ولا توفر robots.txt صالحًا ولا Crawl-delay."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=ar",
+      "quote": "يحظر على مستخدم الموقع نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات بدون موافقة خطية مسبقة من تداول.",
+      "note": "النسخة العربية من الإخطار القانوني (فهرس البحث الرسمي لصفحة الموقع الحية)؛ الجلب المباشر يعيد HTTP 403. نص صريح يقيّد النسخ/الحفظ/الاستخلاص وإعادة النشر دون إذن كتابي."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/legal_notice?locale=en",
+      "quote": "You do not have any right to copy, print or download any content from this website other than for personal use. ... You must not reproduce or store any part of this website or its content in any other website or include it in any public or private electronic retrieval system or service without the prior written consent of Tadawul.",
+      "note": "الإخطار القانوني الإنجليزي؛ تأكد نصه عبر لقطة Wayback 20230601012549 (HTTP 200، 397,290 bytes) لأن الجلب الحي 403. يحظر النسخ/الحفظ/إعادة النشر أو الإدراج في نظام استرجاع إلكتروني أو خدمة دون موافقة كتابية مسبقة."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/acceptable-use-policy?locale=en",
+      "quote": "By continuing to use this website, the user agrees that all actions including browsing, downloading materials, and submitting information falls under that user’s responsibility and no unauthorized activity will be performing such but not limited to vulnerability scan or penetration test to gain unauthorized resources.",
+      "note": "سياسة الاستخدام المقبول؛ الجلب الحي 403 لكن النص مؤكد عبر لقطة Wayback والنص العربي/الإنجليزي في فهرس البحث. لا تمنع scraping بعبارة صريحة لكنها تؤكد مسؤولية المستخدم ومنع النشاط غير المصرح به."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/ourmarkets/main-market-watch/theoritical-market-watch-today?locale=ar",
+      "quote": "يُسمح للأفراد بالوصول إلى المعلومات المتاحة على موقع تداول واستخدامها لأغراض شخصية وغير تجارية فقط. يتطلب أي استخدام تجاري الحصول على الترخيص ذي العلاقة، ويحظر على الشركات أو المؤسسات إعادة توزيع أو إعادة نشر أو استخدام المعلومات بأي شكل من الأشكال دون الحصول على الترخيص اللازم، ويشمل ذلك، على سبيل المثال لا الحصر، التحليل، وإنشاء بيانات مشتقة، وإعادة البيع، أو دمج المعلومات في أي منتجات أو خدمات تجارية",
+      "note": "إخطار استخدام معلومات السوق: يقصر استخدام الأفراد على الغرض الشخصي غير التجاري ويمنع الشركات/المؤسسات من إعادة التوزيع/النشر/التحليل/البيانات المشتقة دون ترخيص (المصدر: فهرس البحث لصفحة الموقع الرسمية؛ الجلب المباشر 403)."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/trading/invest-wisely?locale=ar",
+      "quote": "لا يحق لمستخدم الموقع نسخ أو طباعة أو تحميل أي من محتوياته، ولا يحق له نسخ أو حفظ أي جزء من هذا الموقع أو محتوياته في أي موقع آخر أو حفظه في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات بدون موافقة خطية مسبقة من تداول السعودية.",
+      "note": "شروط «استثمر بوعي»؛ تأكيد إضافي لمنع النسخ/الحفظ/الاستخلاص دون موافقة مسبقة (المصدر: فهرس البحث الرسمي؛ الجلب المباشر 403)."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/robots.txt",
+      "quote": "Wayback snapshot 20261002071127 (HTTP 200، 718 bytes): <title>Request Rejected</title> «The requested URL was rejected. Please contact helpdesk@tadawul.com.sa ... Support ID: 17104705801589834826»",
+      "note": "حتى اللقطة المؤرشفة من robots.txt هي صفحة رفض من WAF وليست ملف robots؛ يؤكد أن robots.txt لم يكن متاحًا للمحتوى."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
+      "quote": "_data/circulars.json item ia-reinsurance-cession: pdf=null، html=/assets/html/ia-reinsurance-cession.html (548,100 bytes tracked in repo؛ <title>الإعادة السعودية تعلن رفع الحد الأدنى...</title>)، note: «النسخة المحفوظة من تغطية أرقام (الرابط الرسمي يحجب الوصول الآلي)»",
+      "note": "العنصر اليدوي يشير إلى رابط تداول كمصدر لكن اللقطة من أرقام؛ لا إعادة استضافة لمحتوى تداول، مع ضرورة توضيح إسناد الطرف الثالث."
+    }
+  ]
+}
