@@ -4,10 +4,20 @@
 The official site is a Drupal 10 site reachable at `https://www.redsea.gov.sa` (the bare
 `https://redsea.gov.sa/` 301-redirects to `/en`). There is **no RSS/Atom feed, no
 JSON:API, and no separate circulars endpoint**: `/rss.xml`, `/ar/rss.xml`,
-`/en/rss.xml`, and `/jsonapi` all return HTTP 404 HTML. The best method is therefore
-`html-section`: fetch the official static HTML section pages with a browser
-`User-Agent`, extract the direct PDF links under `/sites/default/files/YYYY-MM/`
-and the article links under the Media Center.
+`/en/rss.xml`, and `/jsonapi` all return HTTP 404 HTML. The method is therefore
+`html-section`, kept **link-only and compliant**: GET the official static HTML
+section pages with the honest agent `t3meem-archive/1.0` (never a spoofed browser
+UA), record only official source links + descriptive metadata with attribution to
+«الهيئة السعودية للبحر الأحمر», and never download or re-host PDFs/HTML. The site's
+safe-use policy (`/ar/سياسة-الاستخدام-الآمن`) forbids copying/reuse/publication of any
+site content without the Authority's prior written consent; public re-hosting of PDF
+files or full HTML snapshots therefore requires written permission first.
+
+Compliance controls in effect: `common.fetch_page` enforces robots.txt (RFC 9309
+longest-match for the honest UA) with Crawl-delay/per-host delay, cache 900s,
+retries=1; strict TLS only (verification succeeds — no `curl -k`/insecure_fallback
+for this host); GET of public pages only; no crawling expansion (6 profile pages +
+at most 2 discovered pages per run); no undocumented APIs and no WAF/block bypass.
 
 Key official sections (all HTTP 200, static HTML, no JavaScript required, served over
 valid TLS):
@@ -59,8 +69,11 @@ only lists pages/articles, not PDFs. `robots.txt` does not block content paths.
   the file path `YYYY-MM` or from the corresponding Media Center article.
 - The Media Center shows recent articles without a simple pagination parameter, and
   announcements are mixed with general news/licensing PR.
-- No special headers or TLS bypass are needed beyond a browser `User-Agent`; TLS is
-  valid without `-k`.
+- No special headers or TLS bypass are needed: TLS verification succeeds without `-k`,
+  and requests use only the honest agent `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)`
+  — no browser-UA impersonation headers. Archive records stay link-only (official source
+  link + attribution «الهيئة السعودية للبحر الأحمر»); no PDF/HTML/image downloads or re-hosting
+  without the Authority's prior written consent.
 
 ## Proof command
 
