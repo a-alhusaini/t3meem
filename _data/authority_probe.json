@@ -982,9 +982,9 @@
    "name": "الهيئة العامة للإحصاء",
    "method": "manual",
    "url": "https://www.stats.gov.sa/",
-   "ok": true,
+   "ok": false,
    "http_status": 200,
-   "error": "",
+   "error": "WAF block (false ok): 2026-12-22 response (~6177 bytes) was an F5 ASM challenge/interception page, not healthy content; 2026-12-26 live audit confirms all agents get Request Rejected/TSPD and robots.txt is unreachable. Automated access disabled; manual review only.",
    "tls_insecure": false,
    "size": 6177,
    "title": "",
@@ -993,7 +993,8 @@
    "candidates": [],
    "feeds": [],
    "hints": [],
-   "capability": "page-no-circ"
+   "capability": "blocked",
+   "spurious_ok_corrected": true
   },
   {
    "id": "dga",

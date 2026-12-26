@@ -28,7 +28,9 @@
   "www.edaa.sa",
   "www.edaa.com.sa",
   "www.gso.org.sa",
-  "web.awqaf.gov.sa"
+  "web.awqaf.gov.sa",
+  "stats.gov.sa",
+  "www.stats.gov.sa"
  ],
  "blocked_url_prefixes": []
 }

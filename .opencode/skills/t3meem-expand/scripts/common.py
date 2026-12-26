@@ -290,11 +290,21 @@ BLOCK_PAGE_RE = re.compile(
     r'checking your browser|enable javascript and cookies|attention required|access denied)',
     re.I,
 )
+# F5 ASM / BIG-IP interception pages (e.g. www.stats.gov.sa): positive content
+# signatures that mean the response is a WAF block/challenge, not real content.
+# These must be detected regardless of page size (TSPD challenges can exceed 6KB).
+F5_BLOCK_RE = re.compile(
+    r'(request rejected|the requested operation was rejected|'
+    r'tspd_?\d+|support id\s*[:=]|bobcmn|the requested url .* was rejected)',
+    re.I,
+)
 
 
 def is_blocked_page(body: str | None) -> bool:
-    """Detect tiny WAF / JS-challenge pages so they are never counted as healthy checks."""
+    """Detect tiny WAF / JS-challenge / F5 ASM pages so they are never counted as healthy."""
     body = body or ''
+    if F5_BLOCK_RE.search(body[:20000]):
+        return True
     if len(body) > 6000:
         return False
     return bool(BLOCK_PAGE_RE.search(body[:6000]))

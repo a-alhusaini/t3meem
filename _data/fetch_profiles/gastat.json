@@ -1,55 +1,21 @@
 {
  "id": "gastat",
  "authority": "الهيئة العامة للإحصاء",
- "strategy": "html-with-headers",
- "summary": "الموقع الرسمي (Liferay) محمي بجدار F5 ASM يرفض User-Agent المتصفح/المختصر بصفحة تحدي JavaScript («Request Rejected» أو TSPD) لكنه يقبل User-Agent غير المتصفح مثل curl/8.0 ويعيد HTML الرسمي كاملًا. أفضل مصدر مباشر للوثائق التنظيمية هو صفحة «الأنظمة واللوائح» /ar/laws-and-regulations (ونسختها الإنجليزية) التي تعرض روابط PDF مباشرة للائحة التنفيذية لنظام الإحصاء وقواعد وإجراءات لجنة المخالفات وميثاق أخلاقيات العمل الإحصائي. لا يوجد قسم مخصص للتعاميم؛ الإعلانات العامة والأخبار والتعاميم الإحصائية تُنشر في صفحة الأخبار الرسمية /ar/news (الترقيم delta=60&start=1..2 يعيد أحدث 100 عنصر) وفي صفحة منصة المنقولات /ar/portable-platform لإعلانات بيع الأصول. خريطة الموقع /sitemap.xml (فهرس 178 خريطة فرعية، 2726 رابطًا) تصلح للاكتشاف. خلاصات RSS المعلنة (/ar/rss/news و/en/rss/news و/en/rss/stats) تعيد 404 حاليًا ولا توجد واجهة JSON للمحتوى.",
+ "strategy": "blocked",
+ "automated_disabled": true,
+ "compliance_blocked": true,
+ "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/gastat.json",
+ "summary": "الموقع الرسمي (Liferay) محمي بجدار F5 ASM. بحسب الفحص الحي 2026-12-26 يحجب كل المسارات وكل الوكلاء بصفحات Request Rejected/TSPD، ولا يمكن التحقق من robots.txt آليًا. لذلك الأرشيف يقتصر على روابط رسمية للإسناد فقط (link-only) بدون أي جلب آلي. المصادر الرسمية الموثقة (للاستخدام اليدوي فقط): صفحتا الأنظمة واللوائح AR/EN (/ar/laws-and-regulations، /en/laws-and-regulations) تضمّان 3 روابط PDF رسمية للائحة التنفيذية لنظام الإحصاء وقواعد لجنة المخالفات وميثاق أخلاقيات العمل الإحصائي؛ صفحة الأخبار /ar/news (حيث تُنشر الإعلانات العامة)؛ منصة المنقولات /ar/portable-platform؛ وفهرس sitemap.xml. لا يوجد قسم تعاميم مخصص، وخلاصات RSS المعلنة تعيد 404. أي استئناف آلي مشروط بـ: إزالة الحجب أو إذن رسمي + فحص robots.txt يدويًا من شبكة غير محجوبة (RFC 9309، التحقق من Crawl-delay/Disallow) + وكيل صادق t3meem-archive/1.0 دون انتحال متصفحات.",
  "listing": "https://www.stats.gov.sa/",
  "headers": [],
- "fetch_urls": [
-  {
-   "url": "https://www.stats.gov.sa/ar/laws-and-regulations",
-   "kind": "section",
-   "headers": [],
-   "note": "صفحة «الأنظمة واللوائح» العربية الرسمية (HTTP 200، ~180KB): 3 روابط PDF مباشرة تحت /documents/20117/2435245/ للائحة التنفيذية لنظام الإحصاء، وقواعد وإجراءات عمل لجنة النظر في مخالفات أحكام نظام الإحصاء ولائحته، وميثاق أخلاقيات العمل الإحصائي والخدمات الإحصائية، إضافة إلى رابط نظام الإحصاء."
-  },
-  {
-   "url": "https://www.stats.gov.sa/en/laws-and-regulations",
-   "kind": "section",
-   "headers": [],
-   "note": "النسخة الإنجليزية الرسمية لنفس صفحة الأنظمة واللوائح (HTTP 200، ~180KB) بنفس ملفات PDF الثلاثة."
-  },
-  {
-   "url": "https://www.stats.gov.sa/ar/news?delta=60&start=1",
-   "kind": "section",
-   "headers": [],
-   "note": "صفحة الأخبار/الإعلانات الرسمية، الصفحة الأولى (60 عنصرًا، المعرفات 193–253؛ أحدثها 24-12-2026 «ارتفاع الرقم القياسي للإيرادات التشغيلية…» /ar/w/news/253). كل بطاقة تحمل h3.card-title وتاريخًا بصيغة dd-mm-yyyy ورابط /ar/w/news/<id>."
-  },
-  {
-   "url": "https://www.stats.gov.sa/ar/news?delta=60&start=2",
-   "kind": "section",
-   "headers": [],
-   "note": "الصفحة الثانية من الأخبار (40 عنصرًا، المعرفات 149–192)؛ start=3 وما بعده يعيد صفحة فارغة بلا عناصر، لذا delta=60&start=1..2 يغطي أحدث 100 خبر/إعلان."
-  },
-  {
-   "url": "https://www.stats.gov.sa/ar/portable-platform",
-   "kind": "section",
-   "headers": [],
-   "note": "صفحة «منصة المنقولات» للإعلانات الرسمية عن بيع/التخلص من الأصول (HTTP 200، ~212KB)؛ إعلانات إدارية وليست تعاميم تنظيمية لكنها تُفحص للاكتمال."
-  },
-  {
-   "url": "https://www.stats.gov.sa/sitemap.xml",
-   "kind": "sitemap",
-   "headers": [],
-   "note": "فهرس خرائط الموقع الرسمي (HTTP 200، text/xml، 30733 بايت): 178 خريطة فرعية و2726 رابطًا إجماليًا؛ يضم /ar/laws-and-regulations و/ar/news وصفحات الأخبار /ar/w/news/<id>، ويُستخدم لاكتشاف الروابط الجديدة."
-  }
- ],
+ "fetch_urls": [],
  "discovered": {
   "circular_urls": [
-   "https://www.stats.gov.sa/documents/20117/2435245/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9_%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9_%D9%84%D9%86%D8%B8%D8%A7%D9%85_%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1.pdf_fixed_12976379/3138c17b-3b24-21be-96a1-169e8b85582d?t=1774854923363",
-   "https://www.stats.gov.sa/documents/20117/2435245/%D9%82%D9%88%D8%A7%D8%B9%D8%AF_%D9%88%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA_%D8%B9%D9%85%D9%84_%D9%84%D8%AC%D9%86%D8%A9_%D8%A7%D9%84%D9%86%D8%B8%D8%B1_%D9%81%D9%8A_%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA_%D8%A3%D8%AD%D9%83%D8%A7%D9%85_%D9%86%D8%B8%D8%A7%D9%85_%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A1_%D9%88%D9%84%D8%A7%D8%A6%D8%AD%D8%AA%D9%87.pdf_fixed_12976334/d3509706-0e08-5838-691b-d671f542522a?t=1774854768810",
-   "https://www.stats.gov.sa/documents/20117/2435245/%D9%85%D9%8A%D8%AB%D8%A7%D9%82_%D8%A3%D8%AE%D9%84%D8%A7%D9%82%D9%8A%D8%A7%D8%AA_%D8%A7%D9%84%D8%B9%D9%85%D9%84_%D8%A7%D9%84%D8%A7%D8%AD%D8%B5%D8%A7%D8%A6%D9%8A_%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA_%D8%A7%D9%84%D8%A5%D8%AD%D8%B5%D8%A7%D8%A6%D9%8A%D8%A9.pdf_fixed_12976513/fb122031-e402-e7f5-9c05-05cbe31f22a7?t=1774855010147",
-   "https://www.stats.gov.sa/documents/20117/2435245/Implementing_Regulations_of_the_Statistical_Law.pdf_fixed_12976490/c243a605-08eb-745b-9f61-30e1700ea672?t=1774854961607",
    "https://www.stats.gov.sa/ar/laws-and-regulations",
+   "https://www.stats.gov.sa/en/laws-and-regulations",
+   "https://www.stats.gov.sa/ar/news",
+   "https://www.stats.gov.sa/ar/portable-platform",
+   "https://www.stats.gov.sa/sitemap.xml",
    "https://www.stats.gov.sa/ar/w/news/253",
    "https://www.stats.gov.sa/ar/w/news/252",
    "https://www.stats.gov.sa/ar/w/news/251",
@@ -58,7 +24,7 @@
   ],
   "feeds": [],
   "api_fields": {},
-  "notes": "فحص حي بتاريخ 2026-12-26: (1) WAF: الطلب الافتراضي لـ curl (curl/8.x) أو User-Agent: curl/8.0 أو python-requests يعيد HTTP 200 بالـ HTML الرسمي (181,725 بايت لصفحة /en/laws-and-regulations، 180,051 بايت عبر common.fetch_page)؛ User-Agent: Mozilla/5.0 يعيد HTTP 200 بحجم 244 بايت «Request Rejected»؛ User-Agent كامل لمتصفح Chrome (131/143) مع/بدون --compressed يعيد صفحة تحدي F5 TSPD بحجم 7325/46760 بايت. لذلك تُثبَّت ترويسة User-Agent: curl/8.0 في كل fetch_url. (2) صفحة الأنظمة واللوائح: /ar/laws-and-regulations (HTTP 200، 185,622 بايت) و/en/laws-and-regulations (181,725 بايت) وتعرض 3 ملفات PDF تحت /documents/20117/2435245/؛ الملف https://www.stats.gov.sa/documents/20117/2435245/Implementing_Regulations_of_the_Statistical_Law.pdf_fixed_12976490/c243a605-08eb-745b-9f61-30e1700ea672?t=1774854961607 أعاد HTTP 200 application/pdf بحجم 559,864 بايت (يبدأ %PDF-1.7). (3) الأخبار: /ar/news يعيد HTTP 200 (280KB للصفحة الافتراضية 10 عناصر)؛ مع delta=60&start=1 يعيد 60 عنصرًا (253..193) وحجمه 866,665 بايت، وstart=2 يعيد 40 عنصرًا (192..149) بحجم 653,495 بايت، وstart=3..5 صفحات فارغة. أحدث الأخبار: 24-12-2026 /ar/w/news/253 «الإحصاء: ارتفاع الرقم القياسي للإيرادات التشغيلية بنسبة 18.2% في أكتوبر 2026م»، ثم 23-12-2026 /ar/w/news/252 و251، و16-12-2026 /ar/w/news/250، و15-12-2026 /ar/w/news/249. مسح كلمات التعاميم في صفحة الأخبار: «ضوابط» 6 مرات، «قرار» 78 مرة، «آلية» 3 مرات، «نظام» 3 مرات (لا توجد عناوين «تعميم» حاليًا في أول 60 عنصرًا). (4) منصة المنقولات /ar/portable-platform (HTTP 200، ~212KB) تضم 9 إعلانات بيع/رجيع أصول (أحدثها إعلان بيع الأجهزة والأثاث والسيارات الرجيع). (5) sitemap.xml: HTTP 200 text/xml بحجم 30,733 بايت، فهرس 178 خريطة فرعية و2726 رابطًا؛ يضم /ar/laws-and-regulations و/en/laws-and-regulations و/ar/news و/ar/media-center و/ar/portable-platform غير مدرجة في القائمة المختصرة، ولا يوجد فيه مسار تعاميم مخصص. (6) خلاصات RSS: صفحة /ar/latest-news-and-statistics-updates تعلن https://www.stats.gov.sa/ar/rss/news و/ar/rss/stats و/en/rss/news و/en/rss/stats لكن جميعها تعيد HTTP 404 بصفحة Liferay (لا توجد خلاصة فعلية). (7) لا توجد واجهة JSON للمحتوى؛ api.stats.gov.sa يخدم بيانات إحصائية فقط (/v1/stats/DPV_... أعاد 200 JSON مثل DPV_CLI_CHANGE_MONTH) ولا يحوي أخبارًا أو تعاميم."
+  "notes": "روابط discovered للتوثيق والإسناد اليدوي فقط (link-only)؛ لا يجلبها أي سكربت آلي. روابط PDF الرسمية تحت /documents/20117/2435245/ موثقة يدويًا ولا تُنزع ولا تُعاد استضافتها: تُدرج كروابط مصدر رسمي فقط، والالتزام بسياسة الاستخدام: الإشارة إلى «الهيئة العامة للإحصاء — stats.gov.sa» كمصدر رسمي (1.2.2)، توضيح أي تعديل/معالجة بوضوح وعدم تقديم النتائج المعدلة كإحصاءات رسمية أو الإيحاء باعتماد الهيئة (1.4.2)، والامتناع عن نسخ/استخدام الشعارات والعلامات التجارية دون موافقة خطية مسبقة (1.2.3). لا يُستخدم /api/ أو /c/portal/ أو /o/ على www (محظورة وفق النسخة المؤرشفة من robots). نطاق api.stats.gov.sa (واجهة البيانات الإحصائية) غير مستخدم في أي جلب آلي ولا يُعتمد مصدرًا للتعاميم. لقطة bawadir (التي تضم عناصر regulator=gastat) مجمّدة وموقوفّة ولا تُستخدم مصدرًا رسميًا لـgastat (ToS §8(a)/(b)). حالة 2026-12-22 «ok» في inspection_state/authority_probe كانت زائفة (صفحة تحدي WAF بحجم ~6177 بايت اعتُبرت استجابة صحية) وصُححت إلى blocked."
  },
- "limits": "جدار F5 ASM متقلب حسب User-Agent: يجب إرسال User-Agent: curl/8.0 (أو وكيل غير متصفح) في كل طلب؛ وكيل المتصفح الكامل أو المختصر يُحجب بصفحة تحدي JavaScript/Request Rejected بحجم 244–7325 بايت مع HTTP 200 (لا يمكن حلها بدون متصفح). لا يوجد قسم تعاميم مخصص ولا خلاصة RSS/Atom حقيقية (المعلنة تعيد 404) ولا JSON API للمحتوى؛ التعاميم/الإعلانات التنظيمية تظهر ضمن الأخبار أو صفحة الأنظمة واللوائح المحدودة (3 PDFs). صفحة الأخبار تعرض أحدث 100 عنصر فقط عبر delta=60&start=1..2 ثم تصبح فارغة؛ delta الأكبر غير معروض في الخيارات. خريطة الموقع فهرس من 178 خريطة فرعية (2726 رابطًا) وتحتاج متابعة كل خريطة لاكتشاف الروابط الجديدة. روابط PDF نسبية تحت /documents/20117/2435245/ وتحتاج نفس الترويسة وتُكمل بـ https://www.stats.gov.sa. TLS يعمل عاديًا دون -k. صفحة منصة المنقولات إعلانات أصول إدارية وليست تعاميم تنظيمية."
+ "limits": "ممنوع الجلب الآلي حاليًا (strategy=blocked). لا تُفرض أي ترويسة User-Agent مخصصة ولا يُستخدم curl/8.0 أو أي وكيل متصفح مزيف للالتفاف على F5 ASM؛ الوكيل الوحيد المسموح عند الاستئناف هو t3meem-archive/1.0 (+رابط المستودع). TLS يعمل عاديًا دون -k (ssl_verify_result=0)، وinsecure_fallback معطل افتراضيًا. الاستئناف يتطلب: (1) زوال الحجب أو إذن رسمي/قناة رسمية، (2) تحقق يدوي من robots.txt من شبكة غير محجوبة (لا Crawl-delay/Disallow جديد)، (3) طلبات GET عامة بلا CAPTCHA/login/paywall، (4) أرشيف link-only بلا تنزيل/إعادة نشر PDF أو HTML."
 }

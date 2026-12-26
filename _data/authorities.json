@@ -340,8 +340,9 @@
   "id": "gastat",
   "name": "الهيئة العامة للإحصاء",
   "method": "manual",
+  "automated": false,
   "listing": "https://www.stats.gov.sa/",
-  "notes": "تعاميم الإحصاءات والبيانات"
+  "notes": "تعاميم الإحصاءات والبيانات — الجلب الآلي موقوف: F5 ASM يحجب كل الوكلاء (Request Rejected/TSPD، فحص 2026-12-26) وrobots.txt غير قابل للتحقق؛ الأرشيف link-only بفحص يدوي موثق حتى إزالة الحجب أو إذن رسمي"
  },
  {
   "id": "dga",
