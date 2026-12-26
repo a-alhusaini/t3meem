@@ -14,10 +14,7 @@ https://www.spga.gov.sa/ApiGateway/api/
 ```http
 POST https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll
 Content-Type: application/json
-User-Agent: Mozilla/5.0 ...
-Referer: https://www.spga.gov.sa/regulations-and-policies
-Origin: https://www.spga.gov.sa
-lang: ar
+User-Agent: t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)
 
 {"PageNumber":1,"PageSize":100,"Filter":[],"Order":{"FieldName":"Id","SortType":2}}
 ```
@@ -50,14 +47,14 @@ Content-Type: application/json
   - «ضوابط استئجار الجهات الحكومية للعقارات خارج المملكة» — <https://www.spga.gov.sa/ApiGateway/temp/2025/8/15426114-874e-4ca8-8da7-2b5791ca0267.pdf>.
   - ومنها أيضًا: «تنظيم الهيئة العامة لعقارات الدولة»، «قواعد وآلية عمل لجان النظر في طلبات تملك العقارات»، «نظام استئجار الدولة للعقار»، «اللائحة التنفيذية لنظام استئجار الدولة للعقار»، «ضوابط تملك الدولة للعقار»، «ضوابط تخصيص عقارات الدولة لمصلحة القطاع غير الربحي»، «ضوابط تخصيص عقارات الدولة واستردادها»، «الملامح العامة لنظام نزع الملكية ووضع اليد المؤقت على العقارات»، «نظام نزع ملكية العقارات للمصلحة العامة ووضع اليد المؤقت على العقارات»، «قواعد وإجراءات سجل عقارات الدولة».
 - **أخبار ذات صلة تنظيمية** من `News/PublicGetAll` (69 عنصرًا): «اعتماد ضوابط تملك الدولة للعقار وضوابط الاستئجار الحكومي في الخارج» (2023-02-21)، «اعتماد ضوابط تخصيص عقارات الدولة للقطاع غير الربحي» (2024-08-30)، «اعتماد تحديثات جديدة على ضوابط تخصيص عقارات الدولة واستردادها» (2024-10-07)، «الجدعان اللائحة التنفيذية لنظام نزع الملكية الجديد...» (2026-12-22)، وصفحة الأخبار <https://www.spga.gov.sa/News>.
-- **WAF/الترويسات**: بدون `User-Agent` متصفح يرد الخادم بـ HTTP 500 (صفحة حجب/خطأ SPGA)؛ مع User-Agent متصفح تعمل sitemap وواجهات GET وPOST بنجاح. أُضيفت `Referer` و`Origin` و`lang: ar` و`Accept` للاتساق مع المتصفح. TLS يتحقق عاديًا (`ssl_verify_result=0`) فلا حاجة إلى `-k` أو سقوط TLS.
+- **WAF/الترويسات (تحديث متوافق)**: أثبتت الفحوص أن الوكيل الوصفي `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` يعيد HTTP 200، لذا يُستخدم وحده وتُزال ترويسات انتحال المتصفح (`Referer`/`Origin`/`lang`/`Accept-Language`) ولا يُرسل أي انتحال لتجاوز WAF. إذا حُجب الوكيل الوصفي فيُعتبر رفضًا للوصول الآلي: يتوقف الجلب وتُتابَع الجهة كتابيًا. TLS يتحقق عاديًا (`ssl_verify_result=0`)؛ `insecure_fallback=false` صراحةً ومنع السقوط إلى `curl -k`. احترام robots.txt (RFC 9309) وCrawl-delay ضمن `common.fetch_page`.
 - `Rules/PublicGetAll` يعيد 404، و`RegulationsPolicies/PublicGetAll` مع GET يعيد 405 (POST فقط).
 
 ## القيود
 - لا يوجد قسم أو واجهة مخصصة لـ«التعاميم»؛ المحتوى الرسمي المتاح هو 15 مستندًا تنظيميًا + 69 خبرًا/إعلانًا + 89 إعلان منافسة، ويلزم تصفية العناوين/المحتوى لتمييز ما يصلح كتعميم عن الأخبار المؤسسية وإعلانات المنافسات.
 - واجهات القوائم الكاملة (`RegulationsPolicies/PublicGetAll` و`News/PublicGetAll` و`TenderAnnouncement/PublicGetAll`) هي POST ولا تقبل GET، وأداة `verify_site_profile.py` تجرّب GET فقط؛ لذلك تُثبت الاستدعاءات عبر `sitemap.xml` و`News/GetLatest` و`TenderAnnouncement/GetLatest`، ويجب على الحاصد المخصص إرسال POST بالحمولة أعلاه (رابط POST مذكور في `fetch_urls` مع ملاحظة أنه GET→405).
 - البيانات التنظيمية لا تحتوي حقل تاريخ نشر (فقط `Id` والعناوين ومسارات المرفقات)؛ يمكن استخراج السنة/الشهر من مسار `ApiGateway/temp/YYYY/M/` أو من محتوى PDF عند الحاجة.
-- لا توجد خلاصة RSS/Atom ولا sitemap للمستندات؛ `sitemap.xml` يضم 72 مسارًا ثابتًا فقط. ملفات PDF قد تكون كبيرة (بعضها ~13MB) وتُخزَّن محليًا عند الحصد.
+- لا توجد خلاصة RSS/Atom ولا sitemap للمستندات؛ `sitemap.xml` يضم 72 مسارًا ثابتًا فقط. ملفات PDF قد تكون كبيرة (بعضها ~13MB)؛ يُمنع تنزيلها أو إعادة استضافتها في المستودع العلني — الأرشيف رابط-فقط (عنوان/تاريخ/رابط المصدر الرسمي مع الإسناد «الهيئة العامة لعقارات الدولة») ولا إعادة نشر دون موافقة كتابية مسبقة من الهيئة.
 - `PageSize` كبير (100) يعيد كل العناصر الحالية في صفحة واحدة لكل واجهة، مع الحفاظ على `PageNumber`/`PageSize` في الاستجابة لأي ترقيم مستقبلي.
 
 ## أمر الإثبات
@@ -69,8 +66,17 @@ python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . -
 
 ```bash
 curl -sS -m 25 -X POST 'https://www.spga.gov.sa/ApiGateway/api/RegulationsPolicies/PublicGetAll' \
-  -A 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36' \
-  -H 'Content-Type: application/json' -H 'Referer: https://www.spga.gov.sa/regulations-and-policies' \
-  -H 'lang: ar' --data '{"PageNumber":1,"PageSize":100,"Filter":[],"Order":{"FieldName":"Id","SortType":2}}' \
+  -A 't3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)' \
+  -H 'Content-Type: application/json' \
+  --data '{"PageNumber":1,"PageSize":100,"Filter":[],"Order":{"FieldName":"Id","SortType":2}}' \
   | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d["Total"], d["Data"][0]["TitleAr"])'
 ```
+
+## الامتثال (تحديث 2026-12-26)
+- **رابط-فقط**: تُحفظ بيانات وصفية (العنوان، التاريخ، رابط المصدر الرسمي على www.spga.gov.sa) فقط؛ لا تنزيل ولا إعادة استضافة PDF/HTML/لقطات دون إذن كتابي مسبق من الهيئة (بند حقوق الملكية + سياسة البيانات المفتوحة: موافقة + إسناد + عدم تحريف).
+- **بدون انتحال متصفح**: وكيل وصفي واحد `t3meem-archive/1.0` وترويسات الحد الأدنى (`Content-Type`/`Accept` فقط)؛ لا Referer/Origin/lang/Accept-Language، ولا تجاوز WAF. الحجب = رفض وصول آلي → توقف ومتابعة كتابية.
+- **TLS صارم**: `insecure_fallback=false` صراحةً (الشهادة سليمة ssl_verify_result=0)، لا `curl -k`.
+- **وتيرة منخفضة**: ضمن الفحص اليدوي (coverage_audit auth:spga)، كاش 900s وretries=1 ومهلة 20-35s ومعالجة متسلسلة؛ لا حصد آلي عالي الحجم.
+- **متابعة كتابية**: مراسلة cs@spga.gov.sa أو OD@spga.gov.sa أو it.support@spga.gov.sa لطلب نسخة/توضيح شروط الاستخدام وإخلاء المسؤولية (واجهتاهما تعيدان 400 ItemNotExist) وإذن أرشفة غير تجارية؛ يُحفظ الرد في سجل التدقيق.
+- **مراجعة دورية**: /terms-of-use و/disclaimer و/privacy و/open-data-policy لرصد التحديثات أو إصلاح واجهة UseTerms/Disclaimer.
+- **إسناد**: «الهيئة العامة لعقارات الدولة — spga.gov.sa» مع رابط المصدر وإشعار الحقوق، دون إيحاء برعاية رسمية أو استخدام تجاري.
