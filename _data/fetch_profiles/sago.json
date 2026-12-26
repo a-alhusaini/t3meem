@@ -1,0 +1,50 @@
+{
+  "id": "sago",
+  "authority": "الهيئة العامة للأمن الغذائي",
+  "strategy": "atom",
+  "summary": "الموقع الرسمي الجديد gfsa.gov.sa (منصة Odoo) لا يحتوي قسمًا مخصصًا للتعاميم، لكنه يوفر خلاصة Atom رسمية لأخبار الهيئة وإعلاناتها على /blog/khbr-lhyy-1/feed?limit=50 تعيد حتى 50 منشورًا (العنوان، الرابط، الملخص، تاريخ التحديث) دون JavaScript أو ترويسات خاصة سوى Accept-Language لتفادي التحويل إلى /en. تُستكمل الخلاصة بصفحة الأنظمة واللوائح الثابتة /regulations (تنظيم الهيئة، نظام مطاحن إنتاج الدقيق، اللائحته التنفيذية، وملف PDF للسياسات التنظيمية) وصفحة الإعلانات /announcements. لا توجد خلاصة RSS ولا واجهة JSON عامة (JSON-RPC يطلب جلسة)، وخريطة الموقع sitemap.xml تصلح للاسترجاع التاريخي فقط لأنها بلا عناوين. النطاق القديم sago.gov.sa لم يعد يُحلّ (no DNS).",
+  "listing": "https://www.gfsa.gov.sa/",
+  "headers": [
+    "Accept-Language: ar,en;q=0.9"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/feed?limit=50",
+      "kind": "atom",
+      "headers": [],
+      "note": "خلاصة Atom الرسمية لأخبار الهيئة وإعلاناتها (application/atom+xml). تعيد 50 عنصرًا (الأحدث 2026-12-14 والأقدم في هذه الدفعة 2026-01-15) بحقول <title> و<link href> و<id> و<summary> و<updated>. مع Accept-Language: ar,en;q=0.9 تبقى الروابط عربية /blog/khbr-lhyy-1/...؛ بدونها يعيد الخادم 303 إلى /en/blog/khbr-lhyy-1/feed?limit=50. بدون limit تعيد 15 عنصرًا فقط، وأقصى limit فعلي 50."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الأنظمة واللوائح» الرسمية (HTTP 200، ~199KB): ثلاثة تبويبات ثابتة هي تنظيم الهيئة العامة للأمن الغذائي (قرار مجلس الوزراء 849 وتاريخ 29/11/1446هـ)، ونظام مطاحن إنتاج الدقيق، واللائحة التنفيذية لنظام مطاحن إنتاج الدقيق وملحقاتها، مع رابط تحميل PDF للسياسات التنظيمية المتدرجة للتحكم في ملكية أسهم المساهمين الرئيسيين /web/content/10882 (application/pdf، 306,401 بايت، 8 صفحات)."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/announcements",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «إعلانات الهيئة» الرسمية (HTTP 200، ~44KB) وتعرض حاليًا إعلانًا واحدًا (استئجار غرف أو شقق سكنية لإقامة سكن عمال) برابط تفاصيل /ln وتاريخ آخر تعديل 05/04/2026. الصفحة ثابتة وتُفحص دوريًا لالتقاط أي إعلان جديد."
+    },
+    {
+      "url": "https://www.gfsa.gov.sa/blog/khbr-lhyy-1",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة أخبار الهيئة (HTML) للاسترجاع التاريخي والترقيم /blog/khbr-lhyy-1/page/2..5 وما بعدها، لأن خلاصة Atom تقتصر على أحدث 50 منشورًا. كل بطاقة تحمل العنوان والملخص وتاريخ النشر الهجري/الميلادي ورابط /blog/khbr-lhyy-1/<slug>."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/t-ln-lhyy-l-m-llmn-lgdhyy-n-yq-qwb-l-shrk-lmthn-lthny-lmkhlfth-hkm-nzm-mthn-ntj-ldqyq-wlyhth-ltnfydhy-68",
+      "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/t-ln-lhyy-l-m-llmn-lgdhyy-n-yq-qwb-l-shrk-lmthn-lwl-lmkhlfth-hkm-nzm-mthn-ntj-ldqyq-wlyhth-ltnfydhy-31",
+      "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/lhyy-l-m-llmn-lgdhyy-trsy-ldf-lthmn-mn-lqmh-lmstwrd-hdh-l-m-926",
+      "https://www.gfsa.gov.sa/web/content/10882",
+      "https://www.gfsa.gov.sa/ln"
+    ],
+    "feeds": [
+      "https://www.gfsa.gov.sa/blog/khbr-lhyy-1/feed?limit=50"
+    ],
+    "notes": "أثبت الفحص الحي أن الخلاصة الرسمية Atom تعمل بـ HTTP 200 ونوع application/atom+xml؛ بدون limit تعيد 15 عنصرًا، ومع limit=50 (أو 100/500/1000) تعيد 50 عنصرًا كحد أقصى. أمثلة منشورات مكتشفة: «الهيئة العامة للأمن الغذائي ترسي الدفعة الثامنة من القمح المستورد هذا العام» (2026-12-14) و«تطرح المناقصة الثامنة لهذا العام لاستيراد 595 ألف طن قمح» (2026-12-10)، ومن الأرشيف إعلانات عقوبات على شركات المطاحن مثل «تعلن الهيئة العامة للأمن الغذائي عن ايقاع عقوبة على شركة المطاحن الثانية لمخالفتها احكام نظام مطاحن انتاج الدقيق ولائحته التنفيذية» (HTTP 200). صفحة /regulations تعيد HTTP 200 وفيها 8 إشارات «ضوابط» و«آلية» و«تعليمات» وملف PDF /web/content/10882 (application/pdf). صفحة /announcements تعيد HTTP 200 وفيها إعلان واحد برابط /ln. robots.txt يعلن sitemap.xml: https://www.gfsa.gov.sa/sitemap.xml يعيد HTTP 200 (application/xml) ويضم 967 عنوانًا تشمل جميع منشورات /blog/khbr-lhyy-1 مع lastmod، لكنه بلا عناوين ولا يفرّق بين الأخبار والتعاميم. لا توجد خلاصة RSS: /rss و/rss.xml و/feed و/atom.xml تعيد 404 حقيقية. واجهة Odoo JSON-RPC عبر POST /web/dataset/call_kw على model=blog.post تعيد خطأ «Odoo Session Expired» (تحتاج جلسة/CSRF) فلا تصلح للحصد العام. النطاق القديم sago.gov.sa وwww.sago.gov.sa لا يُحلّان (DNS). شهادة TLS سليمة (curl الصارم يعيد 200 دون -k) ولا حاجة لترويسات خاصة غير Accept-Language."
+  },
+  "limits": "الخلاصة Atom تعيد أحدث 50 منشورًا فقط (15 بدون limit، وسقف limit=50 فعليًا)؛ للأقدم استخدم ترقيم /blog/khbr-lhyy-1/page/N أو sitemap.xml للاسترجاع التاريخي. معظم عناصر الخلاصة أخبار وتناقصات قمح وإعلانات إدارية وليست تعاميم تنظيمية بالمعنى الضيق؛ لا يوجد قسم تعاميم مخصص على الموقع. صفحة /regulations ثابتة وتضم ثلاثة تبويبات وملف PDF واحد فقط، وصفحة /announcements ثابتة بإعلان واحد حاليًا، لذا يلزم فحصهما يدويًا/دوريًا. بدون ترويسة Accept-Language: ar,en;q=0.9 يعيد الخادم 303 إلى /en/blog/... وتتغير روابط المنشورات إلى /blog/our-blog-1/... (المحتوى العربي نفسه). JSON-RPC محمي بجلسة Odoo ولا يعمل كواجهة عامة. sitemap.xml كبير (967 عنوانًا) وبلا عناوين أو تصنيف، ومستخرج الخلاصات لا يقرأ <urlset> مباشرة. لا حاجة لبديل TLS غير آمن ولا لـ cookies."
+}
