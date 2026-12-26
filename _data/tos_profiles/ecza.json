@@ -1,0 +1,255 @@
+{
+  "id": "ecza",
+  "authority": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع هيئة المدن والمناطق الاقتصادية الخاصة (ecza.gov.sa) عبر البروفايل الرسمي والإدراج والسكربتات المشتركة. robots.txt يعيد HTTP 200 (100 بايت) بقاعدة User-agent: * وAllow: / وAllow: /api/media/ وDisallow: /api/ بلا Crawl-delay؛ كل المسارات المستخدمة فعليًا (/ar/regulations، الإعلانات، مركز المعرفة، sitemap.xml، صفحات التفاصيل، وملفات PDF تحت /api/media/) مسموحة وفق RFC 9309 longest-match (Allow: /api/media/ أطول من Disallow: /api/). شروط الاستخدام (HTTP 200، تحديث 20 سبتمبر 2026) لا تمنع الحصد الآلي منعًا مطلقًا؛ البند 3 يحظر «استخدام وسائل آلية لجمع المعلومات من الموقع بصورة تؤثر على تشغيله أو تخالف الأنظمة المعمول بها» فقط، بينما البند 5 يجيز الاستفادة من المحتوى للأغراض الشخصية أو البحثية أو غير التجارية مع الإشارة إلى الهيئة كمصدر، ويمنع استخدام الشعار/الهوية بما يوحي باعتماد رسمي دون موافقة. لا يوجد عنصر ecza مؤرشف أو محتوى معاد نشره في الأرشيف حاليًا. المخاطر القابلة للإدارة: UA متصفح مزيف (Chrome/122) في common.UA، غياب فحص robots/Crawl-delay برمجيًا، وضرورة الالتزام بالإسناد وعدم الإيحاء برعاية عند أي أرشفة مستقبلية. تُسجَّل مخالفة شروط bawadir.io (البند 8(a)(b)) كمسألة GLOBAL/SHARED فقط لأن ECZA تظهر كجهة في إدراج بوادر دون إصدارات داخل النافذة، ولا تحدد حكم ecza لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/ecza.json — البروفايل الرسمي (HTML sections + sitemap)، يُشغَّل عبر inspect_websites.py وverify_site_profile.py",
+      "strategy": "html-section",
+      "urls": [
+        "https://ecza.gov.sa/ar/regulations",
+        "https://ecza.gov.sa/ar/regulations?page=2",
+        "https://ecza.gov.sa/ar/regulations?page=3",
+        "https://ecza.gov.sa/ar/media-center/announcements",
+        "https://ecza.gov.sa/ar/knowledge-centre",
+        "https://ecza.gov.sa/sitemap.xml",
+        "https://ecza.gov.sa/ar/regulations/marketing-naming-controls-ec-sez",
+        "https://ecza.gov.sa/ar/regulations/customer-care-rules-in-ec",
+        "https://ecza.gov.sa/ar/media-center/announcements/system-maintenance-window",
+        "https://ecza.gov.sa/ar/media-center/announcements/new-service-catalog-launch"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://ecza.gov.sa/robots.txt يعيد HTTP 200 text/plain (100 بايت): «User-Agent: *\\nAllow: /\\nAllow: /api/media/\\nDisallow: /api/\\n\\nSitemap: https://ecza.gov.sa/sitemap.xml». نسخة https://www.ecza.gov.sa/robots.txt تعيد 301 إلى النطاق الرئيسي والمحتوى متطابق (diff فارغ). وفق RFC 9309 longest-match: مسارات /ar/... و/sitemap.xml تطابق Allow: / فقط => مسموحة؛ لا يوجد أي Disallow يطابقها. لا يوجد Crawl-delay (null). التحقق الحي: /ar/regulations 200 (156,178 بايت)، ?page=2 200 (155,791)، ?page=3 200 (151,665)، /ar/media-center/announcements 200 (126,244)، /ar/knowledge-centre 200 (130,659)، /sitemap.xml 200 application/xml (100,049 بايت، 278 رابطًا)، وصفحات التفاصيل 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ecza.gov.sa/ar/page/terms-of-use",
+        "https://ecza.gov.sa/en/page/terms-of-use",
+        "https://ecza.gov.sa/ar/page/privacy-policy",
+        "https://ecza.gov.sa/ar/page/personal-data-protection-policy",
+        "https://ecza.gov.sa/ar/page/open-data",
+        "https://ecza.gov.sa/ar/page/disclaimer-policy",
+        "https://ecza.gov.sa/ar/page/service-level-agreement",
+        "https://ecza.gov.sa/ar/page/cookie-policy"
+      ],
+      "terms_findings": "شروط الاستخدام (HTTP 200، آخر تحديث 20 سبتمبر 2026) لا تحظر الحصد الآلي حظرًا مطلقًا؛ البند 3 «الاستخدام المقبول» ينص: «استخدام وسائل آلية لجمع المعلومات من الموقع بصورة تؤثر على تشغيله أو تخالف الأنظمة المعمول بها» (وفي الإنجليزية: «Use automated methods to collect information where such activity affects website operation or violates applicable requirements»)، أي أن القيد مرتبط بالتأثير على التشغيل أو مخالفة الأنظمة. البند 3 يمنع أيضًا «محاولة الوصول غير المصرح به إلى الموقع أو أنظمته أو قواعد بياناته» و«انتحال صفة شخص أو جهة أخرى أو تقديم بيانات مضللة عن الهوية». البند 5 «الملكية الفكرية»: «ما لم يذكر خلاف ذلك، تعود حقوق المحتوى المنشور في الموقع، بما في ذلك النصوص والهوية البصرية والتصاميم والرسومات والمواد الرقمية، إلى الهيئة أو تستخدم بموجب حقوق أو تراخيص نظامية» و«يجوز الاستفادة من المحتوى للأغراض الشخصية أو البحثية أو غير التجارية، مع الإشارة إلى هيئة المدن والمناطق الاقتصادية الخاصة كمصدر، ما لم تنص شروط خاصة على خلاف ذلك» و«ولا يجوز استخدام شعار الهيئة أو هويتها أو أي من علاماتها بطريقة توحي بوجود اعتماد أو شراكة أو ارتباط رسمي دون موافقة مسبقة من الهيئة». صفحة البيانات المفتوحة (HTTP 200) تحيل إلى البوابة الوطنية للبيانات المفتوحة https://open.data.gov.sa/ar/publishers/329721ba-99f0-420a-99a7-3a914443348c ولا توجد شروط API منفصلة على موقع الهيئة. صفحة الخصوصية وسياسة حماية البيانات الشخصية وإخلاء المسؤولية واتفاقية مستوى الخدمة وملفات تعريف الارتباط جميعها HTTP 200 ولا تمنع الحصد الآلي.",
+      "issues": [
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.fetch_page / inspect_websites.py / verify_site_profile.py قبل الطلب (المسارات الحالية مسموحة لكن الضمان غائب)",
+        "common.UA ينتحل متصفح Chrome/122 بدل وكيل وصفي صادق؛ البند 3 من شروط الاستخدام يمنع «انتحال صفة شخص أو جهة أخرى أو تقديم بيانات مضللة عن الهوية»",
+        "استخدام المحتوى مسموح للأغراض الشخصية أو البحثية أو غير التجارية فقط مع الإشارة إلى الهيئة كمصدر، ويمنع الإيحاء باعتماد أو شراكة؛ أي أرشفة مستقبلية يجب أن تلتزم بالإسناد وعدم استخدام الشعار",
+        "البروفايل يوثّق ملفات PDF تحت /api/media/ (مسموحة صراحةً بـ Allow: /api/media/) لكن لا يوجد تنزيل آلي لها في البروفايل؛ يجب مراعاة شروط المحتوى قبل أي إعادة نشر كاملة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/ecza.json — أصول PDF مكتشفة تحت /api/media/sites/default/files/",
+      "strategy": "pdf-asset",
+      "urls": [
+        "https://ecza.gov.sa/api/media/sites/default/files/2026-10/customer-care-rules-economic-cities.pdf",
+        "https://ecza.gov.sa/api/media/sites/default/files/knowledge-documents/SEZ-Brochure.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسار /api/media/sites/default/files/... يطابق Allow: /api/media/ (طول 11) الذي يتغلب على Disallow: /api/ (طول 5) وفق RFC 9309 longest-match => مسموح. التحقق الحي أعاد HTTP 200 application/pdf للملفين (روايات HEAD/GET الأولية أظهرت 16,349,269 و19,587,701 بايت). لا Crawl-delay. هذه الروابط مذكورة في discovered/ملاحظات البروفايل وليست ضمن fetch_urls ولا ينزّلها أي سكربت لـ ecza حاليًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ecza.gov.sa/ar/page/terms-of-use",
+        "https://ecza.gov.sa/en/page/terms-of-use"
+      ],
+      "terms_findings": "البند 5 يقرر أن حقوق المحتوى للهيئة أو مستخدمة بترخيص، ويجيز الاستفادة من المحتوى للأغراض الشخصية أو البحثية أو غير التجارية «مع الإشارة إلى هيئة المدن والمناطق الاقتصادية الخاصة كمصدر»، ويمنع استخدام الشعار/الهوية بشكل يوحي باعتماد رسمي دون موافقة مسبقة. لا يوجد ترخيص صريح بإعادة توزيع/استضافة الملفات كاملة على نطاق عام تجاري أو بما يوحي برعاية.",
+      "issues": [
+        "المسارات مسموحة في robots.txt لكن إعادة استضافة PDF كامل علنًا يجب أن تلتزم بشرط الاستخدام غير التجاري والإشارة للمصدر وعدم الإيحاء بالاعتماد",
+        "الأرشيف الحالي لا يحوي أي ملف PDF أو نص معاد نشره لهذه الجهة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py — طبقة HTTP والفحص الدوري والإثبات الحي",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.ecza.gov.sa/ar/",
+        "https://ecza.gov.sa/ar",
+        "https://www.ecza.gov.sa/ar/sitemap-page",
+        "https://ecza.gov.sa/ar/regulations",
+        "https://ecza.gov.sa/ar/media-center/announcements",
+        "https://ecza.gov.sa/ar/knowledge-centre",
+        "https://ecza.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المضيفين المستخدمين (www.ecza.gov.sa ثم إعادة التوجيه إلى ecza.gov.sa) مسموح مساراتهم: robots.txt على ecza.gov.sa يعيد HTTP 200 ويسمح بـ / و/api/media/ ويمنع /api/ فقط؛ www.ecza.gov.sa/robots.txt يعيد 301 إلى نسخة مطابقة. /ar و/ar/sitemap-page و/ar/regulations و/ar/media-center/announcements و/ar/knowledge-centre و/sitemap.xml كلها تطابق Allow: / ولا يطابقها Disallow: /api/. لا Crawl-delay. التحقق الحي: https://www.ecza.gov.sa/ar/ يعيد 308 ثم 301 إلى https://ecza.gov.sa/ar (200، 197,545 بايت)، و/ar/sitemap-page 200 بعد 301 (147,410 بايت).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ecza.gov.sa/ar/page/terms-of-use",
+        "https://ecza.gov.sa/ar/page/privacy-policy"
+      ],
+      "terms_findings": "لا منع صريح للحصد الآلي؛ البند 3 يمنع استخدام الوسائل الآلية لجمع المعلومات «بصورة تؤثر على تشغيله أو تخالف الأنظمة المعمول بها» فقط. البند 5 يشترط الإشارة إلى الهيئة كمصدر للاستخدام الشخصي/البحثي/غير التجاري ويمنع الإيحاء باعتماد رسمي. السلوك الحالي منخفض الحجم ومتسلسل ومكاش ولا يبدو أنه يؤثر على تشغيل الموقع.",
+      "issues": [
+        "common.UA سلسلة متصفح Chrome/122 مموّهة وليست وكيلًا وصفيًا صادقًا",
+        "common.fetch_page لا يجلب robots.txt ولا يطبق RFC 9309 أو Crawl-delay قبل الطلب",
+        "common.fetch_page يملك fallback افتراضيًا لـ curl -k عند فشل TLS؛ لم يُستخدم لـ ecza.gov.sa لأن الشهادة تتحقق طبيعيًا (tls_insecure=false في inspection_state والطلب الحي نجح دون -k)",
+        "لا تجاوز لـ CAPTCHA/login/paywall/WAF ولا ترويسات خفية؛ الترويسات فقط Accept-Language وUpgrade-Insecure-Requests",
+        "الحجم مهذب: 4 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة، كاش 900 ثانية، retries=1، وinspect_websites يوزّع الطلبات على 12 خيطًا لجهات مختلفة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json#ecza — رابط الإدراج الرسمي (method=manual) وprobe_authorities.py وسجل sweep_log اليدوي",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.ecza.gov.sa/ar/",
+        "https://ecza.gov.sa/ar",
+        "https://www.ecza.gov.sa/ar/sitemap-page"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الإدراج https://www.ecza.gov.sa/ar/ يعيد 308 إلى /ar ثم 301 إلى https://ecza.gov.sa/ar (HTTP 200). كلا المضيفين تحت robots.txt نفسه (www يحيل 301 إلى الرئيسي) والمساران /ar و/ar/sitemap-page مسموحان بـ Allow: /؛ لا Crawl-delay. probe_authorities.py يفحص رابط الإدراج ثم يتحقق من رابط sitemap-page المكتشف كخلاصة محتملة، وكلاهما 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ecza.gov.sa/ar/page/terms-of-use"
+      ],
+      "terms_findings": "ينطبق البند 3 (الاستخدام المقبول) والبند 5 (الملكية الفكرية والإسناد) من شروط الاستخدام؛ لا يوجد بند يمنع الوصول الآلي المهذب. الإدراج الحالي method=manual وbawadir_id=ecza وسجل sweep_log يقول «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة».",
+      "issues": [
+        "يظهر ecza في _data/authorities.json كجهة manual مع bawadir_id=ecza؛ _data/feeds.json لا يحوي أي خلاصة لهذه الجهة",
+        "لا يوجد حاصد مخصص (harvest_ecza.py) ولا auto_ingest يدعم ecza؛ الاعتماد الحالي على inspect_websites/probe_authorities وفحص يدوي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/coverage.json + _data/sweep_log.json — سجل التغطية المحلي (بلا طلب HTTP مباشر)",
+      "strategy": "local-ledger",
+      "urls": [
+        "https://www.ecza.gov.sa/ar/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى ecza.gov.sa؛ يقرأ _data/bawadir_window.json و_data/coverage.json و_data/sweep_log.json المحلية ويكتب docs/COVERAGE.md. لذلك لا ينطبق تقييم robots على هذا المكوّن؛ المسار المرجعي للإدراج مسموح أصلًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://ecza.gov.sa/ar/page/terms-of-use"
+      ],
+      "terms_findings": "لا يوجد جلب مباشر من الموقع في هذا المكوّن؛ يقتصر دوره على تسجيل auth:ecza كمصدر مستبعد بند واحد «لا تعاميم داخل النافذة» في _data/coverage.json و_coverage_summary.json. أي نشر لعناوين/روابط لاحقًا يجب أن يحمل الإسناد للهيئة وفق البند 5.",
+      "issues": [
+        "لا توجد إعادة نشر لمحتوى ecza: _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json لا تذكر ecza، ولا ملفات ecza في assets/، و_data/coverage.json يسجل 0 مؤرشف و1 مستبعد"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / inspect_websites.py / _data/bawadir_window.json (bawadir.io؛ ECZA تظهر كـ regulator في إدراج بوادر)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/ecza",
+        "https://bawadir.io/en/regulators/ecza?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 بايت): «User-agent: *\\nAllow: /\\nDisallow: /api/\\nDisallow: /en/signin ... Disallow: /en/browse?\\nDisallow: /*?*partial=\\nDisallow: /*?*count=»؛ /en/regulators و/en/regulators/ecza والاستعلام from/to/sort لا يطابق أي Disallow (لا يبدأ بـ /en/browse?) => مسموحة. لا Crawl-delay. التحقق الحي: /en/regulators/ecza يعيد 200 (32,051 بايت، 7 مقالات، data-pages=1) والنسخة المفلترة للنافذة 200 (23,511 بايت، data-pages=1، صفر مقالات داخل النافذة).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (https://bawadir.io/en/terms، HTTP 200، 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» هذا منع صريح للزحف الآلي وإعادة التوزيع، ويشمل ecza لأنها من 78 جهة في إدراج بوادر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بـ UA متصفح مزيف و8 خيوط، وشروط بوادر البند 8(b) تمنع صراحةً scrape/crawl/robot/automated means والبند 8(a) يمنع copy/republish/redistribute خارج الاستعمال الداخلي",
+        "ECZA تظهر كـ regulator حي على bawadir.io/en/regulators/ecza (7 مقالات كلها خارج نافذة 2026-09-21..2026-12-22؛ 0 عنصر في _data/bawadir_window.json) ومذكورة في _data/coverage.json auth:ecza كمصدر مقارنة",
+        "تُسجَّل هذه المخالفة كمكوّن GLOBAL/SHARED ولا تُستخدم لتحديد حكم ecza لأن للجهة بروفايلًا رسميًا مباشرًا على ecza.gov.sa"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الـendpoints الحية: البروفايل يستخدم https://ecza.gov.sa/ar/regulations (+?page=2 و?page=3)، /ar/media-center/announcements، /ar/knowledge-centre، /sitemap.xml؛ السلاسل المكتشفة تشمل صفحات التفاصيل /ar/regulations/<slug> و/ar/media-center/announcements/<slug> وملفات PDF تحت /api/media/sites/default/files/. الإدراج في authorities.json هو https://www.ecza.gov.sa/ar/ (308 ثم 301 إلى https://ecza.gov.sa/ar) وprobe_authorities يتحقق من /ar/sitemap-page. لا feeds.json لـ ecza (0 خلاصة)، ولا RSS/Atom، ولا SharePoint _api، ولا _next/data، ولا Strapi، ولا search proxy مستخدم؛ /ar/search?q=تعميم يعيد 200 لكن لا يستخدمه سكربت.",
+    "robots.txt الحي: https://ecza.gov.sa/robots.txt يعيد HTTP 200 text/plain (100 بايت) بالمحتوى: User-Agent: * / Allow: / / Allow: /api/media/ / Disallow: /api/ / Sitemap: https://ecza.gov.sa/sitemap.xml؛ www.ecza.gov.sa/robots.txt يعيد 301 إلى نفس المحتوى (diff فارغ). لا Crawl-delay. وكيل common.UA (Chrome/122) وأي وكيل آخر يطابقان User-Agent: *.",
+    "تقييم RFC 9309 longest-match: كل مسارات /ar/... و/sitemap.xml تطابق Allow: / (طول 1) ولا يطابقها Disallow: /api/ (لأنها لا تبدأ بـ /api/) => مسموحة. مسارات /api/media/sites/default/files/*.pdf تطابق Allow: /api/media/ (طول 11) الذي يتغلب على Disallow: /api/ (طول 5) => مسموحة. مسارات /api/ الأخرى (مثل /api/assistant و/api/feedback) محجوبة لكن لا يستخدمها أي سكربت لـ ecza. لا يوجد أي مسار مستخدم Disallowed.",
+    "شروط الاستخدام الرسمية: https://ecza.gov.sa/ar/page/terms-of-use (HTTP 200، Arabic) وhttps://ecza.gov.sa/en/page/terms-of-use (HTTP 200، English)، آخر تحديث 20 سبتمبر 2026. لا يوجد منع مطلق للـbots/scraping؛ البند 3 «الاستخدام المقبول» يحظر «استخدام وسائل آلية لجمع المعلومات من الموقع بصورة تؤثر على تشغيله أو تخالف الأنظمة المعمول بها» و«محاولة الوصول غير المصرح به» و«انتحال صفة شخص أو جهة أخرى أو تقديم بيانات مضللة عن الهوية». البند 5 يجيز الاستفادة من المحتوى للأغراض الشخصية أو البحثية أو غير التجارية مع الإشارة إلى الهيئة كمصدر، ويمنع استخدام الشعار/الهوية بما يوحي باعتماد أو شراكة دون موافقة مسبقة.",
+    "صفحات السياسات الأخرى كلها HTTP 200: privacy-policy، personal-data-protection-policy، open-data (تحيل إلى البوابة الوطنية للبيانات المفتوحة open.data.gov.sa/ar/publishers/329721ba-99f0-420a-99a7-3a914443348c)، disclaimer-policy، service-level-agreement، cookie-policy. لا توجد صفحة «سياسة الاستخدام الآمن» (المسارات المقترحة safe-use-policy/safe-usage-policy/terms أعادت 404) ولا شروط API منفصلة. صفحة information-security-policy وe-participation/policy موجودتان في sitemap لكن فارغة المحتوى/غير متعلقة بالحصد.",
+    "سلوك الحاصد: common.UA وكيل Chrome/122 مموّه (WINDOWS/Chrome 122) وليس وصفيًا؛ common.fetch_page لا يجلب robots.txt ولا يطبق RFC 9309 أو Crawl-delay؛ TLS يتحقق طبيعيًا لـ ecza.gov.sa دون -k (curl العادي 200؛ tls_insecure=false) رغم وجود fallback -k افتراضي في common.py؛ لا تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خاصة (البروفايل headers=[]؛ فقط Accept-Language وUpgrade-Insecure-Requests المشتركة). الحجم منخفض: 4 مصادر بروفايل + حتى صفحتين مكتشفتين لكل دورة، كاش 900 ثانية، retries=1، timeout 20–35، inspect_websites 12 خيطًا موزعة على كل الجهات؛ لا ترقيم آلي لصفحات ضخمة ولا تنزيل تلقائي لـ PDF.",
+    "إعادة النشر وحقوق النشر: الأرشيف الحالي لا يحوي أي عنصر ecza في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json، ولا أي ملف تحت assets/؛ _data/coverage.json يسجل auth:ecza بندًا واحدًا مستبعدًا «لا تعاميم داخل النافذة» و0 مؤرشف، و_data/bawadir_window.json يحوي 0 عنصر لـ ecza. البروفايل وinspect_websites يخزنان هاشات وبيانات وصفية/مرشحات فقط ولا يعيدان نشر HTML/PDF كامل. أي أرشفة مستقبلية يجب أن تراعي البند 5 (غير تجاري + الإشارة للهيئة كمصدر + عدم الإيحاء بالاعتماد).",
+    "GLOBAL/SHARED (لا يحدد الحكم): شروط bawadir.io (https://bawadir.io/en/terms، HTTP 200، Effective 29 August 2026) البند 8(a)(b)(c) تمنع صراحةً النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي و«scrape, crawl, or use any robot or automated means to access the Service» واستخدام المحتوى لتدريب النماذج؛ bawadir_probe.py يخالف ذلك آليًا ويشمل ecza ضمن 78 جهة (/en/regulators/ecza يعيد 200 بـ7 مقالات خارج النافذة). تُسجَّل كمسألة مشتركة يجب معالجتها على مستوى المشروع ولا تُستخدم لحكم ecza لأن للجهة بروفايلًا مباشرًا على موقعها الرسمي.",
+    "حالة محفوظة متسقة: _data/inspection_state.json (ecza، checked 2026-12-22، status=ok، HTTP 200، final_url=https://ecza.gov.sa/ar، tls_insecure=false، new=[]) و_data/authority_probe.json (ok=true، HTTP 200، 198,331 بايت، capability=page-no-circ، hints=js-app، feeds=[sitemap-page]) و_data/sweep_log.json (checked 2026-12-22، found=[]) تتسق مع الطلبات الحية، مع ملاحظة أن البروفايل أُضيف في 2026-12-26 وبالتالي الدورة القادمة ستجلب مصادر البروفايل الأربعة صراحةً."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيّف (Chrome/122) بوكيل وصفي صادق يذكر t3meem والغرض ورابط المشروع، أو تعيين User-Agent وصفي لطلبات ecza.gov.sa، لتفادي مخالفة البند 3 «انتحال صفة شخص أو جهة أخرى أو تقديم بيانات مضللة عن الهوية».",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة الوكيل + longest-match + wildcards) واحترام Crawl-delay برمجيًا في common.fetch_page قبل الطلب، ورفض المسارات المحجوبة تلقائيًا (خاصة أي مسار تحت /api/ غير /api/media/).",
+    "ضمان الإسناد الصريح «هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)» ورابط المصدر الرسمي في أي عرض مستقبلي لمحتوى ecza، والاقتصار على الاستخدام غير التجاري/البحثي وعدم استخدام شعار الهيئة أو الإيحاء باعتماد أو شراكة (البند 5).",
+    "تجنّب إعادة استضافة PDF/HTML كامل لـ ecza علنًا ما لم يتم التحقق من توافق ذلك مع البند 5؛ الاكتفاء حاليًا بالبيانات الوصفية والمقتطفات القصيرة والروابط الرسمية هو المسار الآمن.",
+    "معالجة مخالفة شروط bawadir.io (البند 8(a)(b)(c)) على مستوى المشروع (GLOBAL/SHARED): إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io، وعدم إعادة توزيع لقطة بوادر أو استخدامها لتدريب النماذج."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم المنخفض الحالي (4 مصادر بروفايل + حتى صفحتين مكتشفتين، كاش 900 ثانية، retries=1، بلا تنزيل تلقائي لـ PDF وبلا ترقيم واسع) لتفادي أي تأثير على تشغيل الموقع (البند 3).",
+    "الإبقاء على تحقق TLS العادي دون -k لمضيف ecza.gov.sa، وعدم إضافة ترويسات منتحلة أو محاولات تجاوز CAPTCHA/WAF/مصادقة.",
+    "الاعتماد على المسارات العامة المعلنة (/ar/regulations، الإعلانات، مركز المعرفة، sitemap.xml) والامتناع عن /api/ غير /api/media/ المذكور صراحةً في robots.txt.",
+    "مراجعة robots.txt والشروط دوريًا (آخر تدقيق 2026-12-26) قبل أي تعديل على البروفايل أو إضافة مضيف/مسار جديد، والتحقق من عدم تغيّر البند 3 أو البند 5.",
+    "الاكتفاء حاليًا بعدم أرشفة/إعادة نشر أي محتوى ecza (0 عنصر مؤرشف) وعدم إضافة عنصر إلا بعد التحقق من حقوق إعادة النشر والإسناد المطلوب."
+  ],
+  "evidence": [
+    {
+      "url": "https://ecza.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\nAllow: /api/media/\nDisallow: /api/\n\nSitemap: https://ecza.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain، 100 بايت، بلا Crawl-delay. Longest-match RFC 9309: /ar/... و/sitemap.xml مسموحة بـ Allow: /؛ /api/media/... مسموحة لأن Allow: /api/media/ (11) أطول من Disallow: /api/ (5)؛ /api/ الأخرى محجوبة وغير مستخدمة."
+    },
+    {
+      "url": "https://www.ecza.gov.sa/robots.txt",
+      "quote": "301 Moved Permanently → https://ecza.gov.sa/robots.txt (User-Agent: * / Allow: / / Allow: /api/media/ / Disallow: /api/)",
+      "note": "HTTP 301 ثم 200؛ diff بين نسختي robots.txt فارغ، فلا اختلاف قواعد بين المضيفين."
+    },
+    {
+      "url": "https://ecza.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml، 100,049 بايت، 278 رابطًا (يتضمن /ar/page/terms-of-use و/privacy-policy و/open-data و... و/ar/regulations و/ar/media-center/announcements)",
+      "note": "معلن في robots.txt ومستخدم في البروفايل؛ مسموح بـ Allow: /. قائمة الصفحات الرسمية تؤكد وجود الصفحات السبع المشار إليها في التذييل."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/regulations",
+      "quote": "HTTP 200 text/html; charset=utf-8، 156,178 بايت؛ ?page=2 → 200 (155,791 بايت)؛ ?page=3 → 200 (151,665 بايت)؛ /ar/media-center/announcements → 200 (126,244 بايت)؛ /ar/knowledge-centre → 200 (130,659 بايت)",
+      "note": "مصادر البروفايل الأربعة (بما فيها sitemap.xml) وصفحات التفاصيل وصفحات ?page=2/3 أعادت جميعًا HTTP 200؛ كلها تحت Allow: /."
+    },
+    {
+      "url": "https://ecza.gov.sa/api/media/sites/default/files/knowledge-documents/SEZ-Brochure.pdf",
+      "quote": "HTTP 200 application/pdf؛ و/2026-10/customer-care-rules-economic-cities.pdf → HTTP 200 application/pdf",
+      "note": "ملفات PDF تحت /api/media/ مسموحة صراحةً بـ Allow: /api/media/ (أطول تطابق). البروفايل يذكرها فقط ولا ينزّلها آليًا، والأرشيف لا يعيد استضافتها."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/page/terms-of-use",
+      "quote": "البند 3: «استخدام وسائل آلية لجمع المعلومات من الموقع بصورة تؤثر على تشغيله أو تخالف الأنظمة المعمول بها»؛ «محاولة الوصول غير المصرح به إلى الموقع أو أنظمته أو قواعد بياناته»؛ «انتحال صفة شخص أو جهة أخرى أو تقديم بيانات مضللة عن الهوية». البند 5: «يجوز الاستفادة من المحتوى للأغراض الشخصية أو البحثية أو غير التجارية، مع الإشارة إلى هيئة المدن والمناطق الاقتصادية الخاصة كمصدر، ما لم تنص شروط خاصة على خلاف ذلك»؛ «ولا يجوز استخدام شعار الهيئة أو هويتها أو أي من علاماتها بطريقة توحي بوجود اعتماد أو شراكة أو ارتباط رسمي دون موافقة مسبقة من الهيئة».",
+      "note": "HTTP 200 text/html، 136,708 بايت، آخر تحديث 20 سبتمبر 2026. لا منع مطلق للحصد الآلي؛ القيد على الوسائل الآلية مشروط بالتأثير على التشغيل أو مخالفة الأنظمة. يمنع انتحال الصفة والملكية الفكرية تقيد إعادة الاستخدام."
+    },
+    {
+      "url": "https://ecza.gov.sa/en/page/terms-of-use",
+      "quote": "Acceptable Use: “Use automated methods to collect information where such activity affects website operation or violates applicable requirements.” Intellectual Property: “Content may be used for personal, research or non-commercial purposes with appropriate acknowledgement of the Economic Cities and Special Zones Authority as the source, unless specific terms provide otherwise.” ",
+      "note": "HTTP 200 text/html، 117,746 بايت، Page last updated September 20, 2026. النسخة الإنجليزية تطابق المعنى العربي."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/page/open-data",
+      "quote": "«البيانات المفتوحة هي تلك البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال البوابة الوطنية للبيانات المفتوحة» + رابط https://open.data.gov.sa/ar/publishers/329721ba-99f0-420a-99a7-3a914443348c",
+      "note": "HTTP 200 (123,544 بايت). لا توجد شروط API منفصلة على ecza.gov.sa؛ البيانات المفتوحة تُدار عبر البوابة الوطنية."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/page/disclaimer-policy",
+      "quote": "«لا تحل المعلومات المنشورة في الموقع محل الأنظمة أو اللوائح أو القرارات أو الوثائق الرسمية المعتمدة ... وفي حال وجود اختلاف بين محتوى الموقع وأي نص نظامي أو قرار رسمي نافذ، تكون الأولوية للنص النظامي أو القرار الرسمي»",
+      "note": "HTTP 200 (129,114 بايت). سياسة إخلاء المسؤولية تحدد أولوية النص النظامي الرسمي ولا تمنع الوصول الآلي."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/page/privacy-policy",
+      "quote": "«تحترم هيئة المدن والمناطق الاقتصادية الخاصة خصوصية مستخدمي موقعها الإلكتروني ... تلتزم بحماية البيانات الشخصية ومعالجتها وفقا للأنظمة واللوائح المعمول بها في المملكة»",
+      "note": "HTTP 200 (140,616 بايت). لا بند ضد الحصد الآلي. سياسة حماية البيانات الشخصية (HTTP 200، 203,716 بايت) وسياسة ملفات تعريف الارتباط (HTTP 200) واتفاقية مستوى الخدمة (HTTP 200) لا تمنع الحصد الآلي أيضًا. /ar/page/safe-use-policy و/ar/terms أعادت 404."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/media-center/announcements",
+      "quote": "HTTP 200 text/html، 126,244 بايت؛ روابط التفاصيل /ar/media-center/announcements/system-maintenance-window و/new-service-catalog-launch (كلاهما HTTP 200)",
+      "note": "قسم الإعلانات الرسمي المذكور في البروفايل؛ مسموح بـ Allow: / ولا يحتوي خلاصة RSS/Atom."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=\n\nSitemap: https://bawadir.io/sitemap.xml",
+      "note": "HTTP 200 text/plain، 4,099 بايت، بلا Crawl-delay. /en/regulators و/en/regulators/ecza?... مسموحان لعدم مطابقتهما أي Disallow."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/ecza",
+      "quote": "HTTP 200 text/html؛ 32,051 بايت؛ 7 <article class=\"item\">؛ data-pages=\"1\"؛ النسخة المفلترة ?from=2026-09-21&to=2026-12-22&sort=newest → HTTP 200 23,511 بايت بصفر مقالات داخل النافذة",
+      "note": "ECZA تظهر فعليًا كجهة في إدراج بوادر (78 جهة) لذلك يُدرج مكوّن bawadir كمكوّن GLOBAL/SHARED؛ لقطة _data/bawadir_window.json تحوي 0 عنصر لـ ecza."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "Effective 29 August 2026 — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html، 23,919 بايت. مخالفة صريحة لشروط بوادر من bawadir_probe.py تُسجَّل GLOBAL/SHARED ولا تحدد حكم ecza."
+    }
+  ]
+}
