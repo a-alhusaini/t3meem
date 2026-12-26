@@ -482,7 +482,7 @@
   "sgs": {
    "checked": "2026-12-22",
    "found": [],
-   "notes": "فُحص عبر لقطة بوادر (النافذة): 7 إصدارًا — other×6، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار)."
+   "notes": "فُحص عبر لقطة بوادر الداخلية (النافذة): 7 إصدارًا — other×6، regulation×1؛ لا تعاميم/Circular (تعاميم الشكل مستبعدة: أنظمة/أدلة/أخبار). تحديث امتثال 2026-12-26: الجلب الآلي معطّل لـsgs (strategy=blocked؛ WAF Barracuda blocked_waf؛ المضيف في _data/compliance_blocklist.json؛ automated=false)؛ روابط الترقيم ?page=1..13 (/الاخبار/) و?page=1..5 (/الإعلانات/ و/en/news/) موسومة robots-disallowed وفق «Disallow: /*?*page=» (RFC 9309 longest-match) ولا تُجلب آليًا ولا تُوصف كطريقة جلب مسموحة؛ لا يُنتحل UA متصفح (الوكيل الوفي t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem))؛ الاعتماد على الفحص اليدوي المؤرخ والأرشيف link-only (عنوان/مقتطف + رابط المصدر + إسناد للهيئة) حتى إذن كتابي من هيئة المساحة الجيولوجية السعودية للوصول إلى الصفحات المؤرشفة."
   },
   "sjc": {
    "checked": "2026-12-22",
