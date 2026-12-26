@@ -1,0 +1,70 @@
+{
+  "id": "rcrc",
+  "authority": "الهيئة الملكية لمدينة الرياض (RCRC)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي https://www.rcrc.gov.sa/ مبني على WordPress ولا يوجد به قسم تعاميم أو كلمة «تعميم/تعاميم» في أي صفحة مفحوصة. أفضل طريقة رسمية للحصد هي واجهة REST الرسمية /wp-json/wp/v2/posts (تعمل رغم أن جذر /wp-json/ يعيد 403) لجلب أخبار وإعلانات الهيئة العربية (التصنيف categories=70، 572 منشورًا، 100 لكل صفحة عبر page=1..6) بحقول id وdate وlink وtitle.rendered، مع قسم الإصدارات /publications/ لجلب الأنظمة والأدلة والكود العمراني (196 إصدارًا عربيًا في 17 صفحة، وكل صفحة تفاصيل تحمل PDFًا في /static/app/uploads/YYYY/MM/)، وخلاصة RSS الرسمية /publications/feed/ المدعومة بالترقيم ?paged=1..20 وخلاصة الأخبار /category/news-ar/feed/ (?paged=1..58) كبديل/تحقق، وsitemap.xml لاكتشاف الروابط. الموقع لا يحتاج ترويسات خاصة ولا سقوط TLS.",
+  "listing": "https://www.rcrc.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.rcrc.gov.sa/wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة WordPress REST الرسمية لأخبار وإعلانات الهيئة بالعربية (التصنيف 70). تعيد HTTP 200 application/json مع ترويسات X-WP-Total: 572 وX-WP-TotalPages: 6؛ الصفحات التالية عبر page=2..6 (الأخيرة 72 عنصرًا). الحقول: id, date (ISO 8601), link, title.rendered, excerpt.rendered. التصنيف 1 هو الأخبار الإنجليزية (419 منشورًا) والتصنيف 70 هو العربي."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/publications/",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم «إصدارات الهيئة» الرسمي ويجمع الأنظمة والكود العمراني والأدلة والضوابط والتقارير: 196 إصدارًا عربيًا موزعة على 17 صفحة عبر /publications/page/2..17 (نحو 12 لكل صفحة، الأخيرة 4). بطاقات الصفحة تعرض العنوان ورابط التفاصيل /publications/<slug>/ دون تاريخ؛ تاريخ النشر في صفحة التفاصيل داخل meta property=article:published_time، وملف PDF داخل /static/app/uploads/YYYY/MM/."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/publications/feed/",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية لإصدارات الهيئة (application/rss+xml): 10 عناصر لكل صفحة وتدعم الترقيم ?paged=1..20 (المجموع 196، الصفحة 20 فيها 6 عناصر). تعرض العنوان والرابط وتاريخ pubDate ومحتوى الوصف. نسخة إنجليزية على /en/publications/feed/ (195 إصدارًا)."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/category/news-ar/feed/",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS 2.0 الرسمية لأخبار الهيئة العربية (application/rss+xml): 10 عناصر لكل صفحة مع دعم ?paged=1..58 (المجموع 572، الصفحة 58 فيها 2). تُستخدم كبديل مباشر عن REST أو للتحقق السريع؛ /feed/ العامة تعرض أحدث 10 عناصر فقط."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "فهرس خرائط الموقع الرسمي المعلن في robots.txt (HTTP 200 text/xml): post-sitemap (991 رابطًا: 572 عربيًا + 419 إنجليزيًا)، page-sitemap (138)، publications-sitemap (391: 196 عربيًا + 195 إنجليزيًا)، projects-sitemap (90)، post-archive-sitemap (11)، category-sitemap (2). robots.txt يعلن أيضًا /sitemap.rss (أحدث 50 رابطًا)."
+    },
+    {
+      "url": "https://www.rcrc.gov.sa/wp-json/wp/v2/search?per_page=100&page=1&subtype=post",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة WordPress REST الرسمية للبحث/الفهرسة تُعيد حقولًا مسطّحة id/title/url/type/subtype (HTTP 200، X-WP-Total: 991، X-WP-TotalPages: 10، 100 لكل صفحة عبر page=1..10) وتشمل المقالات العربية والإنجليزية؛ مفيدة للاستخراج السريع لأن العنوان نصي مسطّح بدل title.rendered المتداخل، لكنها بلا تاريخ ولا تصنيف فيُفضَّل /wp-json/wp/v2/posts?categories=70 للتمييز بين العربي والإنجليزي والتواريخ."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.rcrc.gov.sa/publications/land-subdivision-manual/",
+      "https://www.rcrc.gov.sa/static/app/uploads/2026/11/Land_Subdivision_Manual.pdf",
+      "https://www.rcrc.gov.sa/publications/mitigating-fugitive-dust-emissions-from-construction-activities-in-riyadh-2/",
+      "https://www.rcrc.gov.sa/publications/design-and-architectural-guidelines-volume-1-2/",
+      "https://www.rcrc.gov.sa/static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf",
+      "https://www.rcrc.gov.sa/publications/t-5-2-drive-thru/",
+      "https://www.rcrc.gov.sa/static/app/uploads/2025/04/T-5.2-Drive-Thru-1.pdf",
+      "https://www.rcrc.gov.sa/tawazoun-second-year-draw-results/",
+      "https://www.rcrc.gov.sa/tawazoun-year-two-draw-results-announcement/",
+      "https://www.rcrc.gov.sa/tawazoun-second-year-land-exchange-requests/",
+      "https://www.rcrc.gov.sa/sheikh-jaber-al-thumamah-intersection-development/"
+    ],
+    "feeds": [
+      "https://www.rcrc.gov.sa/category/news-ar/feed/",
+      "https://www.rcrc.gov.sa/publications/feed/",
+      "https://www.rcrc.gov.sa/feed/",
+      "https://www.rcrc.gov.sa/sitemap.rss",
+      "https://www.rcrc.gov.sa/en/publications/feed/"
+    ],
+    "notes": "فحص حي 2026-12-26: الموقع WordPress ويعيد HTML كاملًا عبر GET مع TLS متحقق (DigiCert G5، صالح حتى 2027-06-26) وHSTS دون ترويسات خاصة. robots.txt يمنع /wp-admin/ فقط ويعلن sitemap.xml وsitemap.rss. جذر /wp-json/ يعيد 403 {\"code\":\"rest_forbidden\",\"message\":\"REST blocked\"}، لكن مسارات /wp-json/wp/v2/posts و/categories و/pages و/media و/search تعيد 200 JSON؛ فحص /wp-json/wp/v2/types يعرض post/page/projects/infographics/... ولا يعرض publications، و/wp-json/wp/v2/publications يعيد 404 rest_no_route. التصنيفان: id=70 «الأخبار» slug=news-ar (572)، id=1 «News» slug=news (419). /wp-json/wp/v2/posts?categories=70&per_page=100&page=1..6 يعيد 6 صفحات (الأخيرة 72) بتواريخ من 2014-08-21 إلى 2026-12-26. قسم /publications/ (HTTP 200، ~241KB) يعرض 12 بطاقة/صفحة في 17 صفحة (196 عربيًا حسب publications-sitemap)، وأمثلة ملفات PDF: /static/app/uploads/2026/11/Land_Subdivision_Manual.pdf و/static/app/uploads/2026/06/Artery_Manual_Volume1_20260619.pdf و/static/app/uploads/2025/04/T-5.2-Drive-Thru-1.pdf؛ صفحة التفاصيل تحمل meta article:published_time (مثل 2026-11-09T16:20:39+00:00). لا توجد كلمة «تعميم» أو «تعاميم» في الرئيسية أو /news-ar/ (48 صفحة HTML) أو /publications/، ولا مسار circulars/regulations/tameem في 1533 رابطًا مستخرجًا من الخرائط؛ الإعلانات التنظيمية (مثل برنامج التوازن العقاري ونتائج القرعة) تظهر ضمن الأخبار. /news-ar/ يعيد 200 (~237KB، 48 صفحة)، و/feed/ يعيد 10 عناصر، و/sitemap.rss يعيد 50 عنصرًا."
+  },
+  "limits": "لا يوجد قسم تعاميم مخصص ولا أي ذكر لكلمة «تعميم/تعاميم» على الموقع؛ المحتوى التنظيمي متاح فقط ضمن «الإصدارات» /publications/ (أنظمة وكود عمراني وأدلة وضوابط وتقارير) والإعلانات التنظيمية مختلطة بأخبار الهيئة في /news-ar/ وREST (التصنيف 70). نوع المحتوى publications غير مكشوف في WordPress REST (/wp-json/wp/v2/publications يعيد 404) لذلك يلزم جلب HTML لصفحة /publications/ وصفحاتها 2..17 ثم استخراج روابط PDF من كل صفحة تفاصيل؛ كما أن جذر /wp-json/ يعيد 403 لكن مسارات wp/v2 المحددة تعمل. حد per_page الأقصى في REST هو 100 (6 طلبات للأخبار العربية)، أما خلاصات RSS فتعيد 10 عناصر/صفحة وتحتاج ?paged=1..58 للأخبار و1..20 للإصدارات. قائمة /publications/ لا تعرض تواريخ النشر (التاريخ في meta article:published_time بصفحة التفاصيل أو في مسار الملف YYYY/MM فقط). خلاصة /news-ar/feed/ في الواقع خلاصة تعليقات (945 بايت) وليست أخبارًا، والصحيح /category/news-ar/feed/. يجب استبعاد التصنيف 1 (الإنجليزي) و/EN/ عند الحصد العربي، وتصفية الأخبار الصحفية/المشاريع/الإنفوجرافيك لأنها ليست تعاميم. TLS سليم ولا حاجة إلى insecure_fallback."
+}
