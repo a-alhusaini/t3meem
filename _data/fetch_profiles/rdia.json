@@ -1,0 +1,48 @@
+{
+  "id": "rdia",
+  "authority": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي https://rdia.gov.sa/ منصة Umbraco ديناميكية تُعيد HTML كاملًا (200، ~80KB) بلا ترويسات خاصة ولا حجب WAF. لا يوجد قسم تعاميم مخصص ولا RSS/Atom ولا API JSON، لكن قسم «الأدلة الاسترشادية واللوائح» https://rdia.gov.sa/reports/guidelines-regulations/ يعرض كل الوثائق التنظيمية المنشورة (7 بطاقات مؤرخة: لائحة منح البحوث الممولة، دليل الإرشادات الوطني لمشتريات مواد البحث والتطوير والابتكار، الأدلة الوطنية...) مع تاريخ النشر (يوم شهر سنة بالعربية) ورابط PDF مباشر تحت /media/<id>/<file>.pdf على نفس الصفحة في HTML، مع نسخة إنجليزية مطابقة على /en/reports/guidelines-regulations/ و«المركز الإعلامي > الأخبار» كقناة ثانوية للإعلانات. هذه أفضل طريقة حصد: GET لصفحة القسم مباشرةً ثم استخراج روابط .pdf وتواريخها (مع فك ترميز HTML entities في الروابط العربية).",
+  "listing": "https://rdia.gov.sa/reports/guidelines-regulations/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://rdia.gov.sa/reports/guidelines-regulations/",
+      "kind": "section",
+      "headers": [],
+      "note": "المصدر الأساسي: صفحة «الأدلة الاسترشادية واللوائح» (200 text/html، ~81KB). تعرض 7 بطاقات مؤرخة (بصيغة يوم شهر عربي سنة) وروابط PDF مباشرة تحت /media/...؛ كل PDF يعيد 200 application/pdf. الروابط العربية مشفّرة كـ HTML entities (&#x...) في href وتحتاج html.unescape. البطاقات مبنية على class media-center__cols__card مع تاريخ dates__label وعنوان caption__title ورابط href=\"...pdf\"."
+    },
+    {
+      "url": "https://rdia.gov.sa/en/reports/guidelines-regulations/",
+      "kind": "section",
+      "headers": [],
+      "note": "النسخة الإنجليزية المطابقة (200 text/html، ~64KB)؛ نفس 7 العناصر بتواريخ DD Mon YYYY مع نسخ PDF إنجليزية لبعض الأدلة (مثل /media/eopidk1n/innovation-services-and-enablers-guide-2025.pdf و/media/i3sfclzn/researchers-innovators-guidebookv6-eng.pdf). تُستخدم للتحقق العابر للغات ومقارنة الإصدارات."
+    },
+    {
+      "url": "https://rdia.gov.sa/media-center/news/",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «الأخبار» الرسمية (200 text/html، ~88KB)؛ أخبار وإعلانات الهيئة المؤرخة (آخرها 2026-09-09) وليست تعاميم، لكنها القناة الثانوية لأي إعلان تنظيمي جديد. لا تحتوي روابط PDF تنظيمية."
+    },
+    {
+      "url": "https://rdia.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (200 text/xml، ~31KB، 78 رابطًا) تعلنها robots.txt على https://www.rdia.gov.sa/sitemap.xml؛ تسرد صفحات /ar و/en فقط (منها /reports/guidelines-regulations/ و/media-center/news/) ولا تسرد ملفات PDF ولا خلاصات."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://rdia.gov.sa/media/wigj2af3/%D9%84%D8%A7%D8%A6%D8%AD%D9%80%D8%A9-%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%A8%D8%AD%D9%88%D8%AB-%D8%A7%D9%84%D9%85%D9%85%D9%88%D9%84%D8%A9-%D9%85%D9%86-%D9%87%D9%8A%D8%A6%D8%A9-%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1-10.pdf",
+      "https://rdia.gov.sa/media/ssibtrvp/national-procurement-guidelines-for-rdi-materials_2024_v3_09112024.pdf",
+      "https://rdia.gov.sa/media/2jsnisrp/innovation-district-blueprint-feb-2026.pdf",
+      "https://rdia.gov.sa/media/3jrl111l/innovation-services-and-enablers-guide-2025-ar.pdf",
+      "https://rdia.gov.sa/media/v4ucluy0/researchers-innovators-guidebookv6-arb.pdf",
+      "https://rdia.gov.sa/media/k32n2dlh/rdia_technology_transfer_blueprint-f.pdf",
+      "https://rdia.gov.sa/media/u13mk4l3/file.pdf"
+    ],
+    "feeds": [],
+    "notes": "الفحص الحي (GET مع User-Agent متصفح وبدونه): https://rdia.gov.sa/ → 200 text/html (102,869 بايت)؛ /reports/guidelines-regulations/ → 200 text/html (81,611 بايت)؛ /en/reports/guidelines-regulations/ → 200 text/html (63,994)؛ /media-center/news/ → 200 text/html (88,478)؛ /sitemap.xml → 200 text/xml (31,423 بايت، 78 <loc>)؛ /robots.txt → 200 text/plain (69 بايت) ويسمح للجميع ويعلن Sitemap. المسارات /circulars/ و/ar/circulars/ و/announcements/ و/regulations/ تعيد 404؛ /rss.xml و/ar/rss.xml و/en/rss.xml و/sitemap_index.xml تعيد 404؛ /feed و/ar/feed تعيد 404 HTML. صفحة القسم تضم 7 بطاقات مؤرخة: 2026-02-11 «إطار مناطق الابتكار» (/media/2jsnisrp/innovation-district-blueprint-feb-2026.pdf، 7.59MB)، 2025-10-20 «دليل الخدمات والممكنات الداعمة للابتكار بالمملكة 2025» (/media/3jrl111l/innovation-services-and-enablers-guide-2025-ar.pdf)، 2024-10-01 «دليل الباحثين والمبتكرين» (/media/v4ucluy0/researchers-innovators-guidebookv6-arb.pdf)، 2024-08-04 «دليل الإرشادات الوطني لمشتريات مواد البحث والتطوير والابتكار» (/media/ssibtrvp/national-procurement-guidelines-for-rdi-materials_2024_v3_09112024.pdf)، 2023-09-03 «الدليل الوطني لمكاتب نقل التقنية في المملكة العربية السعودية» (/media/k32n2dlh/rdia_technology_transfer_blueprint-f.pdf)، 2023-07-02 «لائحة منح البحوث الممولة من هيئة تنمية البحث والتطوير والابتكار» (/media/wigj2af3/...-10.pdf، 1.26MB)، 2023-09-10 «الوصول المفتوح إلى البنية التحتية البحثية الممولة من الحكومة في المملكة العربية السعودية» (/media/u13mk4l3/file.pdf، 832KB). فحص PDF المباشر أعاد 200 application/pdf لعدة ملفات (7.59MB و1.26MB و832KB). نموذج بحث الصفحة يشير إلى POST /umbraco/surface/Report/SearchReports مع ReportCategoryId=3241 وStartPublishDate/EndPublishDate و__RequestVerificationToken؛ جُرّب POST مع الكوكي والتوكن (urlencoded وmultipart) فأعاد HTTP 400 فارغ، لذا يُعتمد GET على الصفحة الكاملة. البحث المدمج /search/?term=تعميم يعيد 200 ويعرض أخبارًا عامة فقط بلا تعاميم. لا يوجد ذكر لكلمة «تعميم/تعاميم» في أي صفحة مفحوصة (القسم، الأخبار، الرئيسية). TLS يتحقق بنجاح بلا -k، ولا توجد ترويسات مطلوبة."
+  },
+  "limits": "لا يوجد قسم تعاميم رسمي ولا أرشيف تعاميم مؤرخ ولا خلاصة RSS/Atom ولا واجهة JSON/API؛ المحتوى المنظم الوحيد هو «الأدلة الاسترشادية واللوائح» (7 وثائق، آخرها 2026-02-11) ومعظمها أدلة استرشادية/لوائح وليست تعاميم وفق معيار المشروع (تُستبعد اللوائح/الأنظمة إلا ما كان ضوابط أو آليات تنفيذية). الصفحة تعرض كل العناصر في صفحة واحدة بلا ترقيم صفحات (?page=2 يعيد نفس المحتوى)، وبحث التواريخ عبر POST /umbraco/surface/Report/SearchReports يحتاج توكن حماية من التزوير وأعاد 400 في الاختبار، لذلك تُجلب الصفحة كاملة (81KB) ويُفلتر محليًا بالتاريخ. روابط PDF العربية داخل href مشفّرة كـ HTML entities (&#x...) وروابط بعض الملفات مسارات Umbraco بلا امتداد وصفي (file.pdf)، فيلزم html.unescape وبناء رابط مطلق من /media/. تواريخ البطاقات نصوص عربية (يوم شهر سنة) لا <time datetime>، وقد تظهر غير مرتبة زمنيًا (2023-09-10 بعد 2023-07-02) فيلزم فرزها محليًا. /en/ يعرض ملفات PDF مختلفة لبعض الأدلة (نسخ إنجليزية) فينبغي حفظ النسخة العربية كمصدر. لا حاجة لترويسات خاصة ولا لسقوط TLS ولا يوجد WAF/403؛ المشكلة الوحيدة غياب مصدر مخصص للتعاميم، فيُستكمل بالفحص الدوري للقسم والأخبار وبالمصادر الثانوية (بوادر/المسح اليدوي) عند الاشتباه."
+}
