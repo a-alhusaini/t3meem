@@ -17,11 +17,22 @@ The official listing `https://www.chamber.org.sa/chamber-service/isc/memos` (can
 
 ## Limits
 
-- No WAF/JS browser requirement observed; plain HTTP fetch with `User-Agent` and `Accept-Language: ar` works.
+- No WAF/JS browser requirement observed; plain HTTP fetch works. Browser headers/UA spoofing are **forbidden** by policy.
 - 423 listing pages must be traversed via `?page=N`; pagination is server-side.
 - Dates are in `<time datetime>` attributes, not link text; Arabic URL/PDF filenames are percent-encoded.
 - The site is the Eastern Province Chamber (غرفة الشرقية), not a consolidated portal for every Saudi chamber.
-- Harvest strategy: collect memo detail links from the paginated listing pages, then fetch each detail page to extract its `<time datetime>` date and `/documents/...pdf` attachment links.
+- Harvest strategy: collect memo detail links from the paginated listing pages, then fetch each detail page (HTML only) to extract its `<time datetime>` date and record the `/documents/...pdf` link as metadata. **Do not download the PDF files themselves** — see Compliance.
+
+## Compliance (link-only; audit 2026-12-26, verdict conditional → mitigated)
+
+All requests go through `common.fetch_page` (COMPLIANCE_FETCH_V1), which enforces:
+
+- **Honest UA:** `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` — no browser impersonation; the profile sends no custom `User-Agent` header (`headers: []`).
+- **robots.txt (RFC 9309 longest-match)** is fetched and evaluated programmatically before every request; disallowed/unavailable robots block the fetch. All used paths (`/chamber-service/isc/memos/`, `?page=N`, `/sitemap*.xml`, `/documents/` links as metadata) are currently allowed; `/admin/`, `/django-admin/`, `/search/`, `/en/search/`, `/api/` are never fetched.
+- **Rate limit cap:** no `Crawl-delay` in robots.txt, so the per-host polite delay applies (`T3MEEM_MIN_HOST_DELAY`, default 1.0s between requests to www.chamber.org.sa). If harvesting is expanded to all 423 pagination pages, keep the default delay (≈1 req/s cap, sequential, threads=1 at authority level), cache TTL 900s and `retries=1` — do not lower the delay or parallelize against this host.
+- **Strict TLS:** no `curl -k`; `insecure_fallback` requires the explicit operator env `T3MEEM_ALLOW_INSECURE_TLS=1` and is not used for this host.
+- **Link-only archiving (copyright):** the footer says «© 2026 غرفة الشرقية. جميع الحقوق محفوظة» and no terms clause grants republishing rights, so archive records for chamber items must stay `link_only=true` with `pdf/html/img = null`. Store only the official circular page URL (canonical `/chamber-service/isc/memos/<slug>/`), title, date, entity attribution (غرفة الشرقية / وزارة التجارة) and the official `/documents/` PDF link as metadata. The `sync_originals`/`auto_ingest`/`uqn_issue` pipelines must not download or re-host PDF/HTML for this site, and `assets/pdf|html/` must not be repopulated without written permission from غرفة الشرقية.
+- **Periodic review:** re-check `robots.txt`, `/policy/` and `/privacy/` on each cycle and record the result in `_data/sweep_log.json`.
 
 ## Proof command
 
