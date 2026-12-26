@@ -1,0 +1,86 @@
+{
+  "id": "muhu",
+  "authority": "وزارة الحج والعمرة",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي (haj.gov.sa) مبني على Next.js/Sitecore ويعرض الوثائق والأخبار عبر واجهتين رسميتين JSON تحت /s-core/customApi: واجهة مكتبة الوثائق (Document-Library/GetAll) التي تضم 21 وثيقة حالية بينها 3 ضمن تصنيف «تعليمات وتعاميم»، وواجهة أخبار الوزارة (News/GetAll) التي تضم 297 خبرًا/إعلانًا. المتصفح الكامل (Chrome) يواجه تحدي Cloudflare 403، بينما User-Agent مختصر مثل Mozilla/5.0 يُقبل، لذلك تُستخدم ترويسة User-Agent: Mozilla/5.0 مع الواجهات. sitemap.xml الرسمي يعمل كذلك كفهرس احتياطي لكل روابط الوثائق والأخبار.",
+  "listing": "https://haj.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1",
+      "kind": "json-api",
+      "headers": [
+        "User-Agent: Mozilla/5.0",
+        "Accept: application/json"
+      ],
+      "note": "واجهة مكتبة الوثائق الرسمية (الأنظمة واللوائح والتعليمات والتعاميم): تعيد JSON بحقول total/pageNumber/items، ولكل عنصر title وdescription.value وdocumentStatus وdocumentNumber وdocumentFileUrl.url (PDF مباشر) وcategories[].categoryId/categoryName وdate وitemId وitemPath. تدعم كذلك Search وCategory وSortBy وPageSize/PageNumber."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483",
+      "kind": "json-api",
+      "headers": [
+        "User-Agent: Mozilla/5.0",
+        "Accept: application/json"
+      ],
+      "note": "تصفية الواجهة على تصنيف «تعليمات وتعاميم» وحده (Category GUID: f7c3840f-b19a-4033-91cc-c1585ef4d483)؛ تعيد حاليًا 3 وثائق. التصنيفات الأخرى: اللوائح والأنظمة b3ffd2d3-ef13-4f55-b3cc-e91519002623، شروط وضوابط fbf94295-30c7-4aef-bdf7-d7ddd045765d، أدلة إجرائية 1569ceee-e0d2-4f8a-b09a-5f9bccc7306e، مستندات إضافية c360a261-588c-4d49-acec-770459de295a."
+    },
+    {
+      "url": "https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1",
+      "kind": "json-api",
+      "headers": [
+        "User-Agent: Mozilla/5.0",
+        "Accept: application/json"
+      ],
+      "note": "واجهة أخبار الوزارة الرسمية (الإعلام/الإعلانات): 297 عنصرًا مرتبة تنازليًا بالتاريخ؛ الحقول title وdescription.value وpublishDate وitemPath وimageItem. الصفحات عبر PageNumber=1..3 (PageSize=100) أو PageSize=200."
+    },
+    {
+      "url": "https://haj.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "خريطة الموقع الرسمية (نحو 4,830 رابطًا بجميع اللغات، منها 686 رابطًا عربيًا) وتضم روابط صفحات الأنظمة واللوائح وأخبار الوزارة/الإعلانات مع lastmod؛ تصلح كفهرس احتياطي لاكتشاف الروابط الجديدة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+      "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+      "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH",
+      "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services/AR-Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services.pdf",
+      "https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH/AR-Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH.pdf",
+      "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules",
+      "https://haj.gov.sa/ar/Media-Center/Ministry-News/2026/The-Ministry-of-hajj-and-umrah-announces-the-start-of-registration-hajj-from-within-the-Kingdom",
+      "https://haj.gov.sa/ar/Media-Center/Ministry-News/2026/Saudi-Customer-Experience-Award"
+    ],
+    "feeds": [],
+    "notes": "تم اكتشاف واجهة Document-Library/GetAll داخل حزمة JavaScript الأمامية (8081.cfd2be17b019df63.js) الذي يستدعي https://haj.gov.sa/s-core/customApi/Document-Library/GetAll مع المعاملات Language وPageSize وPageNumber وSearch وSortBy وCategory. الاستجابة الحية أعادت HTTP 200 ونوع application/json: مكتبة الوثائق total=21 كلها بحالة «ساري» (15 لوائح وأنظمة، 3 تعليمات وتعاميم، 2 شروط وضوابط، 1 مستندات إضافية)، وأحدث وثيقة «اللائحة التنفيذية لنظام مقدمي خدمة حجاج الخارج» بتاريخ 2026-06-24 ورقم 22. وثائق «تعليمات وتعاميم» الثلاث: «إجراءات عمل لجنة النظر في مخالفات خدمة حجاج الداخل» (رقم 2، 2021-10-28)، «كتيب التعليمات المنظمة لشؤون الحج عام 1443هـ» (رقم 30، 2021-09-14)، «التصريح الأمني للشركات والمؤسسات العاملة في مجال خدمات معتمري الخارج رجب 1437هـ» (رقم 30، 2021-09-14)، ولكل منها رابط PDF مباشر تحت /-/media/Project/HAJJ/PDF-and-FILES/Document-Library/. واجهة News/GetAll أعادت HTTP 200 وtotal=297 (أحدثها 2026-12-24 «وزارة الحج والعمرة تعلن بدء تسجيل بيانات الراغبين في الحج من داخل المملكة» ثم 2026-12-20 «تطبيق نسك يحصد 5 جوائز» ثم 2026-12-13 ثم 2026-12-10 ثم 2026-12-09). المعامل Sortby=DATE_DESCENDING على News/GetAll يعيد HTTP 500 بينما الترتيب الافتراضي تنازلي بالتاريخ؛ Category في Document-Library يتطلب GUID التصنيف (القيمة الرقمية 3 تعيد 400 Invalid Category ID). sitemap.xml يعيد HTTP 200 ونحو 1.03MB ويضم 686 رابطًا عربيًا منها 22 صفحة أنظمة ولوائح و298 رابط أخبار لسنة 2026. صفحات الويب /ar و/ar/About-the-ministry/Regulations-and-Rules و/ar/Media-Center/Ministry-News تعمل أيضًا بـ User-Agent: Mozilla/5.0 (HTTP 200) لكنها تعرض قائمة الوثائق/الأخبار عبر JavaScript فقط (HTML الثابت لا يسرد الروابط). فحوصات RSS/Atom/API البديلة: /rss.xml و/feed و/ar/rss.xml و/sitemap_index.xml و/ar/sitemap.xml و/api كلها تعيد HTTP 200 بنوع text/html (صفحة SPA وليست خلاصة)، بينما /api/sitemap يعيد نفس sitemap.xml.",
+    "api_fields": {
+      "Document-Library/GetAll": [
+        "total",
+        "pageNumber",
+        "items[].title",
+        "items[].description.value",
+        "items[].documentStatus",
+        "items[].documentNumber",
+        "items[].documentFileUrl.url",
+        "items[].categories[].categoryId",
+        "items[].categories[].categoryName",
+        "items[].date",
+        "items[].itemId",
+        "items[].itemPath"
+      ],
+      "News/GetAll": [
+        "total",
+        "pageNumber",
+        "items[].title",
+        "items[].description.value",
+        "items[].publishDate",
+        "items[].itemId",
+        "items[].itemPath",
+        "items[].imageItem"
+      ]
+    }
+  },
+  "limits": "جدار Cloudflare يحجب المتصفحات كاملة الترويسة (User-Agent Chrome الحديث يعيد 403 وصفحة «Just a moment...») بينما User-Agent مختصر Mozilla/5.0 أو curl يعيد 200؛ لذا يجب تثبيت User-Agent: Mozilla/5.0 وعدم محاكاة Chrome الكامل. مكتبة الوثائق صغيرة ومحدودة (21 وثيقة فقط، و3 ضمن تعليمات وتعاميم) ولا يوجد فيها أرشيف تعاميم يومية؛ التعاميم/الإعلانات الحديثة تظهر ضمن أخبار الوزارة (297 عنصرًا) التي تخلط الأخبار الصحفية بالإعلانات التنظيمية. الواجهتان مستخدمتان من الموقع الرسمي وتقعان تحت /s-core/customApi (robots.txt يمنع /api/ و/sitecore/ فقط) وقد تتغير أسماء الحقول/المسار عند تحديث الموقع. الصفحات HTML تعتمد JavaScript لعرض القوائم فلا يُعتمد على استخراج روابطها من HTML الثابت. لا توجد خلاصة RSS/Atom حقيقية. روابط PDF النسبية تبدأ بـ /-/media/... ويجب إكمالها بـ https://haj.gov.sa. ترتيب News/GetAll الافتراضي تنازلي بالتاريخ؛ لا ترسل Sortby=DATE_DESCENDING لأنه يسبب HTTP 500. TLS عادي يعمل دون -k."
+}
