@@ -1,0 +1,207 @@
+{
+  "id": "moc",
+  "authority": "وزارة الثقافة",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت جميع مصادر وزارة الثقافة الحية: البروفايل _data/fetch_profiles/moc.json (استراتيجية json-api؛ صفحتا المركز الإعلامي والأنظمة واللوائح وخريطة الموقع وواجهتا POST /s-core/api/Search/GetAll و/s-core/api/LawAndRegulation/GetAll)، والإدراج https://www.moc.gov.sa/ في _data/authorities.json، وdocs/fetch/moc.md، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt يعيد HTTP 200 (111 bytes) بقاعدة User-agent: * وAllow: / وDisallow: /modules/pages/search-results وبلا Crawl-delay. البروفايل يدرج فعليًا رابط نتائج البحث https://www.moc.gov.sa/Modules/Pages/Search-Results?search=تعميم ضمن fetch_urls، والخادم يعامل المسار دون حساسية لحالة الأحرف (النسخ الصغيرة والمختلطة والكبيرة تعيد نفس الصفحة 163,749 bytes)، والبروفايل نفسه يقر أن robots يحجب /modules/pages/search-results، ومع ذلك يجلبه inspect_websites.py وverify_site_profile.py آليًا بلا فحص robots؛ لذلك المكوّن Disallowed والحكم noncompliant. بقية المسارات (Newslist، LawsAndRegulations، sitemap.xml، صفحات التفاصيل، وواجهتا POST و/api/graphql غير المستخدمة) مسموحة. شروط الاستخدام الرسمية (العربية والإنجليزية) لا تمنع scraping/crawling صراحةً لكنها تقصر الاستخدام على الاستخدام الشخصي وتمنع اعتراض التشغيل والحمل الكبير، وتمنع النسخ/الاستنساخ/النشر العلني أو التجاري دون موافقة خطية مسبقة؛ الأرشيف حاليًا لا يحتوي أي عنصر أو أصل من moc.gov.sa فلا توجد إعادة استضافة فعلية. البروفايل يستخدم common.UA المزيف (Chrome/122) وdocs/fetch يوصي بمتصفح عادي، مع أن UA صادق مثل curl/8.0 أو t3meem-archive/1.0 يعمل 200؛ وTLS يتحقق حاليًا دون -k رغم تسجيل tls_insecure سابقًا. لا توجد مكوّنات مجمّعة (bawadir/arbiter/rufof) لهذه الجهة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/moc.json — fetch_urls الرسمية المسموحة (المركز الإعلامي، الأنظمة واللوائح، sitemap.xml)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Newslist",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations",
+        "https://www.moc.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.moc.gov.sa/robots.txt (وhttps://moc.gov.sa/robots.txt) أعاد HTTP 200 text/plain، 111 bytes، Last-Modified Tue, 22 Sep 2026 05:52:52 GMT: «User-agent: *\\nAllow: /\\nDisallow: /modules/pages/search-results\\n\\nSitemap: https://www.moc.gov.sa/sitemap.xml». لا Crawl-delay ولا مجموعة UA خاصة. وفق RFC 9309 longest-match، مسارات /Modules/Pages/Newslist و/Modules/Pages/About-the-Ministry/LawsAndRegulations و/sitemap.xml لا تطابق Disallow، وأطول قاعدة مطابقة هي Allow: / (طول 1) فتكون مسموحة لكلٍّ من common.UA (Chrome/122) وأي UA آخر يطابق *. الجلب الحي: Newslist 200 text/html 179,198 bytes؛ LawsAndRegulations 200 178,748 bytes؛ sitemap.xml 200 application/xml 1,424,181 bytes يضم 2058 <loc> على المضيف www.moc.gov.sa فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/en/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/Modules/Pages/Privacy-Policy",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/OpenData"
+      ],
+      "terms_findings": "الشروط العربية (https://www.moc.gov.sa/Modules/Pages/Terms-of-use، 200، 209,299 bytes) تنص على أن البوابة «متاح لاستخدامك الشخصي» وتقيّد الاستخدام ببنود منها «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وبند حقوق الملكية يسمح فقط بالاستخدام «الشخصي وغير الربحي» مع الإشارة إلى الوزارة كمصدر ويمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة … للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». لا يوجد نص صريح يذكر scraping/crawling/bots/data mining ولا شروط API منشورة. النسخة الإنجليزية /en/Modules/Pages/Terms-of-use (200، 194,461 bytes) تؤكد المنع نفسه. سياسة الخصوصية (200، 265,648 bytes) تلزم بـ«احترام حقوق الملكية الفكرية للمحتوى المنشور وعدم استخدامه لأغراض تجارية دون تصريح». صفحة البيانات المفتوحة (200، 195,361 bytes) تخص إعادة استخدام مجموعات البيانات المفتوحة القابلة للقراءة الآلي (CSV/XLS/JSON/XML) مع مراعاة الترخيص والنسبة للمصدر ولا ترخص أخبار/تعاميم الموقع.",
+      "issues": [
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/probe_authorities.py؛ السماح لهذه المسارات ناتج عن شكلها الحالي فقط",
+        "البروفايل لا يضبط User-Agent فيستخدم common.UA (Chrome/122 مزيف) ولا يذكر t3meem أو جهة اتصال",
+        "بند حقوق الملكية يمنع النسخ/الاستنساخ/النشر العلني أو التجاري دون موافقة خطية مسبقة؛ يجب الإبقاء على الأرشيف link-only وعدم إعادة استضافة PDF/HTML كاملة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/moc.json — fetch_urls[2]: صفحة نتائج البحث /Modules/Pages/Search-Results (المسار المحظور في robots.txt)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Search-Results?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt على https://www.moc.gov.sa/robots.txt (HTTP 200، 111 bytes) يتضمن «Allow: /» ثم «Disallow: /modules/pages/search-results». مسار الطلب هو /Modules/Pages/Search-Results?search=تعميم وهو نفس مورد البحث الذي يحظره robots؛ الخادم يعامل المسار دون حساسية لحالة الأحرف: الجلب الحي لـ /modules/pages/search-results?search=تعميم و/Modules/Pages/Search-Results?search=تعميم و/MODULES/PAGES/SEARCH-RESULTS?search=تعميم أعاد لكلٍّ منها HTTP 200 text/html بنفس الحجم 163,749 bytes ونفس العنوان <title>الأعوام الثقافية</title>. ملاحظة RFC 9309 تقول إن المطابقة SHOULD حساسة لحالة الأحرف، لكن المورد الفعلي واحد والبروفايل نفسه يذكر: «ملاحظة: robots.txt يحجب /modules/pages/search-results عن الزحف لكنها تعمل للقراءة البرمجية»؛ لذلك يجب التعامل مع الطلب كمخالفة لـ robots (Disallow أطول من Allow: /) وليس كمسموح شكليًا. ينطبق على كلٍّ من common.UA (Chrome/122) وأي UA آخر يطابق *. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/en/Modules/Pages/Terms-of-use"
+      ],
+      "terms_findings": "المسار مستخدم رغم حظر robots، والبروفايل نفسه يعترف بذلك؛ كما أن الشروط تقصر الاستخدام على الاستخدام الشخصي وتمنع اعتراض التشغيل والحمل الكبير والنسخ/النشر العلني أو التجاري دون إذن خطي. استدعاء صفحة نتائج البحث ليس ضروريًا لاكتشاف التعاميم (يمكن الاعتماد على sitemap.xml وصفحتي القسم وواجهتي POST الرسميتين المستدعتين من الموقع).",
+      "issues": [
+        "مخالفة robots.txt قائمة: fetch_urls يحتوي https://www.moc.gov.sa/Modules/Pages/Search-Results?search=... وrobots.txt يحظر /modules/pages/search-results (والخادم يطابق الحالة دون حساسية)",
+        "inspect_websites.py (الذي يستدعيه monitor.py وci.sh يوميًا) يجلب كل مصادر fetch_urls بما فيها هذا المسار بلا فحص robots",
+        "verify_site_profile.py --live يجلب جميع مصادر البروفايل الأربعة (sources[:6]) ومنها هذا المسار المحظور",
+        "البروفايل يوصّف الحظر في note لكنه يبرر الجلب بأن الصفحة «تعمل للقراءة البرمجية» — تجاوز مقصود لـ robots.txt"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/moc.json — واجهتا JSON الرسميتان المستدعاتان من الموقع (POST): Search/GetAll وLawAndRegulation/GetAll",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.moc.gov.sa/s-core/api/Search/GetAll",
+        "https://www.moc.gov.sa/s-core/api/LawAndRegulation/GetAll"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المساران يبدآن بـ /s-core/api/ ولا يطابقان أي بند Disallow في robots.txt (الوحيد Disallow: /modules/pages/search-results)؛ أطول قاعدة مطابقة Allow: / فتكون مسموحة لكل UA يطابق *. لا Crawl-delay. الجلب الحي بـ POST وContent-Type: application/json: Search/GetAll أعاد HTTP 200 application/json 53,920 bytes (TotalItemsCount=195) مع كلٍّ من UA «curl/8.0» وUA Chrome/122 المزيف؛ LawAndRegulation/GetAll أعاد HTTP 200 application/json 12,694 bytes (TotalItemsCount=30). GET على Search/GetAll يعيد 405 «The requested resource does not support http method 'GET'»، وHEAD حجبته WAF F5 بصفحة Request Rejected (246 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/en/Modules/Pages/Terms-of-use"
+      ],
+      "terms_findings": "لا توجد شروط API عامة منشورة لهاتين الواجهتين؛ هما واجهتا تطبيق Sitecore داخليتان اكتُشفتا من حزم JavaScript الأمامية (/s-core/api/...). الشروط لا تمنع الوصول البرمجي صراحةً لكنها تقصر الاستخدام على الاستخدام الشخصي وتمنع اعتراض التشغيل والحمل الكبير والنسخ/النشر العلني أو التجاري دون إذن خطي. المساران مسموحان في robots.txt، والوتيرة الموثقة منخفضة (صفحات صغيرة محدودة)، لكن يجب عدم توسيعهما أو تجاوز WAF والاكتفاء بالحمولات الموثقة.",
+      "issues": [
+        "واجهتان داخليتان غير موثقتين علنًا (Sitecore application APIs) بلا شروط استخدام API منشورة؛ استُكشفتا من JS",
+        "الإرشاد في docs/fetch/moc.md يوصي بـ«User-Agent متصفح عادي» لطلبات POST مع أن UA صادق مثل curl/8.0 أو t3meem-archive/1.0 يعمل 200",
+        "البروفايل يذكر أيضًا POST /api/graphql و/s-core/api/AwardsMediaCenter/GetAll ضمن الاستكشاف؛ GraphQL يرد 200 لـ { __typename } وAwardsMediaCenter حجبته WAF F5، وكلاهما غير مستخدم في fetch_urls أو أي سكربت نشط"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — الإدراج https://www.moc.gov.sa/ والجالب العام وصفحات التفاصيل المكتشفة",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.moc.gov.sa/",
+        "https://www.moc.gov.sa/Modules/Pages/Newslist",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations",
+        "https://www.moc.gov.sa/Modules/Pages/Search-Results?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+        "https://www.moc.gov.sa/sitemap.xml",
+        "https://www.moc.gov.sa/Modules/Pages/Sitemap",
+        "https://www.moc.gov.sa/Modules/Pages/Newslist/moc%20ar%20-%20buying%20art",
+        "https://www.moc.gov.sa/Modules/Pages/Newslist/moc%20ar%20-%20National%20record",
+        "https://www.moc.gov.sa/Modules/Pages/Newslist/MOC%20-%2036",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations/Regulations%20Handicrafts",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations/Financial%20Regulations"
+      ],
+      "robots": "partial",
+      "robots_evidence": "robots.txt: «User-agent: *\\nAllow: /\\nDisallow: /modules/pages/search-results\\n\\nSitemap: https://www.moc.gov.sa/sitemap.xml» (HTTP 200، 111 bytes، بلا Crawl-delay). الإدراج https://www.moc.gov.sa/ (200، 281,938 bytes) وصفحات Newslist/LawsAndRegulations/sitemap.xml وصفحات التفاصيل الخمس المكتشفة و/Modules/Pages/Sitemap (200، 184,350 bytes) كلها مسموحة. لكن نفس خط الأنابيب (inspect_websites.py وverify_site_profile.py --live) يجلب مصدر البروفايل /Modules/Pages/Search-Results?search=... المحظور بـ Disallow: /modules/pages/search-results (نفس المورد على خادم غير حساس لحالة الأحرف)، ولذلك حالة المكوّن partial. صفر مسارات PDF/RSS مستخدمة، وsitemap.xml يضم 2058 رابطًا على www.moc.gov.sa فقط دون ملفات PDF؛ فحوص RSS الأربعة (/rss.xml، /feed، /ar/rss.xml، /en/rss.xml) أعادت 404؛ لا مدخل moc في _data/feeds.json.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/en/Modules/Pages/Terms-of-use",
+        "https://www.moc.gov.sa/Modules/Pages/Privacy-Policy",
+        "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/OpenData"
+      ],
+      "terms_findings": "سلوك الجالب منخفض الوتيرة: inspect_websites.py يجلب مصادر البروفايل ثم حتى صفحتين داخليتين، monitor.py يستدعي inspect_websites.py، coverage_audit.py يعامل moc كفحص يدوي auth:moc ولا يجلب الموقع، probe_authorities.py يجلب الإدراج فقط ويكتشف /Modules/Pages/Sitemap ولا يجد خلاصة RSS؛ الكاش 900 ثانية، retries=1، timeout 20–35s، وthread pool 12 على مستوى الجهات مع معالجة متسلسلة لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا. لا يوجد تجاوز CAPTCHA/تسجيل دخول/paywall/WAF ولا ترويسات خفية، لكن common.UA مزيف (Chrome/122) وinsecure_fallback=True قد يسقط إلى curl -k تلقائيًا؛ حاليًا TLS يتحقق دون -k (ssl_verify_result=0) رغم أن inspection_state.moc بتاريخ 2026-12-22 سجّل tls_insecure=true. غياب فحص robots/Crawl-delay برمجيًا أدى إلى جلب مسار البحث المحظور.",
+      "issues": [
+        "inspect_websites.py يبني sources من fetch_urls ويجلب كل source (السطور 462–482 و534–545) بلا فحص robots، فيجلب Search-Results المحظور في كل دورة day CI",
+        "verify_site_profile.py --live يجلب sources[:6] كلها ومنها Search-Results المحظور (تحقق حي ناجح 2026-12-26)",
+        "لا قراءة لـ robots.txt ولا تطبيق RFC 9309/Crawl-delay في common.fetch_page أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py",
+        "common.UA = Mozilla/5.0 ... Chrome/122 (UA متصفح مزيف غير وصفي لا يذكر t3meem أو جهة اتصال)؛ البروفايل headers=[] فيستخدمه تلقائيًا",
+        "insecure_fallback=True في common.fetch_page يسقط صامتًا إلى curl -k عند أخطاء TLS؛ TLS لـ moc يتحقق حاليًا دون -k لكن السجل السابق يسجل tls_insecure=true والحماية الوقائية غير مفعّلة",
+        "الأرشيف الحالي لا يحوي أي سند/أصل من وزارة الثقافة (0 في circulars.json وmanual_items.json وassets)، لذا لا إعادة استضافة فعلية الآن؛ لكن أي أرشفة كاملة لـ PDF/HTML مستقبلًا تخالف بند حقوق الملكية دون إذن خطي"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://www.moc.gov.sa/robots.txt وhttps://moc.gov.sa/robots.txt يعيد HTTP 200 text/plain (111 bytes، Last-Modified Tue, 22 Sep 2026 05:52:52 GMT): «User-agent: *\\nAllow: /\\nDisallow: /modules/pages/search-results\\n\\nSitemap: https://www.moc.gov.sa/sitemap.xml»؛ لا Crawl-delay ولا مجموعة UA خاصة. كل UA المستخدم (common.UA = Chrome/122 وأي UA آخر) يطابق User-agent: *.",
+    "مخالفة robots قائمة: البروفايل يدرج https://www.moc.gov.sa/Modules/Pages/Search-Results?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85 ضمن fetch_urls[kind=section]، وrobots.txt يحظر /modules/pages/search-results. الجلب الحي للمسارات /modules/pages/search-results و/Modules/Pages/Search-Results و/MODULES/PAGES/SEARCH-RESULTS أعاد نفس الصفحة HTTP 200 text/html 163,749 bytes وعنوان <title>الأعوام الثقافية</title>، أي أن الخادم غير حساس لحالة الأحرف والمورد هو نفسه المحظور؛ كما أن note البروفايل نفسه يقر: «ملاحظة: robots.txt يحجب /modules/pages/search-results عن الزحف لكنها تعمل للقراءة البرمجية». وفق RFC 9309 المطابقة SHOULD حساسة لحالة الأحرف، لكن التعامل المتحفظ مع مورد مطابق على خادم غير حساس لحالة الأحرف واعتراف البروفايل بالحظر يوجب تصنيفه Disallowed؛ المخالفة تتكرر آليًا عبر inspect_websites.py (المستدعى من monitor.py وci.sh) وverify_site_profile.py --live.",
+    "بقية المسارات المستخدمة مسموحة في robots.txt: /، /Modules/Pages/Newslist، /Modules/Pages/About-the-Ministry/LawsAndRegulations، /sitemap.xml، /Modules/Pages/Sitemap، صفحات التفاصيل الخمس في discovered.circular_urls، وواجهتا POST /s-core/api/Search/GetAll و/s-core/api/LawAndRegulation/GetAll، و/api/graphql (المستكشف غير المستخدم). لا Crawl-delay.",
+    "جرد المصادر الحية للمضيف الوحيد www.moc.gov.sa: الإدراج https://www.moc.gov.sa/ (200، 281,938 bytes)؛ fetch_urls الأربعة: Newslist (200، 179,198 bytes)، LawsAndRegulations (200، 178,748 bytes)، Search-Results (200، 163,749 bytes لكنه محظور)، sitemap.xml (200 application/xml، 1,424,181 bytes، 2058 <loc> كلها على www.moc.gov.sa وبلا PDF)؛ واجهتا POST: Search/GetAll (200 JSON 53,920 bytes، TotalItemsCount=195؛ GET 405؛ HEAD حجب WAF) وLawAndRegulation/GetAll (200 JSON 12,694 bytes، TotalItemsCount=30)؛ GraphQL POST /api/graphql (200 JSON لـ { __typename }) و/s-core/api/AwardsMediaCenter/GetAll (حجب WAF حسب discovered.notes) مستكشفان وغير مستخدمين في fetch_urls/السكربتات؛ صفحات التفاصيل الخمس 200 (buying art 180,488 bytes، Regulations Handicrafts 165,348 bytes)؛ /Modules/Pages/Sitemap (200، 184,350 bytes). لا RSS/Atom (/rss.xml، /feed، /ar/rss.xml، /en/rss.xml كلها 404) ولا مدخل moc في _data/feeds.json. لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy. المضيفات الأخرى المذكورة في التذييل (open.data.gov.sa، sdaia.gov.sa، vision2030.gov.sa) روابط خارجية فقط وليست مصادر جلب.",
+    "الشروط الرسمية موجودة: صفحة «الشروط والأحكام» https://www.moc.gov.sa/Modules/Pages/Terms-of-use (200، 209,299 bytes، «شروط الاستخدام»؛ النسخة الإنجليزية /en/Modules/Pages/Terms-of-use 200، 194,461 bytes «Terms of use»)، و«سياسة الخصوصية» https://www.moc.gov.sa/Modules/Pages/Privacy-Policy (200، 265,648 bytes)، و«البيانات المفتوحة» https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/OpenData (200، 195,361 bytes). مرشحات الفحص المسبق: صفحتا الابتعاث الثقافي (200، 210,763 و216,702 bytes) صفحتا خدمة وليستا شروطًا؛ وسياسة سهولة الوصول تشير إلى /Modules/Pages/Privacy-Policy وهي صفحة الخصوصية وسهولة الوصول؛ منصة البيانات المفتوحة open.data.gov.sa أعادت 244 bytes؛ صفحة استراتيجية سدايا فشلت TLS (curl 56 unexpected eof) وهي خارج نطاق الموقع.",
+    "لا يوجد في شروط الوزارة نص صريح يمنع scraping/crawling/bots/data mining أو يذكر API terms. لكن: (أ) «هذا الموقع الإلكتروني ... متاح لاستخدامك الشخصي»؛ (ب) «القيود» تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الوزارة»؛ (ج) «حقوق الملكية» تسمح فقط بـ«المستخدم الشخصي وغير الربحي» مع الإشارة إلى الوزارة مصدرًا وتمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة … للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة» و«يمنع منعاً باتاً أي تعديل». النسخة الإنجليزية تؤكد ذلك. صفحة البيانات المفتوحة ترخص إعادة استخدام البيانات المفتوحة (CSV/XLS/JSON/XML) بشروط الترخيص والنسبة للمصدر ولا تغطي الأخبار/التعاميم.",
+    "سلوك الجالب: common.UA = Mozilla/5.0 ... Chrome/122 (متصفح مزيف غير وصفي) والبروفايل headers=[] وdocs/fetch يوصي بـ«User-Agent متصفح عادي»؛ لكن الفحص الحي أثبت أن UA الصريح curl/8.0 وt3meem-archive/1.0 وMozilla/5.0 تعمل 200 على الصفحات وواجهتي POST، فلا حاجة لانتحال متصفح. لا تجاوز WAF/CAPTCHA/login/paywall/ترويسات خفية. TLS يتحقق حاليًا دون -k (curl ssl_verify_result=0، HTTP 200)، بينما inspection_state.moc (2026-12-22) وauthority_probe سجلا tls_insecure=true وcommon.fetch_page يحتفظ بـ insecure_fallback=True (curl -k صامت). الوتيرة منخفضة ومهذبة: مصادر قليلة + حتى صفحتين، كاش 900s، retries=1، timeout 20–35s، معالجة متسلسلة لكل جهة، منع PDF آليًا عبر EXCLUDE_EXT.",
+    "الأرشيف الحالي لا يعيد نشر أي محتوى من moc.gov.sa: _data/circulars.json و_data/manual_items.json لا يحتويان «moc.gov.sa» أو «وزارة الثقافة» (0 نتائج)، ولا توجد ملفات/لقطات moc في assets؛ لذا لا توجد مخالفة إعادة توزيع فعلية الآن. أي إضافة لاحقة بنسخ PDF/HTML كاملة أو نصوص مستنسخة علنًا/تجاريًا ستخالف بند حقوق الملكية ما لم يوجد إذن كتابي مسبق.",
+    "المجمّعات: لا يوجد عنصر/جهة moc أو moc.gov.sa في _data/bawadir_window.json (1478 عنصرًا، 2026-09-21..2026-12-22) ولا في _data/arbiter_items.json ولا في _data/watch_state.json، ومدخل authorities.moc لا يحمل bawadir_id؛ لذلك لا تُدرج مكوّنات aggregator ولا توجد مسألة GLOBAL/SHARED لهذه الجهة."
+  ],
+  "required_changes": [
+    "إزالة https://www.moc.gov.sa/Modules/Pages/Search-Results?search=... من fetch_urls في _data/fetch_profiles/moc.json (وتحديث docs/fetch/moc.md وملاحظة الحظر) وعدم طلب أي مسار يطابق /modules/pages/search-results بأي حالة أحرف؛ الاكتفاء بصفحتي Newslist وLawsAndRegulations وsitemap.xml وواجهتي POST الرسميتين.",
+    "إضافة قراءة robots.txt وتخزينه مؤقتًا وتطبيق RFC 9309 longest-match قبل كل طلب في common.fetch_page (مع اعتبار متحفظ لحالة الأحرف للمسارات على خوادم غير حساسة للحالة أو normalization للحروف الصغيرة)، وتخطي/تسجيل المسارات المحظورة، ودعم Crawl-delay؛ واستدعاؤه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "استبدال User-Agent المزيف Chrome/122 في common.UA بوكيل وصفي صادق مثل t3meem-archive/1.0 (+رابط/بريد تواصل)، وإزالة توصية «User-Agent متصفح عادي» من docs/fetch/moc.md؛ الفحص الحي أثبت قبول الوكلاء الصادقين بـ 200.",
+    "جعل insecure_fallback/curl -k قرارًا صريحًا اختياريًا مسجلًا لكل مضيف بدل الإسقاط الصامت عند أخطاء TLS، مع إبقاء التحقق الصارم (TLS الحالي لـ moc ناجح دون -k) ومراقبة tls_insecure في inspection_state.",
+    "إبقاء الأرشيف link-only لوزارة الثقافة: عدم إعادة نشر ملفات PDF أو لقطات HTML كاملة أو نصوص مستنسخة أو أعمال مشتقة علنًا/تجاريًا دون موافقة خطية مسبقة من الوزارة؛ الاكتفاء بالبيانات الوصفية والمقتطف القصير ورابط المصدر الرسمي والإسناد الصريح لوزارة الثقافة، وعدم تعديل المحتوى أو استخدام الشعارات/الصور، وعدم اعتبار صفحة البيانات المفتوحة ترخيصًا للأخبار/التعاميم.",
+    "اعتبار واجهتي /s-core/api/Search/GetAll و/s-core/api/LawAndRegulation/GetAll واجهات تطبيق داخلية غير موثقة بلا شروط API عامة: عدم توسيع الحمولات/الوتيرة أو محاولة تجاوز WAF، وتفضيل الصفحات الرسمية وsitemap.xml للاكتشاف، وطلب إذن/قناة رسمية قبل أي حصد موسّع، وعدم استخدام /api/graphql أو /s-core/api/AwardsMediaCenter/GetAll غير النشطين."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة المنخفضة الحالية: مصادر قليلة + حتى صفحتين مكتشفتين، كاش 900 ثانية، retries=1، timeout 20–35s، ومعالجة متسلسلة لكل جهة، مع منع تنزيل PDF آليًا عبر EXCLUDE_EXT.",
+    "الاحتفاظ بالتحقق الصارم من TLS (ssl_verify_result=0 دون -k) وعدم تفعيل -k لموقع الوزارة، وتسجيل أي انخفاض مستقبلي في السلسلة بدل تجاوزه صامتًا.",
+    "الإسناد الصريح لـ«وزارة الثقافة» ورابط المصدر الرسمي في أي عرض مستقبلي، وعدم الإيحاء برعاية رسمية أو استخدام تجاري، وعدم استخدام شعارات/صور الوزارة.",
+    "مراجعة robots.txt (آخر تعديل 2026-09-22) وصفحات الشروط/الخصوصية/البيانات المفتوحة دوريًا وتسجيل الفحص في _data/sweep_log.json قبل توسيع الحصد.",
+    "التأكد قبل إضافة أي سند مستقبلي من عدم نسخ/إعادة استضافة محتوى الوزارة علنًا، أو الحصول على موافقة كتابية مسبقة من الوزارة عند الحاجة للأرشفة الكاملة."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.moc.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /modules/pages/search-results\n\nSitemap: https://www.moc.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain، 111 bytes، Last-Modified Tue, 22 Sep 2026 05:52:52 GMT؛ لا Crawl-delay ولا مجموعة UA خاصة؛ https://moc.gov.sa/robots.txt يعيد نفس المحتوى. كل UA يطابق User-agent: *."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Search-Results?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+      "quote": "HTTP 200 text/html 163,749 bytes — <title>الأعوام الثقافية</title>؛ والنسخ /modules/pages/search-results و/MODULES/PAGES/SEARCH-RESULTS تعيد نفس الحجم والعنوان",
+      "note": "المسار مدرج في fetch_urls ويُجلب آليًا؛ robots.txt يحظر /modules/pages/search-results والخادم يطابق الحالة دون حساسية، وnote البروفايل نفسه يقول: «ملاحظة: robots.txt يحجب /modules/pages/search-results عن الزحف لكنها تعمل للقراءة البرمجية»."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+      "quote": "هذا الموقع الإلكتروني لوزارة الثقافة ... متاح لاستخدامك الشخصي ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الوزارة.",
+      "note": "HTTP 200 text/html 209,299 bytes، صفحة «شروط الاستخدام»؛ لا نص صريح يمنع scraping/crawling لكن الاستخدام شخصي ويمنع اعتراض التشغيل والحمل الكبير."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Terms-of-use",
+      "quote": "فيسمح فقط للمستخدم الشخصي وغير الربحي بالاستفادة من محتوى الموقع ... مع ضرورة الإشارة إلى أن موقع وزارة الثقافة هو مصدر ذلك المحتوى ... فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذا الموقع للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من موقع وزارة الثقافة ... ويمنع منعاً باتاً أي تعديل لأي من محتويات الموقع.",
+      "note": "بند «حقوق الملكية»؛ يمنع النسخ/الاستنساخ/النشر العلني أو التجاري دون موافقة خطية مسبقة ويشترط الإسناد؛ الأرشيف حاليًا بلا أي عنصر moc."
+    },
+    {
+      "url": "https://www.moc.gov.sa/en/Modules/Pages/Terms-of-use",
+      "quote": "This website, Ministry of Culture ... is available for your personal use. ... Use any means, software or procedure to intercept or attempt to intercept the proper operation of Ministry of Culture website. Perform any procedure applying unreasonable or improper overload to the infrastructure of Ministry of Culture website. ... only the personal and nonprofit use can benefit from the contents ... it shall be completely prohibited to sell, license, lease, modify, copy, duplicate, print, upload, advertise, distribute, publicly view or prepare any works derived from any materials or contents from this website to the public or use the same for commercial purposes without obtaining the prior written consent from the Ministry of Culture in the KSA.",
+      "note": "HTTP 200 text/html 194,461 bytes، «Terms of use»؛ النسخة الإنجليزية تؤكد قيود الاستخدام الشخصي ومنع الاعتراض/الحمل ومنع النسخ/العرض العلني أو التجاري دون موافقة خطية."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Privacy-Policy",
+      "quote": "الامتناع عن أي فعل يؤثر على أداء القنوات الرقمية أو أمنها أو استمراريتها. احترام حقوق الملكية الفكرية للمحتوى المنشور وعدم استخدامه لأغراض تجارية دون تصريح.",
+      "note": "HTTP 200 text/html 265,648 bytes، «سياسة الخصوصية» وتشمل سياسة سهولة الوصول؛ لا تمنع الحصد الآلي صراحةً لكنها تؤكد عدم الاستخدام التجاري للمحتوى."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/OpenData",
+      "quote": "البيانات المفتوحة هي البيانات التي تُتاح للجميع دون قيود تُذكر، بحيث يمكن لأي فرد أو جهة استخدامها، إعادة نشرها، أو مشاركتها بحرية، مع مراعاة متطلبات الترخيص أو النسبة للمصدر ... الصيغة المفتوحة وإمكانية القراءة آلياً ... CSV، XLS، JSON، وXML",
+      "note": "HTTP 200 text/html 195,361 bytes؛ شروط إعادة الاستخدام تخص مجموعات البيانات المفتوحة القابلة للقراءة الآلية وتشترط الترخيص والنسبة للمصدر، ولا ترخص أخبار/تعاميم الموقع."
+    },
+    {
+      "url": "https://www.moc.gov.sa/s-core/api/Search/GetAll",
+      "quote": "HTTP/1.1 200 OK ... Content-Type: application/json; charset=utf-8 ... Content-Length: 53920 — {\"TotalItemsCount\":195,\"AwardsMediaCenter\":...}",
+      "note": "POST JSON بالحمولة الموثقة يعمل 200 مع UA «curl/8.0» وUA Chrome/122؛ GET يعيد 405 «The requested resource does not support http method 'GET'»، وHEAD حجبته WAF F5 «Request Rejected» 246 bytes؛ المسار مسموح في robots.txt لكنه واجهة تطبيق داخلية غير موثقة."
+    },
+    {
+      "url": "https://www.moc.gov.sa/s-core/api/LawAndRegulation/GetAll",
+      "quote": "{\"TotalItemsCount\":30,\"GetLawAndRegulation\":[...]}",
+      "note": "POST JSON يعيد HTTP 200 application/json 12,694 bytes مع UA «curl/8.0» وUA Chrome/122؛ المسار مسموح في robots.txt لكنه غير موثق علنًا وبلا شروط API."
+    },
+    {
+      "url": "https://www.moc.gov.sa/api/graphql",
+      "quote": "{\"data\":{\"__typename\":\"Query\"}}",
+      "note": "POST 200 application/json 31 bytes للاستعلام البسيط؛ مذكور في discovered.notes فقط وغير مستخدم في fetch_urls أو السكربتات؛ مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.moc.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml; charset=utf-8 1,424,181 bytes — 2058 <loc> على المضيف www.moc.gov.sa",
+      "note": "sitemap رسمي معلن في robots.txt؛ لا يسرد ملفات PDF ولا مسارات /s-core؛ يتضمن رابط /Modules/Pages/Search-Results لكنه ليس مصدر الجلب المحظور في fetch_urls."
+    },
+    {
+      "url": "https://www.moc.gov.sa/",
+      "quote": "HTTP 200 text/html; charset=utf-8 281,938 bytes — ssl_verify_result=0 بدون -k؛ UA «curl/8.0» يعيد 200 على صفحات الموقع",
+      "note": "الإدراج الرسمي؛ TLS يتحقق حاليًا دون curl -k رغم تسجيل inspection_state.moc (2026-12-22) وauthority_probe أن tls_insecure=true؛ لا حاجة لانتحال UA متصفح."
+    },
+    {
+      "url": "https://www.moc.gov.sa/rss.xml",
+      "quote": "HTTP 404 text/html 2,443 bytes",
+      "note": "لا توجد خلاصة RSS/Atom (/rss.xml، /feed، /ar/rss.xml، /en/rss.xml كلها 404) ولا مدخل moc في _data/feeds.json."
+    }
+  ]
+}
