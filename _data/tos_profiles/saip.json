@@ -1,0 +1,222 @@
+{
+  "id": "saip",
+  "authority": "الهيئة السعودية للملكية الفكرية",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت جميع مصادر الهيئة السعودية للملكية الفكرية المستخدمة مباشرة: البروفايل _data/fetch_profiles/saip.json (قسما الأنظمة واللوائح والمركز الإعلامي مع روابط PDF عبر /api/proxy-file)، ومدخل saip في _data/authorities.json، و_data/feeds.json (لا خلاصة)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، إضافة إلى مكوّن المجمّع bawadir_probe.py لأن saip يظهر في لقطة _data/bawadir_window.json بثلاثة عناصر. robots.txt على saip.gov.sa وwww.saip.gov.sa يعيد HTTP 200 ويسمح بكل المسارات (Allow: / بلا Disallow وبلا Crawl-delay)، لذا لا يوجد مسار محظور. لكن صفحة الشروط والأحكام الرسمية الإنجليزية https://saip.gov.sa/en/terms-conditions (HTTP 200، مربوطة من تذييل النسخة الإنجليزية /en وفي sitemap.xml) تنص صراحة في البند 5(c) على أن المستخدم يوافق على عدم «use automated systems to access the site»، وتقصر البند 4 المحتوى على الاستخدام الشخصي غير التجاري؛ بينما النسخة العربية /ar/terms-conditions تمنع النسخ/الاستنساخ/التحميل/النشر/التوزيع/العرض العلني أو التجاري دون موافقة خطية مسبقة، وتمنع فرض حمل غير معقول، وتشترط الاستخدام الآمن. الجالب الرسمي يعمل آليًا عبر curl بوكيل متصفح Chrome/122 منتحل، ولا يفحص robots/Crawl-delay برمجيًا، ويستدعي endpoint الملفات العام /api/proxy-file والبحث /api/search. لا توجد حاليًا أي عناصر saip مؤرشفة في circulars.json أو manual_items.json ولا إعادة استضافة PDF/HTML، لكن وجود منع صريح للوصول الآلي في الشروط السارية يجعل الاستمرار في الجلب الآلي غير ممتثل. كما أن المجمّع المشترك bawadir ToS §8(b) يمنع الحصد/الزحف الآلي و§8(a) يمنع إعادة النشر؛ وهو مخالفة GLOBAL/SHARED لا تُستخدم لتحديد حكم saip لأنه يملك جالبًا رسميًا مباشرًا. الحكم noncompliant مع تغييرات مطلوبة: إيقاف الجلب الآلي لموقع saip حتى الحصول على إذن كتابي/ترخيص من الهيئة أو تحديث الشروط، واستبدال UA الوصفي، وفرض robots/Crawl-delay، ومنع -k، وعدم إعادة نشر PDF/HTML كاملًا دون إذن.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/saip.json — fetch_urls (قسم الأنظمة واللوائح + المركز الإعلامي) وروابط PDF والأخبار المكتشفة",
+      "strategy": "html-section",
+      "urls": [
+        "https://saip.gov.sa/ar/resources/lows-and-regulations/systems-and-regulations",
+        "https://saip.gov.sa/ar/media-center/media-library/media-center",
+        "https://saip.gov.sa/api/proxy-file?path=%2Fsites%2Fdefault%2Ffiles%2Fsaip_legal%2Fdocuments%2FPolicy.pdf&action=download",
+        "https://saip.gov.sa/ar/media-center/media-library/media-center/3177",
+        "https://saip.gov.sa/ar/media-center/media-library/media-center/3166",
+        "https://saip.gov.sa/ar/media-center/media-library/media-center/3140",
+        "https://saip.gov.sa/ar/media-center/media-library/media-center/3115",
+        "https://www.saip.gov.sa/en/resources/lows-and-regulations/systems-and-regulations"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://saip.gov.sa/robots.txt أعاد HTTP 200 text/plain; charset=UTF-8 (122 bytes، Last-Modified: Thu, 17 Dec 2026 16:48:22 GMT) ومحتواه بالضبط: «# *\\nUser-agent: *\\nAllow: /\\n\\n# Host\\nHost: https://www.saip.gov.sa\\n\\n# Sitemaps\\nSitemap: https://www.saip.gov.sa/sitemap.xml». لا توجد أي Disallow ولا Crawl-delay. وفق RFC 9309 longest-match تنطبق قاعدة Allow: / على كل المسارات لـ common.UA (Chrome/122) ولأي UA، لذلك مسارا الأنظمة واللوائح والمركز الإعلامي و/api/proxy-file وصفحات تفاصيل الأخبار /ar/media-center/media-library/media-center/<id> والنسخة الإنجليزية www.saip.gov.sa/en/... كلها مسموحة. https://www.saip.gov.sa/robots.txt أعاد HTTP 200 بنفس المحتوى (122 bytes). المضيف externalportal-backend-production.saip.gov.sa يعيد 403 Forbidden لـ robots.txt وليس مستخدمًا في أي طلب نشط. TLS متحقق دون -k (ssl_verify_result=0 في كل الطلبات الحية).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://saip.gov.sa/ar/terms-conditions",
+        "https://saip.gov.sa/en/terms-conditions",
+        "https://saip.gov.sa/ar/cookies",
+        "https://saip.gov.sa/ar/privacy-policy",
+        "https://saip.gov.sa/ar/service-level-agreement",
+        "https://saip.gov.sa/ar/resources/tools-and-research/open-data",
+        "https://saip.gov.sa/ar/resources/tools-and-research/data-sharing"
+      ],
+      "terms_findings": "الشروط والأحكام الرسمية /ar/terms-conditions (HTTP 200) و/en/terms-conditions (HTTP 200، مربوطة من تذييل /en و/ar في التذييل «الشروط والأحكام/Terms and Conditions» ومدرجة في sitemap.xml). النسخة الإنجليزية تنص صراحة في البند 4: «You may access the content for personal, non-commercial use only» وفي البند 5: «You agree not to: ... (c) use automated systems to access the site; (d) interfere with or disrupt the website or its servers.» هذه عبارة صريحة تمنع الوصول الآلي للموقع. النسخة العربية لا تستخدم لفظ «آلي» لكنها في «سادساً: حقوق الهيئة» تنص: «لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة»، وتنص في أولاً/5-6 على «عدم استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«عدم القيام بأي إجراء يفرض حملا غير معقول أو كبير بصورة غير مناسبة على البنية للبوابة»، وفي «الاستخدام الآمن» على منع «تعطيل أي جانب من جوانب الخدمة» و«عمليات مسح الثغرات الأمنية» و«انتهاك أي إجراءات أمان أو مصادقة». صفحة ملفات تعريف الارتباط /ar/cookies تكرر نفس قيود حقوق الهيئة والحمل غير المعقول. /ar/privacy-policy (و/en/privacy-policy) يعرضان فعليًا محتوى «إمكانية الوصول/Accessibility» لا سياسة خصوصية منفصلة، ولا يرد فيهما ترخيص للحصد. صفحة البيانات المفتوحة /ar/resources/tools-and-research/open-data تحيل إلى منصة open.data.gov.sa وإلى سياسة استخدام البيانات المفتوحة برابط # (غير محمّل مباشرة)؛ لا تمنح ترخيصًا لملفات الأنظمة PDF. لا توجد شروط API منشورة؛ /api/proxy-file و/api/search مساران عامان يستدعيهما الموقع نفسه.",
+      "issues": [
+        "مخالفة صريحة للشروط والأحكام الإنجليزية: البند 5(c) «use automated systems to access the site» يمنع الجلب الآلي الذي يقوم به البروفايل والسكربتات باستخدام curl.",
+        "الشروط العربية تقيد النسخ/الاستنساخ/التحميل/النشر/التوزيع/العرض العلني أو التجاري دون موافقة خطية مسبقة (سادساً)، وتمنع الحمل غير المعقول والاعتراض على التشغيل والاستخدام الآمن؛ أي أرشفة/إعادة نشر كاملة لـ PDF/HTML لاحقًا تتطلب إذنًا خطيًا.",
+        "البروفايل يستخدم User-Agent متصفح Chrome/122 منتحلًا (وهو نفسه common.UA) بدل وكيل وصفي يعرّف t3meem، مما يجعل الطلب الآلي متنكرًا كمتصفح.",
+        "common.fetch_page لا يفحص robots.txt ولا Crawl-delay برمجيًا؛ والسماح الحالي مبني فقط على خلو robots.txt من Disallow.",
+        "common.fetch_page فيه insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء شهادة (لم يُستدعَ هنا لأن شهادة saip.gov.sa صالحة وssl_verify_result=0).",
+        "روابط PDF تُخدَّم عبر /api/proxy-file العام الرسمي (HTTP 200 application/pdf 1,151,060 bytes) وليس endpoint داخليًا مخفيًا، لكن تحميل/إعادة استضافة الملفات الكاملة علنًا قد يخالف قيود النسخ/التوزيع والاستخدام الشخصي غير التجاري.",
+        "لا توجد حاليًا عناصر saip في الأرشيف (صفر في circulars.json وmanual_items.json) فلا إعادة استضافة حالية، لكن البروفايل والفحص الدوري يواصلان الوصول الآلي."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json (saip) + common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — الإدراج والفحص الدوري",
+      "strategy": "http-client",
+      "urls": [
+        "https://saip.gov.sa/",
+        "https://saip.gov.sa/ar",
+        "https://saip.gov.sa/ar/media-center/branding",
+        "https://saip.gov.sa/sitemap.xml",
+        "https://www.saip.gov.sa/sitemap.xml",
+        "https://saip.gov.sa/api/search?searchKey=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&page=1&lang=ar&type=news&items_per_page=10"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على https://saip.gov.sa/robots.txt (HTTP 200، 122 bytes، User-agent: * / Allow: / فقط، بلا Disallow أو Crawl-delay) وhttps://www.saip.gov.sa/robots.txt (HTTP 200، 122 bytes نفس المحتوى). وفق RFC 9309 جميع المسارات المستخدمة في خط الفحص والإدراج مسموحة: / (يحوّل 200 إلى /ar)، /ar، /ar/media-center/branding، /sitemap.xml، www.saip.gov.sa/sitemap.xml، و/api/search. لا مسار Disallowed. externalportal-backend-production.saip.gov.sa غير مستخدم ويعيد 403 حتى لـ robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://saip.gov.sa/ar/terms-conditions",
+        "https://saip.gov.sa/en/terms-conditions",
+        "https://saip.gov.sa/ar/cookies",
+        "https://saip.gov.sa/ar/privacy-policy",
+        "https://saip.gov.sa/ar/service-level-agreement",
+        "https://saip.gov.sa/ar/resources/tools-and-research/open-data",
+        "https://saip.gov.sa/ar/resources/tools-and-research/data-sharing"
+      ],
+      "terms_findings": "تنطبق الشروط نفسها على خط الفحص الدوري لأن inspect_websites.py وverify_site_profile.py وprobe_authorities.py تجلب صفحات saip.gov.sa آليًا: البند الإنجليزي 5(c) «use automated systems to access the site» يمنع الوصول الآلي صراحة، والبند 4 يقصر المحتوى على الاستخدام الشخصي غير التجاري. الشروط العربية تمنع النسخ/التوزيع العلني أو التجاري دون موافقة خطية، وتفرض استخدامًا آمنًا وتحمّلًا معقولًا. الوتيرة منخفضة (مصدران في البروفايل + حتى صفحتين مكتشفتين، كاش 900s، retries=1، timeout 20-35s، ومعالجة متسلسلة لكل جهة داخل ThreadPoolExecutor)، ولا يوجد تجاوز CAPTCHA/تسجيل دخول/WAF أو use لـ SharePoint _api أو _next/data أو Strapi. /api/search API بحث عام يعيد JSON، لا قائمة كاملة؛ /sitemap.xml يعيد 506 روابط ثابتة؛ لا خلاصة RSS/Atom (feeds.json بلا saip؛ /rss.xml يعيد HTML و/ar/rss.xml 404). رغم ذلك، المنع الصريح للوصول الآلي يجعل الفحص الدوري غير ممتثل دون إذن.",
+      "issues": [
+        "الفحص الدوري والأوامر الحية (inspect_websites.py / verify_site_profile.py --live / probe_authorities.py) تنفذ وصولًا آليًا إلى موقع saip.gov.sa رغم منع الشروط الإنجليزية الصريح للأنظمة الآلية.",
+        "User-Agent غير وصفي/منتحل لمتصفح Chrome 122 في common.UA ولا يذكر t3meem.",
+        "غياب فحص robots.txt وCrawl-delay برمجيًا في common.fetch_page وفي سكربتات الفحص؛ السلامة الحالية فقط لأن robots.txt يسمح بكل شيء.",
+        "insecure_fallback=True في common.py يسقط تلقائيًا إلى curl -k عند أخطاء الشهادة؛ لم يُستخدم مع saip.gov.sa لأن TLS متحقق، لكنه خطر عام.",
+        "coverage_audit.py يعامل saip كفحص يدوي auth:saip بلا طلب شبكي، لكن monitor.py/ci.sh قد يشغّله عبر inspect_websites.py ما لم يُوقف/يستثنَ.",
+        "لا توجد إعادة استضافة حالية ولا ملفات saip في الأرشيف؛ أي إضافة مستقبلية كاملة PDF/HTML علنًا قد تخالف قيود النسخ والتوزيع والاستخدام غير التجاري."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/bawadir_window.json (regulator=saip، 3 عناصر) + bawadir_probe.py — مجمّع مشترك",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/saip?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/saip-f00f659ca5ab",
+        "https://bawadir.io/en/instruments/saip-326fded3c7e6",
+        "https://bawadir.io/en/instruments/saip-b567e85e5ef9"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (283 bytes). المجموعة User-agent: * تبدأ بـ Allow: / ثم Disallow: /api/ ومسارات signin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=، بلا Crawl-delay. المسارات المستخدمة /en/regulators و/en/regulators/saip?from=...&to=...&sort=newest تطابق Allow: / ولا تطابق أي Disallow، لذا فهي مسموحة وفق RFC 9309 longest-match. عناوين /en/instruments/... هي روابط اللقطة/العرض وليست مطلوبة عبر fetch في السكربت (السكربت لا يطلب /api/ المحظور).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "شروط خدمة Bawadir الرسمية https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) تنص في البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقيّد الاستخدام بترخيص مهني غير حصري وغير قابل للتحويل. bawadir_probe.py يجلب صفحات bawadir.io آليًا عبر common.fetch بوكيل Chrome/122 منتحل وبخيوط 8، ويحفظ اللقطة في المستودع العلني، ما يخالف §8(b) (الوصول الآلي/الزحف) و§8(a) (النسخ/إعادة النشر خارج الاستخدام الداخلي). هذا اكتشاف GLOBAL/SHARED لمجمّع bawadir ولا يُستخدم وحده لتحديد حكم saip؛ saip لديه جالب رسمي مباشر فلا ينطبق استثناء «مصدره المجمّع فقط».",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف شروط Bawadir §8(b) التي تمنع صراحة scraping/crawling/robot/automated means للوصول إلى الخدمة.",
+        "GLOBAL/SHARED: حفظ/إعادة توزيع محتوى Bawadir في _data/bawadir_window.json ضمن مستودع علني قد يخالف §8(a) الذي يمنع copy/republish/redistribute خارج الاستخدام الداخلي.",
+        "GLOBAL/SHARED: bawadir_probe.py يستخدم common.UA (Chrome/122 منتحل) ولا يفحص robots.txt/Crawl-delay برمجيًا، مع 8 خيوط متوازية وجلب حتى 4 صفحات لكل جهة من 78 جهة.",
+        "لقطة bawadir_window.json تضم 3 عناصر regulator=saip (مصادرها saip.gov.sa/en/media-center/media-library/media-center/3167 و3080 و3079)؛ لذلك أُدرج المكوّن هنا، لكنه لا يغيّر حكم saip المباشر."
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على saip.gov.sa وwww.saip.gov.sa يعيد HTTP 200 (text/plain، 122 bytes، Last-Modified Thu, 17 Dec 2026 16:48:22 GMT) ومحتواه User-agent: * / Allow: / فقط مع Host وSitemap؛ لا توجد Disallow ولا Crawl-delay. جميع المسارات المستخدمة مسموحة وفق RFC 9309 لكل UA. externalportal-backend-production.saip.gov.sa غير مستخدم ويعيد 403 حتى لـ robots.txt.",
+    "الشروط والأحكام الرسمية الإنجليزية https://saip.gov.sa/en/terms-conditions (HTTP 200، 49,616 bytes، مربوطة من تذييل /en ومدرجة في sitemap.xml) تنص صراحة في البند 5(c) على منع «use automated systems to access the site»، والبند 4 يقصر المحتوى على «personal, non-commercial use only». هذا منع صريح للوصول الآلي ينطبق على جالب saip.gov.sa.",
+    "الشروط والأحكام العربية https://saip.gov.sa/ar/terms-conditions (HTTP 200، 59,786 bytes، مربوطة من التذييل) لا تذكر «آلي» صراحة لكنها تمنع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/تحميل/إعلان/نقل/توزيع/عرض علني أو تجاري دون موافقة خطية مسبقة، وتمنع الاعتراض على التشغيل والحمل غير المعقول، وتشترط الاستخدام الآمن (منع تعطيل الخدمة ومسح الثغرات وانتهاك الأمان).",
+    "صفحة /ar/cookies (HTTP 200) تكرر قيود حقوق الهيئة والحمل غير المعقول؛ /ar/privacy-policy و/en/privacy-policy (HTTP 200) يعرضان محتوى إمكانية الوصول/Accessibility لا سياسة خصوصية منفصلة؛ /ar/service-level-agreement يعيد معايير الخدمة ولا يمنح ترخيص حصد؛ صفحة البيانات المفتوحة /ar/resources/tools-and-research/open-data تحيل لمنصة open.data.gov.sa وروابط سياستها # ولا ترخّص ملفات PDF.",
+    "جرد المسارات: البروفايل fetch_urls = صفحتا الأنظمة واللوائح والمركز الإعلامي؛ discovered.circular_urls = رابط /api/proxy-file لـ Policy.pdf و4 صفحات أخبار (3177، 3166، 3140، 3115)؛ الإدراج https://saip.gov.sa/ يحوّل إلى /ar؛ inspection_state سجّل /ar و/ar/resources/lows-and-regulations/systems-and-regulations و/ar/media-center/branding؛ الوثائق تذكر النسخة الإنجليزية www.saip.gov.sa/en/...؛ sitemap.xml (506 رابطًا) وwww.sitemap.xml؛ /api/search بحث JSON عام؛ لا RSS/Atom في feeds.json (/rss.xml HTML 200 و/ar/rss.xml 404 و/feed 404). لا SharePoint _api ولا _next/data ولا Strapi.",
+    "تحقق حي: صفحة الأنظمة واللوائح HTTP 200 (314,709 bytes في verify_site_profile) وتضم 27 قيمة durationDateValue و66 إشارة /api/proxy-file؛ صفحة المركز الإعلامي HTTP 200 (445,688 bytes) وتضم publishDate؛ /api/proxy-file?path=.../Policy.pdf HTTP 200 application/pdf 1,151,060 bytes يبدأ %PDF-1.4؛ /api/search HTTP 200 application/json؛ sitemap.xml HTTP 200 application/xml 506 loc؛ كل الطلبات عبر TLS متحقق (ssl_verify_result=0) بلا -k.",
+    "سلوك الجالب: common.UA متصفح Chrome/122 مزيف غير وصفي ولا يعرّف t3meem؛ common.fetch_page لا يفحص robots.txt/Crawl-delay ويحتوي insecure_fallback=True (لم يُستخدم مع saip.gov.sa)؛ لا تجاوز WAF/CAPTCHA/تسجيل دخول/paywall ولا ترويسات خفية؛ الوتيرة منخفضة: مصدران في البروفايل + حتى صفحتين مكتشفتين، كاش 900s، retries=1، timeout 20-35s، معالجة متسلسلة لكل جهة داخل ThreadPoolExecutor(12). /api/proxy-file و/api/search مساران عامان رسميان وليسا endpoint داخليًا مخفيًا.",
+    "الأرشيف لا يحوي أي عنصر أو ملف من saip.gov.sa (صفر في circulars.json وmanual_items.json ولا assets)، فلا توجد إعادة استضافة حالية لـ PDF/HTML. أي أرشفة مستقبلية كاملة علنًا قد تخالف قيود النسخ/التوزيع والاستخدام الشخصي غير التجاري؛ يجب الاكتفاء بالبيانات الوصفية والرابط الرسمي مع إسناد الهيئة وحفظ إشعار حقوق النشر، أو الحصول على إذن كتابي.",
+    "المجمعات: لا توجد عناصر saip في _data/arbiter_items.json ولا _data/watch_state.json (rufof)؛ لكن _data/bawadir_window.json يضم 3 عناصر regulator=saip (press releases) وbawadir_probe.py يجلب bawadir.io آليًا. شروط Bawadir §8(b) تمنع صراحة scraping/crawling/robot/automated means و§8(a) تمنع إعادة النشر خارج الاستخدام الداخلي — مخالفة GLOBAL/SHARED مسجلة هنا ولا تُستخدم لتحديد حكم saip المباشر.",
+    "تعارض/فجوة في الشروط: النسخة العربية لا تحتوي على عبارة «automated systems» الصريحة الموجودة في الإنجليزية؛ ومع ذلك النسختان رسميتان ومتاحتان ومربوطتان من تذييل الموقع، والمنع الإنجليزي الصريح كافٍ لعدم الامتثال ما لم يصدر توضيح/إذن كتابي من الهيئة (legal@saip.gov.sa)."
+  ],
+  "required_changes": [
+    "إيقاف جميع عمليات الجلب الآلي لموقع saip.gov.sa (البروفايل، inspect_websites.py، verify_site_profile.py --live، probe_authorities.py، وأي مهمة monitor/ci تشغّلها) فورًا حتى الحصول على إذن كتابي/ترخيص من الهيئة السعودية للملكية الفكرية (legal@saip.gov.sa) أو تحديث الشروط والأحكام بما يسمح صراحة بالوصول الآلي؛ إلى ذلك الحين يُدار saip كفحص يدوي موثق فقط.",
+    "تحديث _data/fetch_profiles/saip.json (أو تعطيله) ليعكس حالة blocked/manual بسبب منع الشروط الإنجليزية للأنظمة الآلية، وعدم استخدامه في أي طلب شبكي آلي.",
+    "استبدال User-Agent المزيف Chrome/122 في common.py أو في البروفايل بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) وعدم انتحال متصفح.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "جعل insecure_fallback صريحًا ومسجلًا لكل مضيف أو تعطيله افتراضيًا بدل السقوط الصامت إلى curl -k؛ saip.gov.sa يعمل بشهادة صالحة دون -k.",
+    "عدم إعادة نشر ملفات PDF أو لقطات HTML كاملة من saip.gov.sa علنًا دون موافقة خطية مسبقة؛ الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد «الهيئة السعودية للملكية الفكرية» وحفظ إشعار حقوق النشر، وعدم الاستخدام التجاري.",
+    "GLOBAL/SHARED (مجمّع bawadir): إيقاف bawadir_probe.py أو الحصول على إذن كتابي من Bawadir قبل أي جلب آلي، والامتناع عن إعادة نشر محتوى bawadir خارج الاستخدام الداخلي، واستبدال UA المزيف وفرض robots/Crawl-delay. هذا بند لمجمّع bawadir المستقل ولا يُستخدم وحده لتحديد حكم saip."
+  ],
+  "mitigations": [
+    "إبقاء saip ضمن الفحص اليدوي فقط (كما يسجله coverage_audit.py كـ auth:saip) وتعطيل/استثناء saip من inspect_websites.py وverify_site_profile.py --live وprobe_authorities.py إلى حين الإذن الكتابي.",
+    "مراسلة الهيئة عبر legal@saip.gov.sa أو إدارة البوابة لطلب إذن/ترخيص مكتوب للوصول الآلي والأرشفة غير التجارية مع الإسناد، وحفظ الرد ضمن سجل التدقيق.",
+    "إن مُنح إذن: الإبقاء على وتيرة منخفضة (مصدران + صفحات قليلة، كاش 900s، retries=1، timeout 20-35s، معالجة متسلسلة)، وعدم تجاوز CAPTCHA/تسجيل الدخول/WAF، وعدم تنزيل PDF آليًا أثناء الفحص (EXCLUDE_EXT)، واحترام robots/Crawl-delay.",
+    "في أي سند مستقبلي: رابط المصدر الرسمي saip.gov.sa وإسناد الهيئة وحفظ إشعار «جميع الحقوق محفوظة للهيئة السعودية للملكية الفكرية»، وعدم الإيحاء برعاية رسمية، وعدم النشر العلني الكامل أو الاستخدام التجاري.",
+    "اعتبار شروط البيانات المفتوحة غير قابلة للتطبيق على ملفات الأنظمة/الأخبار PDF، ومراجعة /en/terms-conditions و/ar/terms-conditions دوريًا لرصد أي تحديث يضيف أو يرفع قيد الأنظمة الآلية.",
+    "GLOBAL/SHARED: التعامل مع bawadir كمصدر خارجي غير مسموح حاليًا بحصد آلي؛ الاكتفاء بالمراجعة اليدوية أو الحصول على إذن من hello@bawadir.io وتسجيل ذلك في تدقيق bawadir المستقل."
+  ],
+  "evidence": [
+    {
+      "url": "https://saip.gov.sa/robots.txt",
+      "quote": "# *\nUser-agent: *\nAllow: /\n\n# Host\nHost: https://www.saip.gov.sa\n\n# Sitemaps\nSitemap: https://www.saip.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain; charset=UTF-8، 122 bytes، Last-Modified Thu, 17 Dec 2026 16:48:22 GMT؛ لا توجد Disallow أو Crawl-delay."
+    },
+    {
+      "url": "https://www.saip.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /",
+      "note": "HTTP 200 text/plain 122 bytes بنفس محتوى robots.txt على saip.gov.sa؛ www.saip.gov.sa/robots.txt يحمل نفس Host وSitemap."
+    },
+    {
+      "url": "https://externalportal-backend-production.saip.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 403 Forbidden\n<html><body><h1>403 Forbidden</h1>\nRequest forbidden by administrative rules.",
+      "note": "المضيف الخلفي غير مستخدم في أي طلب نشط؛ يعيد 403 حتى لملف robots.txt؛ البروفايل يشير إلى عدم استخدامه واستخدام /api/proxy-file الرسمي بدلًا منه."
+    },
+    {
+      "url": "https://saip.gov.sa/en/terms-conditions",
+      "quote": "4. License All content on this website (text, graphics, logos, images, audio clips, and software) is the property of SAIP or its licensors and is protected by intellectual property laws. You may access the content for personal, non-commercial use only. 5. User Conduct You agree not to: (a) use the website unlawfully; (b) attempt unauthorized access; (c) use automated systems to access the site; (d) interfere with or disrupt the website or its servers.",
+      "note": "HTTP 200 text/html 49,616 bytes؛ الصفحة الإنجليزية الرسمية مربوطة من تذييل /en ومدرجة في sitemap.xml؛ تنص صراحة على منع استخدام الأنظمة الآلية للوصول إلى الموقع."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/terms-conditions",
+      "quote": "سادساً: حقوق الهيئة ... لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة البوابة. ... أولاً: ... 5. عدم استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة. 6. عدم القيام بأي إجراء يفرض حملا غير معقول أو كبير بصورة غير مناسبة على البنية للبوابة.",
+      "note": "HTTP 200 text/html 59,786 bytes؛ الشروط العربية الرسمية مربوطة من التذييل؛ لا تمنع الحصد بعبارة «آلي» لكنها تقيد النسخ/التوزيع/النشر العلني أو التجاري دون موافقة خطية مسبقة وتفرض الاستخدام الآمن والحمل المعقول."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/terms-conditions",
+      "quote": "الاستخدام الآمن: ... العمل على تعطيل أي جانب من جوانب الخدمة، بالإضافة إلى عمليات البحث بنقاط الضعف على الموقع الإلكتروني دون تصريح على سبيل المال لا الحصر عمليات مسح الثغرات الأمنية، أو انتهاك أي إجراءات أمان أو مصادقة مستخدمة ضمن الموقع.",
+      "note": "بند الاستخدام الآمن في الشروط العربية؛ يمنع التعطيل والمسح الأمني وانتهاك إجراءات الأمان/المصادقة ولا يذكر scraping/crawling."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/cookies",
+      "quote": "لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو رفع أو الإعلان عن أو نقل أو توزيع أو عرض علنًا أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة، دون الحصول على موافقة خطية مسبقة من إدارة البوابة. ... عدم اتخاذ أي إجراء يفرض حملًا غير معقول أو غير متناسب على بنية البوابة.",
+      "note": "HTTP 200 text/html 67,729 bytes؛ صفحة ملفات تعريف الارتباط والخصوصية تكرر قيود حقوق الهيئة والحمل غير المعقول."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/resources/tools-and-research/open-data",
+      "quote": "تعمل الهيئة السعودية للملكية الفكرية على تعزيز مستوى الشفافية من خلال تبني ممارسات البيانات المفتوحة ... أقر بالاطلاع والموافقة على سياسة استخدام البيانات المفتوحة وسياسة الخصوصية المنشورتين في الموقع ... انتقل إلى منصة البيانات المفتوحة الوطنية https://open.data.gov.sa/ar/publishers/4c0cbbcc-3bb8-4e5f-aeb6-ba0d20adbf48",
+      "note": "HTTP 200 text/html 58,154 bytes؛ روابط «عرض الملف/تحميل سياسة استخدام البيانات المفتوحة» تشير إلى # ولا تُحمّل PDF منفصلًا؛ الصفحة تحيل لمنصة البيانات المفتوحة ولا ترخّص ملفات الأنظمة/الأخبار PDF."
+    },
+    {
+      "url": "https://saip.gov.sa/api/proxy-file?path=%2Fsites%2Fdefault%2Ffiles%2Fsaip_legal%2Fdocuments%2FPolicy.pdf&action=download",
+      "quote": "%PDF-1.4",
+      "note": "HTTP 200 application/pdf 1,151,060 bytes، Content-Disposition: attachment; filename=\"Policy.pdf\"، TLS متحقق (ssl_verify_result=0)؛ المسار العام الرسمي لروابط PDF المضمنة في صفحة الأنظمة واللوائح وليس endpoint داخليًا مخفيًا."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/resources/lows-and-regulations/systems-and-regulations",
+      "quote": "HTTP 200 text/html; charset=utf-8 314,709 bytes (verify_site_profile.py --live) - 27 durationDateValue و66 إشارة /api/proxy-file",
+      "note": "صفحة الأنظمة واللوائح الرسمية (kind=section) تعيد HTML متكاملًا بحمولة Next.js RSC وتضم 27 وثيقة تنظيمية وروابط PDF عبر /api/proxy-file؛ الطلب يجري بترويسات البروفايل (UA Chrome/122 وAccept-Language: ar,en;q=0.8)."
+    },
+    {
+      "url": "https://saip.gov.sa/ar/media-center/media-library/media-center",
+      "quote": "HTTP 200 text/html; charset=utf-8 445,688 bytes (verify_site_profile.py --live) - publishDate",
+      "note": "صفحة المركز الإعلامي الرسمية (kind=section) تعيد HTML بحمولة RSC تتضمن قائمة الأخبار/الإعلانات وتواريخ publishDate وروابط التفاصيل /ar/media-center/media-library/media-center/<id>؛ الطلب آلي عبر curl."
+    },
+    {
+      "url": "https://saip.gov.sa/api/search?searchKey=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&page=1&lang=ar&type=news&items_per_page=10",
+      "quote": "{\"data\":[],\"_debug\":{\"branch\":\"ok\",\"endpoint\":\"https://externalportal-backend-production.saip.gov.sa/api/search?searchKey=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&page=1&lang=ar&type=news\",\"backendStatus\":200,\"itemCount\":0}}",
+      "note": "HTTP 200 application/json؛ API البحث العام الرسمي (بروكسي إلى الخارجي) وليس API قائمة/تعاميم؛ غير مستخدم في fetch_urls ولكنه موثق ومختبر في البروفايل/الوثائق."
+    },
+    {
+      "url": "https://saip.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\"> ... 506 <loc> entries",
+      "note": "HTTP 200 application/xml 228,601 bytes؛ 506 روابط لصفحات ثابتة فقط دون تفاصيل الأخبار أو ملفات PDF؛ معلن في robots.txt وغير مستخدم في fetch_urls. www.saip.gov.sa/sitemap.xml يعيد 200 بنفس الحجم."
+    },
+    {
+      "url": "https://saip.gov.sa/en",
+      "quote": "footer links: /en/cookies, /en/privacy-policy, /en/service-level-agreement, /en/terms-conditions",
+      "note": "HTTP 200 text/html؛ تذييل الصفحة الإنجليزية الرئيسية يعرض رابط /en/terms-conditions الذي يحمل منع الأنظمة الآلية؛ وبالمثل /ar يعرض /ar/terms-conditions."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 283 bytes؛ لا Crawl-delay؛ المسارات /en/regulators و/en/regulators/saip?... مسموحة، بينما /api/ محظور وغير مستخدم في bawadir_probe.py."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 7,743 bytes، Effective 29 August 2026؛ منع صريح للزحف/الوصول الآلي وإعادة النشر — مخالفة GLOBAL/SHARED لمجمّع bawadir لا تُستخدم وحدها لحكم saip."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/saip",
+      "quote": "12 instruments tracked · Last December 17, 2026 · Official site → ... SAIP Enables Trademark Owners to Register Their Trademarks Internationally through the Madrid Protocol SAIP · Press Release ... Published on December 17, 2026",
+      "note": "HTTP 200 text/html 8,090 bytes؛ صفحة saip على Bawadir تعرض 12 أداة؛ ولقطة _data/bawadir_window.json تضم 3 عناصر regulator=saip بمصادر saip.gov.sa/en/media-center/media-library/media-center/3167 و3080 و3079، لذا أُدرج مكوّن المجمّع."
+    }
+  ]
+}
