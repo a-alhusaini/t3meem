@@ -58,6 +58,25 @@ Live proof (2026-12-26):
 - Related official folders: `tadreeb/Documents/اللوائح و التعاميم` (7 regulation
   files) and `Investment` document library (3 regulations, 7 items).
 
+## Compliance (link-only)
+
+- **Link-only archive**: keep metadata (name, dates, `ServerRelativeUrl`, length)
+  plus short excerpts only; store the official source link with explicit
+  attribution «المؤسسة العامة للتدريب التقني والمهني (TVTC)». **Never download or
+  re-host the full PDFs/HTML** (including the 72 HR PDFs or full-page snapshots)
+  publicly without written permission — the open-data policy covers datasets, not
+  PDF circulars. Sample-download evidence above is diagnostic only; no
+  sync_originals/auto_ingest pipeline applies to `tvtc`.
+- **Polite fetching**: exactly the 3 profile sources per cycle (one REST call
+  returns all 73 items, no pagination), 900 s cache, `retries=1`, max 2 discovered
+  pages, honest UA `t3meem-archive/1.0`, strict TLS (no `-k`), per-host polite
+  delay, no concurrent requests to the same host, and do **not** fetch
+  `SiteMap.aspx` as a feed or call `/_api/search/query` (403) / admin endpoints.
+- **robots.txt**: `https://tvtc.gov.sa/robots.txt` returns HTTP 404 → per RFC 9309
+  there are no Allow/Disallow/Crawl-delay rules; enforcement still runs through
+  `common.fetch_page`. Re-check robots/terms/open-data policy periodically (last
+  audit 2026-12-26).
+
 ## Limits
 
 - `TimeLastModified` / `TimeCreated` are SharePoint upload/modify dates, not the
