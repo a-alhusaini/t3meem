@@ -1,0 +1,51 @@
+{
+  "id": "mt",
+  "authority": "وزارة السياحة",
+  "strategy": "json-api",
+  "summary": "أفضل طريقة رسمية لاستخراج التعاميم هي واجهة CMS الرسمية لموقع الوزارة (Strapi) على cms.tourism.sa: GET /api/tourism-regulations?locale=ar&populate=*&filters[categories][slug][$eq]=circulars&sort=date:desc مع صفحة 100 عنصر (صفحتان). تعيد 129 تعميمًا عربيًا كاملًا (العنوان، التاريخ، التصنيف، ورابط الملف على cdn.mt.gov.sa) بصيغة JSON دون حاجة لترويسات متصفح، وهي أدق وأشمل من صفحة HTML التي تعرض أحدث 10 مستندات فقط وتتطلب ترويسات متصفح كاملة بسبب WAF.",
+  "listing": "https://mt.gov.sa/ar/guidelines-and-regulations",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الأولى (100 من 129) من التعاميم العربية مرتبة من الأحدث (2026-12-14) إلى الأقدم. populate=* يضيف attachment.url (PDF/PNG/WEBP على cdn.mt.gov.sa) وcategories (slug=circulars، title=التعاميم). يجب ترميز الأقواس في الاستعلام لأن curl يفسر [ ] كنطاق."
+    },
+    {
+      "url": "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=2",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الثانية (29 تعميمًا) لإكمال 129 تعميمًا؛ Strapi يحدّ pageSize بحد أقصى 100."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/guidelines-and-regulations",
+      "kind": "listing",
+      "headers": [
+        "Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+        "Accept-Language: ar,en;q=0.9",
+        "Upgrade-Insecure-Requests: 1",
+        "sec-ch-ua: \"Chromium\";v=\"122\"",
+        "sec-fetch-mode: navigate",
+        "sec-fetch-site: none",
+        "sec-fetch-user: ?1",
+        "sec-fetch-dest: document"
+      ],
+      "note": "الصفحة الرسمية للأطر التنظيمية (مرجع بشري/تحقق بصري). تعرض HTML مضمّنًا من الخادم لأحدث 10 مستندات فقط (<li class=\"doc\"> مع h3 وtime وhref إلى cdn.mt.gov.sa) وتتطلب ترويسات متصفح كاملة؛ بدونها يعيد WAF صفحة 403 «Attention»."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf",
+      "https://cdn.mt.gov.sa/mtweb/prod/uploads/1711_5fbb19e04b.pdf",
+      "https://cdn.mt.gov.sa/mtweb/prod/uploads/qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf",
+      "https://cdn.mt.gov.sa/mtweb/prod/uploads/Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf",
+      "https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png"
+    ],
+    "feeds": [
+      "https://mt.gov.sa/ar/rss.xml"
+    ],
+    "notes": "واجهة cms.tourism.sa/api/tourism-regulations?locale=ar&populate=* أعادت 171 مستندًا إجمالًا (18 صفحة افتراضيًا بـ 10 لكل صفحة)، منها 129 ضمن فئة «التعاميم» (slug=circulars) و42 ضمن «الأدلة و النماذج» (slug=regulation-category). الملفات المرفقة: 89 PDF و10 WEBP و1 PNG على cdn.mt.gov.sa. أحدث التعاميم: «مشاركة بيانات البرامج والرحلات السياحية مع الوزارة» (2026-12-14)، «استثناء مخالفة عدم اجتياز كشف وزيارة الجاهزية التشغيلية من النطاق الزمني» (2026-12-11)، «قرار إداري بشأن إيقاف استقبال طلبات زيادة الطاقة الاستيعابية...» (2026-12-09)، «تعزيز تغطية خدمات الاتصالات...» (2026-11-23)، «إزالة الشعار السابق...» (2026-11-16). الترتيب الافتراضي للواجهة ليس بالتاريخ؛ يلزم sort=date:desc. خلاصة RSS الرسمية /ar/rss.xml (50 عنصرًا) تعمل مع ترويسات المتصفح لكنها أخبار فقط بلا تعاميم ولا PDFs. sitemap.xml على mt.gov.sa يعيد صفحة HTML بعنوان XML Sitemap وليس XML صالحًا، وواجهة /api/sitemap?pLevel=5 تعيد قائمة تنقّل JSON فقط. الصفحة HTML تضم ng-state يحوي أول 10 عناصر من نفس الواجهة (pagination.total=171، pageSize=10، pageCount=18). TLS سليم دون fallback."
+  },
+  "limits": "واجهة CMS على cms.tourism.sa تعمل عبر HTTPS عادي دون ترويسات خاصة، لكن يجب ترميز [ ] و$ في معاملات الاستعلام (filters%5B...%5D، %24eq، pagination%5BpageSize%5D) وإلا يرفض curl الطلب أو يعيد 400؛ وStrapi يقيّد pageSize بحد أقصى 100 لذا يلزم جلب صفحتين (100 + 29) للحصول على كل الـ129 تعميمًا. الحقل date قد يكون نص تاريخ فقط (YYYY-MM-DD) دون وقت نشر، وبعض التعاميم ملفات صور (WEBP/PNG) وليست PDF. الصفحة الرسمية mt.gov.sa محمية بـ Cloudflare/WAF وتعطي 403 صفحة «Attention» لأي طلب بلا ترويسات متصفح كاملة، وتعرض 10 مستندات فقط في HTML. خلاصة RSS أخبار فقط وليست للتعاميم. لا توجد واجهة JSON بديلة على نطاق mt.gov.sa نفسه (prod-api المذكور في الصفحة لبوابات أخرى)."
+}
