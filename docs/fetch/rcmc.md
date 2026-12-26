@@ -30,14 +30,24 @@
   - <https://www.rcmc.gov.sa/e-services/tnc/مشروع-تشغيل-وصيانة-ونظافة-المواقيت-(التنعيم-السيل-الكبير-الجحفة-يلملم-وادي-محرم)>
 - لا توجد خلاصة RSS/Atom: `/rss`, `/rss.xml`, `/feed`, `/atom.xml`, `/news/rss`, `/sitemap_index.xml` كلها تعيد HTTP 500 فارغ. `/circulars` و`/announcements` تعيدان 500، و`/regulations` يعيد 404. صفحة البحث `/search` تعيد 500 حاليًا (وrobots.txt يمنع `/search`).
 - `robots.txt` يشير إلى `sitemap.xml` ولا يمنع `/news` أو `/e-services/` أو `/media-center/`.
-- TLS سليم (Sectigo Public Server Authentication CA DV R36، CN=www.rcmc.gov.sa، صالح حتى 2027-03-09) دون `-k`. الاستجابة تتضمن كوكيز `C_CurrentCulture=ar-sa` و`cookiesession1` (FortiWeb) لكن لا يلزم حفظها. يكفي ترويسة `User-Agent: Mozilla/5.0`.
+- TLS سليم (Sectigo Public Server Authentication CA DV R36، CN=www.rcmc.gov.sa، صالح حتى 2027-03-09) دون `-k`. الاستجابة تتضمن كوكيز `C_CurrentCulture=ar-sa` و`cookiesession1` (FortiWeb) لكن لا يلزم حفظها. يكفي الوكيل الوصفي الافتراضي `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` — لا تُستخدم أي ترويسات متصفح منتحلة.
 
 ## القيود
 - لا يوجد قسم تعاميم إداري ولا لوائح/أنظمة كصفحة مستقلة؛ المتاح أخبار/إعلانات (133)، أدلة إرشادية (10 PDFs)، ومنافسات وعقود (~35). يلزم تصفية العناوين بكلمات مثل (إعلان/قرار/موافقة/نظام/لائحة/دليل/ميثاق/ضوابط) ثم فتح صفحة الخبر للتحقق من التاريخ والأصل.
 - الترقيم من جهة الخادم (`?page=N`، 6 عناصر/صفحة في `/news` و4 صفحات في TNC)؛ يجب إيقاف الحصد عند أول صفحة بلا عناصر جديدة أو الاعتماد على `X-Total-Count=133` من نقطة POST، لأن الصفحات بعد الأخيرة تعيد 200 بمحتوى فارغ/متكرر.
-- `/news/getnews` يعمل بـPOST وmultipart فقط؛ GET يعيد 500. لذلك لم يُدرج في `fetch_urls` (التحقق الحي يستخدم GET) واكتُفي بـ`GET /news?page=N` مع ذكره كطريقة رسمية إضافية.
+- `/news/getnews` يعمل بـPOST وmultipart فقط؛ GET يعيد 500. لذلك لم يُدرج في `fetch_urls` (التحقق الحي يستخدم GET) واكتُفي بـ`GET /news?page=N` مع ذكره كطريقة رسمية إضافية. **لا يُستخدم آليًا**: لا شروط API منشورة ولا يُعتبر API عامًا مرخصًا، و`GET /news?page=N` يكفي للاكتشاف.
 - أسماء ملفات PDF عربية ومشفرة جزئيًا وبتمديدات مسارات مختلطة (`/getattachment/<uuid>/` و`/RCMC/media/...` مع `?lang=ar-SA`)؛ يلزم فك ترميز URL عند المقارنة والاحتفاظ بالترميز عند الطلب.
 - لا حاجة لسقوط TLS غير المتحقق (`tls_insecure`) ولا لترويسات خاصة عدا User-Agent متصفح.
+
+## الامتثال (سياسة الاستخدام وrobots)
+- **الوكيل:** وكيل وصفي واحد `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` في `common.UA`؛ لا انتحال متصفح ولا ترويسات `Mozilla`.
+- **robots.txt (RFC 9309):** يُقرأ ويُفرض برمجيًا في `common.fetch_page` (مطابقة UA + longest-match + Crawl-delay). كل المسارات المستخدمة مسموحة (`/news` وترقيمها، `/الأخبار`، `/media-center/guidelines`، `/e-services/tnc`، `/sitemap.xml`)؛ الممنوع (`/search`، `/en-us/search`، `/en-us/developed-districts-program`) لا يُطلب أبدًا.
+- **TLS:** تحقق صارم (`ssl_verify_result=0`، Sectigo DV R36 حتى 2027-03-09) — لا `curl -k` ولا `insecure_fallback` صامت.
+- **الأرشفة link-only:** تُخزن بيانات وصفية (عنوان/تاريخ/تصنيف) + رابط المصدر الرسمي + إسناد «الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة». **ممنوع** إعادة استضافة PDF/HTML كاملًا أو لقطات HTML علنًا دون موافقة خطية مسبقة من Care@rcmc.gov.sa، ولا استخدام تجاري ولا تعديل المحتوى ولا الإيحاء برعاية رسمية (سياسة الاستخدام: جميع الحقوق محفوظة، الاستخدام غير التجاري/الخاص).
+- **POST /news/getnews:** غير مستخدم آليًا؛ لا يُعتبر API مرخصًا لعدم وجود شروط API منشورة.
+- **الوتيرة:** منخفضة (~6 صفحات HTML/XML لكل دورة: 4 مصادر بروفايل + حتى صفحتين داخليتين، كاش 900s، retries=1، طلبات متسلسلة) وبلا تنزيل PDF تلقائي (EXCLUDE_EXT).
+- **مجمع بوادر:** متوقف (ToS §8(b)) — لا اعتماد على `_data/bawadir_window.json`؛ التغطية تُقارن بالمصدر الرسمي rcmc.gov.sa والسجل اليدوي. أي مخالفة شروط بوادر تُعالج في تدقيق id=bawadir ولا تغيّر حكم rcmc.
+- **المراجعة الدورية:** سياسة الاستخدام (آخر تعديل عربي 10/06/2026، إنجليزي 15/09/2026) وrobots.txt (Last-Modified 2026-10-19) — إعادة التدقيق عند أي تغيير أو قبل أي أرشفة/نشر جديد.
 
 ## أمر الإثبات
 ```bash
