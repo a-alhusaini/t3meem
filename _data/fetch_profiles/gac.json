@@ -1,0 +1,67 @@
+{
+  "id": "gac",
+  "authority": "الهيئة العامة للمنافسة",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي https://gac.gov.sa/ تطبيق Angular مع تصيير خادمي (SSR) لصفحات الأقسام والتفاصيل، لذلك أفضل طريقة متوافقة مع الحصد المباشر عبر GET هي جلب صفحات الأقسام الرسمية: قرارات مجلس الإدارة (تعاميم/قرارات المنافسة)، سجل المخالفين (قرارات العقوبات والإعلانات)، اللائحة التنفيذية، الأنظمة واللوائح والأدلة، الامتثال، والأخبار. الصفحات تُرجع HTTP 200 بمحتوى عربي كامل وروابط تفاصيل وملفات PDF دون ترويسات خاصة، مع الحاجة إلى fallback TLS غير متحقق بسبب سلسلة شهادات ناقصة. توجد واجهة JSON خلفية (POST /api/Page/GetPublishedBySlogan على gacbep.gac.gov.sa) تعيد كل العناصر مع take/skip لكن robots.txt يحظر /api/ ولا تدعمها أداة التحقق عبر GET، لذا تُوثّق كبديل تقني فقط.",
+  "listing": "https://gac.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://gac.gov.sa/ar/page/board-decisions",
+      "kind": "section",
+      "headers": [],
+      "note": "قرارات مجلس الإدارة (تعاميم وقرارات المنافسة) — HTTP 200 ~375KB، 9 بطاقات في التصيير الخادمي مع روابط تفاصيل وترقيم لـ37 عنصرًا."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/violations",
+      "kind": "section",
+      "headers": [],
+      "note": "سجل المخالفين لأحكام النظام وقرارات العقوبات والإعلانات — HTTP 200 ~368KB، 9 بطاقات وترقيم لـ133 عنصرًا."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/regulation",
+      "kind": "section",
+      "headers": [],
+      "note": "اللائحة التنفيذية لنظام المنافسة — HTTP 200 ~512KB مع نص اللائحة وروابط PDF."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/rules",
+      "kind": "section",
+      "headers": [],
+      "note": "الأنظمة واللوائح والأدلة — HTTP 200 ~209KB مع روابط PDF للأنظمة والأدلة."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/compliance",
+      "kind": "section",
+      "headers": [],
+      "note": "الامتثال لنظام المنافسة (برامج الامتثال والخدمات) — HTTP 200 ~319KB مع روابط الخدمات وPDF."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/news",
+      "kind": "section",
+      "headers": [],
+      "note": "أخبار الهيئة والإعلانات — HTTP 200 ~325KB، 9 بطاقات وترقيم لـ141 عنصرًا."
+    },
+    {
+      "url": "https://gac.gov.sa/ar/page/guides-and-procedures",
+      "kind": "section",
+      "headers": [],
+      "note": "الأدلة والإجراءات — HTTP 200 ~244KB مع 10 روابط PDF للأدلة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://gac.gov.sa/ar/page/board-decisions/details/9da178bf-fe49-42c1-8588-7a74a0188e49",
+      "https://gac.gov.sa/ar/page/board-decisions/details/ec1377e3-d785-4169-8aa2-8c8a78a264f1",
+      "https://gac.gov.sa/ar/page/board-decisions/details/2c424e68-35ac-4ccb-a4d7-9af6c58f7d15",
+      "https://gac.gov.sa/ar/page/violations/details/1cdd47ea-db96-4a88-846f-aef45085fbe0",
+      "https://gac.gov.sa/ar/page/violations/details/f84e2d8b-0689-4c85-a05c-b8f6906551d6",
+      "https://gac.gov.sa/ar/page/compliance-services/details/4d3b8c53-a18f-4e3b-81a0-4cc100eacd42",
+      "https://gacbep.gac.gov.sa/cms/025da83c-1efb-4bae-8047-bd4f0d6c76dd.pdf",
+      "https://gacbep.gac.gov.sa/cms/78a50852-c494-4862-8925-842a1c4ae1a2.pdf"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: الموقع SPA مبني بـAngular لكنه يصيّر صفحات الأقسام والتفاصيل على الخادم (SSR)؛ جلب https://gac.gov.sa/ar/page/board-decisions و/violations و/regulation و/rules و/compliance و/news و/guides-and-procedures أعاد HTTP 200 بأحجام 374,756 و367,810 و511,818 و209,415 و319,059 و325,403 و244,342 بايت على التوالي مع محتوى عربي وروابط /details/ وملفات PDF. الصفحة الرئيسية HTTP 200 لكنها هيكل SPA صغير (~34.5KB) بلا محتوى. خريطة الموقع الرسمية https://gac.gov.sa/sitemap.xml (معلنة في robots.txt) HTTP 200 بحجم 1,703,473 بايت و2,834 رابطًا فريدًا، وتضم 37 تفصيل board-decisions و133 violations و140 news و11 guides-and-procedures و26 publications و17 annual-reports و975 economic-concentrations. لا توجد خلاصات RSS/Atom (لا <link rel=alternate>؛ و/rss.xml و/feed و/atom.xml تعيد هيكل SPA HTML). واجهة الخلفية المكتشفة: POST https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan بترويسات Content-Type: application/json وOrigin: https://gac.gov.sa وReferer: https://gac.gov.sa/ (بدونها 403 Request rejected) وبجسم مثل {\"slogan\":\"board-decisions\",\"page\":1,\"take\":50,\"skip\":0}؛ تعيد {\"data\":{\"name\",\"slogan\",\"setting\",\"items\":[{\"id\",\"workFlowRequestId\",\"createdOn\",\"sections\":[{\"fields\":[{\"name\",\"values\":[{\"value\":\"...HTML/PDF...\"}]}]}]}],\"totalRequests\"}} وتدعم take/skip لاسترجاع الكل (board-decisions 37، violations 133، news 141). لكن GET على قائمة /api/ يعيد 405، وrobots.txt يحتوي Disallow: /api/، لذا لا تُستخدم كطريقة الحصد الأساسية. واجهة GET /api/PageDetails/GetPageContentById?id=<uuid> و/api/PageSetting/Get?slogan=<slogan> تعملان 200 بنفس الترويسات. TLS: فشل التحقق الافتراضي (curl rc 60 unable to get local issuer certificate) والموقع يعمل مع -k/fallback غير متحقق؛ HTTP يعيد 200 على https://gac.gov.sa:443/."
+  },
+  "limits": "صفحات القائمة المصيّرة خادميًا تعرض أول 9 عناصر فقط (board-decisions 37، violations 133، news 141) والترقيم يتم في المتصفح عبر POST API على gacbep.gac.gov.sa؛ لا توجد خلاصة RSS/Atom. واجهة /api/ تتطلب POST لجسم slogan/page/take/skip مع Origin وReferer، وتحظرها robots.txt (Disallow: /api/)، لذا يُفضّل حصد صفحات الأقسام و/أو sitemap.xml لاكتشاف روابط كل التفاصيل ثم جلب صفحات /details/ المصيّرة. لا تحتاج صفحات gac.gov.sa إلى ترويسات خاصة، لكن سلسلة شهادة TLS ناقصة تستلزم insecure_fallback (-k) في curl. بعض مسارات غير موجودة مثل /rss.xml و/feed تعيد 200 بقشرة SPA بدل 404."
+}
