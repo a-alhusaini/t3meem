@@ -1,0 +1,265 @@
+{
+  "id": "saso",
+  "authority": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "الموقع الرسمي https://www.saso.gov.sa/ يعمل عبر HTTPS صالح (HTTP 200) لكنه في وضع صيانة/نموذج أولي: لا robots.txt (404) ولا قواعد Disallow/Crawl-delay، ولا توجد شروط استخدام متاحة (روابط الشروط والخصوصية وسياسة المشاركة الإلكترونية والبيانات المفتوحة كلها maintenance.html?page=... تعرض صفحة صيانة)، وصفحات الموقع تحمل <meta name=\"robots\" content=\"noindex,nofollow\">. البروفايل والسكربتات تجلب فقط 4-5 مسارات HTML على www.saso.gov.sa بوتيرة منخفضة وبلا PDF/API/feed ولا إعادة استضافة لمحتوى saso، لكن ToS غير قابل للتحقق وUA متصفح مزيف ولا يوجد فحص برمجي لـ robots/meta robots؛ لذا الحكم conditional مع تخفيفات وإعادة تدقيق عند استعادة الموقع.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/saso.json — البروفايل الرسمي (الصفحة الرئيسية + صفحات الصيانة)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.saso.gov.sa/",
+        "https://www.saso.gov.sa/maintenance.html?page=laws",
+        "https://www.saso.gov.sa/maintenance.html?page=technical",
+        "https://www.saso.gov.sa/maintenance.html?page=news",
+        "https://www.saso.gov.sa/maintenance.html?page=news-1",
+        "https://www.saso.gov.sa/maintenance.html?page=news-2",
+        "https://www.saso.gov.sa/maintenance.html?page=news-3",
+        "https://www.saso.gov.sa/maintenance.html?page=news-4",
+        "https://www.saso.gov.sa/maintenance.html?page=news-5"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.saso.gov.sa/robots.txt وhttps://saso.gov.sa/robots.txt يعيدان HTTP 404 Not Found (Content-Type: text/html، 1,245 bytes، «404 - File or directory not found.») فلا يوجد robots.txt ولا قواعد Disallow/Allow ولا Crawl-delay. وفق RFC 9309 (استجابة 4xx = unavailable) يجوز افتراض عدم وجود قيود؛ جميع مسارات البروفايل (الصفحة الرئيسية و/maintenance.html?page=...) على المضيف www.saso.gov.sa مسموحة لـ common.UA (Chrome/122) ولأي UA آخر. ملاحظة: الصفحات نفسها تحمل <meta name=\"robots\" content=\"noindex,nofollow\">.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "روابط التذييل «الشروط والأحكام» و«سياسة الخصوصية» و«سياسة المشاركة الإلكترونية» و«البيانات المفتوحة» كلها تفتح https://www.saso.gov.sa/maintenance.html?page=terms|privacy|epolicy|opendata (HTTP 200، 24,278 bytes، العنوان «الصفحة قيد التطوير والصيانة») وتعرض «هذه الصفحة قيد التطوير والصيانة... ضمن النموذج الأولي» بلا أي نص شروط. المسارات البديلة /terms و/terms.html و/privacy و/privacy.html و/epolicy.html و/opendata.html و/ar/terms و/en/terms و/ar/Pages/terms.aspx و/en/Pages/terms.aspx أعادت HTTP 404 (1,245 bytes). التذييل يحمل «جميع الحقوق محفوظة للهيئة السعودية للمواصفات والمقاييس والجودة © 2026». لا توجد شروط قابلة للتحقق الآن (ToS غامض/غير متاح) فلا يمكن تأكيد منع أو سماح الحصد الآلي أو إعادة النشر.",
+      "issues": [
+        "صفحات saso (الرئيسية وصفحات الصيانة وcontact-us) تحمل <meta name=\"robots\" content=\"noindex,nofollow\">؛ الحاصد يتجاهل هذه الإشارة ويستخرج الروابط من الصفحة الرئيسية",
+        "غياب robots.txt (404) ليس إذنًا صريحًا؛ السماح مبني على غياب الملف ولا يوجد Crawl-delay ولا فحص برمجي",
+        "الشروط والأحكام وسياسة الخصوصية وسياسة المشاركة الإلكترونية والبيانات المفتوحة كلها صفحات صيانة بلا نص؛ تعذّر التحقق من شروط الحصد/إعادة النشر/الحقوق",
+        "الموقع في وضع صيانة/نموذج أولي ولا توجد تعاميم أو لوائح أو ملفات PDF؛ لا إعادة استضافة حالية لكن يجب إعادة التدقيق عند استعادة المحتوى"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/inspect_websites.py + monitor.py — الفحص الدوري الآلي",
+      "strategy": "orchestration",
+      "urls": [
+        "https://www.saso.gov.sa/",
+        "https://www.saso.gov.sa/maintenance.html?page=laws",
+        "https://www.saso.gov.sa/maintenance.html?page=technical",
+        "https://www.saso.gov.sa/maintenance.html?page=news",
+        "https://www.saso.gov.sa/maintenance.html?page=news-1"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.saso.gov.sa/robots.txt يعيد HTTP 404 (text/html، 1,245 bytes، بلا أي قواعد Disallow/Allow وبلا Crawl-delay). جميع المصادر الأربعة في البروفايل ورابط الاكتشاف maintenance.html?page=news-1 تقع تحت www.saso.gov.sa؛ وفق RFC 9309 لا توجد قاعدة تحظرها فهي مسموحة لـ common.UA (Chrome/122). الصفحات تحمل meta robots noindex,nofollow.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "inspect_websites.py لا يفحص الشروط؛ الشروط الرسمية غير متاحة حاليًا لأن صفحات terms/privacy/epolicy/opendata كلها maintenance.html (HTTP 200، 24,278 bytes) بلا نص شروط. لا يمكن التحقق من أي منع حصد أو قيد إعادة نشر.",
+      "issues": [
+        "monitor.py (الخطوة 0) وci.sh يشغّلان inspect_websites.py دوريًا؛ البروفايل يحدد 4 مصادر HTML ويُضاف إليها حتى 2 رابط مكتشف (حاليًا maintenance.html?page=news-1) أي ~5 طلبات لـ saso في الدورة",
+        "لا يقرأ robots.txt ولا يحترم Crawl-delay برمجيًا ولا يعتبر meta robots noindex,nofollow عند تتبّع الروابط",
+        "يستخدم common.UA المزيف (Chrome/122) غير الوصفي ولا يذكر t3meem",
+        "الوتيرة منخفضة: كاش 900 ثانية، retries=1، معالجة متسلسلة لكل جهة ضمن thread pool 12 على مستوى ~96 جهة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "live-proof",
+      "urls": [
+        "https://www.saso.gov.sa/",
+        "https://www.saso.gov.sa/maintenance.html?page=laws",
+        "https://www.saso.gov.sa/maintenance.html?page=technical",
+        "https://www.saso.gov.sa/maintenance.html?page=news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الأربعة المفحوصة في live_proof كلها على www.saso.gov.sa وتقع تحت مسارات / و/maintenance.html?page=...؛ robots.txt يعيد HTTP 404 (1,245 bytes) بلا قواعد ولا Crawl-delay، لذا كلها مسموحة وفق RFC 9309 لـ common.UA. الصفحات تحمل meta robots noindex,nofollow.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "live_proof لا يفحص الشروط؛ صفحات الشروط/الخصوصية/سياسة المشاركة الإلكترونية/البيانات المفتوحة كلها maintenance.html (HTTP 200، 24,278 bytes) بلا نص شروط، فلا يوجد بند قابل للاقتباس أو التحقق.",
+      "issues": [
+        "live_proof يجلب أول 6 مصادر في البروفايل بـ force=True (4 لـ saso) متجاوزًا الكاش في كل تحقق حي",
+        "لا يفحص robots.txt ولا meta noindex,nofollow ولا الشروط، ويستخدم UA المزيف Chrome/122 من common.py"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/probe_authorities.py + _data/authority_probe.json — مسح الإدراج واكتشاف الخلاصات",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.saso.gov.sa/",
+        "https://www.saso.gov.sa/maintenance.html?page=sitemap"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.saso.gov.sa/robots.txt يعيد HTTP 404 (text/html، 1,245 bytes) بلا قواعد ولا Crawl-delay؛ المسار / و/maintenance.html?page=sitemap على www.saso.gov.sa غير محظورين ومسموحان لـ common.UA وفق RFC 9309. الصفحات تحمل meta robots noindex,nofollow.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "probe_authorities.py لا يفحص الشروط؛ الشروط الرسمية غير متاحة (صفحات الصيانة). الرابط maintenance.html?page=sitemap ليس صفحة شروط ولا خلاصة فعلية.",
+      "issues": [
+        "probe_authorities.py يكتشف الرابط maintenance.html?page=sitemap من الصفحة الرئيسية باعتباره مرشح خلاصة/خريطة ثم يجلبه عبر fetch_page (HTTP 200 HTML 24,278 bytes «الصفحة قيد التطوير والصيانة» وليس RSS/Atom)؛ لا يوجد مدخل saso في _data/feeds.json",
+        "يجلب الصفحة الرئيسية عبر common.fetch_page بلا فحص robots.txt ويستخدم UA المزيف Chrome/122"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.saso.gov.sa/",
+        "https://www.saso.gov.sa/maintenance.html?page=laws",
+        "https://www.saso.gov.sa/maintenance.html?page=technical",
+        "https://www.saso.gov.sa/maintenance.html?page=news",
+        "https://www.saso.gov.sa/maintenance.html?page=news-1",
+        "https://www.saso.gov.sa/maintenance.html?page=sitemap"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على www.saso.gov.sa وsaso.gov.sa يعيد HTTP 404 (1,245 bytes) بلا قواعد ولا Crawl-delay؛ كل المسارات التي يجلبها common.fetch_page لـ saso تحت www.saso.gov.sa وغير محظورة (لا يوجد ملف يحظرها) وفق RFC 9309. الصفحات تحمل meta robots noindex,nofollow.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "common.py طبقة نقل لا تقرأ الشروط؛ الشروط الرسمية غير متاحة حاليًا (صفحات صيانة). لا تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية؛ الترويسات الإضافية فقط Accept-Language وUpgrade-Insecure-Requests.",
+      "issues": [
+        "User-Agent مزيف/غير وصفي: common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36؛ لا معرّف t3meem أو جهة اتصال",
+        "لا يقرأ robots.txt ولا يطبق Disallow أو Crawl-delay قبل الطلب",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة (SSL_RCS)؛ لم يُستخدم مع saso لأن TLS صالح (ssl_verify_result=0، tls_insecure=false) لكنه خطر مشترك صامت",
+        "كاش 900 ثانية وretries=1 فقط؛ لا تأخير بين الطلبات الناجحة (تأخير 1s عند أخطاء عابرة فقط)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py + _data/authorities.json + _data/sweep_log.json + _data/inspection_state.json — الإدراج والتغطية",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://www.saso.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP إلى www.saso.gov.sa لـ auth:saso؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/coverage.json محليًا. الطلبات الفعلية للصفحة الرئيسية تأتي من inspect_websites.py/probe_authorities.py/verify_site_profile.py حيث robots.txt يعيد 404 (1,245 bytes) بلا قواعد ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.saso.gov.sa/maintenance.html?page=terms",
+        "https://www.saso.gov.sa/maintenance.html?page=privacy",
+        "https://www.saso.gov.sa/maintenance.html?page=epolicy",
+        "https://www.saso.gov.sa/maintenance.html?page=opendata"
+      ],
+      "terms_findings": "coverage_audit.py لا يجلب الشروط؛ صفحات الشروط/الخصوصية/سياسة المشاركة الإلكترونية/البيانات المفتوحة كلها maintenance.html (HTTP 200، 24,278 bytes) بلا نص. الإدراج في authorities.json بطريقة manual مع listing https://www.saso.gov.sa/.",
+      "issues": [
+        "لا توجد سندات مؤرشفة لـ saso: _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json بلا أي عنصر saso؛ لا إعادة نشر PDF/HTML (ولا يوجد مجلد assets)",
+        "سجل sweep_log.authorities.saso بتاريخ 2026-12-21 ينص «لا تعاميم داخل النافذة» وinspection_state بتاريخ 2026-12-22 يحتفظ بصفحتين فقط (الرئيسية وlaws) بينما البروفايل الحالي 4 مصادر ويضيف news-1",
+        "تذييل الصفحة «جميع الحقوق محفوظة ... © 2026» يستدعي الحذر الحقوقي لأي أرشفة مستقبلية؛ الشروط نفسها غير قابلة للتحقق الآن"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "robots.txt غير موجود على www.saso.gov.sa (HTTP 404 Not Found، text/html 1,245 bytes: «404 - File or directory not found.») وعلى saso.gov.sa (نفس 404 بنفس الحجم)؛ لا توجد أي قواعد Allow/Disallow ولا Crawl-delay. وفق RFC 9309 (4xx = unavailable) يجوز افتراض عدم وجود قيود، لذا جميع المسارات المستخدمة على www.saso.gov.sa (الصفحة الرئيسية و/maintenance.html?page=laws|technical|news|news-1..5|sitemap) مسموحة لكلٍّ من common.UA وأي UA آخر. لا يوجد أي مسار Disallowed.",
+    "صفحات saso الحية (https://www.saso.gov.sa/، maintenance.html?page=terms|privacy|epolicy|opendata، contact-us.html) تحمل <meta name=\"robots\" content=\"noindex,nofollow\">؛ هذا توجيه بعدم الفهرسة وعدم تتبّع الروابط، لكن inspect_websites.py يستخرج الروابط ويتتبّع maintenance.html?page=news-1. لا يجعله ذلك مخالفة robots.txt لكنه إشارة سلبية تستوجب تخفيف التتبّع أثناء الصيانة.",
+    "لا توجد شروط استخدام قابلة للتحقق: روابط التذييل «الشروط والأحكام» و«سياسة الخصوصية» و«سياسة المشاركة الإلكترونية» و«البيانات المفتوحة» كلها تفتح maintenance.html?page=terms|privacy|epolicy|opendata (HTTP 200، 24,278 bytes، العنوان «الصفحة قيد التطوير والصيانة») وتعرض «هذه الصفحة قيد التطوير والصيانة... ضمن النموذج الأولي» بلا أي نص. كل المسارات البديلة المفحوصة (/terms، /terms.html، /privacy، /privacy.html، /epolicy.html، /opendata.html، /ar/terms، /en/terms، /ar/Pages/terms.aspx، /en/Pages/terms.aspx، /ar/Pages/TermsConditions.aspx) أعادت 404 (1,245 bytes). لذلك لا يمكن إثبات منع أو سماح الحصد الآلي أو النسخ/إعادة النشر؛ ToS في حكم الغامض/غير المتاح.",
+    "التذييل الرسمي ينص «جميع الحقوق محفوظة للهيئة السعودية للمواصفات والمقاييس والجودة © 2026»؛ الحذر الحقوقي مطلوب لأي أرشفة مستقبلية. حالياً لا يوجد أي عنصر saso في _data/circulars.json أو _data/manual_items.json ولا مجلد assets، فلا إعادة استضافة PDF/HTML ولا مشكلة إسناد قائمة؛ أي إضافة مستقبلية يجب أن تكتفي بالبيانات الوصفية/الروابط مع الإسناد الرسمي أو تحصل على إذن خطي مسبق قبل النشر العلني الكامل.",
+    "جرد المصادر الحية المستخدمة: المضيف الوحيد هو www.saso.gov.sa. البروفايل يحدد 4 عناوين HTML (الصفحة الرئيسية، maintenance.html?page=laws، technical، news) مع 5 روابط news-1..5 في discovered.circular_urls. inspect_websites.py يجلب المصادر الأربعة ثم رابط اكتشاف واحداً (حالياً maintenance.html?page=news-1). verify_site_profile.py يجلب المصادر الأربعة بـ force=True. probe_authorities.py يجلب الصفحة الرئيسية ثم يجلب maintenance.html?page=sitemap باعتباره مرشح خلاصة (وهو HTML وليس RSS/Atom). common.py هو طبقة curl المشتركة. لا توجد خلاصة RSS/Atom في _data/feeds.json لـ saso، ولا sitemap.xml (404)، ولا JSON API، ولا SharePoint _api، ولا Next.js _next/data، ولا Strapi، ولا search proxy، ولا ملفات PDF (الصفحة الرئيسية 64,837 bytes، 84 رابطاً، 5 بطاقات أخبار/إعلانات فقط و0 روابط PDF).",
+    "سلوك الحاصد: TLS صالح دون -k (ssl_verify_result=0، tls_insecure=false)؛ لا تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات خفية (فقط Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1). لكن User-Agent متصفح مزيف/غير وصفي (common.UA = Chrome/122) بلا معرّف t3meem. no programmatic robots enforcement: common.fetch_page وinspect_websites.py وprobe_authorities.py وverify_site_profile.py لا تقرأ robots.txt ولا تطبق Crawl-delay (السماح الحالي صدفةً لغياب الملف). الوتيرة مهذبة: ~4-5 طلبات HTML لكل دورة، كاش 900 ثانية، retries=1، معالجة متسلسلة لكل جهة، بلا تنزيل PDF تلقائي (EXCLUDE_EXT) وبلا طلبات متوازية لنفس الجهة.",
+    "صفحة الهبوط تشير إلى https://e.saso.gov.sa/ («الاعتراض على البيانات الفنية للمركبة» و«الخدمات الإلكترونية») وإلى https://open.data.gov.sa («منصة البيانات المفتوحة») لكن لا سكربت في t3meem يجلب أيًّا منهما لـ saso. e.saso.gov.sa يعيد SPA بعنوان «Saso» (base /content/، 18,065 bytes)، وe.saso.gov.sa/robots.txt يعيد HTTP 200 لكن Content-Type: text/html بنفس هيكل SPA وليس robots.txt صالحًا؛ وحزمة JS تتضمن مسارات /api/... للخدمات (خارج النطاق وغير مستخدمة). open.data.gov.sa يرد WAF «Request Rejected» (HTTP 200، ~244 bytes) على / و/robots.txt و/terms و/en/terms. لا حاجة لأي طلب إليهما في المكشطة الحالية.",
+    "المجمّعات: لا وجود لـ saso في _data/arbiter_items.json ولا في _data/watch_state.json؛ وwatch_indexes.py يغطي خمس جهات فقط (sama, ia, moj, momah, hrsd). _data/bawadir_window.json يضم عنصرًا واحدًا يظهر فيه نص saso في رابط مصدر mewa.gov.sa لكن regulator=mewa وليس saso (بيان صحفي لوزارة البيئة والمياه والزراعة عن مذكرة تفاهم مع SASO). لذلك لا توجد مكوّنات مجمّعات لـ saso. GLOBAL/SHARED (لا يؤثر على حكم saso): bawadir_probe.py يزحف إلى bawadir.io رغم أن البند 8(b) من شروطها يمنع scrape/crawl/automated means، وwatch_indexes.py يسحب rufof.com رغم أن البند 6 من شروط رفوف يمنع «سحب المحتوى آليًا (Scraping)»؛ يُسجَّلان لتدقيق المجمّعات المخصص.",
+    "الموقع في صيانة/نموذج أولي ولا توجد تعاميم أو لوائح فنية أو ملفات PDF منشورة؛ صفحة laws وtechnical وnews وnews-1..5 كلها HTTP 200 بحجم 24,278 bytes بعنوان «الصفحة قيد التطوير والصيانة». التحقق الحي للبروفايل نجح: verify_site_profile.py --id saso --live أعاد [OK] (http=200، bytes=64,837، candidates=1، kw=0، exit 0)."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف في common.py (Chrome/122) بوكيل وصفي يذكر t3meem والغرض وجهة اتصال مثل «t3meem-archive/1.0 (+contact)»، وعدم إضافة ترويسات متصفح مزيفة.",
+    "إضافة قراءة وتطبيق robots.txt برمجيًا (RFC 9309 longest-match لكل مضيف) في common.fetch_page قبل الطلب: تخطي/تسجيل أي مسار Disallowed، احترام Crawl-delay إن وجد، والتعامل مع 4xx كـ unavailable مع تسجيل النتيجة؛ وكذلك احترام <meta name=\"robots\" content=\"noindex,nofollow\"> بعدم الفهرسة/تتبّع الروابط أثناء صيانة الموقع.",
+    "اعتبار الشروط غير متاحة مؤقتًا: تقليل الفحص إلى أدنى حد (الصفحة الرئيسية فقط إن لزم) أثناء وضع الصيانة/النموذج الأولي، وإعادة تدقيق robots/الشروط فور عودة صفحات terms/privacy/epolicy/opendata أو عودة نشر المحتوى في laws/technical/؛ عدم توسيع الحصد أو إضافة مضيفات/مسارات قبل ذلك.",
+    "الحفاظ على الأرشيف بلا إعادة استشارة/نشر كامل: الاكتفاء بالعنوان/التاريخ/رابط المصدر الرسمي والإسناد الصريح «الهيئة السعودية للمواصفات والمقاييس والجودة»؛ عدم حفظ أو نشر PDF/HTML كامل لـ saso علنًا دون إذن خطي مسبق لأن التذييل يعلن «جميع الحقوق محفوظة ... © 2026» والشروط غير قابلة للتحقق.",
+    "تقييد insecure_fallback في common.py بحيث لا يسقط صامتًا إلى curl -k؛ الإبقاء على تحقق TLS الصالح لـ saso (ssl_verify_result=0) وتسجيل أي استثناء مستقبلي.",
+    "عدم إضافة e.saso.gov.sa أو open.data.gov.sa إلى أي مكشطة دون تدقيق منفصل: e.saso robots يُرجع SPA HTML وليس robots.txt صالحًا وواجهاته /api/ غير مستخدمة، وopen.data.gov.sa يرد WAF «Request Rejected»؛ لا حاجة لهما لتعاميم saso.",
+    "GLOBAL/SHARED: معالجة مخالفتَي bawadir_probe.py (شروط bawadir.io البند 8) وwatch_indexes.py (شروط rufof.com البند 6) ضمن تدقيق المجمّعات المخصصة دون تعليق حكم saso عليهما."
+  ],
+  "mitigations": [
+    "الوتيرة الحالية مهذبة: 4 مصادر HTML في البروفايل + حتى رابط اكتشاف واحد (news-1) لكل دورة، كاش 900 ثانية، retries=1، معالجة متسلسلة لكل جهة، وبلا تنزيل PDF/صور تلقائيًا (EXCLUDE_EXT).",
+    "TLS متحقق فعليًا دون -k (ssl_verify_result=0، tls_insecure=false في inspection_state.json)؛ لا توجد محاولات تجاوز WAF/CAPTCHA/login/paywall ولا ترويسات سرية.",
+    "لا توجد أي إعادة استضافة PDF/HTML أو لقطات لمحتوى saso (الأرشيف بلا عناصر saso ولا مجلد assets)، فلا خطر إعادة توزيع حالي.",
+    "عدم استخدام أي خلاصة RSS/Atom أو sitemap.xml أو واجهة JSON/SharePoint/_next/Strapi أو ملف PDF؛ لا مدخل saso في _data/feeds.json.",
+    "الإبقاء على الإسناد الرسمي ورابط المصدر في أي سند مستقبلي وعدم التعديل أو الإيحاء برعاية رسمية والامتناع عن الاستخدام التجاري.",
+    "مراقبة robots.txt والشروط/الخصوصية وسياسة المشاركة الإلكترونية والبيانات المفتوحة دوريًا وإعادة التدقيق عند استعادة الموقع وتحديث _data/sweep_log.json/_data/inspection_state.json.",
+    "عدم تحميل e.saso.gov.sa أو open.data.gov.sa (روابط تنقّل فقط) وعدم استخدام مسارات /api/ الظاهرة في حزمة e.saso."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.saso.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 404 Not Found\nContent-Type: text/html\nContent-Length: 1245\n...\n<title>404 - File or directory not found.</title>\n<h2>404 - File or directory not found.</h2>\n<h3>The resource you are looking for might have been removed, had its name changed, or is temporarily unavailable.</h3>",
+      "note": "robots.txt غير موجود على www.saso.gov.sa (404)؛ لا قواعد Allow/Disallow ولا Crawl-delay. وفق RFC 9309 استجابة 4xx تعني unavailable ويمكن افتراض الوصول الكامل."
+    },
+    {
+      "url": "https://saso.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 404 Not Found\nContent-Type: text/html\nContent-Length: 1245\n<title>404 - File or directory not found.</title>",
+      "note": "نفس نتيجة النطاق الرئيسي www (404، 1,245 bytes)؛ http://saso.gov.sa وhttp://www.saso.gov.sa يعيدان 302 إلى HTTPS."
+    },
+    {
+      "url": "https://e.saso.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 200 OK\nContent-Type: text/html\nContent-Length: 18065\n<!doctype html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"utf-8\">\n  <title>Saso</title>\n  <base href=\"/content/\">",
+      "note": "يعيد هيكل SPA HTML وليس robots.txt صالحًا (Content-Type: text/html، 18,065 bytes) بلا توجيهات User-agent. e.saso.gov.sa رابط تنقّل من الصفحة الرئيسية («الاعتراض على البيانات الفنية للمركبة» / «الخدمات الإلكترونية») ولا يجلب أي سكربت منه شيئًا لـ saso."
+    },
+    {
+      "url": "https://open.data.gov.sa/robots.txt",
+      "quote": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: ...",
+      "note": "open.data.gov.sa يرجع WAF «Request Rejected» (HTTP 200، text/html ~244 bytes) نفسه على / و/robots.txt و/terms و/en/terms. مجرد رابط في تذييل الصفحة الرئيسية («منصة البيانات المفتوحة») لا يستخدمه أي سكربت لـ saso."
+    },
+    {
+      "url": "https://www.saso.gov.sa/",
+      "quote": "<meta name=\"robots\" content=\"noindex,nofollow\">\n<title>الصفحة الرئيسية</title>",
+      "note": "الصفحة الرئيسية HTTP 200، text/html، 64,837 bytes، 84 رابطًا؛ نفس meta robots موجود على maintenance.html?page=terms|privacy|epolicy|opendata وcontact-us.html. الصفحة الرئيسية تضم 5 بطاقات أخبار/إعلانات بروابط maintenance.html?page=news-1..5 ولا تضم PDF أو RSS/Atom أو sitemap.xml."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=terms",
+      "quote": "<title>الصفحة قيد التطوير والصيانة</title>\n...\nهذه الصفحة قيد التطوير والصيانة\nنعمل حاليًا على تجهيز هذه الصفحة ضمن النموذج الأولي. يمكنك العودة إلى الصفحة الرئيسية أو الانتقال إلى الخدمات الإلكترونية مباشرة.",
+      "note": "رابط التذييل «الشروط والأحكام» يعيد HTTP 200، text/html، 24,278 bytes لكنه صفحة صيانة بلا أي نص شروط. نفس الحجم والعنوان لـ page=privacy وpage=epolicy وpage=opendata وpage=laws وpage=technical وpage=news وpage=news-1..5 وpage=sitemap."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=privacy",
+      "quote": "هذه الصفحة قيد التطوير والصيانة — نعمل حاليًا على تجهيز هذه الصفحة ضمن النموذج الأولي (HTTP 200، 24,278 bytes، <title>الصفحة قيد التطوير والصيانة</title>)",
+      "note": "سياسة الخصوصية غير متاحة كذلك؛ page=epolicy (سياسة المشاركة الإلكترونية) وpage=opendata (البيانات المفتوحة) بنفس الاستجابة تمامًا."
+    },
+    {
+      "url": "https://www.saso.gov.sa/ar/Pages/terms.aspx",
+      "quote": "HTTP/1.1 404 Not Found — 404 - File or directory not found. (1,245 bytes)",
+      "note": "مسارات بديلة للشروط أعادت 404: /terms و/terms.html و/privacy و/privacy.html و/epolicy.html و/opendata.html و/ar/terms و/en/terms و/ar/Pages/terms.aspx و/en/Pages/terms.aspx و/ar/Pages/TermsConditions.aspx؛ كما أن /sitemap.xml و/sitemap_index.xml و/rss.xml و/feed و/atom.xml و/api كلها 404 (1,245 bytes)، و/ar/Pages/Default.aspx و/en/Pages/default.aspx يحوّلان إلى index.html."
+    },
+    {
+      "url": "https://www.saso.gov.sa/",
+      "quote": "جميع الحقوق محفوظة للهيئة السعودية للمواصفات والمقاييس والجودة © 2026",
+      "note": "تذييل الصفحة الرسمية (وكل صفحات الصيانة). لا يظهر أي بند شروط آخر؛ الحذر الحقوقي مطلوب لأي نسخ/إعادة نشر مستقبلي، والحالة الحالية بلا أي إعادة استضافة لمحتوى saso."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=laws",
+      "quote": "HTTP 200 text/html 24,278 bytes — <title>الصفحة قيد التطوير والصيانة</title> — 54 links, 0 PDF",
+      "note": "الصفحات الرسمية laws/technical/news تعرض صفحة الصيانة نفسها بلا تعاميم أو لوائح أو PDF؛ البروفايل وثّق ذلك ويعيد verify_site_profile.py --id saso --live النتيجة [OK] http=200 bytes=64837 candidates=1 kw=0 (exit 0)."
+    },
+    {
+      "url": "https://e.saso.gov.sa/",
+      "quote": "<title>Saso</title>\n<base href=\"/content/\">\n<app-root></app-root>",
+      "note": "HTTP 200، text/html، 18,065 bytes؛ SPA للخدمات الإلكترونية محمّل عبر /content/main.2a15dbc220615e7c0804.js (يحتوي مسارات /api/... مثل /api/Wasif/ و/api/SLS/ و/api/Appointment/). لا يستخدمه أي سكربت لـ saso ولا توجد فيه تعاميم/لوائح؛ يذكر فقط كمضيف مرتبط من الصفحة الرئيسية."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "GLOBAL/SHARED (لا يؤثر على حكم saso): bawadir_probe.py يسحب bawadir.io آليًا فيخالف البند 8(b). لا توجد تغطية لـ saso في _data/bawadir_window.json (عنصر واحد فقط regulator=mewa مع مصدر mewa.gov.sa يذكر saso)."
+    },
+    {
+      "url": "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85",
+      "quote": "6. ما لا يجوز — يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي.",
+      "note": "GLOBAL/SHARED (لا يؤثر على حكم saso): watch_indexes.py يسحب rufof.com آليًا فيخالف البند 6. watch_indexes.py يغطي sama/ia/moj/momah/hrsd فقط ولا يوجد saso في _data/watch_state.json."
+    }
+  ]
+}
