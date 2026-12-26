@@ -105,6 +105,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py --since 2026-12-01 --u
 python3 .opencode/skills/t3meem-expand/scripts/monitor.py --skip-inspect
 python3 .opencode/skills/t3meem-expand/scripts/monitor.py --no-network
 # خيارات: --repo PATH  --cache /tmp/t3meem-harvest  --inspect-threads 12  --json
+# --skip-inspect يتخطى إعادة فحص المواقع ويقرأ المرشحات المسجّلة، --skip-watch يتخطى فهارس رفوف (يستخدمهما ci.sh لمنع التكرار)
 ```
 
 - **لا يعدّل الأرشيف**؛ يكتب `docs/INBOX.md` ويطبع `[NEW]` لكل مرشح جديد مع الرابط والخطوة التالية.
@@ -153,13 +154,9 @@ python3 .opencode/skills/t3meem-expand/scripts/watch_indexes.py --json
 
 ## 4) الأتمتة والجدولة
 
-```cron
-# كل يوم 6 صباحًا: حدّث كتالوج آربيتر ثم شغّل المراقب (يشمل فحص المواقع)
-0 6 * * * cd /path/to/t3meem && python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh >/dev/null && python3 .opencode/skills/t3meem-expand/scripts/monitor.py --cache /tmp/t3meem-harvest
-```
-
-أو شغّل البوابة الكاملة `./ci.sh` (اختبارات ذاتية + تحقق + فحص مواقع + تغطية + مراقب). انظر `how-to-automate.md`
-و`.github/workflows/t3meem.yml`. المتغيرات المفيدة: `T3MEEM_INSPECT=0` (تخطي فحص المواقع في CI)،
+المصدر المعتمد للجدولة هو [`how-to-automate.md`](how-to-automate.md) مع `ops/cron.example` و`.github/workflows/t3meem.yml`:
+كل يوم 03:00 UTC (06:00 الرياض) يُحدَّث كاش آربيتر ثم تُشغَّل البوابة الكاملة `./ci.sh` (اختبارات ذاتية + تحقق + فحص مواقع + تغطية + مراقب)
+داخل `flock` لمنع التداخل، مع حفظ السجل والتقارير. المتغيرات المفيدة: `T3MEEM_INSPECT=0` (تخطي فحص المواقع في CI)،
 `T3MEEM_WATCH=0` (تخطي مراقب رفوف)، `T3MEEM_HTTP_TTL` (مدة كاش الشبكة بالثواني، افتراضي 900).
 
 ## 5) تعريف الإنجاز (Definition of done)

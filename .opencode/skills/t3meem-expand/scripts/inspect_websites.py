@@ -345,6 +345,22 @@ def _summary(entries: dict[str, Any]) -> dict[str, int]:
     )
 
 
+def pending_news(state: dict[str, Any]) -> list[dict[str, Any]]:
+    """Pending website candidates recorded in ``_data/inspection_state.json``.
+
+    Lets ``monitor.py --skip-inspect`` (used by ``ci.sh`` after a single
+    inspection pass) still list those candidates once in ``docs/INBOX.md``.
+    """
+    out: list[dict[str, Any]] = []
+    for aid, rec in (state.get('authorities') or {}).items():
+        for c in (rec or {}).get('new') or []:
+            out.append(dict(
+                source=f'web:{aid}', date=c.get('date') or '', title=c.get('title') or '',
+                url=c.get('url') or '', action=PENDING_ACTION, page=c.get('page') or '',
+            ))
+    return out
+
+
 def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: int) -> dict[str, Any]:
     url = (au.get('listing') or '').strip()
     aid = au.get('id', '')

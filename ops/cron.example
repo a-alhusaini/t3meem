@@ -1,4 +1,5 @@
-# t3meem daily monitor — install with: crontab -e
-# 06:00 Riyadh (03:00 UTC): refresh arbiter catalogue, then run the full CI gate
-# (selftest + rebuild + verify + automated inspection of all authority websites + coverage + monitor).
-0 3 * * * cd /path/to/t3meem && python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh >/dev/null 2>&1; ./ci.sh >> /tmp/t3meem-monitor.log 2>&1
+# t3meem daily CI — install with: crontab -e
+# 03:00 UTC = 06:00 Riyadh; flock prevents overlapping runs; log: ~/t3meem-ci.log
+SHELL=/bin/bash
+PATH=/usr/local/bin:/usr/bin:/bin
+0 3 * * * cd /path/to/t3meem && flock -n /tmp/t3meem-ci.lock -c 'python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh && ./ci.sh' >> ~/t3meem-ci.log 2>&1

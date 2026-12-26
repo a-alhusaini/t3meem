@@ -192,7 +192,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 - Read-only: writes `docs/INBOX.md`, prints `[NEW]` lines with URL + next action. Exit 1 = pending items.
 - **Website inspection**: runs `inspect_websites.py` over ALL registered authority listings automatically
   (cached HTTP), reporting new circular-like links and flagging failed sites; state `_data/inspection_state.json`,
-  report `docs/WEBSITE_INSPECTIONS.md`. `--skip-inspect` opts out for offline runs.
+  report `docs/WEBSITE_INSPECTIONS.md`. `--skip-inspect` opts out for offline runs; `--skip-watch` skips the rufof watcher (both are used by `ci.sh` to avoid duplicate passes).
 - Watches arbiter cache, SAMA, SFDA, any new CMA `CircularNNN.pdf` not archived/not dated in sweep_log,
   **IA's own circular list** (direct postback via `harvest_ia.py`, page 1),
   CMA PR/NEWS circularish cards, unreviewed Umm Al-Qura Fridays, plus **undated title indexes** via
@@ -201,7 +201,7 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
   into `_data/bawadir_window.json` (fed to the ledger); rufof via `watch_indexes.py`; arbiter. They never replace
   the official source — always archive the agency original and put the direct URL in `source`.
 - Arabic web search remains manual (ZATCA/chambers websites are covered by `inspect_websites.py`).
-- Schedule it (cron example in `docs/how-to-monitor.md`); process the inbox with the normal add-item flow.
+- Schedule it (`ops/cron.example` / `.github/workflows/t3meem.yml`; full process map in `docs/how-to-automate.md`); process the inbox with the normal add-item flow.
 - After handling rufof new-title alerts, accept the new baseline: `python3 .opencode/skills/t3meem-expand/scripts/watch_indexes.py --update-baseline`.
 - After handling website-inspection alerts/baseline changes, accept the new baseline:
   `python3 .opencode/skills/t3meem-expand/scripts/inspect_websites.py --update-baseline`.

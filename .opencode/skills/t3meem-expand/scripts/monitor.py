@@ -8,7 +8,7 @@ Default range: day after ``window.until`` through today.
 Usage:
     python3 monitor.py [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--repo PATH]
                        [--cache /tmp/t3meem-harvest] [--no-network] [--skip-inspect]
-                       [--inspect-threads 12] [--json]
+                       [--skip-watch] [--inspect-threads 12] [--json]
 
 Exit codes: 0 = nothing new and no stale/failed authority; 1 = pending candidates
 or manual authorities that still need a dated fallback inspection (see INBOX.md).
@@ -35,6 +35,7 @@ from common import (
     archived_by_paths, classify_non_circular, fetch, fridays, inspection_fresh,
     is_circularish, load_json, sweep_entry_for_authority,
 )
+import inspect_websites as iw
 import sources as src
 
 REPO_DEFAULT = str(Path(__file__).resolve().parents[4])
@@ -189,6 +190,7 @@ def main() -> None:
     ap.add_argument('--until')
     ap.add_argument('--no-network', action='store_true')
     ap.add_argument('--skip-inspect', action='store_true', help='skip the authority website inspection step')
+    ap.add_argument('--skip-watch', action='store_true', help='skip the undated rufof title-index watcher')
     ap.add_argument('--inspect-threads', type=int, default=12)
     ap.add_argument('--json', action='store_true', help='print machine-readable JSON only')
     a = ap.parse_args()
@@ -219,7 +221,6 @@ def main() -> None:
     website_summary = None
     if not a.no_network and not a.skip_inspect:
         try:
-            import inspect_websites as iw
             ires = iw.run(repo, cache=cache, threads=a.inspect_threads, follow=2)
             website_summary = ires.get('summary')
             for n in ires.get('notes', []):
@@ -230,11 +231,18 @@ def main() -> None:
                                  url=n['url'], action=n['action'], page=n.get('page', '')))
         except Exception as e:
             note(f'[WARN] inspect_websites failed: {e}')
+    elif a.skip_inspect and not a.no_network:
+        ins_state = load_json(repo / '_data/inspection_state.json', {}) or {}
+        for n in iw.pending_news(ins_state):
+            news.append(dict(source=n['source'], date=n['date'], title=n['title'],
+                             url=n['url'], action=n['action'], page=n['page']))
+        website_summary = ins_state.get('summary') or iw._summary(ins_state.get('authorities') or {})
+        note('[NOTE] inspect_websites skipped (--skip-inspect); using recorded pending candidates')
     elif a.no_network:
         note('[NOTE] inspect_websites skipped (--no-network)')
 
     # 1) undated title-index watcher (rufof agency indexes)
-    if not a.no_network:
+    if not a.no_network and not a.skip_watch:
         try:
             import watch_indexes as wi
             wnews, wnotes = wi.run(repo, update=False)

@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '0 3 * * *'   # daily 06:00 Riyadh
   workflow_dispatch:
+permissions:
+  contents: read
 concurrency:
   group: t3meem-monitor
   cancel-in-progress: false
@@ -19,14 +21,15 @@ jobs:
         run: gem install jekyll -v 4.3.4 --no-document
       - name: Refresh arbiter catalogue
         run: python3 .opencode/skills/t3meem-expand/scripts/harvest_arbiter.py --refresh
-      - name: Run t3meem CI gate (selftest, rebuild, verify, inspect websites, coverage, monitor)
-        run: ./ci.sh
+      - name: Run t3meem CI gate
+        run: ./ci.sh 2>&1 | tee ci.log; exit "${PIPESTATUS[0]}"
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: t3meem-reports
           path: |
+            ci.log
             docs/INBOX.md
             docs/COVERAGE.md
             docs/WEBSITE_INSPECTIONS.md

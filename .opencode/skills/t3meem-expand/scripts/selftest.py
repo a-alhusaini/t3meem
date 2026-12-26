@@ -1110,5 +1110,140 @@ class RunInspectPublishTest(unittest.TestCase):
         self.assertIn('target="_blank" rel="noopener"', html)
 
 
+class ScheduledCITest(unittest.TestCase):
+    """End-to-end coverage for the 'automation and scheduled CI' process."""
+
+    REPO = SCRIPTS.parents[3]
+
+    def _repo(self, root):
+        data = root / '_data'
+        (root / 'docs').mkdir(parents=True)
+        data.mkdir()
+        cm.save_json(data / 'window.json', dict(
+            since='2026-12-01', until='2026-12-10', collected='2026-12-11'))
+        cm.save_json(data / 'circulars.json', [])
+        cm.save_json(data / 'sweep_log.json', {})
+        cm.save_json(data / 'uqn_issues.json', [])
+        cm.save_json(data / 'authorities.json', [
+            dict(id='ia', name='هيئة التأمين', method='manual', listing='https://ia.example')])
+        cm.save_json(data / 'inspection_state.json', dict(authorities=dict(
+            ia=dict(status='ok', date='2026-12-11', new=[], pages=[dict(status='ok')]))))
+        return root / 'cache'
+
+    def _call_monitor(self, root, cache, extra):
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, 'argv', [
+                'monitor.py', '--repo', str(root), '--cache', str(cache),
+                '--since', '2026-12-07', '--until', '2026-12-10', '--json', *extra]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            with self.assertRaises(SystemExit) as cmx:
+                mon.main()
+        return cmx.exception.code, json.loads(out.getvalue())
+
+    def test_monitor_skip_flags_prevent_duplicate_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cache = self._repo(root)
+            with mock.patch.object(cm, 'CACHE_DIR', cache / 'http'), \
+                    mock.patch.object(cm, 'fetch', return_value=''), \
+                    mock.patch.object(mon, 'fetch', return_value=''), \
+                    mock.patch.object(mon, '_harvest_gaps', return_value=[]), \
+                    mock.patch.object(iw, 'run', return_value=dict(summary={}, notes=[], news=[])) as m_iw, \
+                    mock.patch.object(wi, 'run', return_value=([], [])) as m_wi:
+                code, payload = self._call_monitor(root, cache, ['--skip-inspect', '--skip-watch'])
+                self.assertEqual(code, 0)
+                self.assertEqual(payload['new'], [])
+                m_iw.assert_not_called()
+                m_wi.assert_not_called()
+
+                code, payload = self._call_monitor(root, cache, [])
+                self.assertEqual(code, 0)
+                self.assertEqual(payload['new'], [])
+                self.assertEqual(m_iw.call_count, 1)
+                self.assertEqual(m_wi.call_count, 1)
+            self.assertIn('لا توجد تعاميم جديدة معلّقة', (root / 'docs/INBOX.md').read_text(encoding='utf-8'))
+
+    def test_skip_inspect_keeps_recorded_website_candidates(self):
+        recorded = iw.pending_news({'authorities': {'ia': {'new': [
+            dict(title='تعميم جديد', url='https://ia.example/1',
+                 date='2026-12-09', page='https://ia.example/list')]}}})
+        self.assertEqual([n['source'] for n in recorded], ['web:ia'])
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cache = self._repo(root)
+            state = cm.load_json(root / '_data/inspection_state.json', {})
+            state['authorities']['ia']['new'] = [
+                dict(title='تعميم جديد', url='https://ia.example/1',
+                     date='2026-12-09', page='https://ia.example/list')]
+            cm.save_json(root / '_data/inspection_state.json', state)
+            with mock.patch.object(cm, 'CACHE_DIR', cache / 'http'), \
+                    mock.patch.object(cm, 'fetch', return_value=''), \
+                    mock.patch.object(mon, 'fetch', return_value=''), \
+                    mock.patch.object(mon, '_harvest_gaps', return_value=[]), \
+                    mock.patch.object(iw, 'run', return_value=dict(summary={}, notes=[], news=[])) as m_iw, \
+                    mock.patch.object(wi, 'run', return_value=([], [])) as m_wi:
+                code, payload = self._call_monitor(root, cache, ['--skip-inspect', '--skip-watch'])
+            self.assertEqual(code, 1)
+            self.assertEqual([n['source'] for n in payload['new']], ['web:ia'])
+            self.assertEqual(m_iw.call_count, 0)
+            self.assertEqual(m_wi.call_count, 0)
+            self.assertIn('تعميم جديد', (root / 'docs/INBOX.md').read_text(encoding='utf-8'))
+
+    def test_ci_single_pass_and_schedule_invariants(self):
+        ci = (self.REPO / 'ci.sh').read_text(encoding='utf-8')
+        doc = (self.REPO / 'docs/how-to-automate.md').read_text(encoding='utf-8')
+        cron = (self.REPO / 'ops/cron.example').read_text(encoding='utf-8')
+        wf = (self.REPO / '.github/workflows/t3meem.yml').read_text(encoding='utf-8')
+
+        # Gate order: inspection must be fresh before coverage_audit, monitor last.
+        steps = ['compileall', 'selftest.py', 'rebuild.py', 'jekyll build',
+                 'verify.py', 'audit_gaps.py', 'inspect_websites.py',
+                 'coverage_audit.py', 'monitor.py', 't3meem CI: CLEAN']
+        pos = [ci.find(s) for s in steps]
+        self.assertNotIn(-1, pos, 'ci.sh is missing a documented gate')
+        self.assertEqual(pos, sorted(pos), 'ci.sh gates are out of order')
+        for script in ('"$S/inspect_websites.py"', '"$S/monitor.py"'):
+            self.assertEqual(ci.count(script), 1, f'ci.sh runs {script} more than once')
+        self.assertEqual(ci.count('watch_indexes.py'), 0, 'monitor.py owns the single rufof watch pass')
+        self.assertIn('--skip-inspect', ci)
+        self.assertIn('--skip-watch', ci)
+        self.assertIn('T3MEEM_INSPECT', ci)
+        self.assertIn('T3MEEM_WATCH', ci)
+        self.assertEqual(subprocess.run(['bash', '-n', str(self.REPO / 'ci.sh')],
+                                        capture_output=True).returncode, 0)
+
+        # cron: chained with &&, locked with flock, harvests before CI, single schedule line.
+        lines = [l for l in cron.splitlines() if l.strip() and not l.lstrip().startswith('#')]
+        jobs = [l for l in lines if re.match(r'^\d+ ', l)]
+        self.assertEqual(len(jobs), 1)
+        self.assertTrue(jobs[0].startswith('0 3 * * * '))
+        self.assertIn('harvest_arbiter.py --refresh && ./ci.sh', jobs[0])
+        self.assertIn('flock -n', jobs[0])
+        self.assertNotIn(';', jobs[0])
+        self.assertEqual(subprocess.run(['bash', '-n'], input=jobs[0].split(' ', 5)[-1],
+                                        text=True, capture_output=True).returncode, 0)
+
+        # GitHub Actions: same schedule, least privilege, single CI pass, logs uploaded.
+        self.assertIn("cron: '0 3 * * *'", wf)
+        self.assertIn('workflow_dispatch:', wf)
+        self.assertIn('cancel-in-progress: false', wf)
+        self.assertIn('contents: read', wf)
+        self.assertIn('harvest_arbiter.py --refresh', wf)
+        self.assertIn('tee ci.log', wf)
+        self.assertIn('if: always()', wf)
+        artifacts = doc.split('**Artifacts في GitHub Actions:**', 1)[1].split('\n', 1)[0]
+        for path in re.findall(r'`([^`]+)`', artifacts):
+            self.assertIn(path, wf, f'artifact {path} documented but not uploaded')
+
+        # Docs: step map, env vars, exit codes, triage, definition of done.
+        self.assertIn('```mermaid', doc)
+        self.assertIn('| # | المرحلة |', doc)
+        for token in ('T3MEEM_HTTP_TTL', 'T3MEEM_HTTP_CACHE', 'PYTHON',
+                      't3meem CI: CLEAN', 'ops/cron.example', 'docs/INBOX.md',
+                      '## 4) دورة المعالجة', '## 5) تعريف الإنجاز', '## 6) استكشاف الأخطاء'):
+            self.assertIn(token, doc)
+        self.assertIn('ops/cron.example', (self.REPO / 'docs/how-to-monitor.md').read_text(encoding='utf-8'))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)
