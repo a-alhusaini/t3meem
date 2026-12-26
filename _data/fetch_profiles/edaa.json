@@ -1,0 +1,49 @@
+{
+  "id": "edaa",
+  "authority": "مركز إيداع الأوراق المالية وتداول السعودية",
+  "strategy": "blocked",
+  "summary": "الموقع الرسمي لتداول السعودية/إيداع محجوب بالكامل من بيئة الجلب عبر Akamai WAF (HTTP 403 Access Denied) على جميع المسارات والمسارات الفرعية والنطاقات الرسمية البديلة، بما فيها الصفحة الرئيسية وrobots.txt وsitemap والصفحات الإخبارية وملفات PDF، حتى مع ترويسات متصفح كاملة وHTTP/1.1 وHTTP/2 وبدون/مع TLS. لا يوجد مضيف رسمي بديل قابل للوصول (النطاق الجذري saudiexchange.sa بلا سجل DNS، والمرادفات www.tadawul.com.sa وwww.edaa.sa وwww.edaa.com.sa تحوّل إلى نفس النطاق المحجوب). لذلك الاستراتيجية الموثقة هي blocked مع الإبقاء على رابط الإدراج الرسمي ومسارات الإعلانات/التعاميم الرسمية للاستخدام عند توفر شبكة غير محجوبة.",
+  "listing": "https://www.saudiexchange.sa/",
+  "blocked_reason": "Akamai WAF يعيد HTTP 403 بصفحة Access Denied (Reference #18...) لكل طلبات www.saudiexchange.sa وfi.saudiexchange.sa وwww.tadawul.com.sa وwww.edaa.sa من بيئة الجلب؛ شمل ذلك / و/robots.txt و/ sitemap.xml وصفحات إعلانات المصدرين وملفات PDF. تم تجربة User-Agent متصفح وترويسات Sec-Fetch/sec-ch-ua وAccept-Language وHTTP/1.1 وHTTP/2 وHTTP/HTTPS وبدون -k، وكلها أعادت 403 بحجم ~365-480 بايت. لا يمكن التحقق من محتوى الصفحات من هذه البيئة.",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+    "Accept-Language: ar,en;q=0.9"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=ar",
+      "kind": "listing",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Accept-Language: ar,en;q=0.9"
+      ],
+      "note": "صفحة إعلانات المصدرين والمستشار المالي الرسمية على تداول السعودية؛ المصدر المرشح لإعلانات إيداع وتعاميم السوق. محجوبة حاليًا بـ HTTP 403 من Akamai."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar",
+      "kind": "section",
+      "headers": [],
+      "note": "نموذج رابط تفاصيل إعلان رسمي موثق في أرشيف المشروع (_data/circulars.json) لشركة مدرجة على تداول السعودية؛ نفس النمط ينشر إعلانات مركز إيداع (anCat=1, cs=8200). محجوب حاليًا بـ HTTP 403."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/robots.txt",
+      "kind": "listing",
+      "headers": [],
+      "note": "فحص robots.txt للبحث عن sitemap/خلاصات؛ أعاد HTTP 403 بصفحة Access Denied."
+    },
+    {
+      "url": "https://www.saudiexchange.sa/wps/portal/saudiexchange/hidden/sitemap?locale=en",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية المعلنة؛ محجوبة حاليًا بـ HTTP 403 ولا يمكن التحقق من محتوائها."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements/issuer-announcements-details/?anId=99310&anCat=1&cs=8200&locale=ar"
+    ],
+    "feeds": [],
+    "notes": "الفحص الحي من هذه البيئة: DNS يحل www.saudiexchange.sa إلى 23.53.1.138 و23.53.1.163، وfi.saudiexchange.sa إلى 23.53.1.147 و23.53.1.151، وwww.tadawul.com.sa إلى نفس IPs. كل الطلبات أعادت HTTP 403 بنص Access Denied من Akamai (مثال: https://www.saudiexchange.sa/ بحجم 374 بايت، و/robots.txt بحجم 388 بايت، وصفحة issuer-announcements بحجم 479 بايت) مع ترويسة akamai-cache-status وsupported server-timing. النطاق الجذري https://saudiexchange.sa لا يُحل (gaierror)؛ وwww.tadawul.com.sa وwww.edaa.sa وwww.edaa.com.sa تحوّل (عبر 403/redirect) إلى نفس صفحات saudiexchange.sa المحجوبة. لم يُعثر على مضيف API/RSS رسمي قابل للوصول؛ api.saudiexchange.sa غير موجود في DNS. الروابط الرسمية أعلاه مكتشفة من فهرس الأرشيف/نتائج البحث ومن _data/circulars.json وليست ناتجة عن جلب ناجح مباشر في هذه الجلسة. لا يمكن تأكيد وجود RSS/Atom أو واجهة JSON أو صيغة sitemap دون الوصول إلى الموقع."
+  },
+  "limits": "الحجب على مستوى Akamai WAF/IP/السياسة الأمنية وليس بسبب غياب الترويسات: تجربة User-Agent متصفح كامل مع Sec-Fetch-* وsec-ch-ua وAccept-Language وHTTP/1.1 وHTTP/2 وHTTP وHTTPS أعادت دائمًا 403. لا يعمل cm.fetch_page (curl) مع هذا الموقع من بيئة الفحص، لذا لا يمكن تشغيل extractor أو التحقق من روابط PDF/الخلاصات. TLS لا يفشل (certificate verification ينجح) ولا حاجة لـ -k؛ المشكلة HTTP 403. عند التشغيل من شبكة غير محجوبة يُنصح بجلب https://www.saudiexchange.sa/wps/portal/saudiexchange/newsandreports/issuer-news/issuer-announcements?locale=ar وروابط تفاصيل الإعلانات، مع User-Agent متصفح، ثم تحديث هذا الملف إلى استراتيجية html-listing/rss/json-api بعد التحقق. البديل الحالي هو الفحص اليدوي/المصادر الرسمية ذات الصلة مثل تعاميم هيئة السوق المالية (cma) عند الحاجة."
+}
