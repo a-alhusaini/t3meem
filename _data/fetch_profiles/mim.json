@@ -22,7 +22,7 @@
       "url": "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
       "kind": "section",
       "headers": [],
-      "note": "قسم «اللوائح والتقارير» الرسمي: 19 مستندًا على 3 صفحات (?page=2 و?page=3) تشمل الأنظمة واللوائح التنفيذية والأدلة والتقارير السنوية، مع روابط PDF على cdn.mim.gov.sa وبيانات مضمّنة في HTML (id, title, titleAr, publishDate, sector, documentUrlAr, documentUrlEn, status). أحدثها 2026-12-16 (دليل إدارة الأزمات والدليل الإرشادي لإدارة استمرارية الأعمال)."
+      "note": "قسم «اللوائح والتقارير» الرسمي: 19 مستندًا على 3 صفحات (?page=2 و?page=3) تشمل الأنظمة واللوائح التنفيذية والأدلة والتقارير السنوية، مع روابط PDF على cdn.mim.gov.sa وبيانات مضمّنة في HTML (id, title, titleAr, publishDate, sector, documentUrlAr, documentUrlEn, status). أحدثها 2026-12-16 (دليل إدارة الأزمات والدليل الإرشادي لإدارة استمرارية الأعمال). امتثال: روابط cdn.mim.gov.sa للربط فقط (link-only) — مضيف cdn.mim.gov.sa يعيد robots.txt بـ Disallow: / لكل الوكلاء ومُدرج في _data/compliance_blocklist.json، لذا يُمنع تنزيل أي PDF من cdn آليًا أو إعادة استضافته؛ تُؤرشف البيانات الوصفية والمقتطفات القصيرة مع رابط المصدر الرسمي والإسناد لـ«وزارة الصناعة والثروة المعدنية»، وأية إعادة استضافة كاملة تتطلب إذنًا كتابيًا من الوزارة (info@mim.gov.sa / 199001)."
     },
     {
       "url": "https://www.mim.gov.sa/ar/media-center/news",

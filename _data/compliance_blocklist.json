@@ -30,7 +30,8 @@
   "www.gso.org.sa",
   "web.awqaf.gov.sa",
   "stats.gov.sa",
-  "www.stats.gov.sa"
+  "www.stats.gov.sa",
+  "cdn.mim.gov.sa"
  ],
  "blocked_url_prefixes": []
 }
