@@ -1,0 +1,332 @@
+{
+  "id": "srca",
+  "authority": "هيئة الهلال الأحمر السعودي",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر هيئة الهلال الأحمر السعودي (srca) المباشرة في _data/fetch_profiles/srca.json و_data/authorities.json وdocs/fetch/srca.md مع فحص حي في 2026-12-26. الموقع الرسمي العامل هو www.srca.gov.sa (WordPress، HTTP 200) بينما إدراج authorities.json ما زال على النطاق القديم www.srca.org.sa غير القابل للحل (srca.org.sa ينتهي بالمهلة). robots.txt على www.srca.gov.sa وsrca.gov.sa يعيد HTTP 404 فلا قواعد ولا Crawl-delay، ووفق RFC 9309 فكل المسارات المستخدمة مسموحة؛ robots النطاق القديم وuatportal.srca.org.sa غير قابلين للوصول. توجد صفحة شروط استخدام عربية/إنجليزية (HTTP 200) تسمح بالاستخدام الشخصي غير الربحي مع الإسناد إلى البوابة كمصدر، وتمنع النسخ/إعادة النشر/التوزيع العلني أو التجاري والتخزين/الإطار دون موافقة خطية مسبقة، وتمنع تعطيل التشغيل أو الحمل غير المعقول، لكنها لا تحظر الحصد/الزحف الآلي صراحةً. لا يوجد أي عنصر srca مؤرشف حاليًا (0 في circulars.json وفي المجمّعات) ولا يُعاد استضافة PDF/HTML منه؛ الخطر المتبقي إداري: ترويسة User-Agent عامة «Mozilla/5.0» فوق common.UA متصفح مزيف، غياب فحص robots/Crawl-delay برمجيًا، وسقوط TLS -k المتاح عالميًا دون تفعيل هنا (الشهادة سليمة)، إضافة إلى قيود حقوق النشر التي تمنع إعادة النشر العلني دون إذن. الحكم conditional مع تغييرات وتدابير موثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/srca.json + inspect_websites.py + verify_site_profile.py — WordPress REST JSON APIs (fetch_urls)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.srca.gov.sa/wp-json/wp/v2/announcements?per_page=100&_fields=id,date,modified,link,title,excerpt,content",
+        "https://www.srca.gov.sa/wp-json/wp/v2/news?per_page=100&page=1&_fields=id,date,modified,link,title,excerpt",
+        "https://www.srca.gov.sa/wp-json/wp/v2/news?per_page=100&page=2&_fields=id,date,modified,link,title,excerpt",
+        "https://www.srca.gov.sa/wp-json/wp/v2/open-source?per_page=100&_fields=id,date,modified,link,title,excerpt",
+        "https://www.srca.gov.sa/wp-json/wp/v2/search?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.srca.gov.sa/robots.txt يُعيد HTTP 404 نص/HTML من nginx (~996 bytes) وكذلك https://srca.gov.sa/robots.txt يُعيد HTTP 404 (~995 bytes)؛ لا توجد قواعد Disallow/Allow ولا Crawl-delay، ووفق RFC 9309 (4xx = تعذّر الوصول) يُسمح بالزحف لكل المسارات لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0». TLS سليم (ssl_verify_result=0، IP 212.138.134.102) ولا حاجة إلى -k. كل نقاط wp-json/wp/v2 المذكورة أعادت HTTP 200 application/json (announcements 83,188 bytes؛ news page=1 259,090 bytes؛ news page=2 155,725 bytes؛ open-source 5,522 bytes؛ search تعميم 2 bytes = []).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.srca.gov.sa/terms-of-use/",
+        "https://www.srca.gov.sa/en/terms-of-use/",
+        "https://www.srca.gov.sa/privacy-policy/",
+        "https://www.srca.gov.sa/electronic-participation-policy/",
+        "https://www.srca.gov.sa/open-data/",
+        "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (HTTP 200، 327,499 bytes؛ الإنجليزية https://www.srca.gov.sa/en/terms-of-use/ HTTP 200، 313,652 bytes) لا تحظر الحصد/الزحف الآلي بعبارة صريحة، لكنها تنص في «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي». وفي «الربط التشعبي»: «باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار» (الإنجليزية: «Except as set forth below, caching and links to, and the framing of … are prohibited»)، مع السماح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها. وفي «حقوق الملكية»: «فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة … مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى»، بينما «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ سياسة المشاركة الإلكترونية تنظم التعليقات؛ اتفاقية مستوى الخدمة تنص «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها»؛ صفحة البيانات المفتوحة لا تُظهر نص ترخيص مفتوح صريح (ودليل استخدام البيانات المفتوحة يعيد صفحة «لم نعثر على ما تبحث عنه»). آخر تعديل معلن على صفحة الشروط: 16/09/2026.",
+      "issues": [
+        "البروفايل يضيف ترويسة «User-Agent: Mozilla/5.0» فوق common.UA (Mozilla/5.0 Chrome 122 مزيف)؛ ترويسة عامة غير وصفية بلا تعريف بـ t3meem أو جهة اتصال، وقد تنتحل متصفحًا",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py / inspect_websites.py / verify_site_profile.py (حاليًا robots=404 فلا تعارض، لكن أي قواعد مستقبلية لن تُطبَّق)",
+        "شروط الاستخدام تمنع النسخ/إعادة النشر/التوزيع العلني أو التجاري والتخزين/الإطار دون إذن كتابي مسبق؛ الحفظ المؤقت في /tmp وذاكرة HTTP 900 ثانية وأي أرشفة/إعادة استضافة مستقبلية يجب ضبطها",
+        "common.py يتيح سقوط TLS غير آمن (curl -k) تلقائيًا عند فشل الشهادة؛ لم يُستخدم هنا لأن ssl_verify_result=0 لكنه يبقى متاحًا",
+        "news page=2 موثّقة في البروفايل/الوثيقة لكنها ليست ضمن fetch_urls فلا يجلبها inspect_websites.py/verify_site_profile.py تلقائيًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/srca.json + inspect_websites.py — خلاصتا RSS الرسميتان (fetch_urls)",
+      "strategy": "rss",
+      "urls": [
+        "https://www.srca.gov.sa/announcements/feed/",
+        "https://www.srca.gov.sa/news/feed/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.srca.gov.sa/robots.txt يُعيد HTTP 404 نص/HTML من nginx (~996 bytes) وكذلك https://srca.gov.sa/robots.txt يُعيد HTTP 404 (~995 bytes)؛ لا توجد قواعد Disallow/Allow ولا Crawl-delay، ووفق RFC 9309 (4xx = تعذّر الوصول) يُسمح بالزحف لكل المسارات لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0». TLS سليم (ssl_verify_result=0، IP 212.138.134.102) ولا حاجة إلى -k. الخلاصتان أعادتا HTTP 200 application/rss+xml (announcements 3,568 bytes؛ news 10,756 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.srca.gov.sa/terms-of-use/",
+        "https://www.srca.gov.sa/en/terms-of-use/",
+        "https://www.srca.gov.sa/privacy-policy/",
+        "https://www.srca.gov.sa/electronic-participation-policy/",
+        "https://www.srca.gov.sa/open-data/",
+        "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (HTTP 200، 327,499 bytes؛ الإنجليزية https://www.srca.gov.sa/en/terms-of-use/ HTTP 200، 313,652 bytes) لا تحظر الحصد/الزحف الآلي بعبارة صريحة، لكنها تنص في «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي». وفي «الربط التشعبي»: «باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار» (الإنجليزية: «Except as set forth below, caching and links to, and the framing of … are prohibited»)، مع السماح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها. وفي «حقوق الملكية»: «فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة … مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى»، بينما «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ سياسة المشاركة الإلكترونية تنظم التعليقات؛ اتفاقية مستوى الخدمة تنص «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها»؛ صفحة البيانات المفتوحة لا تُظهر نص ترخيص مفتوح صريح (ودليل استخدام البيانات المفتوحة يعيد صفحة «لم نعثر على ما تبحث عنه»). آخر تعديل معلن على صفحة الشروط: 16/09/2026.",
+      "issues": [
+        "نفس ملاحظات UA العام/المزيف وغياب فحص robots/Crawl-delay",
+        "محتوى الخلاصة محمي بحقوق النشر ولا تُعاد استضافته حاليًا؛ يلزم الاكتفاء بالعنوان/الرابط والإسناد"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/srca.json — صفحة HTML الثابتة «أنظمة ولوائح الهيئة» (fetch_urls)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.srca.gov.sa/open-sources/rules-and-regulations-of-the-authority-ar/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.srca.gov.sa/robots.txt يُعيد HTTP 404 نص/HTML من nginx (~996 bytes) وكذلك https://srca.gov.sa/robots.txt يُعيد HTTP 404 (~995 bytes)؛ لا توجد قواعد Disallow/Allow ولا Crawl-delay، ووفق RFC 9309 (4xx = تعذّر الوصول) يُسمح بالزحف لكل المسارات لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0». TLS سليم (ssl_verify_result=0، IP 212.138.134.102) ولا حاجة إلى -k. الصفحة أعادت HTTP 200 text/html (335,186 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.srca.gov.sa/terms-of-use/",
+        "https://www.srca.gov.sa/en/terms-of-use/",
+        "https://www.srca.gov.sa/privacy-policy/",
+        "https://www.srca.gov.sa/electronic-participation-policy/",
+        "https://www.srca.gov.sa/open-data/",
+        "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (HTTP 200، 327,499 bytes؛ الإنجليزية https://www.srca.gov.sa/en/terms-of-use/ HTTP 200، 313,652 bytes) لا تحظر الحصد/الزحف الآلي بعبارة صريحة، لكنها تنص في «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي». وفي «الربط التشعبي»: «باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار» (الإنجليزية: «Except as set forth below, caching and links to, and the framing of … are prohibited»)، مع السماح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها. وفي «حقوق الملكية»: «فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة … مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى»، بينما «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ سياسة المشاركة الإلكترونية تنظم التعليقات؛ اتفاقية مستوى الخدمة تنص «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها»؛ صفحة البيانات المفتوحة لا تُظهر نص ترخيص مفتوح صريح (ودليل استخدام البيانات المفتوحة يعيد صفحة «لم نعثر على ما تبحث عنه»). آخر تعديل معلن على صفحة الشروط: 16/09/2026.",
+      "issues": [
+        "الصفحة تعرض روابط PDF مباشرة (documents) محمية بحقوق النشر؛ تنزيلها/إعادة استضافتها علنًا يتطلب موافقة خطية مسبقة",
+        "نفس ملاحظات UA العام/المزيف وغياب فحص robots/Crawl-delay"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/srca.json — discovered.circular_urls + PDFs + feeds (موثّقة لا يجلبها سكربت حاليًا)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.srca.gov.sa/announcements/%d8%a7%d9%84%d9%84%d8%ac%d9%86%d8%a9-%d8%a7%d9%84%d9%85%d8%ad%d9%84%d9%8a%d8%a9-%d9%84%d8%a3%d8%ae%d9%84%d8%a7%d9%82%d9%8a%d8%a7%d8%aa-%d8%a7%d9%84%d8%a8%d8%ad%d9%88%d8%ab/",
+        "https://www.srca.gov.sa/announcements/%d9%85%d9%86%d8%b5%d8%a9-%d8%a7%d9%84%d9%85%d9%86%d9%82%d9%88%d9%84%d8%a7%d8%aa/",
+        "https://www.srca.gov.sa/open-source/%d9%86%d8%b8%d8%a7%d9%85-%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a/",
+        "https://www.srca.gov.sa/open-source/law-of-practicing-healthcare-professions/",
+        "https://www.srca.gov.sa/open-source/national-scope-of-practice-version-1-2-2022/",
+        "https://www.srca.gov.sa/open-source/clinical-practice-guidelines-of-ems/",
+        "https://www.srca.gov.sa/wp-content/uploads/2025/07/%d9%86%d8%b8%d8%a7%d9%85-%d8%a7%d9%84%d8%b4%d8%a7%d8%b1%d8%a9.pdf",
+        "https://www.srca.gov.sa/wp-content/uploads/2025/07/%d9%86%d8%b8%d8%a7%d9%85-%d9%87%d9%8a%d8%a6%d8%a9-%d8%a7%d9%84%d9%87%d9%84%d8%a7%d9%84-%d8%a7%d9%84%d8%a3%d8%ad%d9%85%d8%b1-%d8%a7%d9%84%d8%b3%d8%b9%d9%88%d8%af%d9%8a.pdf",
+        "https://www.srca.gov.sa/wp-content/uploads/2025/06/executive-regulations-health-profession.pdf",
+        "https://www.srca.gov.sa/announcements/feed/",
+        "https://www.srca.gov.sa/news/feed/",
+        "https://www.srca.gov.sa/open-sources/rules-and-regulations-of-the-authority-ar/feed/",
+        "https://www.srca.gov.sa/feed/",
+        "https://www.srca.gov.sa/sitemap_index.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.srca.gov.sa/robots.txt يُعيد HTTP 404 نص/HTML من nginx (~996 bytes) وكذلك https://srca.gov.sa/robots.txt يُعيد HTTP 404 (~995 bytes)؛ لا توجد قواعد Disallow/Allow ولا Crawl-delay، ووفق RFC 9309 (4xx = تعذّر الوصول) يُسمح بالزحف لكل المسارات لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0». TLS سليم (ssl_verify_result=0، IP 212.138.134.102) ولا حاجة إلى -k. جميع الروابط على www.srca.gov.sa أعادت HTTP 200 (صفحات HTML ~309–343KB؛ PDFs 892,947 / 16,046,155 / 279,549 bytes؛ feeds 3,568–11,124 bytes؛ sitemap_index.xml 2,780 bytes). لا يجلب أي سكربت discovered.circular_urls أو discovered.feeds؛ inspect_websites.py/verify_site_profile.py يقرآن fetch_urls فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.srca.gov.sa/terms-of-use/",
+        "https://www.srca.gov.sa/en/terms-of-use/",
+        "https://www.srca.gov.sa/privacy-policy/",
+        "https://www.srca.gov.sa/electronic-participation-policy/",
+        "https://www.srca.gov.sa/open-data/",
+        "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (HTTP 200، 327,499 bytes؛ الإنجليزية https://www.srca.gov.sa/en/terms-of-use/ HTTP 200، 313,652 bytes) لا تحظر الحصد/الزحف الآلي بعبارة صريحة، لكنها تنص في «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي». وفي «الربط التشعبي»: «باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار» (الإنجليزية: «Except as set forth below, caching and links to, and the framing of … are prohibited»)، مع السماح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها. وفي «حقوق الملكية»: «فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة … مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى»، بينما «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ سياسة المشاركة الإلكترونية تنظم التعليقات؛ اتفاقية مستوى الخدمة تنص «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها»؛ صفحة البيانات المفتوحة لا تُظهر نص ترخيص مفتوح صريح (ودليل استخدام البيانات المفتوحة يعيد صفحة «لم نعثر على ما تبحث عنه»). آخر تعديل معلن على صفحة الشروط: 16/09/2026.",
+      "issues": [
+        "روابط PDF/المقالات موثّقة فقط ولا تُجلب آليًا؛ إن استُخدمت مستقبلًا فلا يجوز إعادة نشر محتواها علنًا/تجاريًا دون إذن خطي وفق شروط الاستخدام",
+        "خلاصة /open-source/feed/ كانت موصوفة سابقًا كأنها HTML؛ الفحص الحي 2026-12-26 أعاد HTTP 200 application/rss+xml (4,078 bytes)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "srca.gov.sa — النطاق المجرد المذكور في البروفايل (فحص تحقق)",
+      "strategy": "manual",
+      "urls": [
+        "https://srca.gov.sa/",
+        "https://srca.gov.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://srca.gov.sa/robots.txt أعاد HTTP 404 (nginx، 995 bytes) بلا قواعد ولا Crawl-delay؛ https://srca.gov.sa/ أعاد HTTP 200 (IP 212.138.134.102، TLS سليم ssl_verify_result=0). وفق RFC 9309 مسموح لكل مسارات النطاق بلا قيود.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.srca.gov.sa/terms-of-use/",
+        "https://www.srca.gov.sa/en/terms-of-use/",
+        "https://www.srca.gov.sa/privacy-policy/",
+        "https://www.srca.gov.sa/electronic-participation-policy/",
+        "https://www.srca.gov.sa/open-data/",
+        "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام (HTTP 200، 327,499 bytes؛ الإنجليزية https://www.srca.gov.sa/en/terms-of-use/ HTTP 200، 313,652 bytes) لا تحظر الحصد/الزحف الآلي بعبارة صريحة، لكنها تنص في «القيود على الاستخدام» على الامتناع عن «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي». وفي «الربط التشعبي»: «باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار» (الإنجليزية: «Except as set forth below, caching and links to, and the framing of … are prohibited»)، مع السماح بوضع روابط للبوابة في مواقع لا تتعارض أهدافها. وفي «حقوق الملكية»: «فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة … مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى»، بينما «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ سياسة المشاركة الإلكترونية تنظم التعليقات؛ اتفاقية مستوى الخدمة تنص «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها»؛ صفحة البيانات المفتوحة لا تُظهر نص ترخيص مفتوح صريح (ودليل استخدام البيانات المفتوحة يعيد صفحة «لم نعثر على ما تبحث عنه»). آخر تعديل معلن على صفحة الشروط: 16/09/2026.",
+      "issues": [],
+      "severity": "none"
+    },
+    {
+      "name": "_data/authorities.json listing — النطاق القديم www.srca.org.sa / srca.org.sa (غير قابل للوصول ولا يُستخدم مع وجود البروفايل)",
+      "strategy": "manual",
+      "urls": [
+        "https://www.srca.org.sa/",
+        "https://srca.org.sa/"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://www.srca.org.sa/robots.txt فشل DNS: curl (6) Could not resolve host (HTTP 000). https://srca.org.sa/robots.txt انتهت المهلة: curl (28) Connection timed out بعد 15–20 ثانية (HTTP 000)؛ srca.org.sa يحلّ إلى 149.3.172.101. لا يمكن تقييم قواعد robots ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [],
+      "terms_findings": "لا يمكن فحص شروط الاستخدام على النطاق القديم لعدم إمكانية الوصول (DNS/مهلة اتصال). إدراج authorities.json ما زال https://www.srca.org.sa/ بينما البروفايل يعتمد www.srca.gov.sa؛ لا يوجد طلب فعلي على النطاق القديم عند وجود بروفايل صالح.",
+      "issues": [
+        "إدراج _data/authorities.json قديم (www.srca.org.sa غير قابل للحل) وينبغي تحديثه إلى https://www.srca.gov.sa/",
+        "sweep_log.authorities.srca يسجل فحصًا يدويًا لا تعاميم داخل النافذة؛ يلزم تحديثه عند العودة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "uatportal.srca.org.sa — نطاق اختباري ظهر داخل محتوى إعلان اللجنة المحلية (غير قابل للحل، لا يجوز جلبه)",
+      "strategy": "manual",
+      "urls": [
+        "https://uatportal.srca.org.sa/wp-content/uploads/2025/08/%D9%86%D9%85%D9%88%D8%B0%D8%AC-%D8%AA%D9%82%D8%AF%D9%8A%D9%85-%D8%B7%D9%84%D8%A8-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%81%D9%82%D8%A9-%D9%84%D8%A7%D8%AC%D8%B1%D8%A7%D8%A1-%D8%A8%D8%AD%D8%AB.pdf"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://uatportal.srca.org.sa/robots.txt فشل DNS: curl (6) Could not resolve host (HTTP 000)؛ النطاق uatportal.srca.org.sa غير قابل للحل. لا يوجد سكربت يستخدمه؛ ظهر فقط كرابط PDF داخل content.rendered لإعلان اللجنة المحلية في JSON.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [],
+      "terms_findings": "لا يمكن فحص شروط هذا النطاق الاختباري لعدم قابلية الحل؛ لا يُجلب حاليًا. يجب عدم تنزيل أصول من نطاق اختباري (uatportal) والاعتماد على www.srca.gov.sa فقط.",
+      "issues": [
+        "رابط PDF في إعلان رسمي يشير إلى نطاق اختباري غير قابل للحل uatportal.srca.org.sa؛ يجب عدم محاولة جلبه واستبداله/التحقق منه عند الحاجة"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "المسارات الفعلية في fetch_urls الستة (3 واجهات WP REST + خلاصتان RSS + صفحة أنظمة ولوائح) كلها أعادت HTTP 200، وrobots.txt على www.srca.gov.sa وsrca.gov.sa يعيد 404 فلا قواعد Disallow ولا Crawl-delay؛ لا يوجد مسار مستخدم محظور وفق RFC 9309.",
+    "النطاق القديم www.srca.org.sa (NXDOMAIN) وsrca.org.sa (مهلة) وuatportal.srca.org.sa (NXDOMAIN) غير قابلة للوصول وrobots غير قابلة للتقييم؛ لا تستخدمها السكربتات الحالية فعليًا.",
+    "شروط الاستخدام (عربي/إنجليزي، HTTP 200، آخر تعديل 16/09/2026) لا تحظر الحصد/الزحف الآلي صراحةً، لكنها تمنع اعتراض التشغيل أو الحمل غير المعقول، وتمنع نقل/نسخ/إعادة النشر/التوزيع العلني أو التجاري/التخزين/الإطار دون موافقة خطية مسبقة، وتسمح بالاستخدام الشخصي غير الربحي مع الإشارة إلى البوابة كمصدر.",
+    "لا يوجد أي عنصر srca مؤرشف حاليًا في _data/circulars.json أو manual_items أو arbiter_items.json أو bawadir_window.json أو watch_state.json (0 نتائج)، ولا تُعاد استضافة PDF/HTML من الموقع؛ الخطر الحالي هو إعادة النشر المستقبلية دون إذن.",
+    "البروفايل يفرض «User-Agent: Mozilla/5.0» فوق common.UA (Chrome 122 مزيف)؛ الترويسة الفعلية المرسلة عامة وغير وصفية ولا تعرّف بأداة الأرشفة أو جهة الاتصال.",
+    "لا يوجد فرض برمجي لـ robots.txt أو Crawl-delay في common.py / inspect_websites.py / verify_site_profile.py؛ الاعتماد على 404 الحالي هشّ إن أضافت الهيئة قواعد لاحقًا.",
+    "common.py يتيح curl -k تلقائيًا عند فشل TLS؛ لم يُفعّل هنا لأن الشهادة سليمة (ssl_verify_result=0).",
+    "حجم الطلبات مهذّب: عدد قليل من الطلبات المتسلسلة لكل جهة (6 fetch_urls + تتبّع صفحتين كحد أقصى)، محاولة إعادة واحدة عند الأخطاء العابرة، وذاكرة HTTP 900 ثانية.",
+    "صفحة البيانات المفتوحة لا تعرض ترخيص بيانات مفتوح صريحًا، وopen-source نوع محتوى WordPress يعرّض وثائق تنظيمية/تقارير؛ لا يُفترض ترخيص إعادة نشر تلقائي.",
+    "srca لا تظهر في أي من لقطات المجمّعات (arbiter/bawadir/rufof/watch_state)؛ لا توجد مكوّنات مجمّعات مطلوبة لهذا الحكم."
+  ],
+  "required_changes": [
+    "إزالة ترويسة البروفايل «User-Agent: Mozilla/5.0» واستبدال common.UA/UA بترويسة وصفية صريحة مثل «t3meem-archive/1.0 (+رابط/بريد تواصل)» بدل انتحال متصفح Chrome.",
+    "إضافة جلب/تقييم robots.txt برمجيًا في common.py أو inspect_websites.py/verify_site_profile.py مع احترام RFC 9309 وCrawl-delay قبل كل جلب، رغم أن robots الحالي 404.",
+    "منع إعادة استضافة ملفات PDF كاملة أو لقطات HTML لمحتوى srca.gov.sa علنًا (أو إعادة نشر نص كامل) دون إذن كتابي مسبق من الهيئة؛ الاكتفاء بالعنوان/المقتطف والرابط الرسمي والإسناد الصريح «المصدر: بوابة هيئة الهلال الأحمر السعودي».",
+    "تحديث إدراج _data/authorities.json للجهة srca من https://www.srca.org.sa/ إلى https://www.srca.gov.sa/ وتحديث ملاحظة sweep_log accordingly.",
+    "تجنّب جلب روابط uatportal.srca.org.sa (نطاق اختباري غير قابل للحل) واعتبار أي رابط PDF عليها غير متاح/يُستبدل بالتحقق من www.srca.gov.sa.",
+    "تقييد سقوط TLS -k أو إيقافه لنطاق srca.gov.sa الذي شهادته سليمة (ssl_verify_result=0) حتى لا يُستخدم بالخطأ."
+  ],
+  "mitigations": [
+    "الإبقاء على معدل طلبات منخفض (بضع طلبات متسلسلة لكل فحص) وفاصل زحف/تخزين مؤقت مهذّب، وعدم تشغيل حصد مكثف أو متوازٍ لهذا الموقع.",
+    "إضافة page=2 من أخبار WP REST إلى fetch_urls إن أريد تغطية الأخبار كاملة (الآن البروفايل يذكرها في الملاحظات فقط).",
+    "مراجعة صفحة شروط الاستخدام دوريًا (آخر تعديل 16/09/2026) لأن البنود قابلة للتحديث فور النشر دون إشعار.",
+    "قصر التخزين المؤقت لمحتوى srca على الحد الأدنى أو تخفيض TTL لهذا الموقع تفاديًا لأي التباس مع منع التخزين/الإطار في الشروط.",
+    "التواصل عبر info@srca.org.sa أو القنوات الرسمية للحصول على إذن كتابي قبل أي أرشفة علنية/تجارية لمحتوى الهيئة.",
+    "توثيق الفحص اليدوي المؤرخ في sweep_log إلى أن يُعتمد البروفايل في التشغيل الدوري."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.srca.gov.sa/robots.txt",
+      "quote": "HTTP 404 Not Found — nginx (996 bytes, text/html)",
+      "note": "لا توجد قواعد robots.txt ولا Crawl-delay؛ وفق RFC 9309 (4xx) يُسمح بكل المسارات لكلٍّ من common.UA والبروفايل."
+    },
+    {
+      "url": "https://srca.gov.sa/robots.txt",
+      "quote": "HTTP 404 Not Found — nginx (995 bytes, text/html)",
+      "note": "نفس نتيجة robots للنطاق المجرد srca.gov.sa."
+    },
+    {
+      "url": "https://www.srca.org.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: www.srca.org.sa — HTTP 000",
+      "note": "النطاق القديم في authorities.json غير قابل للحل (DNS)."
+    },
+    {
+      "url": "https://srca.org.sa/robots.txt",
+      "quote": "curl: (28) Connection timed out after 15002 milliseconds — HTTP 000 (IP 149.3.172.101)",
+      "note": "النطاق القديم يحلّ لكن الخادم لا يستجيب على 443."
+    },
+    {
+      "url": "https://uatportal.srca.org.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: uatportal.srca.org.sa — HTTP 000",
+      "note": "نطاق اختباري ظهر في محتوى إعلان؛ غير قابل للحل ولا يُجلب."
+    },
+    {
+      "url": "https://www.srca.gov.sa/",
+      "quote": "HTTP 200 text/html; charset=UTF-8 — 434,917 bytes — IP 212.138.134.102 — ssl_verify_result=0",
+      "note": "الموقع الرسمي يعمل بـ WordPress وTLS سليم دون -k."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/announcements?per_page=100&_fields=id,date,modified,link,title,excerpt,content",
+      "quote": "HTTP 200 application/json; charset=UTF-8 — 83,188 bytes — عنصران (id 3603 و3548)",
+      "note": "واجهة الإعلانات الرسمية عامة بلا مصادقة وتعيد روابط PDF، منها رابط على uatportal.srca.org.sa."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/news?per_page=100&page=1&_fields=id,date,modified,link,title,excerpt",
+      "quote": "HTTP 200 application/json; charset=UTF-8 — 259,090 bytes",
+      "note": "أول 100 خبر رسمي؛ الصفحة الثانية ?page=2 أعادت HTTP 200 (155,725 bytes) وتوثيقها في الملاحظات لا في fetch_urls."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/open-source?per_page=100&_fields=id,date,modified,link,title,excerpt",
+      "quote": "HTTP 200 application/json; charset=UTF-8 — 5,522 bytes — 13 وثيقة تنظيمية",
+      "note": "واجهة open-source العامة؛ ليست ترخيص بيانات مفتوح صريحًا."
+    },
+    {
+      "url": "https://www.srca.gov.sa/announcements/feed/",
+      "quote": "HTTP 200 application/rss+xml; charset=UTF-8 — 3,568 bytes",
+      "note": "خلاصة RSS رسمية للإعلانات؛ مسموحة وrobots=404."
+    },
+    {
+      "url": "https://www.srca.gov.sa/news/feed/",
+      "quote": "HTTP 200 application/rss+xml; charset=UTF-8 — 10,756 bytes",
+      "note": "خلاصة RSS رسمية للأخبار (آخر 6 عناصر)."
+    },
+    {
+      "url": "https://www.srca.gov.sa/open-sources/rules-and-regulations-of-the-authority-ar/",
+      "quote": "HTTP 200 text/html; charset=UTF-8 — 335,186 bytes",
+      "note": "صفحة أنظمة ولوائح الهيئة مع روابط PDF مباشرة (تم التحقق من 3 ملفات PDF بحالة 200)."
+    },
+    {
+      "url": "https://www.srca.gov.sa/terms-of-use/",
+      "quote": "شروط الاستخدام: «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من هيئة الهلال الأحمر السعودي بالمملكة العربية السعودية.»",
+      "note": "HTTP 200 (327,499 bytes) — حظر إعادة النشر العلني/التجاري والنسخ دون موافقة خطية؛ آخر تعديل 16/09/2026."
+    },
+    {
+      "url": "https://www.srca.gov.sa/terms-of-use/",
+      "quote": "«فيُسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأي معلومات منشورة عليها، مع ضرورة الإشارة إلى أن بوابة هيئة الهلال الأحمر السعودي هي مصدر ذلك المحتوى وتلك المعلومات.»",
+      "note": "الاستخدام الشخصي غير الربحي مشروط بالإسناد إلى البوابة كمصدر."
+    },
+    {
+      "url": "https://www.srca.gov.sa/terms-of-use/",
+      "quote": "القيود على الاستخدام: «– استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة هيئة الهلال الأحمر السعودي.» و«– القيام بأي إجراء يفرض حملًا غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة هيئة الهلال الأحمر السعودي.»",
+      "note": "لا حظر صريح للزحف الآلي، لكن يمنع الاعتراض/التعطيل والحمل غير المعقول."
+    },
+    {
+      "url": "https://www.srca.gov.sa/terms-of-use/",
+      "quote": "الربط التشعبي: «– باستثناء ما هو وارد أدناه، يُمنع نقل أو نسخ أي من محتويات بوابة هيئة الهلال الأحمر السعودي، أو إنشاء أي روابط إلكترونية خاصة بها، أو عرض أي منها في إطار.» ثم «– يمكن وضع روابط خاصة ببوابة هيئة الهلال الأحمر السعودي في أي مواقع أخرى لا تتعارض في أهدافها...»",
+      "note": "قيود على النسخ/الروابط/الإطار مع السماح بروابط للبوابة في مواقع متوافقة."
+    },
+    {
+      "url": "https://www.srca.gov.sa/en/terms-of-use/",
+      "quote": "Except as otherwise provided, you may not sell, license, rent, modify, copy, reproduce, republish, upload, post, transmit, distribute, publicly display, edit or create derivative works from any material or content from this Portal for public or commercial purposes without the prior written permission of Saudi Red Crescent authority.",
+      "note": "HTTP 200 (313,652 bytes) — النسخة الإنجليزية تؤكد منع إعادة النشر العلني/التجاري دون إذن."
+    },
+    {
+      "url": "https://www.srca.gov.sa/en/terms-of-use/",
+      "quote": "Except as set forth below, caching and links to, and the framing of Saudi Red Crescent authority Portal or any of its contents are prohibited.",
+      "note": "بند صريح يذكر caching/framing؛ يجب تجنّب التخزين/إعادة الاستضافة الدائمين لمحتوى البوابة."
+    },
+    {
+      "url": "https://www.srca.gov.sa/privacy-policy/",
+      "quote": "HTTP 200 (345,574 bytes) — «تم إعداد سياسة الخصوصية هذه لإحاطتك وضمان علمك بكل حقوقك...»",
+      "note": "سياسة الخصوصية للبيانات الشخصية ولا تتضمن حظرًا للحصد الآلي."
+    },
+    {
+      "url": "https://www.srca.gov.sa/electronic-participation-policy/",
+      "quote": "HTTP 200 (315,360 bytes) — «وضعت الهيئة معايير وضوابط محددة تحكم جميع التعليقات المقدمة عبر هذه القنوات...»",
+      "note": "تنظيم المشاركة الإلكترونية والتعليقات؛ لا حظر للزحف الآلي."
+    },
+    {
+      "url": "https://www.srca.gov.sa/%d8%a7%d8%aa%d9%81%d8%a7%d9%82%d9%8a%d8%a9-%d9%85%d8%b3%d8%aa%d9%88%d9%89-%d8%a7%d9%84%d8%ae%d8%af%d9%85%d8%a9-%d9%84%d9%84%d8%ae%d8%af%d9%85%d8%a7%d8%aa-%d8%a7%d9%84%d8%a5%d9%84%d9%83%d8%aa%d8%b1/",
+      "quote": "HTTP 200 (346,118 bytes) — «يحظر على زائر منصة خدمات الهلال الأحمر السعودي الدخول إليها بغرض الإضرار بها، أو إفساد أي من محتوياتها.»",
+      "note": "اتفاقية مستوى الخدمة تمنع الإضرار/الإفساد ولا تمنع القراءة البرمجية المهذّبة."
+    },
+    {
+      "url": "https://www.srca.gov.sa/open-data/",
+      "quote": "HTTP 200 (333,232 bytes) — صفحة البيانات المفتوحة تعرض روابط مثل «ملفات البيانات المفتوحة» و«دليل استخدام البيانات المفتوحة للمستفيدين»",
+      "note": "لم يظهر نص ترخيص مفتوح صريح؛ دليل الاستخدام أعاد صفحة «لا نستطيع العثور على ما تبحث عنه»."
+    },
+    {
+      "url": "https://www.srca.gov.sa/sitemap_index.xml",
+      "quote": "HTTP 200 text/xml (2,780 bytes) — sitemapindex يضم page-sitemap.xml وغيرها",
+      "note": "خرائط Yoast موثّقة في notes ولا يجلبها سكربت؛ لا مسار تعاميم مخصص."
+    },
+    {
+      "url": "https://www.srca.gov.sa/wp-json/wp/v2/announcements?per_page=100&_fields=id,date,modified,link,title,excerpt,content",
+      "quote": "content.rendered يتضمن رابط PDF على https://uatportal.srca.org.sa/wp-content/uploads/2025/08/…pdf",
+      "note": "رابط نطاق اختباري غير قابل للحل؛ لا يجب جلبه."
+    }
+  ]
+}
