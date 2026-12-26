@@ -1,0 +1,52 @@
+{
+  "id": "zatca",
+  "authority": "هيئة الزكاة والضريبة والجمارك",
+  "strategy": "json-api",
+  "summary": "واجهات JSON الرسمية عبر PortalHandler.ashx?op=LoadItems تعيد قوائم الصفحات والإعلانات والأخبار والتعاميم مباشرة بصيغة JSON منشورة ومعنونة، وهي الطريقة الأفضل لأن صفحات القوائم في الموقع تعرض بياناتها عبر نفس الواجهة بجافاسكربت ولا تدرج الروابط في HTML الثابت.",
+  "listing": "https://zatca.gov.sa/ar/MediaCenter/News/Pages/default.aspx",
+  "headers": [
+    "Accept: application/json",
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/Taxes/Pages&viewName=Home",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة الأنظمة واللوائح والتعاميم الرسمية (45 عنصرًا) مع Title وCategory وLinkFilename وComments؛ تشمل صفحات القرارات والتعاميم مثل WithholdingTax.aspx."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/Elan/Pages&viewName=default",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة الإعلانات الرسمية كاملة (298 عنصرًا) مع Title وArticleStartDate وFileLeafRef."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/MediaCenter/News/Pages&viewName=Home",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة الأخبار الرسمية كاملة (784 عنصرًا) مع Title وArticleStartDate وCategory وFileLeafRef."
+    },
+    {
+      "url": "https://zatca.gov.sa/ar/_LAYOUTS/15/GAZTInternet/PortalHandler.ashx?op=LoadItems&listUrl=/ar/RulesRegulations/InformationExchange/CircularsDocuments&viewName=Home",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة ملفات تعاميم بوابة التبادل التلقائي للمعلومات AEOI (11 ملف PDF) مع Title وFileCategory وFileLeafRef."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/WithholdingTax.aspx",
+      "https://zatca.gov.sa/ar/RulesRegulations/Taxes/Pages/old-zakat.aspx",
+      "https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_UndocumentedAccounts.pdf",
+      "https://zatca.gov.sa/ar/RulesRegulations/InformationExchange/CircularsDocuments/CRS_Nationality_Tax_Residency.pdf",
+      "https://zatca.gov.sa/ar/MediaCenter/Elan/Pages/Announcment-Almugharazat-17Dec2026.aspx",
+      "https://zatca.gov.sa/ar/MediaCenter/News/Pages/Submit-VAT-Return-for-Nov-2026.aspx"
+    ],
+    "feeds": [
+      "https://zatca.gov.sa/_layouts/15/feed.aspx?xsl=1&web=%2Far%2FMediaCenter%2FNews&page=62ed3202-ed7e-4482-ba21-788dc4ad641d&wp=66081dc4-0781-4d7e-9e08-f1dbf6af4616&pageurl=%2Far%2FMediaCenter%2FNews%2FPages%2Fdefault%2Easpx"
+    ],
+    "notes": "واجهة RulesRegulations/Taxes/Pages أعادت 45 عنصرًا منها «القرارات والتعاميم الخاصة بضريبة الاستقطاع» و«القرارات الصادرة بشأن الزكاة»؛ وواجهة Elan أعادت 298 إعلانًا؛ وواجهة News أعادت 784 خبرًا؛ وواجهة CircularsDocuments أعادت 11 تعميمًا بصيغة PDF. توجد خلاصة RSS رسمية لصفحة الأخبار (feed.aspx) لكنها بطيئة وقد تنقطع قبل الاكتمال، لذا واجهة JSON أفضل. خريطة الموقع sitemap0.xml تعيد urlset فارغًا (0 رابط)."
+  },
+  "limits": "لا توجد صفحة واحدة شاملة لكل التعاميم؛ التعاميم موزعة بين صفحات الأنظمة واللوائح (بعضها صفحات HTML تضم PDF) وقسم تعاميم AEOI (11 ملفًا فقط) والإعلانات والأخبار. صفحات القوائم HTML لا تتضمن العناصر في المصدر بل تجلبها JavaScript من PortalHandler.ashx، لذا يجب استخدام واجهات JSON. خلاصة RSS بطيئة/غير مستقرة. اتصال TLS العادي نجح في الاختبار، وأداة common.fetch_page تملك fallback غير متحقق منه عند الحاجة."
+}
