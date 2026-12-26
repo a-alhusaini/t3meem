@@ -32,7 +32,15 @@ Use **html-section** against the official site `https://ncosh.gov.sa`:
 
 ## TLS and headers
 
-The server certificate chain is incomplete: plain `curl` fails with exit code 60 (`unable to get local issuer certificate`). Use `curl -k`, or rely on the automatic insecure-TLS fallback already implemented in `common.fetch_page`. A browser `User-Agent: Mozilla/5.0` is included but no special headers are mandatory.
+The server certificate chain is incomplete: plain `curl` fails with exit code 60 (`unable to get local issuer certificate`). **Do not use `curl -k` and do not silently disable verification.** Prefer pinning the missing intermediate certificate or the correct CA bundle; if any `tls_insecure` condition ever occurs, it must be logged in reports, never silent. No special headers are mandatory: the honest descriptive UA `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` is used (no browser-UA impersonation), and `common.fetch_page` enforces robots.txt (RFC 9309) and per-host polite delays programmatically. ncosh.gov.sa's robots.txt allows everything (`User-agent: * / Allow: /`, no Crawl-delay), so the current fetch paths are permitted.
+
+## Compliance (link-only archive)
+
+NCOSH terms forbid copying/publishing site content to the public or commercial use without prior written permission (ownership clause; contact **OSHcare@ncosh.gov.sa**, terms last modified 2025-12-03 — re-audit on change). Therefore:
+
+- Archive records are **link-only**: official source link + metadata + attribution to «المجلس الوطني للسلامة والصحة المهنية»; never re-host full PDFs (`/media/`, 38 links) or HTML snapshots publicly without prior written consent.
+- Keep requests low (~5 HTML/XML fetches per cycle: 3 sources + 2 tracking pages, cache 900s, retries=1, sequential per authority), cap discovered pages/links, and do not expand the 512-entry sitemap into a repeated full crawl.
+- Rely on the official source ncosh.gov.sa and the manual ledger — the bawadir.io aggregator is disabled for ToS reasons (§8(a)/(b)) and its snapshot is not a source.
 
 ## Limits
 
