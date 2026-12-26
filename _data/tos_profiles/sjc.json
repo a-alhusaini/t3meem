@@ -1,0 +1,204 @@
+{
+  "id": "sjc",
+  "authority": "المجلس الأعلى للقضاء (SJC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جهة المجلس الأعلى للقضاء (id=sjc، method=manual، listing=https://www.scj.gov.sa/، bawadir_id=sjc) ومكوّناتها المباشرة: بروفايل الجلب _data/fetch_profiles/sjc.json (الصفحة الرئيسية، أرشيف الأخبار /home/newsarchive، ترقيم /Home/NewsArchiveShowMore، والأسئلة الشائعة /home/faq)، وdocs/fetch/sjc.md، ومدخل _data/authorities.json، وطبقة common.py، وinspect_websites.py/verify_site_profile.py/monitor.py/probe_authorities.py/coverage_audit.py، وفحص حي بـ curl/Python في 2026-12-26. لا يوجد سكربت SJC مخصص ولا مدخل لـ sjc في _data/feeds.json؛ الجلب الآلي الفعلي هو 4 روابط GET من البروفايل عبر common.fetch_page. robots.txt على www.scj.gov.sa وscj.gov.sa يعيد HTTP 404 (بلا قواعد Allow/Disallow وبلا Crawl-delay؛ وhttp يعيد 302 إلى https ثم 404)، ووفق RFC 9309 استجابة 4xx تعني تعذّر الوصول فيجوز الزحف دون قيود robots؛ لا يوجد أي مسار Disallowed. صفحات السياسات الثلاث مرتبطة في تذييل الرئيسية (سياسة المحتوى وسياسة الاستخدام الآمن وسياسة الخصوصية، كلها HTTP 200): لا يوجد منع صريح للزحف/الحصد الآلي/الروبوتات بالاسم، لكن سياسة المحتوى تخضع جميع المواد لحقوق الملكية الفكرية للمجلس وتحظر تعديل المحتوى وتقصر الاستغلال التجاري/الاستنساخ/الأعمال المشتقة على موافقة خطية مسبقة وتسمح فقط للمستخدم الشخصي بالاستفادة من المحتوى مع الإشارة إلى موقع المجلس الأعلى للقضاء كمصدر، وسياسة الاستخدام الآمن تحظر اعتراض التشغيل الصحيح والحمل غير المعقول. لا يوجد حاليًا أي إعادة نشر علني لمحتوى SJC: 0 عناصر في circulars.json/manual_items.json، ولا مجلد assets/، والأرشيف يكتفي بفحص/روابط وصفية؛ لذلك الحكم conditional لا noncompliant. المخاطر القابلة للمعالجة: User-Agent متصفح Chrome/122 مزيف في common.UA وBROWSER_HEADERS، غياب قراءة robots.txt برمجيًا، insecure_fallback=True في common.fetch_page (لم يُستخدم حيًا لأن TLS متحقق ssl_verify_result=0)، واعتماد توثيق البروفايل على endpoint POST داخلي غير موثّق /Home/GetNewsList (لا ينفّذه أي سكربت حاليًا)، وبند الاستخدام الشخصي/حقوق النشر/الإسناد الذي يقيّد أي إعادة استضافة مستقبلية. ظهور SJC في نطاق مقارنة بوادر (78 جهة، صفر إصدارات داخل النافذة) يلامس مخالفة شروط بوادر للبند 8(b) وهو مسجّل كمسألة GLOBAL/SHARED لا تحدد حكم sjc لأن للجهة فاحصًا رسميًا مباشرًا وليست arbiter/bawadir/rufof.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sjc.json + docs/fetch/sjc.md + verify_site_profile.py — مصادر الجلب الأربعة والروابط الموثقة",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.scj.gov.sa/",
+        "https://www.scj.gov.sa/home/newsarchive",
+        "https://www.scj.gov.sa/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2",
+        "https://www.scj.gov.sa/home/faq",
+        "https://www.scj.gov.sa/home/informationdesc",
+        "https://www.scj.gov.sa/Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf",
+        "https://www.scj.gov.sa/home/newsdetails/0927408b-10f8-4b62-ad25-75ddff292db1",
+        "https://www.scj.gov.sa/home/newsdetails/d423d3ac-87e8-4030-ad3e-f8ddddfc9cc7",
+        "https://www.scj.gov.sa/home/newsdetails/43ab355b-6142-4c18-9fb7-f670ecaccedc",
+        "https://www.scj.gov.sa/ArchivingFile/ViewFile/hGfow8MYEXTKqqwgvvK7Kw==",
+        "https://www.scj.gov.sa/eservices/transcripts",
+        "https://www.scj.gov.sa/Home/GetNewsList"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "GET https://www.scj.gov.sa/robots.txt يعيد HTTP/1.1 404 Not Found بجسم فارغ (0 بايت) مع Server-Timing/Set-Cookie من F5 وStrict-Transport-Security، وكذلك https://scj.gov.sa/robots.txt يعيد HTTP 404 (0 بايت)، وhttp://www.scj.gov.sa/robots.txt يعيد 302 إلى https ثم 404؛ جُرّب أيضًا بوكيل Chrome/122 فبقي 404. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني تعذّر الوصول إلى robots.txt وغياب أي قواعد Allow/Disallow/Crawl-delay، وبالتالي يجوز الزحف لكل المسارات المستخدمة (/ و/home/newsarchive و/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2 و/home/faq) والمسارات الموثقة (/home/policypage?name=... و/eservices/transcripts و/home/informationdesc و/Resources/*.pdf و/home/newsdetails/* و/ArchivingFile/ViewFile/*). لا يوجد أي مسار Disallowed ولا Crawl-delay. فحص حي إضافي: /sitemap.xml و/sitemap_index.xml و/feed و/rss.xml و/api كلها 404.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scj.gov.sa/home/policypage?name=ContentPolicy",
+        "https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy",
+        "https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy"
+      ],
+      "terms_findings": "سياسة المحتوى (https://www.scj.gov.sa/home/policypage?name=ContentPolicy، HTTP 200، 22,712 بايت) تنص: «إن جميع المواد المنشورة على الموقع الإلكتروني للمجلس الأعلى للقضاء تخضع لحقوق الملكية الفكرية للمجلس»، و«يمنع منعا باتًا إجراء تعديل لأي من محتويات الموقع الإلكتروني للمجلس، كما أن المواد والمحتويات والصور في هذا الموقع محمية بموجب حقوق النشر، ولا يجوز للمستخدم استنساخها أو استغلالها أو إنشاء أعمال مشتقة منها بأي طريقة كانت لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من المجلس»، و«إن كل المواد والمعلومات والمحتويات والصور المتوفرة على الموقع الإلكتروني للمجلس توعويّة وغير هادفة للربح، فيسمح فقط للمستخدم الشخصي بالاستفادة من محتوى الموقع وأية معلومات أو صور أو محتويات منشورة عليه، مع ضرورة الإشارة إلى أن موقع المجلس الأعلى للقضاء هو مصدر ذلك المحتوى وتلك المعلومات والصور والمواد». سياسة الاستخدام الآمن (https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy، HTTP 200، 20,684 بايت) تنص: «جميع المعلومات المقدمة على هذا الموقع الإلكتروني مملوكة ومحدثة من قبل المجلس الأعلى للقضاء، ويخضع دخولك أو استخدامك لهذا الموقع لبنود وشروط الاستخدام وللأنظمة المتبعة في المملكة العربية السعودية، وكذلك يعد وصولك إلى هذا الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام»، وتحت شروط الاستخدام «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح» و«القيام بأي إجراء يفرض حملًا غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للموقع الإلكتروني للمجلس الأعلى للقضاء» و«كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية». لا يوجد أي بند صريح يحظر scraping/crawling/bots/automated access بالاسم في السياسات الثلاث. سياسة الخصوصية (HTTP 200، 25,623 بايت) تقتصر على البيانات الشخصية وتعتبر الدخول موافقة عليها. جُرّبت أسماء صفحات شروط أخرى (?name=TermsOfUse/TermsAndConditions/Terms/UsePolicy/Disclaimer/Copyright/Policy) فكلها HTTP 500 بأخطاء ViewDataDictionary (System.InvalidOperationException)؛ التذييل يقول «جميع الحقوق محفوظة | المجلس الأعلى للقضاء | 2026». لا توجد صفحة شروط API منشورة. الوضع الحالي: البروفايل وdocs/fetch يوثقان الروابط فقط ولا يحفظان PDF/HTML؛ لا عناصر SJC في الأرشيف.",
+      "issues": [
+        "السياسات تقصر الاستفادة من المحتوى على المستخدم الشخصي وتشترط الإشارة إلى موقع المجلس الأعلى للقضاء كمصدر، وتمنع الاستنساخ/الاستغلال/الأعمال المشتقة لأغراض تجارية دون موافقة خطية مسبقة؛ أي إعادة استضافة مستقبلية لـ PDF/HTML/صور أو نشر علني واسع للنص الكامل ستكون عالية الخطورة",
+        "البروفايل يوثق نقطة AJAX داخلية غير موثّقة POST /Home/GetNewsList (لا يعمل إلا POST؛ GET يعيد صفحة F5 «Request Rejected») و/Home/NewsArchiveShowMore للترقيم؛ لا يوجد سكربت ينفذها حاليًا لكن استخدامها آليًا مستقبلًا ينبغي أن يقيد بالحد الأدنى وبلا تجاوز",
+        "روابط ArchivingFile/ViewFile في الرئيسية والأرشيف تعيد 404، والملف الوحيد العامل /Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf (2,342,295 بايت، application/pdf، عبر /home/informationdesc 302) يمكن أن يُستدرج لإعادة استضافة PDF كامل إذا أُضيف لاحقًا",
+        "البروفايل يذكر /eservices/transcripts (HTTP 200، 175,207 بايت) و/home/correspondance (نموذج مراسلة مع CAPTCHA) و/home/login لكنها غير مستخدمة في fetch_urls ولا يجلبها أي سكربت"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py + probe_authorities.py + monitor.py + coverage_audit.py — فحص الإدراج www.scj.gov.sa",
+      "strategy": "authority-listing-inspection",
+      "urls": [
+        "https://www.scj.gov.sa/",
+        "https://www.scj.gov.sa/home/newsarchive",
+        "https://www.scj.gov.sa/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2",
+        "https://www.scj.gov.sa/home/faq",
+        "https://www.scj.gov.sa/home/policypage?name=ContentPolicy",
+        "https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy",
+        "https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.scj.gov.sa/robots.txt (HTTP 404 بلا قواعد؛ RFC 9309 4xx = تعذّر الوصول => لا Disallow ولا Crawl-delay). وفق longest-match لا توجد قاعدة تحظر / أو /home/newsarchive أو /Home/NewsArchiveShowMore أو /home/faq أو /home/policypage أو /home/newsdetails أو /ArchivingFile/ViewFile أو /Resources/*.pdf. probe_authorities.py يجلب https://www.scj.gov.sa/ فقط (HTTP 200، 105,812 بايت وفق authority_probe.json) وfeeds=[] (لا خلاصات مكتشفة). inspect_websites.py يجلب مصادر البروفايل الأربعة (كلها HTTP 200: 105,351 / 48,759 / 48,153 / 41,060 بايت في الاختبار الحي) ولا يتبع أي مسار Disallowed.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scj.gov.sa/home/policypage?name=ContentPolicy",
+        "https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy",
+        "https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy"
+      ],
+      "terms_findings": "تنطبق سياسة المحتوى وسياسة الاستخدام الآمن على كل صفحات الموقع: الاستخدام الشخصي فقط مع الإشارة إلى المجلس الأعلى للقضاء كمصدر، وحظر التعديل والاستغلال التجاري/الاستنساخ/الأعمال المشتقة دون موافقة خطية مسبقة، وحظر اعتراض التشغيل الصحيح أو فرض حمل غير معقول. لا يوجد منع صريح للزحف الآلي؛ الفحص الآلي محدود الحجم (4 روابط GET متسلسلة للجهة) ولا ينشر محتوى SJC في الأرشيف العام. المدخل method=manual وbawadir_id=sjc؛ coverage_audit.py لا يجلب scj.gov.sa مباشرة بل يقرأ الحالة المحفوظة وسجل الفحص اليدوي (sweep_log.authorities.sjc: فُحص عبر لقطة بوادر 78 جهة، لا إصدارات داخل النافذة) و_‌data/inspection_state.json (sjc: status=ok، 2026-12-22، 2 صفحات، tls_insecure=false، feeds=[]).",
+      "issues": [
+        "inspect_websites.py يعمل يوميًا عبر ci.sh/GitHub Actions بـ ThreadPoolExecutor(12) على كل الجهات دون حد معدل لكل مضيف ودون قراءة robots.txt (لا Crawl-delay معلن حاليًا لأن robots 404)؛ طلبات SJC نفسها قليلة ومتسلسلة لكنها قد تتكرر كل دورة",
+        "verify_site_profile.py --live يعيد جلب 4 مصادر بكاش فارغ عند كل تحقق؛ لا توجد مشكلة حجم حالية لكن ينبغي إبقاء الكاش 900s",
+        "probe_authorities.py يجلب الرئيسية فقط ويصنّف capability=direct-html بسبب kw_hits=4 وpdf_links=1 وcandidates=[]؛ ليس حاصدًا فعليًا ولا يحفظ محتوى",
+        "الفحص اليدوي المذكور في sweep_log يعتمد على مقارنة بوادر مع أن SJC بلا إصدارات في اللقطة؛ ينبغي الاعتماد على البروفايل/الفحص الرسمي المباشر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة في طلبات www.scj.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.scj.gov.sa/",
+        "https://www.scj.gov.sa/home/newsarchive",
+        "https://www.scj.gov.sa/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2",
+        "https://www.scj.gov.sa/home/faq"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الطلبات عبر common.fetch_page إلى www.scj.gov.sa تقع على مسارات مسموحة ضمن robots.txt غائب (HTTP 404) وفق RFC 9309. لكن common.py لا يقرأ robots.txt ولا يطبق أي Disallow/Crawl-delay (بحث نصي في كل سكربتات t3meem-expand: لا ذكر لـ robots أو Crawl-delay خارج verify_tos_profile.py). لا يوجد Crawl-delay معلن أصلًا لأن robots.txt يعيد 404. الاختبار الحي: tls_insecure=false وssl_verify_result=0 لجميع المصادر الأربعة دون curl -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.scj.gov.sa/home/policypage?name=ContentPolicy",
+        "https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy",
+        "https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy"
+      ],
+      "terms_findings": "common.fetch_page يجلب HTML بـ GET عام بلا تسجيل دخول أو CAPTCHA أو paywall أو ترويسات سرية، لكنه يستخدم User-Agent متصفح Chrome/122 مزيفًا (common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36) وترويسات BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1) توحي بمتصفح حقيقي، ولا يستخدم وكيلًا وصفيًا. يحتفظ بـ insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أخطاء TLS (SSL_RCS)؛ لم يُستخدم حيًا لأن TLS سليم. الكاش 900 ثانية وretries=1 وtimeout=35 مهذبة نسبيًا، ولا يوجد تجاوز WAF/CAPTCHA/login/paywall؛ استدعاء POST /Home/GetNewsList ليس في common ولا أي سكربت، وذكر GET له يعيد صفحة F5 «Request Rejected». سياسات الموقع تحظر اعتراض التشغيل الصحيح والحمل غير المعقول وتقصر فائدة المحتوى على المستخدم الشخصي بالإسناد وتمنع الاستخدام التجاري/الاستنساخ دون إذن.",
+      "issues": [
+        "common.UA متصفح Chrome/122 مزيف وBROWSER_HEADERS تحاكي المتصفح؛ غير وصفي لهوية أرشيف t3meem",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow/Crawl-delay برمجيًا (لا Crawl-delay معلن حاليًا)",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ لم يُستخدم حيًا (ssl_verify_result=0، tls_insecure=false) لكن يجب تعطيله لهذا الموقع أو افتراضيًا",
+        "لا يوجد حد معدل لكل مضيف؛ inspect_websites.py وprobe_authorities.py يستخدمان تجمّعات خيوط على مستوى الجهات (12 و8) وطلبات SJC نفسها متسلسلة قليلة العدد",
+        "لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية؛ نقطة الفرق الوحيدة أن البروفايل يوثق POST /Home/GetNewsList كـ AJAX داخلي غير موثّق ولا ينفذه أي سكربت"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — ظهور SJC في نطاق بوادر (78 جهة، 0 عناصر داخل النافذة) [GLOBAL/SHARED]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/sjc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://www.scj.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt (HTTP 200، 4,099 بايت، Allow: / ضمن User-agent: * مع Disallow لـ /api/ و/en/browse? وpartial=/count= وsignin/settings/digest/confirm/unsubscribe وبلا Crawl-delay). مسار /en/regulators و/en/regulators/sjc?from=2026-09-21&to=2026-12-22&sort=newest لا يطابق أي Disallow وفق RFC 9309 longest-match؛ robots يسمح به. المسألة هنا شروط بوادر لا robots. الموقع الرسمي www.scj.gov.sa/ يعيد 404 لـ robots (لا قيود).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) البند 8 «Acceptable use» يحظر: «(b) scrape, crawl, or use any robot or automated means to access the Service» و«(a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use». bawadir_probe.py يجلب /en/regulators و/en/regulators/sjc?from=...&to=...&sort=newest آليًا ضمن 78 جهة بـ ThreadPoolExecutor(8) وcommon.fetch، وهذا يخالف البند 8(b) — مسألة GLOBAL/SHARED موثقة في تدقيق id=bawadir. SJC يظهر في تغطية بوادر auth:sjc (notes: «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة»، candidates=1 excluded=1 gaps=0) و_data/bawadir_window.json لا يحوي أي عنصر لـ sjc/scj.gov.sa ضمن 1,478 عنصرًا. لأن id=sjc ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر (البروفايل)، لا تُستخدم هذه المخالفة لتحديد حكم sjc.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) من شروط بوادر بالحصد الآلي؛ مسجّل في تدقيق bawadir ولا يغيّر حكم sjc",
+        "SJC يظهر ضمن 78 جهة في تغطية بوادر بـ0 إصدارات داخل النافذة (coverage: candidates=1 excluded=1 «لا تعاميم داخل النافذة»)",
+        "لا اعتماد حصري على بوادر لـ SJC؛ البروفايل الرسمي المباشر موجود ومُختبر حيًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الملفات والإعداد: _data/authorities.json يحتوي id=sjc («المجلس الأعلى للقضاء (SJC)») method=manual وlisting=https://www.scj.gov.sa/ وbawadir_id=sjc وملاحظة الإضافة من مقارنة بوادر (78 جهة). _data/fetch_profiles/sjc.json وdocs/fetch/sjc.md موجودان (strategy=html-section، headers=[])، و_data/feeds.json لا يحوي أي خلاصة لـ sjc/scj.gov.sa. لا يوجد سكربت SJC مخصص؛ الجلب يتم عبر البروفايل وinspect_websites.py (يستدعيه monitor.py وci.sh اليومي) وverify_site_profile.py وprobe_authorities.py وعبر common.py. لا توجد عناصر لـ sjc في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json أو _data/watch_state.json أو _data/bawadir_window.json (0 من 1,478)، ولا مجلد assets/ في المستودع.",
+    "جرد الـendpoints الحية المستخدمة والمضيف المستخدم: المضيف الرسمي الوحيد للجلب www.scj.gov.sa (scj.gov.sa نفس IP 5.149.133.152 ويعيد نفس 404 لـ robots؛ http يحوّل 302 إلى https).\n(1) fetch_urls المستخدمة فعليًا في الجلب الآلي (GET عبر common.fetch_page): https://www.scj.gov.sa/ (200، 105,351 بايت) وhttps://www.scj.gov.sa/home/newsarchive (200، 48,759) وhttps://www.scj.gov.sa/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2 (200، 48,153) وhttps://www.scj.gov.sa/home/faq (200، 41,060).\n(2) الروابط الموثقة في البروفايل/discovered (ليست ضمن fetch_urls): /home/newsdetails/<guid> (عينة 200، 34,011 بايت)، /home/informationdesc (302 → /Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf؛ 200 application/pdf 2,342,295 بايت)، /ArchivingFile/ViewFile/<id> (عينة 404، 1,691 بايت)، /eservices/transcripts (200، 175,207 بايت)، /home/correspondance (نموذج مع CAPTCHA)، /home/login.\n(3) نقطة Ajax موثقة في نص البروفايل/docs/fetch: POST https://www.scj.gov.sa/Home/GetNewsList بالجسم categoryId=1|2|3 (لا ينفذها أي سكربت؛ POST حي 200، 10,814 بايت HTML؛ GET حي 200، 247 بايت صفحة F5 «Request Rejected»). الصفحة الرئيسية تشير أيضًا إلى /Home/GetCourtsStats (200 application/json 105 بايت) و/Home/WelcomeMessage لكنها غير مستخدمة.\n(4) صفحات السياسات في التذييل: /home/policypage?name=PrivacyPolicy (200، 25,623) و?name=ContentPolicy (200، 22,712) و?name=SafeUsePolicy (200، 20,684)؛ أسماء TermsOfUse/TermsAndConditions/Terms/UsePolicy/Disclaimer/Copyright/Policy كلها 500.\n(5) فحوص عدم الوجود: robots.txt 404، sitemap.xml 404، sitemap_index.xml 404، feed 404، rss.xml 404، api 404. لا RSS/Atom ولا sitemap ولا JSON API ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا PDF يستخدمه سكربت.",
+    "robots.txt الحي (2026-12-26): https://www.scj.gov.sa/robots.txt يعيد HTTP/1.1 404 Not Found بجسم فارغ 0 بايت (Server-Timing/Set-Cookie من F5، Strict-Transport-Security)، وhttps://scj.gov.sa/robots.txt يعيد HTTP 404 0 بايت، وhttp://www.scj.gov.sa/robots.txt يعيد HTTP 302 إلى https ثم 404؛ الفحص بوكيل Chrome/122 وبوكيل t3meem-audit كلاهما 404. وفق RFC 9309 §2.3.1.3 استجابة 4xx تعني أن robots.txt غير متاح (unreachable) ولا توجد قواعد Allow/Disallow/Crawl-delay؛ فلا يوجد أي مسار Disallowed بين المسارات المستخدمة أو الموثقة، ولا Crawl-delay. رغم ذلك لا يقرأ common.py أو أي سكربت robots.txt برمجيًا (بحث شامل لا يجد robots/Crawl-delay خارج verify_tos_profile.py).",
+    "الشروط الرسمية الحية: لا توجد صفحة بعنوان «شروط الاستخدام» مستقلة؛ ?name=TermsOfUse تعيد HTTP 500 (System.InvalidOperationException: ViewDataDictionary). الصفحات الفعلية المرتبطة في تذييل الرئيسية هي: سياسة المحتوى https://www.scj.gov.sa/home/policypage?name=ContentPolicy (200، 22,712 بايت) وفيها «إن جميع المواد المنشورة على الموقع الإلكتروني للمجلس الأعلى للقضاء تخضع لحقوق الملكية الفكرية للمجلس»، «يمنع منعا باتًا إجراء تعديل لأي من محتويات الموقع الإلكتروني للمجلس، كما أن المواد والمحتويات والصور في هذا الموقع محمية بموجب حقوق النشر، ولا يجوز للمستخدم استنساخها أو استغلالها أو إنشاء أعمال مشتقة منها بأي طريقة كانت لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من المجلس»، «إن كل المواد والمعلومات والمحتويات والصور المتوفرة على الموقع الإلكتروني للمجلس توعويّة وغير هادفة للربح، فيسمح فقط للمستخدم الشخصي بالاستفادة من محتوى الموقع وأية معلومات أو صور أو محتويات منشورة عليه، مع ضرورة الإشارة إلى أن موقع المجلس الأعلى للقضاء هو مصدر ذلك المحتوى وتلك المعلومات والصور والمواد»؛ وسياسة الاستخدام الآمن https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy (200، 20,684 بايت) وفيها «جميع المعلومات المقدمة على هذا الموقع الإلكتروني مملوكة ومحدثة من قبل المجلس الأعلى للقضاء، ويخضع دخولك أو استخدامك لهذا الموقع لبنود وشروط الاستخدام وللأنظمة المتبعة في المملكة العربية السعودية، وكذلك يعد وصولك إلى هذا الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح»، «القيام بأي إجراء يفرض حملًا غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للموقع الإلكتروني للمجلس الأعلى للقضاء»، «كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية أو أي نظام آخر ذي علاقة في المملكة»؛ وسياسة الخصوصية https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy (200، 25,623 بايت) تتناول البيانات الشخصية وتعتبر الدخول موافقة. لا يوجد منع صريح للزحف/الحصد الآلي/الروبوتات بالاسم، ولا صفحة شروط API أو بيانات مفتوحة على الموقع؛ التذييل يذكر «جميع الحقوق محفوظة | المجلس الأعلى للقضاء | 2026».",
+    "سلوك السكربتات الفعلي: لا يوجد أي كود لقراءة robots.txt أو تطبيق Disallow/Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py أو probe_authorities.py. common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 (متصفح مزيف) مع BROWSER_HEADERS المحاكية؛ البروفايل headers=[] بلا ترويسات مخصصة. common.fetch_page يستخدم كاش 900s وretries=1 وtimeout=35 وinsecure_fallback=True (يسقط إلى curl -k عند أخطاء TLS SSL_RCS)؛ الاختبار الحي أعاد tls_insecure=false وssl_verify_result=0 لكل المصادر الأربعة فلم يُستخدم -k. لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية؛ POST /Home/GetNewsList ليس منفذًا في أي سكربت ولا يوجد تجاوز لرفض F5 لطلب GET. inspect_websites.py يعمل بـ ThreadPoolExecutor(12) على مستوى الجهات (طلبات SJC الأربعة متسلسلة) وprobe_authorities.py بـ8 خيوط (طلب واحد لـ SJC)؛ لا حد معدل لكل مضيف لكن حجم SJC ضئيل.",
+    "حقوق النشر/إعادة النشر: لا يوجد حاليًا أي محتوى SJC معاد نشره أو محفوظ محليًا؛ لا مجلد assets/، ولا ذكر لـ sjc/scj.gov.sa في _data/circulars.json أو _data/manual_items.json أو _data/feeds.json أو _data/arbiter_items.json، و_data/coverage.json يسجل auth:sjc candidates=1 excluded=1 archived=0 gaps=0 («لا تعاميم داخل النافذة»). البروفايل وdocs/fetch/sjc.md وinspection_state/authority_probe يعرضون روابط وصفية فقط (بما فيها 3 روابط newsdetails ورابط PDF «تشكيل المحاكم»). لأن سياسة المحتوى تقصر الاستفادة على المستخدم الشخصي وتشترط الإشارة إلى المجلس كمصدر وتمنع الاستنساخ/الأعمال المشتقة للتجارة دون موافقة خطية، فإن أي حفظ مستقبلي لـ PDF/HTML/صور في assets/ أو نشر نص كامل سيرفع المخاطرة إلى غير ممتثل؛ الوضع الحالي لا يفعل ذلك.",
+    "مسألة GLOBAL/SHARED (بوادر): SJC يظهر في نطاق مقارنة بوادر (bawadir_id=sjc ضمن 78 جهة) لكن _data/bawadir_window.json بلا أي إصدار لـ sjc داخل النافذة (0 من 1,478)، وتغطية auth:sjc تعتمد على عبارة الفحص عبر لقطة بوادر. bawadir_probe.py يجلب bawadir.io آليًا (بما فيها /en/regulators/sjc?... ضمن 78 جهة) وهذا يخالف البند 8(b) من https://bawadir.io/en/terms («scrape, crawl, or use any robot or automated means to access the Service») والبند 8(a) بشأن اللقطة. هذه مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم sjc لأن id=sjc ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر (البروفايل) وليس اعتمادًا حصريًا على المجمّع.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json لـ sjc (checked 2026-12-22T01:55:19، status=ok، HTTP 200، title «الرئيسية - المجلس الأعلى للقضاء»، bytes=105,812، tls_insecure=false، صفحات / و/home/newsarchive، feeds=[]، new=[])، _data/authority_probe.json (ok=true، 200، 105,812، capability=direct-html، feeds=[])، _data/sweep_log.json (sjc.checked=2026-12-22، found=[]، «فُحص عبر لقطة بوادر (78 جهة): لا إصدارات لهذه الجهة داخل النافذة») و_data/coverage_summary.json (auth:sjc candidates=1 excluded=1 gaps=0) متسقة مع الفحص الحي 2026-12-26 (200 لكل مصادر البروفايل والسياسات وTLS متحقق)."
+  ],
+  "required_changes": [
+    "إضافة قراءة robots.txt برمجيًا وتطبيق RFC 9309 (مطابقة UA + longest-match + احترام Crawl-delay إن ظهر مستقبلًا) في common.fetch_page أو مستدعيه (inspect_websites.py، verify_site_profile.py، probe_authorities.py)؛ حاليًا لا يوجد أي كود لـ robots رغم أن robots.txt الحالي 404 وبلا Crawl-delay.",
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS المحاكية بمتصفح بوكيل وصفي مثل «t3meem-archive/1.0 (+repo URL/contact)» في common.py (البروفايل بلا ترويسات مخصصة).",
+    "تعطيل insecure_fallback (curl -k) لـ www.scj.gov.sa أو افتراضيًا؛ TLS متحقق حيًا (ssl_verify_result=0، tls_insecure=false) ولا حاجة لأي -k.",
+    "الالتزام بعدم إعادة استضافة محتوى SJC: عدم حفظ PDF «تشكيل المحاكم» أو HTML/صور/نص الأخبار كاملًا في assets/ أو نشرها علنًا؛ الاكتفاء بالبيانات الوصفية والروابط إلى المصدر الرسمي مع الإشارة الصريحة إلى «المجلس الأعلى للقضاء» كمصدر وفق سياسة المحتوى، وطلب موافقة خطية مسبقة قبل أي استخدام تجاري أو استنساخ/عمل مشتق أو إعادة نشر واسعة.",
+    "الحد من أي استخدام مستقبلي لنقطة AJAX غير الموثقة POST /Home/GetNewsList و/Home/NewsArchiveShowMore: توثيقها كواجهة داخلية غير معلنة، وتفضيل الصفحات العلنية في fetch_urls، وعدم تنفيذ POST آلي دون مراجعة شروط/إذن، مع طلب متسلسل ومحدود وبلا تجاوز لـ F5 أو أي WAF.",
+    "عدم الاعتماد على لقطة بوادر لمقارنة SJC والاكتفاء بالبروفايل الرسمي المباشر (المسألة GLOBAL/SHARED متابعة في تدقيق bawadir)."
+  ],
+  "mitigations": [
+    "جميع المسارات المستخدمة فعليًا مسموحة لأن robots.txt يعيد 404 (لا Disallow ولا Crawl-delay)، والموقع يعيد 200 لكل مصادر البروفايل الأربعة عبر TLS متحقق (ssl_verify_result=0) دون -k.",
+    "لا يوجد حاليًا أي محتوى SJC معاد نشره أو محفوظ في assets/ أو _data/circulars.json/manual_items.json؛ الأرشيف يكتفي بالفحص والروابط الوصفية، ما يبقي خطر حقوق النشر محتملًا مستقبلًا لا نشطًا الآن.",
+    "الحجم الآلي الحالي ضئيل ومحدود: 4 طلبات GET للجهة عبر البروفايل وطلب واحد لـ probe_authorities مع كاش 900s وretries=1؛ لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية.",
+    "إبقاء الإسناد الرسمي «المجلس الأعلى للقضاء / www.scj.gov.sa» في أي بيانات وصفية مستقبلية وعدم الإيحاء بملكية المحتوى، ومراجعة سياسة المحتوى قبل أي إضافة جديدة لـ SJC.",
+    "إعادة فحص robots.txt دوريًا (قد يتغير من 404 لاحقًا) وتطبيق أي قواعد جديدة عند ظهورها."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.scj.gov.sa/robots.txt",
+      "quote": "HTTP/1.1 404 Not Found (body 0 bytes; Strict-Transport-Security: max-age=2592000; Server-Timing: dtTrId...; Set-Cookie: dtCookie..., MOJe=..., TS01719efb...)",
+      "note": "2026-12-26: robots.txt يعيد 404 بجسم فارغ لـ www.scj.gov.sa ولمضيف apex scj.gov.sa (404)، وhttp يعيد 302 إلى https ثم 404. وفق RFC 9309 §2.3.1.3 (4xx = unavailable) لا توجد قواعد Allow/Disallow ولا Crawl-delay؛ كل مسارات SJC المستخدمة والموثقة مسموحة. نفس 404 مع UA متصفح Chrome/122 وUA t3meem-audit."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/policypage?name=ContentPolicy",
+      "quote": "إن جميع المواد المنشورة على الموقع الإلكتروني للمجلس الأعلى للقضاء تخضع لحقوق الملكية الفكرية للمجلس ... يمنع منعا باتًا إجراء تعديل لأي من محتويات الموقع الإلكتروني للمجلس، كما أن المواد والمحتويات والصور في هذا الموقع محمية بموجب حقوق النشر، ولا يجوز للمستخدم استنساخها أو استغلالها أو إنشاء أعمال مشتقة منها بأي طريقة كانت لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من المجلس ... إن كل المواد والمعلومات والمحتويات والصور المتوفرة على الموقع الإلكتروني للمجلس توعويّة وغير هادفة للربح، فيسمح فقط للمستخدم الشخصي بالاستفادة من محتوى الموقع وأية معلومات أو صور أو محتويات منشورة عليه، مع ضرورة الإشارة إلى أن موقع المجلس الأعلى للقضاء هو مصدر ذلك المحتوى وتلك المعلومات والصور والمواد.",
+      "note": "HTTP 200 text/html utf-8، 22,712 بايت (3,145 حرف نص). مرتبطة في تذييل الرئيسية بعنوان «سياسة المحتوى». لا يوجد منع صريح للزحف/الحصد الآلي، لكنها تقصر الاستفادة على المستخدم الشخصي وتشترط الإسناد وتمنع الاستنساخ/الاستغلال التجاري/الأعمال المشتقة دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/policypage?name=SafeUsePolicy",
+      "quote": "جميع المعلومات المقدمة على هذا الموقع الإلكتروني مملوكة ومحدثة من قبل المجلس الأعلى للقضاء ، ويخضع دخولك أو استخدامك لهذا الموقع لبنود وشروط الاستخدام وللأنظمة المتبعة في المملكة العربية السعودية، وكذلك يعد وصولك إلى هذا الموقع موافقة دون قيد أو شرط على بنود وشروط الاستخدام. ... باستخدامك للموقع الإلكتروني للمجلس الأعلى للقضاء، تقرّ بالامتناع عما يلي: ... استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح. ... القيام بأي إجراء يفرض حملًا غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للموقع الإلكتروني للمجلس الأعلى للقضاء. ... كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية أو أي نظام آخر ذي علاقة في المملكة.",
+      "note": "HTTP 200 text/html utf-8، 20,684 بايت (1,582 حرف نص). عنوانها «سياسة الاستخدام الآمن» وتحتوي «شروط الاستخدام»؛ لا تمنع الزحف الآلي بالاسم لكنها تحظر اعتراض التشغيل الصحيح والحمل غير المعقول. التذييل: «جميع الحقوق محفوظة | المجلس الأعلى للقضاء | 2026»."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/policypage?name=PrivacyPolicy",
+      "quote": "بمجرد دخول المستخدم للموقع الإلكتروني للمجلس الأعلى للقضاء، فإن هذا يعني قبولًا وموافقةً منه على ما ورد في هذه السياسة. ... تطبق أحكام هذه السياسة على مستخدمي الموقع الإلكتروني للمجلس الأعلى للقضاء.",
+      "note": "HTTP 200 text/html utf-8، 25,623 بايت (6,014 حرف نص). سياسة خصوصية للبيانات الشخصية (الكوكيز، IP، سجلات الزيارة) وتعتبر الدخول موافقة؛ لا تذكر الزحف الآلي أو تمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/policypage?name=TermsOfUse",
+      "quote": "System.InvalidOperationException: The model item passed into the ViewDataDictionary is of type 'System.Collections.Generic.Dictionary`2[System.String,System.String]', but this ViewDataDictionary instance requires a model item of type 'SCJ.ExternalPortal.Web.Models.PolicyPageModel'.",
+      "note": "HTTP 500 text/plain 4,891 بايت. جُرّبت أسماء TermsAndConditions/Terms/UsePolicy/Disclaimer/Copyright/Policy فكلها HTTP 500؛ لا توجد صفحة شروط استخدام مستقلة بهذه الأسماء. الصفحات الثلاث أعلاه هي فقط سياسات الموقع الرسمية."
+    },
+    {
+      "url": "https://www.scj.gov.sa/",
+      "quote": "<title>الرئيسية - المجلس الأعلى للقضاء</title> ... روابط التذييل: /home/policypage?name=PrivacyPolicy (سياسة الخصوصية)، /home/policypage?name=ContentPolicy (سياسة المحتوى)، /home/policypage?name=SafeUsePolicy (سياسة الاستخدام الآمن) ... url: '/Home/GetNewsList' ... /home/newsarchive ... /eservices/transcripts ... /home/informationdesc ... /Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf",
+      "note": "HTTP 200 text/html utf-8، 107,438 بايت (105,351 بايت عبر common.fetch_page). يحوي 10 روابط ArchivingFile/ViewFile وPDF واحد «تشكيل المحاكم» وروابط السياسات الثلاث، ويشير JS إلى /Home/GetNewsList و/Home/GetCourtsStats و/Home/WelcomeMessage؛ لا توجد روابط RSS/Atom أو sitemap أو API آخر."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/newsarchive",
+      "quote": "HTTP 200 text/html; charset=utf-8 — 50,061 بايت (48,759 عبر common.fetch_page); بطاقات /home/newsdetails/<guid> وروابط /archivingfile/viewfile/...",
+      "note": "أرشيف الأخبار الرسمي؛ HTTP 200. Attachment sample https://www.scj.gov.sa/ArchivingFile/ViewFile/hGfow8MYEXTKqqwgvvK7Kw== يعيد HTTP 404 (1,691 بايت). /Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2 يعيد 200 (50,038 بايت)؛ /home/faq يعيد 200 (41,258 بايت)؛ /eservices/transcripts يعيد 200 (175,207 بايت)."
+    },
+    {
+      "url": "https://www.scj.gov.sa/Home/GetNewsList",
+      "quote": "POST categoryId=1 => HTTP 200 text/html 10,814 بايت فيه 6 بطاقات /home/newsdetails/<guid>؛ GET => HTTP 200 text/html 247 بايت: <title>Request Rejected</title> The requested URL was rejected. Please consult with your administrator.",
+      "note": "نقطة AJAX داخلية غير موثقة يذكرها البروفايل وتحتاج POST؛ GET يرفضه F5 برسالة Request Rejected. لا يوجد أي سكربت في المستودع يستدعيها حاليًا ولا تجاوز لـ WAF/ترويسات سرية."
+    },
+    {
+      "url": "https://www.scj.gov.sa/Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf",
+      "quote": "%PDF- (HTTP 200 application/pdf، 2,342,295 بايت، 8 صفحات «تشكيل المحاكم»)؛ https://www.scj.gov.sa/home/informationdesc => HTTP/1.1 302 Found Location: /Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf",
+      "note": "الملف العملي الوحيد تحت /Resources (بقية ArchivingFile 404). غير محفوظ في assets/ ولا يعيد الأرشيف استضافته؛ الحفاظ على ذلك ضروري وفق بند حقوق النشر/الاستخدام الشخصي."
+    },
+    {
+      "url": "https://www.scj.gov.sa/robots.txt",
+      "quote": "No robots.txt (HTTP 404)؛ sitemap.xml 404، sitemap_index.xml 404، feed 404، rss.xml 404، api 404",
+      "note": "لا RSS/Atom ولا JSON API ولا sitemap ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy مستخدم لـ SJC؛ _data/feeds.json لا يذكر sjc/scj.gov.sa."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service;",
+      "note": "GLOBAL/SHARED: bawadir_probe.py يجلب bawadir.io/en/regulators و/en/regulators/sjc?... آليًا ضمن 78 جهة؛ مخالفة موثقة في تدقيق id=bawadir لا تحدد حكم sjc. SJC له 0 إصدارات في _data/bawadir_window.json (من 1,478) وتغطيته auth:sjc candidates=1 excluded=1 gaps=0."
+    }
+  ]
+}
