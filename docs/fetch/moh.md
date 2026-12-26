@@ -35,3 +35,5 @@
 ```bash
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id moh --live
 ```
+
+نتيجة الإثبات الحي: `[OK ] moh (وزارة الصحة) | http=200 bytes=12310 candidates=0 kw=0` ثم `PROFILES: total=1 passed=1 failed=0 live=True` مع خروج بالرمز 0.
