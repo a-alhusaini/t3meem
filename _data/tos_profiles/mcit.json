@@ -1,0 +1,193 @@
+{
+  "id": "mcit",
+  "authority": "وزارة الاتصالات وتقنية المعلومات (MCIT)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع وزارة الاتصالات وتقنية المعلومات (mcit.gov.sa) عبر البروفايل الرسمي html-section والإدراج والسكربتات المشتركة، مع تحقق حي في 2026-12-26. robots.txt على mcit.gov.sa يعيد HTTP 200 text/plain ويسمح بجميع المسارات المستخدمة (صفحات الأنظمة والأخبار والإصدارات وsitemap.xml وروابط PDF) وفق RFC 9309 longest-match ولا يعلن Crawl-delay؛ www.mcit.gov.sa يعيد صفحة تحدي F5/BigIP بصيغة HTML ورمز 200 بدل robots. صفحة شروط الاستخدام الرسمية موجودة (عربي/إنجليزي) ولا تمنع الحصد الآلي أو الزحف صراحةً، لكنها تحظر الاعتراض على التشغيل والأحمال غير المعقولة، وتقيد بيع/نسخ/استنساخ/إعادة طبع/تحميل/توزيع/عرض المحتوى دون موافقة خطية مسبقة، مع استثناء الاقتباس للأغراض العلمية والبحثية ونشر الوعي المجانية بشرط الإحالة إلى البوابة، وتمنع أي تعديل للمحتوى، وتذكر «جميع الحقوق محفوظة ... 2026 ©». الأرشيف الحالي لا يحتوي أي سند أو ملف من mcit (0 في circulars.json وmanual_items.json ولا assets) والبروفايل link-only، فلا يوجد فعل إعادة نشر مخالف قائم. الحكم conditional بسبب قيود حقوق النشر/الاقتباس، واستخدام UA متصفح مزيف، وغياب فحص robots/Crawl-delay برمجيًا، ووجود insecure_fallback (curl -k) افتراضي مع أن TLS سليم، ومشكلة أن رابط الإدراج www يعيد تحدي WAF برمز 200 لا يلتقطه الفحص. تُسجَّل مخالفة شروط bawadir.io (البند 8) كمسألة GLOBAL/SHARED لأن mcit يظهر ضمن 78 جهة في مجمّع بوادر (177 إصدارًا في الصفحة الحية، 0 داخل نافذة اللقطة المحلية) ولا تحدد حكم mcit لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mcit.json + _data/authorities.json + docs/fetch/mcit.md — البروفايل الرسمي (html-section) والإدراج",
+      "strategy": "html-section",
+      "urls": [
+        "https://mcit.gov.sa/ar",
+        "https://www.mcit.gov.sa/ar",
+        "https://mcit.gov.sa/ar/acts-and-regulations",
+        "https://mcit.gov.sa/ar/news",
+        "https://mcit.gov.sa/ar/documents",
+        "https://mcit.gov.sa/sitemap.xml",
+        "https://mcit.gov.sa/sites/default/files/2026-03/%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9%20%D9%84%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.pdf",
+        "https://mcit.gov.sa/sites/default/files/2023-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA%20%D9%88%D8%AA%D9%82%D9%86%D9%8A%D8%A9%20%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA.pdf",
+        "https://mcit.gov.sa/sites/default/files/2023-12/%D9%86%D8%B8%D8%A7%D9%85%20%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9_0.pdf",
+        "https://mcit.gov.sa/sites/default/files/2023-11/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AD%D9%88%D8%B3%D8%A8%D8%A9%20%D8%A7%D9%84%D8%B3%D8%AD%D8%A7%D8%A8%D9%8A%D8%A9%20%D8%A7%D9%88%D9%84%D8%A7.pdf",
+        "https://mcit.gov.sa/sites/default/files/2023-11/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%20%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A.pdf",
+        "https://mcit.gov.sa/sites/default/files/2024-01/Implementing%20Regulations%20of%20the%20Telecommunications%20and%20Information%20Technology%20Law%20-.pdf",
+        "https://mcit.gov.sa/ar/news/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84%D8%A7%D8%AA-%D8%AA%D8%B7%D9%84%D9%82-%D9%87%D8%A7%D9%83%D8%A7%D8%AB%D9%88%D9%86-%E2%80%9Cagentic-ai%E2%80%9D-%D9%84%D8%AA%D9%85%D9%83%D9%8A%D9%86-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5-%D9%85%D9%86-%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%AD%D9%84%D9%88%D9%84-%D9%85%D8%A8%D8%AA%D9%83%D8%B1%D8%A9-%D8%A8%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1",
+        "https://mcit.gov.sa/ar/news/%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D8%B5%D8%A7%D8%AF%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-%D9%8A%D8%B9%D9%82%D8%AF-%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%87-%D8%A7%D9%84%D8%A3%D9%88%D9%84-%D8%A8%D9%85%D8%B4%D8%A7%D8%B1%D9%83%D8%A9-%D8%A3%D9%83%D8%AB%D8%B1-%D9%85%D9%86-25-%D8%B4%D8%B1%D9%83%D8%A9-%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://mcit.gov.sa/robots.txt يعيد HTTP 200 (TLS ssl_verify_result=0) وtype=text/plain بحجم 1636 بايت (أو 611 بايت بالوكيل الوصفي، نفس القواعد). المحتوى: «User-agent: *» مع Allow لملفات CSS/JS والصور تحت /core/ و/profiles/، وDisallow لـ /core/ و/profiles/ و/README.txt و/web.config و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/user/register/ و/user/password/ و/user/login/ و/user/logout/ و/index.php/... ثم «Sitemap: https://mcit.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match تنطبق المجموعة User-agent: * على common.UA (Chrome/122 المزيف) وعلى الوكيل الوصفي t3meem-audit/1.0؛ لا يوجد أي Disallow يطابق مسارات mcit المستخدمة: /ar و/ar/acts-and-regulations و/ar/news (بما فيها ?combine=&page=N) و/ar/documents و/sitemap.xml و/sites/default/files/*.pdf و/ar/news/<slug> و/ar/terms-use، فكلها مسموحة. ملاحظة: https://www.mcit.gov.sa/robots.txt يحوّل إلى non-www لكنه يعيد صفحة تحدي F5/BigIP بصيغة HTML وHTTP 200 (وليست robots.txt صالحة)؛ السكربتات لا تجلب robots من www. لا مسار Disallowed ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mcit.gov.sa/ar/terms-use",
+        "https://mcit.gov.sa/en/terms-use",
+        "https://mcit.gov.sa/ar/privacy-policy",
+        "https://mcit.gov.sa/en/privacy-policy",
+        "https://mcit.gov.sa/ar/mcitod",
+        "https://mcit.gov.sa/ar/Information-access-policy1",
+        "https://mcit.gov.sa/ar/participation-policy"
+      ],
+      "terms_findings": "صفحة «شروط الاستخدام» الرسمية موجودة بالعربية والإنجليزية (HTTP 200، 112,861 و95,114 بايت) وهي المنطبقة. لا ترد فيها عبارة صريحة تحظر scraping/crawling/bots أو الحصد الآلي؛ لكن «القيود على الاستخدام» تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الوزارة» و«كل ما يعد مخالفة لنظام مكافحة الجرائم المعلوماتية». وتحت «حقوق الملكية» تنص حرفيًا: «ما لم ينص على خلاف ذلك، لا يجوز بيع محتويات البوابة وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة بوابة الوزارة إلا للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة»، كما تنص: «يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة» و«الرسومات والصور في هذه البوابة محمية بموجب حقوق النشر، ولا يجوز استنساخها أو استغلالها بأية طريقة كانت، دون موافقة خطية مسبقة من إدارة البوابة». التذييل: «جميع الحقوق محفوظة لوزارة الاتصالات وتقنية المعلومات 2026 ©». النسخة الإنجليزية تطابق: «may not be sold, licensed, rented, modified, copied, reproduced, reprinted, uploaded, advertised, transmitted, distributed, publicly displayed, edited... except for scientific and research purposes and spreading awareness free of charge, it is permissible to quote provided referral to the portal» و«Any modification ... is strictly prohibited». سياسة الخصوصية تنظم البيانات الشخصية ولا تحظر الحصد؛ صفحة البيانات المفتوحة /ar/mcitod تعرّف البيانات المفتوحة بأنها القابلة للاستخدام الحر دون قيود تقنية أو مالية أو قانونية لكنها لا تنص ترخيصًا مفتوحًا صريحًا لجميع محتوى الموقع؛ سياسة الوصول للمعلومات تخص طلبات الأفراد للمعلومات العامة؛ سياسة المشاركة تخص التعليقات. المسارات /ar/terms و/ar/terms-of-use و/ar/conditions و/ar/disclaimer و/ar/copyright و/ar/open-data و/ar/usage-policy و/ar/acceptable-use كلها HTTP 404. الخلاصة: الاقتباس المجاني للأغراض العلمية/البحثية/نشر الوعي مع الإحالة مسموح، بينما النسخ الكامل/إعادة النشر/التحميل/التوزيع/التعديل دون موافقة خطية مسبقة محظور؛ البروفايل link-only والأرشيف لا يعيد نشر أي محتوى من mcit حاليًا.",
+      "issues": [
+        "شروط الاستخدام تقيد بيع/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/عرض المحتوى علنًا أو إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، وتمنع أي تعديل للمحتوى؛ أي إعادة استضافة مستقبلية لملفات PDF الكاملة أو لقطات HTML أو نص مستخرج منشور علنًا قد تتجاوز حد «الاقتباس بشرط الإحالة» المسموح للأغراض العلمية والبحثية ونشر الوعي المجانية",
+        "لا يوجد منع صريح للزحف الآلي/البوتات، لكن بندي الاعتراض على التشغيل والأحمال غير المعقولة ونظام مكافحة الجرائم المعلوماتية قد يفسران ضد أي حصد مكثف غير مصرح به؛ يلزم توخي وتيرة منخفضة وربما توضيح/إذن للاستخدام الأرشيفي",
+        "رابط الإدراج الرسمي في _data/authorities.json هو https://www.mcit.gov.sa/ar ويعيد تحويلاً ثم صفحة تحدي F5/BigIP بصيغة HTML ورمز HTTP 200 (~44–47KB، بلا عنوان ولا روابط، تحوي window['bobcmn'] وTSPD_101) وليس محتوى الموقع؛ يجب الاعتماد على النطاق غير www في البروفايل (المستخدم فعليًا في fetch_urls) وتشديد كشف صفحات WAF الكبيرة",
+        "البروفايل يعدّد 6 ملفات PDF وروابط أخبار في discovered.circular_urls ولا يجلبها أي سكربت؛ يجب إبقاؤها مراجع link-only وعدم تنزيل/إعادة نشر ملفات PDF دون الالتزام بحد الاقتباس أو الحصول على إذن"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص الدوري لـ mcit",
+      "strategy": "http-client",
+      "urls": [
+        "https://mcit.gov.sa/ar",
+        "https://www.mcit.gov.sa/ar",
+        "https://mcit.gov.sa/ar/acts-and-regulations",
+        "https://mcit.gov.sa/ar/news",
+        "https://mcit.gov.sa/ar/documents",
+        "https://mcit.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على https://mcit.gov.sa/robots.txt: HTTP 200 text/plain 1636 بايت، User-agent: * مع Allow/Disallow لمسارات Drupal الإدارية/البحثية/الأصول وSitemap فقط، بلا Crawl-delay. جميع مسارات الفحص (/ar و/ar/acts-and-regulations و/ar/news و/ar/documents و/sitemap.xml) لا تطابق أي Disallow وفق RFC 9309 longest-match فهي مسموحة لـ common.UA وللوكيل الوصفي. common.fetch_page لا يقرأ robots.txt برمجيًا ولا يطبق Crawl-delay. مسار https://www.mcit.gov.sa/ar مجاز في robots بعد التحويل إلى non-www، لكنه عمليًا يعيد صفحة تحدي WAF برمز 200؛ لا مسار Disallowed.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mcit.gov.sa/ar/terms-use",
+        "https://mcit.gov.sa/en/terms-use",
+        "https://mcit.gov.sa/ar/privacy-policy"
+      ],
+      "terms_findings": "طبقة common.py تجلب الصفحات آليًا بـGET عام دون تجاوز CAPTCHA/تسجيل دخول/paywall أو ترويسات تصريح. الشروط الرسمية لا تحظر الحصد الآلي صراحةً لكنها تمنع الاعتراض على التشغيل والأحمال غير المعقولة وتقيد النسخ/التحميل/إعادة النشر/التوزيع/العرض العلني والتعديل دون موافقة خطية، مع سماح بالاقتباس المجاني البحثي/التوعوي بشرط الإحالة. لا تستخدم الطبقة أي SharePoint _api أو _next/data أو Strapi أو search proxy أو JSON:API؛ فقط صفحات HTML الرسمية وsitemap.xml (الذي يقرأه البروفايل) ولا تجلب ملفات PDF في inspect_websites.py أو verify_site_profile.py.",
+      "issues": [
+        "common.UA مزيف (Mozilla/5.0 ... Chrome/122.0 Safari/537.36) وليس وكيلًا وصفيًا يذكر t3meem؛ والبروفايل يضيف ترويسة متصفح إضافية (User-Agent Chrome/122 وAccept-Language) فيبدو الجلب كمتصفح عادي",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Disallow أو Crawl-delay برمجيًا في inspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ mcit.gov.sa يتحقق بنجاح (ssl_verify_result=0، tls_insecure=false) فلا يُستخدم -k حاليًا لكن السلوك خطر إن تغيّر TLS",
+        "probe_authorities.py يجلب إدراج www.mcit.gov.sa/ar بينما is_blocked_page يفحص فقط الصفحات ≤6000 حرف، فيمرر صفحة تحدي F5/BigIP (~45KB، HTTP 200، بلا عنوان/روابط) كنجاح؛ وسجل inspection_state mcit المؤرخ 2026-12-22 يحفظ 46,683 بايت وبلا روابط/عنوان بما يطابق صفحة التحدي لا صفحة المحتوى",
+        "inspect_websites.py/monitor.py يشغلان ThreadPoolExecutor(12) على مستوى جميع الجهات مع follow=2 وكاش 900s وretries=1، وverify_site_profile.py --live يجلب 4 عناوين fetch_urls بـforce=True؛ لا يوجد مهلة/حد معدل لكل مضيف، وإن كانت طلبات mcit قليلة (4 صفحات + حتى صفحتين داخليتين + sitemap)",
+        "verify_site_profile.py --id mcit --live نجح بجلب /ar/acts-and-regulations (http=200 bytes=90381 candidates=0 kw=0)؛ coverage_audit.py يقرأ inspection_state/sweep_log/bawadir محليًا ولا يجلب mcit؛ لا يوجد سكربت حاصد مخصص لـ mcit ولا مدخل في _data/feeds.json"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مجمّع مشترك (GLOBAL/SHARED؛ mcit ضمن 78 جهة وله صفحة regulator حية)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/mcit?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/mcit"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain. المجموعة User-agent: * تعرّف Allow: / ثم Disallow: /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتكررها لمجموعات OAI-SearchBot وPerplexityBot وGPTBot وClaudeBot وanthropic-ai وGoogle-Extended وCCBot وMeta-ExternalAgent وApplebot-Extended). لا يوجد Crawl-delay. المسارات المستخدمة /en/regulators و/en/regulators/mcit والاستعلام from/to/sort لا تطابق أي Disallow فهي مسموحة في robots، لكن شروط الخدمة تمنع الوصول الآلي صراحةً.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "https://bawadir.io/en/terms (HTTP 200 text/html) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقرر ملكية Bawadir للخدمة وتصميمها وبرمجياتها وتصنيفاتها مع بقاء المستندات الرسمية ملكًا لمصادرها. bawadir_probe.py يجلب bawadir.io آليًا عبر common.fetch (GET، UA مزيف، 8 خيوط) ويشمل /en/regulators و/en/regulators/mcit، وهو خرق صريح للبند 8(b) ويلامس 8(a) و8(c). تُسجَّل كمخالفة GLOBAL/SHARED ولا تحدد حكم mcit لأن id ليس bawadir وللجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بعشرات الطلبات و8 خيوط، مخالفًا البند 8(b) من شروط bawadir.io الذي يحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) الذي يحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي والبند 8(c) الذي يحظر استخدام المحتوى لتدريب نماذج AI",
+        "_data/bawadir_window.json (نافذة 2026-09-21..2026-12-22) يضم 0 عناصر regulator=mcit، لكن mcit أحد 78 معرّفًا يجلبها bawadir_probe.py، والصفحة الحية https://bawadir.io/en/regulators/mcit تعيد HTTP 200 HTML 11,044 بايت بـdata-pages=\"4\" وتذكر 177 results/instruments tracked (أولها أخبار/بيانات MCIT)؛ لذلك mcit داخل تغطية المجمّع",
+        "هذه المخالفة مشتركة ولا تحدد حكم mcit (id ليس arbiter/bawadir/rufof وللجهة بروفايل رسمي مباشر)، وتُترك للتدقيق المخصص لمجمّع bawadir"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: المضيف المباشر الوحيد هو mcit.gov.sa (www.mcit.gov.sa يحوّل إليه ثم يقدّم صفحة تحدي F5/BigIP). _data/fetch_profiles/mcit.json يستخدم html-section بترويسات UA متصفح Chrome/122 وAccept-Language، ويحدد أربعة fetch_urls: https://mcit.gov.sa/ar/acts-and-regulations (HTTP 200 HTML 90,385 بايت)، https://mcit.gov.sa/ar/news (HTTP 200 101,438 بايت، 76 صفحة عبر ?combine=&page=0..75)، https://mcit.gov.sa/ar/documents (HTTP 200 94,618 بايت، 4 صفحات)، وhttps://mcit.gov.sa/sitemap.xml (HTTP 200 application/xml 22,286 بايت، 68 رابطًا).",
+    "روابط discovered.circular_urls في البروفايل (لا يجلبها أي سكربت): ستة ملفات PDF تحت https://mcit.gov.sa/sites/default/files/... منها اللائحة التنفيذية الإنجليزية (اختُبرت live: HTTP 206 عند طلب أول 1024 بايت، application/pdf، توقيع %PDF-1.7) وخمس سياسات/أنظمة عربية، إضافة إلى رابطي خبر مفصّل /ar/news/<slug>؛ كلها مسجلة كمراجع فقط. لا يوجد في _data/feeds.json أي خلاصة لـ mcit؛ الخلاصات/JSON:API/API نُفيت في البروفايل (404/406/قطع اتصال) ولا تستخدمها السكربتات.",
+    "الإدراج https://mcit.gov.sa/ar يعيد HTTP 200 HTML 95,274 بايت؛ أما https://www.mcit.gov.sa/ar (قيمة listing في _data/authorities.json وprobe_authorities.py) فيحوّل 301 إلى non-www ثم يعيد صفحة تحدي F5/BigIP بصيغة HTML وHTTP 200 (~44–47KB، تحوي window['bobcmn'] وTSPD_101 وبلا عنوان/روابط)، وهذا يفسر سجل inspection_state mcit (2026-12-22، 46,683 بايت، title=\"\"، total_links=0) الذي التقط التحدي لا المحتوى. _data/authority_probe.json كذلك ok=true/http=200/title=\"\"/size=46,683.",
+    "لا يوجد سكربت حاصد مخصص لـ mcit في scripts/؛ التنفيذ عبر inspect_websites.py الذي يقرأ البروفايل ويجلب fetch_urls الأربعة عبر common.fetch_page (GET، UA مزيف Chrome/122، BROWSER_HEADERS، كاش 900s، retries=1، timeout=20، insecure_fallback=True) ثم يتبع حتى صفحتين داخليتين ذات صلة (follow=2) ويستبعد PDF؛ verify_site_profile.py --live يجلب fetch_urls فقط ونجح ([OK] http=200 bytes=90381 candidates=0 kw=0)؛ monitor.py يستدعي inspect_websites بـthreads=12؛ probe_authorities.py يجلب listing www فقط؛ coverage_audit.py يقرأ الحالة المحفوظة/لقطة بوادر ولا يجلب mcit. لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا CAPTCHA/login/paywall/TLS bypass.",
+    "robots.txt: https://mcit.gov.sa/robots.txt يعيد HTTP 200 text/plain (TLS ssl_verify_result=0) بـUser-agent: * وAllow لملفات CSS/JS/الصور وDisallow لمسارات /core/ و/profiles/ و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/user/* و/README.txt و/web.config وبلا Crawl-delay، مع Sitemap: https://mcit.gov.sa/sitemap.xml. جميع المسارات المستخدمة (/ar، /ar/acts-and-regulations، /ar/news، /ar/documents، /sitemap.xml، /sites/default/files/*.pdf، /ar/news/<slug>، /ar/terms-use) مسموحة وفق RFC 9309 longest-match لـ common.UA وللوكيل الوصفي t3meem-audit/1.0؛ لا مسار Disallowed. www robots يعيد صفحة F5/BigIP HTML 200 لا robots صالحة، لكنه غير مستخدم.",
+    "الشروط: صفحة شروط الاستخدام الرسمية /ar/terms-use و/en/terms-use موجودة (HTTP 200) ولا تمنع scraping/crawling/bots صراحةً. تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الوزارة»، وتقيد البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/الأعمال المشتقة للجمهور أو الأغراض التجارية دون موافقة خطية مسبقة، مع استثناء «للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة»، و«يمنع منعاً باتاً أي تعديل»، وتذييل «جميع الحقوق محفوظة لوزارة الاتصالات وتقنية المعلومات 2026 ©». صفحة البيانات المفتوحة /ar/mcitod تعرّف البيانات المفتوحة بمبدأ الاستخدام الحر دون قيود لكن بلا ترخيص صريح شامل؛ صفحة سياسة الوصول للمعلومات تخص طلبات المعلومات؛ سياسة الخصوصية لا تحظر الحصد؛ لا صفحات open-data/terms بديلة (404).",
+    "سلوك الجالب وحقوق النشر: البروفايل link-only والأرشيف الحالي لا يحتوي أي عنصر أو ملف mcit (0 في _data/circulars.json وmanual_items.json وarbiter_items.json وwatch_state.json وfeeds.json ولا assets/) فلا يوجد إعادة نشر قائمة. لكن common.UA مزيف (Chrome/122) مع ترويسات متصفح، وcommon.fetch_page لا يفحص robots/Crawl-delay برمجيًا ويحتفظ بـinsecure_fallback=True إلى curl -k رغم سلامة TLS (ssl_verify_result=0 دون -k)، وis_blocked_page لا يكتشف تحدي WAF الكبير (~45KB) فيمرر www listing كنجاح. الوتيرة الحالية مهذبة: 4 صفحات HTML + sitemap لكل فحص دوري مع كاش 900s وretries=1 وtimeout 20–25s وfollow≤2، وبلا تنزيل PDF.",
+    "GLOBAL/SHARED — bawadir.io: mcit أحد 78 جهة يجلب bawadir_probe.py صفحتها /en/regulators/mcit، والصفحة الحية تعرض 177 نتيجة/instruments وdata-pages=\"4\"، بينما _data/bawadir_window.json يضم 0 عناصر mcit ضمن النافذة الحالية. شروط bawadir.io البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) تحظر copy/republish/redistribute خارج الاستخدام الداخلي والبند 8(c) تحظر تدريب نماذج AI. robots الخاص بـ bawadir.io يسمح بالمسارات وبلا Crawl-delay، لكن الشروط تمنع الوصول الآلي. تُسجَّل كمخالفة مشتركة GLOBAL/SHARED ولا تحدد حكم mcit.",
+    "اتساق الحالة المحفوظة: _data/sweep_log.json (mcit، checked 2026-12-22، found=[]، ملاحظة الفحص عبر لقطة بوادر 78 جهة) و_data/coverage.json (auth:mcit، excluded) لا يعرضان تعارضًا؛ لكن _data/inspection_state.json و_data/authority_probe.json يحفظان صفحة تحدي WAF (46,683 بايت، بلا عنوان/روابط) كنجاح، ويُستحسن إعادة الفحص بالبروفايل بعد تشديد كشف WAF."
+  ],
+  "required_changes": [
+    "إبقاء mcit ضمن حدود الاقتباس المسموح: الاكتفاء بالبيانات الوصفية (العنوان/التاريخ/النوع) ورابط المصدر الرسمي mcit.gov.sa مع إحالة واضحة إلى البوابة، وعدم إعادة استضافة ملفات PDF الكاملة أو لقطات HTML أو نص مستخرج منشور علنًا أو تعديل المحتوى دون موافقة خطية مسبقة من إدارة بوابة الوزارة؛ أي استخدام تجاري أو إعادة توزيع يتطلب إذنًا كتابيًا مسبقًا.",
+    "استبدال common.UA المزيف (Chrome/122) وترويسات محاكاة المتصفح بوكيل وصفي مثل «t3meem-archive/1.0 (+contact/URL)» وإزالة التمويه غير الضروري، بعد التحقق من أن mcit.gov.sa يستجيب لوكيل وصفي (robots يستجيب 200 لوحده).",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا قبل جلب أي مسار في common.fetch_page وتعيممه على inspect_websites.py وverify_site_profile.py وprobe_authorities.py؛ robots الحالي يسمح بكل المسارات وبلا Crawl-delay لكن يجب ألا يعتمد ذلك على الفحص اليدوي.",
+    "تعطيل أو تقييد insecure_fallback (curl -k) لمضيف mcit.gov.sa لأنه يتحقق بنجاح (ssl_verify_result=0، tls_insecure=false)، ومنع السقوط الصامت إلى -k عالميًا.",
+    "تصحيح رابط الإدراج/الفحص لاستخدام https://mcit.gov.sa/ar (بدون www) بدل https://www.mcit.gov.sa/ar، وتشديد is_blocked_page ليكتشف صفحات تحدي F5/BigIP الكبيرة (TSPD/bobcmn/بلا عنوان) حتى لا تُسجَّل كنجاح في probe_authorities.py أو inspection_state.json.",
+    "إبقاء الوتيرة منخفضة وإضافة مهلة/حد معدل مهذب لكل مضيف (الاكتفاء بصفحات HTML الرسمية الأربعة وعدم تنزيل PDF أثناء الفحص الدوري، مع الإبقاء على كاش 900s وretries=1 وtimeout 20–25s وfollow≤2).",
+    "مراجعة شروط الاستخدام وسياسة البيانات المفتوحة دوريًا وتوثيق أي طلب إذن/توضيح من الوزارة بخصوص الأرشفة الآلية والنشر؛ وعدم استخدام أي محتوى mcit لتدريب النماذج أو الإيحاء برعاية الوزارة.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى bawadir خارج الاستخدام الداخلي وعدم استخدامه لتدريب نماذج AI؛ يُعالج في التدقيق المخصص لـ bawadir ولا يغيّر حكم mcit."
+  ],
+  "mitigations": [
+    "البروفايل الحالي link-only ويحفظ روابط الصفحات وPDF والأخبار كمراجع فقط؛ الأرشيف لا يحتوي أي عناصر أو ملفات mcit (0 في circulars.json وmanual_items.json ولا assets) فلا إعادة استضافة أو تعديل قائم الآن.",
+    "طلبات الفحص محدودة بأربعة عناوين fetch_urls (ثلاث صفحات HTML + sitemap.xml) مع كاش 900s وretries=1 وtimeout 20–25s وfollow≤2، ولا تُنزَّل ملفات PDF في inspect_websites.py أو verify_site_profile.py.",
+    "TLS متحقق عادي دون -k (ssl_verify_result=0) ولا تُستخدم ترويسات تجاوز أو CAPTCHA/login/paywall أو نقاط API داخلية؛ يُبقى GET العام فقط.",
+    "الإسناد الواضح «وزارة الاتصالات وتقنية المعلومات — mcit.gov.sa» وحفظ رابط المصدر الرسمي لأي عنصر مستقبلي، والامتناع عن أي استخدام تجاري أو إيحاء برعاية الوزارة، والالتزام بحد الاقتباس بشرط الإحالة.",
+    "عدم نشر أي PDF أو HTML كامل أو نص مستخرج من mcit في المستودع العلني ما لم يوجد إذن كتابي مسبق؛ الاكتفاء بالوصف والرابط الرسمي إلى أن يُحسم الإذن/التوضيح مع الوزارة.",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو شروط الاستخدام أو عند إضافة تنزيل/أرشفة فعلية لـ mcit، واستخدام non-www في الإدراج وتشديد كشف WAF.",
+    "الاحتفاظ بلقطة bawadir للاستخدام الداخلي فقط لحين معالجة التدقيق المخصص للمجمّع."
+  ],
+  "evidence": [
+    {
+      "url": "https://mcit.gov.sa/robots.txt",
+      "quote": "User-agent: *\n...\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\nDisallow: /search/\n...\nSitemap: https://mcit.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 1636 بايت، TLS ssl_verify_result=0، بلا Crawl-delay؛ لا قاعدة Disallow تطابق مسارات mcit المستخدمة (/ar و/ar/acts-and-regulations و/ar/news و/ar/documents و/sitemap.xml و/sites/default/files/*.pdf و/ar/news/<slug>)."
+    },
+    {
+      "url": "https://www.mcit.gov.sa/robots.txt",
+      "quote": "<!DOCTYPE html><html><head><meta http-equiv=\"Pragma\" content=\"no-cache\"/> ... window[\"bobcmn\"] = \"...TSPD_101...\"",
+      "note": "يحوّل إلى non-www ثم يعيد صفحة تحدي F5/BigIP بصيغة HTML وHTTP 200 (~46.9KB) وليست robots.txt صالحة؛ www غير مستخدم لجلب robots ولا للمحتوى في البروفايل."
+    },
+    {
+      "url": "https://mcit.gov.sa/ar/terms-use",
+      "quote": "ما لم ينص على خلاف ذلك، لا يجوز بيع محتويات البوابة وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة بوابة الوزارة إلا للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة",
+      "note": "HTTP 200 HTML 112,861 بايت؛ بند حقوق الملكية يمنع النسخ/النشر/التوزيع/التعديل دون موافقة خطية مع استثناء الاقتباس العلمي/البحثي/التوعوي المجاني بشرط الإحالة."
+    },
+    {
+      "url": "https://mcit.gov.sa/ar/terms-use",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الوزارة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الوزارة.",
+      "note": "قيود الاستخدام؛ لا توجد عبارة scraping/crawling/bots صريحة لكن الاعتراض والحمل غير المعقول محظوران، والوتيرة الحالية منخفضة."
+    },
+    {
+      "url": "https://mcit.gov.sa/ar/terms-use",
+      "quote": "يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة. ... جميع الحقوق محفوظة لوزارة الاتصالات وتقنية المعلومات 2026 ©",
+      "note": "منع التعديل المطلق وإشعار الحقوق في التذييل؛ يدعم إبقاء الأرشيف link-only/اقتباسًا مع الإحالة دون تعديل أو إعادة نشر كاملة."
+    },
+    {
+      "url": "https://mcit.gov.sa/en/terms-use",
+      "quote": "Unless stated otherwise, the portal’s contents and materials may not be sold, licensed, rented, modified, copied, reproduced, reprinted, uploaded, advertised, transmitted, distributed, publicly displayed, edited, and you may not create derivative works for the public or for commercial purposes without obtaining the prior written approval of the Ministry’s portal management, except for scientific and research purposes and spreading awareness free of charge, it is permissible to quote provided referral to the portal. Any modification of any of the portal's contents is strictly prohibited.",
+      "note": "HTTP 200 HTML 95,114 بايت؛ الترجمة الإنجليزية تطابق البند العربي."
+    },
+    {
+      "url": "https://mcit.gov.sa/ar/acts-and-regulations",
+      "quote": "HTTP 200 bytes=90381 candidates=0 kw=0",
+      "note": "التحقق الحي عبر verify_site_profile.py --id mcit --live نجح؛ وصفحات /ar/news (101,438 بايت) و/ar/documents (94,618 بايت) وsitemap.xml (22,286 بايت) تعيد 200 عبر non-www."
+    },
+    {
+      "url": "https://www.mcit.gov.sa/ar",
+      "quote": "HTTP 200 FINAL https://mcit.gov.sa/ar TYPE text/html SIZE 44551; <!DOCTYPE html> ... window[\"bobcmn\"] ... TSPD_101",
+      "note": "رابط الإدراج في authorities.json وprobe_authorities.py يعيد تحدي F5/BigIP بصيغة HTML ورمز 200 بلا عنوان/روابط؛ يفسر state حفظ 46,683 بايت/bلا روابط."
+    },
+    {
+      "url": "https://mcit.gov.sa/ar/mcitod",
+      "quote": "البيانات المفتوحة هي البيانات التي يمكن للأفراد استخدامها بحرية دون قيود تقنية أو مالية أو قانونية وتمكين الوصول إليها أو استخدامها ما لم تقتضِ طبيعتها عدم الإفصاح عنها أو حماية خصوصيتها وسريتها",
+      "note": "HTTP 200 HTML 76,813 بايت؛ تعريف عام للبيانات المفتوحة بلا ترخيص صريح شامل لكل محتوى الموقع."
+    },
+    {
+      "url": "https://mcit.gov.sa/sites/default/files/2024-01/Implementing%20Regulations%20of%20the%20Telecommunications%20and%20Information%20Technology%20Law%20-.pdf",
+      "quote": "%PDF-1.7; HTTP 206 application/pdf; bytes=1024 (range request)",
+      "note": "ملف PDF رسمي ضمن discovered.circular_urls؛ لا يجلب أي سكربت ملفات PDF، والأرشيف لا يحتوي أي ملف mcit."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/mcit",
+      "quote": "Ministry of Communications and Information Technology (MCIT) ... 177 instruments tracked ... data-pages=\"4\"",
+      "note": "HTTP 200 HTML 11,044 بايت؛ mcit ضمن تغطية مجمّع بوادر (78 جهة) رغم أن _data/bawadir_window.json يحوي 0 عناصر mcit."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200؛ مخالفة GLOBAL/SHARED لـ bawadir_probe.py لا تحدد حكم mcit."
+    }
+  ]
+}
