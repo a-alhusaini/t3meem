@@ -1,0 +1,254 @@
+{
+  "id": "gami",
+  "authority": "الهيئة العامة للصناعات العسكرية (GAMI)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت الهيئة العامة للصناعات العسكرية (id=gami، listing=https://www.gami.gov.sa/ar/) live عبر curl/Python. robots.txt على www.gami.gov.sa يعيد HTTP 200 (776 بايت، بلا Crawl-delay) ويسمح بـ Allow: / و/ar/ و/en/ مع Disallow لمسارات الإدارة/البحث/الأصول الداخلية فقط؛ جميع المسارات المستخدمة في البروفايل (_data/fetch_profiles/gami.json: /ar/policies-and-regulations، /ar/news، /ar/policies-regulations، /ar/sitemap.xml) والقائمة /ar/ وصفحة الاكتشاف /ar/media-center وروابط PDF/news تسمح وفق RFC 9309 longest-match، ولا يوجد مسار Disallowed. شروط الاستخدام الرسمية /ar/terms-and-conditions (و/en/terms-and-conditions) HTTP 200 وآخر تحديث 7 أغسطس 2026: لا تمنع الحصد/الزحف/الروبوتات صراحةً، لكنها تمنع اعتراض التشغيل أو الحمل غير المعقول، وتقصر الاستخدام على «الاستخدام الشخصي وغير الربحي» مع الإشارة إلى المصدر، وتمنع صراحةً البيع/الترخيص/التعديل/النسخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/إنشاء أعمال مشتقة من مواد البوابة «للجمهور أو لأغراض تجارية» دون موافقة خطية مسبقة. لذلك الحكم conditional لا noncompliant: لا يوجد منع صريح للوصول الآلي ولا إعادة استضافة حالية لأي عنصر/ملف GAMI (0 في circulars.json/manual_items.json ولا assets)، لكن توجد مخاطر مدارة: UA متصفح مزيف Chrome/122، غياب فحص robots/Crawl-delay برمجيًا، سقوط TLS تلقائي إلى curl -k في common.fetch_page (رغم أن TLS الحالي متحقق ssl_verify_result=0)، وحذر حقوق نشر قبل أي إعادة نشر علنية مستقبلية؛ إضافةً إلى وجود GAMI في لقطة مجمّع بوادر (13 عنصرًا) وما يترتب على ذلك من مخالفة GLOBAL/SHARED لشروط bawadir.io §8(a)-(b) لا تحدد حكم gami لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gami.json — صفحات أقسام Drupal 11 وسياق الأخبار وsitemap الرسمي (HTML/Sitemap)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.gami.gov.sa/ar/policies-and-regulations",
+        "https://www.gami.gov.sa/ar/news",
+        "https://www.gami.gov.sa/ar/policies-regulations",
+        "https://www.gami.gov.sa/ar/sitemap.xml",
+        "https://www.gami.gov.sa/ar/",
+        "https://www.gami.gov.sa/ar/media-center",
+        "https://www.gami.gov.sa/ar/news/alhyyt-ttrh-mswdt-thdyth-allayht-almnzmt-lmzawlt-anshtt-alsnaat-alskryt-br-mnst-asttla",
+        "https://www.gami.gov.sa/ar/news/alhyyt-alamt-llsnaat-alskryt-ttlq-dlylana-astrshadyana-ladart-astmraryt-alamal-fy-qta-alsnaat",
+        "https://www.gami.gov.sa/ar/news/alhyyt-alamt-llsnaat-alskryt-tln-artfa-nsbt-twtyn-alanfaq-alskry-aly-2730-fy-2025",
+        "https://www.gami.gov.sa/sites/default/files/2024-07/GAMI_Licensing_Regulations_OP%20%281%29_1_0_0_0.pdf",
+        "https://www.gami.gov.sa/sites/default/files/2023-04/%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9.pdf",
+        "https://www.gami.gov.sa/sites/default/files/2026-11/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9.pdf",
+        "https://www.gami.gov.sa/sites/default/files/2026-04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9_0.pdf",
+        "https://www.gami.gov.sa/sites/default/files/2026-02/Investor%20Guide_AR-2_0.pdf",
+        "https://www.gami.gov.sa/ar/rss.xml",
+        "https://www.gami.gov.sa/en/rss.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gami.gov.sa/robots.txt أعاد HTTP 200 text/plain (776 بايت، Last-Modified Tue, 08 Dec 2026 21:24:07 GMT، TLS verify=0) ونصّه: User-agent: * ثم Allow: /core/*.css$ ... Disallow: /core/ و/profiles/ و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/search? و/user/register و/user/password و/user/login و/user/logout و/media/oembed و/*/media/oembed ثم Allow: / و/en/ و/ar/، وبلا Crawl-delay. وفق RFC 9309 longest-match: المسارات /ar و/ar/policies-and-regulations و/ar/news و/ar/policies-regulations و/ar/media-center و/ar/sitemap.xml و/sites/default/files/**.pdf و/ar/rss.xml و/en/rss.xml لا تطابق أي Disallow وتطابق Allow: / أو /ar/ أو /en/ => كلها مسموحة. /ar (بلا شرطة) يطابق Allow: / لأن /ar/ أطول من أن يكون بادئة له => مسموح. /search/node?keys=test يطابق Disallow: /search? لكنه غير مستخدم في البروفايل/السكربتات.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gami.gov.sa/ar/terms-and-conditions",
+        "https://www.gami.gov.sa/en/terms-and-conditions",
+        "https://www.gami.gov.sa/ar/disclaimer",
+        "https://www.gami.gov.sa/ar/privacy-policy",
+        "https://www.gami.gov.sa/ar/electronic-services-level-agreement-esla",
+        "https://www.gami.gov.sa/ar/e-participation",
+        "https://www.gami.gov.sa/ar/citizen-charter"
+      ],
+      "terms_findings": "شروط الاستخدام /ar/terms-and-conditions (HTTP 200، 39,079 بايت منقولة/157,902 بايت HTML مفككة، آخر تحديث 7 أغسطس 2026) و/en/terms-and-conditions (HTTP 200، 36,127 بايت): لا يوجد بند يمنع الحصد/الزحف/الروبوتات/البرامج الآلية صراحةً. البند 2 «القيود على الاستخدام» يطلب الامتناع عن «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للصناعات العسكرية» (Using any means, program, or procedure to interfere with or attempt to interfere with the proper functioning) و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية» (Taking any action that imposes an unreasonable or disproportionate burden). البند 10 «حقوق الملكية»: «يسمح فقط للاستخدام الشخصي وغير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة الهيئة العامة للصناعات العسكرية هي مصدر ذلك المحتوى وتلك المعلومات»، و«فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة» (Only personal and non-profit use ... with reference to GAMI ... strictly prohibited to sell, license, lease, modify, copy, reproduce, reprint, download, advertise, transfer, distribute, display publicly, edit, or create derivative works ... for the public or for commercial purposes without prior written consent). البند 3 يحظر نقل/نسخ/إنشاء روابط إلكترونية بمحتوى البوابة أو عرضها في إطار باستثناء وضع روابط للبوابة في مواقع لا تتعارض مع أهدافها. إخلاء المسؤولية /ar/disclaimer (HTTP 200، آخر تحديث 7 أغسطس 2026) معلومات عامة إرشادية فقط؛ الخصوصية /ar/privacy-policy (HTTP 200، آخر تحديث 5 فبراير 2025) للبيانات الشخصية؛ اتفاقية مستوى الخدمة /ar/electronic-services-level-agreement-esla (HTTP 200) مستويات خدمة؛ المشاركة الإلكترونية /ar/e-participation (HTTP 200) قنوات مشاركة؛ ميثاق المواطن /ar/citizen-charter (HTTP 200) التزامات الخدمة؛ لا صفحة بيانات مفتوحة (/ar/open-data HTTP 404) ولا ترخيص API/إعادة نشر صريح.",
+      "issues": [
+        "البند 10 يقيّد الاستخدام بـ«الاستخدام الشخصي وغير الربحي» ويشترط الإسناد، ويمنع صراحةً النسخ/التحميل/إعادة الطبع/النشر/النقل/التوزيع/العرض العلني/إنشاء أعمال مشتقة «للجمهور أو لأغراض تجارية» دون موافقة خطية مسبقة؛ أي إعادة استضافة مستقبلية لملفات PDF أو لقطات HTML أو نصوص GAMI في مستودع عام تتطلب إذنًا كتابيًا مسبقًا.",
+        "البروفايل يستخدم common.UA المزيف Chrome/122 (Mozilla/5.0 Windows Chrome/122) بلا ترويسة UA وصفية، ولا يفحص robots.txt أو Crawl-delay برمجيًا؛ السماح الحالي متوافق صدفةً وقابل للكسر إذا تغير robots.",
+        "common.fetch_page يفعّل insecure_fallback=True ويسقط تلقائيًا إلى curl -k عند أخطاء الشهادات؛ TLS الحالي لـ www.gami.gov.sa متحقق (ssl_verify_result=0) فلا حاجة لهذا السقوط.",
+        "البروفايل يستهدف 26 PDF في صفحات السياسات وروابط أخبار لكنه لا ينزّل PDFs آليًا ولا يوجد حاليًا أي عنصر/ملف GAMI في الأرشيف أو assets؛ يجب إبقاؤه link-only/بيانات وصفية وإسناد صريح وعدم تحويله إلى إعادة نشر كاملة."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py — طبقة الجلب الآلي وفحص الموقع المشتركة",
+      "strategy": "script-fetch",
+      "urls": [
+        "https://www.gami.gov.sa/ar/",
+        "https://www.gami.gov.sa/ar",
+        "https://www.gami.gov.sa/ar/policies-and-regulations",
+        "https://www.gami.gov.sa/ar/news",
+        "https://www.gami.gov.sa/ar/policies-regulations",
+        "https://www.gami.gov.sa/ar/sitemap.xml",
+        "https://www.gami.gov.sa/ar/media-center"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.gami.gov.sa/robots.txt (HTTP 200، 776 بايت، User-agent: * مع Allow: / و/ar/ و/en/، Disallow للمسارات الإدارية/البحث/الأصول فقط، بلا Crawl-delay). كل ما تجلبه البروفايلات والسكربتات لـ gami مسموح: inspect_websites.py يجلب مصادر البروفايل الأربعة ثم حتى صفحتين اكتشاف داخليتين (الرابط الأعلى تقييمًا حاليًا /ar/media-center، HTTP 200)؛ probe_authorities.py يجلب /ar/ (200)؛ verify_site_profile.py --live يجلب المصادر الأربعة (HTTP 200، candidates=0)؛ monitor.py يشغّل inspect_websites.py دوريًا؛ لا مسار محظور. /search/node?keys=test (200) محظور بـ Disallow: /search? لكنه غير مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gami.gov.sa/ar/terms-and-conditions",
+        "https://www.gami.gov.sa/en/terms-and-conditions",
+        "https://www.gami.gov.sa/ar/disclaimer",
+        "https://www.gami.gov.sa/ar/privacy-policy"
+      ],
+      "terms_findings": "تنطبق شروط https://www.gami.gov.sa/ar/terms-and-conditions (و/en/terms-and-conditions) على الدخول والاستخدام؛ لا تمنع الحصد الآلي/الروبوت صراحةً لكنها تمنع اعتراض التشغيل والحمل غير المعقول (البند 2)، وتقصر الاستخدام على الشخصي وغير الربحي مع الإسناد (البند 10)، وتمنع النسخ/التحميل/إعادة النشر/التوزيع/العرض العلني/إنشاء أعمال مشتقة للجمهور أو تجاريًا دون إذن خطي مسبق. common.fetch_page ينفّذ curl -sS -L --compressed بـ UA مزيف Chrome/122 وترويسات BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1) دون قراءة robots.txt أو احترام Crawl-delay برمجيًا، مع كاش 900 ثانية، retries=1، timeout 20–35s، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS (لم يُستخدم فعليًا لأن ssl_verify_result=0). inspect_websites.py يحمّل بروفايل gami ويجلبه رغم method=manual في authorities.json (لأنه يحمّل بروفايل كل الجهات)؛ probe_authorities.py يجلب listing /ar/؛ verify_site_profile.py --live يجلب 4 مصادر. لا CAPTCHA/login/paywall/header tricks/WAF bypass؛ الطلبات قليلة ومتسلسلة لكل جهة (خيوط 12 على مستوى الجهات فقط).",
+      "issues": [
+        "User-Agent مزيف وغير وصفي (common.UA = Mozilla/5.0 ... Chrome/122.0 Safari/537.36) ولا يعرّف t3meem؛ يُفضّل وكيل وصفي صادق.",
+        "غياب فحص robots.txt وفق RFC 9309 واحترام Crawl-delay برمجيًا في common.py/Sكربتات الفحص؛ النتيجة الحالية مسموحة وبلا Crawl-delay لكنها غير مضمونة مستقبلًا.",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k لكل المضيفين عند أي خطأ TLS؛ GAMI لا يحتاج -k حاليًا.",
+        "inspect_websites.py يجلب gami تلقائيًا كل دورة رغم method=manual؛ السلوك مقبول حاليًا (HTML عام خفيف وrobots يسمح) لكن يجب إبقاء الوتيرة منخفضة وعدم توسيع التتبع إلى PDFs أو صفحات كثيرة."
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py — مجمّع بوادر المشترك (gami يظهر فعليًا في لقطة/تغطية بوادر بـ13 عنصرًا)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators/gami?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/gami-6c210738d26a",
+        "https://bawadir.io/en/instruments/gami-2ae2d847846f",
+        "https://bawadir.io/en/instruments/gami-1f4776cb929a",
+        "https://bawadir.io/en/instruments/gami-e761fea220b4",
+        "https://bawadir.io/en/instruments/gami-8a0b374b83a0",
+        "https://bawadir.io/en/instruments/gami-adf259b15a11",
+        "https://bawadir.io/en/instruments/gami-ffe03feb65a0",
+        "https://bawadir.io/en/instruments/gami-6e11a77e3a4f",
+        "https://bawadir.io/en/instruments/gami-489f8f7eb3f7",
+        "https://bawadir.io/en/instruments/gami-16d1952f5c91",
+        "https://bawadir.io/en/instruments/gami-bb053902c02f",
+        "https://bawadir.io/en/instruments/gami-b721ea34ed85",
+        "https://bawadir.io/en/instruments/gami-9ca423405c17"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (4,099 بايت، بلا Crawl-delay): User-agent: * ثم Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=. وفق RFC 9309 longest-match فإن /en/regulators/gami?from=...&to=...&sort=newest و/en/instruments/gami-* مسموحة ولا تطابق أي Disallow. الطلب الحي لصفحة gami أعاد HTTP 200 HTML 8,250 بايت منقولة و«13 results» من أصل «29 instruments tracked».",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، HTML 23,827 بايت مفككة/23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use» ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقرر ملكية بوادر للخدمة والتصنيفات مع بقاء الوثائق الرسمية لمصادرها. هذا مكوّن مجمّع مشترك مُدرج هنا فقط لأن gami يظهر فعليًا في لقطة _data/bawadir_window.json (13 عنصرًا regulator=gami) وفي docs/COVERAGE.md، ومخالفة §8(a)-(b) مسجلة كـ GLOBAL/SHARED ومغطاة بتدقيق id=bawadir ولا تُستخدم منفردة لتحديد حكم gami لأن له بروفايل جلب رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators/gami آليًا، بما يخالف شروط بوادر §8(b) الحاصرة لـ scrape/crawl/robot/automated means.",
+        "GLOBAL/SHARED: _data/bawadir_window.json وdocs/COVERAGE.md يعيدان نشر عناوين وروابط 13 عنصرًا لـ gami من بوادر في مستودع عام بما يلامس §8(a) الذي يمنع copy/republish/redistribute خارج الاستخدام الداخلي.",
+        "لا يؤثر هذا المكوّن وحده على حكم gami لأن للموقع بروفايل جلب رسمي مباشر؛ الإصلاح مطلوب ضمن تدقيق id=bawadir."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/bawadir_window.json + coverage_audit.py — لقطة بوادر المحلية وعرض auth:gami في docs/COVERAGE.md (بلا طلب HTTP إلى gami)",
+      "strategy": "local-snapshot",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/instruments/gami-6e11a77e3a4f",
+        "https://bawadir.io/en/instruments/gami-b721ea34ed85",
+        "https://www.gami.gov.sa/ar/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى www.gami.gov.sa ولا إلى bawadir.io؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/bawadir_window.json محليًا ويكتب _data/coverage.json وdocs/COVERAGE.md. لا ينطبق robots على مكوّن محلي؛ ولو طُلبت مسارات gami المستخدمة فهي مسموحة في https://www.gami.gov.sa/robots.txt (HTTP 200، 776 بايت، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gami.gov.sa/ar/terms-and-conditions",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "coverage_audit.py يسجل auth:gami كفحص يدوي بتاريخ 2026-12-22 عبر لقطة بوادر: «فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×11، regulation×1، guide×1؛ لا تعاميم/Circular». يعرض docs/COVERAGE.md عنوانين وروابط /en/instruments/gami-* من لقطة بوادر، ويستند جزئيًا إلى لقطة لا إلى تحقق مباشر من المصدر الرسمي. شروط gami تمنع إعادة نشر المحتوى للجمهور دون إذن؛ وشروط بوادر §8(a) تمنع copy/republish/redistribute خارج الاستخدام الداخلي — إعادة نشر عناوين/روابط gami من بوادر خطر GLOBAL/SHARED يخص تدقيق bawadir. لا يوجد أي عنصر GAMI في _data/circulars.json أو _data/manual_items.json ولا assets/.",
+      "issues": [
+        "GLOBAL/SHARED: docs/COVERAGE.md يعيد نشر عنوانين وروابط instruments لـ gami مأخوذة من لقطة بوادر؛ يُعالج ضمن تدقيق bawadir مع §8(a).",
+        "ملاحظات sweep_log/coverage تعتمد على لقطة بوادر بينما الموقع الرسمي مباشر ومتاح؛ الأفضل توثيق فحص رسمي مباشر (روابط/HTTP) بدل الاكتفاء باللقطة."
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية المستخدمة لـ gami: _data/fetch_profiles/gami.json (strategy=html-section) يحدد fetch_urls الأربعة: (1) https://www.gami.gov.sa/ar/policies-and-regulations (section، HTTP 200، 148,546 بايت HTML مفككة، 26 رابط PDF عربي/27 رابط PDF إجمالي في الصفحة)، (2) https://www.gami.gov.sa/ar/news (section، HTTP 200، 142,578 بايت مفككة تقريبًا/35,765 منقولة، ترقيم ?page=0..19 وروابط /ar/news/<slug>)، (3) https://www.gami.gov.sa/ar/policies-regulations (section، HTTP 200، 219KB مفككة/46,501 منقولة، نفس المستندات وروابط تبويبات السياسات/الخصوصية/الشروط/إخلاء المسؤولية/ميثاق المواطن ورابط خارجي sdaia.gov.sa/ndmo/Files/PoliciesAr.pdf)، (4) https://www.gami.gov.sa/ar/sitemap.xml (sitemap، HTTP 200 text/xml، 58,152 بايت مفككة decompressed، 275 رابط <loc> منها 177 /ar/news/، معلن في robots.txt).",
+    "جرد بقية الروابط/النقاط الحية: _data/authorities.json يحوي id=gami، method=manual، listing=https://www.gami.gov.sa/ar/، bawadir_id=gami (يحوّل /ar/ 301/200 إلى /ar). discovered.circular_urls في البروفايل يحوي 8 روابط: 5 PDFs على /sites/default/files/... و3 صفحات /ar/news/<slug> (كلها على www.gami.gov.sa؛ فحص حي لـ Investor Guide_AR-2_0.pdf أعاد 200 application/pdf 2,358,669 بايت ولـ GAMI_Licensing...pdf أعاد 200 application/pdf 810,255 بايت، وصفحة الخبر النموذجي مدرجة في الأقسام). discovered.feeds يحوي https://www.gami.gov.sa/ar/rss.xml (HTTP 200 application/rss+xml، 10 عناصر «الممكنات» وليس أخبارًا/تعاميم) وhttps://www.gami.gov.sa/en/rss.xml (HTTP 200 application/rss+xml)؛ _data/feeds.json لا يحوي أي خلاصة gami فلا يجلبها harvest_feeds.py.",
+    "جرد سلوك السكربتات: inspect_websites.py يحمّل fetch_profile لكل جهة (بما فيها gami رغم method=manual) ويجلب المصادر الأربعة، ثم select_discovery_links يختار حتى صفحتين داخليتين ذات صلة من أول صفحة؛ بحسب روابط /ar/policies-and-regulations المستخرجة حاليًا الرابط المكتشف هو https://www.gami.gov.sa/ar/media-center (HTTP 200 HTML 35,696 بايت منقولة، العنوان «المركز الإعلامي | الهيئة العامة للصناعات العسكرية»). verify_site_profile.py --live يجلب المصادر الأربعة (تحقق حي OK، http=200، TLS متحقق). probe_authorities.py يجلب listing /ar/ (HTTP 200). monitor.py يشغّل inspect_websites.py دوريًا. coverage_audit.py لا يجلب gami؛ يقرأ الحالة/اللقطات المحلية ويعرض auth:gami في docs/COVERAGE.md. auto_ingest.py يدعم فقط mt/mawani/ia ولا ينزّل أي ملف GAMI؛ harvest_feeds/arbiter/watch_indexes لا تستهدف gami (لا GAMI في arbiter_items.json أو watch_state.json).",
+    "لا توجد نقاط داخلية/غير موثقة مستخدمة لـ GAMI: /jsonapi و/ar/jsonapi و/ar/circulars و/ar/feed و/ar/news/rss.xml كلها HTTP 404؛ لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا GraphQL ولا API مفاتيح؛ /ar/news/rss.xml و/ar/feed غير موجودين. لا JSON:API (404 مؤكد حيًا). الروابط الخارجية الظاهرة في الصفحات (my.gov.sa/ar/content/e-participation التي أعادت HTTP 403 Cloudflare challenge، sdaia.gov.sa/ndmo/Files/PoliciesAr.pdf، nca.gov.sa، laws.boe.gov.sa) مجرد روابط HTML ولا يجلبها أي سكربت GAMI.",
+    "robots.txt الحي: https://www.gami.gov.sa/robots.txt → HTTP 200 text/plain (776 بايت، Last-Modified Tue, 08 Dec 2026 21:24:07 GMT، TLS verify=0): «User-agent: *» مع Disallow لـ /core/ و/profiles/ و/README.md و/composer/... و/sites/README.txt و/themes/README.txt و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/search? و/user/register و/user/password و/user/login و/user/logout و/media/oembed و/*/media/oembed ومسارات index.php المقابلة، ثم «Allow: /», «Allow: /en/», «Allow: /ar/»، و«Sitemap: https://www.gami.gov.sa/ar/sitemap.xml» و/en/sitemap.xml؛ بلا Crawl-delay. وفق RFC 9309 longest-match تنطبق مجموعة * على common.UA (Chrome/122) وعلى أي UA آخر غير مذكور؛ كل URL مستخدم في البروفايل/السكربتات (/ar، /ar/، /ar/policies-and-regulations، /ar/news، /ar/policies-regulations، /ar/sitemap.xml، /ar/media-center، /sites/default/files/**.pdf، /ar/rss.xml، /en/rss.xml) مسموح ولا يطابق أي Disallow. /search/node?keys=test مسموح رغم Disallow /search?؟ لا، محظور لكنه غير مستخدم. لا 403/404/unreachable على robots.txt.",
+    "الشروط الرسمية: صفحة «شروط الاستخدام» https://www.gami.gov.sa/ar/terms-and-conditions (HTTP 200، 39,079 بايت منقولة gzip/157,902 بايت HTML مفككة، آخر تحديث 7 أغسطس 2026) والنسخة الإنجليزية https://www.gami.gov.sa/en/terms-and-conditions (HTTP 200، 36,127 بايت منقولة). لا يوجد أي نص يمنع «الزحف/الحصد/الروبوتات/البرامج الآلية» صراحةً؛ البند 2 يمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«أي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية». البند 3 يمنع نقل/نسخ/إنشاء روابط إلكترونية لمحتويات البوابة أو عرضها في إطار باستثناء روابط إلى البوابة في مواقع لا تتعارض مع أهدافها. البند 10 «حقوق الملكية» ينص على أن «الاستخدام الشخصي وغير الربحي» فقط مسموح مع «الإشارة إلى أن بوابة الهيئة العامة للصناعات العسكرية هي مصدر ذلك المحتوى»، ويمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة ... للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». النسخة الإنجليزية تطابق ذلك (only personal and non-profit use ... with the necessity of referring to ... GAMI Portal as the source; strictly prohibited to sell, license, lease, modify, copy, reproduce, reprint, download, advertise, transfer, distribute, display publicly, edit, or create derivative works ... for the public or for commercial purposes without prior written consent).",
+    "صفحات سياسات أخرى مفحوصة: /ar/disclaimer (HTTP 200، إخلاء المسؤولية، معلومات عامة إرشادية فقط ولا تمنع القراءة)، /ar/privacy-policy (HTTP 200، آخر تحديث 5 فبراير 2025، بيانات شخصية وحقوق أصحابها ولا تمنع الصفحات العامة)، /ar/electronic-services-level-agreement-esla (HTTP 200، اتفاقية مستوى خدمة إلكترونية)، /ar/e-participation (HTTP 200، المشاركة الإلكترونية)، /ar/data-sharing (HTTP 200، خدمة طلب مشاركة بيانات عبر النفاذ الوطني الموحد وليست شروط استخدام)، /ar/citizen-charter (HTTP 200، ميثاق المواطن)، /ar/policies-regulations و/ar/policies-and-regulations (HTTP 200، تبويبات السياسات). /ar/open-data HTTP 404. لا ترخيص مشاع إبداعي/بيانات مفتوحة/API منشور على الموقع.",
+    "سلوك الجالب المباشر: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف غير وصفي؛ البروفايل headers=[]، common.fetch_page يستخدم curl -sS -L --compressed مع Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، timeout 20–35s، retries=1، كاش TTL=900s، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS. فحص حي: curl بلا -k أعاد ssl_verify_result=0 وHTTP 200 لكل المصادر (لا حاجة لـ -k). لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو كوكيز. الوتيرة منخفضة: 4 مصادر بروفايل + حتى صفحتين اكتشاف لكل دورة، معالجة متسلسلة لموارد الجهة، 12 خيطًا على مستوى جميع الجهات فقط (لا توازٍ داخل gami)، ولا تنزيل PDFs تلقائيًا لأن EXCLUDE_EXT يستبعد .pdf.",
+    "الأرشيف وإعادة النشر/الإسناد: _data/circulars.json (50) و_data/manual_items.json (29) و_data/arbiter_items.json (21) لا تحوي أي عنصر لـ gami/GAMI ولا يوجد assets/؛ لذلك لا توجد حاليًا إعادة استضافة علنية لملفات PDF أو HTML أو نصوص كاملة من GAMI. لكن _data/fetch_profiles/gami.json يخطط لحصد 26 PDF والأخبار، وdocs/fetch/gami.md يعرض عناوين وروابط رسمية؛ أي إضافة مستقبلية يجب أن تكتفي بالرابط الرسمي + إسناد GAMI + بيانات وصفية/مقتطف قصير، وعدم إعادة نشر PDF/HTML كامل أو نص طويل للجمهور دون موافقة خطية مسبقة (البند 10).",
+    "المجمّعات (GLOBAL/SHARED): gami يظهر فعليًا في _data/bawadir_window.json بـ13 عنصرًا regulator=gami (11 other/press، 1 regulation/public consultation، 1 guide) داخل نافذة 2026-09-21..2026-12-22، وصفحة https://bawadir.io/en/regulators/gami?... الحية HTTP 200 تعرض «13 results» و«29 instruments tracked» و«Last December 13, 2026». docs/COVERAGE.md يعرض auth:gami كفحص يدوي بالاستناد إلى لقطة بوادر (13 إصدارًا) وعنوانين/رابطين لبوادر. شروط بوادر https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) §8(a) تمنع copy/republish/redistribute خارج الاستخدام الداخلي و§8(b) تمنع scrape/crawl/robot/automated means؛ بما أن gami له بروفايل جلب رسمي مباشر فالحكم عليه لا يُستمد من المجمّع، والمخالفة مشتركة تُسجل لتدقيق id=bawadir. لا gami في _data/arbiter_items.json ولا _data/watch_state.json (rufof).",
+    "النتيجة: robots يسمح بكل المسارات المستخدمة وبلا Crawl-delay، والشروط لا تحظر الحصد الآلي صراحةً وتمنع فقط اعتراض التشغيل/الحمل غير المعقول وتقيّد إعادة النشر العلني/التحميل/النسخ دون إذن؛ مع غياب إعادة استضافة حالية ووتيرة منخفضة => conditional مع mitigations/required_changes وقائية وعدم تحويل البروفايل إلى إعادة نشر كاملة، مع تسجيل مخالفة بوادر المشتركة كـ GLOBAL/SHARED."
+  ],
+  "required_changes": [
+    "استبدال common.UA (Chrome/122 المزيف) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+رابط المشروع/جهة تواصل)» وعدم انتحال متصفح، مع إمكانية تخصيص UA في البروفايل إن لزم.",
+    "إضافة قراءة وتطبيق robots.txt وفق RFC 9309 (مطابقة User-Agent، longest-match، معالجة 4xx/403) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page/الفحص/الإثبات؛ حتى لو كان robots الحالي يسمح وبلا Crawl-delay.",
+    "تقييد insecure_fallback في common.fetch_page بحيث لا يسقط صامتًا إلى curl -k لكل المضيفين، أو جعله اختياريًا صريحًا مع تسجيله؛ www.gami.gov.sa يتحقق TLS عاديًا (ssl_verify_result=0) ولا يحتاج -k.",
+    "إبقاء الحصد الرسمي لـ gami link-only/بيانات وصفية (صفحات الأقسام والأخبار وsitemap) وعدم تنزيل أو إعادة استضافة ملفات PDF أو لقطات HTML أو نصوص كاملة علنًا دون موافقة خطية مسبقة من الهيئة؛ أي عنصر مستقبلي يجب أن يحمل رابط المصدر الرسمي وإسناد «الهيئة العامة للصناعات العسكرية (GAMI)» وعدم التعديل أو الإيحاء برعاية رسمية، والالتزام بالاستخدام الشخصي/غير الربحي وشرط الإشارة للمصدر.",
+    "عدم إضافة نقاط داخلية/غير معلنة (JSON:API/SharePoint/_next/Strapi/search proxies) أو تجاوز WAF/CAPTCHA/login/paywall؛ والاكتفاء بالمصادر المعلنة في البروفايل وsitemap الرسمي والقائمة، مع الإبقاء على الوتيرة المنخفضة وعدم توسيع تتبع PDFs آليًا.",
+    "GLOBAL/SHARED (لا يغير حكم gami منفردًا): إصلاح bawadir_probe.py ضمن تدقيق id=bawadir بإيقاف الجلب الآلي أو الحصول على إذن من bawadir.io حسب §8(b)، وحصر/إزالة إعادة نشر عناوين/روابط لقطة بوادر (خصوصًا عناصر gami الثلاثة عشر في _data/bawadir_window.json وعنوانَي docs/COVERAGE.md) حفاظًا على §8(a)."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض: 4 مصادر بروفايل فقط لكل دورة/إثبات + حد أقصى صفحتين مكتشفتين (/ar/media-center حاليًا) + طلب listing واحد في probe_authorities.py، مع كاش 900s وretries=1 وtimeout 20–35s ومعالجة متسلسلة لكل جهة.",
+    "حصر السطح في HTML العام وsitemap الرسمي المعلن في robots؛ لا APIs غير موثقة ولا PDFs تُنزّل آليًا (EXCLUDE_EXT يستبعد .pdf)، ولا زحف شامل لصفحات ?page=0..19 إلا عند الحاجة.",
+    "الاكتفاء حاليًا بالروابط الرسمية والبيانات الوصفية والإسناد الصريح للهيئة؛ عدم حفظ أو نشر PDF/HTML/نص كامل علنًا دون إذن كتابي مسبق، وطلب الإذن قبل أي إعادة استضافة مستقبلية.",
+    "مراجعة دورية لـ robots.txt والشروط/الخصوصية (آخر تحديث للشروط 7 أغسطس 2026) وتسجيل نتيجة الفحص الرسمي المباشر في sweep_log بدل الاعتماد على لقطة بوادر وحدها.",
+    "في حال تغيّر الشروط أو إضافة منع صريح للحصد الآلي أو توسيع البروفايل إلى تنزيل PDFs/إعادة نشر كامل: إعادة التقييم فورًا وتحويل الحكم إلى noncompliant/إيقاف الجلب حتى الحصول على إذن.",
+    "GLOBAL/SHARED: متابعة تدقيق bawadir المشترك لمعالجة §8(a)-(b) وعدم استخدام لقطة بوادر مرجعًا وحيدًا لـ gami."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gami.gov.sa/robots.txt",
+      "quote": "User-agent: *\n... Disallow: /core/\nDisallow: /profiles/\n... Disallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /search?\n... Allow: /\nAllow: /en/\nAllow: /ar/\n\nSitemap: https://www.gami.gov.sa/ar/sitemap.xml\nSitemap: https://www.gami.gov.sa/en/sitemap.xml",
+      "note": "HTTP 200 text/plain 776 بايت، Last-Modified Tue, 08 Dec 2026 21:24:07 GMT، TLS verify=0، بلا Crawl-delay. كل المسارات المستخدمة (/ar، /ar/policies-and-regulations، /ar/news، /ar/policies-regulations، /ar/sitemap.xml، /ar/media-center، /sites/default/files/**.pdf، /ar/rss.xml، /en/rss.xml) مسموحة وفق RFC 9309 longest-match ولا تطابق أي Disallow."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/terms-and-conditions",
+      "quote": "القيود على الاستخدام: باستخدامك لبوابة الهيئة العامة للصناعات العسكرية، تقر بالامتناع عما يلي: ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للصناعات العسكرية. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الهيئة العامة للصناعات العسكرية.",
+      "note": "HTTP 200 HTML 157,902 بايت مفككة (39,079 منقولة)، آخر تحديث 7 أغسطس 2026؛ لا يرد في البند منع صريح للحصد/الزحف/الروبوتات الآلية، بل منع اعتراض التشغيل والحمل غير المعقول."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/terms-and-conditions",
+      "quote": "10. حقوق الملكية: ... فيسمح فقط للاستخدام الشخصي وغير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة الهيئة العامة للصناعات العسكرية هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من الهيئة العامة للصناعات العسكرية بالمملكة العربية السعودية.",
+      "note": "HTTP 200 HTML 157,902 بايت مفككة؛ يقصر الاستخدام على الشخصي غير الربحي مع الإسناد ويمنع النسخ/التحميل/إعادة النشر/التوزيع/العرض العلني/الأعمال المشتقة للجمهور أو تجاريًا دون موافقة خطية مسبقة. لا إعادة استضافة حالية لملفات/محتوى GAMI في الأرشيف."
+    },
+    {
+      "url": "https://www.gami.gov.sa/en/terms-and-conditions",
+      "quote": "Intellectual Property Rights ... only personal and non-profit use of the portal's content and any information published on it is allowed, with the necessity of referring to the General Authority for Military Industries portal as the source of that content and information. ... it is strictly prohibited to sell, license, lease, modify, copy, reproduce, reprint, download, advertise, transfer, distribute, display publicly, edit, or create derivative works from any materials or contents of this portal for the public or for commercial purposes without obtaining prior written consent from the General Authority for Military Industries.",
+      "note": "HTTP 200 HTML 36,127 بايت منقولة؛ النسخة الإنجليزية تطابق تقييد الاستخدام الشخصي/غير الربحي مع الإسناد ومنع إعادة النشر/التحميل العلني دون إذن كتابي مسبق. Restrictions on Use: «Using any means, program, or procedure to interfere with or attempt to interfere with the proper functioning ... Taking any action that imposes an unreasonable or disproportionate burden on the infrastructure»."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/terms-and-conditions",
+      "quote": "3. الروابط إلى بوابتنا: باستثناء ما هو وارد أدناه، يُحظر عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للصناعات العسكرية أو أي من محتوياتها، أو عرض أي منها في إطار. يمكن وضع روابط خاصة ببوابة الهيئة العامة للصناعات العسكرية في أية مواقع أخرى لا تتعارض مع أهدافها وتوجهها العام...",
+      "note": "HTTP 200؛ يقيّد نقل/نسخ المحتوى أو تأطيره، ويسمح بوضع روابط للبوابة في مواقع لا تتعارض مع أهدافها. t3meem يستخدم روابط المصدر الرسمية ولا يؤطر الصفحات."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/disclaimer",
+      "quote": "إن المعلومات المشمولة في موقع الهيئة الإلكتروني هي معلومات عامة و موجودة لأغراض إرشادية فقط ... لا تقدم أية إقرارات أو تعهدات بشكل صريح أو ضمني حول اكتمال أو دقة أو موثوقية أو ملائمة المعلومات",
+      "note": "HTTP 200 HTML (آخر تحديث 7 أغسطس 2026)؛ إخلاء مسؤولية عام ولا يمنع الوصول الآلي أو يمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/privacy-policy",
+      "quote": "تلتزم الهيئة العامة للصناعات العسكرية بحماية البيانات الشخصية ... تاريخ آخر تحديث: تم إجراء آخر تحديث على سياسة وإشعار الخصوصية بتاريخ 6/شعبان/1446 هـ الموافق 05/فبراير/2025م.",
+      "note": "HTTP 200 HTML؛ سياسة خصوصية للبيانات الشخصية (بريد مسؤول حماية البيانات DMO@gami.gov.sa) ولا تتضمن منعًا للحصد الآلي للصفحات العامة."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/policies-and-regulations",
+      "quote": "السياسات واللوائح ... أدلة اللوائح والأنظمة ... اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية في المملكة ... تحميل الملف",
+      "note": "HTTP 200 HTML 148,546 بايت مفككة و26 رابط PDF عربي/27 إجماليًا على /sites/default/files/YYYY-MM/*.pdf؛ أحد مصادر fetch_urls الأربعة. مثال PDF حي GAMI_Licensing_Regulations_OP (1)_1_0_0_0.pdf أعاد 200 application/pdf 810,255 بايت بلا -k."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/news",
+      "quote": "المركز الإعلامي ... الأخبار ... الهيئة تطرح مسودة تحديث اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية عبر منصة استطلاع",
+      "note": "HTTP 200 HTML 35,765 بايت منقولة؛ 18 بطاقة في الصفحة مع ترقيم ?page=0..19 (فحص حي ?page=19 أعاد 200) وروابط /ar/news/<slug>؛ مصدر fetch_urls ثانٍ. /ar/media-center (مصدر الاكتشاف عبر select_discovery_links) أعاد HTTP 200 HTML 35,696 بايت."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" ...><url><loc>https://www.gami.gov.sa/ar</loc>...",
+      "note": "HTTP 200 text/xml 58,152 بايت مفككة (275 رابط <loc>، منها 177 /ar/news/)؛ معلن في robots.txt ومصدر fetch_urls الرابع. /en/sitemap.xml أعاد 200 text/xml 5,682 بايت منقولة وغير مستخدم في البروفايل."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/rss.xml",
+      "quote": "<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\" xml:base=\"https://www.gami.gov.sa/ar\"><channel><title>الهيئة العامة للصناعات العسكرية</title>...<title>المشاركة الفردية في المعارض الدولية</title><link>https://www.gami.gov.sa/ar/enablers/...</link>",
+      "note": "HTTP 200 application/rss+xml (10 عناصر «الممكنات» وليست أخبارًا/تعاميم)؛ مذكورة في discovered.feeds فقط، و_data/feeds.json لا يحوي أي عنصر gami فلا يستدعيها harvest_feeds.py. /en/rss.xml أعاد 200 application/rss+xml."
+    },
+    {
+      "url": "https://www.gami.gov.sa/jsonapi",
+      "quote": "HTTP 404 Not Found",
+      "note": "طلب حي أعاد HTTP 404 HTML؛ وكذلك /ar/jsonapi و/ar/circulars و/ar/feed و/ar/news/rss.xml كلها 404. يؤكد عدم وجود JSON:API/تعاميم/خلاصة أخبار مستخدمة."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/open-data",
+      "quote": "HTTP 404 Not Found",
+      "note": "لا صفحة بيانات مفتوحة على الموقع؛ /ar/policies-regulations و/ar/policies-and-regulations وصفحات السياسات والخصوصية والشروط وإخلاء المسؤولية والميثاق وESLA وحوكمة المشاركة كلها 200 ولا تمنح ترخيص بيانات مفتوحة أو API."
+    },
+    {
+      "url": "https://my.gov.sa/ar/content/e-participation",
+      "quote": "Just a moment... (HTTP 403 Cloudflare challenge)",
+      "note": "رابط خارجي ظاهر في الفوتر/صفحة المشاركة الإلكترونية (وليس على www.gami.gov.sa) أعاد HTTP 403 مع تحدٍ من Cloudflare؛ لا يجلب أي سكربت GAMI هذا الرابط ولا يعتمد عليه."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain; charset=utf-8 4,099 بايت، بلا Crawl-delay؛ مسارات /en/regulators/gami?from=...&to=...&sort=newest و/en/instruments/gami-* مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,827 بايت مفككة، Effective 29 August 2026؛ GLOBAL/SHARED: gami يظهر في _data/bawadir_window.json بـ13 عنصرًا وdocs/COVERAGE.md، فالجلب الآلي لبوادر يخالف §8(b) وإعادة النشر تخالف §8(a)؛ مغطى بتدقيق id=bawadir ولا يحدد حكم gami منفردًا."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/gami?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "General Authority for Military Industries (GAMI) ... 29 instruments tracked · Last December 13, 2026 ... 13 results ... Published on December 13, 2026",
+      "note": "HTTP 200 HTML 8,250 بايت منقولة؛ يعرض 13 نتيجة لـ GAMI في النافذة (Press Release/Public Consultation/Guide) ومصادرها على www.gami.gov.sa/ar/news/...؛ يثبت أن gami فعليًا داخل تغطية بوادر. _data/arbiter_items.json و_data/watch_state.json لا يحويان gami."
+    }
+  ]
+}
