@@ -17,7 +17,7 @@
 الاستخراج من صفحة الأخبار يكون من روابط `<a href="https://mot.gov.sa/ar/w/...">` مع العنوان `<h3>` والتاريخ والتسمية القطاعية، دون الحاجة إلى ترويسات خاصة أو JavaScript.
 
 ## الأدلة والروابط المكتشفة
-- `/ar/news` أعادت HTTP 200 بحجم ~297KB عبر أداة المشروع و112 رابطًا مستخرجًا و**123 خبرًا** («مجموع الأخبار: 123»). أحدث الأمثلة:
+- `/ar/news` أعادت HTTP 200 بحجم ~297–322KB عبر أداة المشروع (الإثبات الحي الأخير: 322157 بايت) و112 رابطًا مستخرجًا و**123 خبرًا** («مجموع الأخبار: 123»). أحدث الأمثلة:
   - <https://mot.gov.sa/ar/w/transport-minister-inspects-hail-international-airport> — وزير النقل والخدمات اللوجستية يتفقد مطار حائل الدولي (2/12/2026، الجوي)
   - <https://mot.gov.sa/ar/w/transport-minister-inspects-hail-passenger-train-station> — يتفقد محطة قطار الركاب في حائل (2/12/2026، السككي)
   - <https://mot.gov.sa/ar/w/transport-minister-transport-and-logistics-sector-investments-to-reach-sar45-billion-in-2026> — استثمارات القطاع تصل إلى 45 مليار ريال
