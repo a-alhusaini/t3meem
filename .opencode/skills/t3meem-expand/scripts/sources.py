@@ -126,8 +126,11 @@ def parse_cma_news(page_html: str) -> list[dict[str, Any]]:
 
 
 def parse_socpa(page_html: str) -> list[dict[str, Any]]:
+    # Compliance/accuracy: strip HTML comments first — the live page embeds an
+    # old archived table (pre-1436) inside a comment that must not be parsed.
+    page_html = re.sub(r'<!--[\s\S]*?-->', '', page_html or '')
     out = []
-    for row in re.findall(r'<tr[\s\S]*?</tr>', page_html or ''):
+    for row in re.findall(r'<tr[\s\S]*?</tr>', page_html):
         t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' | ', row)))
         cells = [c.strip() for c in t.split('|') if c.strip()]
         hb = re.search(r'(14\d\d/\d{1,2}/\d{1,2})', t)

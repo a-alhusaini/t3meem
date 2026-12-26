@@ -122,6 +122,12 @@ class SourceParsersTest(unittest.TestCase):
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]['iso'], '2026-10-30')
         self.assertEqual(rows[0]['href'], 'https://socpa.org.sa/GetFile.aspx?guid=abc')
+        # Comment-embedded legacy rows must be ignored (live table only).
+        commented = row + ('<!-- <tr><td>تعميم قديم معلّق</td><td>1436-01-01</td>'
+                           '<td><a href="/License-(1)/x.aspx">تفاصيل</a></td></tr> -->')
+        rows = src.parse_socpa(commented)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]['iso'], '2026-10-30')
 
 
 class WebsiteInspectionTest(unittest.TestCase):
