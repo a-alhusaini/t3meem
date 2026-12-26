@@ -1,0 +1,40 @@
+{
+  "id": "modon",
+  "authority": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+  "strategy": "rss",
+  "summary": "الموقع الرسمي الجديد لمدن (Next.js) لا يعرض قائمة الأخبار/الإعلانات في HTML بل يحمّلها عبر JavaScript، لكنه يوفّر خلاصة RSS رسمية مباشرة على /ar-SA/api/Rss/RSSNews?language=ar-SA (ونسخة إنجليزية على /en/api/Rss/RSSNews?language=en) تعيد كل أخبار/إعلانات مدن المنشورة (105 عناصر عربية حتى 2026-11-15) بصيغة RSS 2.0 مع العنوان والرابط والتاريخ والوصف. هذه أفضل طريقة رسمية مباشرة من الموقع نفسه؛ لا توجد صفحة مخصصة للتعاميم ولا خلاصة لها، والتعاميم/الإعلانات تُنشر ضمن قسم الأخبار. TLS يحتاج تخطي التحقق بسبب سلسلة شهادات ناقصة (common.py يتكفّل بـ insecure_fallback تلقائيًا) ولا تحتاج ترويسات خاصة.",
+  "listing": "https://www.modon.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA",
+      "kind": "rss",
+      "headers": [],
+      "note": "المصدر الأساسي: خلاصة RSS 2.0 الرسمية لكل أخبار/إعلانات مدن بالعربية (HTTP 200، application/xml، ~452KB، 105 عناصر، من 2026-06-09 إلى 2026-11-15). حقول العنصر: title، link (https://www.modon.gov.sa/ar-SA/News/NewsNNN)، description (CDATA HTML)، pubDate، enclosure لصورة الخبر."
+    },
+    {
+      "url": "https://www.modon.gov.sa/en/api/Rss/RSSNews?language=en",
+      "kind": "rss",
+      "headers": [],
+      "note": "خلاصة RSS الإنجليزية الرسمية (HTTP 200، application/xml، ~331KB، 101 عنصرًا، من 2026-06-09 إلى 2026-09-30) للمراجعة أو للمقارنة مع النسخة العربية."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.modon.gov.sa/ar-SA/News/News0226",
+      "https://www.modon.gov.sa/ar-SA/News/News0326",
+      "https://www.modon.gov.sa/ar-SA/News/News0426",
+      "https://www.modon.gov.sa/ar-SA/News/News0126",
+      "https://www.modon.gov.sa/ar-SA/News/News59",
+      "https://www.modon.gov.sa/ar-SA/News/News62",
+      "https://www.modon.gov.sa/ar-SA/News/News74",
+      "https://www.modon.gov.sa/ar-SA/News/News100"
+    ],
+    "feeds": [
+      "https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA",
+      "https://www.modon.gov.sa/en/api/Rss/RSSNews?language=en"
+    ],
+    "notes": "فحص حي بتاريخ 2026-12-26: الصفحة الرئيسية https://www.modon.gov.sa/ أعادت HTTP 200 (~287KB) وهي Next.js مع __NEXT_DATA__ وقائمة تنقل تشير إلى المركز الإعلامي/الأخبار (/News). sitemap.xml الرسمي (503KB، 999 رابطًا) يحتوي على /News و/News/News1..News101 و/RSS-News و/Organization-and-Executive-Regulations و/Reports ولا يحتوي أي مسار للتعاميم أو الإعلانات أو اللوائح التنفيذية. صفحة /ar-SA/News قوقعة HTML (~82KB) بلا عناصر أخبار في المصدر لأنها تُحمّل عبر JavaScript؛ صفحة /ar-SA/RSS-News (~102KB) تعرض رابط الخلاصة فقط وتُبنى في JS بالمسار /api/Rss/RSSNews?language=<locale> مع بادئة اللغة. المسار الفعّال الذي يعيد XML هو https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA (بينما /api/Rss/RSSNews بدون بادئة لغة يعيد 404 و/api/rss/RSSNews بحروف صغيرة يعيد 500). الخلاصة العربية تحتوي 105 عناصر (أحدثها 2026-11-15 بعنوان «\"مدن\" تحصد جائزة محافظة المجمعة لريادة الأعمال...» ورابط /ar-SA/News/News0226، وأقدمها 2026-06-09) وروابطها المباشرة على نطاق www.modon.gov.sa. الخلاصة الإنجليزية 101 عنصر. محاولة استدعاء /api/proxy (واجهة GraphQL الداخلية /graphql/search) عبر POST أعادت صفحة WAF «Request Rejected»، و/sitecore/api/graph/edge المباشر أعاد 400 Bad Request، لذا فإن RSS هو المسار الرسمي المباشر الأفضل. قسم التنظيم واللائحة التنفيذية يحتوي فقط على وثيقتين PDF (تنظيم الهيئة واللائحة الداخلية) وليس به تعاميم دورية. TLS: الشهادة *.modon.gov.sa تُرسل بلا شهادة وسيطة (DigiCert Global G2) فيفشل curl العادي بخطأ 60؛ الحل -k أو insecure_fallback في common.py."
+  },
+  "limits": "لا يوجد قسم مخصص للتعاميم في موقع مدن؛ التعاميم/الإعلانات تُنشر ضمن الأخبار وتُحصد من خلاصة RSS الرسمية. الخلاصة تعيد أحدث 105 عناصر عربية فقط (لا ترقيم صفحات) وقد لا تشمل أرشيف الأخبار القديم بالكامل (sitemap يذكر حتى News101). روابط عناصر الخلاصة هي صفحات أخبار (/ar-SA/News/NewsNNN) ويجب فحص نص/وصف الخبر لتصفية التعاميم والإعلانات التنظيمية. يجب استخدام بادئة اللغة في مسار الخلاصة (/ar-SA/api/Rss/RSSNews أو /en/api/Rss/RSSNews)؛ بدونها 404. تحقق TLS العادي يفشل لعدم إرسال السلسلة كاملة، لذا يلزم curl -k أو insecure_fallback (المتعامل في verify/المستخرج) دون ترويسات إضافية. الاستدعاءات عبر /api/proxy قد تُرفض بواسطة WAF فلا يُعتمد عليها."
+}
