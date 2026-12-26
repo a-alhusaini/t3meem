@@ -26,28 +26,45 @@
 - خريطة الموقع <https://gac.gov.sa/sitemap.xml>: HTTP 200 بحجم 1,703,473 بايت و2,834 رابطًا فريدًا، وتشمل 37 تفصيل `board-decisions` و133 `violations` و140 `news` و11 `guides-and-procedures` و26 `publications` و17 `annual-reports` و975 `economic-concentrations`.
 - لا توجد خلاصة RSS/Atom: لا يوجد `<link rel="alternate">` للخلاصات، و`/rss.xml` و`/feed` و`/atom.xml` تعيد قشرة SPA بصيغة HTML (HTTP 200) وليست XML.
 
-## واجهة JSON الخلفية المكتشفة (بديل تقني موثّق)
-يوجد خادم خلفي منفصل على `https://gacbep.gac.gov.sa` تستدعيه الواجهة عبر POST:
+## واجهة JSON الخلفية على gacbep.gac.gov.sa — ⛔ مسار محظور (robots: Disallow: /api/)
+> **محظور صريحًا: لا يجوز استدعاؤه ولا إضافته إلى `fetch_urls` ولا إلى أي قائمة حصد.**
+> يكتفي هذا القسم بالتوثيق الوصفي فقط، ولا يتضمن أي أمر `curl` قابل للتنفيذ؛ تم حذف أمر
+> `curl -k -X POST` القديم (كان يستخدم `-k` وترويسات `Origin`/`Referer` انتحارًا لموقع الهيئة).
+> المسارات المحظورة على gacbep.gac.gov.sa:
+> - `https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan` (POST)
+> - `https://gacbep.gac.gov.sa/api/PageDetails/GetPageContentById?id=<uuid>`
+> - `https://gacbep.gac.gov.sa/api/PageSetting/Get?slogan=board-decisions`
 
-```bash
-curl -sS -k -X POST 'https://gacbep.gac.gov.sa/api/Page/GetPublishedBySlogan' \
-  -H 'Content-Type: application/json' \
-  -H 'Origin: https://gac.gov.sa' \
-  -H 'Referer: https://gac.gov.sa/' \
-  -d '{"slogan":"board-decisions","page":1,"take":50,"skip":0}'
-```
-
-- بدون ترويستي `Origin` و`Referer` يعيد الخادم HTTP 403 `Request rejected.`.
+- يتطلب `Origin`/`Referer` انتحار متصفح، وهذا ممنوع كذلك (فحص الحصة في `common.py` يرفض ترويسات الانتحال).
 - الحقول: `data.name`, `data.slogan`, `data.setting`, `data.totalRequests`, و`data.items[]` حيث لكل عنصر `id` (UUID لرابط `/details/`), `workFlowRequestId`, `createdOn`, و`sections[].fields[].values[].value` (نص JSON يحتوي HTML الوصف وروابط PDF).
 - يدعم `take` و`skip` لاسترجاع الكل: `board-decisions` 37 عنصرًا، `violations` 133، `news` 141.
 - توجد أيضًا واجهات GET مثل `/api/PageDetails/GetPageContentById?id=<uuid>` و`/api/PageSetting/Get?slogan=board-decisions` تعيد JSON.
-- **لكن** GET على مسار القائمة يعيد 405، و`robots.txt` يتضمن `Disallow: /api/`، وأداة التحقق/Jelb تعمل عبر GET؛ لذلك لا تُعتمد هذه الواجهة كطريقة الحصد الأساسية في البروفايل.
+- `robots.txt` على gacbep.gac.gov.sa يتضمن `Disallow: /api/`؛ لذلك **لا تُستدعى هذه المسارات إطلاقًا**
+  (RFC 9309 في `common.fetch_page` يتخطاها ويسجلها تلقائيًا)، وتُستبدل بالكامل بحصد صفحات
+  الأقسام المصيّرة خادميًا على gac.gov.sa وخريطة الموقع `sitemap.xml`.
 
 ## القيود
-- صفحات القوائم المصيّرة خادميًا تعرض أول 9 عناصر فقط، والترقيم يتم داخل المتصفح عبر POST API؛ لاكتشاف بقية العناصر استخدم `sitemap.xml` ثم جلب صفحات `/details/`، أو استخدم API يدويًا مع مراعاة `robots.txt`.
-- سلسلة شهادة TLS غير مكتملة: `curl` بدون `-k` يفشل بالرمز 60 (`unable to get local issuer certificate`)، والموقع يعمل مع `-k`/fallback غير متحقق (البروفايل يعتمد على fallback التلقائي في `common.fetch_page`). لا تحتاج صفحات `gac.gov.sa` إلى ترويسات خاصة.
+- صفحات القوائم المصيّرة خادميًا تعرض أول 9 عناصر فقط؛ لاكتشاف بقية العناصر استخدم `sitemap.xml`
+  ثم جلب صفحات `/details/` (كلاهما ضمن المسارات المسموحة في robots.txt).
+- TLS: التحقق صارم افتراضيًا في `common.fetch_page` (لا يوجد `curl -k` تلقائي صامت). إن فشل
+  تحقق الشهادة لسلسلة ناقصة، يُسجَّل الفشل ولا يُعاد المحاولة إلا بموافقة صريحة من المشغّل
+  عبر الوسيط `insecure_fallback=True` **و** متغير البيئة `T3MEEM_ALLOW_INSECURE_TLS=1` معًا
+  (مع تسجيل `tls_insecure=true` في نتيجة الفحص). لا يُعتمد `-k` ضمن أي أمر موثق في هذا المستند.
 - بعض المسارات غير الموجودة (مثل `/rss.xml`) تعيد HTTP 200 بقشرة SPA بدل 404، لذا لا تُعتبر خلاصات.
 - `http://gac.gov.sa/` يعيد التوجيه إلى `https://gac.gov.sa:443/`.
+
+## سياسة الامتثال والأرشفة (الإلزامية)
+- **Link-only**: تُحفظ سجلات الأرشيف لهذا الموقع كبيانات وصفية (عنوان/تاريخ/رابط المصدر الرسمي
+  على gac.gov.sa مع إسناد «الهيئة العامة للمنافسة») فقط — `pdf`/`html`/`img` = null و`link_only=true`.
+- ** ممنوع** تنزيل ملفات PDF أو إعادة استضافة صفحات HTML كاملة أو لقطات علنًا من
+  gac.gov.sa / gacbep.gac.gov.sa دون إذن كتابي مسبق من الهيئة؛ سياسة حقوق الملكية والنشر الرسمية
+  تمنع النسخ أو إعادة الإنتاج أو التوزيع أو الأعمال المشتقة بدون إذن كتابي مسبق.
+- الملفات المستخرجة سابقًا (روابط `/cms/*.pdf` في `discovered`) تُحتفظ كروابط مرجعية فقط ولا تُنزل.
+- الوتيرة منخفضة: كاش 900s، retries=1، timeout 20–35s، معالجة متسلسلة، واحترام Crawl-delay
+  (لا يوجد حاليًا على gac.gov.sa؛ robots يسمح بالمسارات النشطة كافة مع استثناءات login/userProfile/
+  forgotPassword/preview/search و/api/).
+- لا استخدام لترويسات Origin/Referer لمحاكاة الموقع، ولا تجاوز لـCAPTCHA/تسجيل الدخول/WAF.
+- أي إضافة مستقبلية تخضع لمراجعة بند حقوق الملكية في `docs/tos/gac.md` قبل النشر العلني.
 
 ## أمر الإثبات
 ```bash
