@@ -35,3 +35,11 @@ Both pages return 200 with full static HTML and are parsed by the standard extra
 ```bash
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id hasi --live
 ```
+
+## Compliance (link-only, conditional)
+
+- **ToS**: the official terms page `/ar/secure-usage-policies.html` states the site is «متاح لاستخدامك الشخصي» and «يُمنع نسخ أو نقل محتويات الموقع», and forbids excessive load. Therefore: **no downloading or re-hosting** of `regulation1.pdf` / `regulation2.pdf` or full HTML from sais.gov.sa without prior written permission from the Authority. The archive keeps only the official source link plus short metadata/excerpts, attributed to «الهيئة العليا للأمن الصناعي (HASI)» with no implied official sponsorship. Contact: `info@hcis.gov.sa` (site footer) before any full archiving or commercial publication.
+- **robots.txt**: returns HTTP 200 as a generic HTML page with no `User-agent`/`Allow`/`Disallow` directives — treated per RFC 9309 as "no rules = allow all" and logged as such by `common.robots_decision` (HTML-shell detection). Review periodically; it may later become a valid file with rules, and any `Crawl-delay` must then be respected.
+- **Fetch layer**: all requests go through `common.fetch_page` with the honest UA `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` (no browser impersonation), minimal headers, strict TLS (no silent `curl -k` / `insecure_fallback`), 900s cache, `retries=1`, sequential per-authority processing.
+- **Scope**: only the two allowed static pages `/ar/regulations-ar.html` and `/ar/news-main-ar.html` are fetched. Discovered PDFs and news detail pages stay **link-only**; `EXCLUDE_EXT` in `inspect_websites.py` excludes `.pdf`; `inspection_state` stores hash/title/size only. No feeds/API/sitemap exist and none are enabled.
+- **Independence**: hasi does not rely on the bawadir aggregator snapshot (bawadir scraping is disabled by compliance policy) as a publication source for Authority content.

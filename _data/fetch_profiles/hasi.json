@@ -2,7 +2,7 @@
   "id": "hasi",
   "authority": "الهيئة العليا للأمن الصناعي (HASI)",
   "strategy": "html-section",
-  "summary": "موقع الهيئة العليا للأمن الصناعي (sais.gov.sa) موقع ثابت (HTML) بلا WAF؛ الصفحة الرسمية للوائح /ar/regulations-ar.html تجمع اللوائح والاشتراطات الصادرة بقرارات إدارية مع روابط PDF مباشرة، وصفحة /ar/news-main-ar.html تجمع أخبار الهيئة وإعلاناتها. تُجلب الصفحتان مباشرة عبر curl دون رؤوس خاصة.",
+  "summary": "موقع الهيئة العليا للأمن الصناعي (sais.gov.sa) موقع ثابت (HTML) بلا WAF؛ الصفحة الرسمية للوائح /ar/regulations-ar.html تجمع اللوائح والاشتراطات الصادرة بقرارات إدارية مع روابط PDF مباشرة، وصفحة /ar/news-main-ar.html تجمع أخبار الهيئة وإعلاناتها. تُجلب الصفحتان عبر common.fetch_page (وكيل وصفي t3meem-archive/1.0، فحص robots.txt، TLS صارم، حد أدنى من الترويسات). الأرشفة link-only فقط وفق شروط الاستخدام: لا تنزيل ولا إعادة استضافة لملفات PDF أو HTML كامل دون إذن خطي مسبق من الهيئة.",
   "listing": "https://sais.gov.sa/",
   "headers": [],
   "fetch_urls": [
@@ -10,13 +10,13 @@
       "url": "https://sais.gov.sa/ar/regulations-ar.html",
       "kind": "section",
       "headers": [],
-      "note": "الصفحة الرسمية للوائح والاشتراطات؛ تحتوي بطاقات قرارات إدارية وروابط PDF مباشرة (/assets/images/regulation1.pdf وregulation2.pdf)"
+      "note": "الصفحة الرسمية للوائح والاشتراطات؛ تحتوي بطاقات قرارات إدارية وروابط PDF مباشرة (/assets/images/regulation1.pdf وregulation2.pdf) — روابط PDF تُحفظ كروابط فقط ولا تُنزَّل"
     },
     {
       "url": "https://sais.gov.sa/ar/news-main-ar.html",
       "kind": "section",
       "headers": [],
-      "note": "صفحة أخبار الهيئة وإعلاناتها مع روابط صفحات الأخبار التفصيلية"
+      "note": "صفحة أخبار الهيئة وإعلاناتها مع روابط صفحات الأخبار التفصيلية — تُتبع كروابط فقط دون أرشفة HTML كامل"
     }
   ],
   "discovered": {
@@ -32,7 +32,13 @@
       "https://sais.gov.sa/ar/news-signing-cooperation-king-saud-university.html"
     ],
     "feeds": [],
-    "notes": "الموقع ثابت بلا RSS/Atom ولا JSON API ولا sitemap.xml فعلي (أي مسار غير موجود يعيد صفحة الرئيسية 200 HTML). لا توجد صفحة تعاميم منفصلة؛ التعاميم/القرارات تظهر كبطاقات لوائح في regulations-ar.html مع PDFs. روابط PDF في الصفحة نسبية (../../assets/images/regulation1.pdf) وتُحل إلى https://sais.gov.sa/assets/images/regulation1.pdf. صفحة الأخبار تعرض 5 أخبار روابطها ../ar/news-*.html. الجذر https://sais.gov.sa/ يعيد 302 إلى /ar/."
+    "notes": "الموقع ثابت بلا RSS/Atom ولا JSON API ولا sitemap.xml فعلي (أي مسار غير موجود يعيد صفحة الرئيسية 200 HTML). لا توجد صفحة تعاميم منفصلة؛ التعاميم/القرارات تظهر كبطاقات لوائح في regulations-ar.html مع PDFs. روابط PDF في الصفحة نسبية (../../assets/images/regulation1.pdf) وتُحل إلى https://sais.gov.sa/assets/images/regulation1.pdf. صفحة الأخبار تعرض 5 أخبار روابطها ../ar/news-*.html. الجذر https://sais.gov.sa/ يعيد 302 إلى /ar/. كل روابط discovered (بما فيها PDFs وصفحات الأخبار التفصيلية) تُبقى كروابط فقط — EXCLUDE_EXT في inspect_websites.py يستبعد .pdf ولا يُنَزَّل أي ملف ولا يُخزَّن HTML كامل؛ inspection_state يخزن hash/عنوان/حجم فقط."
   },
-  "limits": "الموقع ثابت وخفيف ولا يتطلب رؤوسًا خاصة أو حل TLS؛ لكن عدد اللوائح/الأخبار المعروضة محدود (لوائحان PDF و5 أخبار في الصفحات الحالية) ولا يوجد أرشيف/ترقيم صفحات أو خلاصة RSS، وبعض بطاقات اللوائح المعطلة (href=\"#\") لا تحتوي ملفًا. لا توجد صفحة تعاميم دورية منفصلة، لذا يجب متابعة تغيّر regulations-ar.html وnews-main-ar.html."
+  "limits": "الموقع ثابت وخفيف ولا يتطلب رؤوسًا خاصة أو حل TLS؛ لكن عدد اللوائح/الأخبار المعروضة محدود (لوائحان PDF و5 أخبار في الصفحات الحالية) ولا يوجد أرشيف/ترقيم صفحات أو خلاصة RSS، وبعض بطاقات اللوائح المعطلة (href=\"#\") لا تحتوي ملفًا. لا توجد صفحة تعاميم دورية منفصلة، لذا يجب متابعة تغيّر regulations-ar.html وnews-main-ar.html.",
+  "compliance": {
+    "tos": "شروط الاستخدام الرسمية (/ar/secure-usage-policies.html) تنص على أن الموقع «متاح لاستخدامك الشخصي» و«يُمنع نسخ أو نقل محتويات الموقع» وتحظر «أي تصرف يضع حملاً غير مناسب أو مفرط على الموقع». لذلك: لا تنزيل ولا إعادة استضافة لملفات PDF (regulation1.pdf/regulation2.pdf) أو HTML/محتوى كامل من sais.gov.sa علنًا دون إذن خطي مسبق من الهيئة؛ يكتفى بالرابط الرسمي والبيانات الوصفية/مقتطف قصير مع الإسناد إلى «الهيئة العليا للأمن الصناعي (HASI)» وعدم الإيحاء برعاية رسمية.",
+    "robots": "robots.txt على sais.gov.sa يعيد HTTP 200 كصفحة HTML عامة (112,724 بايت) بلا أي توجيهات User-agent/Allow/Disallow — وفق RFC 9309 تُعامل كـ«لا قواعد = سماح شامل» وتُسجَّل (robots_unavailable/HTML shell) في طبقة common. يُراجَع دوريًا لأنه قد يتغير من HTML 200 إلى ملف صالح بقواعد، وتُحترم أي Crawl-delay تظهر مستقبلًا.",
+    "rate": "وتيرة منخفضة: كاش 900 ثانية، retries=1، معالجة متسلسلة لمصادر الجهة، TLS صارم بلا insecure_fallback صامت، بلا رؤوس إضافية أو انتحال متصفح، ولا CAPTCHA/تسجيل دخول/تجاوز WAF.",
+    "scope": "الحصد محصور في صفحتي HTML الثابتتين المسموحتين في البروفايل فقط؛ لا يُفعَّل أي endpoint آخر أو API أو sitemap/RSS غير موجود، ولا تُستخدم لقطة مجمّع بوادر مصدرًا لمحتوى الهيئة (سلوك hasi مستقل، ومجمّع بوادر معطّل)"
+  }
 }
