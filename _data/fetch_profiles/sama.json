@@ -1,0 +1,34 @@
+{
+  "id": "sama",
+  "authority": "البنك المركزي السعودي",
+  "strategy": "html-section",
+  "summary": "قسم تعاميم البنك المركزي في كتيب القواعد (Drupal 10) يعرض جميع التعاميم في جدول HTML ثابت واحد (~689 صفًا) مع رقم التعميم والعنوان وتاريخ هجري وميلادي والحالة والقطاع، ورابط كل تعميم على /ar/node/<id>؛ لا حاجة لترويسات خاصة أو JavaScript ولا توجد خلاصة RSS مفيدة أو sitemap أو JSON API.",
+  "listing": "https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://rulebook.sama.gov.sa/ar/%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85-%D8%A7%D9%84%D8%A8%D9%86%D9%83-%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2%D9%8A",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية الكاملة لتعاميم البنك المركزي (تعرض كل الصفوف في صفحة واحدة؛ معامل ?page=1 لا يغيّر المحتوى)"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://rulebook.sama.gov.sa/ar/node/11136",
+      "https://rulebook.sama.gov.sa/ar/node/11164",
+      "https://rulebook.sama.gov.sa/ar/node/10973",
+      "https://rulebook.sama.gov.sa/ar/node/10950",
+      "https://rulebook.sama.gov.sa/ar/node/10911",
+      "https://rulebook.sama.gov.sa/ar/node/10910",
+      "https://rulebook.sama.gov.sa/ar/node/10907",
+      "https://rulebook.sama.gov.sa/ar/node/10888"
+    ],
+    "feeds": [
+      "https://rulebook.sama.gov.sa/ar/rss.xml",
+      "https://rulebook.sama.gov.sa/en/rss.xml"
+    ],
+    "notes": "الصفحة HTML تعرض 689 رابط تعميم فريدًا (/ar/node/<id>) داخل جدول من 6 أعمدة: رقم التعميم، العنوان، التاريخ الهجري، التاريخ الميلادي، الحالة (نافذ/معدّل/ملغى/غير ساري/إستشاري)، القطاع. أحدث التعاميم: /ar/node/11136 (تعميم بشأن تحديث تعليمات المنتجات والخدمات البنكية الجديدة، 22/12/2026) و/ar/node/11164 (21/12/2026). توجد نسخة إنجليزية مطابقة على https://rulebook.sama.gov.sa/en/sama-circulars. خلاصة /ar/rss.xml و/en/rss.xml تعيدان RSS فارغًا (317 بايت بلا عناصر). sitemap.xml و/ar/sitemap.xml و/en/sitemap.xml تعيد 404، و/jsonapi و/ar/jsonapi تعيد 404. robots.txt يمنع غير GoogleBot لكن الصفحة عامة وتُخدم HTTP 200 بدون ترويسات مخصصة أو WAF."
+  },
+  "limits": "الصفحة ثابتة وضخمة (~430-490KB) وتحتوي كل التعاميم في طلب واحد؛ يجب استخراج الصفوف من <tr> وربط العنوان برابط /ar/node/<id>. التواريخ مكتوبة بصيغ غير متسقة في التصفير (مثل 8/2/2018 مقابل 08/02/2018) وبعض الصفوف تحمل N/A أو أرقامًا غير قياسية. robots.txt يعلن Disallow: / لغير GoogleBot (سياسة استخدام يجب مراعاتها عند الجدولة)، ولا يوجد RSS محتوى أو sitemap أو JSON API؛ صفحات /ar/node/<id> قد تحتوي ملفات PDF مرفقة."
+}
