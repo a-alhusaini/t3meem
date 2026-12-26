@@ -1,0 +1,284 @@
+{
+  "id": "mt",
+  "authority": "وزارة السياحة",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت حيًا جميع واجهات ومضيفات وزارة السياحة المستخدمة: mt.gov.sa (صفحة الأطر التنظيمية وrobots.txt)، cms.tourism.sa (واجهة Strapi الرسمية /api/tourism-regulations بصفحتين 100+29=129 تعميمًا)، وcdn.mt.gov.sa (مرفقات PDF/PNG/WEBP). robots.txt على mt.gov.sa يعيد HTTP 200 ويحظر /sessions/ فقط؛ صفحة الأطر التنظيمية وكل المسارات المستخدمة على mt.gov.sa مسموحة ولا Crawl-delay. robots على cms.tourism.sa يعيد HTTP 403 من Cloudflare وعلى cdn.mt.gov.sa يعيد HTTP 401 من Azure بلا قواعد قابلة للتحليل (unreachable)، ولا يوجد مسار مستخدم محظور صراحةً. لكن شروط استخدام وزارة السياحة (شروط الاستخدام، آخر تعديل 2026-12-24) تحظر صراحةً «نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة»، ولا تجيز النسخ/الطباعة/التحميل إلا للاستعمال الشخصي أو الداخلي. والأرشيف الحالي يعيد نشر 7 ملفات PDF و3 صور رسمية كاملة محليًا في assets/pdf وassets/img ويقدمها علنًا (مع 4 لقطات HTML لصفحات arbiter)، وبأحجام مطابقة تمامًا للملفات الرسمية (مثل PDF 10,722,329 بايت وPNG 6,672,965 بايت)، وauto_ingest.py --source mt المستخدم في دورة mt ما زال ينزّل المرفقات ويحفظها محليًا، كما أن harvest_mt.py يستخدم UA متصفح Chrome/122 مزيفًا وترويسات متصفح كاملة لتجاوز WAF 403. لذلك الحكم noncompliant لوجود بند شروط صريح يمنع النسخ/الحفظ/إعادة النشر دون إذن خطي مع إعادة نشر فعلي علني؛ وتلزم إزالة الأصول المعاد استضافتها وتحويل mt إلى link-only واستبدال UA المزيف وإضافة احترام robots/Crawl-delay. مكوّن arbiter المجمّع مُدرج لأن mt تظهر في لقطة _data/arbiter_items.json (4 عناصر)، وrobots على law.arbiter.sa يسمح /circulars ولا توجد صفحة شروط (/terms 404).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mt.json — fetch_urls[0..1] + inspect_websites.py + verify_site_profile.py: واجهة Strapi الرسمية على cms.tourism.sa/api/tourism-regulations",
+      "strategy": "json-api",
+      "urls": [
+        "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100",
+        "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=2"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://cms.tourism.sa/robots.txt يعيد HTTP 403 Content-Type: text/html; charset=UTF-8 (1,730 بايت، عنوان «Attention Required! | Cloudflare») مع common.UA ومع ترويسات المتصفح الكاملة أيضاً؛ لا يحتوي أي سطر User-agent/Allow/Disallow/Crawl-delay/Sitemap. وفق RFC 9309 استجابة 4xx (عدا 429) تعني أن robots.txt غير متاح ولا قواعد مطبقة، لكن الملف محجوب بـ Cloudflare ولا يمكن التحقق من سياسة الزحف، لذا سُجّل unreachable. المساران المستخدمان /api/tourism-regulations?locale=ar... يعيدان HTTP 200 application/json (الصفحة 1: 100 عنصر، الصفحة 2: 29 عنصراً، meta.pagination.total=129، pageCount=2). لا Crawl-delay معلن (null).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mt.gov.sa/ar/terms-of-use",
+        "https://mt.gov.sa/en/terms-of-use",
+        "https://mt.gov.sa/ar/privacy-policy",
+        "https://mt.gov.sa/ar/opendata/usage-policy",
+        "https://mt.gov.sa/ar/opendata/about"
+      ],
+      "terms_findings": "شروط الاستخدام (https://mt.gov.sa/ar/terms-of-use و/en/terms-of-use، HTTP 200، آخر تعديل 24/12/2026) تمنع صراحةً: «يحظر على مستخدم هذا الموقع نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة، ما لم يتم النص على غير ذلك» (وبالإنجليزية: «It's prohibited to copy or save any part of this site or its contents in any other site; or deploying it in any public or private portal to extract data without the prior written consent of the Ministry, unless otherwise stipulated»). كما تقيد النسخ/الطباعة/التحميل «إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم» مع إبقاء الشعارات، وتمنع سوء الاستخدام والدخول غير المشروع. لا توجد شروط API منشورة لواجهة Strapi على cms.tourism.sa. سياسة استخدام البيانات المفتوحة (/ar/opendata/usage-policy، HTTP 200) تجيز إعادة استخدام البيانات المفتوحة مع الإسناد وعدم التحريف وعدم الإيحاء الرسمي، لكنها تخص مكتبة البيانات المفتوحة وليست ترخيصاً عاماً لقسم الأطر التنظيمية/التعاميم ولا لواجهة CMS.",
+      "issues": [
+        "واجهة cms.tourism.sa/api/tourism-regulations غير موثقة بشروط API منشورة ويُكتشف نطاقها من ng-state في HTML؛ robots.txt عليها محجوب Cloudflare 403 فلا يمكن التحقق من السماح",
+        "بند شروط الاستخدام يحظر نسخ/حفظ/استخلاص المحتوى في أنظمة إلكترونية عامة أو خاصة دون موافقة خطية مسبقة، وواجهة CMS تُستخدم لاستخلاص 129 تعميماً",
+        "common.UA متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem",
+        "inspect_websites.py وverify_site_profile.py يجلبان واجهة CMS تلقائياً ضمن fetch_urls دون فحص robots"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/mt.json (fetch_urls[2]) + harvest_mt.py + coverage_audit.py + monitor.py + auto_ingest.py — صفحة الأطر التنظيمية الرسمية mt.gov.sa/ar/guidelines-and-regulations",
+      "strategy": "html-section",
+      "urls": [
+        "https://mt.gov.sa/ar/guidelines-and-regulations"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://mt.gov.sa/robots.txt يعيد HTTP 200 Content-Type: text/plain (196 بايت) ويحتوي مجموعات Allow: / لـ OAI-SearchBot وChatGPT-User وClaudeBot وClaude-SearchBot وPerplexityBot وGooglebot، ثم «User-agent: *» و«Disallow: /sessions/» و«Sitemap: https://mt.gov.sa/sitemap.xml». common.UA (Chrome/122) وأي UA آخر يطابق User-agent: *؛ المسار /ar/guidelines-and-regulations لا يطابق /sessions/، وأطول قاعدة مطابقة هي السماح الافتراضي وفق RFC 9309. لا Crawl-delay. الفحص الحي: الصفحة تعيد HTTP 200 text/html مع ترويسات المتصفح، وHTTP 403 صفحة «MT :: Attention» بدونها.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mt.gov.sa/ar/terms-of-use",
+        "https://mt.gov.sa/en/terms-of-use",
+        "https://mt.gov.sa/ar/privacy-policy",
+        "https://mt.gov.sa/ar/opendata/usage-policy",
+        "https://mt.gov.sa/ar/opendata/about"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام نفسها: «يحظر على مستخدم هذا الموقع نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة» و«لا يحق لمستخدم هذا الموقع القيام بنسخ أو طباعة أو تحميل أي من محتوياته إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم». التذييل: «© ٢٠٢٦ وزارة السياحة. جميع الحقوق محفوظة». سياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف ولا تنطبق تلقائياً على تعاميم قسم الأطر التنظيمية. auto_ingest.py ينزّل الملفات الرسمية ويحفظها محلياً ثم يعرضها في موقع عام، وهذا يتجاوز حدود النسخ الشخصي/الداخلي ويخالف الحظر الصريح.",
+      "issues": [
+        "harvest_mt.py يرسل UA متصفح Chrome/122 مزيفاً وترويسات sec-ch-ua/sec-fetch-* /Accept كاملة لتفادي WAF 403 «MT :: Attention» بدل تعريف نفسه",
+        "auto_ingest.py --source mt (يُشغَّل في دورة cycle_runner job=mt) ينزّل مرفقات cdn.mt.gov.sa إلى assets/pdf|img ويضيف سجلات manual_items؛ الأرشيف العام يعيد نشر 7 PDF و3 صور كاملة",
+        "الأرشيف يعرض الملفات المحلية علنًا في index.html عبر روابط /assets/pdf/... و/assets/img/... رغم أن شروط الاستخدام تقصر التحميل على الاستعمال الشخصي/الداخلي وتمنع الحفظ في موقع آخر دون موافقة خطية",
+        "رغم وجود رابط المصدر الرسمي واسم الملف الأصلي في note، لا يوجد إذن كتابي مسبق من الوزارة ولا إشعار ترخيص؛ الإسناد وحده لا يزيل الحظر الصريح",
+        "لا قراءة برمجية لـ robots.txt أو Crawl-delay (المسار مسموح هنا لكن السلوك غير مضمون للمستقبل)"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "cdn.mt.gov.sa — المرفقات الرسمية (PDF/PNG/WEBP) المنزّلة عبر auto_ingest.py وsync_originals.py والمحفوظة في assets/",
+      "strategy": "attachments-cdn",
+      "urls": [
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/1711_5fbb19e04b.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/qrar_ayqaf_rfe_altaqt_alastyeabyt_wtrkhys_alnzl_khlal_mwsm_alhj_1448h_40f2d9945b.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/Strengthening_Telecommunications_Coverage_in_Tourism_Accommodation_Facilities_e63df62713.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/24362_48_a5d32d0605.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/18217_48_2291a6f4ec.webp"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://cdn.mt.gov.sa/robots.txt يعيد HTTP 401 Content-Type: application/xml (302 بايت) من Azure Blob يتضمن <Code>NoAuthenticationInformation</Code> ولا يحتوي قواعد robots. وفق RFC 9309 استجابة 4xx تعني أن robots.txt غير متاح ولا قواعد مطبقة (سُجّل unreachable لأن الخادم لا يقدم ملف robots أصلاً). الفحص الحي لكل المرفقات الثمانية المستخدمة تحت /mtweb/prod/uploads/ أعاد HTTP 200 بأنواع application/pdf أو image/png أو image/webp وأحجام 449,266–10,722,329 بايت؛ لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mt.gov.sa/ar/terms-of-use",
+        "https://mt.gov.sa/en/terms-of-use",
+        "https://mt.gov.sa/ar/privacy-policy",
+        "https://mt.gov.sa/ar/opendata/usage-policy"
+      ],
+      "terms_findings": "شروط استخدام وزارة السياحة تنص على أن «جميع المحتويات ... البيانات، المعلومات والتصاميم والرسومات والصور والبرامج والملفات وغيرها من المحتويات تكون مملوكة للوزارة» وتحظر «نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة». لا تمنح سياسة البيانات المفتوحة ترخيصاً لهذه المرفقات لأنها تخص مكتبة البيانات المفتوحة.",
+      "issues": [
+        "7 ملفات PDF و3 صور رسمية من cdn.mt.gov.sa محفوظة محلياً في assets/ ومعروضة علناً؛ أحجام الأرشيف تطابق Content-Length الرسمي بايتاً ببايت (PDF 10,722,329؛ PNG 6,672,965؛ PDF 516,897؛ PDF 821,337؛ PDF 449,266؛ PDF 662,024؛ PDF 1,789,036؛ WebP 1,845,092) وهو دليل نسخ كامل",
+        "auto_ingest.py ينزّل عبر curl -A common.UA (مزيف) بلا فحص robots أو إذن كتابي، ويُشغَّل تلقائياً كل دورة (cycle_runner.py job mt)",
+        "sync_originals.py (ضمن مهمة arbiter) ينزّل أيضاً ملفات cdn.mt.gov.sa الرسمية إلى assets/pdf|img ويكتب لقطات HTML لصفحات arbiter",
+        "إعادة النشر العلنية الكاملة تخالف صراحةً بند الحظر على الحفظ في موقع آخر/نظام إلكتروني عام دون موافقة خطية مسبقة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json (mt) + probe_authorities.py + _data/authority_probe.json + inspect_websites.py — الإدراج الرسمي والفحص الدوري",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mt.gov.sa/ar/guidelines-and-regulations",
+        "https://mt.gov.sa/ar/media-center/news",
+        "https://mt.gov.sa/ar/media-center/events"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://mt.gov.sa/robots.txt (HTTP 200، 196 بايت): فقط «Disallow: /sessions/» مع افتراضي السماح. المسارات الثلاثة /ar/guidelines-and-regulations و/ar/media-center/news و/ar/media-center/events لا تطابق /sessions/ فهي مسموحة لكل الوكلاء وفق RFC 9309. لا Crawl-delay. الصفحة الرسمية تعيد 200 مع ترويسات المتصفح و403 بدونها؛ والصفحتان المكتشفتان news/events أعادتا HTTP 403 (صفحة WAF) في الفحص الحي وفي _data/inspection_state.json.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mt.gov.sa/ar/terms-of-use",
+        "https://mt.gov.sa/en/terms-of-use",
+        "https://mt.gov.sa/ar/privacy-policy"
+      ],
+      "terms_findings": "فهرس الجهة وصفحات الأخبار/الفعاليات لا تتضمن بنداً يمنع قراءتها الآلية، لكن شروط الاستخدام العامة تحظر النسخ/الحفظ/إعادة النشر دون إذن خطي وتقصر التحميل على الاستعمال الشخصي/الداخلي. probe_authorities.py وinspect_websites.py لا يفحصان robots.txt ويستخدمان common.UA المزيف.",
+      "issues": [
+        "probe_authorities.py وinspect_websites.py يستخدمان common.UA المزيف ولا يفحصان robots/Crawl-delay",
+        "inspect_websites.py يتابع روابط داخلية مكتشفة مثل /ar/media-center/news و/ar/media-center/events فتصطدم بـ WAF 403 ويسجلها فشلاً دون مشكلة امتثال مباشرة",
+        "_data/authorities.json notes تشير إلى «ترويسات متصفح كاملة» كوسيلة للوصول إلى الصفحة، ما يكرس تمويه UA/الترويسات"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + auto_ingest.py — طبقة الجلب والكاش وUser-Agent والالتزام بـ robots",
+      "strategy": "shared-http-layer",
+      "urls": [
+        "https://mt.gov.sa/ar/guidelines-and-regulations",
+        "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100",
+        "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=2",
+        "https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf"
+      ],
+      "robots": "partial",
+      "robots_evidence": "المضيف الرئيسي mt.gov.sa: robots HTTP 200 يسمح بكل المسارات المستخدمة ويحظر /sessions/ فقط. المضيفان cms.tourism.sa (HTTP 403 Cloudflare) وcdn.mt.gov.sa (HTTP 401 Azure) لا يقدمان robots.txt قابلاً للتحليل (unreachable). لا يوجد أي مسار مستخدم محظور بقاعدة Disallow، لكن الحالة جزئية لأن robots مضيفي CMS/CDN غير قابل للتحقق. لا Crawl-delay. لا يحتوي common.py أو أي سكربت آخر على أي قراءة لـ robots.txt أو تطبيق RFC 9309 أو Crawl-delay (grep robots لا يجد إلا verify_tos_profile.py).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mt.gov.sa/ar/terms-of-use",
+        "https://mt.gov.sa/en/terms-of-use",
+        "https://mt.gov.sa/ar/opendata/usage-policy"
+      ],
+      "terms_findings": "الشروط تحظر النسخ/الحفظ/الاستخلاص دون إذن خطي وتقيد الاستخدام بالشخصي/الداخلي. طبقة الجلب تستخدم UA متصفح Chrome/122 مزيفاً وترويسات BROWSER_HEADERS؛ harvest_mt يضيف ترويسات Chrome كاملة لتفادي WAF. common.fetch_page يملك fallback تلقائي لـ curl -k عند أخطاء TLS (insecure_fallback=True) لكنه لم يُستخدم على mt لأن TLS سليم (tls_insecure=false في الحالة والفحص الحي). لا CAPTCHA/login/paywall bypass. الحمل متحفظ: كاش TTL=900s، retries=1، مهلة 30–40s، طلب واحد للقائمة في harvest_mt، و12 خيطاً إجمالاً عبر الجهات في inspect_websites.",
+      "issues": [
+        "common.UA هو Chrome/122 مزيف غير وصفي ولا يتضمن t3meem أو جهة اتصال؛ harvest_mt.py يضيف sec-ch-ua/sec-fetch-* لتمثيل متصفح كامل لتجاوز WAF",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 longest-match ولا Crawl-delay قبل أي طلب",
+        "common.fetch_page يسهّل curl -k تلقائياً عند فشل TLS لأي موقع (خطر مشترك؛ لم يُستخدم فعلياً مع mt)",
+        "verify_site_profile.py (أول 6 مصادر) وinspect_websites.py يجلبان جميع fetch_urls تلقائياً بلا فحص robots",
+        "auto_ingest.py ينزّل المرفقات ويخزنها محلياً بلا حد للحجم ولا سياسة link-only"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/arbiter_items.json + harvest_arbiter.py + sync_originals.py + update_arbiter_data.py — مكوّن مجمّع arbiter (تظهر mt في اللقطة: 4 عناصر وورد «وزارة السياحة 172» في فهرس arbiter)",
+      "strategy": "aggregator-snapshot",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/mt-circulars-3686",
+        "https://law.arbiter.sa/circular/mt-circulars-3684",
+        "https://law.arbiter.sa/circular/mt-circulars-3682",
+        "https://law.arbiter.sa/circular/mt-circulars-3680"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://law.arbiter.sa/robots.txt يعيد HTTP 200 text/plain (125 بايت): «User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /account\\nDisallow: /api/\\nSitemap: https://law.arbiter.sa/sitemap.xml\\nSitemap: https://law.arbiter.sa/sitemap-articles.xml». مسارات harvest_arbiter.py (/circulars?page=N) وصفحات /circular/<slug> الأربعة لوزارة السياحة مسموحة (HTTP 200 لكل الصفحات الأربعة)، و/api/ محظور ولا يُستخدم. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/terms",
+        "https://law.arbiter.sa/about",
+        "https://law.arbiter.sa/privacy",
+        "https://law.arbiter.sa/disclaimer",
+        "https://law.arbiter.sa/sources",
+        "https://law.arbiter.sa/developers",
+        "https://law.arbiter.sa/faq"
+      ],
+      "terms_findings": "لا توجد صفحة شروط استخدام على https://law.arbiter.sa/terms (HTTP 404). الصفحات المتاحة /about و/privacy و/disclaimer و/sources و/developers و/faq كلها HTTP 200. /disclaimer تنص: «هذه المنصّة ليست مصدرًا رسميًا للأنظمة واللوائح. النصّ المعتمد هو ما ينشره المصدر الرسمي ... ورابط المصدر مرفق في كل صفحة»، و/about تصفها بأنها «ناقلٌ للمنشور الرسمي مع تحسينات عرض وبحث»، وFAQ تقدم كود تضمين بمقتطف محدود «والنص الكامل على البوابة»، وصفحة /developers توثق MCP/REST بعضوية وحدود استخدام. لم يُعثر على بند صريح يمنع حصد فهرس /circulars العام أو إعادة نشره، لكن المحتوى يبقى مملوكاً للجهات المصدرة وشروط وزارة السياحة تحكم إعادة نشر ملفاتها. لا يوجد بند شروط مجمّع يُحسم كـ GLOBAL/SHARED violation.",
+      "issues": [
+        "لقطة arbiter تحتوي 4 عناصر لوزارة السياحة (mt-circulars-3680/3682/3684/3686) مع لقطات HTML محلية في assets/html/ وملفات أصلية محلية في assets/pdf|img؛ sync_originals.py ينزّل ملفات cdn.mt.gov.sa ويحفظها، ما يضاعف إعادة النشر دون إذن الوزارة",
+        "harvest_arbiter.py يستخدم UA وصفيًا جزئيًا t3meem-archive/1.0 مع 8 خيوط على ~195 صفحة، لكن sync_originals.py يستخدم UA متصفح Chrome/120 مزيفًا مع Referer عند الحاجة",
+        "لا صفحة شروط استخدام منشورة (/terms 404)، و/ docs للمطورين تخص MCP/REST بحساب عضو وليست ترخيصًا لحصد HTML؛ ومع ذلك robots يسمح بمسارات /circulars المستخدمة"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المضيفات والمسارات: mt.gov.sa (listing /ar/guidelines-and-regulations؛ وروابط داخلية مكتشفة /ar/media-center/news و/ar/media-center/events؛ discovered only /ar/rss.xml و/sitemap.xml)، cms.tourism.sa (واجهة Strapi /api/tourism-regulations بصفحتين pageSize=100: 100+29=129 تعميمًا)، cdn.mt.gov.sa (8 روابط مرفقات PDF/PNG/WEBP مستخدمة/مكتشفة). _data/feeds.json لا يحوي mt (6 خلاصات لجهات أخرى)، وخلاصة RSS الرسمية تعمل HTTP 200 لكنها أخبار فقط وغير مستخدمة في harvest_feeds. sitemap.xml يعيد HTML وليس XML ولا يستخدمه سكربت.",
+    "robots.txt على mt.gov.sa: HTTP 200 text/plain 196 بايت؛ يسمح صراحةً لعدة بوتات AI/بحث و«User-agent: * / Disallow: /sessions/» فقط. كل المسارات المستخدمة على mt.gov.sa (/ar/guidelines-and-regulations و/ar/media-center/news و/ar/media-center/events) لا تطابق /sessions/ فهي مسموحة وفق RFC 9309 longest-match لكل الوكلاء (common.UA وأي UA آخر). لا Crawl-delay.",
+    "robots.txt على cms.tourism.sa يعيد HTTP 403 text/html صفحة Cloudflare «Attention Required!» (1,730 بايت) بلا قواعد قابلة للتحليل؛ وعلى cdn.mt.gov.sa يعيد HTTP 401 application/xml من Azure (<Code>NoAuthenticationInformation</Code>) بلا قواعد. وفق RFC 9309 استجابتا 4xx تعنيان عدم توفر robots/عدم تطبيق قواعد، لكن الملفان غير قابلين للتحقق فسُجّلا unreachable؛ لا مسار مستخدم محظور صراحةً ولا Crawl-delay.",
+    "شروط الاستخدام الرسمية (AR/EN، HTTP 200، آخر تعديل 24/12/2026) تحظر صراحةً نسخ أو حفظ أي جزء من الموقع أو محتوياته «في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة» (وبالإنجليزية: «It's prohibited to copy or save any part of this site or its contents in any other site; or deploying it in any public or private portal to extract data without the prior written consent of the Ministry»)، وتقصر النسخ/الطباعة/التحميل على «الاستعمال الشخصي أو ... داخل الشركة أو الجهة التي يعمل فيها المستخدم» مع إبقاء العلامات والشعارات، وتحظر سوء الاستخدام والدخول غير المشروع، وتذييلها «© ٢٠٢٦ وزارة السياحة. جميع الحقوق محفوظة».",
+    "سياسة استخدام البيانات المفتوحة (/ar/opendata/usage-policy، HTTP 200 مع ترويسات المتصفح وReferer) تجيز الاطلاع على البيانات المفتوحة وتنزيلها وإعادة استخدامها مع الإسناد وعدم التحريف وعدم الإيحاء بأن المستخدم جهة رسمية، لكنها تخص البيانات المفتوحة/مكتبتها وليست ترخيصًا عامًا لتعاميم قسم الأطر التنظيمية أو لمرفقات cdn؛ وسياسة الخصوصية وميثاق حماية البيانات وسياسة الكوكيز (HTTP 200) لا تتضمن منعًا أو إذنًا للزحف.",
+    "إعادة النشر الفعلي: _data/circulars.json يحوي 10 عناصر mt و_data/manual_items.json يحوي 6 عناصر mt، ويوجد في Git 14 ملفًا محليًا: 7 PDF و3 صور (PNG/WebP) و4 لقطات HTML (لصفحات arbiter) تحت assets/pdf وassets/img وassets/html. أحجام الملفات المحلية تطابق Content-Length الرسمي للمرفقات على cdn.mt.gov.sa بايتاً ببايت (10,722,329؛ 6,672,965؛ 1,845,092؛ 516,897؛ 1,789,036؛ 821,337؛ 449,266؛ 662,024)، أي نسخ كامل وإعادة استضافة علنية لا مجرد اقتباس. جميع العناصر تحمل حقل source إلى صفحة الوزارة وnote باسم الملف الأصلي، وindex.html يعرض «المصدر الرسمي» و«الأصل»، لكن الإسناد لا يزيل الحظر الصريح على النسخ/الحفظ/النشر دون إذن كتابي.",
+    "سلوك السكربتات: harvest_mt.py يرسل UA متصفح Chrome/122 مزيفًا (common.UA) مع ترويسات Accept/Language/Upgrade-Insecure-Requests/sec-ch-ua/sec-fetch-mode/site/user/dest لتفادي WAF 403 «MT :: Attention»؛ auto_ingest.py ينزّل المرفقات بـ curl -A UA ويحفظها في assets؛ sync_originals.py يستخدم UA Chrome/120 وReferer وينزّل ملفات cdn.mt.gov.sa ولقطات arbiter؛ لا CAPTCHA/login/paywall bypass؛ TLS متحقق عاديًا بدون -k على المضيفات الثلاثة (tls_insecure=false)، رغم وجود insecure_fallback عام في common.fetch_page. لا قراءة برمجية لـ robots.txt أو Crawl-delay في أي سكربت.",
+    "السياسة والكثافة: الطلبات قليلة ومتحفظة (كاش 900s، retries=1، مهلة 30–40s، harvest_mt طلب واحد للقائمة، inspect 12 خيطًا إجمالًا عبر الجهات مع تتبع صفحتين، verify_site_profile حتى 6 مصادر). لكن auto_ingest.py --source mt ينزّل ملفات كبيرة (حتى 10.7MB PDF و6.7MB PNG) ويخزنها محليًا في كل دورة عند وجود تعميم جديد، وهذا هو مسار إعادة النشر.",
+    "المجمّعات: mt تظهر في لقطة arbiter (_data/arbiter_items.json: 4 عناصر، وفي تغطية arbiter/coverage.json) لذا أُدرج مكوّن arbiter؛ robots على law.arbiter.sa يسمح /circulars ويحظر /api/ (غير مستخدم)، ولا توجد صفحة شروط (/terms 404) ولا نجد منعًا صريحًا للحصد. bawadir_window.json لا يحوي mt، وrufof AGENCIES لا تشمل وزارة السياحة (sama/ia/moj/momah/hrsd)، فلا مكوّنات لهما. لا يوجد انتهاك ToS لمجمّع يُسجَّل كـ GLOBAL/SHARED."
+  ],
+  "required_changes": [
+    "إزالة جميع الأصول المعاد استضافتها لوزارة السياحة من الأرشيف العام: حذف 7 ملفات PDF و3 صور (PNG/WebP) من assets/pdf وassets/img، وحذف/إيقاف لقطات HTML الأربع المرتبطة (assets/html/mt-circulars-*.html)، وتحويل سجلات mt في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json إلى link-only: رابط المصدر الرسمي ورابط الملف على cdn.mt.gov.sa دون نسخة محلية، ثم إعادة بناء الموقع.",
+    "تعديل auto_ingest.py (مسار --source mt) بحيث لا ينزّل المرفقات إلى assets/pdf|img ولا يضيف pdf/img محليًا؛ يكتفي بالبيانات الوصفية (العنوان/التاريخ/الجهة) ورابط المصدر الرسمي، أو يتوقف عن العمل لـ mt إلى أن تُحصل موافقة كتابية مسبقة من الوزارة. وتعديل sync_originals.py بحيث لا ينزّل ملفات cdn.mt.gov.sa الخاصة بـ mt ولا يخزن لقطات HTML لتعاميمها.",
+    "إزالة ترويسات تمثيل المتصفح المستخدمة لتجاوز WAF (sec-ch-ua وsec-fetch-* وAccept المزيف في harvest_mt.py وprofile listing) واستبدال common.UA بـ User-Agent وصفي يتضمن اسم t3meem ووسيلة تواصل؛ والتعامل مع HTTP 403 كعدم إذن بدل محاولة تجاوزه بترويسات متصفح.",
+    "إضافة فحص برمجي لـ robots.txt وفق RFC 9309 (longest-match) وCrawl-delay قبل كل طلب في common.fetch_page أو في inspect_websites.py/verify_site_profile.py/auto_ingest.py، ومعالجة robots 401/403 على cms.tourism.sa وcdn.mt.gov.sa بحذر: عدم اعتبارها إذنًا تلقائياً للاستخلاص، والامتناع عن واجهة Strapi غير الموثقة أو طلب شروط API/إذن كتابي من الوزارة.",
+    "زيادة طلب موافقة خطية مسبقة من وزارة السياحة لأي أرشفة أو إعادة نشر لمحتوياتها (بما فيها PDF/الصور/لقطات HTML) وحفظها كمرجع؛ والإبقاء على الإسناد ورابط المصدر الرسمي في كل بطاقة، وإضافة إخلاء مسؤولية واضح بأن الأرشيف ليس المصدر الرسمي."
+  ],
+  "mitigations": [
+    "إلى حين إزالة الأصول: الاكتفاء بعرض العنوان والتاريخ ورابط المصدر الرسمي ورابط الملف على cdn.mt.gov.sa (link-only) وعدم تقديم أي PDF/صورة/لقطة HTML محلية للعامة.",
+    "الإبقاء على معدل الطلبات منخفضًا: طلب واحد لصفحة القائمة، كاش 900s، retries=1، عدم الجلب التلقائي للمرفقات الثقيلة، وتجنب أي استدعاء دوري إضافي لـ cms.tourism.sa.",
+    "مراجعة شروط الاستخدام وسياسة البيانات المفتوحة دوريًا (آخر تعديل 2026-12-24) قبل أي تغيير في طريقة الجلب أو النشر، وتوحيد إشعار حقوق النشر/الإسناد في الموقع.",
+    "توثيق قرار إعادة الاستضافة أو الاكتفاء بالروابط في سجل الامتثال، والاحتفاظ بأي موافقة كتابية من الوزارة إن مُنحت قبل إعادة نشر أي ملف."
+  ],
+  "evidence": [
+    {
+      "url": "https://mt.gov.sa/robots.txt",
+      "quote": "# OpenAI - ChatGPT Search\nUser-agent: OAI-SearchBot\nAllow: /\n\n# OpenAI - ChatGPT User Requests\nUser-agent: ChatGPT-User\nAllow: /\n\n# Anthropic - Claude\nUser-agent: ClaudeBot\nAllow: /\n\n# Anthropic - Claude Search\nUser-agent: Claude-SearchBot\nAllow: /\n\n# Perplexity AI - Search\nUser-agent: PerplexityBot\nAllow: /\n\n# Google - Search Engine\nUser-agent: Googlebot\nAllow: /\n\n\nUser-agent: *\nDisallow: /sessions/\n\nSitemap: https://mt.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 196 bytes (server: cloudflare). يسمح لكل المسارات المستخدمة؛ الحظر الوحيد /sessions/؛ لا Crawl-delay. common.UA يطابق User-agent: *."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/guidelines-and-regulations",
+      "quote": "HTTP 200 text/html; charset=utf-8 «الأطر التنظيمية لقطاع السياحة | وزارة السياحة» مع ترويسات المتصفح الكاملة؛ HTTP 403 text/html «MT :: Attention» بدونها",
+      "note": "listing الرسمي الإدراج وfetch_urls[2] وharvest_mt.py؛ 10 عناصر li.doc فقط في HTML وتُحمّل روابط cdn.mt.gov.sa."
+    },
+    {
+      "url": "https://cms.tourism.sa/robots.txt",
+      "quote": "HTTP 403 Content-Type: text/html; charset=UTF-8 (1,730 bytes) — <title>Attention Required! | Cloudflare</title> — Sorry, you have been blocked",
+      "note": "لا قواعد User-agent/Allow/Disallow/Crawl-delay قابلة للتحليل؛ نفس النتيجة مع common.UA ومع ترويسات المتصفح الكاملة. robots غير متاح/محجوب."
+    },
+    {
+      "url": "https://cms.tourism.sa/api/tourism-regulations?locale=ar&populate=%2A&filters%5Bcategories%5D%5Bslug%5D%5B%24eq%5D=circulars&sort=date%3Adesc&pagination%5BpageSize%5D=100",
+      "quote": "HTTP 200 application/json; charset=utf-8؛ data[] = 100 عنصرًا؛ meta.pagination = {\"page\":1,\"pageSize\":100,\"pageCount\":2,\"total\":129}",
+      "note": "الصفحة الأولى (100 عنصر) والصفحة الثانية (pagination[page]=2) تعيد 29 عنصرًا؛ الإجمالي 129 تعميمًا. واجهة Strapi رسمية عامة على مضيف CMS لكن robots عليها 403 ولا شروط API منشورة."
+    },
+    {
+      "url": "https://cdn.mt.gov.sa/robots.txt",
+      "quote": "HTTP 401 Content-Type: application/xml (302 bytes) — <Code>NoAuthenticationInformation</Code> — Server failed to authenticate the request",
+      "note": "Azure Blob لا يقدم robots.txt؛ لا قواعد مطبقة ولا Crawl-delay؛ مسارات /mtweb/prod/uploads/ المستخدمة تعيد HTTP 200."
+    },
+    {
+      "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/msharkt_byanat_albramj_walrhlat_alsyahyt_me_alwzart_bb3371d97d.pdf",
+      "quote": "HTTP 200 application/pdf; Content-Length: 10722329 — same byte count as repo assets/pdf/mt-2026-12-14-tourism-programs-data.pdf (10722329 bytes, %PDF-1.7)",
+      "note": "أحدث تعميم (2026-12-14): نسخة محلية كاملة في الأرشيف العام مطابقة للملف الرسمي بايتاً ببايت؛ وكذلك بقية المرفقات السبعة."
+    },
+    {
+      "url": "https://cdn.mt.gov.sa/mtweb/prod/uploads/24939_0a1f5c23c2.png",
+      "quote": "HTTP 200 image/png; Content-Length: 6672965 — same byte count as repo assets/img/mt-2026-11-16-old-logo-removal.png (6672965 bytes)",
+      "note": "تعميم مصوّر 2026-11-16 منشور محليًا في الأرشيف العام بنفس الحجم الكامل."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/terms-of-use",
+      "quote": "يحظر على مستخدم هذا الموقع نسخ أو حفظ أي جزء منه، أو أي من محتوياته في أي موقع آخر أو حفظها في أي نظام إلكتروني عام أو خاص لاستخلاص البيانات دون موافقة خطية مسبقة من الوزارة، ما لم يتم النص على غير ذلك.",
+      "note": "HTTP 200 text/html؛ آخر تعديل 24/12/2026؛ بند «حقوق النشر والملكية الفكرية» — حظر صريح مباشر على النسخ/الحفظ/الاستخلاص دون إذن خطي."
+    },
+    {
+      "url": "https://mt.gov.sa/en/terms-of-use",
+      "quote": "It's prohibited to copy or save any part of this site or its contents in any other site; or deploying it in any public or private portal to extract data without the prior written consent of the Ministry, unless otherwise stipulated.",
+      "note": "HTTP 200 text/html؛ نفس البند بالإنجليزية تحت Copyright and Intellectual Property."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/terms-of-use",
+      "quote": "لا يحق لمستخدم هذا الموقع القيام بنسخ أو طباعة أو تحميل أي من محتوياته إلا للاستعمال الشخصي أو للاستعمال داخل الشركة أو الجهة التي يعمل فيها المستخدم، ويجب أن تتضمن أي عملية نسخ تتم لهذا الغرض جميع العلامات والشعارات الخاصة بالوزارة.",
+      "note": "HTTP 200؛ يقصر النسخ/التحميل على الاستعمال الشخصي أو الداخلي وليس إعادة النشر العلنية."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/terms-of-use",
+      "quote": "يحظر على المستخدم سوء استخدام هذا الموقع وإلحاق الضرر بالشبكة المعلوماتية من خلال الدخول غير المشروع أو الوصول دون مسوغ نظامي صحيح.",
+      "note": "HTTP 200؛ بند «إلحاق الضرر وسوء الاستخدام» إلى جانب تذييل «© ٢٠٢٦ وزارة السياحة. جميع الحقوق محفوظة»."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/opendata/usage-policy",
+      "quote": "يلتزم مستخدم البيانات بالإشارة إلى مصدر المعلومات التي يعيد استخدامها؛ وذلك بغرض الحفاظ على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها. يلتزم المستخدم بعدم تحريف أو تعديل البيانات المفتوحة أو مصدرها. يلتزم المستخدم بعدم استعمال البيانات بطريقة توحي بأنه جهة رسمية، أو بأنه يحمل تصريحًا بنشر تلك البيانات بشكل خاص.",
+      "note": "HTTP 200 text/html (مع ترويسات المتصفح وReferer)؛ سياسة البيانات المفتوحة تخص مكتبة البيانات المفتوحة وتشترط الإسناد وعدم التحريف، وليست ترخيصًا تلقائيًا لتعاميم قسم الأطر التنظيمية."
+    },
+    {
+      "url": "https://mt.gov.sa/ar/privacy-policy",
+      "quote": "سياسة الخصوصية | وزارة السياحة — HTTP 200 text/html؛ تتناول البيانات الشخصية والكوكيز والروابط الخارجية ولا تتضمن بندًا يمنع أو يجيز الزحف الآلي",
+      "note": "فُحصت النسختان العربية والإنجليزية (HTTP 200)؛ لا حكم امتثال مباشر من الخصوصية."
+    },
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml\nSitemap: https://law.arbiter.sa/sitemap-articles.xml",
+      "note": "HTTP 200 text/plain 125 bytes؛ /circulars و/circular/<slug> مسموحة، /api/ محظور وغير مستخدم؛ لا Crawl-delay."
+    },
+    {
+      "url": "https://law.arbiter.sa/terms",
+      "quote": "HTTP 404 text/html — <title>غير موجود</title>",
+      "note": "لا توجد صفحة شروط استخدام منشورة على arbiter؛ /about و/privacy و/disclaimer و/sources و/developers و/faq كلها HTTP 200."
+    },
+    {
+      "url": "https://law.arbiter.sa/disclaimer",
+      "quote": "هذه المنصّة ليست مصدرًا رسميًّا للأنظمة واللوائح. النصّ المعتمد هو ما ينشره المصدر الرسمي ... ورابط المصدر مرفق في كل صفحة.",
+      "note": "HTTP 200؛ و/about تصف المنصة بأنها «ناقلٌ للمنشور الرسمي مع تحسينات عرض وبحث»؛ لم نجد بندًا يمنع حصد الفهرس العام."
+    },
+    {
+      "url": "https://law.arbiter.sa/circular/mt-circulars-3686",
+      "quote": "HTTP 200 text/html; canonical https://law.arbiter.sa/circular/mt-circulars-3686; isBasedOn https://mt.gov.sa/ar/guidelines-and-regulations#circulars; الملف الرسمي mt.gov.sa/mtweb/prod/uploads/18750_48_efee849577.pdf",
+      "note": "أحد 4 عناصر mt في _data/arbiter_items.json ولقطات assets/html/mt-circulars-3686.html؛ يربط المصدر الرسمي لكن sync_originals.py يحفظ الملف واللقطة محليًا."
+    }
+  ]
+}
