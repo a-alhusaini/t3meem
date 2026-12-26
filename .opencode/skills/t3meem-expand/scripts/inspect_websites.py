@@ -253,7 +253,13 @@ def _extract_json_links(page: str, base_url: str) -> tuple[list[dict[str, Any]],
                         t = pick(v, title_order)
                         break
             if u and t and not u.startswith(('#', 'mailto:', 'javascript:')):
-                href = up.urljoin(base_url, html.unescape(u))
+                # Compliance: only resolve path/absolute URLs. Relative fragments like
+                # moi's "ws=&lid=HomeDocs&iid=..." would join against the API base and
+                # produce disallowed paths (e.g. /api/MediaCenter/ws=... under
+                # robots "Disallow: /api/"); skip them instead.
+                u2 = html.unescape(u)
+                if u2.startswith(('/', '//', 'http://', 'https://')):
+                    href = up.urljoin(base_url, u2)
                 if href.startswith(('http://', 'https://')):
                     links.append(dict(href=href, text=norm_ws(html.unescape(cm.strip_tags(t))),
                                       title='', date=''))

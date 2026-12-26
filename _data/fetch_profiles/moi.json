@@ -49,5 +49,23 @@
     "feeds": [],
     "notes": "الفحص الحي (2026-12-26): https://www.moi.gov.sa/ يحوّل إلى https://moi.gov.sa/Pages/home?lang=ar&... (HTTP 200). robots.txt يسمح بـ / ويستثني معظم /api/ لكنه يعلن صراحة Allow لـ /api/MediaCenter/Documents و/api/MediaCenter/News و/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs و/api/Events/GetAnnouncements وغيرها، ويعلن Sitemap: https://moi.gov.sa/sitemap.xml. الواجهات المجرَّبة: /api/MediaCenter/Documents?lang=ar أعادت 200 application/json و5421 بايت و10 عناصر من أصل 11 (page=2 تعيد العنصر الأخير)، ومنها «تعليمات وارشادات حج عام 1447» و«وثيقة الشروط - كاميرات المراقبة الأمنية» و«منع تصوير أو نشر أو تداول معلومات...» و«إرشادات المحافظة على أمن وسلامة المعتمرين»؛ و/getMediaByURL على نطاق moi.gov.sa (وكذلك www) أعاد 200 application/pdf بحجم 6969500 بايت للمستند iid=33c51b03-9da0-4ee9-906b-26e6eec23765. /api/MediaCenter/News?page=1 أعادت 200 application/json و34393 بايت وtotalCount=367 وtotalPageCount=37، وبفحص الصفحات 1..37 وُجدت 21 نتيجة بكلمات (تعميم/تعليمات/ضوابط/لائحة/قرار/إجراءات) منها إعلان عقوبات مخالفي تعليمات الحج وإعلان إتاحة استقدام أسر الوافدين ودليل التعليمات والإرشادات للحج. /api/Events/GetAnnouncements أعاد 200 لكنه يحوي عنصر اختبار واحد فقط (title=test) فلا يُعتمد عليه. الصفحات /Pages/MediaCenter/documents و/Pages/MediaCenter/news و/Pages/MediaCenter/events تعيد 200 لكنها قشور HTML فارغة (183KB بلا محتوى) تعتمد على Portal SPA؛ وصفحة /Pages/AboutMoi/Rules_Regulations_and_guidelines تعيد 200 بلا عناصر (العنوان فقط)، وواجهة /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs تعيد 404 رغم ذكرها في robots.txt. لا توجد خلاصة RSS/Atom معلنة. TLS سليم (ssl_verify_result=0) ولا توجد ترويسات إلزامية أو WAF."
   },
-  "limits": "لا يوجد قسم HTML خادمي للتعاميم: المحتوى يُجلب من واجهات JSON فقط، والوثائق الرسمية المتاحة حالياً 11 مستند PDF فقط (وثائق/تعليمات عامة وليست أرشيف تعاميم الأحوال المدنية والمنافذ والأمن كاملاً). رابط التحميل في حقل url نسبي (ws=&lid=HomeDocs&iid=...) ويجب تركيبه على https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?<url>. الترقيم 10 عناصر لكل صفحة ويستخدم المعامل page (وليس pageNumber)؛ الأخبار 37 صفحة (367 عنصرًا) والوثائق صفحتان. واجهة الإعلانات GetAnnouncements شبه فارغة (عنصر اختبار واحد) وواجهة الأنظمة والتعليمات المذكورة في robots.txt ترجع 404؛ صفحة الأنظمة والتعليمات الحالية فارغة. بعض الإعلانات التنظيمية تُنشر ضمن الأخبار فقط فيلزم تصنيفها بالكلمات المفتاحية (تعميم/تعاميم/تعليمات/ضوابط/إجراءات/عقوبات/لائحة/قرار). لا توجد خلاصة RSS/Atom ولا حاجة لترويسات خاصة أو TLS fallback."
+  "limits": "لا يوجد قسم HTML خادمي للتعاميم: المحتوى يُجلب من واجهات JSON فقط، والوثائق الرسمية المتاحة حالياً 11 مستند PDF فقط (وثائق/تعليمات عامة وليست أرشيف تعاميم الأحوال المدنية والمنافذ والأمن كاملاً). رابط التحميل في حقل url نسبي (ws=&lid=HomeDocs&iid=...) ويجب تركيبه على https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?<url>. الترقيم 10 عناصر لكل صفحة ويستخدم المعامل page (وليس pageNumber)؛ الأخبار 37 صفحة (367 عنصرًا) والوثائق صفحتان. واجهة الإعلانات GetAnnouncements شبه فارغة (عنصر اختبار واحد) وواجهة الأنظمة والتعليمات المذكورة في robots.txt ترجع 404؛ صفحة الأنظمة والتعليمات الحالية فارغة. بعض الإعلانات التنظيمية تُنشر ضمن الأخبار فقط فيلزم تصنيفها بالكلمات المفتاحية (تعميم/تعاميم/تعليمات/ضوابط/إجراءات/عقوبات/لائحة/قرار). لا توجد خلاصة RSS/Atom ولا حاجة لترويسات خاصة أو TLS fallback. امتثال: الأرشيف link-only؛ لا تُحفَظ PDFs/HTML تحت assets/ دون موافقة خطية مسبقة من وزارة الداخلية، ولا يُنشر أي رابط إلكتروني للأرشيف قبل الإذن (انظر حقل compliance).",
+  "link_only": true,
+  "compliance": {
+    "verdict": "conditional",
+    "audit_date": "2026-12-26",
+    "restrictions": [
+      "شروط الاستخدام تمنع caching وإنشاء روابط إلكترونية دون موافقة خطية مسبقة من وزارة الداخلية (بند حقوق الملكية)؛ أي عنصر مؤرشفمستقبلًا يجب أن يكون link-only بمقتطف مختصر وإسناد رسمي، وبعد الحصول على إذن كتابي مسبق.",
+      "ممنوع تنزيل/تخزين/إعادة استضافة PDF أو HTML كامل علنًا دون إذن؛ الفحص يقتصر على البيانات الوصفية والوصف.",
+      "الاعتماد فقط على المسارات المعلنة في robots.txt: /api/MediaCenter/Documents و/api/MediaCenter/News و/sitemap.xml و/SharePointMedia/api/Home/GetMediaByURL؛ تجنّب /swagger/ و/App_Data/ و/Logs/ وبقية /api/ الداخلية، ولا يُتتبَّع حقل url النسبي (ws=...) تلقائيًا.",
+      "وتيرة منخفضة (~5 مصادر/دورة، كاش 900s، retries=1، معالجة متسلسلة) وتأخير مهذب بين الطلبات؛ لا زحف كامل لـ 1528 رابط sitemap ولا تنزيل PDFs تلقائيًا أثناء الفحص.",
+      "لا ترويسات تمويه متصفح؛ الوكيل t3meem-archive/1.0 + robots RFC 9309 longest-match مع Crawl-delay، وTLS صارم دون curl -k (الشهادة سليمة ssl_verify_result=0).",
+      "مراقبة دورية لتغيّر robots.txt أو شروط الاستخدام وإعادة التدقيق؛ لا كوكي/جلسة/تجاوز حماية."
+    ],
+    "evidence": [
+      "docs/tos/moi.md",
+      "_data/tos_profiles/moi.json"
+    ],
+    "written_permission_required_before_any_rehost_or_hyperlink": true
+  }
 }
