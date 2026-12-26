@@ -1,0 +1,39 @@
+{
+  "id": "lcgpa",
+  "authority": "هيئة المحتوى المحلي والمشتريات الحكومية",
+  "strategy": "sitemap",
+  "summary": "الموقع الرسمي (lcgpa.gov.sa) تطبيق Mendix أحادي الصفحة خلف جدار F5 WAF مع تحدي TSPD JavaScript؛ لا تُقدَّم روابط التعاميم/اللوائح في HTML الثابت ولا يوجد RSS/Atom أو JSON API عام يمكن جلبه بـ curl. أفضل مصدر رسمي مباشر قابل للجلب آليًا هو sitemap.xml (114 مسارًا: 57 عربيًا و57 إنجليزيًا) بالتقاطه بترويسة User-Agent متصفح كاملة، ويعطي مسارات الأقسام الرسمية (الأنظمة والتعليمات، التشريعات، السياسات، القائمة الإلزامية، الوثائق والنماذج)؛ أما محتوى التعاميم التفصيلي فيُحمَّل عبر واجهة Mendix الداخلية /xas/ بعد حل تحدي TSPD، لذا يلزم متصفح فعلي أو جلسة/كوكيز TSPD لحصد العناصر التفصيلية.",
+  "listing": "https://lcgpa.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://lcgpa.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [
+        "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+        "Accept: application/xml,text/xml,*/*;q=0.8",
+        "Accept-Language: ar,en;q=0.9"
+      ],
+      "note": "خريطة الموقع الرسمية (HTTP 200، application/xml، ~10.9KB، 114 عنوان <loc>) وتعطي مسارات الأقسام الرسمية تحت /Link/ar_SA/ و/Link/en_US/؛ تتطلب User-Agent متصفح كامل وإلا يرد F5 WAF بصفحة Request Rejected بحجم 244 بايت."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://lcgpa.gov.sa/Link/ar_SA/Systems___Guidelines",
+      "https://lcgpa.gov.sa/Link/ar_SA/Legislation",
+      "https://lcgpa.gov.sa/Link/ar_SA/Policy",
+      "https://lcgpa.gov.sa/Link/ar_SA/DocumentAndForms",
+      "https://lcgpa.gov.sa/Link/ar_SA/GuidenceManual",
+      "https://lcgpa.gov.sa/Link/ar_SA/MandatoryListNationalProducts",
+      "https://lcgpa.gov.sa/Link/ar_SA/Factories_National_Sources_of_Mandatory_List_Products",
+      "https://lcgpa.gov.sa/Link/ar_SA/News_and_Articles",
+      "https://lcgpa.gov.sa/Link/ar_SA/Media_Center",
+      "https://lcgpa.gov.sa/Link/ar_SA/Initiatives_Legislation",
+      "https://lcgpa.gov.sa/p/ar_SA/MandatoryListNationalProducts/Documents",
+      "https://lcgpa.gov.sa/Link/en_US/Systems___Guidelines"
+    ],
+    "feeds": [],
+    "notes": "sitemap.xml أعاد 114 عنوان <loc> (57 لـ ar_SA و57 لـ en_US) تحت /Link/<lang>/...، ومنها أقسام الأنظمة والتعليمات (Systems___Guidelines) والتشريعات (Legislation) والسياسات (Policy) والوثائق والنماذج (DocumentAndForms) والدليل الإرشادي (GuidenceManual) والقائمة الإلزامية (MandatoryListNationalProducts) ومصادرها الوطنية والأخبار والإعلام. صفحات /Link/... تعيد 301 إلى /p/<lang>/<page> ثم إلى /#/<lang>/<page>، وكلها تعيد نفس هيكل Mendix SPA (~20KB) مع سكربتات TSPD ولا تحتوي روابط تعاميم أو PDF في HTML الثابت. robots.txt يعلن Sitemap: https://lcgpa.gov.sa/sitemap.xml ويمنع /api/ و/mxapi/ و/login. المسارات الداخلية المحجوبة على curl: /mxclientsystem/mxui/mxui.js و/xas/ و/filetransfer/ تعيد صفحة Request Rejected (244 بايت، HTTP 200)؛ ويُحقن تحدي F5 TSPD (/TSPD/?type=18 وtype=17 وtype=20 مع كوكيز TSPD_101/TSPD_101_DID) في صفحات HTML. لا توجد خلاصة RSS/Atom ولا واجهة JSON عامة مكتشفة. صفحة الأخبار الرسمية المنشورة سابقًا ضمن نتائج البحث تحتوي إشارة إلى https://lcgpa.gov.sa/p/ar_SA/MandatoryListNationalProducts/Documents وهو مسار SPA لا يعيد محتوى في HTML. منصة التدريب الرسمية https://lcgpa.futurex.sa/mod/folder/view.php?id=1096 (Moodle) تستضيف مكتبة PDFs (القائمة الإلزامية واللوائح وآليات المحتوى المحلي) لكنها خلف Cloudflare (HTTP 403 لـ curl في الفحص) وليست قائمة تعاميم دورية."
+  },
+  "limits": "1) جدار F5 WAF يرفض الطلبات بلا User-Agent متصفح كامل بصفحة HTML بعنوان Request Rejected (HTTP 200، ~244 بايت) بما في ذلك curl الافتراضي وHEAD؛ ومع تكرار الطلبات السريعة يحجب عنوان الشبكة مؤقتًا (استمر الحجب ~10 دقائق في الفحص). 2) صفحات /p/ و/Link/ هي هيكل Mendix SPA فقط (لا تعاميم ولا روابط PDF في المصدر؛ رابط HTML واحد فقط) وتُحقن فيها سكربتات تحدي TSPD، لذا لا تصلح وحدها للاستخراج. 3) المحتوى التفصيلي يُحمَّل من واجهة Mendix /xas/ وملفات /mxclientsystem/ و/filetransfer/ التي يرفضها WAF لـ curl دون حل تحدي TSPD_101 عبر JavaScript؛ الحل العملي للحصد الكامل هو متصفح فعلي (Playwright/Chromium) ينفذ JS أو جلسة بكوكيز TSPD سارية. 4) sitemap.xml لا يتضمن روابط التعاميم التفصيلية بل مسارات الأقسام فقط، ولا يوجد RSS/Atom أو JSON API. 5) شهادة TLS صحيحة ولا حاجة إلى -k؛ الحجب ليس بسبب TLS. 6) robots.txt يمنع /api/ و/mxapi/."
+}
