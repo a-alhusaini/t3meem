@@ -1,0 +1,242 @@
+{
+  "id": "hrsd",
+  "authority": "وزارة الموارد البشرية والتنمية الاجتماعية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر وزارة الموارد البشرية والتنمية الاجتماعية (hrsd) على www.hrsd.gov.sa: بروفايل JSON عبر /api/proxy غير الموثق، وصفحتا HTML للقرارات والإعلانات، وخلاصة RSS في feeds.json، وقائمة الأخبار في authorities.json، إضافةً إلى مكوّني المجمّعات المشتركين bawadir.io وrufof.com اللذين يحتويان عناصر HRSD. robots.txt يعيد HTTP 200 بسياسة User-agent: * وAllow: / فقط بلا أي Disallow ولا Crawl-delay، لذا فكل المسارات المستخدمة مسموحة وفق RFC 9309. صفحة الشروط والأحكام /how-use (والنسخة الإنجليزية /en/how-use) لا تمنع الحصد أو الزحف الآلي صراحةً، لكنها تمنع «اعتراض أو محاولة اعتراض التشغيل الصحيح» وفرض «حمل غير معقول» وتقصر الاستفادة على الاستعمال الشخصي وغير الربحي مع الإسناد، وتمنع النسخ/النقل/إعادة الطبع/التحميل/التوزيع/العرض العلني للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة. لا يوجد حاليًا أي سند HRSD في الأرشيف (0 عنصر في circulars.json وmanual_items.json، وخلاصة feeds_window روابط فقط)، فلا توجد إعادة استضافة فعلية. المخاطر المتبقية: استدعاء واجهة /api/proxy الداخلية غير الموثقة، وترويسة User-Agent متصفح Chrome مزيفة، وغياب فحص robots/Crawl-delay برمجيًا وسقوط TLS غير الآمن في common.py، واحتمال إعادة نشر PDF/HTML مستقبلًا رغم قيد الحقوق. كما تُسجَّل مخالفة شروط bawadir.io (البند 8b) وrufof.com (البند 6) للحصد الآلي كمسألة GLOBAL/SHARED لا تحدد حكم hrsd لوجود مكشطة رسمية مباشرة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/hrsd.json — البروفايل الرسمي (واجهة Stelios JSON عبر /api/proxy وصفحتا HTML)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
+        "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=1&langcode=ar",
+        "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=2&langcode=ar",
+        "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/announcement/compiled&page=0&langcode=ar&view_args=all",
+        "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions",
+        "https://www.hrsd.gov.sa/media-center/announcements",
+        "https://www.hrsd.gov.sa/sites/default/files/2026-12/110550.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.hrsd.gov.sa/robots.txt (وhttps://hrsd.gov.sa/robots.txt يحوّل إليه) يعيد HTTP 200 text/plain 77 bytes: «User-agent: *\\nAllow: /\\n\\nSitemap: https://www.hrsd.gov.sa/sitemap.xml». لا توجد أي قاعدة Disallow ولا Crawl-delay؛ وفق RFC 9309 longest-match فإن /api/proxy و/knowledge-centre/... و/media-center/... و/sites/default/files/... كلها مطابقة لقاعدة Allow: / ومسموحة لكلٍّ من common.UA (Chrome 122) ولأي UA في البروفايل. الطلبات الحية أعادت 200: صفحة API page=0 ‏153,842 bytes JSON، page=1 ‏155,799 bytes JSON، page=2 ‏122,707 bytes JSON، وإعلانات page=0 ‏~150KB JSON؛ صفحة القرارات HTML 36,511 bytes، صفحة الإعلانات 36,805 bytes، وملف 110550.pdf ‏281,368 bytes application/pdf يبدأ بـ %PDF-1.6؛ TLS متحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.hrsd.gov.sa/how-use",
+        "https://www.hrsd.gov.sa/en/how-use"
+      ],
+      "terms_findings": "صفحة «الاستخدام وإخلاء المسؤولية» /how-use (HTTP 200، 33,654 bytes) تنص على «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الموارد البشرية والتنمية الاجتماعية» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وهي لا تمنع الحصد/الزحف الآلي صراحةً لكنها تحظر العبث بالتشغيل والحمل المفرط. وتنص على «فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة ... مع ضرورة الإشارة إلى أن بوابة وزارة العمل والتنمية الاجتماعية هي مصدر ذلك المحتوى» وعلى أنه «فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية ... للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». النسخة الإنجليزية /en/how-use تؤكد: «it is only allowed for personal and non-profit usage ... meanwhile underscoring the fact that the Ministry of Social Affairs Portal is the source» و«it is not allowed under any circumstances to sell, license, rent, modify, copy, imitate, re-print, download, advertise, transfer, distribute, publicly display ... for audience or commercial purposes without obtaining a previous written acceptance». المسار /api/proxy?path=/api/v1/stelios/... هو واجهة داخلية غير موثقة يستدعيها ترقيم الموقع (Stelios AJAX)؛ استدعاؤها الحالي 6 طلبات لكل دورة خفيف ولا يشكل حملاً غير معقول، لكنه ليس API عامًا موثقًا وقد يتغير.",
+      "issues": [
+        "يستخدم /api/proxy?path=/api/v1/stelios/... وهي واجهة داخلية غير موثقة تابعة للموقع وليست API عامة معلنة",
+        "البروفايل يدعو لمزيد من الصفحات (0..6 للإعلانات و0..2 للقرارات) دون حد معدل أو تأخير صريح؛ حاليًا fetch_urls تذكر 5 مسارات API/HTML فقط",
+        "الطلبات تمر عبر common.py بترويسة User-Agent متصفح Chrome 122 مزيفة بلا هوية t3meem وجهة اتصال",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay قبل الطلبات (السماح الحالي من سياسة Allow: /)",
+        "الشروط تقصر الاستفادة على الاستعمال الشخصي/غير الربحي مع الإسناد وتمنع النسخ/إعادة النشر للجمهور دون إذن كتابي مسبق؛ أي تنزيل/إعادة استضافة PDFs أو لقطات HTML مستقبلًا يعرض المشروع لخطر حقوق النشر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/feeds.json (hrsd_news) + harvest_feeds.py — خلاصة RSS الرسمية للأخبار",
+      "strategy": "rss",
+      "urls": [
+        "https://www.hrsd.gov.sa/ar/rss.xml",
+        "https://www.hrsd.gov.sa/rss.xml",
+        "https://www.hrsd.gov.sa/media-center/news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: User-agent: * / Allow: / بلا Disallow ولا Crawl-delay؛ /ar/rss.xml و/rss.xml و/media-center/news/... مسموحة. الطلب الحي https://www.hrsd.gov.sa/ar/rss.xml أعاد 200 ويحوّل إلى https://www.hrsd.gov.sa/rss.xml (application/xml، 42,363 bytes، RSS 2.0، 50 عنصرًا)، وhttps://www.hrsd.gov.sa/rss.xml أعاد 200 application/xml 42,340 bytes.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.hrsd.gov.sa/how-use",
+        "https://www.hrsd.gov.sa/en/how-use"
+      ],
+      "terms_findings": "الخلاصة RSS منشورة رسميًا للعامة في <link rel=alternate> بالصفحة الرئيسية و/rss.xml؛ لا يوجد في /how-use بند يمنع قراءة الخلاصة أو الحصد الآلي، لكن تبقى قيود الاستعمال الشخصي/غير الربحي مع الإسناد ومنع إعادة النشر العلني سارية على عناوين الأخبار ومحتواها. عناصر الخلاصة تحمل روابط <link> تشير إلى http://backend-prod.backend.svc.cluster.local (نطاق داخلي غير قابل للوصول) بينما يحمل <title> رابط https://www.hrsd.gov.sa/media-center/news/... الصحيح؛ harvest_feeds.py يفضّل رابط href داخل العنوان. feeds_window.json يحتوي 50 عنصرًا روابط فقط بلا إعادة استضافة.",
+      "issues": [
+        "روابط <link> في RSS تشير إلى النطاق الداخلي backend-prod.backend.svc.cluster.local بدل الموقع العام (يُعالجها السكربت جزئيًا عبر href في العنوان)",
+        "harvest_feeds.py يستدعي common.fetch بترويسة Chrome مزيفة ولا يفحص robots.txt أو Crawl-delay",
+        "لا توجد إعادة استضافة لمحتوى RSS؛ _data/feeds_window.json يحفظ العناوين والروابط والوصف المختصر فقط"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (hrsd) + inspect_websites.py / monitor.py / coverage_audit.py — قائمة الأخبار والفحص الدوري",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.hrsd.gov.sa/media-center/news",
+        "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations",
+        "https://www.hrsd.gov.sa/ministry/about-ministry/policies-strategies"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 77 bytes، User-agent: * / Allow: /، بلا Crawl-delay): /media-center/news و/knowledge-centre/decisions-and-regulations و/ministry/about-ministry/policies-strategies كلها مسموحة. الطلبات الحية أعادت 200 text/html: الأخبار 39,421 bytes، القرارات والأنظمة 202,198 bytes في inspection_state، السياسات 153,669 bytes.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.hrsd.gov.sa/how-use",
+        "https://www.hrsd.gov.sa/en/how-use"
+      ],
+      "terms_findings": "inspect_websites.py يقرأ قائمة authorities.json ثم يعتمد تلقائيًا على _data/fetch_profiles/hrsd.json إن وُجد (لذا يستدعي أيضًا مسارات /api/proxy في البروفايل) ويتبع حتى صفحتين داخليتين ذات صلة. جميعها صفحات عامة بلا تسجيل دخول أو تجاوز CAPTCHA/WAF؛ لا يوجد بند يمنع الزيارة الآلية للصفحات العامة، لكن الشروط تقيد النسخ وإعادة النشر العلني وتطلب الإسناد للاستعمال غير الربحي. coverage_audit.py لا يجلب الموقع مباشرة بل يقرأ sweep_log/inspection_state؛ monitor.py يشغّل الفحص الدوري وharvest_feeds.py وwatch_indexes.py.",
+      "issues": [
+        "inspect_websites.py يجلب 5-6 مصادر من البروفايل (بما فيها /api/proxy غير الموثق) ويضيف صفحات مكتشفة، بلا فحص robots/Crawl-delay",
+        "الجدولة العامة تستخدم threads=12 على مستوى جميع الجهات (طلبات hrsd داخل جهة واحدة متسلسلة عبر common.fetch_page) مع كاش 900 ثانية وretries=1، فالحمل على hrsd خفيف نسبيًا",
+        "لا يوجد تحقق آلي من توافق الشروط/robots قبل الفحص"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
+        "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions",
+        "https://www.hrsd.gov.sa/media-center/announcements",
+        "https://www.hrsd.gov.sa/media-center/news",
+        "https://www.hrsd.gov.sa/ar/rss.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page يجلب كل مسارات hrsd عبر curl -L --compressed مع -A common.UA؛ جميعها مسموحة في robots.txt (User-agent: * / Allow: / بلا Disallow أو Crawl-delay). الطلبات الحية نجحت بـ TLS متحقق (ssl_verify_result=0) دون tls_insecure.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.hrsd.gov.sa/how-use",
+        "https://www.hrsd.gov.sa/en/how-use"
+      ],
+      "terms_findings": "common.py لا يقرأ robots.txt ولا يفرض Crawl-delay، ويستخدم UA متصفح Chrome 122 مزيفًا غير وصفي، ويتيح insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ شهادة (لم يُستخدم فعليًا مع hrsd لأن TLS يتحقق). الشروط تحظر «الحمل غير المعقول»؛ السلوك الحالي خفيف (كاش TTL=900 ثانية، retries=1، timeout 20-35 ثانية، طلبات متسلسلة للجهة) فلا يخالف بند الحمل.",
+      "issues": [
+        "User-Agent متصفح Chrome 122 مزيف غير وصفي بلا هوية t3meem أو بريد تواصل",
+        "لا فحص برمجي لـ robots.txt ولا التزام بـ Crawl-delay (السماح الحالي صدفةً بسبب Allow: /)",
+        "insecure_fallback=True يسمح بإنزال TLS غير آمن صامتًا عبر curl -k عند أي خطأ شهادة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io يعرض mhrsd بـ 30 عنصرًا)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/mhrsd?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد 200 text/plain 283 bytes: User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/browse? و/*?*partial= و/*?*count= ومسارات تسجيل/إلغاء؛ مسار /en/regulators/mhrsd?... مسموح في robots. لا Crawl-delay. الطلب الحي لصفحة mhrsd أعاد 200 text/html 11,905 bytes.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (HTTP 200، 7,775 bytes) البند 8 Acceptable use تنص صراحةً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا وشروط bawadir البند 8(b) تمنع scrape/crawl/automated means؛ _data/bawadir_window.json يضم 30 عنصرًا بمعرّف mhrsd (منها مصادر hrsd.gov.sa)",
+        "لا تُستخدم هذه المخالفة وحدها لتحديد حكم hrsd لأن للجهة بروفايل/مكشطة رسمية مباشرة، لكنها مخالفة مشتركة يجب معالجتها على مستوى المشروع"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "GLOBAL/SHARED — watch_indexes.py / _data/watch_state.json (rufof.com فهرس hrsd)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%B1%D8%AF%20%D8%A7%D9%84%D8%A8%D8%B4%D8%B1%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D9%86%D9%85%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AC%D8%AA%D9%85%D8%A7%D8%B9%D9%8A%D8%A9"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://rufof.com/robots.txt يعيد 200 text/plain (2,071 bytes): User-Agent: * / Allow: / مع Disallow لـ /admin و/account و/api/ و/login و/register و/search و/documents و/create و/shelves وغيرها، وكتلة حظر كاملة لزواحف الذكاء الاصطناعي (ClaudeBot وGPTBot وCCBot وغيرها Disallow: /). مسار /التعاميم/الجهات/وزارة الموارد... غير مطابق لأي Disallow لوكيل common.UA؛ الطلب الحي أعاد 200 text/html 20,153 bytes. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85"
+      ],
+      "terms_findings": "شروط rufof.com (HTTP 200، 15,740 bytes، آخر تحديث 2026/10/02) البند 6 «ما لا يجوز» تنص: «يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي...»؛ والبند 7 يحمي ما أنشأته رفوف (الترتيب والفهرسة والعرض) ويمنع نسخه أو توزيعه إلا بإذن مكتوب. watch_indexes.py يسحب فهرس hrsd دوريًا عبر common.fetch.",
+      "issues": [
+        "GLOBAL/SHARED: watch_indexes.py يجلب فهرس rufof آليًا لـ hrsd (79 تعميمًا في watch_state) بينما شروط rufof البند 6 تمنع سحب المحتوى آليًا (Scraping) صراحةً",
+        "لا تُستخدم هذه المخالفة وحدها لتحديد حكم hrsd لأن للجهة مكشطة رسمية مباشرة، لكنها مسألة مشتركة يجب معالجتها على مستوى المشروع"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ www.hrsd.gov.sa يعيد HTTP 200 (text/plain، 77 bytes) بسياسة User-agent: * وAllow: / فقط بلا أي Disallow ولا Crawl-delay؛ جميع المسارات المستخدمة (بما فيها /api/proxy و/knowledge-centre/ و/media-center/ و/sites/default/files/) مسموحة وفق RFC 9309 لكلٍّ من common.UA وأي UA في البروفايل.",
+    "صفحة الشروط والأحكام /how-use (HTTP 200، 33,654 bytes) والنسخة الإنجليزية /en/how-use (HTTP 200، 31,056 bytes) لا تمنعان الحصد أو الزحف الآلي بعبارة صريحة، لكنهما تحظران اعتراض التشغيل الصحيح وفرض حمل غير معقول، وتقصران الاستفادة على الاستعمال الشخصي وغير الربحي مع الإسناد، وتمنعان النسخ/إعادة النشر/العرض العلني للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة.",
+    "الأرشيف الحالي لا يحتوي أي عنصر HRSD: _data/circulars.json (50 سندًا) و_data/manual_items.json (29 سندًا) بلا أي ذكر لـ hrsd.gov.sa، و_data/feeds_window.json (50 خبرًا من RSS) يحفظ العناوين والروابط فقط بلا إعادة استضافة PDF/HTML؛ لذا لا توجد حاليًا إعادة نشر علنية لمحتوى hrsd.",
+    "البروفايل يعتمد واجهة /api/proxy?path=/api/v1/stelios/... الداخلية غير الموثقة التي يستدعيها ترقيم الموقع؛ هي مسموحة في robots.txt لكنها ليست API عامة موثقة وقد تتغير بنية Stelios، والمصادر البديلة هي صفحات HTML الرسمية وخلاصة RSS.",
+    "خلاصة RSS في _data/feeds.json (hrsd_news) تعمل: /ar/rss.xml يحوّل 302/200 إلى /rss.xml (RSS 2.0، 50 عنصرًا)، وروابط <link> تشير خطأً إلى http://backend-prod.backend.svc.cluster.local بينما يحمل <title> رابط الموقع الصحيح؛ harvest_feeds.py يستخرج رابط العنوان.",
+    "مكوّنات HTTP المشتركة (common.py وinspect_websites.py وharvest_feeds.py) تستخدم User-Agent متصفح Chrome 122 مزيفًا غير وصفي، ولا تفحص robots.txt أو Crawl-delay برمجيًا، وتتيح insecure_fallback=True (curl -k) عند فشل TLS؛ TLS لـ hrsd يتحقق دون -k فعليًا.",
+    "السلوك خفيف: طلبات متسلسلة للجهة، كاش TTL=900 ثانية، retries=1، timeout 20-35 ثانية، و5-6 مسارات في البروفايل؛ لا SharePoint _api ولا Strapi ولا search proxy ولا CAPTCHA/login/WAF bypass ولا تنزيل تلقائي لملفات PDF أثناء الفحص (EXCLUDE_EXT).",
+    "المرشحات المسبقة لصفحات الشروط (policies-strategies وe-participation/763067 وopen-data وrbic وdata-and-statistics وfreedom-information-policy وfunctional-data-quality-index وrequestforshare) فُحصت حيًا؛ صفحة الشروط الفعلية هي /how-use مع سياسة الخصوصية /ministry/about-ministry/policies-strategies/policies/privacy-policy وسياسة البيانات المفتوحة /knowledge-centre/data-and-statistics/open-data/69741. سياسة البيانات المفتوحة تسمح بالاستخدام المجاني مع الإشارة إلى رابط البوابة وعدم تحريف البيانات وعدم الإيحاء بأن المستخدم جهة رسمية، لكنها تخص البيانات المفتوحة الإحصائية لا إعادة نشر الوثائق الرسمية.",
+    "سياسة الخصوصية (HTTP 200، 32,999 bytes) تشرح معالجة البيانات الشخصية والكوكيز ولا تحظر الحصد الآلي؛ صفحة أمن المعلومات /729863 (HTTP 200، 27,728 bytes) عامة توجيهية بلا منع حصد؛ صفحة /information-security-policy أعادت 404.",
+    "GLOBAL/SHARED: bawadir.io البند 8(b) وrufof.com البند 6 يمنعان الحصد الآلي صراحةً، بينما bawadir_probe.py وwatch_indexes.py يسحبان بيانات hrsd من bawadir (30 عنصرًا) وrufof (79 تعميمًا). تُسجَّلان كمسألتين مشتركتين ولا تحددان حكم hrsd لوجود مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [
+    "الاكتفاء بالربط إلى المصدر الرسمي مع الإسناد الصريح (وزارة الموارد البشرية والتنمية الاجتماعية + رابط البوابة/الوثيقة) وعدم إعادة نشر ملفات PDF أو لقطات HTML كاملة علنًا لمحتوى hrsd إلا بعد موافقة خطية مسبقة من الوزارة؛ أي إضافة مستقبلية لسندات hrsd يجب أن تكون روابط ومقتطفات وصفية فقط.",
+    "استبدال User-Agent المتصفح المزيف في common.py والبروفايل بوكيل وصفي مثل t3meem-archive/1.0 (+contact).",
+    "إضافة فحص برمجي لـ robots.txt واحترام Crawl-delay/تأخير مهذب قبل الطلبات في common.fetch_page، وتسجيل نتيجة الفحص.",
+    "تقييد insecure_fallback في common.py بحيث لا يُسمح بـ curl -k تلقائيًا إلا باستثناء موثق ومُسجّل؛ TLS الحالي لـ hrsd يتحقق دون -k.",
+    "تخفيض الاعتماد على واجهة /api/proxy الداخلية غير الموثقة: استخدام صفحات HTML الرسمية و/أو خلاصة RSS كمصدر أساسي أو موثق، وعدم زيادة معدل الصفحات (0..6) دون تأخير وسقف واضح.",
+    "إيقاف/تعديل سحب bawadir.io وrufof.com الآلي في bawadir_probe.py وwatch_indexes.py التزامًا بشروطهما (GLOBAL/SHARED)، أو الحصول على إذن مناسب."
+  ],
+  "mitigations": [
+    "الإبقاء على الأرشيف الحالي خاليًا من إعادة استضافة أي PDF/HTML لـ hrsd، والاكتفاء بالروابط الرسمية والبيانات الوصفية والعناوين المختصرة.",
+    "حفظ حقل source الرسمي ورابط الوثيقة في كل عنصر مستقبلي، وإضافة إشعار إسناد واضح للوزارة مع رابط الصفحة الرسمية.",
+    "الاستفادة من سياسة البيانات المفتوحة للبيانات الإحصائية فقط ضمن حدودها (عدم التحريف، الإشارة إلى رابط البوابة، عدم الإيحاء بالصفة الرسمية)، وعدم اعتبارها ترخيصًا لإعادة نشر القرارات/التعاميم PDF.",
+    "إبقاء الوتيرة منخفضة: كاش 900 ثانية، retries=1، طلبات متسلسلة للجهة، وعدم إضافة تنزيل تلقائي لملفات PDF أثناء الفحص الدوري.",
+    "مراجعة دورية لـ /how-use وrobots.txt وأي تحديث للشروط وتسجيل النتيجة في _data/sweep_log.json."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.hrsd.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nSitemap: https://www.hrsd.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain charset=UTF-8 77 bytes (وhttps://hrsd.gov.sa/robots.txt يحوّل إلى نفس الملف)؛ لا Disallow ولا Crawl-delay؛ جميع المسارات المستخدمة مسموحة."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/how-use",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الموارد البشرية والتنمية الاجتماعية. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية",
+      "note": "HTTP 200 text/html 33,654 bytes؛ «الاستخدام وإخلاء المسؤولية»: يحظر العبث بالتشغيل والحمل غير المعقول، ولا يمنع الحصد الآلي صراحةً."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/how-use",
+      "quote": "فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة وزارة العمل والتنمية الاجتماعية هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية ... للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة",
+      "note": "HTTP 200 33,654 bytes؛ يقصر الاستفادة على الشخصي/غير الربحي مع الإسناد ويمنع النسخ والتوزيع والعرض العلني دون موافقة خطية مسبقة (تاريخ آخر تحديث للصفحة 2026/08/11)."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/en/how-use",
+      "quote": "it is only allowed for personal and non-profit usage to benefit from the Portal’s content and any information published in it, meanwhile underscoring the fact that the Ministry of Social Affairs Portal is the source of that content and information. Furthermore, it is not allowed under any circumstances to sell, license, rent, modify, copy, imitate, re-print, download, advertise, transfer, distribute, publicly display, edit, or create works derived from any of this portal's materials or content for audience or commercial purposes without obtaining a previous written acceptance",
+      "note": "HTTP 200 text/html 31,056 bytes؛ النسخة الإنجليزية تؤكد قيود الاستخدام غير الربحي مع الإسناد ومنع النسخ/النشر العلني دون موافقة كتابية."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/ministry/about-ministry/policies-strategies/policies/privacy-policy",
+      "quote": "سياسة الخصوصية ... تجمع الوزارة البيانات الشخصية من خلال ما يتم تقديمه منك مباشرة ... كما يتم جمع البيانات الشخصية منك بطريقة غير مباشرة، من خلال تقنيات ملفات تعريف الارتباط (Cookies)",
+      "note": "HTTP 200 text/html 32,999 bytes؛ سياسة الخصوصية لا تمنع الحصد الآلي ولا تعطي رخصة إعادة نشر."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/knowledge-centre/data-and-statistics/open-data/69741",
+      "quote": "ينبغي الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الخاص بالوزارة للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها. ... لا يحق استخدام البيانات بطريقة توحي بأن المستخدم هو جهة رسمية",
+      "note": "HTTP 200 text/html 28,739 bytes؛ سياسة استخدام البيانات المفتوحة تسمح بالاستخدام المجاني مع الإسناد وعدم التحريف، وتخص البيانات الإحصائية المفتوحة."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
+      "quote": "{\"stelios_ajax_response\":true,\"commands\":[{\"command\":\"update",
+      "note": "HTTP 200 application/json (153,842 bytes body)؛ واجهة Stelios AJAX الداخلية غير الموثقة مستخدمة من البروفايل؛ page=1 وpage=2 أعادت 200 JSON بحجم 155,799 و122,707 bytes."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/ar/rss.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<rss xmlns:dc=\"http://purl.org/dc/elements/1.1/\" version=\"2.0\" xml:base=\"http://backend-prod.backend.svc.cluster.local/\">",
+      "note": "HTTP 200 application/xml 42,363 bytes بعد تحويل 302/200 إلى https://www.hrsd.gov.sa/rss.xml؛ 50 عنصرًا؛ <link> يشير للنطاق الداخلي backend-prod وال<title> يحمل رابط media-center/news الصحيح."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/sites/default/files/2026-12/110550.pdf",
+      "quote": "%PDF-1.6",
+      "note": "HTTP 200 application/pdf 281,368 bytes؛ PDF قرار رسمي مذكور كمثال في discovered بالبروفايل ولا يوجد أي عنصر hrsd مؤرشف أو معاد استضافته في circulars.json."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 7,775 bytes؛ مخالفة GLOBAL/SHARED لباوادر (30 عنصر mhrsd في bawadir_window.json) ولا تحدد حكم hrsd."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/",
+      "note": "HTTP 200 text/plain 283 bytes؛ مسار /en/regulators/mhrsd مسموح في robots لكنه ممنوع تعاقديًا في شروط bawadir."
+    },
+    {
+      "url": "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85",
+      "quote": "6 . ما لا يجوز يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي.",
+      "note": "HTTP 200 text/html 15,740 bytes (آخر تحديث 2026/10/02)؛ مخالفة GLOBAL/SHARED لرفوف (79 تعميم hrsd في watch_state) ولا تحدد حكم hrsd."
+    },
+    {
+      "url": "https://rufof.com/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account/\nDisallow: /api/",
+      "note": "HTTP 200 text/plain 2,071 bytes؛ مسار فهرس hrsd مسموح لوكيل common.UA لكن الشروط تمنع السحب الآلي."
+    }
+  ]
+}
