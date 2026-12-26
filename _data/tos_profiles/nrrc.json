@@ -1,0 +1,243 @@
+{
+  "id": "nrrc",
+  "authority": "هيئة الرقابة النووية والإشعاعية (NRRC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "تدقيق حي لموقع هيئة الرقابة النووية والإشعاعية (nrrc.gov.sa) أظهر أن robots.txt يعيد HTTP 200 (369 بايت، User-agent: *، Allow:/، Disallow لمسارات Umbraco الإدارية /umbraco و/umbracobackoffice و/App_Plugins و/bin و/Config/Views/umbraco_client، وبلا Crawl-delay)؛ جميع المسارات المستخدمة فعليًا (/ وأقسام «الإطار القانوني» و«المركز الإعلامي» وصفحة «اللوائح الفنية الخاصة» المكتشفة و/media/*.pdf وصفحات الشروط) مسموحة وفق RFC 9309 longest-match ولا يوجد أي مسار Disallowed. شروط الاستخدام (/ar/عام/شروط-الاستخدام/ و/en/generic/terms-of-use/، HTTP 200) لا تحظر scraping/crawling/bots صراحةً، لكنها تقيد الاستخدام بالاستخدام الشخصي وتمنع اعتراض التشغيل والحمل الكبير والإضرار بسلامة المعلومات/استمرار توفرها، وتذكر تحميل/رفع ملفات لا يملكها المستخدم أو لا يملك ترخيصها. صفحة حقوق الملكية الفكرية (/ar/عن-الهيئة/حقوق-الملكية-الفكرية/ و/en/about-nrrc/intellectual-property-rights/، HTTP 200) تسمح بالاطلاع والاستفادة للأغراض الشخصية أو غير التجارية مع الإسناد وعدم التحريف أو الإيحاء بغير الهيئة، وتمنع نسخ/إعادة إنتاج/تعديل/نشر/توزيع/استغلال أي جزء لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة. الأرشيف الحالي لا يعيد استضافة أي PDF أو HTML من nrrc (0 عناصر في circulars.json/manual_items.json/arbiter_items.json ولا أصول nrrc في assets) لكن المخاطر قائمة: common.UA متصفح Chrome/122 مزيف، لا فحص برمجي لـ robots/Crawl-delay، insecure_fallback (-k) موجود افتراضيًا وإن لم يُستخدم لأن TLS يتحقق، والنقطة المكتشفة /ar/.../اللوائح-الفنية-الخاصة/ تُجلب ضمن follow، مع حاجة لإذن كتابي قبل أي أرشفة/إعادة نشر كاملة مستقبلًا. كما تُسجَّل مخالفة GLOBAL/SHARED لشروط بوادر (nrrc مدرج في لقطة بوادر بـ3 عناصر وفي تغطية auth:nrrc) دون أن تحدد حكم nrrc لوجود بروفايل رسمي مباشر. الحكم conditional مع تغييرات ومتابعة موثقة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/nrrc.json — fetch_urls[0..3] + discovered.circular_urls (صفحات HTML وأصول /media/*.pdf وأخبار) عبر inspect_websites.py/verify_site_profile.py/common.py",
+      "strategy": "html-section",
+      "urls": [
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9/",
+        "https://nrrc.gov.sa/media/urhhiglh/nrrc-r-03_rev-01_ar.pdf",
+        "https://nrrc.gov.sa/media/x1vnsgo0/nrrc-r-01_rev-01_ar.pdf",
+        "https://nrrc.gov.sa/media/bkphwix2/development-of-security-plan-for-radioactive-materialv012233.pdf",
+        "https://nrrc.gov.sa/media/4o0p3kxp/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-2.pdf",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF%D8%A9-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://nrrc.gov.sa/robots.txt يعيد HTTP/2 200 text/plain (369 بايت، Last-Modified Mon, 21 Sep 2026 06:18:18 GMT). القواعد: User-agent: * ثم Allow:/ (بلا مسافة بعد النقطتين؛ صيغة RFC 9309 تسمح بذلك) ثم Disallow: /umbraco و/umbracobackoffice و/App_Plugins و/bin و/config و/umbraco_client و/Views ثم Sitemap: https://nrrc.gov.sa/sitemap.xml؛ لا يوجد Crawl-delay. وفق RFC 9309 longest-match لكل من common.UA المزيف (Chrome/122) ولوكيل وصفي: جميع المسارات المستخدمة (/ar/... و/media/... والجذر /) لا تبدأ بأي Disallow (أطول قاعدة مطابقة هي Allow:/ طول 1) => Allowed. حتى لو تجاهل مُحلل صارم السطر Allow:/ بلا مسافة فلا توجد قاعدة Disallow مطابقة لهذه المسارات => تبقى Allowed. التحقق الحي: الأقسام الأربعة HTTP 200 عبر common.fetch_page بلا -k (125,113 / 97,963 / 94,849 / 322,459 بايت؛ tls_insecure=false)، وصفحة اللوائح الفنية بها 62 href PDF (46 رابطًا فريدًا)، والأدلة 26 href PDF، والأنظمة 6 روابط PDF، والأخبار 0 PDF و124 رابطًا. الروابط المكتشفة /media/*.pdf أعادت HTTP 200 application/pdf (مثل nrrc-r-03_rev-01_ar.pdf بحجم 1,685,052 بايت) وssl_verify_result=0. لا مسار Disallowed مستخدم؛ /umbraco ونحوه غير مستخدمة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/",
+        "https://nrrc.gov.sa/en/generic/terms-of-use/",
+        "https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/",
+        "https://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/",
+        "https://nrrc.gov.sa/ar/عام/سياسة-الخصوصية/",
+        "https://nrrc.gov.sa/en/generic/privacy-policy/",
+        "https://nrrc.gov.sa/ar/عن-الهيئة/حدود-المسؤولية/",
+        "https://nrrc.gov.sa/ar/البيانات-المفتوحة-والمصادر-العامة/البيانات-المفتوحة/",
+        "https://nrrc.gov.sa/en/open-data/open-data/"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية: https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/ (HTTP 200 HTML 86,829 بايت) وhttps://nrrc.gov.sa/en/generic/terms-of-use/ (HTTP 200 HTML 65,656 بايت، آخر تعديل 24/09/2026). لا يوجد بند صريح يمنع scraping/crawling/bots/data mining. تنص: «إن الموقع الإلكتروني الخاص بهيئة الرقابة النووية والإشعاعية وما فيه من خدمات ومواقع فرعية أخرى متاح للإستخدام الشخصي» و«يخضع الدخول والاستخدام لهذا الموقع أو لأحدى خدماته أو مواقعه الفرعية لبنود وشروط الاستخدام وللأنظمة المطبقة في المملكة العربية السعودية»؛ ومن قيود الاستخدام: «تحميل أو رفع ملفات تحتوي على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك، أو لا تملك ترخيصاً بشأنها»، «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة»، «القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للموقع الإلكتروني»، «القيام بكل ما من شأنه التأثير على سلامة المعلومات في الموقع أو موثوقيتها أو استمرار توفرها». النسخة الإنجليزية تقابلها: «The official website ... is available for personal use» و«Uploading or downloading files that contain software, materials, data, or information that you do not own or for which you do not have a valid license» و«Using any means, software, or procedure to intercept or attempt to intercept the proper operation of the Commission’s website» و«Taking any action that imposes an excessive load on the website’s infrastructure». صفحة حقوق الملكية الفكرية https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/ (HTTP 200 HTML 82,096 بايت، آخر تعديل 22/09/2026) وhttps://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/ (HTTP 200 HTML 64,566 بايت) تنص: «جميع المحتويات والمواد المنشورة على الموقع الإلكتروني لهيئة الرقابة النووية والإشعاعية، بما في ذلك النصوص والوثائق والصور والشعارات والتصاميم والمواد الرقمية الأخرى، مملوكة للهيئة أو مرخص للهيئة باستخدامها... ويجوز الاطلاع على محتوى الموقع والاستفادة منه للأغراض الشخصية أو غير التجارية، شريطة عدم تحريفه أو استخدامه على نحو يوهم بصدوره من غير الهيئة، مع الإشارة إلى الهيئة بوصفها مصدرًا للمحتوى عند إعادة الاستخدام المسموح به. ولا يجوز نسخ أو إعادة إنتاج أو تعديل أو نشر أو توزيع أو استغلال أي جزء من محتوى الموقع لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة من الهيئة». الإنجليزية: «The website content may be accessed and used for personal or non-commercial purposes, provided that it is not altered or used in a manner that implies it was issued by any entity other than the Commission. Proper attribution to the Commission as the source must be given when reuse is permitted. No part of the website content may be copied, reproduced, modified, published, distributed, or otherwise exploited for commercial, institutional, or media purposes without prior written consent from the Commission.» صفحة البيانات المفتوحة https://nrrc.gov.sa/ar/البيانات-المفتوحة-والمصادر-العامة/البيانات-المفتوحة/ وhttps://nrrc.gov.sa/en/open-data/open-data/ (HTTP 200) تجيز إعادة استخدام البيانات المفتوحة بشرط الإسناد وعدم التحريف وعدم الإيحاء بصفة رسمية وعدم الاستخدام غير المشروع، لكنها تخص مجموعات البيانات المفتوحة المنشورة عبر البوابة الوطنية (XLS/CSV/JSON/XML) وليست ترخيصًا عامًا لكل الأخبار/اللوائح PDF. صفحة الخصوصية https://nrrc.gov.sa/ar/عام/سياسة-الخصوصية/ وhttps://nrrc.gov.sa/en/generic/privacy-policy/ (HTTP 200) تذكر جمع IP/URL/Referral/التواريخ والكوكيز لأغراض الأمن والحماية ومراقبة النشاط ومنع الوصول غير المصرح به. صفحة حدود المسؤولية https://nrrc.gov.sa/ar/عن-الهيئة/حدود-المسؤولية/ (HTTP 200 HTML 82,219 بايت) تخلي مسؤولية الهيئة عن أي خسارة/ضرر من استخدام الموقع أو الاعتماد على محتواه. لا توجد صفحة شروط API أو سياسة استخدام آمن منفصلة في التذييل/الخريطة (الروابط المفحوصة /terms و/privacy و/policies أعادت 404).",
+      "issues": [
+        "شروط الاستخدام تقيد الموقع بالاستخدام الشخصي وتمنع «أي إجراء يفرض حملاً كبيراً على البنية التحتية» أو التأثير على سلامة المعلومات/توفرها؛ الحصد الآلي الدوري غير ممنوع صراحةً لكنه يستلزم وتيرة منخفضة وعدم إرباك الخدمة",
+        "بند «تحميل أو رفع ملفات تحتوي على ... مواد أو بيانات ... ليست مملوكة لك أو لا تملك ترخيصاً بشأنها» واسع ومحتمل الالتباس؛ تنزيل أصول PDF/صور للجهة دون ترخيص/إذن قد يُقرأ ضمنه، رغم أن السكربتات الحالية تجلب صفحات HTML فقط",
+        "حقوق الملكية الفكرية تقصر الاستفادة على الأغراض الشخصية/غير التجارية مع الإسناد وعدم التحريف، وتمنع النسخ/إعادة الإنتاج/التعديل/النشر/التوزيع/الاستغلال لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة؛ أي إعادة استضافة PDF/HTML كاملة أو نشر عام للأخبار مستقبلًا محفوف بخطر واضح",
+        "البروفايل يوثّق روابط /media/*.pdf وأخبار في discovered.circular_urls؛ لا يجلبها السكربت آليًا حاليًا (verify_site_profile يجلب فقط fetch_urls الأربعة وصفحة follow واحدة) لكن أي حاصد مستقبلي ينزّل هذه الملفات ينبغي أن يقتصر على الإذن/الإسناد أو الروابط",
+        "الصفحة المكتشفة تلقائيًا /ar/الإطار-القانوني/اللوائح-الفنية-الخاصة/ تُجلب ضمن inspect_websites follow=2 رغم عدم إدراجها في fetch_urls؛ مسارها عام ومسموح في robots لكن يزيد الطلبات قليلًا",
+        "لا يوجد حاصد تعاميم مخصص لـ nrrc ولا خلاصة RSS/Atom ولا JSON API؛ التغطية تعتمد على لقطة بوادر والفحص اليدوي/الآلي للصفحات، وليس على أرشفة فعلية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (id=nrrc, method=manual, listing=https://nrrc.gov.sa/) + probe_authorities.py + _data/inspection_state.json + _data/authority_probe.json + docs/fetch/nrrc.md",
+      "strategy": "html-section",
+      "urls": [
+        "https://nrrc.gov.sa/",
+        "https://nrrc.gov.sa/sitemap.xml",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://nrrc.gov.sa/robots.txt (HTTP 200 text/plain 369 بايت، User-agent: * / Allow:/ مع Disallow /umbraco /umbracobackoffice /App_Plugins /bin /config /umbraco_client /Views، بلا Crawl-delay). الجذر / و/sitemap.xml و/ar/.../اللوائح-الفنية/ و/ar/.../اللوائح-الفنية-الخاصة/ لا تطابق أي Disallow وفق RFC 9309 longest-match => Allowed. التحقق الحي: https://nrrc.gov.sa/ HTTP 200 HTML 280,578 بايت ثم 275,396 بايت عبر compressed، ssl_verify_result=0؛ www.nrrc.gov.sa يحوّل 301/308 إلى https://nrrc.gov.sa/ (ssl=0)؛ /sitemap.xml HTTP 200 application/xml 52,061 بايت و136 عنوان <loc> (غير مستخدم في أي سكربت)؛ probe_authorities.py يجلب الجذر فقط. _data/inspection_state.json (2026-12-22) يسجل status=ok وHTTP 200 وtls_insecure=false لثلاث صفحات (/ و/اللوائح-الفنية/ و/اللوائح-الفنية-الخاصة/) و0 روابط تعاميم؛ _data/authority_probe.json يسجل ok=true HTTP 200 size=275,396 capability=page-no-circ و0 feeds و4 PDF links على الجذر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/",
+        "https://nrrc.gov.sa/en/generic/terms-of-use/",
+        "https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/",
+        "https://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/",
+        "https://nrrc.gov.sa/ar/عن-الهيئة/حدود-المسؤولية/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام وحقوق الملكية الفكرية أعلاه على فحص الجذر والإدراج: الموقع متاح للاستخدام الشخصي، ويجوز الاطلاع/الاستفادة للأغراض الشخصية أو غير التجارية مع الإسناد وعدم التحريف، ويمنع النسخ/النشر/التوزيع لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة. لا يوجد منع صريح لـ robots أو الحصد الآلي في الشروط؛ الفحص الدوري طلب واحد للجذر (probe_authorities) أو 4-6 صفحات (inspect) ووتيرته منخفضة. لا توجد شروط API/بيانات منفصلة؛ sitemap.xml معلن في robots لكنه غير مستخدم.",
+      "issues": [
+        "الإدراج method=manual ولا يوجد حاصد مخصص لـ nrrc؛ _data/coverage.json يسجل auth:nrrc مرشحًا واحدًا excluded بصفر archived استنادًا إلى لقطة بوادر لا إلى فحص يدوي مؤرخ جديد (sweep_log.authorities.nrrc غير موجود)",
+        "docs/fetch/nrrc.md يذكر sitemap.xml (136 URL) وروابط PDF/أخبار اكتُشفت، لكن fetch_urls لا يستخدم sitemap.xml ولا يجلب PDFs؛ الفحص الدوري يعتمد على صفحات الأقسام فقط",
+        "www.nrrc.gov.sa يحول إلى nrrc.gov.sa؛ أي فحص مستقبلي يجب أن يطبق robots على المضيف النهائي nrrc.gov.sa (المستخدم فعليًا)",
+        "الاعتماد في تغطية auth:nrrc على لقطة بوادر يربط الظهور بمصدر له مخالفة شروط مشتركة (GLOBAL/SHARED) دون أن يغير حكم nrrc"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py — طبقة HTTP والفحص الدوري لـ nrrc.gov.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://nrrc.gov.sa/robots.txt",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/",
+        "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B5%D8%A9/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://nrrc.gov.sa/robots.txt (HTTP 200 text/plain 369 بايت، User-agent: * / Allow:/ / Disallow /umbraco /umbracobackoffice /App_Plugins /bin /config /umbraco_client /Views / Sitemap https://nrrc.gov.sa/sitemap.xml، بلا Crawl-delay). كل URLs التي تستدعيها هذه الطبقة لـ nrrc (الأقسام الأربعة + صفحة discovered + الجذر/robots للتدقيق) لا تطابق أي Disallow وفق RFC 9309 longest-match => Allowed. اختبار حي عبر common.fetch_page أعاد ok=True وHTTP 200 وtls_insecure=False للأقسام الأربعة دون -k. لا يوجد مسار Disallowed مستخدم، ولا قراءة برمجية لـ robots.txt أو تطبيق Crawl-delay في common.py/السكربتات (بحث نصي: لا ذكر لـ robots/Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/",
+        "https://nrrc.gov.sa/en/generic/terms-of-use/",
+        "https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/",
+        "https://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/",
+        "https://nrrc.gov.sa/ar/عام/سياسة-الخصوصية/"
+      ],
+      "terms_findings": "شروط الاستخدام تقيد الاستخدام بالشخصي وتمنع إعاقة التشغيل/الحمل الكبير/الإخلال بسلامة المعلومات أو توفرها، وحقوق الملكية الفكرية تقيد إعادة النشر/التوزيع للأغراض التجارية أو المؤسسية أو الإعلامية دون موافقة خطية وتشترط الإسناد/عدم التحريف للاستخدام الشخصي أو غير التجاري. الطبقة الحالية تجلب صفحات HTML عامة فقط بلا تسجيل دخول أو POST أو CAPTCHA/paywall/WAF bypass أو API داخلي (لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy)، وتستخدم GET مع curl -L --compressed وتتبع التحويلات. لا يوجد في common.py أي استدعاء لـ robots أو Crawl-delay؛ common.UA متصفح Chrome/122 مزيف مع BROWSER_HEADERS. insecure_fallback=True يقبل السقوط الصامت إلى curl -k عند أخطاء TLS لكن NRRC يجتاز TLS عاديًا (ssl_verify_result=0، tls_insecure=false) فلم يُستخدم -k فعليًا.",
+      "issues": [
+        "common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests)؛ الموقع يستجيب HTTP 200 لوكيل وصفي t3meem-tos-audit/1.0",
+        "common.fetch_page/_curl_once لا يفحص robots.txt وفق RFC 9309 ولا يطبق Allow/Disallow/Crawl-delay برمجيًا؛ الاعتماد على تدقيق يدوي فقط",
+        "insecure_fallback=True وSSL_RCS يسقطان صامتًا إلى curl -k عند أي خطأ TLS؛ لم يُستخدم حيًا لأن TLS يتحقق، لكنه سلوك غير متوافق مع مبدأ عدم تجاوز TLS",
+        "inspect_websites.py يستخدم ThreadPoolExecutor(12) لكل الجهات (وليس 12 اتصالًا متزامنًا على nrrc) ويجلب مصادر البروفايل الأربعة + حتى رابطهين discovered؛ العدد الفعلي لـ nrrc ~4-6 طلبات/تشغيل مع كاش 900s وretries=1 وtimeout=35؛ لا حد معدل لكل مضيف",
+        "verify_site_profile.py --live يجلب 4 صفحات كبيرة (~125KB–322KB) في كل تحقق دون كاش؛ مقبول للتدقيق لكن يجب تجنب تشغيله المتكرر بلا داعٍ",
+        "لا يوجد تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو نقاط API داخلية في أي سكربت يخص nrrc"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مكوّن مشترك GLOBAL/SHARED (nrrc مدرج في كتالوج 78 جهة وفي اللقطة والتغطية؛ لا يحدد حكم nrrc)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/nrrc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/nrrc-019517616b5a",
+        "https://bawadir.io/en/instruments/nrrc-7dc03230e042",
+        "https://bawadir.io/en/instruments/nrrc-cb15ade7582e",
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain 283 بايت (2026-12-26): User-agent: * / Allow: / / Disallow: /api/ (مع مجموعات بوتات إضافية منشورة). المسارات المستخدمة /en/regulators و/en/regulators/nrrc?... لا تطابق أي Disallow وفق RFC 9309 => Allowed. التحقق الحي: /en/regulators/nrrc?from=2026-09-21&to=2026-12-22&sort=newest HTTP 200 HTML 7,172 بايت، data-pages=\"1\"، ويعرض 3 أدوات nrrc-019517616b5a وnrrc-7dc03230e042 وnrrc-cb15ade7582e. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 7,739 بايت wire) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9: «The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors... The underlying official documents remain the property of their respective sources.» تشغيل bawadir_probe.py الذي يجلب /en/regulators/nrrc آليًا ضمن 78 جهة يخالف البند 8(b) صراحةً؛ هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تُستخدم لتحديد حكم nrrc لأن nrrc له بروفايل رسمي مباشر وفحص رسمي مستقل.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators/nrrc آليًا ضمن 78 جهة في كل تشغيل رغم أن شروط bawadir البند 8(b) تحظر scrape/crawl/use any robot or automated means to access the Service",
+        "nrrc يوجد في _data/bawadir_window.json بـ3 عناصر داخل النافذة (Press Release/Unclassified) وفي coverage auth:nrrc («فُحص عبر لقطة بوادر (النافذة): 3 إصدارًا — other×3؛ لا تعاميم/Circular»)، وروابط الأدوات /en/instruments/nrrc-* مخزنة ولا يجلبها أي سكربت",
+        "coverage_audit.py لا يجري طلب HTTP إلى nrrc.gov.sa أو bawadir.io؛ يقرأ اللقطة المحلية ويكتب auth:nrrc في coverage.json/COVERAGE.md",
+        "حقوق النشر: اللقطة وصفية وتحتفظ بـ source الرسمي لكل عنصر؛ الخطر في نشر اللقطة/المخرجات المشتقة علنًا وفي الجلب الآلي لا في إعادة استضافة أصول nrrc"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر: لا يوجد حاصد مخصص لـ nrrc ولا أي مدخل لـ nrrc في _data/feeds.json؛ المصدر الرسمي المباشر هو _data/fetch_profiles/nrrc.json (strategy=html-section، المضيف الوحيد nrrc.gov.sa) بـ4 صفحات HTML: /ar/الإطار-القانوني/اللوائح-الفنية/ (HTTP 200 عبر common، 125,113 بايت مفكوك، 178 رابطًا، 62 href PDF / 46 فريدًا)، /ar/الإطار-القانوني/الأدلة-الإرشادية/ (200، 97,963 بايت، 26 href PDF)، /ar/الإطار-القانوني/الأنظمة-النووية-واللوائح-التنفيذية/ (200، 94,849 بايت، 6 PDF)، /ar/المركز-الإعلامي/الأخبار/ (200، 322,459 بايت، 124 رابطًا، 0 PDF). inspect_websites.py يتابع أيضًا صفحة discovered واحدة /ar/الإطار-القانوني/اللوائح-الفنية-الخاصة/ (موجودة في inspection_state كصفحة ناجحة). discovered.circular_urls يوثّق 4 أصول /media/*.pdf (تحقق حي: HTTP 200 application/pdf بأحجام 1,685,052 و3,237,349 و584,377 و408,794 بايت، ssl_verify_result=0) وصفحة خبر /ar/القوائم/الأخبار/البوابة-الموحدة-للخدمات-الرقمية/ (HTTP 200 HTML 12,246 بايت). لا RSS/Atom، لا JSON API، لا SharePoint _api، لا Next.js _next/data، لا Strapi، لا search proxy، لا PDF تستدعيها السكربتات (تُجلب الصفحات فقط). sitemap.xml (HTTP 200 application/xml 52,061 بايت، 136 <loc>) معلن في robots وغير مستخدم. no direct harvest script or PDF downloader for nrrc found in scripts/sources.py/auto_ingest.py.",
+    "robots.txt: https://nrrc.gov.sa/robots.txt يعيد HTTP/2 200 text/plain (369 بايت، Last-Modified Mon, 21 Sep 2026 06:18:18 GMT). المحتوى: User-agent: * / Allow:/ / Disallow: /umbraco / Disallow: /umbracobackoffice / Disallow: /App_Plugins / Disallow: /bin / Disallow: /config / Disallow: /umbraco_client / Disallow: /Views / Sitemap: https://nrrc.gov.sa/sitemap.xml. لا Crawl-delay. وفق RFC 9309 longest-match لكل من common.UA المزيف ولأي وكيل وصفي: جميع المسارات المستخدمة (/، /ar/... بما فيها صفحة discovered، /media/*.pdf، وصفحات الشروط/الخصوصية المفحوصة) لا تطابق أي Disallow => Allowed؛ لا يوجد أي مسار Disallowed مستخدم. السطر Allow:/ بلا مسافة بعد النقطتين مقبول وفق صيغة RFC 9309 (optional whitespace)، وحتى لو تجاهله محلل صارم فلا توجد قاعدة Disallow مطابقة فتظل المسارات مسموحة. المسارات الإدارية المحجوبة /umbraco ونحوها غير مستخدمة.",
+    "شروط الاستخدام: https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/ (HTTP 200 HTML 86,829 بايت، آخر تعديل 24/09/2026) وhttps://nrrc.gov.sa/en/generic/terms-of-use/ (HTTP 200 HTML 65,656 بايت) لا تحويان منعًا صريحًا لـ scraping/crawling/bots/data mining. تنص على أن الموقع «متاح للإستخدام الشخصي»، وتحت قيود الاستخدام: منع «تحميل أو رفع ملفات تحتوي على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك، أو لا تملك ترخيصاً بشأنها»، ومنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة»، ومنع «القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للموقع الإلكتروني»، ومنع «القيام بكل ما من شأنه التأثير على سلامة المعلومات في الموقع أو موثوقيتها أو استمرار توفرها». لا توجد صفحة شروط API أو سياسة استخدام آمن منفصلة؛ محاولات /terms و/privacy و/policies أعادت 404. سياسة الخصوصية تذكر جمع IP/URL/Referral/التواريخ والكوكيز لأغراض الأمن ومنع الوصول غير المصرح به.",
+    "حقوق الملكية الفكرية/النشر: https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/ (HTTP 200 HTML 82,096 بايت، آخر تعديل 22/09/2026) وhttps://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/ (HTTP 200 HTML 64,566 بايت) تنص على أن جميع المحتويات والمواد (النصوص والوثائق والصور والشعارات والتصاميم والمواد الرقمية) مملوكة للهيئة أو مرخصة لها، ويجوز الاطلاع والاستفادة للأغراض الشخصية أو غير التجارية بشرط عدم التحريف/الإيحاء بغير الهيئة والإشارة إلى الهيئة مصدرًا، و«لا يجوز نسخ أو إعادة إنتاج أو تعديل أو نشر أو توزيع أو استغلال أي جزء من محتوى الموقع لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة من الهيئة». صفحة البيانات المفتوحة (/ar/البيانات-المفتوحة-والمصادر-العامة/البيانات-المفتوحة/ و/en/open-data/open-data/، HTTP 200) تجيز إعادة استخدام البيانات المفتوحة بشرط الإسناد وعدم التحريف وعدم الإيحاء بصفة رسمية وعدم الاستخدام غير المشروع، لكنها تخص مجموعات البيانات المفتوحة المنشورة عبر البوابة الوطنية (XLS/CSV/JSON/XML) وليست ترخيصًا لكل اللوائح/الأخبار. صفحة حدود المسؤولية (HTTP 200) تخلي مسؤولية الهيئة عن أي خسارة/ضرر من استخدام الموقع أو الاعتماد على محتواه.",
+    "سلوك السكربتات: common.UA متصفح Chrome/122 مزيف مع Accept-Language وUpgrade-Insecure-Requests وليس وكيلًا وصفيًا؛ الموقع يستجيب HTTP 200 لوكيل التدقيق الوصفي t3meem-tos-audit/1.0 (اختُبر حيًّا). لا يوجد فحص robots.txt أو Crawl-delay برمجيًا في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py. لا يوجد تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو نقاط API داخلية: الطلبات GET عامة لصفحات HTML ثابتة من Umbraco، بلا POST أو cookies مطلوبة أو auth. TLS يتحقق على nrrc.gov.sa (ssl_verify_result=0؛ tls_insecure=false في inspection_state/authority_probe وفي fetch_page الحي)، ولا يُستخدم curl -k فعليًا؛ مع ذلك common.fetch_page يحتفظ بـ insecure_fallback=True الذي يسقط صامتًا إلى -k عند أخطاء TLS. الوتيرة منخفضة: 4 مصادر بروفايل + صفحة discovered واحدة لكل فحص دوري (~5 طلبات/تشغيل)، وprobe_authorities طلب واحد للجذر، وverify_site_profile --live 4 طلبات، وكاش 900s وretries=1 وtimeout=35؛ ThreadPoolExecutor(12) موزع على كل الجهات وليس 12 اتصالًا متزامنًا على nrrc؛ لا حد معدل لكل مضيف. صفحات كبيرة (~95–322KB) وتُجلب بضغط HTTP.",
+    "حقوق النشر وإعادة الاستضافة الحالية: الأرشيف الحالي لا يعيد استضافة أي أصل من nrrc.gov.sa — لا عناصر nrrc في _data/circulars.json (50 عنصرًا) ولا _data/manual_items.json (29) ولا _data/arbiter_items.json (21)، ولا ملفات nrrc في assets/ (فحص git ls-files assets لا يجد nrrc/nuclear/رقابة). _data/coverage.json يسجل auth:nrrc مرشحًا واحدًا excluded («لا تعاميم داخل النافذة») و0 archived. البروفايل وdocs/fetch ينزّلان/يوثقان روابط PDF لكن الفحص البرمجي الحالي لا ينزّل PDFs ولا ينشئ نسخًا علنية؛ الكاش مؤقت. ومع ذلك فإن أي أرشفة مستقبلية تنشر PDF/HTML كاملًا أو صورًا/أخبارًا معاد استضافتها ستلامس بند حقوق الملكية الفكرية (منع النسخ/إعادة الإنتاج/النشر/التوزيع/الاستغلال لأغراض تجارية/مؤسسية/إعلامية دون موافقة خطية) وبند «ملفات ليست مملوكة/مرخصة»؛ يجب الاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع الإسناد وعدم التعديل أو الحصول على موافقة كتابية.",
+    "GLOBAL/SHARED — بوادر: nrrc مدرج ضمن 78 جهة في https://bawadir.io/en/regulators وفي _data/bawadir_window.json بـ3 عناصر داخل النافذة (Press Release ×2 وUnclassified ×1) مع source إلى nrrc.gov.sa؛ page /en/regulators/nrrc?from=2026-09-21&to=2026-12-22&sort=newest أعادت حيًا HTTP 200 HTML 7,172 بايت وdata-pages=\"1\" و3 أدوات nrrc-*. bawadir_probe.py يجلب صفحة nrrc آليًا ضمن كل تشغيل. شروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» و8(a) تحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي. هذا خرق GLOBAL/SHARED مسجل في تدقيق id=bawadir؛ لا يحدد حكم nrrc لأن id=nrrc له method=manual وبروفايل رسمي مباشر وفحص مستقل ولا يُعدّ scraped exclusively via aggregator. لا يظهر nrrc في arbiter_items/watch_state/feeds.",
+    "اتساق السجل المحفوظ: _data/inspection_state.json (2026-12-22) يسجل nrrc status=ok وHTTP 200 و3 صفحات ناجحة (/، اللوائح الفنية، اللوائح الفنية الخاصة) وtls_insecure=false وnew=[]؛ _data/authority_probe.json يسجل ok=true HTTP 200 size=275,396 capability=page-no-circ وfeeds=[]؛ _data/coverage_summary.json يسجل auth:nrrc candidates=1 archived=0 excluded=1 gaps=0؛ verify_site_profile.py --repo . --id nrrc --live أثبت نجاح 4/4 مصادر مع signals إيجابية (PDF links 62/26/6 وlinks 178/145/130/124) بلا أخطاء."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)» وإزالة محاكاة المتصفح؛ nrrc.gov.sa يستجيب HTTP 200 لوكيل التدقيق الوصفي t3meem-tos-audit/1.0.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + مجموعات + longest-match + Allow/Disallow) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة تُستدعى قبل أي جلب من inspect_websites.py/verify_site_profile.py/probe_authorities.py؛ تخطي/رفض أي مسار Disallowed تلقائيًا وعدم استخدام /umbraco /umbracobackoffice /App_Plugins /bin /config /umbraco_client /Views مستقبلًا.",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا في common.fetch_page أو جعله صريحًا اختياريًا مع تسجيل سبب الاستخدام؛ TLS لـ nrrc.gov.sa يتحقق سليمًا (ssl_verify_result=0) فلا حاجة لأي -k.",
+    "عدم إعادة استضافة أو نشر ملفات PDF/HTML/صور/أخبار كاملة من nrrc.gov.sa علنًا دون موافقة خطية مسبقة من الهيئة التزامًا ببند حقوق الملكية الفكرية (منع النسخ/إعادة الإنتاج/النشر/التوزيع/الاستغلال لأغراض تجارية أو مؤسسية أو إعلامية)؛ الاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع إسناد ظاهر وعدم تحريف أو إيحاء بغير الهيئة، والاستخدام في حدود شخصي/غير تجاري. أي إضافة مستقبلية لعناصر nrrc إلى الأرشيف يجب أن تقتصر على الميتاداتا/الرابط أو تحصل على إذن كتابي موثق قبل حفظ الأصل في assets/pdf أو assets/html.",
+    "تجنب تنزيل أصول /media/*.pdf أو الأخبار برمجيًا في الفحص الدوري ما دام بند «تحميل أو رفع ملفات ... ليست مملوكة لك أو لا تملك ترخيصاً بشأنها» قائمًا وبلا إذن؛ إبقاء البروفايل على صفحات الأقسام العامة أو الاقتصار على فحص الروابط دون حفظ الملفات، وتوثيق ذلك في docs/fetch/nrrc.md.",
+    "إضافة حد معدل/فاصل زمني لكل مضيف (مثل تأخير 1–2 ثانية وحد تزامن 1 لـ nrrc) وتقليل إعادة المحاولات على الأخطاء العابرة التزامًا ببند عدم فرض حمل كبير/الإخلال بتوفر الخدمة؛ والإبقاء على الطلبات منخفضة الحجم وعدم تشغيل verify_site_profile --live بشكل متكرر بلا داعٍ.",
+    "عدم الاعتماد على لقطة بوادر وحدها في تغطية auth:nrrc؛ تسجيل فحص يدوي/رسمي مؤرخ في sweep_log.authorities.nrrc أو اعتماد نتيجة الفحص الرسمي المباشر، مع الإبقاء على الأولوية للمصدر الرسمي nrrc.gov.sa.",
+    "معالجة مخالفة شروط بوادر ضمن تدقيق id=bawadir (إيقاف bawadir_probe.py/الوصول الآلي أو الحصول على إذن كتابي من hello@bawadir.io)؛ مخالفة GLOBAL/SHARED لا تُنسب لحكم nrrc لكن يجب تتبعها في تدقيق المجمّع.",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو شروط الاستخدام/حقوق الملكية الفكرية أو عند إضافة عناصر nrrc إلى الأرشيف العام أو عند استخدام أي API/خلاصة جديدة."
+  ],
+  "mitigations": [
+    "الإبقاء على وتيرة الجلب المنخفضة الحالية (~4-6 طلبات لكل فحص لـ nrrc) مع الكاش 900s وretries=1 وعدم تشغيل حاصد متزامن/ضخم على nrrc.gov.sa التزامًا ببند الحمل الكبير.",
+    "الإبقاء على TLS متحقق (بلا -k فعلي) وعدم استخدام أي تجاوز CAPTCHA/login/paywall/WAF أو ترويسات سرية أو API داخلي؛ nrrc.gov.sa يخدم HTML/PDF عامًا عبر HTTPS عادي.",
+    "الاكتفاء بالصفحات العامة المسموحة في robots (/ar/... و/media/*.pdf كروابط) وعدم جلب أي مسار إداري أو ممنوع، وعدم حفظ PDFs/HTML كاملة في الأرشيف العام.",
+    "الإبقاء على الإسناد ورابط المصدر الرسمي لأي مرجع مستقبلي، وعدم تعديل المحتوى أو نسبته لغير الهيئة، وتجنب أي استخدام تجاري/مؤسسي/إعلامي دون موافقة خطية مسبقة.",
+    "اعتماد البيانات الوصفية/الروابط فقط في الأرشيف ما دام لا توجد موافقة كتابية، وتوثيق ذلك في docs/fetch/nrrc.md وعدم إضافة nrrc إلى assets/pdf أو assets/html.",
+    "تسجيل مخالفة شروط bawadir (البند 8(b)/(a)) كمسألة GLOBAL/SHARED ومتابعة إصلاحها في تدقيق id=bawadir؛ لا تُستخدم لتحديد حكم nrrc الحالي."
+  ],
+  "evidence": [
+    {
+      "url": "https://nrrc.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\n# اسمح بفهرسة محتوى الموقع \n\nAllow:/\n\n# أجزاء النظام Umbraco لمنع فهرسة لوحة التحكم\n\n\nDisallow: /umbraco\n\nDisallow: /umbracobackoffice\n\nDisallow: /App_Plugins\n\nDisallow: /bin\n\nDisallow: /config\n\nDisallow: /umbraco_client\n\nDisallow: /Views\n\nSitemap: https://nrrc.gov.sa/sitemap.xml",
+      "note": "HTTP/2 200 text/plain، 369 بايت، Last-Modified Mon, 21 Sep 2026 06:18:18 GMT. لا Crawl-delay. RFC 9309 longest-match: كل المسارات المستخدمة (/ar/... و/media/... و/) Allowed؛ /umbraco ونحوه Disallowed وغير مستخدم."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/عام/شروط-الاستخدام/",
+      "quote": "إن الموقع الإلكتروني الخاص بهيئة الرقابة النووية والإشعاعية وما فيه من خدمات ومواقع فرعية أخرى متاح للإستخدام الشخصي، ويخضع الدخول والاستخدام لهذا الموقع أو لأحدى خدماته أو مواقعه الفرعية لبنود وشروط الاستخدام وللأنظمة المطبقة في المملكة العربية السعودية. … تحميل أو رفع ملفات تحتوي على برمجيات أو مواد أو بيانات أو معلومات أخرى ليست مملوكة لك، أو لا تملك ترخيصاً بشأنها. … استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. … القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للموقع الإلكتروني. … القيام بكل ما من شأنه التأثير على سلامة المعلومات في الموقع أو موثوقيتها أو استمرار توفرها.",
+      "note": "HTTP 200 HTML 86,829 بايت، آخر تعديل 24/09/2026. لا منع صريح لـ scraping/crawling/bots؛ قيود استخدام شخصي/عدم اعتراض/عدم حمل كبير/سلامة المعلومات."
+    },
+    {
+      "url": "https://nrrc.gov.sa/en/generic/terms-of-use/",
+      "quote": "The official website of the Nuclear and Radiological Regulatory Commission, including all services and related sub-websites, is available for personal use. … Uploading or downloading files that contain software, materials, data, or information that you do not own or for which you do not have a valid license. … Using any means, software, or procedure to intercept or attempt to intercept the proper operation of the Commission’s website. … Taking any action that imposes an excessive load on the website’s infrastructure.",
+      "note": "HTTP 200 HTML 65,656 بايت. الترجمة الإنجليزية الرسمية لشروط الاستخدام؛ لا حظر صريح على الروبوتات/الحصد الآلي."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/عن-الهيئة/حقوق-الملكية-الفكرية/",
+      "quote": "جميع المحتويات والمواد المنشورة على الموقع الإلكتروني لهيئة الرقابة النووية والإشعاعية، بما في ذلك النصوص والوثائق والصور والشعارات والتصاميم والمواد الرقمية الأخرى، مملوكة للهيئة أو مرخص للهيئة باستخدامها، وتخضع للحماية بموجب الأنظمة ذات الصلة في المملكة العربية السعودية. ويجوز الاطلاع على محتوى الموقع والاستفادة منه للأغراض الشخصية أو غير التجارية، شريطة عدم تحريفه أو استخدامه على نحو يوهم بصدوره من غير الهيئة، مع الإشارة إلى الهيئة بوصفها مصدرًا للمحتوى عند إعادة الاستخدام المسموح به. ولا يجوز نسخ أو إعادة إنتاج أو تعديل أو نشر أو توزيع أو استغلال أي جزء من محتوى الموقع لأغراض تجارية أو مؤسسية أو إعلامية دون موافقة خطية مسبقة من الهيئة",
+      "note": "HTTP 200 HTML 82,096 بايت، آخر تعديل 22/09/2026. بند حقوق النشر/إعادة النشر الرئيسي."
+    },
+    {
+      "url": "https://nrrc.gov.sa/en/about-nrrc/intellectual-property-rights/",
+      "quote": "The website content may be accessed and used for personal or non-commercial purposes, provided that it is not altered or used in a manner that implies it was issued by any entity other than the Commission. Proper attribution to the Commission as the source must be given when reuse is permitted. No part of the website content may be copied, reproduced, modified, published, distributed, or otherwise exploited for commercial, institutional, or media purposes without prior written consent from the Commission.",
+      "note": "HTTP 200 HTML 64,566 بايت. النسخة الإنجليزية الرسمية لحقوق الملكية الفكرية."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/البيانات-المفتوحة-والمصادر-العامة/البيانات-المفتوحة/",
+      "quote": "التزام مستخدم البيانات المفتوحة بإعادة استخدام البيانات المنشورة في البوابة الإلكترونية للهيئة، ولا يجب أن ينتج عن إعادة استخدام هذه البيانات أي أخطاء تتعلق بمحتوى البيانات ومصدرها وتاريخها. … الالتزام بعدم تحريف البيانات المفتوحة أو مصدرها. … يلتزم مستخدم البيانات بالإشارة إلى مصدر المعلومات التي تم إعادة استخدامها للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 HTML 95,122 بايت، آخر تعديل 24/09/2026. شروط البيانات المفتوحة تخص مجموعات XLS/CSV/JSON/XML عبر البوابة الوطنية وليست ترخيصًا عامًا لكل PDF/أخبار."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/عن-الهيئة/حدود-المسؤولية/",
+      "quote": "وتحرص الهيئة على دقة المحتوى المنشور وتحديثه، إلا أنها لا تقدم أي ضمان صريح أو ضمني بشأن اكتماله أو دقته أو استمرارية توافره. ويكون استخدام الموقع وما يتضمنه من معلومات أو خدمات على مسؤولية المستخدم، ولا تتحمل الهيئة أي مسؤولية عن أي خسارة أو ضرر ينشأ عن استخدام الموقع أو تعذر استخدامه أو الاعتماد على محتواه",
+      "note": "HTTP 200 HTML 82,219 بايت، آخر تعديل 22/09/2026. إخلاء مسؤولية الهيئة."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 125,113 bytes decoded; 178 extracted links; 62 .pdf hrefs (46 unique); tls_insecure=false",
+      "note": "الصفحة الرئيسية للوائح الفنية عبر common.fetch_page؛ تُظهر 46 رابط PDF فريدًا تحت /media/."
+    },
+    {
+      "url": "https://nrrc.gov.sa/media/urhhiglh/nrrc-r-03_rev-01_ar.pdf",
+      "quote": "HTTP 200 application/pdf; 1685052 bytes; ssl_verify_result=0",
+      "note": "أحد روابط PDF المكتشفة (NRRC-R-03 المحدثة)؛ يوثقه البروفايل ولا تنزّله السكربتات الحالية تلقائيًا."
+    },
+    {
+      "url": "https://nrrc.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml; 52061 bytes; 136 <loc> URLs",
+      "note": "معلن في robots.txt وغير مستخدم في أي سكربت؛ يسرد صفحات ولا يسرد ملفات PDF وفق البروفايل."
+    },
+    {
+      "url": "https://nrrc.gov.sa/",
+      "quote": "HTTP 200 text/html; ssl_verify_result=0; User-Agent t3meem-tos-audit/1.0 accepted",
+      "note": "الجذر يجيب 200 لوكيل وصفي وللمتصفح المزيف؛ www.nrrc.gov.sa يحوّل إلى nrrc.gov.sa."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%B9%D8%A7%D9%85/%D8%B4%D8%B1%D9%88%D8%B7-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85/",
+      "quote": "HTTP 200 text/html; charset=utf-8; 86829 bytes (curl without --compressed)",
+      "note": "صفحة شروط الاستخدام العربية موجودة في تذييل الموقع (شروط الاستخدام) وتعيد 200؛ الروابط البديلة /terms و/privacy 404."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 7,739 bytes wire؛ البند 8 من شروط بوادر. مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم nrrc."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/nrrc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html; 7172 bytes; data-pages=\"1\"; nrrc-019517616b5a, nrrc-7dc03230e042, nrrc-cb15ade7582e",
+      "note": "nrrc يظهر فعليًا في كتالوج بوادر ولقطته (_data/bawadir_window.json به 3 عناصر regulator=nrrc) وتغطية auth:nrrc."
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/المركز-الإعلامي/الأخبار/",
+      "quote": "HTTP 200 text/html; 322,459 bytes decoded; 124 extracted links; 0 .pdf links; tls_insecure=false",
+      "note": "صفحة الأخبار ضمن fetch_urls؛ روابط الأخبار على نمط /ar/القوائم/الأخبار/<slug>/ ولا تنزلها السكربتات."
+    }
+  ]
+}
