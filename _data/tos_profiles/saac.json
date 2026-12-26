@@ -1,0 +1,262 @@
+{
+  "id": "saac",
+  "authority": "المركز السعودي للاعتماد (SAAC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع المركز السعودي للاعتماد (saac.gov.sa) حيًا في 2026-12-26 عبر البروفايل الرسمي html-section والإدراج والسكربتات المشتركة. robots.txt يعيد HTTP 200 (271 بايت) لـ User-agent: * مع Disallow لـ /umbraco/ و/install/ و/config/ و/App_Data/ و/bin/ و/backoffice/ و/surface/ و/api/ وAllow: /، بلا Crawl-delay؛ جميع المسارات المستخدمة فعليًا (صفحتا الأخبار /ar/media-center/news/ والمعرفة /ar/knowledge/، وصفحات التفاصيل /news/<id>/، وملفات /media/*.pdf، والإدراج www.saac.gov.sa/ar المحوّل إلى saac.gov.sa/ar/homesaac/) مسموحة وفق RFC 9309 longest-match. لا توجد صفحة «شروط استخدام» مستقلة (/ar/terms/ و/ar/terms-of-use/ و/ar/terms-and-conditions/ و/ar/disclaimer/ كلها 404)؛ الصفحات الرسمية المتاحة هي سياسة الخصوصية /ar/privacy-policy/ والبيانات المفتوحة /ar/open-data/ واتفاقية مستوى الخدمات الإلكترونية /ar/sla/ وسياسة المشاركة الإلكترونية، ولا تحظر أي منها الحصد/الزحف/الروبوتات صراحةً؛ لكنها لا تمنح ترخيصًا عامًا للمحتوى، وتذييل الموقع ينص «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026»، ووثيقة البيانات المفتوحة تحيل إلى ترخيص البوابة الوطنية للبيانات المفتوحة فقط. الأرشيف الحالي لا يعيد استضافة أي أصل من saac.gov.sa (0 عناصر في circulars/manual/arbiter و0 ملفات saac في assets)؛ لكن المخاطر قائمة في UA المزيف (common.UA Chrome/122 وترويسة البروفايل User-Agent: Mozilla/5.0)، وغياب فحص robots/Crawl-delay برمجيًا، وinsecure_fallback (curl -k) الافتراضي رغم سلامة TLS، وغموض الشروط/حقوق النشر لأي إعادة نشر مستقبلية، إضافة إلى مخالفة شروط bawadir.io المسجلة GLOBAL/SHARED لأن saac يظهر فعليًا في لقطة بوادر وتغطيتها (13 عنصر Press Release) دون أن تحدد حكم saac لأن له بروفايلًا رسميًا مباشرًا. لذلك الحكم conditional لا compliant ولا noncompliant.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/saac.json + docs/fetch/saac.md — البروفايل الرسمي (html-section): صفحتا الأخبار والمعرفة وروابطهما المكتشفة",
+      "strategy": "html-section",
+      "urls": [
+        "https://saac.gov.sa/ar/media-center/news/",
+        "https://saac.gov.sa/ar/knowledge/",
+        "https://saac.gov.sa/ar/media-center/news/161/",
+        "https://saac.gov.sa/ar/media-center/news/160/",
+        "https://saac.gov.sa/ar/media-center/news/159/",
+        "https://saac.gov.sa/ar/media-center/news/158/",
+        "https://saac.gov.sa/ar/media-center/news/157/",
+        "https://saac.gov.sa/media/odrib42y/لائحة-اعتماد-جهات-تقويم-المطابقة-المقابل-المالي-الجديد.pdf",
+        "https://saac.gov.sa/media/ukqfxa3l/a-02-11-سياسة-استخدام-شعار-وعلامة-الاعتماد-السعودي.pdf",
+        "https://saac.gov.sa/media/gbzdoorq/a-06-03-سياسة-المركز-السعودي-للاعتماد-للتقييم-عن-بعد.pdf",
+        "https://saac.gov.sa/media/2hqhrbgr/saac-transition-plan-for-iso-9001_2026.pdf",
+        "https://saac.gov.sa/media/odadtxnc/14001-2026-الخطة-الانتقالية.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://saac.gov.sa/robots.txt (وhttps://www.saac.gov.sa/robots.txt يحوّل إلى النطاق الجذري) يعيد HTTP 200 text/plain بجسم 271 بايت: «User-agent: *» ثم Disallow: /umbraco/ و/Umbraco/ و/install/ و/config/ و/App_Data/ و/bin/ و/backoffice/ و/surface/ و/api/ ثم «Allow: /» وSitemap: https://www.saac.gov.sa/sitemap.xml؛ لا يوجد Crawl-delay. وفق RFC 9309 longest-match ولا مجموعة بوت خاصة تنطبق على common.UA (Chrome/122 المزيف) ولا على وكيل البروفايل «User-Agent: Mozilla/5.0» ولا على وكيل وصفي، فتسري مجموعة *: قاعدة Allow: / (طول 1) تسمح بكل المسارات المستخدمة لأنها لا تطابق أي Disallow أطول: /ar/media-center/news/ و/ar/knowledge/ (HTTP 200، 940,881 و1,068,777 بايت)، كل روابط /ar/media-center/news/<id>/ (151 رابطًا فريدًا حيًا، منها /news/161/ HTTP 200 137,705 بايت)، وكل روابط /media/<hash>/*.pdf (68 رابط PDF فريدًا حيًا، 305 مرات، وPDF العينة /media/odrib42y/...pdf أعاد HTTP 200 application/pdf 563,313 بايت). لا مسار Disallowed مستخدم، و/umbraco/ و/surface/ و/api/ محظورة ولا يستدعيها أي سكربت.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://saac.gov.sa/ar/privacy-policy/",
+        "https://saac.gov.sa/en/privacy-policy/",
+        "https://saac.gov.sa/ar/open-data/",
+        "https://saac.gov.sa/en/open-data/",
+        "https://saac.gov.sa/ar/sla/",
+        "https://saac.gov.sa/en/sla/",
+        "https://saac.gov.sa/ar/e-participation/e-participation-policy/",
+        "https://saac.gov.sa/en/e-participation/e-participation-policy/"
+      ],
+      "terms_findings": "لا توجد صفحة Terms of Use/شروط الاستخدام مستقلة: /ar/terms/ و/ar/terms-of-use/ و/ar/terms-and-conditions/ و/ar/disclaimer/ و/ar/privacy/ أعادت HTTP 404 (131,832 بايت). الصفحات الرسمية ذات الصلة (كلها HTTP 200): سياسة الخصوصية /ar/privacy-policy/ (144,534 بايت، آخر تعديل 07-04-2026 03:40 م) و/en/privacy-policy/ (132,800 بايت)؛ البيانات المفتوحة /ar/open-data/ (137,606 بايت، 07-05-2026) و/en/open-data/؛ اتفاقية مستوى الخدمات الإلكترونية /ar/sla/ (144,137 بايت، 08-04-2026 09:31 ص) و/en/sla/؛ سياسة المشاركة الإلكترونية /ar/e-participation/e-participation-policy/ (137,131 بايت، 30-09-2026). لا يرد في أي منها منع صريح لـ scraping/crawling/bots/spider/data mining أو الوصول الآلي. سياسة الخصوصية تقول: «استخدامك لموقع المركز يعني تلقائيًا موافقتك على هذه السياسة، والضوابط والشروط المتعلقة به، وفي حال عدم موافقتك على هذه السياسة يتوجب عليك عدم استخدام خدماته.» ونسختها الإنجليزية تذكر مراقبة الأمن السيبراني: «The center also monitors data and its movement within the site to secure it and detect any hacking attempts, unauthorized access, or any attempts that may harm the site or its visitors. The center reserves the right to take legal action and seek legal claims against anyone responsible for such actions under the (Cybercrime Law) and relevant local regulations.» (ليست منعًا للحصد لكنها تحذر من الوصول غير المصرح/الإضرار؛ النسخة الإنجليزية فيها أيضًا أثر قالب «SaudiNIC»). اتفاقية مستوى الخدمة تنص: «يعتبر دخول الزائر إلى البوابة الإلكترونية للمركز بمثابة موافقة وإقرار لكل ما تتضمنه من شروط وأحكام للاستخدام» و«تعتبر سياسات الخصوصية وسرية المعلومات من شروط استخدام البوابة الإلكترونية للمركز» و«يجب على المستفيدين الالتزام بشروط ومتطلبات كل خدمة كما هو موضح في دليل الخدمات الإلكترونية». صفحة البيانات المفتوحة تعرّف البيانات المفتوحة بأنها «البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال البوابة الوطنية للبيانات المفتوحة» وتخضع لترخيص البوابة الوطنية، وليست ترخيصًا عامًا لكل صفحات/أخبار/PDF الموقع. تذييل كل الصفحات: «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026» / «All rights reserved to the Saudi Accreditation Center © 2026». الخلاصة: الشروط صامتة/غامضة حيال الحصد الآلي، ولا يوجد منع تعاقدي صريح، لكن حقوق النشر محفوظة وأي إعادة نشر كامل مستقبلية محفوفة بخطر.",
+      "issues": [
+        "UA غير صادق: البروفايل يضيف ترويسة «User-Agent: Mozilla/5.0» فوق common.UA المزيف (Chrome/122) بدل وكيل وصفي يذكر t3meem؛ الموقع يقبل الوكيل الوصفي t3meem-tos-audit/1.0 ويعيد 200",
+        "لا توجد صفحة شروط استخدام مستقلة والشروط الحالية لا تمنع الحصد الآلي صراحةً ولا تمنح ترخيصًا لإعادة النشر؛ تذييل الموقع «جميع الحقوق محفوظة © 2026» ويجب الاكتفاء بالبيانات الوصفية/الروابط والإسناد وعدم إعادة استضافة PDF/HTML/أخبار كاملة مستقبلًا دون إذن كتابي",
+        "البروفايل وdocs يوثقان 67 ملف PDF بينما الفحص الحي في 2026-12-26 وجد 68 رابط PDF فريدًا تحت /media/ (305 روابط href) و151 رابط خبر فريدًا؛ لا يستدعي أي سكربت حاليًا صفحات التفاصيل ولا ملفات PDF",
+        "كل صفحة قائمة كبيرة (~941KB للأخبار و~1.07MB للمعرفة) وتُجلب دفعة واحدة في كل فحص؛ لا فحص robots/Crawl-delay برمجيًا ولا حد معدل لكل مضيف",
+        "ملاحظات البروفايل تذكر umbraco/surface/RatingUpdate/sendRate (تقييمات فقط) وهو غير مستخدم ويقع تحت /umbraco/ و/surface/ المحظورين في robots.txt؛ يجب عدم استدعائه آليًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (id=saac, method=manual, listing=https://www.saac.gov.sa/ar) + _data/inspection_state.json + _data/authority_probe.json + _data/sweep_log.json + probe_authorities.py + inspect_websites.py discovery + coverage_audit.py",
+      "strategy": "authority-listing-inspection",
+      "urls": [
+        "https://www.saac.gov.sa/ar",
+        "https://saac.gov.sa/ar/homesaac/",
+        "https://saac.gov.sa/ar/media-center/",
+        "https://saac.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جميع المسارات أعلاه لا تطابق أي Disallow في robots.txt (Disallow: /umbraco/ و/install/ و/config/ و/App_Data/ و/bin/ و/backoffice/ و/surface/ و/api/) وتطابق Allow: / => allowed وفق RFC 9309: https://www.saac.gov.sa/ar يحوّل 301 إلى https://www.saac.gov.sa/ar/homesaac/ ثم 301 إلى https://saac.gov.sa/ar/homesaac/ (HTTP 200 HTML 157,569 بايت)؛ https://saac.gov.sa/ar/media-center/ أعاد HTTP 200 HTML 133,493 بايت وهو رابط discovery الوحيد الذي يختاره inspect_websites.py (limit=2) من صفحة الأخبار؛ https://saac.gov.sa/sitemap.xml أعاد HTTP 200 application/xml 205,916 بايت بـ501 عنوانًا كلها على saac.gov.sa ولا يسرد PDFs وغير مستخدم في أي سكربت. لا Crawl-delay. لا feeds.json لـ saac (0 مدخلات)، وprobes /ar/rss و/ar/feed و/feed و/rss.xml أعادت 404.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://saac.gov.sa/ar/privacy-policy/",
+        "https://saac.gov.sa/ar/open-data/",
+        "https://saac.gov.sa/ar/sla/"
+      ],
+      "terms_findings": "الإدراج method=manual مع bawadir_id=saac؛ لا صفحة شروط استخدام مستقلة، والصفحات المتاحة (سياسة الخصوصية/البيانات المفتوحة/اتفاقية مستوى الخدمة) لا تمنع الزحف الآلي ولا تمنح ترخيصًا لإعادة نشر المحتوى، مع «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026». _data/sweep_log.json (2026-12-22) يعتمد على لقطة بوادر (13 إصدارًا other) لا فحصًا رسميًا مباشرًا؛ _data/coverage.json يدرج auth:saac مرشحًا واحدًا excluded و0 archived؛ لا feeds.json لـ saac.",
+      "issues": [
+        "_data/inspection_state.json (2026-12-22) يحفظ صفحتين /ar/homesaac/ و/ar/media-center/ بينما البروفايل الحالي يحدد /ar/media-center/news/ و/ar/knowledge/؛ الفحص القادم سيجلب صفحتي البروفايل ثم يتبع /ar/media-center/ كصفحة discovery (الوتيرة ما زالت منخفضة: 3 طلبات كحد أقصى)",
+        "_data/sweep_log.json.authorities.saac يستند إلى لقطة بوادر (13 إصدارًا — other×13، لا تعاميم) وليس إلى فحص مباشر رسمي مؤرخ؛ يجب تفضيل الفحص الرسمي المباشر عبر البروفايل",
+        "sitemap.xml (501 عنوانًا) معلن في robots ومذكور في البروفايل لكنه غير مستخدم ولا يسرد PDFs؛ لا مشكلة امتثال لكن لا يعتمد عليه للتغطية",
+        "coverage_audit.py لا يجري طلب HTTP إلى saac؛ يقرأ sweep_log/coverage المحلي ويعرض auth:saac مستبعدًا بناءً على ملاحظة بوادر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py — طبقة HTTP والوتيرة والامتثال البرمجي لـ saac",
+      "strategy": "http-client",
+      "urls": [
+        "https://saac.gov.sa/robots.txt",
+        "https://saac.gov.sa/ar/media-center/news/",
+        "https://saac.gov.sa/ar/knowledge/",
+        "https://saac.gov.sa/ar/media-center/",
+        "https://www.saac.gov.sa/ar"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات الجلب الفعلية (/ar/media-center/news/، /ar/knowledge/، /ar/media-center/ المحوّل/المكتشف، وwww.saac.gov.sa/ar المحوّل) مسموحة في robots.txt (HTTP 200 271 بايت، User-agent: *، Allow: /، Disallow لـ /umbraco/ /Umbraco/ /install/ /config/ /App_Data/ /bin/ /backoffice/ /surface/ /api/ فقط، بلا Crawl-delay) وفق RFC 9309 longest-match لكل من common.UA (Chrome/122 المزيف) وUser-Agent: Mozilla/5.0 ووكيل وصفي. robots.txt نفسه غير مقروء برمجيًا ولا يُفرض أي فحص robots/Crawl-delay في common.py أو السكربتات.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://saac.gov.sa/ar/privacy-policy/",
+        "https://saac.gov.sa/ar/sla/"
+      ],
+      "terms_findings": "طبقة common.py تجلب GET عامًا لصفحات HTML بلا CAPTCHA/login/paywall/WAF bypass ولا POST/auth ولا ترويسات سرية ولا نقاط API داخلية؛ الشروط الرسمية لا تحظر الحصد الآلي صراحةً لكنها تحفظ الحقوق ولا ترخّص إعادة النشر؛ TLS متحقق (DigiCert Global G2 TLS RSA SHA256 2020 CA1، CN=*.saac.gov.sa، صالح 2026-11-11..2027-05-28، ssl_verify_result=0، tls_insecure=false) ولا حاجة فعلية لـ-k.",
+      "issues": [
+        "common.UA متصفح Chrome/122 مزيف مع BROWSER_HEADERS متصفحية (Accept-Language ar,en وUpgrade-Insecure-Requests) ولا يذكر t3meem؛ وبروفايل saac يرسل User-Agent: Mozilla/5.0 فقط؛ الموقع يقبل وكيلًا وصفيًا ويعيد 200",
+        "لا يوجد فحص robots.txt وفق RFC 9309 ولا احترام Crawl-delay برمجيًا في common.fetch_page أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو probe_authorities.py أو coverage_audit.py (لا Crawl-delay حاليًا في robots الخاص بـ saac)",
+        "insecure_fallback=True في common.fetch_page يسقط صامتًا إلى curl -k عند أي خطأ TLS رغم أن saac.gov.sa يتحقق بنجاح دون -k (لم يُستخدم فعليًا)",
+        "الوتيرة منخفضة (مصدران في inspect/verify، طلب جذر واحد في probe_authorities، كاش 900s، retries=1، timeout 20–35s، monitor/ci يوميًا) لكن ThreadPoolExecutor(12) موزع على كل الجهات ولا يوجد حد معدل/تزامن 1 لكل مضيف ولا احترام Retry-After",
+        "لا يستخدم أي سكربت SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا RSS/API؛ /api/ و/umbraco/ و/surface/ محظورة في robots وغير مستدعاة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py (bawadir.io؛ saac مدرج فعليًا في لقطة بوادر وتغطية auth:saac)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/saac?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/saac-96bc469711e4",
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain 283 بايت: User-agent: * مع Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتكررها مجموعات بوتات محددة)؛ لا Crawl-delay. المسارات /en/regulators و/en/regulators/saac?from=2026-09-21&to=2026-12-22&sort=newest لا تطابق أي Disallow فهي allowed وفق RFC 9309، لكن شروط bawadir.io تحظر الوصول الآلي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "https://bawadir.io/en/terms (HTTP 200 HTML 7,743 بايت) البند 8 «Acceptable use» ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يبين أن الوثائق الرسمية الأصلية تبقى ملكًا لمصادرها. bawadir_probe.py (مكوّن مشترك) يجلب bawadir.io آليًا ضمن 78 جهة منها saac؛ _data/bawadir_window.json يضم 13 عنصرًا لـ saac (SAAC · Press Release) مع source إلى www.saac.gov.sa، وcoverage_audit يعرض auth:saac بناءً على اللقطة.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا رغم أن البند 8(b) من شروط bawadir.io يمنع «scrape, crawl, or use any robot or automated means to access the Service»، والبند 8(a) يمنع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي",
+        "saac يظهر فعلًا في تغطية بوادر: 13 عنصرًا في _data/bawadir_window.json (كلها Press Release، ورابط source رسمي إلى www.saac.gov.sa/en/media-center/news/<id>/) وصفحة /en/regulators/saac الحية أعادت HTTP 200 8,111 بايت مع data-pages=\"1\" و13 مقالًا/13 رابط أداة فريدًا",
+        "هذه المخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم saac لأن id=saac له method=manual وبروفايل رسمي مباشر (وليس arbiter/bawadir/rufof ولا يُفحص حصريًا عبر المجمّع)؛ يجب متابعتها في تدقيق bawadir"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر والـendpoints الحية: المضيف الرسمي المستخدم هو saac.gov.sa (وwww.saac.gov.sa يحوّل 301 عبر www/ar/homesaac/ ثم إلى saac.gov.sa/ar/homesaac/، HTTP 200). _data/fetch_profiles/saac.json (strategy=html-section) يستخدم طلبين فقط: https://saac.gov.sa/ar/media-center/news/ (HTTP 200 HTML 940,881 بايت، 151 رابط خبر فريدًا) وhttps://saac.gov.sa/ar/knowledge/ (HTTP 200 HTML 1,068,777 بايت، 68 رابط PDF فريدًا تحت /media/<hash>/ و305 روابط href). discovered.circular_urls يضم 5 صفحات تفاصيل (/ar/media-center/news/161/..157/) و5 ملفات PDF؛ استجابة PDF العينة HTTP 200 application/pdf 563,313 بايت (12 صفحة). _data/authorities.json listing=https://www.saac.gov.sa/ar (method=manual, bawadir_id=saac). inspect_websites.py عند وجود البروفايل يجلب مصدرَي البروفايل ثم يتبع رابط discovery واحدًا /ar/media-center/ (HTTP 200 HTML 133,493 بايت)؛ probe_authorities.py يجلب listing/www؛ coverage_audit.py لا يجري طلب HTTP إلى saac ويعتمد الحالة المحلية. لا مدخل لـ saac في _data/feeds.json (0/6)، والخلاصات /ar/rss و/ar/feed و/feed و/rss.xml 404؛ sitemap.xml (HTTP 200 application/xml 205,916 بايت، 501 URL كلها saac.gov.sa) غير مستخدم ولا يسرد PDFs. لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا JSON API؛ /api/ و/umbraco/ و/surface/ محظورة في robots وغير مستخدمة؛ ملاحظة البروفايل عن umbraco/surface/RatingUpdate/sendRate غير مستدعاة. bawadir.io مضاف كمكوّن مشترك لأن saac يظهر في لقطة/تغطية بوادر (13 عنصرًا).",
+    "robots.txt: https://saac.gov.sa/robots.txt وhttps://www.saac.gov.sa/robots.txt يعيدان HTTP 200 text/plain 271 بايت (www يحوّل إلى apex) مع Last-Modified Tue, 17 Feb 2026 12:57:49 GMT؛ القواعد: User-agent: *، Disallow: /umbraco/ و/Umbraco/ و/install/ و/config/ و/App_Data/ و/bin/ و/backoffice/ و/surface/ و/api/، Allow: /، Sitemap: https://www.saac.gov.sa/sitemap.xml. لا Crawl-delay. وفق RFC 9309 longest-match كل المسارات المستخدمة (صفحتا البروفايل، 151 خبرًا، 68 PDF، /ar/media-center/، الإدراج/التحويل، السياسات) مسموحة لأنها لا تطابق أي Disallow؛ المسارات المحظورة (/api/ /umbraco/ /surface/ ...) غير مستخدمة.",
+    "الشروط الرسمية: لا توجد صفحة شروط استخدام مستقلة؛ /ar/terms/ و/ar/terms-of-use/ و/ar/terms-and-conditions/ و/ar/disclaimer/ و/ar/privacy/ كلها HTTP 404. الصفحات الرسمية الموجودة (200) هي سياسة الخصوصية عربي/إنجليزي، البيانات المفتوحة عربي/إنجليزي، اتفاقية مستوى الخدمات الإلكترونية عربي/إنجليزي، سياسة المشاركة الإلكترونية، واستبيان استخدامات الذكاء الاصطناعي /ar/saac/ai-usage/ (استبيان وليس سياسة AI). لا يوجد في أي منها منع صريح لـ scraping/crawling/bots/data mining أو الوصول الآلي. سياسة الخصوصية تشترط الموافقة بالاستخدام، ونسختها الإنجليزية تذكر مراقبة الأمان والملاحقة بموجب نظام مكافحة الجرائم المعلوماتية ضد الاختراق/الوصول غير المصرح/الإضرار (لا تمنع الحصد العادي). اتفاقية مستوى الخدمة تجعل الدخول موافقة على شروط وأحكام الاستخدام وتعتبر سياسة الخصوصية من شروط الاستخدام، دون بند حصد/نسخ/إعادة نشر. صفحة البيانات المفتوحة تمنح حرية استخدام/إعادة نشر للبيانات المفتوحة الخاضعة لترخيص البوابة الوطنية السعودية للبيانات المفتوحة فقط، وليست ترخيصًا لبقية محتوى الموقع. التذييل: «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026».",
+    "سلوك السكربتات: common.UA متصفح Chrome/122 مزيف مع BROWSER_HEADERS متصفحية، وبروفايل saac يضيف User-Agent: Mozilla/5.0 (أقل وصفًا)؛ الموقع يستجيب HTTP 200 للوكلاء الثلاثة (Mozilla/5.0، Chrome/122، والوكيل الوصفي t3meem-tos-audit/1.0). لا فحص برمجي لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو probe_authorities.py أو coverage_audit.py. لا CAPTCHA/login/paywall/WAF bypass ولا POST/auth/ترويسات سرية ولا نقاط API داخلية. TLS متحقق: CN=*.saac.gov.sa، issuer DigiCert Global G2 TLS RSA SHA256 2020 CA1، صالح 2026-11-11..2027-05-28، ssl_verify_result=0، tls_insecure=false؛ لكن insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS ولم يُستخدم فعليًا. الوتيرة منخفضة: طلبا بروفايل (~1MB لكل منهما) في inspect/verify، طلب جذر في probe_authorities، تقرير monitor/ci اليومي يشغّل inspect_websites؛ كاش 900s، retries=1، timeout 20–35s، ThreadPoolExecutor(12) موزع على كل الجهات وليس 12 اتصالًا متزامنًا على saac، لكن لا حد معدل لكل مضيف.",
+    "حقوق النشر وإعادة الاستضافة الحالية: الأرشيف لا يعيد استضافة أي أصل من saac.gov.sa — 0 عناصر saac في _data/circulars.json (50)، _data/manual_items.json (29)، _data/arbiter_items.json (21)؛ git ls-files assets يضم 81 ملفًا بلا أي ملف saac/اعتماد؛ _data/coverage.json يسجل auth:saac مرشحًا واحدًا excluded («فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular») و0 archived؛ _data/inspection_state.json (2026-12-22، status=ok، 200) يحفظ فقط عناوين/روابط/بصمات دون تنزيل PDFs. الكاش المؤقت في /tmp لا يُنشر. الاستثناء الوحيد هو _data/bawadir_window.json الذي يضم 13 عنوانًا/روابط/مصدرًا رسميًا لأخبار SAAC من بوادر (ميتاداتا مع إسناد ورابط المصدر الرسمي)؛ أي إضافة مستقبلية لعناصر SAAC أو PDF/HTML كامل إلى الأرشيف العام يجب أن تلتزم بحقوق النشر المحفوظة أو الحصول على إذن كتابي والاكتفاء حاليًا بالربط/الميتاداتا.",
+    "GLOBAL/SHARED — بوادر: saac مدرج فعلًا في _data/bawadir_window.json (13 عنصرًا SAAC · Press Release داخل نافذة 2026-09-21..2026-12-22، كل عنصر source إلى www.saac.gov.sa/en/media-center/news/<id>/) وفي تغطية auth:saac. الصفحة الحية https://bawadir.io/en/regulators/saac?from=2026-09-21&to=2026-12-22&sort=newest أعادت HTTP 200 HTML 8,111 بايت مع data-pages=\"1\" و13 مقالًا و13 رابط أداة فريدًا. robots.txt الخاص ببوادر يسمح بالمسارات المستخدمة وبلا Crawl-delay، لكن شروط https://bawadir.io/en/terms البند 8(b) تحظر scrape/crawl/robot/automated means والبند 8(a) يمنع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي؛ bawadir_probe.py يخالفها. مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم saac.",
+    "اتساق البروفايل والفحص الحي: verify_site_profile.py --repo . --id saac --live --json أعاد PROFILES: total=1 passed=1 failed=0 live=True؛ المصدران HTTP 200 (940,881 و1,068,777 بايت) وtls_insecure=false. docs/fetch/saac.md وdiscovered.notes يذكران 67 PDF بينما الفحص الحي وجد 68 PDF فريدًا و151 خبرًا؛ sitemap.xml 501 عنوانًا؛ TLS صالح؛ www يحوّل 301 عبر مرحلتين إلى saac.gov.sa/ar/homesaac/. _data/authority_probe.json يسجل saac ok=true HTTP 200 155,617 بايت capability=page-no-circ feeds=[].",
+    "ملاحظة Pre-scan: الصفحات المرشحة «سياسة الخصوصية» /ar/privacy-policy/ و«البيانات المفتوحة» /ar/open-data/ و«اتفاقية مستوى الخدمات الإلكترونية» /ar/sla/ هي فعلًا صفحات السياسات الرسمية (HTTP 200) وليست شروط استخدام بالمعنى الكامل؛ لا توجد صفحة شروط استخدام/إخلاء مسؤولية منفصلة (404). /ar/saac/ai-usage/ (200) هو «استبيان استخدامات الذكاء الاصطناعي في بيئة العمل» وليس سياسة استخدام AI."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)»، وإزالة ترويسة البروفايل «User-Agent: Mozilla/5.0» أو استبدالها بنفس الوكيل الوصفي؛ saac.gov.sa يقبل الوكيل الوصفي ويعيد 200.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة مجموعة UA + longest-match + Allow/Disallow) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة تُستدعى قبل inspect_websites.py/verify_site_profile.py/probe_authorities.py/monitor.py/coverage_audit.py؛ منع /umbraco/ و/install/ و/config/ و/App_Data/ و/bin/ و/backoffice/ و/surface/ و/api/ تلقائيًا (حاليًا لا مسار محظور مستخدم).",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا أو جعله اختياريًا صريحًا مع تسجيل السبب؛ TLS لـ saac.gov.sa يتحقق سليمًا (DigiCert Global G2، CN=*.saac.gov.sa، ssl_verify_result=0) فلا حاجة لـ-k.",
+    "إبقاء أرشيف SAAC على الميتاداتا/الروابط فقط وعدم تنزيل أو إعادة استضافة PDF/HTML/صور/نصوص أخبار كاملة علنًا دون موافقة كتابية مسبقة من المركز؛ الإسناد ورابط المصدر الرسمي ظاهران في كل مرجع؛ أي إعادة نشر مستقبلية يجب أن تراعي «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026» وألا تفسر صفحة البيانات المفتوحة كترخيص عام لكل محتوى الموقع (الترخيص يخص البيانات المفتوحة عبر البوابة الوطنية فقط).",
+    "إضافة حد معدل/فاصل 1–2 ثانية وتزامن 1 لكل مضيف لـ saac (أو إبقاء الطلبات قليلة ومتسلسلة) وعدم تشغيل verify_site_profile --live وinspect_websites/probe_authorities بالتوازي/التكرار على saac؛ احترام Retry-After عند 429/503.",
+    "إزالة أي اعتماد محتمل على umbraco/surface/RatingUpdate/sendRate أو أي endpoint تحت /umbraco/ أو /surface/ أو /api/؛ عدم استخدامه وتوثيق أنه غير مستخدم.",
+    "تحديث البروفايل/الدليل ليعكس 68 رابط PDF فريدًا حيًا (بدل 67) و151 خبرًا، والاكتفاء بالصفحتين الرسميتين وعدم تنزيل كل PDFs/صفحات التفاصيل آليًا دون إذن.",
+    "معالجة مخالفة شروط بوادر (البند 8(b)/(a)) ضمن تدقيق id=bawadir عبر إيقاف bawadir_probe.py/الوصول الآلي أو الحصول على إذن كتابي من hello@bawadir.io؛ وعدم جعل لقطة بوادر أساس تغطية auth:saac بل تفضيل الفحص الرسمي المباشر وتحديث sweep_log.",
+    "إعادة التدقيق عند أي تغيير في robots.txt أو السياسات (سياسة الخصوصية/البيانات المفتوحة/اتفاقية مستوى الخدمة/المشاركة الإلكترونية) أو عند إضافة أي أصل SAAC إلى الأرشيف العام أو استخدام API/خلاصة جديدة أو تغيير UA/TLS."
+  ],
+  "mitigations": [
+    "الوتيرة الحالية منخفضة جدًا: طلبان فقط لصفحتي البروفايل (~941KB و~1.07MB) لكل inspect/verify، طلب واحد للجذر في probe_authorities، كاش 900s، retries=1، timeout 20–35s؛ لا تنزيل لملفات PDF أو صفحات التفاصيل بواسطة أي سكربت.",
+    "TLS متحقق فعليًا دون -k (tls_insecure=false، ssl_verify_result=0) ولا CAPTCHA/login/paywall/WAF bypass ولا POST/auth/ترويسات سرية ولا نقاط API داخلية/غير موثقة.",
+    "جميع المسارات المستخدمة مسموحة في robots.txt (HTTP 200 271 بايت) ولا Crawl-delay؛ المسارات المحظورة (/api/ /umbraco/ /surface/ /backoffice/ ...) غير مستخدمة.",
+    "الأرشيف الحالي لا يعيد استضافة أي PDF/HTML/صور من saac.gov.sa (0 عناصر و0 ملفات assets)؛ لقطة بوادر المتضمنة 13 خبرًا وصفية فقط مع source رسمي إلى www.saac.gov.sa.",
+    "لا feeds.json ولا RSS/API/sitemap مستخدم لـ saac؛ sitemap.xml معلن فقط ولا يسرد PDFs؛ coverage_audit.py لا يجري طلبات HTTP إضافية إلى saac.",
+    "الاكتفاء بالسياسات الرسمية المعلنة والوكيل الوصفي مقبول (200) عند أي تواصل مستقبلي؛ الصفحات الرسمية المتاحة لا تحظر الحصد الآلي صراحةً."
+  ],
+  "evidence": [
+    {
+      "url": "https://saac.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /umbraco/\nDisallow: /Umbraco/\nDisallow: /install/\nDisallow: /config/\nDisallow: /App_Data/\nDisallow: /bin/\nDisallow: /backoffice/\nDisallow: /surface/\nDisallow: /api/\n\nAllow: /\n\nSitemap: https://www.saac.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 271 بايت؛ Last-Modified Tue, 17 Feb 2026 12:57:49 GMT؛ www.saac.gov.sa/robots.txt يحوّل إلى apex ويعيد 200 بنفس المحتوى. لا Crawl-delay. RFC 9309 longest-match: جميع المسارات المستخدمة (/ar/media-center/news/، /ar/knowledge/، /ar/media-center/news/<id>/، /media/<hash>/*.pdf، /ar/media-center/، www.saac.gov.sa/ar→/ar/homesaac/، السياسات) لا تطابق أي Disallow وتطابق Allow: / => Allowed؛ /api/ /umbraco/ /surface/ Disallowed وغير مستخدمة."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/media-center/news/",
+      "quote": "HTTP 200 text/html; charset=utf-8; Content-Length 940881; title: المركز الإعلامي للمركز السعودي للاعتماد - saac.gov.sa; 151 unique /ar/media-center/news/<id>/ links",
+      "note": "أحد مصدرَي البروفايل (kind=section)؛ جُلب بوكيل وصفي وبـcommon.py؛ 151 رابط خبر فريدًا (ids 1..161 مع فجوات)؛ لا feeds. verify_site_profile --live: bytes=940881، tls_insecure=false."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/knowledge/",
+      "quote": "HTTP 200 text/html; charset=utf-8; Content-Length 1068777; title: المركز المعرفى في المركز - saac.gov.sa; 68 unique /media/<hash>/*.pdf links",
+      "note": "ثاني مصدرَي البروفايل؛ 305 روابط PDF (68 فريدًا) بينما notes/الدليل يذكران 67؛ كلها تحت /media/ ومسموحة؛ لا feeds. verify_site_profile --live: bytes=1068777، tls_insecure=false."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/media-center/news/161/",
+      "quote": "HTTP 200 text/html; charset=utf-8; Content-Length 137705",
+      "note": "صفحة تفاصيل خبر من discovered.circular_urls؛ تُستخرج روابطها من صفحة الأخبار ولا يجلبها أي سكربت حاليًا."
+    },
+    {
+      "url": "https://saac.gov.sa/media/odrib42y/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D8%B9%D8%AA%D9%85%D8%A7%D8%AF-%D8%AC%D9%87%D8%A7%D8%AA-%D8%AA%D9%82%D9%88%D9%8A%D9%85-%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A-%D8%A7%D9%84%D8%AC%D8%AF%D9%8A%D8%AF.pdf",
+      "quote": "HTTP 200 application/pdf; Content-Length 563313; PDF document, version 1.7, 12 page(s)",
+      "note": "أحد ملفات discovered.circular_urls (لائحة اعتماد جهات تقويم المطابقة المقابل المالي الجديد)؛ لا يُنزّله أو يعيد استضافته أي سكربت حاليًا."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/privacy-policy/",
+      "quote": "البند الثاني عشر : الموافقة على سياسة الخصوصية استخدامك لموقع المركز يعني تلقائيًا موافقتك على هذه السياسة، والضوابط والشروط المتعلقة به، وفي حال عدم موافقتك على هذه السياسة يتوجب عليك عدم استخدام خدماته.",
+      "note": "HTTP 200 text/html; Content-Length 144534; آخر تعديل 07-04-2026 03:40 م بتوقيت السعودية. سياسة خصوصية/بيانات شخصية (12 بندًا)؛ لا بند يمنع scraping/crawling/bots/data mining أو يمنع الوصول الآلي؛ لا ترخيص لإعادة النشر. التذييل: «جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026»."
+    },
+    {
+      "url": "https://saac.gov.sa/en/privacy-policy/",
+      "quote": "The center also monitors data and its movement within the site to secure it and detect any hacking attempts, unauthorized access, or any attempts that may harm the site or its visitors. The center reserves the right to take legal action and seek legal claims against anyone responsible for such actions under the (Cybercrime Law) and relevant local regulations. … Your use of the Center's website automatically means your acceptance of this policy, and the terms and conditions related to it, and if you do not agree to this policy, you must not use its services.",
+      "note": "HTTP 200 text/html; Content-Length 132800; Date of last modification 07-04-2026 03:40 PM Saudi time. تحذير أمني من الاختراق/الوصول غير المصرح/الإضرار (لا يمنع الحصد العادي)؛ لا بند scraping/crawling؛ تحتوي أثر قالب «SaudiNIC» في المقدمة وتغيير السياسة."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/sla/",
+      "quote": "يعتبر دخول الزائر إلى البوابة الإلكترونية للمركز بمثابة موافقة وإقرار لكل ما تتضمنه من شروط وأحكام للاستخدام . … الخصوصية وسرية المعلومات: يحرص المركز السعودي للاعتماد أن تكون سرية وخصوصية معلومات المستخدم على قائمة أولوياتها، وتعتبر سياسات الخصوصية وسرية المعلومات من شروط استخدام البوابة الإلكترونية للمركز. … كما يجب على المستفيدين الالتزام بشروط ومتطلبات كل خدمة كما هو موضح في دليل الخدمات الإلكترونية .",
+      "note": "HTTP 200 text/html; Content-Length 144137; آخر تعديل 08-04-2026 09:31 ص بتوقيت السعودية. اتفاقية مستوى خدمة إلكترونية؛ لا بند يمنع الحصد الآلي أو إعادة النشر؛ تجعل سياسة الخصوصية من شروط الاستخدام وتشترط صحة بيانات الطلبات والالتزام بالأنظمة."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/open-data/",
+      "quote": "البيانات المفتوحة هي تلك البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية، وأيضًا إعادة استخدامها ونشرها مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال البوابة الوطنية للبيانات المفتوحة. … المبدأ السابع: ترخيص البيانات المفتوحة في المملكة تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة وكذلك الشروط والإلتزامات والقيود المفروضة على المستخدم. كما يدل استخدام البيانات المفتوحة على قبول شروط الترخيص.",
+      "note": "HTTP 200 text/html; Content-Length 137606; آخر تعديل 07-05-2026 05:00 م. ترخيص إعادة الاستخدام يخص البيانات المفتوحة المنشورة عبر البوابة الوطنية السعودية للبيانات المفتوحة وليس ترخيصًا عامًا لكل أخبار/PDF/صفحات الموقع."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/e-participation/e-participation-policy/",
+      "quote": "سياسة المشاركة الإلكترونية … 7. التحسين و المتابعة … 6. ضوابط المشاركة … عدم تنشر محتوى مسيئًا أو غير لائق أو مخالف للأنظمة … عدم تضمين بيانات شخصية أو محتوى تسويقي تجاري.",
+      "note": "HTTP 200 text/html; Content-Length 137131; آخر تعديل 30-09-2026 12:53 م. تنظم المشاركات/التعليقات الإلكترونية ولا تحظر الحصد الآلي؛ النسخة الإنجليزية /en/e-participation/e-participation-policy/ 200 126,504 بايت."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/saac/ai-usage/",
+      "quote": "استبيان استخدامات الذكاء الاصطناعي في بيئة العمل … يهدف هذا الاستبيان إلى قياس مدى استفادة منسوبي المركز من أدوات الذكاء الاصطناعي والتقنيات الناشئة في تعزيز كفاءة الأعمال والمهام الوظيفية",
+      "note": "HTTP 200 text/html; Content-Length 217918; آخر تعديل 13-12-2026 04:08 م. استبيان داخلي وليس سياسة استخدام AI أو شروط API؛ لا يمنع الحصد ولا يمنح ترخيصًا."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/terms/",
+      "quote": "HTTP 404 Not Found; Content-Type text/html; charset=utf-8; Content-Length 131832",
+      "note": "لا توجد صفحة شروط استخدام/إخلاء مسؤولية مستقلة: /ar/terms-of-use/ و/ar/terms-and-conditions/ و/ar/disclaimer/ و/ar/privacy/ أعادت كذلك HTTP 404 بنفس الحجم تقريبًا."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/homesaac/",
+      "quote": "جميع الحقوق محفوظة للمركز السعودي للاعتماد © 2026 … سياسة الخصوصية … البيانات المفتوحة … اتفاقية مستوى الخدمات الإلكترونية … المشاركة الإلكترونية",
+      "note": "الصفحة الرئيسية الرسمية (HTTP 200 HTML 157,569 بايت)؛ رابط authority listing https://www.saac.gov.sa/ar يحوّل 301 إلى https://www.saac.gov.sa/ar/homesaac/ ثم 301 إلى https://saac.gov.sa/ar/homesaac/. التذييل يحتفظ بالحقوق ويربط السياسات الأربع؛ لا صفحة شروط استخدام مستقلة."
+    },
+    {
+      "url": "https://saac.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml; Content-Length 205916; 501 <loc> URLs all on saac.gov.sa; no PDF URLs",
+      "note": "معلن في robots ومذكور في البروفايل لكن لا يستخدمه أي سكربت؛ لا يسرد ملفات PDF."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/rss",
+      "quote": "HTTP 404 Not Found; Content-Length 131832",
+      "note": "لا خلاصات RSS/Atom لـ saac: /ar/feed و/feed و/rss.xml أعادت 404 (129KB/131832)؛ _data/feeds.json (6 مدخلات) لا يضم saac؛ لا JSON API أو SharePoint _api أو _next/data أو Strapi أو search proxy مستخدم."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/media-center/news/161/",
+      "quote": "HTTP 200 OK; TLSVERIFY=0 for User-Agent: Mozilla/5.0 and Chrome/122 spoof and t3meem-tos-audit/1.0; issuance CN=*.saac.gov.sa valid Nov 11 2026–May 28 2027 issuer DigiCert Global G2 TLS RSA SHA256 2020 CA1",
+      "note": "الموقع يقبل الوكيل الوصفي والوكلاء المزيفين بلا فرق (200، 137,705 بايت)؛ TLS متحقق دون -k؛ common.fetch_page يحتفظ insecure_fallback=True لكن tls_insecure=false في الفحوص."
+    },
+    {
+      "url": "https://github.com/a-alhusaini/t3meem",
+      "quote": "Local archive check 2026-12-26: 0 saac items in _data/circulars.json/manual_items.json/arbiter_items.json; git ls-files assets = 81 files, none saac; coverage auth:saac candidates=1 archived=0 excluded=1 gaps=0; inspection_state pages=/ar/homesaac/ /ar/media-center/ keys=[] new=[]; sweep_log.authorities.saac found=[] notes=بوادر snapshot 13 other",
+      "note": "لا إعادة استضافة حالية لأي PDF/HTML/صور من SAAC؛ الاستثناء ميتاداتا 13 خبرًا في _data/bawadir_window.json مع source رسمي إلى www.saac.gov.sa."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 7,743 بايت؛ البند 9: الوثائق الرسمية الأصلية تبقى ملكًا لمصادرها. مخالفة GLOBAL/SHARED لـ bawadir_probe.py؛ لا تحدد حكم saac."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/saac?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html; charset=UTF-8; 8111 bytes; data-pages=\"1\"; 13 articles; 13 unique /en/instruments/saac-* links; sources include https://www.saac.gov.sa/en/media-center/news/161/",
+      "note": "saac يظهر فعليًا في بوادر: _data/bawadir_window.json يحتوي 13 عنصرًا regulator=saac (SAAC · Press Release) وdocs/COVERAGE يعرض auth:saac بناءً عليها؛ لذلك يُدرج مكوّن بوادر كمكوّن مشترك."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n... Disallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 283 بايت؛ بلا Crawl-delay؛ مسارات /en/regulators و/en/regulators/saac?... المستخدمة مسموحة في robots لكنها مخالفة لشروط bawadir 8(b)."
+    },
+    {
+      "url": "https://saac.gov.sa/ar/knowledge/",
+      "quote": "PROFILES: total=1 passed=1 failed=0 live=True; sources HTTP 200 (news 940,881 bytes; knowledge 1,068,777 bytes); tls_insecure=false",
+      "note": "نتيجة python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id saac --live --json في 2026-12-26."
+    }
+  ]
+}
