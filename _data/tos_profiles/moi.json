@@ -1,0 +1,302 @@
+{
+  "id": "moi",
+  "authority": "وزارة الداخلية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مكشطة موقع وزارة الداخلية (moi) الرسمية على المضيفين www.moi.gov.sa وmoi.gov.sa (يحوّل www إلى apex): البروفايل _data/fetch_profiles/moi.json وdocs/fetch/moi.md، ومدخل moi في _data/authorities.json، و_data/feeds.json (لا خلاصة RSS/Atom لـ moi)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt يعيد HTTP 200 (4106 bytes) بقاعدة User-agent: * وAllow: / وDisallow: /api/ مع استثناءات Allow صريحة لـ /api/MediaCenter/Documents و/api/MediaCenter/News و/api/Events/GetAnnouncements و/api/DataStatistics/OpenData وغيرها؛ وفق RFC 9309 longest-match جميع المسارات المستخدمة (Documents/News JSON وsitemap.xml وSharePointMedia/GetMediaByURL وPages/newsDetails وصفحات الشروط) مسموحة ولا يوجد Crawl-delay. شروط الاستخدام الرسمية (العربية والإنجليزية) وسياسة إخلاء المسؤولية لا تذكر الحصد أو الزحف أو الروبوتات أو Data Mining صراحةً، لكنها تحظر اعتراض التشغيل أو تحميل البنية التحتية بحمل غير معقول، وتنص صراحةً على أن «caching and links to, and the framing of this Portal or any of its contents are prohibited» وتشترط «تقديم طلب محدد، والحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية لهذه البوابة»، كما تمنع النسخ/الاستنساخ/إعادة النشر/التحميل/التوزيع/العرض العلني/الاستخدام التجاري دون موافقة خطية مسبقة وتمنع التعديل. الأرشيف الحالي لا يحوي أي عنصر أو PDF/HTML لـ moi (لا إعادة استضافة)، والسلوك منخفض الوتيرة ولا يستخدم تجاوز WAF/TLS/CAPTCHA أو تسجيل دخول، لكن User-Agent في common.py متصفح Chrome 122 مزيف، ولا يوجد فحص برمجي لـ robots/Crawl-delay، وinsecure_fallback=True عام قد يسقط إلى curl -k رغم أن TLS لـ moi يتحقق طبيعيًا، واشتقاق روابط JSON النسبية قد يولّد مسارات /api/MediaCenter/ws=... محظورة إن صار News المصدر الرئيسي. كما تُسجَّل مخالفة GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io رغم أن شروطها البند 8(b) تمنع scrape/crawl/robot، وmoi يظهر بـ119 عنصرًا في _data/bawadir_window.json؛ لا تحدد هذه المخالفة حكم moi لوجود بروفايل/مكشطة رسمية مباشرة. الحكم conditional مع mitigations وتغييرات موصى بها.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/moi.json + docs/fetch/moi.md — البروفايل الرسمي (JSON API: MediaCenter Documents/News + sitemap.xml + SharePointMedia PDF)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?page=2&lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=1",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=2",
+        "https://www.moi.gov.sa/sitemap.xml",
+        "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=c69da79f-8620-4c4e-9b3a-f109521166ca",
+        "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=c5d2bf50-959e-4690-bce0-1a28da1b42fe",
+        "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=33c51b03-9da0-4ee9-906b-26e6eec23765",
+        "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=70492a93-903c-4f69-a11a-215deaf386eb",
+        "https://www.moi.gov.sa/Pages/MediaCenter/newsDetails/interior-ministry-publishes-guide-safety",
+        "https://www.moi.gov.sa/Pages/MediaCenter/newsDetails/interior-ministry-announces-punishments-violators",
+        "https://www.moi.gov.sa/api/Events/GetAnnouncements",
+        "https://www.moi.gov.sa/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.moi.gov.sa/robots.txt يعيد HTTP 301 إلى https://moi.gov.sa/robots.txt الذي يعيد HTTP 200 text/plain charset=utf-8 (4106 bytes). القواعد ذات الصلة: «User-agent: * / Allow: / / Disallow: /api/» ثم استثناءات صريحة «Allow: /api/MediaCenter/Documents$»، «Allow: /api/MediaCenter/Documents?»، «Allow: /api/MediaCenter/News$»، «Allow: /api/MediaCenter/News?»، «Allow: /api/MediaCenter/News/*$»، «Allow: /api/MediaCenter/News/*?»، «Allow: /api/Events/GetAnnouncements$»، «Allow: /api/Events/GetAnnouncements?»، «Allow: /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs$»، «Allow: /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs?»، «Allow: /api/DataStatistics/OpenData» و«Sitemap: https://moi.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match: مسارات /api/MediaCenter/Documents?... و/api/MediaCenter/News?... تطابق Allow الأطول من Disallow: /api/ فتكون مسموحة؛ /SharePointMedia/api/Home/GetMediaByURL?... لا يبدأ بـ /api/ فيطابق Allow: /؛ /sitemap.xml و/Pages/MediaCenter/newsDetails/... و/Home/FooterContent?... تطابق Allow: /. كل مسار في هذه القائمة مسموح. اختبرنا TLS دون -k: curl أعاد ssl_verify_result=0، وverify_site_profile.py --live أعاد tls_insecure=false للطلبات كلها. /swagger/ محظور في robots لكنه غير مستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions&lang=en&culture=en-US&ui-culture=en-US",
+        "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement",
+        "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement&lang=en&culture=en-US&ui-culture=en-US",
+        "https://moi.gov.sa/Home/FooterContent?type=Privacy%20Policy",
+        "https://moi.gov.sa/Home/FooterContent?type=Disclaimer",
+        "https://moi.gov.sa/Home/FooterContent?type=EParticipation%20Policy",
+        "https://moi.gov.sa/Home/FooterContent?type=Data%20Access%20Policy"
+      ],
+      "terms_findings": "صفحة «الشروط والأحكام» (HTTP 200، 189,224 bytes) ونسختها الإنجليزية (HTTP 200، 174,419 bytes) لا تذكر الحصد أو الزحف أو الروبوتات أو Data Mining صراحةً، لكنها تنص في القيود: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الداخلية. القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة وزارة الداخلية.» (English: «Use any device, software or routine to interfere or to attempt to interfere with the proper working of the MOI Portal; or Take any action which imposes an unreasonable or disproportionately large load on the MOI portal infrastructure.»). وتنص صراحةً على الروابط والتخزين المؤقت: «باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة وزارة الداخلية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.» (English: «Except as set forth below, caching and links to, and the framing of this Portal or any of its contents are prohibited. You must make a specific request for, and secure permission from the Ministry of Interior (MOI) prior to hyperlinking to, or framing, this Portal or any of its contents, or engaging in similar activities.»). وفي «حقوق الملكية»: «لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من وزارة الداخلية بالمملكة العربية السعودية. ويمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» (English: «you may not sell, license, rent, modify, copy, reproduce, republish, upload, post, transmit, distribute, publicly display, edit or create derivative works from any material or content from this Portal for public or commercial purposes without the prior written permission of the Ministry of Interior. Modification of any of the Portal contents is strictly prohibited.»). و«اتفاقية الاستخدام» (HTTP 200، 180,595 bytes) تضيف: «الامتناع عن الوصول أو محاولة الوصول إلى أي بيانات أو معلومات على نحو غير مشروع... عدم استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للمنصة. عدم القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للمنصة» و«محاولة تعطيل الموقع، أو التأثير على آلية عمله، أو تجاوز ضوابط الحماية، أو الوصول غير المصرح به إلى الأنظمة أو البيانات. تنفيذ أي أنشطة أو استخدام أدوات تؤدي إلى تحميل البنية التحتية للموقع بأعباء غير معتادة أو تؤثر على أداء الخدمات أو توافرها.» و«إخلاء المسؤولية» يعيد بند منع نقل/نسخ/إنشاء الروابط دون موافقة. «سياسة الخصوصية» لا تتضمن منعًا للحصد الآلي لكنها تحذر من محاولات الوصول غير المشروع/التغيير دون إذن. لا توجد صفحة شروط API منفصلة؛ robots.txt يعلن قائمة Allow صريحة لواجهات /api/ العامة. رابط البيانات المفتوحة في التذييل هو منصة وطنية خارجية open.data.gov.sa ولا يوجد ترخيص مفتوح لملفات PDF/الأخبار.",
+      "issues": [
+        "شروط الاستخدام تمنع صراحةً caching/hyperlinking/framing دون طلب وموافقة مسبقة من وزارة الداخلية؛ أي نشر علني لروابط أو مقتطفات أو أرشفة يحتاج إذنًا أو مراجعة قانونية",
+        "بند حقوق الملكية يمنع النسخ/الاستنساخ/إعادة النشر/التحميل/التوزيع/العرض العلني/الاستخدام التجاري دون موافقة خطية مسبقة ويمنع التعديل؛ تنزيل PDF كامل وإعادة استضافته قد يخالف البند رغم أن الأرشيف الحالي لا يحوي أي عنصر moi",
+        "User-Agent common.UA متصفح Chrome 122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال؛ البروفايل لا يعرّف UA خاصًا",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 longest-match أو Crawl-delay برمجيًا",
+        "insecure_fallback=True عام في common.fetch_page قد يسقط إلى curl -k عند أي خطأ TLS رغم أن moi يتحقق TLS طبيعيًا (ssl_verify_result=0)",
+        "حقل url في واجهة Documents/News نسبي (ws=...)؛ extract_json_links يشتقه خطأً إلى /api/MediaCenter/ws=... المحظور تحت Disallow: /api/ إذا صار مصدر News هو المصدر الرئيسي في inspect_websites",
+        "لا توجد خلاصة RSS/Atom لـ moi في _data/feeds.json؛ sitemap.xml يحوي 1528 رابطًا ويجب عدم زحفه بالكامل"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (moi) + inspect_websites.py / monitor.py / probe_authorities.py — الفحص الدوري والقائمة الرسمية",
+      "strategy": "inspection",
+      "urls": [
+        "https://www.moi.gov.sa/",
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?page=2&lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=1",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=2",
+        "https://www.moi.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 4106 bytes، بلا Crawl-delay): / و/api/MediaCenter/Documents?... و/api/MediaCenter/News?... و/sitemap.xml مسموحة وفق longest-match (Allow: /api/MediaCenter/Documents? وAllow: /api/MediaCenter/News? أطول من Disallow: /api/). التوجيه من www.moi.gov.sa إلى moi.gov.sa حمّل final_url بأمان. _data/authority_probe.json يسجل moi: HTTP 200، 181,340 bytes، tls_insecure=false، feeds=[]؛ _data/inspection_state.json يسجل 2026-12-22 status=ok وtls_insecure=false بصفحة listing واحدة و14 رابطًا و0 مرشحات.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions&lang=en&culture=en-US&ui-culture=en-US",
+        "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement",
+        "https://moi.gov.sa/Home/FooterContent?type=Disclaimer",
+        "https://moi.gov.sa/Home/FooterContent?type=Privacy%20Policy"
+      ],
+      "terms_findings": "inspect_websites.py يجلب المصادر الخمسة في fetch_urls (~5 طلبات/دورة، متسلسلة داخل الجهة) عبر common.fetch_page دون فحص robots؛ probe_authorities.py يجلب listing فقط؛ monitor.py يشغّل inspect_websites.py؛ coverage_audit.py لا يجلب موقع moi مباشرة. لا يوجد بند صريح يمنع قراءة الصفحات/JSON العامة آليًا، لكن الشروط تحظر الحمل غير المعقول والاعتراض وتشترط موافقة للربط/caching؛ الفحص الحالي لا يحفظ أو يعيد نشر محتوى moi.",
+      "issues": [
+        "يستخدم common.UA (Chrome 122 مزيف) ولا يفحص robots.txt/Crawl-delay قبل الطلبات",
+        "في وضع فشل المصدر الأول (Documents) قد يصبح News?page=1 هو main وتتبع select_discovery_links روابط JSON نسبية مشوهة تحت /api/MediaCenter/ws=... المحظورة في robots",
+        "الوتيرة مهذبة حاليًا: ~5 مصادر بروفايل/دورة، كاش 900 ثانية، retries=1، معالجة متسلسلة لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا؛ لا زحف كامل لـ1528 رابط sitemap",
+        "insecure_fallback العام قد يستخدم -k عند خطأ TLS رغم أن moi يعمل دون -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "verification",
+      "urls": [
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?page=2&lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=1",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=2",
+        "https://www.moi.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الخمسة مسموحة في robots.txt (HTTP 200، 4106 bytes) وفق longest-match: /api/MediaCenter/Documents? و/api/MediaCenter/News? و/sitemap.xml تطابق Allow: /، ولا Crawl-delay. شغّلنا `python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id moi --live --json`: total=1، passed=1، failed=0، proven=true، جميع المصادر HTTP 200 وtls_insecure=false، bytes: 5421 / 614 / 34393 / 23873 / 238616.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+        "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement"
+      ],
+      "terms_findings": "الأداة تجلب أول 6 مصادر بروفايل فقط بـ force=True للتثبت من الصحة في كاش مؤقت ولا تحفظ/تنشر المحتوى ولا تنزّل PDF. لا يوجد بند يمنع القراءة الآلية للصفحات العامة صراحةً، لكن يجب ألا يُفسَّر نجاح الإثبات كإذن بالربط أو إعادة النشر وفق بندي الروابط والملكية.",
+      "issues": [
+        "تستخدم common.UA غير الوصفي ولا تفحص robots.txt/Crawl-delay",
+        "بعض المرشحين المستخرجين من حقل url النسبي يظهرون بمسارات مشوهة /api/MediaCenter/ws=... في sample_candidates دون أن تُجلب",
+        "لا تستخدم -k فعليًا لـ moi (tls_insecure=false)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.moi.gov.sa/",
+        "https://moi.gov.sa/",
+        "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+        "https://www.moi.gov.sa/api/MediaCenter/News?page=1"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الطلبات تمر عبر common.fetch_page بـ UA متصفح Chrome 122 وترويسات Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1. hosts www.moi.gov.sa وmoi.gov.sa يعيدان 200/301 إلى apex؛ robots.txt (HTTP 200، 4106 bytes) يسمح بمسارات / و/api/MediaCenter/... المحددة، وبلا Crawl-delay. curl بدون -k أعاد ssl_verify_result=0.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+        "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement"
+      ],
+      "terms_findings": "طبقة HTTP لا تتجاوز CAPTCHA/تسجيل دخول/WAF ولا ترسل كوكيز مصادقة، لكنها تستخدم UA متصفح مزيف وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS. الشروط تحظر الحمل غير المعقول وتقيّد النسخ والربط؛ السلوك الحالي منخفض الوتيرة (كاش TTL=900s، retries=1) لكن غياب robots/Crawl-delay وUA الصادق خطر إجرائي.",
+      "issues": [
+        "UA = Mozilla/5.0 ... Chrome/122.0 متصفح مزيف غير وصفي",
+        "لا قراءة robots.txt ولا تطبيق RFC 9309/Crawl-delay",
+        "insecure_fallback=True مع curl -k تلقائي دون تسجيل موافقة صريحة رغم أن moi لا يحتاجه",
+        "BROWSER_HEADERS تحاكي متصفحًا (Accept-Language, Upgrade-Insecure-Requests) رغم أن البروفايل لا يحتاج ترويسات"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py + _data/coverage.json + _data/sweep_log.json + _data/inspection_state.json — التغطية والفحص اليدوي لـ moi",
+      "strategy": "manual-coverage",
+      "urls": [
+        "https://www.moi.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py يقرأ الملفات المحلية ولا يجلب موقع moi مباشرة؛ المكوّن الآخر الذي يجلب الموقع هو inspect_websites.py (مسارات robots مسموحة أعلاه). _data/coverage.json يسجل auth:moi «فحص يدوي — وزارة الداخلية» checked=2026-12-21، counts: candidates=1، archived=0، excluded=1 (لا تعاميم داخل النافذة).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions"
+      ],
+      "terms_findings": "لا جلب مباشر لموقع moi من coverage_audit.py؛ يستهلك sweep_log وinspection_state وbawadir_window. لا توجد عناصر moi في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json ولا ملفات PDF/HTML لـ moi في الأرشيف، فلا إعادة استضافة حالية.",
+      "issues": [
+        "الاعتماد على سجل فحص يدوي/دوري فقط؛ لا يوجد أرشيف لـ moi"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json / coverage_audit.py (bawadir.io يعرض regulator moi بـ119 عنصرًا)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/moi?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/en/instruments/moi-f81d0759c67e"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4099 bytes) بقواعد User-agent: * / Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= وغيرها، وبلا Crawl-delay. مسار /en/regulators/moi?from=2026-09-21&to=2026-12-22&sort=newest لا يطابق أي Disallow في robots (HTTP 200، 81,992 bytes، data-pages=\"3\") فهو مسموح في robots، لكن شروط الاستخدام تمنعه صراحةً.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (https://bawadir.io/en/terms، HTTP 200، «Effective 29 August 2026») البند 8 Acceptable use ينص صراحةً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» البند 9 يوضح أن الوثائق الرسمية تبقى ملكًا لمصادرها. bawadir_probe.py (threads=8) يسحب bawadir.io آليًا رغم منع البند 8(b).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا وشروط bawadir.io البند 8(b) تمنع scrape/crawl/robot/automated means، والبند 8(a) يمنع copy/republish/redistribute خارج الاستخدام الداخلي",
+        "_data/bawadir_window.json يضم 119 عنصرًا بمعرّف regulator=moi (113 Press Release، 4 Violation، 1 Unclassified، 1 Law) تواريخ 2026-09-21..2026-12-19، وجميعها تشير إلى روابط moi.gov.sa؛ ليست تعاميم مؤرشفة بل لقطة مقارنة",
+        "coverage_audit.py يستهلك اللقطة المحلية لـ bawadir ويعرض عناصر moi كأخبار/مستبعدة؛ المخالفة مشتركة ولا تحدد حكم moi لوجود بروفايل/مكشطة رسمية مباشرة"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "روابط robots.txt: https://www.moi.gov.sa/robots.txt يحوّل 301 إلى https://moi.gov.sa/robots.txt (HTTP 200، 4106 bytes، text/plain). User-agent: *؛ Allow: /؛ Disallow: /api/ مع استثناءات Allow صريحة لـ /api/MediaCenter/Documents$ و? و/api/MediaCenter/News$ و? و/api/MediaCenter/News/*$ و? و/api/Events/GetAnnouncements$ و? و/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs$ و? و/api/DataStatistics/OpenData$ و?؛ Sitemap: https://moi.gov.sa/sitemap.xml؛ لا Crawl-delay.",
+    "وفق RFC 9309 longest-match جميع مسارات moi المستخدمة/الموثقة مسموحة: listing /api/MediaCenter/Documents?lang=ar و?page=2، /api/MediaCenter/News?page=1 و?page=2 (تطابق Allow الأطول)، /sitemap.xml، /SharePointMedia/api/Home/GetMediaByURL?... (لا يبدأ بـ /api/ فيطابق Allow: /)، /Pages/MediaCenter/newsDetails/*، /Home/FooterContent?...، /api/Events/GetAnnouncements$ و/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs$ (كلاهما 200/404). لا مسار مستخدم محظور؛ /swagger/ محظور لكنه غير مستخدم.",
+    "TLS سليم دون تجاوز: curl أعاد ssl_verify_result=0 لـ robots والشروط، وتشغيل verify_site_profile.py --live أعاد HTTP 200 لكل المصادر الخمسة وtls_insecure=false؛ _data/inspection_state.json يسجل tls_insecure=false. insecure_fallback=True عام يبقى خطرًا غير مفعّل حاليًا.",
+    "الشروط الرسمية (الشروط والأحكام عربي/إنجليزي، اتفاقية الاستخدام، إخلاء المسؤولية، سياسة الخصوصية، سياسة المشاركة الإلكترونية، سياسة الوصول إلى المعلومات والخدمات الرقمية) لا تذكر الحصد/الزحف/الروبوتات/Data Mining صراحةً، لكنها تحظر اعتراض التشغيل أو الحمل غير المعقول/غير المناسب على البنية التحتية وتحظر الوصول غير المصرح به وتجاوز ضوابط الحماية.",
+    "بند الروابط/التخزين صريح: «باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة وزارة الداخلية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية لهذه البوابة...» (English: «caching and links to, and the framing of this Portal or any of its contents are prohibited... secure permission... prior to hyperlinking»). هذا يقيّد نشر روابط/اقتباسات/أرشفة علنية دون موافقة.",
+    "بند حقوق الملكية صريح: لا يجوز بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/عرض علني/تحرير/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، ويمنع التعديل منعًا باتًا. لذلك يجب عدم إعادة استضافة PDF كامل أو HTML كامل علنًا.",
+    "الأرشيف الحالي لا يحوي أي عنصر moi: 0 في _data/circulars.json و0 في _data/manual_items.json و0 في _data/arbiter_items.json، ولا assets/PDF/HTML لـ moi؛ _data/coverage.json يسجل auth:moi يدويًا checked=2026-12-21 مع «لا تعاميم داخل النافذة» (archived=0). لا توجد إعادة استضافة حالية لكن البروفايل/الدليل يقترحان تنزيل PDF تحت assets/ مستقبلًا.",
+    "لا توجد خلاصة RSS/Atom لـ moi في _data/feeds.json ولا في robots.txt أو الصفحة؛ sitemap.xml يعيد HTTP 200 application/xml بحجم 238,616 bytes و1528 <loc>، وليس مطلوبًا زحفه كاملًا (البروفايل يذكره للاكتشاف فقط والفيش لا يتبعه).",
+    "واجهات API: /api/MediaCenter/Documents?lang=ar HTTP 200 application/json 5421 bytes totalCount=11 pageSize=10 totalPageCount=2؛ page=2 HTTP 200 614 bytes عنصر واحد؛ /api/MediaCenter/News?page=1 HTTP 200 34393 bytes totalCount=367 totalPageCount=37؛ /api/Events/GetAnnouncements HTTP 200 706 bytes ببند اختبار واحد title=test؛ /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs HTTP 404. نمط /SharePointMedia/api/Home/GetMediaByURL?... يعيد PDF (الأصل 6,969,500 bytes، application/pdf، يبدأ %PDF-1.6). لا SharePoint _api أو Next.js _next/data أو Strapi أو search proxy في الاستخدام؛ SharePointMedia مسار وسائط رسمي معلن، ومحكوم بـ Allow: / في robots.",
+    "ملاحظة فنية: حقل url في JSON للوثائق والأخبار نسبي (مثل ws=&lid=HomeDocs&iid=...)، وextract_json_links في inspect_websites.py يدمجه مع base URL فينتج /api/MediaCenter/ws=... (وهو تحت Disallow: /api/). في الوضع الطبيعي المصدر الأول Documents ينجح فلا تُجلب روابط discovered؛ لكن إذا فشل أول مصدر وصار News main فقد يتبع select_discovery_links رابطين محظورين. يجب تصحيح الدمج/منع التتبع.",
+    "السلوك والوتيرة: inspect_websites يجلب 5 مصادر بروفايل متسلسلة (~5 طلبات/دورة) مع threads=12 على مستوى الجهات، كاش TTL=900s، retries=1، verify يجلب 5 مصادر فقط مرة لكل تشغيل force؛ لا CAPTCHA/login/paywall/WAF bypass، لا كوكيز مصادقة، لا TLS -k فعلي، لا تنزيل PDF تلقائي في inspect بسبب EXCLUDE_EXT، ولا زحف كامل للـsitemap. UA وترويسات المتصفح مزيفة/غير وصفية.",
+    "المجمّعات: moi غير موجود في _data/arbiter_items.json (0)، وwatch_state/watch_indexes لا يغطي moi (AGENCIES: sama/ia/moj/momah/hrsd)، وغير موجود في feeds.json؛ لكنه يظهر بـ119 عنصرًا في _data/bawadir_window.json (regulator=moi). لذلك يُدرج مكوّن bawadir فقط.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا (threads=8) بينما شروط bawadir.io البند 8(b) تنص «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع copy/republish/redistribute خارج الاستخدام الداخلي؛ اللقطة تضم 119 عنصر moi. تُسجَّل مخالفة مشتركة منفصلة ولا تحدد حكم moi لأن له بروفايل/مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المتصفح المزيف في common.py (Mozilla/5.0 ... Chrome/122.0) بوكيل وصفي صادق مثل t3meem-archive/1.0 (+contact/url)، وإزالة ترويسات التمويه (Accept-Language/Upgrade-Insecure-Requests) حيث لا يحتاجها الموقع.",
+    "إضافة قراءة وتطبيق robots.txt وفق RFC 9309 longest-match وCrawl-delay قبل الطلب في common.fetch_page (مع تخطي/تسجيل أي مسار Disallowed)، وتصحيح اشتقاق الروابط النسبية ws=... في inspect_websites/extract_json_links لمنع توليد أو تتبع /api/MediaCenter/ws=... المحظور تحت Disallow: /api/.",
+    "تقييد/تعطيل insecure_fallback الصامت إلى curl -k في common.py أو قصره على مضيفين موثقين بسلسلة شهادات ناقصة مع تسجيل الاستخدام؛ moi يتحقق TLS بنجاح دون -k.",
+    "قبل نشر أي رابط أو مقتطف أو أرشفة/إعادة استضافة لـ moi، طلب موافقة خطية مسبقة من وزارة الداخلية أو مراجعة قانونية التزامًا ببنود «caching and links ... prohibited» و«الحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية» وبند حقوق الملكية؛ تجنّب حفظ/نشر PDF/HTML كامل علنًا دون إذن.",
+    "معالجة مخالفة GLOBAL/SHARED المتعلقة بـ bawadir_probe.py على مستوى المشروع (إيقاف السحب الآلي لـ bawadir.io أو الحصول على إذن/اتفاق API) لأنها تخالف البند 8 من شروط bawadir؛ تُعالج في تدقيق bawadir ولا تُستخدم وحدها لتحديد حكم moi."
+  ],
+  "mitigations": [
+    "الإبقاء على الأرشيف الحالي خاليًا من أي PDF/HTML/عناصر moi (لا شيء حاليًا في circulars.json/manual_items.json/assets)، والاكتفاء بالفحص الوصفي/البيانات الوصفية؛ إن أُضيف عنصر مستقبلي بعد الموافقة يكون رابطًا رسميًا ومقتطفًا مختصرًا مع إسناد «وزارة الداخلية» دون تعديل أو إيحاء برعاية.",
+    "الاعتماد فقط على المسارات المعلنة في robots.txt: /api/MediaCenter/Documents و/api/MediaCenter/News و/sitemap.xml و/SharePointMedia/api/Home/GetMediaByURL؛ تجنّب /swagger/ و/App_Data/ و/Logs/ والمسارات الداخلية تحت /api/.",
+    "الإبقاء على الوتيرة المنخفضة (~5 مصادر/دورة، كاش 900s، retries=1، معالجة متسلسلة لكل جهة) وعدم زحف 1528 رابط sitemap وعدم تنزيل PDFs تلقائيًا أثناء الفحص؛ وإضافة تأخير مهذب بين الطلبات عند أي إضافة مستقبلية.",
+    "تحديث docs/fetch/moi.md والبروفايل لتنبيه المشغلين إلى قيود الشروط (خصوصًا منع caching/hyperlinking دون موافقة ومنع إعادة النشر) بدل الاقتراح المباشر بحفظ PDFs تحت assets/ دون إذن.",
+    "مراقبة تغيّر robots.txt أو الشروط دوريًا وإعادة التدقيق؛ عدم تنزيل/تخزين أكثر من اللازم من الصفحات والوثائق، وعدم استخدام أي كوكي/جلسة/تجاوز حماية (لا يوجد حاليًا)."
+  ],
+  "evidence": [
+    {
+      "url": "https://moi.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\n...\nAllow: /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs$\nAllow: /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs?\nAllow: /api/MediaCenter/News$\nAllow: /api/MediaCenter/News?\nAllow: /api/MediaCenter/News/*$\nAllow: /api/MediaCenter/News/*?\n...\nAllow: /api/MediaCenter/Documents$\nAllow: /api/MediaCenter/Documents?\n...\nAllow: /api/Events/GetAnnouncements$\nAllow: /api/Events/GetAnnouncements?\n...\nAllow: /api/DataStatistics/OpenData$\nAllow: /api/DataStatistics/OpenData?\nSitemap: https://moi.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain charset=utf-8، 4106 bytes، بلا Crawl-delay. القواعد المختصرة أعلاه منقولة حرفيًا من الملف مع حذف بعض أسطر Allow الأخرى؛ Allow الأطول يسمح بمسارات MediaCenter/Events/DataStatistics رغم Disallow: /api/، و/SharePointMedia/api/... يطابق Allow: /."
+    },
+    {
+      "url": "https://www.moi.gov.sa/robots.txt",
+      "note": "HTTP 301 Moved Permanently إلى https://moi.gov.sa/robots.txt ثم HTTP 200 text/plain 4106 bytes — نفس القواعد، ولا Crawl-delay. الطلب بـ curl بدون -k أعاد ssl_verify_result=0."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+      "quote": "{\"totalCount\":11,\"pageSize\":10,\"totalPageCount\":2,...}",
+      "note": "HTTP 200 application/json; charset=utf-8، 5421 bytes، أول 10 عناصر؛ الحقول id,title,name,url(ws=&lid=HomeDocs&iid=...),createdDate,modifiedDate. page=2 يعيد HTTP 200 614 bytes وعنصرًا واحدًا؛ lang=en يعيد عناصر إنجليزية (حسب الاختبار السابق)."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/News?page=1",
+      "note": "HTTP 200 application/json; charset=utf-8، 34393 bytes، totalCount=367، pageSize=10، totalPageCount=37، 10 عناصر؛ page=2 HTTP 200 23873 bytes 10 عناصر. الحقول title,pageName,details,url,createdDate,images."
+    },
+    {
+      "url": "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=33c51b03-9da0-4ee9-906b-26e6eec23765",
+      "note": "HTTP 200 application/pdf، 6,969,500 bytes، يبدأ بـ %PDF-1.6؛ مسار PDF الرسمي للوثيقة «منع تصوير أو نشر أو تداول معلومات...». مسموح في robots عبر Allow: /."
+    },
+    {
+      "url": "https://moi.gov.sa/sitemap.xml",
+      "note": "HTTP 200 application/xml; charset=utf-8، 238,616 bytes، 1528 <loc> تتضمن /Pages/MediaCenter/documents و/Pages/MediaCenter/newsDetails/* و/Home/FooterContent?... و/Pages/AboutMoi/Rules_Regulations_and_guidelines."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+      "quote": "باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة وزارة الداخلية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.",
+      "note": "HTTP 200 text/html 189,224 bytes. نفس الصفحة في «القيود على الاستخدام»: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الداخلية. القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة وزارة الداخلية.»"
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+      "quote": "حقوق الملكية: ... وباستثناء ما يبين خلاف ذلك، لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من وزارة الداخلية بالمملكة العربية السعودية. ويمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.",
+      "note": " البند نفسه بالعنوان «حقوق الملكية» في صفحة Terms and Conditions العربية؛ الرسومات والصور محمية أيضًا ولا يجوز استنساخها دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions&lang=en&culture=en-US&ui-culture=en-US",
+      "quote": "Except as set forth below, caching and links to, and the framing of this Portal or any of its contents are prohibited. You must make a specific request for, and secure permission from the Ministry of Interior (MOI) prior to hyperlinking to, or framing, this Portal or any of its contents, or engaging in similar activities.",
+      "note": "HTTP 200 text/html 174,419 bytes. وتحت Proprietary Rights: «Except as otherwise provided, you may not sell, license, rent, modify, copy, reproduce, republish, upload, post, transmit, distribute, publicly display, edit or create derivative works from any material or content from this Portal for public or commercial purposes without the prior written permission of the Ministry of Interior. Modification of any of the Portal contents is strictly prohibited.»"
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=User%20Agreement",
+      "quote": "و - عدم استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للمنصة. ز - عدم القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للمنصة. ... ٧. محاولة تعطيل الموقع، أو التأثير على آلية عمله، أو تجاوز ضوابط الحماية، أو الوصول غير المصرح به إلى الأنظمة أو البيانات. ٨. تنفيذ أي أنشطة أو استخدام أدوات تؤدي إلى تحميل البنية التحتية للموقع بأعباء غير معتادة أو تؤثر على أداء الخدمات أو توافرها.",
+      "note": "HTTP 200 text/html 180,595 bytes. لا يرد فيه ذكر صريح للحصد/الزحف/الروبوتات، لكنه يحظر الاعتراض والحمل غير المعقول والوصول غير المصرح به وتجاوز الحماية."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Disclaimer",
+      "quote": "باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة وزارة الداخلية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة وزارة الداخلية قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.",
+      "note": "HTTP 200 text/html 177,453 bytes؛ يعيد بند الروابط نفسه؛ كما يحتفظ الوزارة بحق تعطيل أي ارتباط غير مصرح به."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Privacy%20Policy",
+      "note": "HTTP 200 text/html 181,927 bytes؛ سياسة الخصوصية لا تمنع الحصد الآلي صراحةً، لكنها تذكر التقاط IP تلقائيًا ومراقبة محاولات الاختراق/الوصول غير المشروع/التغيير دون إذن مسبق. لا يوجد ترخيص مفتوح للوثائق."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=EParticipation%20Policy",
+      "note": "HTTP 200 text/html 181,914 bytes؛ تنص على «عدم استخدام أدوات أو قنوات المشاركة بطريقة تضر بأداء المنصات الإلكترونية، أو تؤثر في أمانها أو استمراريتها»؛ لا تمنع الزحف صراحةً."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Data%20Access%20Policy",
+      "note": "HTTP 200 text/html 185,520 bytes؛ تنظم الوصول إلى المعلومات والخدمات الرقمية وتحميها من الاستخدام غير المشروع، ولا تتضمن ترخيص إعادة نشر؛ لا صفحة شروط API منفصلة."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 bytes؛ «Effective 29 August 2026». يمنع الحصد الآلي صراحةً. البند 9: «The underlying official documents remain the property of their respective sources.»"
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/moi?from=2026-09-21&to=2026-12-22&sort=newest",
+      "note": "HTTP 200 text/html 81,992 bytes، data-pages=\"3\". _data/bawadir_window.json يضم 119 عنصرًا regulator=moi (113 MOI · Press Release، 4 Violation، 1 Unclassified، 1 Law) ومصادرها روابط moi.gov.sa؛ bawadir robots يسمح بالمسار لكن شروطه تمنع السحب الآلي."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\nDisallow: /en/verify\nDisallow: /ar/verify\nDisallow: /en/settings\nDisallow: /ar/settings\nDisallow: /en/digest\nDisallow: /ar/digest\nDisallow: /en/confirm\nDisallow: /ar/confirm\nDisallow: /en/unsubscribe\nDisallow: /ar/unsubscribe\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4099 bytes؛ /en/regulators/moi?... غير محظور في robots رغم أن شروط bawadir تمنع scraping؛ لا Crawl-delay."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/Events/GetAnnouncements",
+      "note": "HTTP 200 application/json 706 bytes، totalCount=1 والبند الوحيد title=\"test\"؛ مسار مسموح في robots عبر Allow: /api/Events/GetAnnouncements$ لكنه غير مفيد ولا يدخل في fetch_urls."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs",
+      "note": "HTTP 404 Not Found؛ مذكور في robots Allow وملاحظات البروفايل لكنه غير مستخدم في fetch_urls."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/DataStatistics/OpenData",
+      "note": "HTTP 200 application/json 4168 bytes، totalCount=16؛ مسار مسموح في robots (Allow: /api/DataStatistics/OpenData$) لكنه غير مستخدم في البروفايل/السكربتات؛ لا ترخيص مفتوح معلن له."
+    },
+    {
+      "url": "https://www.moi.gov.sa/",
+      "note": "HTTP 200 text/html 183,257 bytes بعد التحويل إلى https://moi.gov.sa/Pages/home?lang=ar&culture=ar-SA&ui-culture=ar-SA؛ _data/authority_probe.json: HTTP 200، 181,340 bytes، tls_insecure=false، capability=page-no-circ."
+    },
+    {
+      "url": "https://moi.gov.sa/Home/FooterContent?type=Terms%20and%20Conditions",
+      "note": "أمر الإثبات الحي: python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id moi --live --json أعاد total=1 passed=1 failed=0 proven=true لجميع المصادر الخمسة HTTP 200 وtls_insecure=false."
+    }
+  ]
+}
