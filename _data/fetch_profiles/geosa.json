@@ -1,0 +1,69 @@
+{
+  "id": "geosa",
+  "authority": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي مبني على SharePoint 2019 ولا يحتوي قسمًا منفصلًا للتعاميم ولا خلاصة RSS/Atom؛ قائمة الأخبار/الإعلانات في /ar/mediacenter/news تُحمّل عبر JavaScript من واجهة JSON رسمية على /_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews تعيد 89 خبرًا/إعلانًا بحقول Title وDescription وArticleStartDate وLastModifiedDate وReadmoreLink وصفحات التفاصيل مُصيّرة على الخادم. أما التنظيمات والضوابط الرسمية (قواعد وإجراءات الرقابة والامتثال وأدلة التراخيص والتصاريح) فتُنشر كملفات PDF مباشرة على صفحة /ar/controlAndcompliance/Pages/organisation.aspx، وتُستخدم هذه الصفحة مع واجهة JSON كمصدرين رسميين مكمّلين. TLS سليم ولا حاجة لترويسات خاصة.",
+  "listing": "https://geosa.gov.sa/ar",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://geosa.gov.sa/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews&act=fltr&weburl=/ar/mediacenter/news&itemscount=500&pagenumber=1&defaultimageurl=/&sortorder=Descending&search=",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي الرسمي لأخبار/إعلانات الهيئة: HTTP 200 application/json; charset=utf-8 (~58KB)، البنية {Data:[...], Message, Pages} وفيها 89 عنصرًا (Pages=1) بترتيب تنازلي حسب التاريخ. حقول كل عنصر: ID, Title, ImageURL, Description, LastModifiedDate, CreatedOn, ReadmoreLink, SortOrder, IsSpotLight, ArticleStartDate. الروابط نسبية مثل /ar/mediacenter/news/Pages/Newas0912025.aspx وتُبنى على https://geosa.gov.sa. معامل search يفلتر رسميًا (مثال search=تنظيم يعيد عنصرين، وsearch=تعميم يعيد 0)."
+    },
+    {
+      "url": "https://geosa.gov.sa/ar/controlAndcompliance/Pages/organisation.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «التنظيمات» الرسمية تحت «التنظيمات واللوائح»: HTTP 200 HTML ثابت (~206KB) وتعرض 9 ملفات PDF مباشرة تحت /ar/controlAndcompliance/guidelines/ (قواعد وإجراءات الرقابة والامتثال، مزاولة أنشطة المساحة، تصاريح التصوير البانورامي/المسح البحري/المسح الجوي، وأدلة الخدمة والتراخيص). نص الصفحة يذكر أن الهيئة تتولى وضع الضوابط والشروط وتعميمها على الجهات ذات العلاقة."
+    },
+    {
+      "url": "https://geosa.gov.sa/ar/mediacenter/news/Pages/default.aspx",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «الأخبار» الرسمية (HTTP 200 ~180KB) كواجهة بشرية/تحقق؛ الحاوية #newsGridPage فارغة في HTML الأولي لأن JS في /_layouts/15/GEOSA/assets/js/custom.js يستدعي واجهة HomepageHandler أعلاه."
+    },
+    {
+      "url": "https://geosa.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (HTTP 200 text/xml ~28KB، 162 رابطًا) تسرد صفحات /ar/ و/en/ وبعض صفحات الأخبار الإنجليزية، وفيها رابط إعلان قديم /ar/mediacenter/announcements/Pages/24092024-01.aspx يعيد 404 حاليًا؛ تُستخدم للاكتشاف والتحقق فقط."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/surveying-compliance.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-activities-tnc.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-panoramic-tnc.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-hydro-tnc.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-aerial-tnc.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/licenses-guidelines.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/aerial-guidelines.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/hydrographic-guidelines.pdf",
+      "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/panoramic-guidelines.pdf",
+      "https://geosa.gov.sa/ar/mediacenter/news/Pages/News227026.aspx",
+      "https://geosa.gov.sa/ar/mediacenter/news/Pages/News17007026.aspx",
+      "https://geosa.gov.sa/ar/mediacenter/news/Pages/Newas0912025.aspx",
+      "https://geosa.gov.sa/ar/mediacenter/news/Pages/News2382026.aspx",
+      "https://geosa.gov.sa/ar/mediacenter/news/Pages/News80902026.aspx"
+    ],
+    "feeds": [],
+    "notes": "تم الفحص الحي (2026-12-26): 1) الواجهة الرسمية HomepageHandler.handler?mediasection=getallnews أعادت HTTP 200 JSON بحجم ~58KB و89 عنصرًا بتواريخ ArticleStartDate من 2025-02-08 إلى 2026-12-17 (أحدثها News17007026.aspx ثم News227026.aspx بتاريخ 2026-12-17 «الجيومكانية تدشن وِرش عمل تنظيم المسح الأرضي وأنشطته بالمملكة»). معامل search الرسمي: تعميم=0، تعاميم=0، ضوابط=0، لائحة=0، قرار=0، تنظيم=2. 2) صفحة تفصيل الخبر News17007026.aspx أعادت HTTP 200 HTML ~202KB ومُصيّرة على الخادم بالعنوان الكامل. 3) صفحة organisation.aspx أعادت HTTP 200 ~206KB وتضم 9 ملفات PDF مباشرة (أولها قواعد وإجراءات الرقابة والامتثال surveying-compliance.pdf؛ ملف PDF الأول أعاد HTTP 200 application/pdf بحجم ~1.38MB)، كما أن Governance.aspx تعرض ملف سياسة الجودة المعتمدة /ar/controlAndcompliance/Documents/Documents/سياسة الجودة المعتمدة.pdf. 4) لا توجد خلاصة RSS/Atom معلنة ولا <link rel=alternate>؛ /rss أعاد 404 وlistfeed.aspx لقائمة الأخبار أعاد صفحة خطأ SharePoint. 5) واجهة SharePoint REST /_api (على الجذر وعلى /ar/mediacenter/news) أعادت 404 لكل المسارات المجرّبة. 6) أقسام /ar/mediacenter/announcements/ وPages/default.aspx و/ar/mediacenter/tenders/Pages/default.aspx أعادت 404، ورابط الإعلان الوحيد في sitemap (24092024-01.aspx) يعيد 404 أيضًا. 7) robots.txt يسمح بـ / (مع تعليق على /_layouts/ وعدم حجبه) ويعلن sitemap.xml. 8) TLS يتحقق طبيعيًا بدون -k (ssl_verify_result=0) ولا يلزم أي ترويسة خاصة؛ يكفي User-Agent متصفح عادي.",
+    "api_fields": [
+      "Data[].ID",
+      "Data[].Title",
+      "Data[].Description",
+      "Data[].ImageURL",
+      "Data[].ArticleStartDate",
+      "Data[].LastModifiedDate",
+      "Data[].CreatedOn",
+      "Data[].ReadmoreLink",
+      "Data[].SortOrder",
+      "Data[].IsSpotLight",
+      "Message",
+      "Pages"
+    ]
+  },
+  "limits": "لا يوجد قسم مخصص للتعاميم ولا تظهر كلمات تعميم/تعاميم/ضوابط/لائحة/قرار في مخرجات الواجهة الرسمية (البحث الرسمي أعاد 0 لكل منها)، ولا توجد صفحة إعلانات عاملة (/ar/mediacenter/announcements 404 رغم وجود رابط قديم في sitemap) ولا خلاصة RSS/Atom ولا واجهة SharePoint REST /_api. المحتوى الرسمي المتاح هو 89 خبرًا/إعلانًا في واجهة HomepageHandler (مرتبطة بصفحات تفاصيل ثابتة) و9 أدلة/ضوابط PDF على organisation.aspx؛ يجب تصفية عناوين الأخبار/الإعلانات بكلمات مثل دليل/تنظيم/ضوابط/سياسة/معيار واستبعاد الأخبار الصحفية العامة، ومراجعة ملفات PDF يدويًا لأنها ليست تعاميمًا دورية. ترتيب Data في الواجهة ليس زمنيًا صرفًا (يعتمد على LastModifiedDate/الترتيب الداخلي) فيلزم الفرز حسب ArticleStartDate مع الانتباه لصيغة التواريخ الأمريكية M/D/YYYY h:mm:ss AM/PM. الواجهة ترجع كل العناصر (89) عند itemscount=500 وصفحة واحدة؛ إن زاد العدد مستقبلًا راقب Pages/pagenumber. مستخرج JSON العام لا يتعرف على اسم الحقل ReadmoreLink (لذا قد تكون json_items=0) فيلزم تحليل الحقول مخصصًا، والدليل الحي يمر أيضًا عبر صفحة organisation.aspx التي تحتوي روابط PDF وكلمة تعميم. لا تعتمد على sitemap.xml لاكتشاف التعاميم لأنها لا تسرد صفحات الأخبار العربية ولا ملفات PDF. لا حاجة إلى -k أو ترويسات خاصة."
+}
