@@ -1,0 +1,266 @@
+{
+  "id": "cst",
+  "authority": "هيئة الاتصالات والفضاء والتقنية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر هيئة الاتصالات والفضاء والتقنية (cst) على المضيف الرسمي www.cst.gov.sa: البروفايل _data/fetch_profiles/cst.json وdocs/fetch/cst.md، ومدخل cst في _data/authorities.json، وفحص _data/feeds.json (لا خلاصة)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py. robots.txt يعيد HTTP 200 (118 bytes) بقاعدة User-agent: * وAllow: / مع Disallow لـ /admin/ و/login/ فقط وبلا Crawl-delay؛ جميع المسارات المستخدمة (listing وصفحتا HTML و/_next/data JSON وواجهات /api/feature العامة الموثقة و/-/media PDF وsitemap.xml) مسموحة وفق RFC 9309. شروط الاستخدام الرسمية (العربية والإنجليزية) لا تمنع الحصد/الزحف الآلي صراحةً، لكنها تمنع اعتراض التشغيل أو تحميل البنية التحتية بحمل غير معقول، وتمنع نسخ/استنساخ/إعادة طبع/تحميل/نشر/توزيع/عرض علني/استخدام تجاري لمحتويات الموقع دون موافقة مسبقة إلا للاقتباس العلمي/البحثي/التوعوي بشرط الإحالة، وتمنع تعديل المحتوى وتقيّد إنشاء الروابط للموقع. الأرشيف الحالي لا يحتوي أي عناصر أو ملفات cst (لا إعادة استضافة PDF/HTML)، والتغطية الحالية يدوية/فحص منخفض الوتيرة بلا تجاوز WAF أو TLS أو CAPTCHA، لكن User-Agent في common.py متصفح Chrome 122 مزيف، ولا يوجد فحص برمجي لـ robots/Crawl-delay، وinsecure_fallback=True عام قد يسقط إلى curl -k رغم أن TLS لـ cst يتحقق طبيعيًا؛ لذلك الحكم conditional مع إمكانية إزالة المخاطر بالوكيل الوصفي وفحص robots وتقييد -k والاكتفاء بالربط والإسناد.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/cst.json + docs/fetch/cst.md — البروفايل الرسمي (Next.js _next/data JSON + صفحات HTML + تفاصيل/PDF + واجهات JSON عامة موثقة)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.cst.gov.sa/regulations-and-licenses",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/regulations.json",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/decisions.json",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations/retail-telecom-services-tariff-regulations-1631",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions/approval-of-update-retail-telecom-services-tariff-1574",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions/removing-cost-of-terminal-connection-for-cost-sharing-444",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations/Document-442",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations/cybersecurity-regulatory-framework-crf-for-service-providers-413",
+        "https://www.cst.gov.sa/-/media/59A8B09C51B1433485DA604C0CEB2284.pdf",
+        "https://www.cst.gov.sa/sitemap.xml",
+        "https://www.cst.gov.sa/about/sitemap",
+        "https://www.cst.gov.sa/api/feature/DocumentsNewResult",
+        "https://www.cst.gov.sa/api/feature/DecisionsNewResult",
+        "https://www.cst.gov.sa/api/feature/PublicConsultationsNewResult",
+        "https://www.cst.gov.sa/api/feature/GetPdfUrl",
+        "https://www.cst.gov.sa/api/feature/Search/SearchResult"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.cst.gov.sa/robots.txt يعيد HTTP 200 text/plain (118 bytes): «User-agent: *\\n    Disallow: /admin/\\n    Disallow: /login/\\n    Allow: /\\n    Sitemap: https://www.cst.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match، القواعد المطبقة على common.UA (Chrome/122، وهو UA الجلب الفعلي لأن headers وfetch_urls[].headers كلها فارغة في البروفايل) وكذلك على أي UA آخر تحت User-agent: * هي: /admin/ و/login/ فقط Disallow، وكل مسار آخر يطابق Allow: /. جميع المسارات المستخدمة أعلاه (listing، /_next/data/...، صفحات /regulations-and-licenses/...، /api/feature/...، /-/media/...pdf، /sitemap.xml، /about/sitemap) لا تبدأ بـ /admin/ أو /login/ فهي مسموحة. cst.gov.sa يحوّل إلى www.cst.gov.sa ويعيد نفس robots.txt (HTTP 200، 118 bytes). TLS يتحقق بنجاح دون -k (inspection_state.json: tls_insecure=false؛ وverify_site_profile.py --live نجح بـ http=200).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use",
+        "https://www.cst.gov.sa/en/about/terms-of-use",
+        "https://www.cst.gov.sa/about/privacy-policy",
+        "https://www.cst.gov.sa/knowledge-center/open-data",
+        "https://www.cst.gov.sa/en/knowledge-center/open-data",
+        "https://www.cst.gov.sa/about/freedom-of-information-policy",
+        "https://www.cst.gov.sa/about/accessibility-policy",
+        "https://open.data.gov.sa/ar/home"
+      ],
+      "terms_findings": "سياسة الاستخدام/شروط الاستخدام (HTTP 200؛ /about/terms-of-use عربي 196,340 bytes و/en/about/terms-of-use إنجليزي 176,384 bytes) لا تذكر الحصد أو الزحف أو الروبوتات أو التنقيب عن البيانات صراحةً، لكنها تنص في «القيود على الاستخدام»: «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة». وفي «حقوق الملكية»: «تعد جميع محتويات الموقع من خدمات ومعلومات ملكًا للهيئة، وهي محمية بالكامل طبقاً للأنظمة السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية الفكرية. ما لم ينص على خلاف ذلك، لا يجوز بيع خدمات الموقع وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة المسبقة من الإدارة العامة لتقنية المعلومات بالهيئة إلا للأغراض العلمية والبحثية ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع. يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع». كما تقيّد «استخدام الروابط إلى موقع الهيئة»: «يمنع إنشاء أية روابط إلكترونية خاصة بالموقع أو عرض أي منها في إطار أو وضع روابطها في أي موقع ما عدا وضع روابط خاصة بالخدمات في مواقع لا تتعارض في أهدافها وتوجهها العام مع أهداف وسياسات وأطر عمل الخدمات الإلكترونية التابعة للهيئة». صفحة البيانات المفتوحة (HTTP 200) تقول إن البيانات «يمكن قراءتها آلياً، تكون متاحة للعموم مجاناً ودون قيود» وتشترط عند إعادة الاستخدام «الإشارة إلى مصدر المعلومات ... عن طريق وضع رابط البوابة الإلكترونية» وعدم التحريف وعدم الاستخدام السياسي/غير النظامي؛ وهي تخص مجموعات البيانات على بوابة البيانات السعودية المفتوحة ولا تمنح ترخيصًا عامًا لإعادة نشر PDF/HTML التنظيمية. سياسة الخصوصية (آخر تحديث 13 يوليو 2025) وسياسة حرية المعلومات وسياسة سهولة الوصول لا تتضمن منعًا للحصد الآلي. رابط open.data.gov.sa/ar/home هو رابط تذييل للمنصة الوطنية فقط (HTTP 200، robots Allow /) ولا يستخدمه أي سكربت لـ cst.",
+      "issues": [
+        "User-Agent الافتراضي common.UA متصفح Chrome 122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال؛ البروفايل لا يعرّف UA خاصًا",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309 longest-match أو Crawl-delay برمجيًا؛ السماح الحالي متوافق لكنه غير مضمون مستقبلًا",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند أي خطأ TLS رغم أن www.cst.gov.sa يتحقق TLS بنجاح دون -k",
+        "بند حقوق الملكية يمنع النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع/العرض العلني/الاستخدام التجاري دون موافقة مسبقة إلا للاقتباس العلمي/البحثي/التوعوي بشرط الإحالة؛ أي إعادة استضافة مستقبلية كاملة لـ PDF/HTML قد تخالف الشروط",
+        "بند الروابط يمنع إنشاء أو عرض روابط الموقع في أي موقع آخر إلا لروابط الخدمات في مواقع متوافقة الأهداف؛ يجب مراجعة ذلك قبل نشر روابط مباشرة علنًا",
+        "/_next/data/<buildId>/... يعتمد buildId الحالي gIhWtOnZJB1TTZOrZdJH3 ويتغير عند إعادة نشر الموقع؛ عند 404 يجب تحديثه أو استخدام صفحات HTML الرسمية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/inspect_websites.py + monitor.py — الفحص الدوري الآلي لمصادر البروفايل",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.cst.gov.sa/regulations-and-licenses",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/regulations.json",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/decisions.json",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 118 bytes): User-agent: * مع Disallow: /admin/ و/login/ وAllow: / وبلا Crawl-delay. مسارات fetch_urls الأربعة والـ listing مسموحة؛ ولا يوجد مسار مستخدم يطابق /admin/ أو /login/. حالة _data/inspection_state.json لـ cst (2026-12-22) تُظهر status=ok وhttp_status=200 وtls_insecure=false وصفحتين مفحوصتين (/regulations-and-licenses و/media-center) بلا مرشحات جديدة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use",
+        "https://www.cst.gov.sa/about/privacy-policy",
+        "https://www.cst.gov.sa/knowledge-center/open-data"
+      ],
+      "terms_findings": "الفحص الآلي يقرأ فقط صفحة القائمة وصفحتي HTML ومسارَي Next.js JSON العامين بوتيرة منخفضة؛ لا يتجاوز جدارًا أمنيًا ولا يستخدم تسجيل دخول أو CAPTCHA ولا ينزّل PDF تلقائيًا (EXCLUDE_EXT). لا يوجد بند في الشروط يمنع قراءة الصفحات العامة آليًا، لكن الشروط تحظر الحمل غير المعقول وتحظر النسخ/النشر الكامل؛ يبقى الفحص مقيدًا بالبيانات الوصفية والروابط ولا يعيد نشر محتوى.",
+      "issues": [
+        "يستخدم common.UA (Chrome 122 مزيف) عبر common.fetch_page دون وكيل وصفي",
+        "لا يفحص robots.txt أو Crawl-delay قبل الطلبات",
+        "يتتبع حتى صفحتين داخليتين مكتشفتين آليًا (حاليًا /media-center)؛ يجب أن يمر أي تتبع عبر فحص robots",
+        "الوتيرة الحالية مهذبة: نحو 4–6 طلبات لكل دورة، كاش 900 ثوانٍ، retries=1، ومعالجة متسلسلة لكل جهة ضمن threads=12 للجهات"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/regulations.json",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/decisions.json",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسارات الأربعة مطابقة لـ Allow: / في robots.txt (HTTP 200، 118 bytes)؛ لا Disallow لها ولا Crawl-delay. التشغيل الحي --live أعاد [OK] cst: http=200 bytes=129622 candidates=1 kw=6 (وPROFILES: passed=1 failed=0) مع TLS متحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use",
+        "https://www.cst.gov.sa/knowledge-center/open-data"
+      ],
+      "terms_findings": "الأداة تجلب أول 6 مصادر من البروفايل فقط بـ force=True للتثبت من الصحة ولا تحفظ/تنشر المحتوى؛ لا تتجاوز حماية ولا تنزّل PDF، لكنها تستخدم common.UA غير الوصفي ولا تفحص robots.txt برمجيًا.",
+      "issues": [
+        "تستخدم common.UA غير الوصفي ولا تفحص robots.txt/Crawl-delay",
+        "عدد الطلبات محدود (4 مصادر في البروفايل) والتشغيل الحي لا يعيد نشر المحتوى"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.cst.gov.sa/regulations-and-licenses",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/regulations.json",
+        "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/decisions.json",
+        "https://www.cst.gov.sa/regulations-and-licenses/regulations",
+        "https://www.cst.gov.sa/regulations-and-licenses/decisions"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات cst المستخدمة عبر common.fetch_page مسموحة في robots.txt (User-agent: *؛ Disallow فقط لـ /admin/ و/login/؛ Allow: /؛ لا Crawl-delay). TLS لـ www.cst.gov.sa يتحقق عاديًا (ssl_verify_result=0؛ tls_insecure=false في السجل الحي) فلا يُستخدم -k فعليًا مع cst.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use",
+        "https://www.cst.gov.sa/about/privacy-policy"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة: timeout 20–35 ثانية، retries=1، كاش افتراضي 900 ثانية، وطلب متسلسل لكل جهة؛ لا يطبق أي حمل غير معقول على البنية التحتية. لكن common.UA متصفح Chrome 122 مزيف، وfetch_page لا يقرأ robots.txt/Crawl-delay، وinsecure_fallback=True قد يعيد المحاولة بـ curl -k عند خطأ شهادة (مخاطرة عامة غير مبررة لـ cst الذي يتحقق TLS بنجاح).",
+      "issues": [
+        "User-Agent غير وصفي/مزيف (Chrome/122) ولا يذكر t3meem",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أي خطأ شهادة",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay قبل الطلب",
+        "لا إعادة استخدام لـ headers متصفح إضافية خاصة بـ cst: BROWSER_HEADERS تحتوي فقط Accept-Language وUpgrade-Insecure-Requests"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/coverage_audit.py + _data/authorities.json + _data/sweep_log.json + _data/inspection_state.json — الإدراج والتغطية",
+      "strategy": "ledger-only",
+      "urls": [
+        "https://www.cst.gov.sa/regulations-and-licenses"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجلب موقع cst مباشرة؛ يقرأ حالة الفحص في _data/inspection_state.json وسجل الفحص اليدوي في _data/sweep_log.json ويبني سجل التغطية. مُعرِّف الإدراج في _data/authorities.json يستخدم https://www.cst.gov.sa/regulations-and-licenses وهو مسار مسموح في robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use"
+      ],
+      "terms_findings": "المكوّن وصفي/سجل تغطية فقط: يثبت أن cst مدرجة بطريقة manual ولها فحص يدوي مؤرخ 2026-12-21 وفحص آلي ناجح 2026-12-22 بلا مرشحات جديدة؛ لا يضيف أي جلب أو إعادة نشر.",
+      "issues": [],
+      "severity": "none"
+    },
+    {
+      "name": "الأرشيف الحالي (circulars.json / manual_items.json / assets) — لا توجد عناصر أو أصول cst",
+      "strategy": "archive-inventory",
+      "urls": [
+        "https://www.cst.gov.sa/regulations-and-licenses"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدر الرسمي المشار إليه في authorities/sweep هو listing مسموح في robots.txt؛ لا توجد ملفات محلية أو لقطات HTML/PDF من cst لإعادة استضافتها.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.cst.gov.sa/about/terms-of-use",
+        "https://www.cst.gov.sa/en/about/terms-of-use",
+        "https://www.cst.gov.sa/knowledge-center/open-data"
+      ],
+      "terms_findings": "الأرشيف الحالي لا يحتوي أي سند cst في _data/circulars.json أو _data/manual_items.json ولا أي PDF/HTML محفوظ لـ cst تحت assets/ (بحث نصي عن cst/citc/الاتصالات والفضاء لم يجد سوى الإشارات الإدارية والوثائقية). لذلك لا توجد حاليًا إعادة استضافة أو توزيع لمحتوى محمي؛ أي سند مستقبلي يجب أن يقترن برابط المصدر الرسمي وإسناد الجهة وعدم تعديل النص، مع تجنب حفظ/نشر الأصل الكامل دون موافقة كتابية مسبقة عملاً ببند حقوق الملكية.",
+      "issues": [
+        "لا توجد مشكلة حالية؛ الحذر مطلوب عند إضافة سندات مستقبلية لأن الشروط تقصر النسخ/النشر على موافقة مسبقة أو اقتباس علمي/بحثي/توعوي بالإحالة"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://www.cst.gov.sa/robots.txt يعيد HTTP 200 text/plain (118 bytes) بنص «User-agent: * / Disallow: /admin/ / Disallow: /login/ / Allow: / / Sitemap: https://www.cst.gov.sa/sitemap.xml»؛ لا يوجد Crawl-delay. وcst.gov.sa يحوّل إلى www.cst.gov.sa ويعيد نفس الملف (HTTP 200، 118 bytes).",
+    "وفق RFC 9309 longest-match ولمجموعة User-agent: * المطبقة على common.UA (Chrome/122) وعلى أي UA آخر، لا يوجد أي مسار مستخدم يبدأ بـ /admin/ أو /login/؛ كل مسارات cst المستخدمة/الموثقة مسموحة عبر Allow: /.",
+    "المصادر الحية في البروفايل: listing و/regulations-and-licenses/regulations و/decisions تعيد HTTP 200 HTML (~167–180KB)؛ مسارا /_next/data/gIhWtOnZJB1TTZOrZdJH3/.../regulations.json وdecisions.json يعيدان HTTP 200 application/json (129,622 و122,378 bytes) بـ TotalRecords=109 و151؛ صفحات التفاصيل 200؛ sitemap.xml فهرس 200؛ /about/sitemap 200؛ /api/feature/Search/SearchResult 200 (JSON صغير 39 bytes)؛ /rss.xml 404.",
+    "واجهات JSON العامة التي يستدعيها المتصفح في الموقع: POST /api/feature/DocumentsNewResult يعيد 200 application/json (152,677 bytes) بـ TotalRecords=109، وPOST /api/feature/DecisionsNewResult يعيد 200 application/json (101,722 bytes) بـ TotalRecords=151، وPOST /api/feature/PublicConsultationsNewResult يعيد 200 JSON؛ وGET /api/feature/GetPdfUrl?documentId=1631&fileId=32c3dcd7-339c-40fa-9877-ec070deb7e2e&lang=ar يعيد {\"Success\":true,\"FileUrl\":\"-/media/59A8B09C51B1433485DA604C0CEB2284.pdf\"}؛ والملف PDF يعيد 200 application/pdf بحجم 1,360,310 bytes يبدأ بـ %PDF-1.7. هذه واجهات عامة للمتصفح ولا توجد SharePoint _api أو Strapi أو search proxy مستخدمة؛ GET على واجهات POST يعيد {\"error\":\"HTTP method is not allowed.\"}.",
+    "TLS لـ www.cst.gov.sa يتحقق عاديًا دون -k (verify_site_profile.py --live نجح؛ inspection_state.json: tls_insecure=false)؛ لا يوجد WAF/403 ولا حاجة لترويسات متصفح مخفية أو تجاوز CAPTCHA/تسجيل دخول/جدار دفع.",
+    "شروط الاستخدام الرسمية (العربية /about/terms-of-use HTTP 200 والإنجليزية /en/about/terms-of-use HTTP 200) لا تمنع الحصد/الزحف الآلي صراحةً، لكنها تمنع اعتراض التشغيل الصحيح، وفرض حمل غير معقول على البنية التحتية، ونسخ/استنساخ/إعادة طبع/تحميل/نشر/توزيع/عرض علني/استخدام تجاري للمحتوى دون موافقة مسبقة إلا للأغراض العلمية والبحثية ونشر الوعي بشرط الإحالة إلى الموقع، وتمنع منعًا باتًا تعديل المحتوى، وتقيّد إنشاء روابط الموقع.",
+    "صفحة البيانات المفتوحة /knowledge-center/open-data (HTTP 200) تصف بيانات مفتوحة «يمكن قراءتها آلياً» ومتاحة «للعموم مجاناً ودون قيود» وتشترط الإشارة إلى مصدرها برابط البوابة وعدم تحريفها وعدم استخدامها سياسيًا أو غير نظامي؛ هي إطار لمجموعات البيانات على بوابة البيانات السعودية المفتوحة وليست ترخيصًا لإعادة نشر الوثائق التنظيمية PDF كاملة.",
+    "سياسة الخصوصية (/about/privacy-policy، آخر تحديث 13 يوليو 2025) وسياسة حرية المعلومات وسياسة سهولة الوصول (كلها HTTP 200) لا تتضمن منعًا للحصد الآلي؛ ولا يوجد في _data/feeds.json أي خلاصة RSS/Atom لـ cst.",
+    "سلوك المكشطة الحالي: common.UA متصفح Chrome 122 مزيف غير وصفي؛ common.fetch_page لا يفحص robots.txt ولا يطبق Crawl-delay؛ insecure_fallback=True عام قد يسقط إلى curl -k رغم عدم الحاجة؛ الوتيرة منخفضة (نحو 4–6 طلبات لكل دورة، كاش 900 ثانية، retries=1، طلب متسلسل لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا أثناء الفحص) ولا يوجد زحف شامل لـ 12,784 رابط sitemap.",
+    "الأرشيف الحالي لا يحتوي أي عناصر cst/citc في _data/circulars.json أو _data/manual_items.json ولا أصول PDF/HTML محفوظة لـ cst في assets/؛ لا إعادة استضافة أو إعادة توزيع حالية. التغطية عبر _data/coverage.json (auth:cst) وsweep_log.authorities.cst يدوية/فحص آلي ناجح ولا تُظهر تعاميم داخل النافذة.",
+    "المجمّعات المشتركة: لا توجد أي عناصر cst أو citc في _data/bawadir_window.json (1478 عنصرًا لـ 45 جهة؛ citc/cst غائب) ولا في _data/arbiter_items.json ولا rufof (watch_indexes يغطي sama/ia/moj/momah/hrsd)؛ لذلك لا يُدرج أي مكوّن مجمّع لهذا الحكم. ملاحظة: _data/authorities.json يحمل bawadir_id=citc لكن اللقطة الحالية لا تحتوي عناصر له.",
+    "لا توجد سكربتات cst مخصصة (harvest_*.py) ولا استخدام لـ _next/data كمسار غير عام؛ مسار /_next/data هو مسار بيانات Next.js العام الذي يخدمه الموقع لنفس الصفحات، والـ POST APIs هي نفسها التي يستدعيها المتصفح وتعيد HTTP 200 للجمهور."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "استبدال common.UA (Chrome/122 المزيف) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+contact)» وعدم انتحال متصفح أو إضافة ترويسات تخفي الهوية.",
+    "إضافة قراءة وتطبيق robots.txt برمجيًا وفق RFC 9309 (longest-match للمضيف والـ UA الفعلي) وفرض Crawl-delay إن وجد في common.fetch_page قبل الطلب، وتخطي/تسجيل أي مسار Disallowed، ومراقبة تغيّر robots دوريًا (حاليًا Allow: / وبلا Crawl-delay).",
+    "تقييد insecure_fallback في common.py أو قصره على مضيفين موثّقين بسلسلة شهادة ناقصة مع تسجيل سبب أي curl -k؛ www.cst.gov.sa يتحقق TLS بنجاح ولا يحتاج -k.",
+    "الإبقاء على الأرشيف الحالي بلا إعادة استضافة: الاكتفاء بالعنوان/التاريخ/الرابط الرسمي وإسناد «هيئة الاتصالات والفضاء والتقنية» وعدم حفظ أو نشر PDF/HTML كاملة علنًا دون موافقة كتابية مسبقة؛ عند الاقتباس الالتزام بالأغراض العلمية/البحثية/التوعوية مع الإحالة إلى الموقع وعدم تعديل المحتوى.",
+    "مراجعة بند الروابط في شروط الاستخدام قبل نشر روابط مباشرة لموقع الهيئة على صفحات عامة، والاكتفاء بروابط الخدمات في سياق متوافق الأهداف أو طلب إذن مسبق عند الحاجة، مع عدم الإيحاء برعاية أو اعتماد رسمي.",
+    "عند استخدام أي مجموعة بيانات من صفحة البيانات المفتوحة: عدم تحريف البيانات أو مصدرها، الإشارة إلى رابط البوابة الإلكترونية للهيئة، وعدم الاستخدام السياسي أو غير النظامي أو المخالف للأنظمة.",
+    "الإبقاء على الوتيرة المنخفضة والكاش (900 ثانية) وretries=1 وعدم زحف sitemap كامل أو تنزيل PDFs تلقائيًا أثناء الفحص؛ عند استخدام POST APIs العامة مستقبلًا الاقتصار على الحجم الأدنى المطلوب (مثل pageSize=200 لمرة واحدة) وعدم استدعاء أي endpoint غير عام.",
+    "مراقبة تغيّر buildId في /_next/data/<buildId>/... والاعتماد على صفحات HTML الرسمية عند 404 دون توسيع نطاق الجلب.",
+    "لا يوجد إجراء GLOBAL/SHARED خاص بـ cst لأن الجهة (cst/citc) لا تظهر في لقطات bawadir/arbiter/rufof؛ إن أضيفت مستقبلًا تُدقّق المجمّعات المخصصة (arbiter/bawadir/rufof) بشكل مستقل."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.cst.gov.sa/robots.txt",
+      "quote": "User-agent: *\n    Disallow: /admin/\n    Disallow: /login/\n    Allow: /\n    Sitemap: https://www.cst.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain، 118 bytes؛ لا Crawl-delay؛ كل مسارات cst المستخدمة لا تطابق /admin/ أو /login/ فهي مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://www.cst.gov.sa/about/terms-of-use",
+      "quote": "تعد جميع محتويات الموقع من خدمات ومعلومات ملكًا للهيئة، وهي محمية بالكامل طبقاً للأنظمة السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية الفكرية. ما لم ينص على خلاف ذلك، لا يجوز بيع خدمات الموقع وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة المسبقة من الإدارة العامة لتقنية المعلومات بالهيئة إلا للأغراض العلمية والبحثية ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع. يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع.",
+      "note": "HTTP 200 HTML 196,340 bytes؛ بند «حقوق الملكية» في سياسة الاستخدام العربية."
+    },
+    {
+      "url": "https://www.cst.gov.sa/en/about/terms-of-use",
+      "quote": "Unless otherwise specified, the website's services and materials may not be sold, licensed, rented, modified, copied, reproduced, reprinted, downloaded, advertised, transferred, distributed, displayed in public, edited, or used to produce works for public or commercial purposes, without obtaining the prior approval of CST General Administration of Information Technology, except for scientific, research and awareness-raising purposes, wherein quoting the website is permissible on condition that its name is provided as a reference. Under no circumstances shall any of the website's contents be modified.",
+      "note": "HTTP 200 HTML 176,384 bytes؛ النسخة الإنجليزية تؤكد قيود النسخ/النشر والاستثناء البحثي بالإحالة ومنع التعديل."
+    },
+    {
+      "url": "https://www.cst.gov.sa/about/terms-of-use",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة.",
+      "note": "بند «القيود على الاستخدام»؛ لا يذكر الحصد/الزحف صراحةً لكنه يحظر الاعتراض والحمل غير المعقول."
+    },
+    {
+      "url": "https://www.cst.gov.sa/about/terms-of-use",
+      "quote": "يمنع إنشاء أية روابط إلكترونية خاصة بالموقع أو عرض أي منها في إطار أو وضع روابطها في أي موقع ما عدا وضع روابط خاصة بالخدمات في مواقع لا تتعارض في أهدافها وتوجهها العام مع أهداف وسياسات وأطر عمل الخدمات الإلكترونية التابعة للهيئة.",
+      "note": "بند «استخدام الروابط إلى موقع الهيئة»؛ قيد على نشر الروابط يستوجب مراجعة قبل النشر العلني."
+    },
+    {
+      "url": "https://www.cst.gov.sa/knowledge-center/open-data",
+      "quote": "تعرف البيانات المفتوحة بأنها مجموعة محددة من المعلومات العامة يمكن قراءتها آلياً، تكون متاحة للعموم مجاناً ودون قيود، ويمكن لأي فرد أو جهة عامة أو خاصة استخدامها أو مشاركتها. ... يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية لهيئة الاتصالات والفضاء والتقنية للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 HTML 179,570 bytes؛ شروط البيانات المفتوحة تشترط الإسناد وعدم التحريف ولا ترخص إعادة نشر الوثائق التنظيمية PDF كاملة."
+    },
+    {
+      "url": "https://www.cst.gov.sa/about/privacy-policy",
+      "quote": "تم إجراء آخر تحديث على سياسة الخصوصية في تاريخ 13 يوليو 2025م",
+      "note": "HTTP 200 HTML 188,583 bytes؛ سياسة الخصوصية تعالج البيانات الشخصية ولا تتضمن منعًا للحصد الآلي."
+    },
+    {
+      "url": "https://www.cst.gov.sa/_next/data/gIhWtOnZJB1TTZOrZdJH3/regulations-and-licenses/regulations.json",
+      "quote": "HTTP 200 application/json 129,622 bytes؛ TotalRecords=109",
+      "note": "مسار Next.js JSON عام يعيد نفس بيانات __NEXT_DATA__؛ يعمل حيًا مع common.UA وTLS متحقق دون -k."
+    },
+    {
+      "url": "https://www.cst.gov.sa/api/feature/DocumentsNewResult",
+      "quote": "HTTP 200 application/json 152,677 bytes؛ TotalRecords=109؛ GET يعيد {\"error\":\"HTTP method is not allowed.\"}",
+      "note": "واجهة POST عامة يستدعيها المتصفح؛ موثقة في البروفايل/الدليل ولا تستخدم endpoint داخليًا محميًا؛ مسارها مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.cst.gov.sa/api/feature/DecisionsNewResult",
+      "quote": "HTTP 200 application/json 101,722 bytes؛ TotalRecords=151",
+      "note": "واجهة POST عامة لقائمة القرارات؛ تعيد السجلات كاملة عند pageSize=200؛ مسارها مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.cst.gov.sa/api/feature/GetPdfUrl?documentId=1631&fileId=32c3dcd7-339c-40fa-9877-ec070deb7e2e&lang=ar",
+      "quote": "{\"Success\":true,\"FileId\":\"32c3dcd7-339c-40fa-9877-ec070deb7e2e\",\"FileUrl\":\"-/media/59A8B09C51B1433485DA604C0CEB2284.pdf\",\"Message\":null}",
+      "note": "HTTP 200 application/json؛ يحدد رابط PDF الرسمي؛ الملف الناتج يعيد HTTP 200 application/pdf بحجم 1,360,310 bytes ويبدأ بـ %PDF-1.7 (غير محفوظ محليًا في الأرشيف)."
+    },
+    {
+      "url": "https://www.cst.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml 1,909 bytes؛ sitemapindex من 13 صفحة",
+      "note": "خريطة الموقع معلنة في robots.txt ومسموحة؛ لا تستخدمها المكشطة للزحف الشامل ولا تميز التعاميم."
+    },
+    {
+      "url": "https://open.data.gov.sa/ar/home",
+      "quote": "HTTP 200 text/html 1,245 bytes؛ robots.txt: User-agent: * / Allow: /",
+      "note": "رابط تذييل للمنصة الوطنية للبيانات المفتوحة وليس مستخدمًا في أي جلب لـ cst؛ robots يسمح بـ / وبلا Crawl-delay."
+    },
+    {
+      "url": "https://www.cst.gov.sa/regulations-and-licenses/regulations/Document-442",
+      "quote": "HTTP 200 بعد تحويل 301 إلى /regulations-and-licenses/regulations/net-telecommunications-revenue-base-regulationsfor-licensed-442",
+      "note": "روابط التفاصيل القديمة تعمل بتحويل 301 ثم 200 HTML؛ مساراتها مسموحة في robots.txt."
+    }
+  ]
+}
