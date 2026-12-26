@@ -1,0 +1,46 @@
+{
+  "id": "moc",
+  "authority": "وزارة الثقافة",
+  "strategy": "json-api",
+  "summary": "لا يوجد على موقع وزارة الثقافة قسم منفصل للتعاميم ولا خلاصة RSS/Atom؛ التعاميم والإعلانات التنظيمية تُنشر ضمن «المركز الإعلامي» (Newslist) وصفحة «الأنظمة واللوائح». الموقع Next.js/Sitecore ويحمّل القوائم عبر واجهتين رسميتين JSON بطلب POST: /s-core/api/Search/GetAll للبحث في كامل المحتوى بعبارات مثل تعميم/تعاميم/برقية/آليات/ضوابط (يعيد itemId, itemPath, tag, title, description, date)، و/s-core/api/LawAndRegulation/GetAll لجميع الأنظمة واللوائح (30 عنصرًا مع Title, PublishedDate, ItemPath, Sector, Beneficiarie). صفحات القوائم HTML قوقعة تُملأ عبر JavaScript، بينما صفحات التفاصيل (Newslist/<slug>) وsitemap.xml (2058 رابطًا) تعمل بطلب GET. الواجهتان ترفضان GET (405) لذا يتحقق verify_site_profile الحي من صفحات GET الرسمية وsitemap، والحصد الكامل يستخدم POST.",
+  "listing": "https://www.moc.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Newslist",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «المركز الإعلامي» الرسمية حيث تُنشر التعاميم/الإعلانات كأخبار (HTTP 200 ~173KB)؛ القائمة تُحمّل عبر JavaScript من واجهة POST /s-core/api/Search/GetAll، بينما صفحات التفاصيل /Modules/Pages/Newslist/<slug> مُصيّرة بالكامل على الخادم."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الأنظمة واللوائح» الرسمية (HTTP 200 ~173KB)؛ تعرض 30 نظامًا/لائحة عبر POST /s-core/api/LawAndRegulation/GetAll، وكل تفصيل /Modules/Pages/About-the-Ministry/LawsAndRegulations/<slug> مُصيّر على الخادم."
+    },
+    {
+      "url": "https://www.moc.gov.sa/Modules/Pages/Search-Results?search=%D8%AA%D8%B9%D9%85%D9%8A%D9%85",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة نتائج البحث الرسمية للكلمة «تعميم» (HTTP 200)؛ تستدعي POST /s-core/api/Search/GetAll بـ {culture, PageNumber, PageSize, order, search}. ملاحظة: robots.txt يحجب /modules/pages/search-results عن الزحف لكنها تعمل للقراءة البرمجية."
+    },
+    {
+      "url": "https://www.moc.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (application/xml ~1.4MB، 2058 رابطًا منها 1425 عربيًا و883 صفحة Newslist)؛ تسرد روابط صفحات التفاصيل والأخبار والأنظمة (آخر lastmod 2026-12-22) ولا تسرد ملفات PDF."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.moc.gov.sa/Modules/Pages/Newslist/moc%20ar%20-%20buying%20art",
+      "https://www.moc.gov.sa/Modules/Pages/Newslist/moc%20ar%20-%20National%20record",
+      "https://www.moc.gov.sa/Modules/Pages/Newslist/MOC%20-%2036",
+      "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations/Regulations%20Handicrafts",
+      "https://www.moc.gov.sa/Modules/Pages/About-the-Ministry/LawsAndRegulations/Financial%20Regulations"
+    ],
+    "feeds": [],
+    "notes": "تم اكتشاف الواجهات من حزم JavaScript الأمامية (/s-core/api/...). 1) POST https://www.moc.gov.sa/s-core/api/Search/GetAll بحمولة {\"culture\":\"ar\",\"PageNumber\":0,\"PageSize\":15,\"order\":\"\",\"search\":\"تعميم\"} يعيد HTTP 200 application/json بحجم ~54KB للصفحة الأولى: TotalItemsCount=195 ومصفوفة AwardsMediaCenter[].{itemId,itemPath,tag,title,description,date}؛ عبارة «تعاميم» أعادت 244 نتيجة، و«ضوابط» 27، و«برقية» 41، و«آليات» 757، والبحث الفارغ 2587. المطابقة فضفاضة/جذعية فيلزم تصفية النتائج نصيًا: من 195 نتيجة لـ«تعميم» لم يرد اللفظ في العنوان/الوصف إلا في 4 عناصر، منها التعميم الفعلي «وزارة الثقافة تصدر دليل اقتناء الأعمال الفنية للجهات الحكومية» (2021-04-13، Modules/Pages/Newslist/moc ar - buying art، إنفاذًا لتعميم المقام السامي) و«سمو وزير الثقافة يثمن للقيادة الموافقة على تأسيس سجل وطني للأعمال الفنية» (2019-07-16، Modules/Pages/Newslist/moc ar - National record). روابط التفاصيل تُبنى من itemPath على https://www.moc.gov.sa/ (مع ترميز المسافات %20) وصفحاتها مُصيّرة كاملة على الخادم (buying art أعادت 200 بحجم ~180KB وفيها نص التعميم). 2) POST https://www.moc.gov.sa/s-core/api/LawAndRegulation/GetAll بحمولة {\"search\":\"\",\"sector\":[],\"beneficiarie\":[],\"sort\":\"asc\",\"language\":\"ar\",\"pageNumber\":0,\"pageSize\":100} يعيد HTTP 200 JSON: TotalItemsCount=30 ومصفوفة GetLawAndRegulation[].{ItemId,ItemPath,Title,PublishedDate,Beneficiarie,Sector}؛ مثل «اللائحة التنفيذية لنظام الحرف والصناعات اليدوية» (20260208T210000Z) و«نظام الحرف والصناعات اليدوية» (20260210T210000Z) و«اللائحة المالية للنشاطات الثقافية» (20260404T210000Z) و«نظام الاثار والمتاحف والتراث العمراني» (20260622T210000Z)، ولا يوجد فيها عنوان يحمل تعميم/تعاميم/برقية/آليات/ضوابط عند البحث. 3) الموقع يستخدم Sitecore GraphQL على POST /api/graphql (يعمل للاستعلام البسيط { __typename } ويعيد صيغة GraphQL) لكن الاستعلامات الاستباقية/بعض الطلبات حجبتها WAF F5 بصفحة «Request Rejected»، كما حجبت WAF طلبات POST لـ /s-core/api/AwardsMediaCenter/GetAll. 4) لا توجد خلاصات RSS/Atom: /rss.xml و/feed و/ar/rss.xml و/en/rss.xml أعادت 404. 5) robots.txt يسمح بـ / ويحجب /modules/pages/search-results ويعلن https://www.moc.gov.sa/sitemap.xml. 6) TLS سليم بدون -k، ولا يلزم أي ترويسة خاصة؛ يكفي Content-Type: application/json و User-Agent متصفح عادي لطلبات POST، وGET العادي للصفحات."
+  },
+  "limits": "لا يوجد قسم مخصص للتعاميم/البرقيات ولا خلاصة RSS/Atom ولا واجهة GET للقوائم؛ الحصد الكامل يتطلب POST JSON إلى /s-core/api/Search/GetAll و/s-core/api/LawAndRegulation/GetAll لأن GET عليهما يعيد 405 ({\"Message\":\"The requested resource does not support http method 'GET'.\"})، ولذلك لا يمكن إدراجهما كـfetch_url مباشر لأدوات verify_site_profile/inspect_websites المكتفية بـGET؛ استخدمهما في هارفيستر مخصص أو استخرج الروابط من sitemap.xml (2058 رابطًا) ثم اجلب صفحات تفاصيل Newslist/الأنظمة المُصيّرة على الخادم بطلب GET. صفحتا القوائم HTML قوقعتان (Next.js) لا تسردان العناصر في HTML الأولي، ومسارات /_next/data/<buildId>/... غير متاحة (500/404). البحث في /s-core/api/Search/GetAll فضفاض/جذعي ويعيد نتائج غير ذات صلة، فيجب تصفية العنوان/الوصف بالكلمات (تعميم/تعاميم/برقية/آلية/آليات/ضوابط/توجيه/تعليمات) واستبعاد الأخبار العامة والخدمات. التاريخ في حقول date/PublishedDate بصيغة ISO مضغوطة (YYYYMMDDTHHMMSSZ أو YYYYMMDDT000000Z مع إزاحة يوم أحيانًا). التعاميم نادرة على الموقع وتُنشر كأخبار/أدلة إرشادية أو ضمن الأنظمة؛ لا تفترض وجود تعميم شهري. WAF F5 قد يحجب بعض طلبات POST/الاستعلامات غير المعتادة بصفحة Request Rejected، لذا التزم بالحمولات الموثقة هنا. TLS يتحقق عاديًا (tls_insecure=false) ولا حاجة لترويسات خاصة."
+}
