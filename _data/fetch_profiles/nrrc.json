@@ -1,0 +1,46 @@
+{
+  "id": "nrrc",
+  "authority": "هيئة الرقابة النووية والإشعاعية (NRRC)",
+  "strategy": "html-section",
+  "summary": "لا يوجد قسم منفصل للتعاميم الإدارية على موقع NRRC؛ أفضل مصدر رسمي مباشر هو صفحات HTML الثابتة للأقسام التنظيمية في «الإطار القانوني» (اللوائح الفنية واللوائح التنفيذية والأنظمة والأدلة الإرشادية) التي تعرض روابط PDF مباشرة تحت /media/، إضافة إلى صفحة «الأخبار» في المركز الإعلامي للإعلانات والبيانات الصحفية المؤرخة. الصفحات تُخدم بـ HTML ثابت دون JavaScript أو ترويسات خاصة، ولا توجد خلاصة RSS/Atom ولا JSON API منشور، وsitemap.xml يسرد الصفحات فقط ولا يسرد ملفات PDF.",
+  "listing": "https://nrrc.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9/",
+      "kind": "section",
+      "headers": [],
+      "note": "اللوائح الفنية (NRRC-R): الصفحة الأساسية للائحة التنظيمية؛ HTML ثابت بحجم ~110KB يحوي 46 رابط PDF فريدًا (منها النسخ المحدثة 2024 بصيغة /media/<id>/nrrc-r-NN_rev-01_ar.pdf والنسخ القديمة 2022)"
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D8%AF%D9%84%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D8%B4%D8%A7%D8%AF%D9%8A%D8%A9/",
+      "kind": "section",
+      "headers": [],
+      "note": "الأدلة الإرشادية (NRRC-SG): 20 رابط PDF فريدًا مباشرًا تحت /media/ (أدلة إرشادية تنظيمية)"
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D8%A5%D8%B7%D8%A7%D8%B1-%D8%A7%D9%84%D9%82%D8%A7%D9%86%D9%88%D9%86%D9%8A/%D8%A7%D9%84%D8%A3%D9%86%D8%B8%D9%85%D8%A9-%D8%A7%D9%84%D9%86%D9%88%D9%88%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%84%D9%88%D8%A7%D8%A6%D8%AD-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9/",
+      "kind": "section",
+      "headers": [],
+      "note": "الأنظمة النووية واللوائح التنفيذية: 6 ملفات PDF رسمية للأنظمة والتنظيم واللائحة التنفيذية"
+    },
+    {
+      "url": "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%85%D9%8A/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/",
+      "kind": "section",
+      "headers": [],
+      "note": "الأخبار والإعلانات الرسمية: HTML ثابت فيه بطاقات .news-card (36 خبرًا) مع التاريخ بصيغة DD/MM/YYYY والعنوان في h5 ورابط الخبر /ar/القوائم/الأخبار/<slug>/"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://nrrc.gov.sa/media/urhhiglh/nrrc-r-03_rev-01_ar.pdf",
+      "https://nrrc.gov.sa/media/x1vnsgo0/nrrc-r-01_rev-01_ar.pdf",
+      "https://nrrc.gov.sa/media/bkphwix2/development-of-security-plan-for-radioactive-materialv012233.pdf",
+      "https://nrrc.gov.sa/media/4o0p3kxp/%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%B1%D9%82%D8%A7%D8%A8%D8%A9-2.pdf",
+      "https://nrrc.gov.sa/ar/%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%A6%D9%85/%D8%A7%D9%84%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%A8%D9%88%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%AD%D8%AF%D8%A9-%D9%84%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%8A%D8%A9/"
+    ],
+    "feeds": [],
+    "notes": "الموقع مبني على Umbraco. صفحة اللوائح الفنية أعادت HTTP 200 (~110KB) وفيها 46 رابط PDF فريدًا أهمها النسخ المحدثة 2024 مثل /media/urhhiglh/nrrc-r-03_rev-01_ar.pdf (HTTP 200, application/pdf, 1,685,052 بايت) و/media/1f1mjg51/nrrc-r-15_rev-01_ar.pdf و/media/23vdkhsu/nrrc-r-18_rev-01_ar.pdf؛ صفحة الأدلة الإرشادية أعادت 20 PDF فريدًا مثل nrrc-sg-01..nrrc-sg-021؛ صفحة الأنظمة أعادت 6 PDF. صفحة الأخبار أعادت 36 بطاقة .news-card (أحدثها 25/11/2026 «البوابة الموحدة للخدمات الرقمية» ثم 27/10/2026 «خدمة البحث والاستعلام») وكلها روابط داخل /ar/القوائم/الأخبار/<slug>/ وصفحة الخبر بلا PDF. sitemap.xml (136 عنوان URL) يسرد صفحات الأخبار واللوائح فقط دون ملفات PDF. robots.txt يمنع /umbraco فقط. محاولات /rss و/rss.xml و/feed و/atom.xml و/api/news و/umbraco/api وروابط /ar/rss.xml كلها 404. لا توجد صفحة باسم «التعاميم» (/ar/circulars 404) ولا حاجة لترويسات خاصة أو ملفات تعريف ارتباط؛ TLS يعمل دون -k (يوجد fallback تلقائي في common.py عند فشل الشهادة)."
+  },
+  "limits": "لا يوجد قسم تعاميم إدارية منفصل ولا خلاصة RSS/Atom ولا JSON API؛ المحتوى التنظيمي منشور كملفات PDF مباشرة داخل صفحات HTML ثابتة، والأخبار بطاقات HTML بلا حقول JSON. استخرج روابط PDF من /media/ مع تجاهل النسخ القديمة (old/2022) عند الاعتماد على المحدثة (_rev-01_ar.pdf 2024). الصفحات كبيرة (~90–320KB) وبعض الطلبات قد تنتهي بمهلة مؤقتة (curl rc 28) فتُعاد المحاولة؛ لا تعتمد على sitemap.xml لسرد ملفات PDF. للتحقق البرمجي: أي صفحة قسم بها PDF links أو 3+ روابط تُعد إشارة موجبة."
+}
