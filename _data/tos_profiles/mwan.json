@@ -1,0 +1,173 @@
+{
+  "id": "mwan",
+  "authority": "المركز الوطني لإدارة النفايات (موان)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "تدقيق حي لموقع mwan.gov.sa أظهر أن fetch_urls[0] في _data/fetch_profiles/mwan.json يستخدم خلاصة Atom على https://mwan.gov.sa/blog/30/feed (تحوّل إلى /blog/news-30/feed) بينما robots.txt يعيد HTTP 200 مع القاعدة «Disallow: */feed» التي تحظر هذا المسار لكل الوكلاء بما فيهم common.UA وفق RFC 9309؛ ويجلب inspect_websites.py وverify_site_profile.py هذه الخلاصة فعليًا في كل فحص رغم وجود بديل HTML مسموح (/blog/news-30) وsitemap.xml. الشروط لا تمنع الحصد الآلي صراحةً لكنها تمنع إرباك تشغيل البوابة وفرض حمل غير معقول وتحفظ الحقوق؛ لا توجد عناصر mwan مؤرشفة أو معاد نشرها حاليًا. المطلوب إزالة الخلاصة المحظورة من البروفايل والوثائق، وإضافة احترام robots.txt برمجيًا، واستخدام UA وصفي.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mwan.json — fetch_urls[0]: خلاصة Atom (/blog/30/feed)",
+      "strategy": "atom",
+      "urls": [
+        "https://mwan.gov.sa/blog/30/feed",
+        "https://mwan.gov.sa/blog/news-30/feed"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "https://mwan.gov.sa/robots.txt يعيد HTTP 200 text/plain (319 bytes) ويحتوي «User-agent: *» ثم «Disallow: */feed» (وكذلك Disallow: /requests/ و/knowledge/search و/theme_scita/ وغيرها، وSitemap: https://mwan.gov.sa/sitemap.xml). وفق RFC 9309 فإن النمط */feed يطابق /blog/30/feed و/blog/news-30/feed، ولا توجد قاعدة Allow أطول تعارضه؛ كل الوكلاء (common.UA وهو Chrome/122، أو أي UA) يطابقون User-agent: *. الفحص الحي: /blog/30/feed أعاد HTTP 200 application/atom+xml بعد تحويل إلى https://mwan.gov.sa/blog/news-30/feed (12,699 bytes، 15 عنصرًا)، لكن الاستجابة لا تلغي الحظر. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mwan.gov.sa/term-of-use-policy",
+        "https://mwan.gov.sa/privacy-policy",
+        "https://mwan.gov.sa/service-level-agreement"
+      ],
+      "terms_findings": "سياسة استخدام البوابة (HTTP 200) لا تمنع الزحف أو الحصد أو الروبوتات صراحةً، لكنها تقيد الاستخدام: «القيام بأي إجراء يفرض حملاً غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة المركز»، و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المركز»، وتصف البوابة بأنها «متاحة للاستخدام الشخصي لزائر البوابة». التذييل: «جميع الحقوق محفوظة © 2026». الحظر الحاسم هنا هو قاعدة robots.txt على */feed.",
+      "issues": [
+        "المسار https://mwan.gov.sa/blog/30/feed (وهدف التحويل /blog/news-30/feed) محظور صراحةً بقاعدة robots.txt «Disallow: */feed» لكل الوكلاء",
+        "البروفايل يدرج الخلاصة في fetch_urls[0] ويصفها بأنها المصدر الأول للاكتشاف، رغم وجود بديل HTML وsitemap مسموحين",
+        "inspect_websites.py وverify_site_profile.py لا يفحصان robots.txt برمجيًا فيجلبان هذا المسار المحظور في كل دورة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/mwan.json — fetch_urls[1..3]: صفحة الأخبار HTML، صفحة الأنظمة والتشريعات، وsitemap.xml",
+      "strategy": "html-section",
+      "urls": [
+        "https://mwan.gov.sa/blog/news-30",
+        "https://mwan.gov.sa/executive-regulations",
+        "https://mwan.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://mwan.gov.sa/robots.txt يعيد HTTP 200 ويحظر فقط /theme_scita/ و/requests/ و/knowledge/search و/survey/print/ و/video/ و/livechat/ و/profile/ و*/feed و/initiative/partners. لا يطابق أي مسار من /blog/news-30 أو /executive-regulations أو /sitemap.xml أي Disallow، وأطول قاعدة مطابقة هي الافتراضية السماح وفق RFC 9309 لكل الوكلاء (common.UA وأي UA آخر). الفحص الحي: /blog/news-30 HTTP 200 text/html 150,179 bytes، /executive-regulations HTTP 200 100,575 bytes، /sitemap.xml HTTP 200 text/xml 2,478 bytes (36 رابطًا معلنًا). لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mwan.gov.sa/term-of-use-policy",
+        "https://mwan.gov.sa/privacy-policy",
+        "https://mwan.gov.sa/service-level-agreement"
+      ],
+      "terms_findings": "الشروط لا تحظر الوصول الآلي للصفحات العامة صراحةً؛ تقيد «القيام بأي إجراء يفرض حملاً غير معقول متكررًا» و«اعتراض التشغيل الصحيح للبوابة»، وتنص على أن البوابة «متاحة للاستخدام الشخصي». تذييل كل الصفحات «جميع الحقوق محفوظة © 2026». لا بند صريح يمنع إعادة الإنتاج، لكن حماية الحقوق تعني وجوب الاكتفاء بالمقتطفات القصيرة والإسناد وعدم إعادة استضافة HTML/PDF كاملة دون إذن.",
+      "issues": [
+        "سياسة الاستخدام تقيد الاستخدام الشخصي وتمنع فرض حمل غير معقول؛ يجب الإبقاء على معدل منخفض وعدم إعادة استضافة محتوى الموقع كاملًا دون إذن",
+        "User-Agent في common.UA هو متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem أو وسيلة تواصل"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py — طبقة الجلب والفحص الدوري والإثبات الحي",
+      "strategy": "atom",
+      "urls": [
+        "https://mwan.gov.sa/blog/30/feed",
+        "https://mwan.gov.sa/blog/news-30",
+        "https://mwan.gov.sa/executive-regulations",
+        "https://mwan.gov.sa/sitemap.xml",
+        "https://mwan.gov.sa/"
+      ],
+      "robots": "partial",
+      "robots_evidence": "نفس robots.txt (HTTP 200): «Disallow: */feed» يحظر /blog/30/feed الذي يجلبه inspect_websites.py ضمن fetch_urls وverify_site_profile.py ضمن أول 6 مصادر، بينما الإدراج / والصفحات الأخرى والـ sitemap مسموحة. إذن المكوّن جزئي: جلب مسار محظور فعليًا من نفس البروفايل. لا Crawl-delay. السكربتات لا تقرأ robots.txt برمجيًا ولا تطبق RFC 9309.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mwan.gov.sa/term-of-use-policy",
+        "https://mwan.gov.sa/privacy-policy",
+        "https://mwan.gov.sa/service-level-agreement"
+      ],
+      "terms_findings": "لا منع صريح للحصد الآلي في الشروط، لكن بند «القيام بأي إجراء يفرض حملاً غير معقول متكررًا» يوافق السلوك المتحفظ المطلوب. common.fetch_page يستخدم UA متصفح مزيفًا وretries=1 وكاش 900 ثانية، مع fallback لـ curl -k عند فشل TLS فقط؛ TLS على mwan.gov.sa يتحقق عاديًا (بدون -k). لا توجد تجاوزات WAF/CAPTCHA/تسجيل دخول ولا ترويسات خفية.",
+      "issues": [
+        "inspect_websites.py يجلب كل fetch_urls بما فيها الخلاصة المحظورة في كل دورة",
+        "verify_site_profile.py يجلب أول 6 مصادر بما فيها الخلاصة المحظورة",
+        "common.py لا يقرأ robots.txt ولا يطبق RFC 9309 أو Crawl-delay؛ common.UA متصفح مزيف",
+        "monitor.py/ci.sh يعيدان تشغيل inspect_websites.py دوريًا، ما يكرر الجلب غير الملتزم"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py + _data/authority_probe.json — تسجيل الجهة والمسح الأولي",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mwan.gov.sa/",
+        "https://mwan.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://mwan.gov.sa/robots.txt يعيد HTTP 200 ولا يحظر / أو /sitemap.xml؛ أطول قاعدة مطابقة هي السماح لكل الوكلاء. الفحص الحي: / HTTP 200 text/html 127,655 bytes، و/sitemap.xml HTTP 200 text/xml 2,478 bytes. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mwan.gov.sa/term-of-use-policy"
+      ],
+      "terms_findings": "جلب الصفحة الرئيسية مرة واحدة للمسح لا يتعارض مع الشروط؛ لا توجد إعادة نشر لمحتوى mwan.",
+      "issues": [
+        "probe_authorities.py لا يفحص robots.txt ويستخدم common.UA غير الوصفي"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "الموقع الرسمي الوحيد المستخدم هو mwan.gov.sa؛ لا مضيفات أخرى في البروفايل أو السكربتات. _data/feeds.json لا يحوي mwan، ولا توجد عناصر mwan في _data/circulars.json أو _data/manual_items.json أو assets (0 عناصر مؤرشفة) لذا لا توجد إعادة استضافة حالية لمحتوى mwan.",
+    "robots.txt على mwan.gov.sa يعيد HTTP 200 ويحظر */feed صراحةً؛ خلاصة /blog/30/feed (التي تحوّل إلى /blog/news-30/feed) محظورة لكل الوكلاء وفق RFC 9309 ومع ذلك تُجلب فعليًا عبر fetch_urls وinspect_websites.py وverify_site_profile.py.",
+    "بقية مسارات البروفايل (/blog/news-30 و/executive-regulations و/sitemap.xml) والإدراج / وروابط التفاصيل و/web/content/<id> (PDF) كلها على mwan.gov.sa ومسموحة في robots.txt؛ لا Crawl-delay.",
+    "صفحة سياسة استخدام البوابة (HTTP 200) لا تمنع الحصد/الروبوتات صراحةً لكنها تمنع فرض حمل غير معقول متكرر أو اعتراض تشغيل البوابة وتقول إن البوابة متاحة للاستخدام الشخصي؛ لا بند صريح ضد إعادة الإنتاج لكن «جميع الحقوق محفوظة» وحماية الحقوق تستوجب عدم إعادة نشر HTML/PDF كاملة دون إذن.",
+    "سياسات الخصوصية واتفاقية مستوى الخدمة والاشتراطات والمتطلبات فُحصت حيًا (HTTP 200) ولا تمنع الحصد الآلي؛ منصة البيانات المفتوحة data.gov.sa/ar وصفحة شروطها /ar/policies/terms (HTTP 200) لا تتضمن محتوى mwan ولا تُستخدم في الجلب.",
+    "سلوك السكربتات: common.UA متصفح Chrome/122 مزيف وغير وصفي؛ لا قراءة برمجية لـ robots.txt أو Crawl-delay؛ TLS يتحقق عاديًا (tls_insecure=false في حالة الفحص الحية) وcurl -k fallback غير مستخدم فعليًا؛ لا CAPTCHA/login/paywall/WAF bypass؛ لا endpoints داخلية مثل SharePoint _api أو _next/data أو Strapi أو search proxies؛ الحمل منخفض (4 مصادر بروفايل، كاش 900s، retries=1، thread pool 12 على مستوى الجهات).",
+    "لا تمثيل لـ mwan في لقطات المجمّعات (_data/arbiter_items.json و_data/bawadir_window.json و_data/watch_state.json و_data/feeds.json لا تحوي mwan؛ ذكر «موان» في arbiter_items يعود للهيئة العامة للموانئ)، لذلك لم يُدرج أي مكوّن مجمّع."
+  ],
+  "required_changes": [
+    "إزالة الخلاصة https://mwan.gov.sa/blog/30/feed من fetch_urls في _data/fetch_profiles/mwan.json (ونقلها إلى discovered/ملاحظة تاريخية فقط دون جلب)، والاعتماد على https://mwan.gov.sa/blog/news-30 وsitemap.xml المسموحين لاكتشاف الأخبار والإعلانات.",
+    "تحديث docs/fetch/mwan.md ووصف البروفايل بحيث لا يوصي باستخدام الخلاصة كمصدر جلب نشط ويوضح حظر */feed.",
+    "إضافة فحص robots.txt برمجيًا (RFC 9309 longest-match) قبل الجلب في common.fetch_page أو في inspect_websites.py/verify_site_profile.py، وإيقاف أي طلب لمسار Disallowed، مع دعم اختياري لـ Crawl-delay إن وُجد.",
+    "استبدال common.UA المزيف بـ User-Agent وصفي يتضمن اسم t3meem ووسيلة تواصل."
+  ],
+  "mitigations": [
+    "الإبقاء على طلبات منخفضة ومتسلسلة للجهة الواحدة والاعتماد على الكاش (TTL 900s) وعدم إضافة جلب تلقائي للمرفقات الثقيلة",
+    "الاكتفاء ببيانات وصفية/مقتطفات قصيرة مع رابط المصدر الرسمي وإسناد الجهة في أي أرشفة مستقبلية؛ عدم إعادة استضافة HTML/PDF كاملة علنًا دون إذن",
+    "مراجعة سياسة الاستخدام دوريًا لأنها قابلة للتحديث، والالتزام بعدم اعتراض تشغيل البوابة أو إحداث حمل غير معقول"
+  ],
+  "evidence": [
+    {
+      "url": "https://mwan.gov.sa/robots.txt",
+      "quote": "User-agent: *\nSitemap: https://mwan.gov.sa/sitemap.xml\nDisallow: /theme_scita/\nDisallow: /requests/\nDisallow: /knowledge/search\nDisallow: /survey/print/\nDisallow: /video/\nDisallow: /livechat/\nDisallow: /profile/\nDisallow: */feed\nDisallow: /initiative/partners",
+      "note": "HTTP 200 text/plain 319 bytes؛ القاعدة Disallow: */feed تطابق /blog/30/feed و/blog/news-30/feed؛ لا Crawl-delay."
+    },
+    {
+      "url": "https://mwan.gov.sa/blog/30/feed",
+      "quote": "HTTP 200 application/atom+xml; final_url=https://mwan.gov.sa/blog/news-30/feed; 15 entries",
+      "note": "الخلاصة الحية تعمل رغم حظر robots.txt؛ بقاؤها في fetch_urls يعني جلبًا فعليًا لمسار محظور."
+    },
+    {
+      "url": "https://mwan.gov.sa/blog/news-30",
+      "quote": "HTTP 200 text/html 150179 bytes",
+      "note": "صفحة الأخبار HTML بديل مسموح ومفهرس في sitemap.xml."
+    },
+    {
+      "url": "https://mwan.gov.sa/term-of-use-policy",
+      "quote": "القيام بأي إجراء يفرض حملاً غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة المركز الوطني لإدارة النفايات (موان).",
+      "note": "HTTP 200؛ بند في «القيود على الاستخدام» يمنع الحمل غير المعقول دون منع صريح للزحف."
+    },
+    {
+      "url": "https://mwan.gov.sa/term-of-use-policy",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة المركز الوطني لإدارة النفايات (موان)",
+      "note": "HTTP 200؛ يمنع اعتراض تشغيل البوابة."
+    },
+    {
+      "url": "https://mwan.gov.sa/term-of-use-policy",
+      "quote": "هذه هي البوابة الإلكترونية للمركز الوطني لإدارة النفايات بالمملكة العربية السعودية (موان) ... متاحة للاستخدام الشخصي لزائر البوابة.",
+      "note": "HTTP 200؛ السياسة توصف بأنها للاستخدام الشخصي ولا تتضمن بند scraping/bot صريحًا."
+    },
+    {
+      "url": "https://mwan.gov.sa/term-of-use-policy",
+      "quote": "جميع الحقوق محفوظة © 2026 المركز الوطني لإدارة النفايات | المملكة العربية السعودية",
+      "note": "تذييل الصفحة؛ لا توجد عناصر mwan معاد نشرها حاليًا."
+    },
+    {
+      "url": "https://mwan.gov.sa/service-level-agreement",
+      "quote": "يحظر على المستفيد إساءة استخدام البوابة أو الإضرار بها أو العبث بمحتواها.",
+      "note": "HTTP 200؛ اتفاقية مستوى الخدمة لا تحظر الزحف الآلي."
+    },
+    {
+      "url": "https://mwan.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml 2478 bytes; <loc>https://mwan.gov.sa/</loc> ... <loc>https://mwan.gov.sa/blog</loc> ... <loc>https://mwan.gov.sa/term-of-use-policy</loc>",
+      "note": "خريطة الموقع الرسمية معلنة في robots.txt وتضم 36 رابطًا مسموحًا."
+    },
+    {
+      "url": "https://data.gov.sa/ar/policies/terms",
+      "quote": "باستخدامك للمنصة الوطنية للبيانات، تقر بالامتناع عن التالي: ... استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للمنصة.",
+      "note": "HTTP 200؛ منصة البيانات المفتوحة مرشحة من التذييل لكنها لا تتضمن محتوى mwan ولا تُستخدم في الجلب."
+    }
+  ]
+}
