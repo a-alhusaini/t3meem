@@ -1,0 +1,257 @@
+{
+  "id": "dgda",
+  "authority": "هيئة تطوير بوابة الدرعية (DGDA)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت هيئة تطوير بوابة الدرعية (id=dgda، listing=https://www.dgda.gov.sa/ar/) live عبر curl/Python. robots.txt على المضيف المستخدم www.dgda.gov.sa يعيد HTTP 200 وينص على «User-agent: * / Allow: /» بلا Crawl-delay (وSitemap معطوب: undefined/sitemap.xml)، وجميع المسارات المستخدمة في البروفايل والـAPI مسموحة وفق RFC 9309؛ مضيف apex dgda.gov.sa يعيد 525 SSL handshake failed وغير مستخدم. لكن «الشروط والأحكام» الرسمية /ar/terms-and-conditions (و/en/terms-and-conditions) تمنع صراحةً في «إجراءات محظورة» البند (أ): «الدخول إلى موقعنا الإلكتروني أو استخدامه عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو \"روبوت\"» (وبالإنجليزية: «access or use the Website by means of any automated program, expert system, electronic agent or \"bot\"»)، وتمنع إعادة النشر/التوزيع/العرض العلني/التعديل/إنشاء أعمال مشتقة دون إذن، وتقصر الاستخدام على الاستخدام المحلي والخاص. الجلب الآلي نشط عبر _data/fetch_profiles/dgda.json (واجهة JSON العامة /api/news-articles وصفحتا /ar/media-room و/ar) وinspect_websites.py/monitor.py/verify_site_profile.py/probe_authorities.py عبر common.fetch_page بـ UA متصفح مزيف Chrome/122 ودون فحص robots/Crawl-delay برمجيًا؛ هذا تعارض مباشر مع بند الشروط الصريح => noncompliant. لا توجد حاليًا عناصر أو ملفات dgda في الأرشيف أو assets/ (لا إعادة استضافة حالية)، لكن يجب إيقاف الجلب الآلي أو الحصول على إذن كتابي قبل أي حصد. كما أن dgda يظهر في لقطة مجمّع بوادر (_data/bawadir_window.json، 6 عناصر) ويُغطى بمكوّن مجمّع مشترك مخالف لشروط بوادر (GLOBAL/SHARED، مغطى بتدقيق id=bawadir ولا يُستخدم وحده لتحديد حكم dgda).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/dgda.json — واجهة JSON الرسمية /api/news-articles وصفحات المركز الإعلامي (Next.js)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50",
+        "https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50&cursor={endCursor}",
+        "https://www.dgda.gov.sa/ar/media-room",
+        "https://www.dgda.gov.sa/ar",
+        "https://www.dgda.gov.sa/ar/media-room/ro-renames-dgda-to-dda-2026",
+        "https://www.dgda.gov.sa/ar/media-room/an-important-announcement-regarding-the-postponement-of-the-expropriation",
+        "https://www.dgda.gov.sa/ar/media-room/compensation-begins-for-landowners-of-certain-areas-within-the-districts-of-alkhuzama-alnakheel-irqa",
+        "https://www.dgda.gov.sa/ar/media-room/announcement-on-the-start-of-expropriation-of-areas-within-the-districts-of-khozama-nakheel-irqah",
+        "https://www.dgda.gov.sa/ar/media-room/announcement-on-the-start-of-expropriation-within-alfaisaliyah-districts-in-diriyah-area",
+        "https://www.dgda.gov.sa/ar/media-room/road-closure",
+        "https://www.dgda.gov.sa/ar/media-room/public-notice-road-closures-near-diriyah-flagpole-roundabout",
+        "https://www.dgda.gov.sa/ar/media-room/important-announcement"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.dgda.gov.sa/robots.txt أعاد HTTP 200 text/plain (71 بايت، TLS verify=0) ونصه: «User-agent: * / Allow: /» ثم سطر «Sitemap: undefined/sitemap.xml»، بلا أي Disallow وبلا Crawl-delay. وفق RFC 9309 longest-match، Allow: / يطابق كل المسارات المستخدمة: /api/news-articles (بالمعاملات locale/limit/cursor)، /ar/media-room، /ar، وصفحات /ar/media-room/<slug>، فلا يوجد أي مسار Disallowed. المضيف dgda.gov.sa (بدون www) ليس مضيف جلب؛ https://dgda.gov.sa/robots.txt أعاد HTTP 525 «SSL handshake failed» من Cloudflare.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.dgda.gov.sa/ar/terms-and-conditions",
+        "https://www.dgda.gov.sa/en/terms-and-conditions",
+        "https://www.dgda.gov.sa/ar/privacy-policy",
+        "https://www.dgda.gov.sa/ar/cookie-policy",
+        "https://www.dgda.gov.sa/ar/open-data",
+        "https://www.dgda.gov.sa/ar/open-data/open-data-principles",
+        "https://www.dgda.gov.sa/ar/open-data/how-to-use-open-data"
+      ],
+      "terms_findings": "صفحة «الشروط والأحكام» /ar/terms-and-conditions (HTTP 200، 45,632 بايت، آخر تعديل في Next data 2024-09-26، العنوان «الشروط والأحكام | Diriyah Gate Development Authority») تمنع صراحةً في بند «إجراءات محظورة»: «أنت توافق بموجبه على عدم: (أ) الدخول إلى موقعنا الإلكتروني أو استخدامه عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو \"روبوت\" ، ولا تمنح أي شخص أو كيان حق الدخول إلى الموقع بهذه الوسائل؛ ... (ح) كشط أو نسخ أو إعادة نشر أو ترخيص أو بيع البيانات أو المعلومات الموجودة على الموقع إذا قمت بذلك لأغراض تجارية». والنسخة الإنجليزية /en/terms-and-conditions (HTTP 200، 43,252 بايت) تنص: «PROHIBITED ACTIONS You agree not to: (a) access or use the Website by means of any automated program, expert system, electronic agent or “bot,” nor give any person or entity access to the Website by such means; ... (h) scrape, copy, republish, license, or sell the data or information on the Website if you do so for commercial purposes». كما يمنع بند حقوق الملكية الفكرية «إعادة نشر المواد من هذا الموقع (بما في ذلك إعادة النشر على موقع إلكتروني آخر)»، و«إعادة توزيع المواد من هذا الموقع»، و«إعادة إنتاج أو تكرار أو نسخ أو استخدام المواد على هذا الموقع لأغراض تجارية»، و«تحرير أو تعديل أو إنشاء أعمال مشتقة» دون موافقة مسبقة، ويقول بند المحتوى: «لا يجوز إعادة نشر أي جزء من المحتوى، وعرضه علنًا، ونسخه، ونشره، وتحميله، ونقله، وترجمته، وتشفيره، وتوزيعه، وتخزينه، واعتماده بأي شكل من الأشكال ... دون الحصول على موافقة خطية صريحة ومسبقة من هيئة تطوير الدرعية». وبند حدود المسؤولية: «نقدًم موقعنا الإلكتروني هذا للاستخدام المحلي والخاص فقط. أنت توافق بموجبه على عدم استخدام الموقع لأي أغراض تجارية أو ربحية». صفحة البيانات المفتوحة /ar/open-data (HTTP 200) تتحدث عن بيانات مفتوحة قابلة للقراءة آليًا و«إعادة استخدامها ونشرها بحرية ... مع الالتزام بمتطلبات التراخيص القانونية ... عبر البوابة الوطنية للبيانات المفتوحة» ومبادئها تذكر صيغ CSV/XLS/JSON/XML، لكنها لا تمنح ترخيصًا صريحًا لأخبار/صفحات الموقع ولا تلغي منع الدخول الآلي في الشروط؛ وصفحات طلب البيانات/حقوق الخصوصية ليست شروط استخدام. إشعار الخصوصية /ar/privacy-policy (HTTP 200، 51,121 بايت، تحديث يناير 2025) وسياسة ملفات الارتباط /ar/cookie-policy (HTTP 200، 38,539 بايت، تحديث سبتمبر 2024) لا تضيف إذنًا للحصد الآلي.",
+      "issues": [
+        "بند «إجراءات محظورة» (أ) في الشروط والأحكام يمنع صراحةً الدخول إلى الموقع أو استخدامه عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو «روبوت»؛ وجلب البروفايل/السكربتات آليًا عبر common.fetch_page يخالف هذا البند مباشرة.",
+        "بند (ح) يمنع الكشط/النسخ/إعادة النشر/الترخيص/البيع لأغراض تجارية، وبند حقوق الملكية الفكرية/المحتوى يمنع إعادة النشر أو التوزيع أو العرض العلني أو التخزين أو إنشاء أعمال مشتقة دون موافقة خطية مسبقة؛ ت3ميم يجلب المحتوى آليًا وقد يعيد نشر عناوين/روابط/مقتطفات في مستودع عام.",
+        "البروفايل يستخدم واجهة /api/news-articles العامة (Next.js) لا واجهة موثقة بشروط API منفصلة، مع ترويسات Referer/Accept وتوصية صريحة في limits باستخدام «User-Agent متصفح كامل» لتفادي Cloudflare؛ هذا يخفي هوية الجالب الآلي وقد يُعد تجاوزًا لإجراءات الوصول.",
+        "بند حدود المسؤولية يقصر الموقع على «الاستخدام المحلي والخاص فقط» ويمنع الاستخدام التجاري/الربحي؛ أي أرشفة أو نشر علني لمحتوى dgda يحتاج إذنًا كتابيًا.",
+        "لا يوجد حالياً أي محتوى dgda في الأرشيف/assets لإعادة استضافته، لكن البروفايل يخطط لاستدعاء API وحفظ/تصفية 159 مقالاً آليًا؛ يجب وقف ذلك دون إذن."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py + inspect_websites.py + monitor.py + verify_site_profile.py + probe_authorities.py — طبقة الجلب الآلي المشتركة وفحص الموقع",
+      "strategy": "script-fetch",
+      "urls": [
+        "https://www.dgda.gov.sa/ar/",
+        "https://www.dgda.gov.sa/ar",
+        "https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50",
+        "https://www.dgda.gov.sa/ar/media-room"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.dgda.gov.sa/robots.txt (HTTP 200، 71 بايت، User-agent: * / Allow: /، بلا Disallow وبلا Crawl-delay). كل المسارات التي يجلبها inspect_websites.py من البروفايل (API ثم media-room ثم /ar) وprobe_authorities.py (listing /ar/) وverify_site_profile.py (مصادر البروفايل الثلاثة) مسموحة وفق RFC 9309 longest-match؛ dgda.gov.sa بدون www يعيد 525 ولا يُستخدم.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.dgda.gov.sa/ar/terms-and-conditions",
+        "https://www.dgda.gov.sa/en/terms-and-conditions",
+        "https://www.dgda.gov.sa/ar/privacy-policy",
+        "https://www.dgda.gov.sa/ar/cookie-policy"
+      ],
+      "terms_findings": "تنطبق شروط https://www.dgda.gov.sa/ar/terms-and-conditions على «الدخول إلى واستخدام ... الموقع»؛ البند «إجراءات محظورة» (أ) يمنع «الدخول إلى موقعنا الإلكتروني أو استخدامه عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو \"روبوت\"» (وبالإنجليزية «access or use the Website by means of any automated program, expert system, electronic agent or “bot”»). common.fetch_page ينفّذ curl آليًا بـ UA ثابت مزيف Chrome/122 (Mozilla/5.0 Windows Chrome/122) وترويسات Accept-Language/Upgrade-Insecure-Requests، دون قراءة robots.txt أو احترام Crawl-delay برمجيًا، مع insecure_fallback=True يسقط إلى curl -k عند أخطاء الشهادات (لم يُستخدم فعليًا مع dgda؛ TLS verify=0). inspect_websites.py يشغّل فحص كل الجهات تلقائيًا (12 خيطًا على مستوى الجهات، جلب متسلسل لكل جهة مع كاش 900s وretries=1) ويجلب dgda ضمنياً كل دورة رغم أن method=manual في authorities.json؛ monitor.py يستدعيه دوريًا؛ verify_site_profile.py --live يجلب مصادر dgda الثلاثة؛ probe_authorities.py يجلب /ar/listing. هذا وصول آلي منتظم يخالف البند (أ) مباشرة، ولا يوجد أي إذن كتابي من الهيئة في المستودع.",
+      "issues": [
+        "الجلب الآلي منتظم ومجدول رغم method=manual لأن inspect_websites.py يحمّل fetch_profile لكل جهة بغض النظر عن الطريقة؛ يتعارض مع منع الشروط الصريح للوصول بالبرامج الآلية/الروبوت.",
+        "common.UA متصفح Chrome/122 مزيف وغير وصفي ولا يعرّف t3meem؛ البروفايل يوصي صراحةً بـ«User-Agent متصفح كامل» وReferer لتفادي 403 من Cloudflare.",
+        "غياب فحص robots.txt/Crawl-delay برمجيًا في common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وprobe_authorities.py؛ النتيجة الحالية مسموحة لكن السلوك غير مضمون مستقبلًا.",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ dgda.gov.sa يعمل بشهادة صالحة (TLS verify=0) ولا حاجة له.",
+        "probe_authorities.py يجلب listing /ar/ لكل الجهات ومنها dgda دوريًا، وأي إعادة نشر لعناوين/مقتطفات في docs/ أو المستودع العام قد تلامس قيود النشر/التوزيع في الشروط."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "bawadir_probe.py — مجمّع بوادر المشترك (dgda يظهر في _data/bawadir_window.json بـ6 عناصر وضمن docs/COVERAGE.md)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators/dgda?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/dgda-3167df29de69",
+        "https://bawadir.io/en/instruments/dgda-a352cc0735db",
+        "https://bawadir.io/en/instruments/dgda-2f109153c504",
+        "https://bawadir.io/en/instruments/dgda-5916176daf33",
+        "https://bawadir.io/en/instruments/dgda-6303c3d400ea",
+        "https://bawadir.io/en/instruments/dgda-f7990000d527"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 (283 بايت): «User-agent: * / Allow: /» ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=، بلا Crawl-delay. مسار /en/regulators/dgda?from=...&to=...&sort=newest و/en/instruments/<slug> مسموحان وفق RFC 9309 longest-match (لا يطابقان أي Disallow).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) البند 8 «Acceptable use» ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» البند 9 يقرر ملكية بوادر للخدمة والتصنيفات مع بقاء الوثائق الرسمية لمصادرها. الجلب الآلي واللقطة العامة يخالفان 8(b) و8(a). هذا مكوّن مجمّع مشترك مُدرج هنا فقط لأن dgda يظهر فعليًا في لقطة/تغطية بوادر، وهو مُغطى بتدقيق id=bawadir ولا يُستخدم منفردًا لتحديد حكم dgda.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يجلب https://bawadir.io/en/regulators/dgda آليًا بمخالفة شروط بوادر §8(b) الحاصرة لـ scrape/crawl/robot/automated means.",
+        "GLOBAL/SHARED: _data/bawadir_window.json وdocs/COVERAGE.md يعيدان نشر عناوين وروابط عناصر dgda (6 عناصر) من بوادر في مستودع عام، بما يلامس §8(a) الذي يمنع copy/republish/redistribute خارج الاستخدام الداخلي.",
+        "لا يؤثر هذا المكوّن وحده على حكم dgda لأن للموقع بروفايل جلب رسمي مباشر؛ الإصلاح مطلوب ضمن تدقيق bawadir المشترك."
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/bawadir_window.json + coverage_audit.py — لقطة بوادر المحلية المعروضة في docs/COVERAGE.md (بلا طلب HTTP لبوادر)",
+      "strategy": "local-snapshot",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/instruments/dgda-3167df29de69",
+        "https://bawadir.io/en/instruments/dgda-a352cc0735db",
+        "https://bawadir.io/en/instruments/dgda-2f109153c504",
+        "https://bawadir.io/en/instruments/dgda-5916176daf33",
+        "https://bawadir.io/en/instruments/dgda-6303c3d400ea",
+        "https://bawadir.io/en/instruments/dgda-f7990000d527"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP إلى bawadir.io؛ يقرأ _data/bawadir_window.json محليًا ويكتب _data/coverage.json و_data/coverage_summary.json وdocs/COVERAGE.md. لا ينطبق robots على مكوّن محلي؛ ولو طُلب المساران /en/regulators و/en/instruments/<slug> فهما مسموحان في https://bawadir.io/robots.txt (HTTP 200، User-agent: * / Allow: /، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "البند 8(a) من https://bawadir.io/en/terms يحظر «copy, republish, redistribute, sell, or sub-license the content other than for your own internal use»، والبند 9 ينص على ملكية بوادر للخدمة وتجميعها وتصنيفاتها. اللقطة _data/bawadir_window.json تحوي 6 عناصر regulator=dgda وروابط /en/instruments/dgda-* ومصدر كل عنصر هو dgda.gov.sa، وتُعرض عناوين وروابط أحدها في docs/COVERAGE.md («➖ مستبعد | 2026-11-29 | Royal Order Renames ... — https://bawadir.io/en/instruments/dgda-3167df29de69»). هذا GLOBAL/SHARED مغطى بتدقيق bawadir ولا يحدد حكم dgda.",
+      "issues": [
+        "GLOBAL/SHARED: إعادة نشر عناوين/روابط عناصر dgda المأخوذة من بوادر في مستودع عام قد تخالف §8(a) من شروط بوادر؛ يُصلح مع تدقيق bawadir (إزالة/حصر اللقطة والمخرجات المشتقة أو الحصول على إذن)."
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المصادر المستخدمة لـ dgda: _data/fetch_profiles/dgda.json (strategy=json-api) يحدد fetch_urls الثلاثة: (1) https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50 (json-api، مع ترقيم &cursor={endCursor}، 159 عنصرًا عربيًا و50 لكل صفحة، تم التحقق حيًا من الصفحة الثانية ب cursor بنجاح)، (2) https://www.dgda.gov.sa/ar/media-room (section، HTTP 200 HTML 40,210 بايت)، (3) https://www.dgda.gov.sa/ar (listing، HTTP 200 HTML 46,050 بايت، والرابط /ar/ يحوّل/يعمل، والصفحة الرئيسية / تعيد 200 إلى /ar). وdiscovered.circular_urls يحوي 8 روابط مقالات /ar/media-room/<slug> (كلها 200 وفق البروفايل؛ تحقق حي لعنوان أمر تعديل المسمى: HTTP 200 39,818 بايت).",
+    "جرد المضيفين والـendpoints الأخرى: المضيف الوحيد المستخدم للجهة هو www.dgda.gov.sa. _data/authorities.json يحتوي id=dgda، method=manual، listing=https://www.dgda.gov.sa/ar/، bawadir_id=dgda؛ probe_authorities.py يجلب listing /ar/. _data/feeds.json لا يحوي أي خلاصة dgda. sitemap.xml (200 text/xml، 975 بايت، يعلن ~60 صفحة ثابتة ولا يضم مقالات المركز الإعلامي) معلن بشكل معطوب في robots.txt كـ«Sitemap: undefined/sitemap.xml» وغير مستخدم في fetch_urls. مسارات /api/graphql (405 Method Not Allowed) و/rss.xml و/feed و/atom.xml و/ar/circulars و/ar/announcements (404 وفق docs/fetch) غير مستخدمة. لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy ولا PDF في الجلب الفعلي؛ واجهة /api/news-articles هي API JSON عامة يستدعيها زر «تحميل المزيد» في الموقع (اكتُشفت من chunk 5519.86c8d3f02e2ab9ff.js).",
+    "جرد سلوك السكربتات: inspect_websites.py يحمّل fetch_profile لكل جهة حتى لو كانت method=manual، ويجلب أول مصدر ناجح ثم بقية مصادر fetch_urls (لذا سيجلب API ثم /ar/media-room ثم /ar في الجولة القادمة؛ حالة 2026-12-22 القديمة في inspection_state.json أظهرت /ar و/ar/media-room فقط). monitor.py يشغّل inspect_websites.py دوريًا (ويستدعيه ci.sh). verify_site_profile.py --live يجلب مصادر البروفايل الثلاثة (تحقق حي: OK، http=200، bytes=86746، candidates=0، kw=0، TLS متحقق). probe_authorities.py يجلب /ar/ دوريًا. coverage_audit.py يعامل auth:dgda كفحص يدوي لا شبكة، لكنه يقرأ لقطة بوادر المحلية. لا توجد عناصر dgda في _data/circulars.json أو _data/manual_items.json أو assets/ (لا توجد مجلدات assets)؛ _data/sweep_log.json وcoverage.json يسجلان فحصًا يدويًا 2026-12-22 عبر لقطة بوادر (6 إصدارات: other×5، regulation×1؛ لا تعاميم).",
+    "robots.txt الحي: https://www.dgda.gov.sa/robots.txt → HTTP 200 text/plain (71 بايت، TLS verify=0): «User-agent: *\\nAllow: /\\n\\nSitemap: undefined/sitemap.xml». لا Disallow ولا Crawl-delay. وفق RFC 9309 longest-match تنطبق مجموعة User-agent: * على common.UA (Chrome/122)؛ كل المسارات المستخدمة (/api/news-articles?locale=ar&limit=50[&cursor=...]، /ar/media-room، /ar، /ar/media-room/<slug>) تطابق Allow: / ولا تطابق أي Disallow => مسموحة. https://dgda.gov.sa/robots.txt (المضيف بدون www) أعاد HTTP 525 «SSL handshake failed» من Cloudflare وهو غير مستخدم في أي مصدر/سكربت. لا 403/404/unreachable على مضيف الجلب www.",
+    "الشروط الرسمية: الصفحة مرتبطة من تذييل الرئيسية: /ar/terms-and-conditions («البنود والاشتراطات»، HTTP 200، 45,632 بايت، آخر تعديل 2024-09-26 في __NEXT_DATA__، والعنوان «الشروط والأحكام | Diriyah Gate Development Authority») و/en/terms-and-conditions (HTTP 200، 43,252 بايت). الصفحة تنص صراحةً في «إجراءات محظورة» (PROHIBITED ACTIONS) على منع الدخول/الاستخدام «عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو \"روبوت\"» / «by means of any automated program, expert system, electronic agent or “bot”»؛ وتمنع «كشط أو نسخ أو إعادة نشر أو ترخيص أو بيع البيانات أو المعلومات ... لأغراض تجارية» (scrape/copy/republish/license/sell for commercial purposes)؛ وتمنع في حقوق الملكية الفكرية/المحتوى إعادة النشر أو التوزيع أو العرض العلني أو النسخ أو التحميل أو النقل أو التخزين أو إنشاء أعمال مشتقة دون موافقة خطية صريحة مسبقة؛ وتقصر الاستخدام على «الاستخدام المحلي والخاص فقط» وعدم الاستخدام التجاري/الربحي. هذه مخالفة صريحة للوصول الآلي الذي تقوم به السكربتات.",
+    "صفحات السياسات الأخرى: /ar/privacy-policy (إشعار الخصوصية، HTTP 200، 51,121 بايت، تحديث يناير 2025) و/en/privacy-policy (200، 46,825 بايت)؛ /ar/cookie-policy (سياسة ملفات الارتباط، HTTP 200، 38,539 بايت، تحديث سبتمبر 2024)؛ /ar/open-data (البيانات المفتوحة، HTTP 200، 33,555 بايت) وصفحاتها الفرعية open-data-principles/how-to-use-open-data/the-purpose-of-open-data/open-data-library/data-request (كلها 200)؛ /ar/contact-us/data-request (200، عنوانه البيانات المفتوحة) و/ar/contact-us/exercise-your-rights (200، العدول عن الموافقة لاستقبال العروض التسويقية) و/ar/freedom-of-information (200) ليست شروط استخدام. صفحة البيانات المفتوحة تصف بيانات قابلة للقراءة آليًا وإعادة استخدامها «مع الالتزام بمتطلبات التراخيص القانونية ... عبر البوابة الوطنية للبيانات المفتوحة» (CSV/XLS/JSON/XML) ولا تمنح ترخيصًا لأخبار/محتوى الموقع ولا تستثني منع الوصول الآلي في الشروط.",
+    "سلوك الجالب: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف غير وصفي؛ البروفايل يوصي باستخدام UA متصفح كامل وReferer/Accept-Language للحصول على 200 وتفادي Cloudflare. common.fetch_page يستخدم curl -sS -L --compressed مع Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، retries=1، timeout 20–30s، كاش TTL=900s، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS (لم يُستخدم فعليًا مع www.dgda.gov.sa؛ TLS verify=0). لا يجلب السكربت PDFs ولا يستخدم CAPTCHA/تسجيل دخول/paywall أو ترويسات سرية؛ الوتيرة منخفضة نسبيًا (3 مصادر في البروفايل، معالجة متسلسلة لكل جهة داخل inspect_websites رغم 12 خيطًا على مستوى الجهات) لكنها وصول آلي مجدول يمنعه البند (أ) صراحة.",
+    "الأرشيف وإعادة النشر: لا يحوي _data/circulars.json ولا _data/manual_items.json أي عنصر/مصدر لـ dgda.gov.sa أو «الدرعية»، ولا يوجد assets/؛ لذلك لا توجد إعادة استضافة حالية لملفات PDF/HTML من dgda. لكن البروفايل يهدف آليًا إلى سحب 159 مقالًا عبر API وتصفيتها وبناء روابطها، وأي حفظ/إعادة نشر كامل أو علني مستقبلًا سيتعارض مع قيود نسخ/نشر/توزيع المحتوى في الشروط؛ يجب الاكتفاء برابط المصدر وإسناد الهيئة (إن سُمح) دون framing أو إيحاء برعاية.",
+    "المجمّعات (GLOBAL/SHARED): dgda يظهر في _data/bawadir_window.json (6 عناصر regulator=dgda بينها أمر ملكي بتعديل المسمى 2026-11-29 وخمسة أخبار صحفية) وضمن docs/COVERAGE.md (auth:dgda فحص يدوي عبر لقطة بوادر) وليس في _data/arbiter_items.json ولا _data/watch_state.json (rufof). شروط بوادر https://bawadir.io/en/terms (HTTP 200، Effective 29 August 2026) البند 8(b) تحظر صراحةً «scrape, crawl, or use any robot or automated means to access the Service» و8(a) تحظر copy/republish/redistribute خارج الاستخدام الداخلي؛ هذا خطر مشترك مسجل تحت تدقيق bawadir ولا يُستخدم وحده لتحديد حكم dgda لأن لها بروفايل جلب رسمي مباشر. robots بوادر (200) يسمح بمسار /en/regulators/dgda و/en/instruments/<slug> بلا Crawl-delay.",
+    "النتيجة: تعارض صريح بين الوصول الآلي المنتظم (البروفايل والسكربتات المشتركة) وبين بند «إجراءات محظورة» (أ) في شروط الاستخدام الرسمية، إضافة إلى قيود النشر/التوزيع/الاستخدام التجاري. robots.txt مسموح لكنه لا يكفي لأن الشروط هي الحاكم؛ لذلك verdict=noncompliant مع required_changes."
+  ],
+  "required_changes": [
+    "إيقاف الجلب الآلي الافتراضي لـ www.dgda.gov.sa فورًا (استبعاد dgda من inspect_websites.py/monitor.py الدوري أو جعل بروفايله blocked/manual مؤقتًا) وعدم تشغيل verify_site_profile.py --live أو probe_authorities.py أو أي طلب آلي ضده حتى الحصول على إذن كتابي صريح من هيئة تطوير الدرعية يسمح بالوصول الآلي والأرشفة/النشر.",
+    "مخاطبة الهيئة رسميًا (قنوات الاتصال الواردة في صفحة الشروط) لطلب إذن كتابي مسبق للوصول الآلي (API/news-articles والمركز الإعلامي) ولأي إعادة نشر/توزيع/عرض علني للمحتوى؛ توثيق الإذن أو الرفض في البروفايل قبل أي تشغيل.",
+    "إذا مُنح الإذن لاحقًا: استبدال UA المتصفح المزيف في common.py (Chrome/122) بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL)، وإضافة فحص robots.txt وفق RFC 9309 واحترام Crawl-delay برمجيًا، وتعطيل السقوط الصامت إلى curl -k أو تسجيله صريحًا لكل مضيف.",
+    "عدم كشط أو نسخ أو إعادة نشر أو توزيع أو عرض علني أو تخزين لمحتوى dgda دون موافقة خطية مسبقة؛ الاكتفاء بروابط المصدر الرسمية وإسناد «هيئة تطوير بوابة الدرعية (DGDA)» وبيانات وصفية/مقتطف قصير عند الإذن، ومنع التأطير (framing) أو التعديل أو الاستخدام التجاري/الربحي.",
+    "الامتناع عن اعتبار صفحة البيانات المفتوحة (/ar/open-data) ترخيصًا لأخبار/صفحات الموقع؛ البيانات المفتوحة منصة منفصلة عبر البوابة الوطنية للبيانات المفتوحة بشروط ترخيص خاصة بها.",
+    "إصلاح المكوّن المشترك لبوادر ضمن تدقيق id=bawadir: إيقاف bawadir_probe.py الآلي أو الحصول على إذن من hello@bawadir.io (شروط بوادر §8(b))، وحصر/إزالة اللقطات والمخرجات المشتقة من المستودع العام حفاظًا على §8(a)، بما يشمل عناصر dgda الستة في _data/bawadir_window.json وdocs/COVERAGE.md."
+  ],
+  "mitigations": [
+    "حتى صدور إذن: إزالة dgda من قائمة الفحص الآلي وdocs/WEBSITE_INSPECTIONS.md الدورية والاعتماد على الفحص اليدوي الموثق في _data/sweep_log.json دون تنزيل أو أرشفة محتوى.",
+    "توثيق تاريخ كل فحص يدوي ورابط الصفحة الرسمية دون نسخ محتوى محمي، وعدم حفظ HTML/PDF/صور من الموقع في المستودع.",
+    "الإبقاء على إسناد الهيئة ورابط المصدر الرسمي لأي إشارة مسموح بها فقط، وعدم إنشاء نسخ محلية قابلة لإعادة التوزيع.",
+    "مراجعة الشروط والأحكام وسياسة الخصوصية وسياسة ملفات الارتباط دوريًا لرصد أي تحديث يعدل بند الوصول الآلي أو الاستخدام.",
+    "في حال كان الوصول ضروريًا لخدمة عامة، التنسيق مع الهيئة للحصول على واجهة/إذن رسمي موثق بشروط API مكتوبة بدل الاعتماد على /api/news-articles غير الموثقة."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.dgda.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nSitemap: undefined/sitemap.xml",
+      "note": "HTTP 200 text/plain 71 بايت، TLS verify=0، بلا Disallow وبلا Crawl-delay. كل مسارات الجلب المستخدمة (/api/news-articles?locale=ar&limit=50، /ar/media-room، /ar، /ar/media-room/<slug>) مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://dgda.gov.sa/robots.txt",
+      "quote": "SSL handshake failed — Error code 525",
+      "note": "المضيف بدون www (غير مستخدم في البروفايل/السكربتات) يعيد HTTP 525 من Cloudflare؛ مضيف الجلب الفعلي هو www.dgda.gov.sa حيث robots.txt يعمل 200."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/terms-and-conditions",
+      "quote": "إجراءات محظورة: أنت توافق بموجبه على عدم: (أ) الدخول إلى موقعنا الإلكتروني أو استخدامه عن طريق أي برنامج آلي أو نظام خبير أو وكيل إلكتروني أو \"روبوت\" ، ولا تمنح أي شخص أو كيان حق الدخول إلى الموقع بهذه الوسائل؛ ... (ح) كشط أو نسخ أو إعادة نشر أو ترخيص أو بيع البيانات أو المعلومات الموجودة على الموقع إذا قمت بذلك لأغراض تجارية",
+      "note": "HTTP 200 text/html 45,632 بايت، العنوان «الشروط والأحكام | Diriyah Gate Development Authority»، lastModifiedAt=2024-09-26 في __NEXT_DATA__. البند (أ) منع صريح للوصول الآلي/الروبوت ينطبق على جالبنا؛ البند (ح) يقيد الكشط/النسخ/إعادة النشر التجاري."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/en/terms-and-conditions",
+      "quote": "PROHIBITED ACTIONS You agree not to: (a) access or use the Website by means of any automated program, expert system, electronic agent or “bot,” nor give any person or entity access to the Website by such means; ... (h) scrape, copy, republish, license, or sell the data or information on the Website if you do so for commercial purposes",
+      "note": "HTTP 200 text/html 43,252 بايت؛ النسخة الإنجليزية تطابق الحظر العربي الصريح للوصول الآلي/البوت."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/terms-and-conditions",
+      "quote": "حقوق الملكية الفكرية ... يجب عليك عدم القيام بما يلي: إعادة نشر المواد من هذا الموقع (بما في ذلك إعادة النشر على موقع إلكتروني آخر)، أو بيع أو تأجير أو ترخيص المواد من الموقع؛ عرض أي مادة من الموقع في الأماكن العامة دون الحصول على إذن صريح؛ إعادة إنتاج أو تكرار أو نسخ أو استخدام المواد على هذا الموقع لأغراض تجارية؛ ... إعادة توزيع المواد من هذا الموقع ...",
+      "note": "HTTP 200 45,632 بايت؛ قيود إعادة النشر/العرض العلني/النسخ/إعادة التوزيع دون إذن. ويضيف بند المحتوى: «لا يجوز إعادة نشر أي جزء من المحتوى، وعرضه علنًا، ونسخه، ونشره، وتحميله، ونقله، وترجمته، وتشفيره، وتوزيعه، وتخزينه، واعتماده بأي شكل من الأشكال ... دون الحصول على موافقة خطية صريحة ومسبقة من هيئة تطوير الدرعية»."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/terms-and-conditions",
+      "quote": "حدود المسؤولية: ... نقدًم موقعنا الإلكتروني هذا للاستخدام المحلي والخاص فقط. أنت توافق بموجبه على عدم استخدام الموقع لأي أغراض تجارية أو ربحية.",
+      "note": "HTTP 200 45,632 بايت؛ يقصر استخدام الموقع على الاستخدام المحلي/الخاص ويمنع الأغراض التجارية أو الربحية."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/privacy-policy",
+      "quote": "إشعار الخصوصية ... تم تحديث هذا الإشعار في يناير 2025.",
+      "note": "HTTP 200 text/html 51,121 بايت (العنوان «إشعار الخصوصية | Diriyah Gate Development Authority»)؛ سياسة خصوصية ولا تمنح إذنًا بالحصد الآلي."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/cookie-policy",
+      "quote": "سياسة ملفات الارتباط ... تم تحديث هذه السياسة في أيول (سبتمبر) 2024.",
+      "note": "HTTP 200 text/html 38,539 بايت؛ لا تتضمن شروط استخدام أو إذنًا بالوصول الآلي."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/open-data",
+      "quote": "البيانات المفتوحة هي معلومات قابلة للقراءة آليًا يمكن لأي شخص استخدامها وإعادة استخدامها ونشرها بحرية - سواء كانوا أفرادًا أو شركات أو جهات عامة - مع الالتزام بمتطلبات التراخيص القانونية التي يتم توفيرها من خلالها عبر البوابة الوطنية للبيانات المفتوحة.",
+      "note": "HTTP 200 text/html 33,555 بايت؛ يتعلق بالبيانات المفتوحة عبر البوابة الوطنية (CSV/XLS/JSON/XML) ولا يمنح ترخيصًا لأخبار/محتوى الموقع. صفحات /ar/open-data/open-data-principles و/how-to-use-open-data و/the-purpose-of-open-data و/open-data-library و/data-request كلها 200."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50",
+      "quote": "{\"articles\":[{\"__typename\":\"DgdaNewsArticle\",\"id\":\"Gppx1AAH_k6Nb80_PqGf_w\",\"path\":\"ro-renames-dgda-to-dda-2026\",\"cardHeading\":\"أمر ملكي بتعديل مسمى «هيئة تطوير بوابة الدرعية» إلى «هيئة تطوير الدرعية»\",\"date\":\"2026-11-29T21:00:00.000Z\"}],\"paginationInfo\":{\"endCursor\":\"...\",\"hasNext\":true},\"total\":159}",
+      "note": "HTTP 200 application/json 10,879 بايت (50 مقالًا، total=159)؛ الصفحة التالية مع cursor أعادت 200 11,531 بايت، وlocale=en أعادت 200 10,271 بايت. الواجهة عامة ويستخدمها زر «تحميل المزيد» في الموقع (chunk 5519.86c8d3f02e2ab9ff.js)، لكن الوصول إليها آليًا يخضع لبند منع البرامج الآلية."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/media-room",
+      "quote": "غرفة الوسائط | Diriyah Gate Development Authority",
+      "note": "HTTP 200 text/html 40,210 بايت، TLS verify=0؛ أحد مصادر fetch_urls الثلاثة في _data/fetch_profiles/dgda.json."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar",
+      "quote": "Diriyah Gate Development Authority | الصفحة الرئيسية — © 2026 هيئة تطوير الدرعية. ,كل الحقوق محفوظة.",
+      "note": "HTTP 200 text/html 46,050 بايت، TLS verify=0؛ تذييل الصفحة يربط /ar/privacy-policy و/ar/cookie-policy و/ar/open-data و/ar/contact-us/data-request و/ar/contact-us/exercise-your-rights و/ar/terms-and-conditions."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/media-room/ro-renames-dgda-to-dda-2026",
+      "quote": "أمر ملكي بتعديل مسمى الهيئة | Diriyah Gate Development Authority",
+      "note": "HTTP 200 text/html 39,818 بايت؛ أحد 8 روابط discovered.circular_urls في البروفايل (لا يجلبها السكربت تلقائيًا حالياً، لكنها واردة كمرشحات)."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/sitemap.xml",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" ...><url><loc>https://www.dgda.gov.sa/ar",
+      "note": "HTTP 200 text/xml 975 بايت؛ ~60 رابطًا للصفحات الثابتة فقط ولا يضم مقالات المركز الإعلامي؛ robots.txt يعلنه بشكل معطوب «Sitemap: undefined/sitemap.xml» ولا يستخدمه أي سكربت."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 7,783 بايت Effective 29 August 2026؛ GLOBAL/SHARED: dgda يظهر في _data/bawadir_window.json (6 عناصر) وdocs/COVERAGE.md، فالجلب الآلي لبوادر يخالف §8(b) وإعادة النشر تخالف §8(a)؛ مغطى بتدقيق id=bawadir ولا يحدد حكم dgda منفردًا."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\n...\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 283 بايت، بلا Crawl-delay؛ مسارات /en/regulators/dgda و/en/instruments/<slug> المستخدمة/المخزنة مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/api/graphql",
+      "quote": "Method Not Allowed",
+      "note": "HTTP 405 (18 بايت)؛ غير مستخدم ولا يعمل، ويؤكد عدم وجود GraphQL مستخدم."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/sitemap.xml",
+      "quote": "loc: https://www.dgda.gov.sa/ar/cookie-policy",
+      "note": "دليل إضافي أن sitemap.xml للصفحات الثابتة فقط (cookie-policy/privacy/terms/about/...) ولا يحوي /ar/media-room/<slug>؛ غير مستخدم في البروفايل."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/contact-us/data-request",
+      "quote": "البيانات المفتوحة | Diriyah Gate Development Authority — HTTP 200",
+      "note": "HTTP 200 text/html 39,847 بايت (عنوان الصفحة «البيانات المفتوحة»)؛ صفحة طلب بيانات/تواصل وليست صفحة شروط استخدام."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/contact-us/exercise-your-rights",
+      "quote": "العدول عن الموافقة لإستقبال العروض التسويقية | Diriyah Gate Development Authority",
+      "note": "HTTP 200 text/html 37,118 بايت؛ صفحة حقوق تسويقية وليست شروط استخدام."
+    }
+  ]
+}
