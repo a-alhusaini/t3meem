@@ -1,0 +1,84 @@
+{
+  "id": "monshaat",
+  "authority": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي (monshaat.gov.sa) مبني على Drupal ويكشف واجهة JSON:API الرسمية على /jsonapi. أفضل طريقة حصد رسمية هي واجهتا JSON:API المنشورتان: node/regulate لقسم «الأنظمة واللوائح» (18 عنصرًا مع روابط PDF/خارجية في field_regulate_link.uri)، وnode/content_type_news لقسم «أخبار منشآت»/الإعلانات (نحو 545+ عنصرًا مع field_date وbody)، مع صفحتي HTML الرسميتين /ar/regulations و/ar/news-posts-list كبديل/تحقق، وsitemap.xml كفهرس احتياطي. لا يوجد قسم تعاميم منفصل ولا خلاصة RSS/Atom صالحة، والمحتوى المنشور للتعاميم/التعاميم غير موجود في العناوين أو النصوص (0 نتائج). TLS عادي بلا WAF ولا ترويسات إلزامية.",
+  "listing": "https://monshaat.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/vnd.api+json"
+      ],
+      "note": "واجهة JSON:API الرسمية للأنظمة واللوائح (node--regulate): 18 عنصرًا. الحقول المهمة: attributes.title، attributes.created، attributes.field_regulate_link.uri (رابط PDF مباشر أو صفحة نظام خارجية)، attributes.drupal_internal__nid، attributes.body. الصفحة العامة المقابلة: /ar/regulations."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الأنظمة واللوائح» الرسمية (HTML ثابت، HTTP 200) وتعرض نفس العناصر الـ18 مع روابط PDF؛ الترقيم عبر ?page=0/1. تعمل كبديل بشري/تحقق وإشارة إيجابية لمستخرج المشروع."
+    },
+    {
+      "url": "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/vnd.api+json"
+      ],
+      "note": "واجهة JSON:API الرسمية لأخبار منشآت/الإعلانات (node--content_type_news): 545+ عنصرًا. الحقول: attributes.title، attributes.field_date (تاريخ النشر YYYY-MM-DD)، attributes.created، attributes.body.value، attributes.drupal_internal__nid، مع links.next للترقيم."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/news-posts-list",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «أخبار منشآت» الرسمية (HTML ثابت، HTTP 200) وتعرض 6 أخبار في الصفحة مع التاريخ (field_date) وروابط /ar/node/<nid>؛ الترقيم ?page=0..90."
+    },
+    {
+      "url": "https://monshaat.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية: 1,145 رابطًا منها 1,117 رابط /ar/node، تصلح لاكتشاف الصفحات الجديدة والتحقق من nid."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.monshaat.gov.sa/sites/default/files/2026-01/Regulation%20of%20the%20Initiative%20for%20Refunding%20Government%20Fees_Revised_Revised_Version%202.0_0.pdf",
+      "https://www.monshaat.gov.sa/sites/default/files/2022-01/SMEs-reg.pdf",
+      "https://monshaat.gov.sa/ar/regulations",
+      "https://monshaat.gov.sa/ar/node/427326",
+      "https://monshaat.gov.sa/ar/node/536384",
+      "https://monshaat.gov.sa/ar/node/533682",
+      "https://monshaat.gov.sa/ar/node/533007",
+      "https://monshaat.gov.sa/ar/node/532813",
+      "https://monshaat.gov.sa/ar/news-posts-list",
+      "https://monshaat.gov.sa/sitemap.xml"
+    ],
+    "feeds": [],
+    "notes": "المسح الحي (2026-12-26): الموقع Drupal ويعيد /jsonapi فهرسًا كاملًا (1013 نوع مورد) بما فيها node--regulate وnode--content_type_news وmedia--document. node/regulate أعاد 18 عنصرًا؛ أحدثها 2026-11-26 «اللوائح الجديدة لمبادرة استرداد الرسوم الحكومية المدفوعة للمنشآت الصغيرة والمتوسطة للأعوام المالية (2024–2028م)» برابط PDF مباشر، و«نظام الهيئة العامة للمنشآت الصغيرة والمتوسطة» (2022-01/SMEs-reg.pdf)، وبقية العناصر تحيل إلى laws.boe.gov.sa أو ncar.gov.sa أو mc.gov.sa. node/content_type_news أعاد 545+ عنصرًا؛ أحدثها 2026-12-22 «مراكز دعم المنشآت تقدم خدماتها لأكثر من 4,800 مستفيد خلال نوفمبر» (nid 536384)، ثم 2026-12-03 (533682)، 2026-11-29 (533007)، 2026-11-26 (532813)، 2026-11-21 (532050)، 2026-11-19 (531917) و531912. روابط /ar/regulations (HTTP 200، ~139KB) و/ar/news-posts-list (HTTP 200، ~135KB) تعرضان نفس المحتوى بصيغة HTML ثابتة. لا يوجد تعاميم/تعاميم في عناوين regulate أو news (فلترة JSON:API filter[title][operator]=CONTAINS وfilter[body.value][operator]=CONTAINS أعادتا 0)، ولا قسم /ar/circulars (404). rss.xml و/ar/rss.xml يعيدان HTTP 500، و/feed و/atom.xml و/ar/feed و/api ترجع 404؛ لا توجد <link rel=alternate> للخلاصات. sitemap.xml يعيد HTTP 200 بحجم ~255KB ونوع text/xml ويضم 1145 رابطًا (1117 منها /ar/node). media/document يعيد 15 مستندًا (تقارير رضا العملاء/وثائق) وليس تعاميم. TLS يتحقق طبيعيًا (tls_insecure=false) ويعمل curl/UA الافتراضي بدون ترويسات إلزامية.",
+    "api_fields": {
+      "node/regulate": [
+        "attributes.drupal_internal__nid",
+        "attributes.title",
+        "attributes.created",
+        "attributes.changed",
+        "attributes.body",
+        "attributes.field_regulate_link.uri",
+        "attributes.field_regulate_link.title",
+        "attributes.path.alias",
+        "attributes.metatag"
+      ],
+      "node/content_type_news": [
+        "attributes.drupal_internal__nid",
+        "attributes.title",
+        "attributes.field_date",
+        "attributes.created",
+        "attributes.changed",
+        "attributes.body.value",
+        "attributes.body.format",
+        "attributes.metatag"
+      ]
+    }
+  },
+  "limits": "لا يوجد على موقع منشآت قسم مخصص للتعاميم ولا تظهر كلمة «تعميم/تعاميم» في أي عنوان أو متن منشور ضمن regulate/news؛ الموجود هو «الأنظمة واللوائح» (18 عنصرًا فقط، كثير منها يحيل لهيئة الخبراء/مجلس الوزراء) و«أخبار منشآت» (545+ عنصرًا تخلط الأخبار الصحفية بالإعلانات والاستبيانات). واجهة JSON:API للقراءة فقط وتكشف الموارد المنشورة فقط (node/release_content_type يعيد data فارغة لعدم وجود صلاحية على غير المنشور). مستخرج الروابط العام في المشروع لا يلتقط field_regulate_link.uri لأن اسم الحقل uri وليس url، لذا يلزم تحليل JSON مخصص (attributes.title + field_regulate_link.uri + field_date + drupal_internal__nid)؛ لهذا يمر الإثبات الحي عبر صفحتي HTML أيضًا. ترقيم news غير مستقر عند استخدام page[offset] اليدوي (أحجام صفحات متغيرة قرب النهاية) لذا يُتّبع links.next مع إزالة التكرار بالاعتماد على drupal_internal__nid. صفحة /ar/regulations تعرض 18 عنصرًا على صفحتين (?page=0,1). لا توجد خلاصة RSS/Atom (rss.xml=500، feed/atom=404). TLS عادي بلا حاجة إلى -k ولا WAF؛ robots.txt يمنع /core/ و/profiles/ و/search/ ولا يحجب /jsonapi أو /ar/regulations أو /ar/news-posts-list."
+}
