@@ -1,0 +1,189 @@
+{
+  "id": "mc",
+  "authority": "وزارة التجارة",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت جميع مصادر وزارة التجارة المستخدمة: البروفايل _data/fetch_profiles/mc.json (خلاصة RSS وصفحات الإعلانات والأنظمة والأخبار + واجهة بحث SharePoint)، الإدراج https://mc.gov.sa/ في authorities.json، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وharvest_feeds.py وprobe_authorities.py. robots.txt يعيد HTTP 200 (225 bytes) ويحظر /_layouts/، لكن البروفايل يستخدم فعليًا https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?... (JSON بحث SharePoint) الذي يطابق Disallow: /_layouts/، ويجلبه inspect_websites.py وverify_site_profile.py بلا فحص robots — مخالفة robots قائمة توجب noncompliant. الصفحات وRSS والمصادر الأخرى تحت /ar/ مسموحة ولا يوجد Crawl-delay. شروط الاستخدام الرسمية (/ar/About/Pages/Terms-Conditions.aspx و/en/About/Pages/Terms-Conditions.aspx، آخر تعديل 16/12/2026) لا تمنع الحصد الآلي بعبارة صريحة لكنها تقصر الاستخدام على الاستخدام الشخصي وتمنع الحمل الكبير/اعتراض التشغيل، وتمنع نسخ/تحميل/توزيع/عرض المحتوى علنًا أو تجاريًا دون موافقة خطية مسبقة؛ الأرشيف حاليًا لا يحوي عناصر مباشرة من mc.gov.sa ولا يعيد استضافة PDF/HTML لها (يوجد سند واحد منقول عبر غرفة الشرقية). يوجد أيضًا UA متصفح مزيف وسقوط TLS تلقائي إلى curl -k بسبب سلسلة شهادة غير مكتملة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mc.json — خلاصة RSS وصفحات HTML الرسمية (fetch_urls غير api)",
+      "strategy": "rss",
+      "urls": [
+        "https://mc.gov.sa/ar/Pages/RSSFeed.aspx",
+        "https://mc.gov.sa/ar/mediacenter/Ads/pages/default.aspx",
+        "https://mc.gov.sa/ar/Regulations/pages/default.aspx",
+        "https://mc.gov.sa/ar/mediacenter/News/pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://mc.gov.sa/robots.txt أعاد HTTP 200 text/plain (225 bytes): «User-agent: *\\nDisallow: /_layouts/\\nDisallow: /_catalogs/\\nDisallow: /_controltemplates/\\nDisallow: /_vti_bin/\\nDisallow: /_private/\\nDisallow: /_app_bin/\\nDisallow: /_wpresources/\\nSitemap: https://mc.gov.sa/sitemap.xml». لا توجد Allow ولا Crawl-delay. وفق RFC 9309 longest-match، كل مسارات هذا المكوّن تبدأ بـ /ar/ ولا تطابق أي بادئة Disallow، والافتراضي مسموح لكلٍّ من common.UA (Chrome/122) وأي UA مطابق لـ *. الطلبات الحية أعادت 200: RSSFeed.aspx (application/xml 15,886 bytes، 10 عناصر) وAds (139,755 bytes) وRegulations (161,958 bytes) وNews (2,215,071 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx",
+        "https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx",
+        "https://mc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://mc.gov.sa/ar/About/Pages/UseandDisclaimer.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية (آخر تعديل 16/12/2026) لا تمنع الزحف/الحصد الآلي بعبارة صريحة، لكن «شروط الاستخدام» تقصر القنوات على الاستخدام الشخصي، و«قيود الاستخدام» تمنع «القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للقنوات الإلكترونية» و«استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للقنوات الإلكترونية»، و«حقوق الملكية» تمنع البيع/الترخيص/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/النقل/التوزيع/العرض العلني/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة. شروط البيانات المفتوحة على /ar/OpenData/Pages/default.aspx تخص البيانات المفتوحة (CSV/XLS/JSON/XML) وتشترط عدم التحريف والإشارة إلى المصدر ورابط البوابة، ولا ترخص أخبار/تعاميم الموقع. صفحة سياسة الخصوصية /ar/About/Pages/UseandDisclaimer.aspx تخص البيانات الشخصية ولا تمنع الحصد الآلي.",
+      "issues": [
+        "لا يوجد منع صريح للحصد الآلي في الشروط، لكن استخدام الموقع مقصور على الاستخدام الشخصي وبند حقوق الملكية يقيّد النسخ/التحميل/إعادة النشر العلني أو التجاري دون موافقة خطية مسبقة",
+        "البروفايل لا يحدد User-Agent وصفيًا، فيستخدم common.UA (Chrome 122 مزيف) ولا يذكر t3meem أو جهة اتصال",
+        "common.fetch_page لا يفحص robots.txt/Crawl-delay برمجيًا؛ السماح لهذه المسارات حاليًا صدفةً",
+        "الموقع يتطلب اتصال TLS غير متحقق منه عبر حزمة CA المحلية (curl exit 60)، وcommon.fetch_page يسقط تلقائيًا إلى curl -k"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/mc.json — fetch_urls[kind=api]: mc-search-proxy.ashx تحت /_layouts/ (SharePoint search proxy)",
+      "strategy": "api",
+      "urls": [
+        "https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?b64=1&lang=ar&start=0&rows=20&q=2KrYudmF2YrZhQ"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt على https://mc.gov.sa/robots.txt (HTTP 200، 225 bytes) يحتوي «User-agent: *\\nDisallow: /_layouts/». مسار الطلب هو /_layouts/15/MCSearch/mc-search-proxy.ashx الذي يبدأ بـ /_layouts/؛ أطول قاعدة مطابقة هي Disallow: /_layouts/ ولا توجد Allow أطول، لذلك هو Disallowed لكلٍّ من common.UA (Chrome/122) و«Mozilla/5.0» (كلاهما يطابق *)، ولا يوجد Crawl-delay. الجلب الحي أعاد HTTP 200 application/json (7,705 bytes) بحقول ok/total/rows، لكن الطلب نفسه على مسار محظور. تحقق verify_site_profile.py --live وinspect_websites.py يُجلبان كل مصادر البروفايل ومنها هذا المسار.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx",
+        "https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx"
+      ],
+      "terms_findings": "المسار تحت /_layouts/ محظور في robots.txt وهو واجهة بحث SharePoint داخلية غير موثقة بلا شروط API عامة منشورة. شروط الاستخدام لا تذكر واجهات API أو البحث البرمجي صراحةً، لكنها تقيد الاستخدام الشخصي وتمنع الحمل الكبير واعتراض التشغيل والنسخ/التحميل/إعادة النشر العلني أو التجاري دون إذن خطي. المخالفة الحاسمة هنا هي robots.txt.",
+      "issues": [
+        "مخالفة robots.txt قائمة: مسار /_layouts/15/MCSearch/mc-search-proxy.ashx محظور بـ Disallow: /_layouts/ ويُستخدم فعليًا في fetch_urls",
+        "inspect_websites.py (الذي يستدعيه monitor.py وci.sh يوميًا) يجلب كل مصادر البروفايل بما فيها هذا المسار المحظور بلا فحص robots",
+        "verify_site_profile.py --live يجلب أيضًا جميع مصادر البروفايل ومنها المسار المحظور",
+        "واجهة SharePoint search proxy داخلية/غير موثقة تعيد JSON (ok,total,rows) بلا سياسة استخدام API عامة؛ q مشفر base64url والترويسة Accept: application/json"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py + inspect_websites.py + monitor.py + verify_site_profile.py + probe_authorities.py — الجالب العام والإدراج https://mc.gov.sa/ والفحص الدوري",
+      "strategy": "http-client",
+      "urls": [
+        "https://mc.gov.sa/",
+        "https://mc.gov.sa/ar/pages/default.aspx",
+        "https://mc.gov.sa/ar/Pages/RSSFeed.aspx",
+        "https://mc.gov.sa/ar/mediacenter/Ads/pages/default.aspx",
+        "https://mc.gov.sa/ar/Regulations/pages/default.aspx",
+        "https://mc.gov.sa/ar/mediacenter/News/pages/default.aspx",
+        "https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?b64=1&lang=ar&start=0&rows=20&q=2KrYudmF2YrZhQ",
+        "https://mc.gov.sa/ar/mediacenter/Pages/cert.aspx"
+      ],
+      "robots": "partial",
+      "robots_evidence": "robots.txt: User-agent: * مع Disallow لـ /_layouts/ و/_catalogs/ و/_controltemplates/ و/_vti_bin/ و/_private/ و/_app_bin/ و/_wpresources/ وبلا Crawl-delay. مسار الإدراج https://mc.gov.sa/ (يحوّل 302/200 إلى /ar/pages/default.aspx) وصفحات /ar/ و/ar/mediacenter/Pages/cert.aspx مسموحة، لكن نفس طبقة الجلب تستدعي مسار البروفايل /_layouts/15/MCSearch/mc-search-proxy.ashx المحظور؛ لذلك حالة المكوّن partial. لا يوجد أي فحص robots أو Crawl-delay في common.fetch_page أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py. الطلبات الحية أعادت 200 للصفحات المسموحة عبر curl -k (الإدراج 146,812 bytes بعد التحويل، cert.aspx 131,911 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx",
+        "https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx",
+        "https://mc.gov.sa/ar/OpenData/Pages/default.aspx",
+        "https://mc.gov.sa/ar/About/Pages/UseandDisclaimer.aspx",
+        "https://mc.gov.sa/ar/About/Pages/Privacyandconfidentialityof-theinformation.aspx"
+      ],
+      "terms_findings": "السكربتات تقرأ الصفحات العامة والخلاصة بوتيرة منخفضة (كاش 900s، retries=1، timeout 20-35s، معالجة متسلسلة لكل جهة داخل thread pool على مستوى الجهات) ولا تتجاوز CAPTCHA/تسجيل دخول/WAF، فلا تخالف بند الحمل الكبير أو اعتراض التشغيل. لكنها تستخدم UA متصفح مزيفًا (Chrome/122) وتُسقط TLS تلقائيًا إلى curl -k عند خطأ شهادة، ولا تفحص robots؛ كما أن أي أرشفة/إعادة نشر لاحقة لمحتوى mc.gov.sa تقع تحت بند حقوق الملكية الذي يمنع النسخ/التحميل/العرض العلني أو التجاري دون موافقة خطية مسبقة.",
+      "issues": [
+        "غياب فحص robots.txt/Crawl-delay برمجيًا في common.fetch_page وinspect_websites.py وverify_site_profile.py وprobe_authorities.py",
+        "inspect_websites.py يجلب كل sources البروفايل بما فيها المسار المحظور /_layouts/15/MCSearch/mc-search-proxy.ashx، وci.sh يشغّل inspect_websites.py يوميًا عبر monitor.py/الخط الزمني",
+        "User-Agent غير وصفي/مزيف في common.UA (Chrome 122) ولا يذكر t3meem أو جهة اتصال؛ البروفايل لا يتجاوزه بوكيل وصفي",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند أخطاء TLS؛ موقع mc.gov.sa يعيد curl exit 60 بدون -k وinspection_state يسجل tls_insecure=true",
+        "probe_authorities.py يفحص الإدراج ويجلب خلاصة RSS المكتشفة دون فحص robots مسبقًا (المسار مسموح حاليًا)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://mc.gov.sa/robots.txt يعيد HTTP 200 text/plain (225 bytes، last-modified 10 Nov 2025): User-agent: * مع Disallow: /_layouts/ و/_catalogs/ و/_controltemplates/ و/_vti_bin/ و/_private/ و/_app_bin/ و/_wpresources/ وSitemap: https://mc.gov.sa/sitemap.xml؛ لا Crawl-delay.",
+    "مخالفة robots قائمة: البروفايل يستخدم https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?... ضمن fetch_urls[kind=api]، ومساره يطابق Disallow: /_layouts/ وفق RFC 9309 longest-match لكل UA مطابق لـ *. الجلب الحي أعاد HTTP 200 application/json (7,705 bytes، ok=true, total=11) لكنه مسار محظور.",
+    "inspect_websites.py يبني sources من fetch_urls لكل البروفايل ويجلب كل source (السطور 462-482 و534-545)، وverify_site_profile.py --live يجلب sources[:6]، وci.sh/الجدول اليومي يشغّل inspect_websites.py؛ لذلك الطلب المحظور يتكرر آليًا بلا فحص robots.",
+    "المسارات الأخرى المستخدمة تحت /ar/ مسموحة: RSSFeed.aspx (200 application/xml 15,886 bytes، 10 عناصر)، Ads (200 139,755 bytes)، Regulations (200 161,958 bytes)، News (200 2,215,071 bytes)، والإدراج https://mc.gov.sa/ يحوّل إلى /ar/pages/default.aspx (200 146,812 bytes). حالة الفحص الأخيرة في inspection_state تتابع أيضًا /ar/Regulations/pages/default.aspx و/ar/mediacenter/Pages/cert.aspx.",
+    "sitemap.xml الرسمي (https://mc.gov.sa/sitemap.xml) يعيد 200 text/xml 876,836 bytes ويضم 6,232 رابطًا بدون مسارات /_layouts/، لكنه غير مستخدم في البروفايل أو السكربتات النشطة. الروابط المكتشفة في profile.discovered (5 صفحات أخبار/إعلانات/أنظمة) تعيد 200 وليست ضمن fetch_urls النشطة.",
+    "شروط الاستخدام الرسمية موجودة على https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx (HTTP 200، 166,280 bytes، «الشروط والأحكام وإخلاء المسؤولية»، آخر تعديل 16/12/2026) وhttps://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx (HTTP 200، 150,472 bytes، Terms and Conditions and Disclaimer). لا يوجد نص صريح يمنع scraping/crawling/bots/data mining، لكن «Terms of Use» تقصر القنوات على الاستخدام الشخصي، و«Usage Restrictions» تمنع الحمل الكبير واعتراض/محاولة اعتراض التشغيل الصحيح، و«Intellectual Property Rights» تمنع البيع/الترخيص/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/النقل/التوزيع/العرض العلني/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة.",
+    "الصفحات المرشحة في الفحص المسبق ليست صفحات شروط: PSSLA.aspx صفحة تجميع سياسات (200، 133,339 bytes) وOpenData/Pages/default.aspx صفحة البيانات المفتوحة (200، 207,833 bytes) وnewslettes/newsletterc (نشرات ربعية 200)؛ فعليًا رابط التذييل «الشروط والأحكام وإخلاء المسؤولية» يقود إلى Terms-Conditions.aspx، ورابط «سياسة الخصوصية» يقود إلى UseandDisclaimer.aspx (200، 152,013 bytes) الخاص بالبيانات الشخصية ولا يمنع الحصد، وصفحة حماية البيانات ومشاركتها (200، 150,724 bytes) تذكر أن الخصوصية جزء من شروط الاستخدام. شروط البيانات المفتوحة تشترط عدم التحريف والإشارة إلى المصدر ورابط البوابة وتخص مجموعات البيانات المفتوحة وليس الأخبار/التعاميم.",
+    "سلوك الجالب: UA = Mozilla/5.0 ... Chrome/122.0 (متصفح مزيف غير وصفي)، ولا يتجاوز WAF/CAPTCHA/تسجيل دخول/paywall ولا يرسل Referer خفي؛ لكن insecure_fallback=True يسقط تلقائيًا إلى curl -k لأن سلسلة شهادة mc.gov.sa غير مكتملة عبر حزمة CA المحلية (curl exit 60 بدون -k، وinspection_state يسجل tls_insecure=true). الوتيرة منخفضة: 4 مصادر مسموحة + API محظور + حتى صفحتين مكتشفتين لكل دورة، كاش 900s، retries=1، timeout 20-35s، ومعالجة متسلسلة لكل جهة؛ لا تنزيل تلقائي لملفات PDF بسبب EXCLUDE_EXT.",
+    "الأرشيف لا يحوي عناصر مصدرها المباشر mc.gov.sa: _data/circulars.json وmanual_items.json بهما سند واحد entityه «وزارة التجارة — عبر غرفة الشرقية» ومصدره غرفة الشرقية وليس mc.gov.sa، ولا توجد أصول PDF/HTML لـ mc في المستودع؛ لذلك لا يوجد إعادة استضافة علنية حالية لمحتوى الوزارة، لكن إضافة عناصر مستقبلية بنسخ PDF/HTML كاملة قد تتعارض مع بند حقوق الملكية.",
+    "_data/feeds.json لا يحتوي أي خلاصة mc (مدخلات hrsd وzatca وmisa وhrc وrcrc فقط)، لذلك harvest_feeds.py لا يجلب mc؛ coverage_audit.py يعامل mc كفحص يدوي auth:mc ولا يجلب الموقع. لا يوجد عنصر mc/moci في _data/bawadir_window.json (المجموعة 45 جهة بلا moci) ولا في arbiter_items.json، وwatch_indexes.py لا يغطي mc؛ لذلك لم يُضف أي مكوّن مجمّع لهذه الجهة."
+  ],
+  "required_changes": [
+    "إزالة الرابط https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?... من fetch_urls في _data/fetch_profiles/mc.json (وكذلك توصيفه في docs/fetch/mc.md) أو إيقاف جلبه؛ عدم إرسال أي طلب إلى مسار يبدأ /_layouts/ (أو أي بادئة Disallow في robots.txt).",
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (تطابق UA مع longest-match) قبل الطلبات في common.fetch_page، وتخطي/تسجيل أي مسار محظور، مع دعم Crawl-delay وذاكرة robots مؤقتة؛ واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "استبدال User-Agent المزيف Chrome/122 بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) في common.py/profile بدل انتحال متصفح.",
+    "عدم الإسقاط الصامت إلى curl -k: إصلاح/تثبيت سلسلة الشهادة أو جعل insecure_fallback قرارًا صريحًا مسجلًا لكل مضيف مع تنبيه في السجلات، بدل fallback تلقائي عام.",
+    "إذا أُضيفت لاحقًا سندات مباشرة من mc.gov.sa فلا تُعد نشر PDF/HTML الكامل علنًا دون موافقة خطية مسبقة من الوزارة؛ الاكتفاء بالبيانات الوصفية/المقتطف القصير ورابط المصدر الرسمي والإسناد، أو الحصول على إذن كتابي قبل النشر العلني/التجاري."
+  ],
+  "mitigations": [
+    "إبقاء الوتيرة منخفضة بعد إزالة API: 4 مصادر مسموحة (RSS/إعلانات/أنظمة/أخبار) + حتى صفحتين مكتشفتين لكل دورة، كاش 900s، retries=1، timeout 20-35s، ومعالجة متسلسلة لكل جهة.",
+    "عدم تجاوز CAPTCHA/تسجيل الدخول/WAF أو استخدام كوكيز/ترويسات خفية؛ الاكتفاء بالطلبات العامة GET والترويسة Accept: application/json فقط حيث يلزم للـ API غير المستخدم لاحقًا.",
+    "الاعتماد على الصفحات الرسمية المسموحة والخلاصة RSS فقط للاكتشاف، وعدم تنزيل ملفات PDF آليًا أثناء الفحص (EXCLUDE_EXT).",
+    "الحفاظ على رابط المصدر الرسمي وإسناد «وزارة التجارة» في أي سند مستقبلي، والامتناع عن الإيحاء برعاية رسمية أو الاستخدام التجاري، وعدم اعتبار رخصة البيانات المفتوحة غطاءً للأخبار/التعاميم.",
+    "توثيق أن سند «نقل اختصاص أذون المواد الكيميائية» مصدره غرفة الشرقية وليس نسخًا مباشرًا من mc.gov.sa، وإبقاء الأرشيف بلا إعادة استضافة لملفات الوزارة إلا بإذن كتابي."
+  ],
+  "evidence": [
+    {
+      "url": "https://mc.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /_layouts/\nDisallow: /_catalogs/\nDisallow: /_controltemplates/\nDisallow: /_vti_bin/\nDisallow: /_private/\nDisallow: /_app_bin/\nDisallow: /_wpresources/\nSitemap: https://mc.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 225 bytes، last-modified Mon, 10 Nov 2025؛ لا Crawl-delay ولا قواعد Allow. Disallow: /_layouts/ يحظر مسار mc-search-proxy.ashx."
+    },
+    {
+      "url": "https://mc.gov.sa/_layouts/15/MCSearch/mc-search-proxy.ashx?b64=1&lang=ar&start=0&rows=20&q=2KrYudmF2YrZhQ",
+      "quote": "{\"ok\":true,\"total\":11,\"rows\":[{\"Title\":\"منصة تصحيح أوضاع مخالفي نظام مكافحة التستر ...",
+      "note": "HTTP 200 application/json 7,705 bytes مع Accept: application/json؛ المسار /_layouts/15/MCSearch/mc-search-proxy.ashx يطابق Disallow: /_layouts/ فهو Disallowed ومستخدم في fetch_urls[kind=api]."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/Pages/RSSFeed.aspx",
+      "quote": "<item><title>التجارة: نموذج موحد لعقود الشركات يُسهل ممارسة الأعمال</title><link>https://mc.gov.sa/ar/mediacenter/News/Pages/22-12-26-05.aspx</link>",
+      "note": "HTTP 200 application/xml 15,886 bytes، 10 عناصر RSS؛ المسار /ar/Pages/RSSFeed.aspx مسموح في robots.txt."
+    },
+    {
+      "url": "https://mc.gov.sa/",
+      "quote": "HTTP 200 via curl -k -> https://mc.gov.sa/ar/pages/default.aspx (146,812 bytes)",
+      "note": "curl بدون -k يفشل exit 60 «unable to get local issuer certificate»؛ common.fetch_page يسقط تلقائيًا إلى -k وinspection_state يسجل tls_insecure=true. المسار مسموح وغير محظور."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx",
+      "quote": "ولا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو الإعلان عن أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه القنوات الإلكترونية للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من أصحاب الصلاحية في الوزارة. ويُمنع منعاً باتاً أي تعديل لأي من محتويات القنوات الإلكترونية.",
+      "note": "HTTP 200 HTML 166,280 bytes، «الشروط والأحكام وإخلاء المسؤولية»، آخر تعديل 16/12/2026؛ بند حقوق الملكية."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/About/Pages/Terms-Conditions.aspx",
+      "quote": "القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للقنوات الإلكترونية أو القيام بكل ما من شأنه التأثير على سلامة المعلومات في القنوات الإلكترونية أو موثوقيتها أو استمرار توفرها. • استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للقنوات الإلكترونية.",
+      "note": "بند قيود الاستخدام؛ لا يذكر الحصد/الزحف/الروبوتات صراحةً لكنه يمنع الحمل الكبير واعتراض التشغيل."
+    },
+    {
+      "url": "https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx",
+      "quote": "You are prohibited from selling, licensing, renting, modifying, copying, reproducing, reprinting, downloading, publishing, transmitting, distributing, publicly displaying, editing, or creating derivative works from any materials or content on these digital channels for public or commercial purposes without prior written consent from the authorized personnel within the Ministry. Any modification of the content within these digital channels is strictly prohibited.",
+      "note": "HTTP 200 HTML 150,472 bytes، Terms and Conditions and Disclaimer، Last modified 16/12/2026؛ النسخة الإنجليزية تؤكد قيد إعادة النشر/التحميل."
+    },
+    {
+      "url": "https://mc.gov.sa/en/About/Pages/Terms-Conditions.aspx",
+      "quote": "Performing actions that impose an excessive load on the digital channels' infrastructure or affect the integrity, reliability, or availability of the information. • Using any method, software, or process to interfere with or attempt to interfere with the proper functioning of the digital channels.",
+      "note": "Usage Restrictions؛ لا يوجد منع صريح لعبارة scrape/crawl/bot."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/OpenData/Pages/default.aspx",
+      "quote": "شروط إعادة الاستخدام يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها. يجب ألا تستخدم هذه البيانات في أغراض سياسية أو لدعم نشاط غير مشروع أو إجرامي أو في تعليقات عنصرية أو تمييزية. يجب عند استخدام هذه البيانات الإشارة إلى مصدرها. يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية لوزارة التجارة.",
+      "note": "HTTP 200 HTML 207,833 bytes؛ شروط البيانات المفتوحة (CSV/XLS/JSON/XML) تشترط الإسناد وعدم التحريف ولا تخص الأخبار/التعاميم."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/About/Pages/UseandDisclaimer.aspx",
+      "quote": "تعتبر خصوصية البيانات من أعلى الأولويات لوزارة التجارة وتبذل الوزارة أقصى الجهود للحفاظ على سريتها وخصوصيتها وحمايتها من الوصول غير المصرح به أو المعالجة غير المتوافقة مع نظام حماية البيانات الشخصية",
+      "note": "HTTP 200 HTML 152,013 bytes، عنوان الصفحة «سياسة الخصوصية»؛ تخص البيانات الشخصية ولا تحظر الحصد الآلي."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/About/Pages/Privacyandconfidentialityof-theinformation.aspx",
+      "quote": "وتعتبر الخصوصية وسرية المعلومات الموضحة ادناه جزءاً من شروط استخدام البوابة الإلكترونية لوزارة التجارة وأحكامها.",
+      "note": "HTTP 200 HTML 150,724 bytes؛ صفحة حماية البيانات الشخصية ومشاركتها؛ لا منع للحصد الآلي."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/About/who-we-are/Pages/PSSLA.aspx",
+      "quote": "السياسات والاستراتيجيات والتزامات الخدمة — تاريخ آخر تعديل: 09/11/2026",
+      "note": "HTTP 200 HTML 133,339 bytes؛ صفحة تجميع روابط سياسات وليست صفحة شروط بذاتها (مرشح الفحص المسبق)."
+    },
+    {
+      "url": "https://mc.gov.sa/ar/mediacenter/Pages/newslettes.aspx",
+      "quote": "النشرات الربعية لقطاع الأعمال بوزارة التجارة",
+      "note": "HTTP 200 HTML 139,717 bytes؛ صفحة نشرات إخبارية وليست شروط استخدام (مرشح الفحص المسبق)."
+    },
+    {
+      "url": "https://mc.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml 876,836 bytes، 6,232 <loc>",
+      "note": "sitemap رسمي معلن في robots.txt ولا يحتوي مسارات /_layouts/؛ غير مستخدم في fetch_urls أو السكربتات النشطة."
+    }
+  ]
+}
