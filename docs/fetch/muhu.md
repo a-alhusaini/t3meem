@@ -1,54 +1,54 @@
-# وزارة الحج والعمرة (`muhu`) — الجلب عبر واجهات JSON الرسمية `/s-core/customApi`
+# وزارة الحج والعمرة (`muhu`) — منهج متوافق: ربط-فقط + فحص يدوي (بلا انتحال متصفح)
 
-## الطريقة الأفضل
-الموقع الرسمي <https://haj.gov.sa/> مبني على Next.js/Sitecore، وقوائم الوثائق والأخبار تُحمَّل عبر JavaScript من واجهتين رسميتين JSON:
+> تحديث امتثال 2026-12-26 بعد التدقيق (`docs/tos/muhu.md`، الحكم `conditional`).
 
-1. **مكتبة الوثائق (الأنظمة واللوائح والتعليمات والتعاميم):**
-   ```bash
-   curl -sS -L --compressed -A 'Mozilla/5.0' -H 'Accept: application/json' \
-     'https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1'
-   ```
-   المعاملات المدعومة (مكتشفة من حزمة JavaScript الأمامية `8081.cfd2be17b019df63.js`):
-   `Language=ar`, `PageSize`, `PageNumber`, `Search`, `SortBy`, `Category`.
-   لتصفية «تعليمات وتعاميم» فقط:
-   ```bash
-   curl -sS -L --compressed -A 'Mozilla/5.0' -H 'Accept: application/json' \
-     'https://haj.gov.sa/s-core/customApi/Document-Library/GetAll?Language=ar&PageSize=100&PageNumber=1&Category=f7c3840f-b19a-4033-91cc-c1585ef4d483'
-   ```
-   حقول الاستجابة: `total`, `pageNumber`, `items[].title`, `items[].description.value`, `items[].documentStatus`, `items[].documentNumber`, `items[].documentFileUrl.url` (رابط PDF مباشر), `items[].categories[].categoryId/categoryName`, `items[].date`, `items[].itemId`, `items[].itemPath`.
+## الموقف الامتثالي الحالي
 
-2. **أخبار الوزارة وإعلاناتها:**
-   ```bash
-   curl -sS -L --compressed -A 'Mozilla/5.0' -H 'Accept: application/json' \
-     'https://haj.gov.sa/s-core/customApi/News/GetAll?Language=ar&PageSize=100&PageNumber=1'
-   ```
-   الحقول: `total`, `pageNumber`, `items[].title`, `items[].description.value`, `items[].publishDate`, `items[].itemId`, `items[].itemPath`, `items[].imageItem`.
+- المضيف الوحيد: `haj.gov.sa`. جميع المسارات المستخدمة مسموحة في `robots.txt` (HTTP 200، 614 bytes، `Allow: /`، `Disallow: /api/` و`/sitecore/` فقط، بلا Crawl-delay)، وفق RFC 9309 longest-match (`/s-core/` لا يطابق `/sitecore/` ولا `/api/`).
+- **أُوقف تجاوز Cloudflare 403**: كانت الواجهة تثبّت `User-Agent: Mozilla/5.0` المختصرة للالتفاف على فلتر WAF (UA كروم الكامل والـ UA الوصفي كلاهما يعيد 403). هذا انتحال ترويسة متصفح ويخالف روح شروط البوابة («الامتناع عن الوصول غير المصرح به ... أو الانتحال»)؛ **ممنوع استخدامه الآن**.
+- **ال-QA الصحيح**: الجلب الآلي (إن جرى) يمر عبر `common.fetch_page` بالـ UA الوصفي الصادق `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` مع فحص robots.txt برمجيًا، والتأخير المهذب لكل مضيف، وTLS صارم (بلا `curl -k`؛ شهادة `haj.gov.sa` سليمة `ssl_verify_result=0`).
+- **عند 403**: تُقبل النتيجة كإشارة عدم إذن؛ يُسجَّل الحجب في `_data/inspection_state.json` (الحالة الحالية `failed http_403`) ويُسكت الجلب الآلي لهذا الموقع، ويُعتمد **الفحص اليدوي المؤرخ** في `_data/sweep_log.json` (آخر فحص يدوي 2026-12-21: لا تعاميم داخل النافذة). مسار الحل الدائم: طلب إذن/قناة رسمية/API key من الوزارة.
+- **واجهتا `/s-core/customApi` أُزيلتا مؤقتًا** من `fetch_urls` (`Document-Library/GetAll` و`News/GetAll`): اكتُشفتا من حزمة JavaScript وغير موثقتين كواجهة عامة، وتعليق robots يذكر «APIs and system paths excluded»، فلم يُتأكد إذن استخدامهما آليًا. لا يُعاد استخدامهما إلا بعد تأكيد/إذن رسمي من الوزارة.
+- **الأرشيف رابط-فقط (link-only)**: لا تنزيل ولا إعادة استضافة لأي PDF أو لقطات HTML (الموقع يعلن «جميع الحقوق محفوظة لوزارة الحج والعمرة»). أي عنصر مستقبلي: رابط المصدر الرسمي + إسناد صريح لوزارة الحج والعمرة + رقم/تاريخ الوثيقة، دون تعديل العناوين/النصوص. عند إعادة استخدام بيانات مفتوحة: عدم التحريف + الإشارة إلى البوابة ورابطها (شروط سياسة البيانات المفتوحة).
 
-3. **صفحات الوثائق HTML (روابط الملفات المباشرة):** رغم أن قائمة مكتبة الوثائق تُرسم عبر JavaScript، فإن صفحة كل وثيقة HTML ثابتة وتحتوي العنوان ورابط PDF مباشر داخل `<a href>` (مثل `https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/...pdf`). صفحات وثائق «تعليمات وتعاميم» الثلاث:
+## الطريقة الموصى بها (متوافقة)
+
+1. **الفحص اليدوي الدوري** لصفحات الوثائق الرسمية (افتحها في متصفح، لا تنزّل ملفات):
+   - <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules>
    - <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services>
    - <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH>
    - <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH>
+2. **فهرس احتياطي للاكتشاف فقط**: `https://haj.gov.sa/sitemap.xml` (معلن في robots.txt؛ لا زحف شامل — 4,830 رابطًا).
+3. **إن سُمح آليًا مستقبلًا** (إذن رسمي + زوال حجب Cloudflare للـ UA الصادق): الجلب عبر `common.fetch_page` فقط (فحص robots + تأخير + TLS صارم)، بأقل عدد طلبات، مع `Accept: application/json` عند اللزوم، وبلا أي ترويسة متصفح.
 
-4. **فهرس احتياطي:** خرائط الموقع الرسمية <https://haj.gov.sa/sitemap.xml> (HTTP 200، نحو 1.03MB، 4,830 رابطًا بجميع اللغات منها 686 عربيًا) وتسرد صفحات الأنظمة واللوائح وأخبار الوزارة مع `lastmod`.
+## أدلة المدقق (2026-12-26)
 
-## الأدلة والمكتشف حيًا
-- **الترويسة الإلزامية:** جدار Cloudflare يعيد HTTP 403 وصفحة `Just a moment...` عند استخدام User-Agent متصفح Chrome كامل، بينما `User-Agent: Mozilla/5.0` (أو curl) يعيد HTTP 200. لذلك تُثبَّت ترويسة `User-Agent: Mozilla/5.0` مع `Accept: application/json` للواجهات.
-- **واجهة مكتبة الوثائق:** أعادت HTTP 200 ونوع `application/json` و`total=21` كلها بحالة «ساري»: 15 «اللوائح و الأنظمة»، 3 «تعليمات وتعاميم»، 2 «شروط وضوابط»، 1 «مستندات إضافية». أحدث وثيقة «اللائحة التنفيذية لنظام مقدمي خدمة حجاج الخارج» (رقم 22، 2026-06-24).
-- **تصنيف «تعليمات وتعاميم» (`Category=f7c3840f-b19a-4033-91cc-c1585ef4d483`):** 3 وثائق:
-  - «إجراءات عمل لجنة النظر في مخالفات خدمة حجاج الداخل» (رقم 2، 2021-10-28) — <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services> — PDF: <https://haj.gov.sa/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services/AR-Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services.pdf>
-  - «كتيب التعليمات المنظمة لشؤون الحج عام 1443هـ» (رقم 30، 2021-09-14) — <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH> — PDF تحت نفس المسار `/AR-Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH.pdf`.
-  - «التصريح الأمني للشركات والمؤسسات العاملة في مجال خدمات معتمري الخارج رجب 1437هـ» (رقم 30، 2021-09-14) — <https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH>
-- **واجهة الأخبار/الإعلانات:** أعادت HTTP 200 و`total=297` مرتبة تنازليًا بالتاريخ؛ أحدث العناصر: 2026-12-24 «وزارة الحج والعمرة تعلن بدء تسجيل بيانات الراغبين في الحج من داخل المملكة» (<https://haj.gov.sa/ar/Media-Center/Ministry-News/2026/The-Ministry-of-hajj-and-umrah-announces-the-start-of-registration-hajj-from-within-the-Kingdom>)، 2026-12-20 «تطبيق نسك يحصد 5 جوائز ضمن جائزة تجربة العميل السعودية»، 2026-12-13 «إطلاق الموسم الثاني من حملة جاي للعمرة»، 2026-12-10 «إتاحة حجز باقات العمرة عبر تطبيق نسك»، 2026-12-09 «إتاحة تقسيط الغرامات المالية».
-- **فحوصات بديلة:** `/rss.xml` و`/feed` و`/ar/rss.xml` و`/sitemap_index.xml` و`/ar/sitemap.xml` و`/api` كلها تعيد HTTP 200 بنوع `text/html` (صفحة SPA وليست خلاصة RSS/Atom). `/api/sitemap` يعيد نفس `sitemap.xml`. صفحات `/ar` و`/ar/About-the-ministry/Regulations-and-Rules` و`/ar/Media-Center/Ministry-News` تعمل بـ `Mozilla/5.0` لكن قوائمها تُرسم عبر JavaScript ولا تظهر روابطها في HTML الثابت، بينما صفحات الوثائق الفردية المذكورة أعلاه تعيد HTTP 200 وتحتوي روابط PDF مباشرة قابلة للاستخراج.
+- `robots.txt`: HTTP 200 text/plain 614 bytes؛ ثلاث مجموعات (Googlebot/Bingbot/*) متطابقة؛ `Allow: /`؛ بلا Crawl-delay؛ `Sitemap: https://haj.gov.sa/sitemap.xml`.
+- اختبار UA/Cloudflare: `Mozilla/5.0` → 200 (كان الالتفاف)، Chrome/122 الكامل → 403، `t3meem-archive/1.0` → 403. النتيجة: الحجب قائم للـ UA الصادق؛ القاعدة «لا انتحال + قبول 403 + فحص يدوي».
+- روابط PDF: ملفا «إجراءات لجنة النظر في مخالفات خدمة حجاج الداخل» و«التصريح الأمني ... رجب 1437هـ» يعملان `application/pdf` تحت `https://haj.gov.sa/s-core/-/media/...`؛ أما رابط كتيب التعليمات 1443هـ تحت `/-/media/...` فيعيد soft-404 (HTML 200) وقد **أُزيل من `discovered`**، وصُحّ رابط الإجراءات إلى المسار `/s-core/-/media/...`. تحقق دائمًا من `content-type: application/pdf` قبل أي استخدام.
+- الشروط: <https://haj.gov.sa/ar/policies-and-regulations> و<https://haj.gov.sa/en/policies-and-regulations> — لا منع صريح للحصد، لكن منع الاعتراض/تعطيل التشغيل/الوصول غير المصرح/الانتحال؛ التذييل «جميع الحقوق محفوظة».
+- الأرشيف: لا توجد أي عناصر muhu معاد استضافتها (`circulars.json`/`manual_items.json` خالية)، ولا feeds، ولا ظهور في bawadir/arbiter/rufof — لا إجراء GLOBAL/SHARED.
 
 ## القيود
-- لا توجد خلاصة RSS/Atom حقيقية ولا أرشيف تعاميم يومية منفصل؛ مكتبة الوثائق صغيرة (21 وثيقة فقط، 3 ضمن «تعليمات وتعاميم») والأخبار/الإعلانات الحديثة تظهر ضمن `News/GetAll` المختلط بالأخبار الصحفية.
-- يجب إرسال `User-Agent: Mozilla/5.0`؛ محاكاة Chrome الكامل تُحجب بـ HTTP 403 من Cloudflare.
-- `Category` في `Document-Library/GetAll` يتطلب GUID التصنيف (القيمة `3` تعيد HTTP 400 `Invalid Category ID`)، و`Sortby=DATE_DESCENDING` على `News/GetAll` يعيد HTTP 500 بينما الترتيب الافتراضي تنازلي بالتاريخ.
-- الواجهتان تحت `/s-core/customApi` وقد يتغير مسارهما أو حقولهما عند تحديث الموقع؛ `robots.txt` يمنع `/api/` و`/sitecore/` فقط.
-- روابط PDF النسبية في استجابة API تبدأ بـ `/-/media/...` ويجب إكمالها بـ `https://haj.gov.sa`، أما في صفحات HTML فتظهر بصيغة `https://haj.gov.sa/s-core/-/media/...`. TLS عادي يعمل دون `-k`.
+
+- حجب Cloudflare 403 ساري على الـ UA الصادق حاليًا؛ لا توسيع للجلب الآلي قبل حل مسألة UA/الإذن.
+- الواجهتان `/s-core/customApi` معطلتان حتى إذن رسمي؛ قد تتغير مسارات/حقول الموقع دون إشعار.
+- لا خلاصة RSS/Atom حقيقية؛ الصفحات القائمة تُرسم عبر JavaScript.
+- `Category` في واجهة المكتبر (إن عادت بإذن) يتطلب GUID، و`Sortby=DATE_DESCENDING` على الأخبار يعيد 500 — معلومات تاريخية فقط.
 
 ## أمر الإثبات
+
+إثبات بروفايل الجلب (بنيوي، دون طلبات حية لأن جدار Cloudflare يعيد 403 للـ UA الصادق حاليًا — القاعدة: لا جلب آلي عند الحجب):
+
 ```bash
-python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id muhu --live
+python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id muhu
+# -> [OK ] muhu (وزارة الحج والعمرة) | PROFILES: total=1 passed=1 failed=0 live=False
 ```
+
+وإثبات بروفايل شروط الاستخدام:
+
+```bash
+python3 .opencode/skills/t3meem-expand/scripts/verify_tos_profile.py --repo . --id muhu
+```
+
+يُعاد تشغيل `verify_site_profile.py --repo . --id muhu --live` فقط بعد إذن رسمي/زوال حجب Cloudflare للـ UA الصادق `t3meem-archive/1.0`.
