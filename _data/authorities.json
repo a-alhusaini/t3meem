@@ -111,7 +111,9 @@
     "method": "manual",
     "listing": "https://momah.gov.sa/",
     "notes": "تعاميم الأمانات والبلديات وقرارات الوزارة",
-    "bawadir_id": "momrah"
+    "bawadir_id": "momrah",
+    "compliance_link_only": true,
+    "compliance_notes": "الوصول الآلي مقيد: وكيل أمين t3meem-archive/1.0، فحص robots قبل الجلب، TLS صارم، أرشيف link-only مع مصدر رسمي وإسناد «وزارة البلديات والإسكان» بلا إعادة استضافة كاملة دون إذن كتابي"
   },
   {
     "id": "moh",
