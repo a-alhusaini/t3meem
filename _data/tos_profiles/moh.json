@@ -1,0 +1,375 @@
+{
+  "id": "moh",
+  "authority": "وزارة الصحة",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت مصادر وزارة الصحة (moh) في _data/fetch_profiles/moh.json و_sweep/inspection و_sweep_log وcoverage/snapshot، مع فحص حي لكل المسارات. robots.txt على www.moh.gov.sa يعيد HTTP 200 (815 bytes) بمجموعة User-agent: * ويحظر صراحةً /_layouts/15/moh/RssGenerator.aspx و/*?PageIndex= (وصيغ الأحرف المختلفة) مع Allow أطول فقط لمسارات _layouts/15/ الأخرى؛ ومع ذلك البروفايل يستخدم خلاصتي RSS الرسميتين لـ RssGenerator.aspx في fetch_urls، وinspect_websites.py وverify_site_profile.py يجلبانهما فعلياً بلا فحص robots.txt. كما أن البروفايل/التوثيق يعتمد ترقيم إعلانات الوزارة عبر ?PageIndex=2..64 وهو محظور أيضاً (لم تُنفَّذ حلقة الترقيم في سكربت حالي). شروط الاستخدام تسمح بالاستخدام الشخصي غير الربحي مع الإشارة للمصدر وتمنع النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، وتمنع اعتراض التشغيل أو التحميل غير المعقول. لا يوجد حالياً أي عنصر moh مؤرشف/معاد استضافته في circulars/manual_items/assets، لذا الخطر الحالي هو مخالفة robots الصريحة (RSS وPageIndex) وUA متصفح مزيف وسقوط TLS -k الصامت وغياب فرض robots/Crawl-delay، إضافة إلى مخالفة عامة/مشتركة من bawadir_probe.py لشروط bawadir.io (43 عنصر moh في اللقطة) لا تُستخدم وحدها لتحديد حكم هذا الموقع لأن له حاصداً رسمياً مباشراً. الحكم noncompliant بسبب استخدام مسارات محظورة فعلياً في robots.txt.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/moh.json — خلاصتا RSS الرسميتان (RssGenerator.aspx للإعلانات والأخبار)",
+      "strategy": "rss",
+      "urls": [
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "https://www.moh.gov.sa/robots.txt أعاد HTTP 200 text/plain (815 bytes، last-modified Mon, 05 Oct 2026 08:19:31 GMT) بمجموعة User-agent: * فقط بلا Crawl-delay. القواعد: Disallow: /_layouts/ و Disallow: /_layouts/15/moh/RssGenerator.aspx و Disallow: /_layouts/15/MOH/RssGenerator.aspx و Disallow: /*/_layouts/15/moh/RssGenerator.aspx و Disallow: /*/_layouts/15/MOH/RssGenerator.aspx، مقابل Allow: /_layouts/15/* (طول 14). وفق RFC 9309 longest-match: قاعدة Disallow: /_layouts/15/moh/RssGenerator.aspx (طول 40) أطول وأخص من Allow: /_layouts/15/* فتغلب عليها، والمساران المطلوبان محظوران لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0» (كلاهما ضمن *). الطلب الحي لكل من الرابطين أعاد HTTP 200 text/xml; charset=utf-8 (~2,943 و~4,012 bytes، 20 عنصراً لكل خلاصة) رغم الحظر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx",
+        "https://www.moh.gov.sa/portal/pages/privacy.aspx",
+        "https://www.moh.gov.sa/ministry/opendata/pages/default.aspx",
+        "https://www.moh.gov.sa/Ministry/OpenData/Pages/OpenDataUsagePolicy.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام (HTTP 200) في «القيود على الاستخدام» تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الصحة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، ولا توجد عبارة صريحة تمنع الحصد الآلي للصفحات العامة؛ لكن «حقوق الملكية» تقصر الاستفادة على «المستخدم الشخصي وللاستخدام غير الربحي... مع ضرورة الإشارة إلى أن بوابة وزارة الصحة هي مصدر ذلك المحتوى» وتمنع «بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة... للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة». سياسة الاستخدام للبيانات المفتوحة تسمح بإعادة الاستخدام مع عدم تحريف البيانات والإشارة للمصدر ورابط البوابة، لكن خلاصات RSS ليست بيانات مفتوحة صراحةً. الخصوصية تخص البيانات الشخصية ولا تحظر الحصد. المشكلة الأساسية هنا أن الرابطين محظوران صراحةً في robots.txt رغم أنهما معلنان في صفحة خدمة RSS بالموقع.",
+      "issues": [
+        "الرابطان المستخدمان في fetch_urls محظوران صراحةً في robots.txt بقاعدة Disallow: /_layouts/15/moh/RssGenerator.aspx الأطول من Allow: /_layouts/15/*",
+        "البروفايل نفسه يقر في note أن robots.txt يمنع RssGenerator.aspx صراحةً ومع ذلك يضعه في fetch_urls كأول مصدرين",
+        "verify_site_profile.py --live وinspect_websites.py يجلبان هذين الرابطين بلا أي فحص لـ robots.txt",
+        "السكربتات لا تتحقق برمجياً من robots.txt ولا Crawl-delay"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/moh.json + docs/fetch/moh.md — ترقيم أرشيف إعلانات الوزارة عبر ?PageIndex=2..64",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx?PageIndex=2",
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx?PageIndex=64"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt (HTTP 200، 815 bytes) يحتوي: Disallow: /*?PageIndex= و Disallow: /*?pageindex= و Disallow: /*&PageIndex= و Disallow: /*&pageindex=. وفق RFC 9309 longest-match فإن أي رابط يحمل المعامل ?PageIndex= محظور لمجموعة User-agent: * ولـ common.UA ولـ «Mozilla/5.0». الطلب الحي لـ ...?PageIndex=64 أعاد HTTP 200 text/html (33,983 bytes) رغم الحظر؛ الصفحة الأساسية بلا Query مسموحة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx"
+      ],
+      "terms_findings": "الترقيم عبر ?PageIndex= ليس استثناءً من شروط الاستخدام، لكنه محظور في robots.txt. لم أجد أي سكربت حالي ينفّذ حلقة PageIndex؛ البروفايل وdocs/fetch/moh.md يصفان 64 صفحة كطريقة أرشيف الإعلانات، فالإدراج هنا لتوثيق المسار المعلن/المحظور ومنعه قبل أي تشغيل آلي.",
+      "issues": [
+        "طريقة الترقيم الموثقة في البروفايل والتوثيق تستخدم Query محظوراً في robots.txt",
+        "لا توجد حلقة PageIndex في السكربتات الحالية، لكن أي تنفيذ مستقبلي للبروفايل حرفياً سيخالف robots.txt"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/moh.json — الصفحات والأقسام وخريطة الموقع المسموحة",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.moh.gov.sa/",
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx",
+        "https://www.moh.gov.sa/ministry/rules/pages/default.aspx",
+        "https://www.moh.gov.sa/eservices/licences/pages/regulations-annexes.aspx",
+        "https://www.moh.gov.sa/SiteMap/sitemap.xml",
+        "https://www.moh.gov.sa/ministry/mediacenter/rss/pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات أعلاه لا تطابق أي Disallow في robots.txt (HTTP 200، 815 bytes؛ المجموعة * بلا Crawl-delay)، وبالتالي فهي مسموحة وفق RFC 9309. الطلبات الحية: / → 301 ثم 200 text/html (23,525 bytes) إلى /pages/default.aspx؛ صفحة الإعلانات → 200 text/html (34,220 bytes)؛ صفحة الأنظمة → 200 text/html (36,413 bytes)؛ صفحة مرفقات اللائحة → 200 text/html (37,985 bytes)؛ sitemap → 200 text/xml (225,150 bytes) بعد تحويل إلى /sitemap/sitemap.xml ويضم 15,428 <loc> (622 ads و12,328 news)؛ صفحة خدمة RSS → 200 text/html (33,748 bytes). TLS صالح (ssl_verify_result=0).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx",
+        "https://www.moh.gov.sa/portal/pages/privacy.aspx"
+      ],
+      "terms_findings": "الوصول للصفحات العامة لا يخالف عبارات الحظر في الشروط إن لم يؤد إلى اعتراض التشغيل أو تحميل غير معقول؛ الاعتماد على sitemap.xml لا يخالف robots.txt (بل يعلنه robots.txt كـ Sitemap). لكن أي نشر عام لمواد البوابة أو استخدام تجاري يمتنع بموجب بند حقوق الملكية، ويجب الإشارة إلى وزارة الصحة كمصدر. سياسة الخصوصية لا تضيف قيد حصد.",
+      "issues": [
+        "sitemap.xml كبير (15,428 رابطاً، 225,150 bytes مضغوطاً/منقولاً) ويجب عدم تحويله إلى زحف دوري كامل لكل الروابط",
+        "البروفايل ما زال يقدّم RSS المحظور أولاً قبل هذه البدائل المسموحة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "ملفات PDF وصفحات العناصر المكتشفة في البروفايل (الأنظمة/التراخيص/الإعلانات/الأخبار)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.moh.gov.sa/Ministry/MediaCenter/Ads/Pages/Ads-2026-12-15-001.aspx",
+        "https://www.moh.gov.sa/Ministry/MediaCenter/News/Pages/news-2026-12-22-001.aspx",
+        "https://www.moh.gov.sa/eServices/Licences/Documents/1.pdf",
+        "https://www.moh.gov.sa/Ministry/Rules/Documents/Private-Health-Institutions-Law.pdf",
+        "https://www.moh.gov.sa/Ministry/OpenData/Pages/OpenDataUsagePolicy.aspx",
+        "https://www.moh.gov.sa/Ministry/OpenData/Pages/Open-Data-Policy.aspx",
+        "https://www.moh.gov.sa/Ministry/OpenData/Documents/Data-Governance-Policy.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسارات /Ministry/MediaCenter/Ads|News/Pages/*.aspx و/eServices/Licences/Documents/*.pdf و/Ministry/Rules/Documents/*.pdf و/Ministry/OpenData/* لا تطابق أي Disallow (HTTP 200، مجموعة *، بلا Crawl-delay). الطلبات الحية: صفحتا العنصر 200 text/html (~40KB و~39.8KB)؛ 1.pdf 200 application/pdf 881,268 bytes؛ Private-Health-Institutions-Law.pdf 200 application/pdf 4,430,185 bytes؛ Data-Governance-Policy.pdf 200 application/pdf 479,488 bytes؛ صفحتا سياسة البيانات المفتوحة 200 text/html.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx",
+        "https://www.moh.gov.sa/Ministry/OpenData/Pages/OpenDataUsagePolicy.aspx"
+      ],
+      "terms_findings": "بند حقوق الملكية يشمل صراحةً تحميل/نسخ/استنساخ/إعادة طبع/نشر/توزيع أي مواد أو محتويات البوابة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، ويمنع تعديل المحتوى؛ ويسمح فقط بالاستفادة الشخصية غير الربحية مع الإشارة للبوابة كمصدر. سياسة الاستخدام للبيانات المفتوحة تسمح بإعادة الاستخدام مع عدم التحريف والإشارة للمصدر ورابط البوابة، لكنها تخص البيانات المفتوحة لا كل PDF/إعلانات/أخبار. لا يجب إعادة استضافة PDF/HTML كاملة علناً دون إذن؛ الاكتفاء بالرابط والإسناد.",
+      "issues": [
+        "إعادة استضافة PDF كامل أو لقطة HTML عامة قد تخالف بند حقوق الملكية (النسخ/التحميل/إعادة النشر والتوزيع للجمهور دون موافقة)",
+        "في هذه اللقطة لا يوجد أي عنصر moh في _data/circulars.json أو manual_items أو assets، فلا توجد إعادة استضافة حالية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.moh.gov.sa/robots.txt",
+        "https://www.moh.gov.sa/",
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx",
+        "https://www.moh.gov.sa/SiteMap/sitemap.xml",
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx"
+      ],
+      "robots": "partial",
+      "robots_evidence": "common.fetch_page لا يقرأ robots.txt ولا يفرضه؛ يستخدم UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (ضمن *) مع ترويسات Accept-Language وUpgrade-Insecure-Requests وretries=1 وكاش TTL=900s. فعلياً يُستخدم للصفحات المسموحة ولـ RssGenerator.aspx المحظور (عبر البروفايل). صيغة PageIndex المحظورة موثقة في البروفايل لكن لا يستدعيها common حالياً. TLS على www.moh.gov.sa صالح (ssl_verify_result=0) ولم يُرصد استخدام -k لهذا الموقع.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx"
+      ],
+      "terms_findings": "الطبقة لا تفحص robots.txt برمجياً ولا تمنع الطلبات المحظورة. الـ UA متصفح مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال، وinsecure_fallback=True يعيد المحاولة بـ curl -k عند أي خطأ TLS؛ هذا لم يُستخدم هنا لأن شهادة MOH سليمة، لكنه خطر عام. حجم الطلبات الحالي صغير (6 مصادر/دورة) مع كاش 900s وretries=1 وطلب متسلسل لكل جهة، فلا يلامس بند «التحميل غير المعقول» حالياً.",
+      "issues": [
+        "لا يوجد فحص لـ robots.txt أو التزام بـ Crawl-delay في common.py",
+        "User-Agent متصفح مزيف غير وصفي (Chrome 122) بدلاً من معرّف t3meem مع تواصل",
+        "insecure_fallback=True يتيح curl -k صامتاً عند فشل TLS؛ يجب قصره/توثيقه وعدم استخدامه مع MOH ذي الشهادة السليمة",
+        "common.py مشترك وقد يجلب مسارات محظورة دون تحذير"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي لوزارة الصحة",
+      "strategy": "rss",
+      "urls": [
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx",
+        "https://www.moh.gov.sa/ministry/rules/pages/default.aspx",
+        "https://www.moh.gov.sa/eservices/licences/pages/regulations-annexes.aspx",
+        "https://www.moh.gov.sa/SiteMap/sitemap.xml"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "inspect_websites._profile_sources يقرأ fetch_urls الستة للبروفايل، و_inspect_authority يجلب أول مصدر ناجح ثم يجلب بقية المصادر جميعاً عبر common.fetch_page بلا فحص robots.txt. أول مصدرين هما RssGenerator.aspx المحظوران بـ Disallow: /_layouts/15/moh/RssGenerator.aspx، لذا كل دورة inspect_websites/monitor تجلبهما فعلياً. حالة 2026-12-22 في inspection_state سجلت 3 صفحات قديمة (قائمة/أنظمة/إعلانات) بلا feeds، لكن التشغيل التالي مع البروفايل سيجلب RSS المحظور + sitemap. monitor.py يستدعي iw.run(threads=12, follow=2) والطلبات لكل جهة متسلسلة مع كاش 900s.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx",
+        "https://www.moh.gov.sa/portal/pages/privacy.aspx"
+      ],
+      "terms_findings": "الفحص الدوري الخفيف لا يلامس بند التحميل غير المعقول (ـ6 طلبات/دورة + sitemap 225KB + حتى صفحتين إضافيتين، بلا تنزيل PDF لأن EXCLUDE_EXT يستبعدها)، لكنه ينفذ طلبات على مسارات محظورة robots.txt في مخالفة مباشرة. الشروط تمنع اعتراض التشغيل والنسخ/النشر العام دون إذن؛ الفحص الحالي بلا نشر محتوى، لكن أي حفظ/نشر لاحق مقيد.",
+      "issues": [
+        "يجلب خلاصتي RssGenerator.aspx المحظورتين في كل دورة آلية",
+        "لا يفحص robots.txt/Crawl-delay ولا يتخطى المصادر المحظورة",
+        "خيوط الفحص 12 على مستوى كل الجهات (طلبات كل جهة متسلسلة) وfollow=2 قد يجلب صفحات داخلية إضافية"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "rss",
+      "urls": [
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+        "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+        "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx",
+        "https://www.moh.gov.sa/ministry/rules/pages/default.aspx",
+        "https://www.moh.gov.sa/eservices/licences/pages/regulations-annexes.aspx",
+        "https://www.moh.gov.sa/SiteMap/sitemap.xml"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "live_proof يأخذ sources[:6] من البروفايل (وهي الستة كلها) ويجلبها بـ force=True وكاش مؤقت؛ لذلك يجلب رابطي RssGenerator.aspx المحظورين في كل تشغيل --live، إضافة إلى الصفحات المسموحة الأربع. لا يفحص robots.txt مطلقاً. الطلبات الحية الستة نجحت HTTP 200 لكن ذلك لا يزيل حظر robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx"
+      ],
+      "terms_findings": "6 طلبات فقط لكل إثبات (منها 2 محظورتان) فلا مشكلة تحميل، لكن استخدام المسارات المحظورة مخالفة robots مباشرة والاعتماد على UA متصفح مزيف من common/البروفايل. الشروط لا تمنع قراءة الصفحات العامة الخفيفة صراحةً لكنها تقيد النسخ وإعادة النشر.",
+      "issues": [
+        "يجلب RssGenerator.aspx المحظورين في كل تشغيل --live",
+        "force=True يتجاوز الكاش (6 طلبات فقط، مقبول حجمياً)",
+        "لا فحص robots.txt برمجياً"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "coverage_audit.py — سجل التغطية (قراءة حالة/لقطة بدون جلب مباشر لموقع moh)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://www.moh.gov.sa/",
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/instruments/moh-abae68bb9e5d",
+        "https://bawadir.io/en/instruments/moh-6667f7391904"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى www.moh.gov.sa لـ auth:moh؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/bawadir_window.json و_data/coverage.json. مسار bawadir.io/en/regulators مسموح في robots.txt لكنه محكوم بشرط خدمة bawadir. لا طلب مباشر من coverage_audit لـ moh.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.moh.gov.sa/portal/pages/terms.aspx",
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "سجل التغطية يعرض مصدر «bawadir» وفيه بندان moh مستبعدان (moh-abae68bb9e5d وmoh-6667f7391904) مأخوذان من لقطة _data/bawadir_window.json (43 عنصر regulator=moh). استخدام هذه اللقطة يلامس شروط خدمة bawadir المادة 8(a) (عدم النسخ/إعادة التوزيع خارج الاستخدام الداخلي) والمادة 8(b) (منع الحصد الآلي) على مستوى المشروع. هذا خطر GLOBAL/SHARED لا يحدد وحده حكم moh لأن له مصدراً رسمياً مباشراً، لكن يجب إزالته أو تسويته.",
+      "issues": [
+        "GLOBAL/SHARED: يعتمد في مصدر bawadir على لقطة _data/bawadir_window.json الممسوحة آلياً من خدمة تمنع الحصد الآلي وتقييد إعادة التوزيع (بما فيها 43 عنصر moh)",
+        "auth:moh نفسه يعتمد على inspection_state/sweep_log وليس جلباً مباشراً هنا؛ لكن حالة الفحص مصدرها بروفايل يحتوي مسارات robots محظورة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "bawadir_probe.py — الزحف المجمّع لبوادر (regulator=moh ضمن اللقطة) [GLOBAL/SHARED]",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/moh?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/moh?from=2026-09-21&to=2026-12-22&sort=newest&page=2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain (283 bytes) بمجموعات * وOAI-SearchBot وPerplexityBot وغيرها: Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/en/settings و/en/browse? و/*?*partial= و/*?*count= فقط؛ مسار /en/regulators/moh?... غير محظور. لا Crawl-delay. الحظر هنا في شروط الخدمة لا في robots.txt. الطلب الحي لصفحة regulator=moh أعاد HTTP 200 text/html (10,354 bytes) وفيها 43 رابط أداة moh، و_data/bawadir_window.json يضم 43 عنصر regulator=moh.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر (Effective 29 August 2026، HTTP 200) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقر ملكية التصميم والبرمجيات والتجميع والتلخيصات لبوادر. تشغيل bawadir_probe.py (fetch + ThreadPoolExecutor(8)) يخالف 8(b) صراحةً، وحفظ/تمرير اللقطة يلامس 8(a). هذا GLOBAL/SHARED وليس سبب حكم moh الأساسي (فـ moh له مصدر رسمي مباشر).",
+      "issues": [
+        "GLOBAL/SHARED: تعارض صريح مع شروط خدمة bawadir المادة 8(b) (scrape/crawl/robot/automated means) — سلوك قائم فعلياً",
+        "GLOBAL/SHARED: اللقطة _data/bawadir_window.json تضم 43 عنصر regulator=moh وتُستخدم في coverage_audit؛ النسخ/إعادة التوزيع خارج الاستخدام الداخلي يلامس 8(a)",
+        "الوكيل المستخدم UA متصفح عبر common.fetch ولا يفحص robots.txt (وإن كان المسار مسموحاً)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على www.moh.gov.sa يعيد HTTP 200 (815 bytes) بمجموعة User-agent: * بلا Crawl-delay، ويحظر صراحةً /_layouts/15/moh/RssGenerator.aspx (وبصيغتي الحالة) و /*?PageIndex= (وصيغ الأحرف المختلفة).",
+    "البروفايل يستخدم خلاصتي RSS لـ RssGenerator.aspx في fetch_urls رغم أن note نفسه يقر أن robots.txt يمنعهما؛ وفق RFC 9309 longest-match فإن Disallow: /_layouts/15/moh/RssGenerator.aspx (40) يغلب Allow: /_layouts/15/* (14)، والرابطان محظوران لكل من common.UA و«Mozilla/5.0».",
+    "inspect_websites.py (عبر _profile_sources) وverify_site_profile.py (live_proof على أول 6 مصادر) يجلبان فعلياً رابطي RSS المحظورين في كل دورة/إثبات، ولا يفحص أي منهما robots.txt أو Crawl-delay.",
+    "طريقة أرشيف إعلانات الوزارة الموثقة في البروفايل وdocs/fetch/moh.md تستخدم ?PageIndex=2..64 وهو محظور أيضاً في robots.txt؛ لا توجد حلقة تنفيذ حالية لهذا الترقيم، لكن يجب إزالته من الخطة/التوثيق أو استبداله بـ sitemap.xml المسموح.",
+    "المسارات الأخرى المستخدمة مسموحة: الصفحة الرئيسية، صفحة إعلانات الوزارة الأساسية، صفحة الأنظمة واللوائح، صفحة مرفقات اللائحة التنفيذية (64 PDF)، SiteMap/sitemap.xml (15,428 رابطاً؛ 622 إعلاناً و12,328 خبراً)، صفحات العناصر، وملفات PDF؛ robots.txt يعلن sitemap.xml صراحةً. TLS صالح (ssl_verify_result=0) ولا حاجة إلى -k.",
+    "واجهات SharePoint REST _api المذكورة في notes (أخبار/مستندات) ليست مستخدمة؛ الطلب الحي أعاد HTTP 200 لكن final_url=/pages/default.aspx (تحويل إلى الجذر) فأكد أنها غير قابلة للحصد. لا يوجد JSON/API/Next/Strapi/search proxy مستخدم لهذا الموقع، ولا تجاوز WAF/CAPTCHA/تسجيل دخول.",
+    "شروط الاستخدام وإخلاء المسؤولية (terms.aspx، HTTP 200) لا تمنع الحصد الآلي للصفحات العامة بعبارة صريحة، لكنها تمنع اعتراض التشغيل والتحميل غير المعقول، وتقصر الاستفادة على المستخدم الشخصي غير الربحي مع الإشارة إلى البوابة كمصدر، وتمنع البيع/الترخيص/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع/العرض العام للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة؛ وتمنع تعديل المحتوى منعاً باتاً.",
+    "صفحة البيانات المفتوحة وسياسة الاستخدام للبيانات المفتوحة (HTTP 200) تسمحان بإعادة الاستخدام مع عدم التحريف والإشارة إلى البوابة ورابطها؛ هذا يخص البيانات المفتوحة لا كل محتوى الموقع، وسياسة الخصوصية تخص البيانات الشخصية ولا تتضمن حظر حصد.",
+    "البروفايل يرسل ترويسة «User-Agent: Mozilla/5.0» (تغلب common.UA) وهي متصفح مزيف غير وصفي بلا هوية t3meem أو جهة اتصال؛ common.py لا يفحص robots.txt ولا يفرض Crawl-delay ويسقط تلقائياً إلى curl -k عند أخطاء TLS (لم يُرصد استخدامه مع MOH لأن الشهادة سليمة).",
+    "لا يوجد أي عنصر moh مؤرشف في _data/circulars.json أو manual_items أو assets، لذا لا توجد إعادة استضافة حالية لمحتوى/PDF moh؛ التهديد الحالي هو المسارات المحظورة وسلوك الجلب غير المقيّد بالـ robots، وخطر مستقبلي على إعادة النشر العام وفق بند حقوق الملكية.",
+    "GLOBAL/SHARED: وزارة الصحة تظهر في لقطة بوادر (_data/bawadir_window.json: 43 عنصر regulator=moh) وفي عرض coverage_audit ببندين moh، وبوادر تمنع في البند 8(b) الحصد الآلي وفي 8(a) النسخ/إعادة التوزيع خارج الاستخدام الداخلي. هذا لا يحدد حكم moh لأن له مصدراً رسمياً مباشراً، لكنه مخالفة عامة/مشتركة واجبة المعالجة.",
+    "أربيتر ورفوف غير مستخدمين لـ moh: لا عناصر moh في _data/arbiter_items.json، وwatch_indexes يغطي جهات أخرى؛ https://law.arbiter.sa/terms أعاد 404 وhttps://rufof.com/terms أعاد 200 لكنه غير ذي صلة بهذا الموقع."
+  ],
+  "required_changes": [
+    "إزالة/إيقاف استخدام رابطي /_layouts/15/moh/RssGenerator.aspx (الإعلانات والأخبار) من _data/fetch_profiles/moh.json وأي جلب آلي؛ هما محظوران صراحةً في robots.txt. البديل المسموح: SiteMap/sitemap.xml للاكتشاف + صفحة الإعلانات الأساسية وصفحات العناصر المسموحة، أو الحصول على إذن خطي/استثناء من الوزارة قبل جلب RSS.",
+    "إزالة الاعتماد على ?PageIndex=2..64 من البروفايل وdocs/fetch/moh.md (محظور بـ Disallow: /*?PageIndex=)، وعدم تنفيذ أي زحف ترقيم لهذه الصفحات؛ استخدام sitemap.xml (622 رابط إعلان) لاكتشاف الأرشيف المسموح.",
+    "إضافة فحص robots.txt وفق RFC 9309 (longest-match للـ UA الفعلي) وفرض Crawl-delay في common.py أو قبل الجلب في inspect_websites.py وverify_site_profile.py، وتخطي أي مصدر Disallowed مع تسجيل واضح بدلاً من جلبه.",
+    "استبدال «User-Agent: Mozilla/5.0» (وتعديل common.UA) بمعرّف وصفي صادق مثل t3meem-archive/1.0 مع رابط/بريد تواصل، وتجنب انتحال متصفح.",
+    "تقصير/تعطيل السقوط الصامت إلى curl -k في common.py (أو توثيقه وقصره على مضيفين بشهادة ناقصة معروفة)؛ www.moh.gov.sa يتحقق TLS بنجاح (ssl_verify_result=0) ولا يحتاج -k.",
+    "عدم إعادة استضافة PDF/HTML كاملة لوزارة الصحة علناً دون موافقة خطية مسبقة وفق بند حقوق الملكية؛ الاكتفاء حياً برابط المصدر الرسمي والإسناد الواضح لوزارة الصحة وعدم التعديل أو الإيحاء بالرعاية، وإن أُرشفت لقطات لاحقاً فتبقى للاستخدام الشخصي غير الربحي أو بإذن كتابي.",
+    "GLOBAL/SHARED: إيقاف/تعليق bawadir_probe.py والامتناع عن أي سحب آلي لـ bawadir.io حتى الحصول على إذن كتابي من hello@bawadir.io؛ وعدم نسخ/إعادة توزيع محتوى بوادر (بما فيه 43 عنصر moh في اللقطة) وإزالة اعتماد coverage_audit على _data/bawadir_window.json لصالح المصدر الرسمي moh.gov.sa."
+  ],
+  "mitigations": [
+    "حجم الطلبات الحالي منخفض: 6 مصادر للبروفايل فقط لكل دورة (اثنان محظوران يجب إزالتهما)، مع كاش افتراضي 900 ثانية وretries=1 وطلب متسلسل لكل جهة؛ لا تنزيل تلقائي لملفات PDF في inspect/verify (EXCLUDE_EXT).",
+    "عدم توسيع تتبع sitemap.xml (15,428 رابطاً) إلى زحف كامل متكرر؛ الاكتفاء بطلبه مرة واحدة/دورة وبتصفية مسارات الإعلانات/الأخبار والتواريخ داخل النافذة.",
+    "الإبقاء على رابط المصدر الرسمي وإسناد وزارة الصحة في كل بطاقة/بيان، وعدم استخدام المحتوى تجارياً أو إعادة نشره للجمهور دون موافقة خطية.",
+    "الاعتماد على الشهادة الصحيحة والتحقق الافتراضي TLS؛ توثيق أي استثناء مستقبلي بدلاً من -k الصامت.",
+    "عدم استخدام _api/_vti_bin/owssvr أو أي واجهات داخلية/غير معلنة؛ المسارات المجربة حالياً تعيد التحويل للجذر أو WAF ولا تُستخدم في السكربتات.",
+    "الإبقاء على الملكية الفكرية للوزارة وعدم تعديل العناوين/النصوص؛ عند إعادة استخدام بيانات مفتوحة الالتزام بعدم التحريف والإشارة إلى البوابة ورابطها وفق سياسة الاستخدام.",
+    "تسجيل فحص moh اليدوي في _data/sweep_log.json والاعتماد على المصدر الرسمي المباشر المسموح بدلاً من مجمّع بوادر."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.moh.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /_layouts/\nDisallow: /*?PageIndex=\nDisallow: /*?pageindex=\nDisallow: /_layouts/15/moh/RssGenerator.aspx\nDisallow: /_layouts/15/MOH/RssGenerator.aspx\nDisallow: /*/_layouts/15/moh/RssGenerator.aspx\nAllow: /_layouts/15/*\nSitemap: https://www.moh.gov.sa/SiteMap/sitemap.xml",
+      "note": "HTTP 200 text/plain 815 bytes، last-modified Mon, 05 Oct 2026 08:19:31 GMT؛ لا يوجد Crawl-delay. قاعدة RssGenerator الأخص (طول 40) تغلب Allow: /_layouts/15/* (طول 14) وفق RFC 9309 longest-match؛ و?PageIndex= محظور."
+    },
+    {
+      "url": "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/Ads/&ListUrl=/Ministry/MediaCenter/Ads/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+      "quote": "HTTP 200|text/xml; charset=utf-8|2943 bytes; 20 <item>",
+      "note": "خلاصة إعلانات الوزارة تعمل HTTP 200 و20 عنصراً، لكن مسارها محظور في robots.txt بقاعدة Disallow: /_layouts/15/moh/RssGenerator.aspx؛ وهي أول fetch_urls في البروفايل الذي يعترف في note بالحظر."
+    },
+    {
+      "url": "https://www.moh.gov.sa/_layouts/15/moh/RssGenerator.aspx?WebSiteUrl=/Ministry/MediaCenter/News/&ListUrl=/Ministry/MediaCenter/News/Pages/&ViewName=RSSView&RssTitle=&RssDescription=&DescriptionField=BriefDesc",
+      "quote": "HTTP 200|text/xml; charset=utf-8|4012 bytes; 20 <item>",
+      "note": "خلاصة أخبار الوزارة تعمل HTTP 200 و20 عنصراً، لكن مسارها محظور في robots.txt؛ يجلبها inspect_websites.py وverify_site_profile.py ضمن مصادر البروفايل الستة."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/mediacenter/ads/pages/default.aspx?PageIndex=64",
+      "quote": "HTTP 200|text/html; charset=utf-8|33983 bytes",
+      "note": "الصفحة تعمل رغم أن المعامل ?PageIndex= محظور في robots.txt عبر Disallow: /*?PageIndex= و /*?pageindex=؛ البروفايل وdocs/fetch/moh.md يعلنان استخدام ?PageIndex=2..64."
+    },
+    {
+      "url": "https://www.moh.gov.sa/SiteMap/sitemap.xml",
+      "quote": "sitemap generated=2026-12-26T03:21:03 urls=15428 excluded=373",
+      "note": "HTTP 200 text/xml 225,150 bytes بعد تحويل إلى /sitemap/sitemap.xml؛ 15,428 <loc> منها 622 ads و12,328 news. مسموح في robots.txt ويعلنه robots.txt كـ Sitemap."
+    },
+    {
+      "url": "https://www.moh.gov.sa/",
+      "quote": "HTTP 200 final=https://www.moh.gov.sa/pages/default.aspx text/html 23,525 bytes; ssl_verify_result=0",
+      "note": "الصفحة الرئيسية والقائمة الرسمية تعملان بتحقق TLS سليم دون -k؛ robots.txt يسمح بها (لا Disallow مطابق)."
+    },
+    {
+      "url": "https://www.moh.gov.sa/eServices/Licences/Documents/1.pdf",
+      "quote": "%PDF-1.5 ... HTTP 200 application/pdf 881,268 bytes",
+      "note": "أحد ملفات PDF المذكورة في البروفايل/الصفحة؛ مسموح robots.txt لكن تحميل/إعادة نشر المواد مقيد بشروط الاستخدام."
+    },
+    {
+      "url": "https://www.moh.gov.sa/portal/pages/terms.aspx",
+      "quote": "باستخدامك لبوابة وزارة الصحة، تقر بالامتناع عما يلي: ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة وزارة الصحة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة وزارة الصحة.",
+      "note": "HTTP 200 text/html 39,050 bytes، العنوان «شروط الاستخدام وإخلاء المسؤولية»؛ لا يوجد منع صريح للحصد/الزحف العادي لكن اعتراض التشغيل والتحميل غير المعقول ممنوعان."
+    },
+    {
+      "url": "https://www.moh.gov.sa/portal/pages/terms.aspx",
+      "quote": "فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة وزارة الصحة هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من وزارة الصحة بالمملكة العربية السعودية. ويمنع منعا باتا أي تعديل لأي من محتويات البوابة.",
+      "note": "بند «حقوق الملكية»: الاستخدام غير الربحي الشخصي مسموح بشرط الإسناد؛ النسخ/التحميل/النشر/التوزيع للجمهور أو تجارياً يتطلب موافقة خطية مسبقة، وتعديل المحتوى ممنوع تماماً."
+    },
+    {
+      "url": "https://www.moh.gov.sa/en/portal/pages/terms.aspx",
+      "quote": "Except as otherwise provided, you may not sell, license, rent, modify, copy, reproduce, republish, upload, post, transmit, distribute, publicly display, edit or create derivative works from any material or content from this Portal for public or commercial purposes without the prior written permission of the Ministry of Health. Modification of any of the Portal contents is strictly prohibited.",
+      "note": "HTTP 200 text/html 34,770 bytes، «Terms of Use and Disclaimer»؛ تأكيد إنجليزي لبند حقوق الملكية ومنع النسخ/إعادة النشر للجمهور أو تجارياً دون إذن كتابي."
+    },
+    {
+      "url": "https://www.moh.gov.sa/en/portal/pages/terms.aspx",
+      "quote": "Restrictions on Use On using the Ministry of Health Portal, you agree not to: ... Use any device, software or routine to interfere or to attempt to interfere with the proper working of the Portal. Take any action which imposes an unreasonable or disproportionately large load on the portal infrastructure",
+      "note": "HTTP 200؛ يقابل «القيود على الاستخدام» العربية: منع اعتراض التشغيل والتحميل غير المعقول، بلا نص صريح يمنع الزحف المعتدل."
+    },
+    {
+      "url": "https://www.moh.gov.sa/portal/pages/privacy.aspx",
+      "quote": "تهدف هذه السياسة إلى توضيح كيفية جمْع الوزارة للبيانات الشخصية، وأغراض استخدامها وطُرق حفظها وحمايتها، بالإضافة إلى توضيح حقوق أصحاب البيانات",
+      "note": "HTTP 200 text/html 39,743 bytes، «سياسة الخصوصية وسرية المعلومات»؛ تخص البيانات الشخصية ولا تتضمن حظر حصد/زحف."
+    },
+    {
+      "url": "https://www.moh.gov.sa/Ministry/OpenData/Pages/OpenDataUsagePolicy.aspx",
+      "quote": "شروط إعادة الاستخدام: يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها... يجب عند استخدام هذه البيانات الإشارة إلى أن مصدرها (البوابة الإلكترونية لوزارة الصحة). يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية لوزارة الصحة للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 text/html 40,266 bytes، «سياسة الاستخدام» للبيانات المفتوحة؛ تسمح بإعادة الاستخدام مع الإسناد والرابط وعدم التحريف، وتخص البيانات المفتوحة."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/opendata/pages/default.aspx",
+      "quote": "البيانات المفتوحة هي تلك البيانات التي يمكن لأي فرد استخدامها بحرية دون قيود تقنية، أو مالية، أو قانونية، وأيضًا إعادة استخدامها ونشرها، مع مراعاة متطلبات الرخصة القانونية التي تم نشر هذه البيانات بموجبها من خلال المنصة الوطنية للبيانات المفتوحة",
+      "note": "HTTP 200 text/html 33,031 bytes؛ صفحة البيانات المفتوحة تشير لمنصة البيانات الوطنية ودليل المطورين APIs، ولا تخص خلاصات RSS/الإعلانات تلقائياً."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/rules/pages/default.aspx",
+      "quote": "رابطات PDF مباشرة: https://www.moh.gov.sa/Ministry/Rules/Documents/Private-Health-Institutions-Law.pdf (HTTP 200 application/pdf 4,430,185 bytes)",
+      "note": "صفحة الأنظمة واللوائح HTTP 200 text/html 36,413 bytes ومسموحة robots.txt؛ ملفات PDF المباشرة مسموحة robots ولكنها مقيدة بشروط النشر."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/mediacenter/rss/pages/default.aspx",
+      "quote": "HTTP 200|text/html; charset=utf-8|33748 bytes",
+      "note": "صفحة خدمة RSS الرسمية مسموحة robots.txt وتعلن خلاصتي RssGenerator؛ مجرد الإعلان في الموقع لا يلغي Disallow في robots.txt."
+    },
+    {
+      "url": "https://www.moh.gov.sa/Ministry/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items",
+      "quote": "HTTP 200 final=https://www.moh.gov.sa/pages/default.aspx text/html 23,525 bytes",
+      "note": "واجهة SharePoint REST المذكورة في notes غير قابلة للحصد؛ تعيد التحويل إلى الجذر. ليست مستخدمة في أي سكربت."
+    },
+    {
+      "url": "https://www.moh.gov.sa/ministry/information-and-services/pages/default.aspx",
+      "quote": "سياسة مكافحة التمييز — HTTP 200 text/html 40,469 bytes",
+      "note": "صفحة مرشحة من pre-scan لا علاقة لها بشروط الحصد؛ سياسة تمييز مؤسسية فقط."
+    },
+    {
+      "url": "https://www.moh.gov.sa/support/pages/accessibility.aspx",
+      "quote": "كيفية استخدام موقع وزارة الصحة — HTTP 200 text/html 35,498 bytes",
+      "note": "دليل وصول/استخدام بشري (تباين/قارئ شاشة) وليس شروط استخدام آلية؛ لا تضيف قيود حصد."
+    },
+    {
+      "url": "https://www.moh.gov.sa/awarenessplateform/patientsrights/pages/default.aspx",
+      "quote": "حقوق المرضى — HTTP 200 text/html 34,137 bytes",
+      "note": "محتوى توعوي بحقوق المرضى، لا علاقة له بشروط الحصد."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 7,773 bytes، Effective 29 August 2026. GLOBAL/SHARED: bawadir_probe.py يخالف البند 8(b) صراحةً وحفظ اللقطة يلامس 8(a). لا يحدد وحده حكم moh لأن له مصدراً رسمياً مباشراً."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 283 bytes؛ مسار /en/regulators/moh?from=... غير محظور robots لكن شروط الخدمة تمنع الحصد الآلي."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/moh?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html 10,354 bytes; 43 روابط /en/instruments/moh-*",
+      "note": "يؤكد ظهور وزارة الصحة فعلياً في لقطة بوادر (_data/bawadir_window.json: 43 عنصر regulator=moh)؛ لذلك أُدرج مكوّن bawadir كخطر GLOBAL/SHARED."
+    }
+  ]
+}
