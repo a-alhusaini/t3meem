@@ -1,0 +1,22 @@
+{
+ "id": "bawadir",
+ "authority": "مجمّع بوادر (78 جهة — مقارنة)",
+ "strategy": "blocked",
+ "summary": "مجمّع مستقل يرصد إصدارات 78 جهة حكومية للمقارنة فقط، وليس مصدرًا أوليًا. شروط الخدمة https://bawadir.io/en/terms البند 8(b) تحظر صراحةً أي وصول آلي (scrape/crawl/robot/automated means) إلى الخدمة، لذا أُوقف كل الجلب الآلي إلى bawadir.io (بما فيه bawadir_probe.py وفحص الإدراج الدوري). لا يُستأنف أي وصول آلي إلا بإذن كتابي صريح من hello@bawadir.io يحدد النطاق والمعدل، ويُوثّق في docs/tos/bawadir.md. البند 8(a) يمنع إعادة النشر العام لمحتوى المجمّع، وقد أُزيلت بيانات اللقطة (_data/bawadir_window.json بقيت علامة نصب معطلة بصفر عنصر) ومنشور التغطية. البيانات تُستخرج دائمًا من المصادر الرسمية للجهات مع الإسناد.",
+ "listing": "https://bawadir.io/en/regulators",
+ "headers": [],
+ "fetch_urls": [],
+ "discovered": {
+  "circular_urls": [],
+  "feeds": [],
+  "notes": "لا خلاصة RSS/Atom. robots.txt مسموح (Allow: /) بلا Crawl-delay، لكن المنع يأتي من شروط الخدمة وليست robots. /api/ يعيد 404. TLS سليم (لا حاجة إلى -k). المضيف bawadir.io مُدرج في _data/compliance_blocklist.json ويُحجب برمجيًا في common.fetch.",
+  "disabled_urls": [
+   "https://bawadir.io/en/regulators",
+   "https://bawadir.io/en/regulators/{rid}?from={since}&to={until}&sort=newest"
+  ]
+ },
+ "limits": "ممنوع آليًا تمامًا بحجة ToS §8(b). أي إذن مستقبلي يجب أن يكون كتابيًا ومحدد النطاق/المعدل، وبعدها فقط: وكيل وصفي t3meem-archive/1.0، احترام robots/Crawl-delay، تأخير لكل مضيف، بلا محاكاة متصفح، وبحد أدنى من الصفحات.",
+ "automated_disabled": true,
+ "compliance_blocked": true,
+ "blocked_reason": "Automated fetching disabled by ToS/robots compliance policy; manual/permission-only. See _data/tos_profiles/bawadir.json"
+}
