@@ -192,6 +192,9 @@ def _bawadir_source(repo, items, since, until, today):
     if not bwp.exists():
         return None
     bw = load_json(bwp, {})
+    if bw.get('disabled') is True:
+        # Disabled tombstone (ToS compliance): aggregator halted — no ledger source, no published data.
+        return None
     cands = []
     if bw.get('since') == since and bw.get('until') == until:
         other = 0

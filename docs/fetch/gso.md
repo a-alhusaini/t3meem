@@ -1,75 +1,58 @@
 # GSO — هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (`gso`)
 
-## Approach
+## Status: BLOCKED (manual / link-only only)
 
-The official site `https://www.gso.org.sa/ar/` is a WordPress installation with
-an open, unauthenticated WordPress REST API. Fetch the official JSON API
-instead of scraping HTML:
+Automated fetching is **disabled** for this authority. The official terms of
+use (https://www.gso.org.sa/ar/contact-gso/terms-of-use/ and the English
+mirror), the intellectual-property policy, and the legal agreement explicitly
+prohibit copying or saving any portion of the site or its contents in any
+other site or electronic system for data extraction without prior written
+approval from GSO. Free use is restricted to GSO/member-state standardization
+bodies and government entities.
 
-- Primary (all Arabic news/announcements/decisions):
-  `https://www.gso.org.sa/wp-json/wp/v2/posts?categories=221&per_page=100&page=1&_fields=id,date,link,title,excerpt`
-  Paginate `page=1..3` (header `X-WP-Total: 241`, `X-WP-TotalPages: 3`).
-- Regulations and policies page + PDF links:
-  `https://www.gso.org.sa/wp-json/wp/v2/pages?slug=guides-and-policies&_fields=id,link,title,content`
-  (Arabic page id `8054`; also returns the English page).
-- Quick monitor / fallback: official RSS feed
-  `https://www.gso.org.sa/ar/feed/` (`application/rss+xml`, latest 3 posts;
-  English feed at `https://www.gso.org.sa/en/feed/`).
+Consequently:
 
-No custom headers, API key, cookies, browser, or TLS fallback are required.
-Both `www.gso.org.sa` and `gso.org.sa` answer directly over TLS (Apache,
-HTTP/2 200). Sitemaps exist at `https://www.gso.org.sa/wp-sitemap.xml`
-(`post-sitemap.xml` 503 URLs, `page-sitemap.xml` 152 URLs) but the REST API is
-more direct, structured, and filterable.
+- `_data/fetch_profiles/gso.json` is set to `strategy="blocked"` with
+  `fetch_urls=[]`, `automated_disabled=true`, `compliance_blocked=true`.
+- Hosts `gso.org.sa` and `www.gso.org.sa` are in
+  `_data/compliance_blocklist.json`; `common.fetch_page` refuses them.
+- `_data/authorities.json` has `method="manual"`, `automated=false`.
+- No GSO feeds exist in `_data/feeds.json`; no full-text records, PDFs,
+  HTML pages, or images are stored locally; cached inspection state for `gso`
+  was scrubbed from `_data/inspection_state.json`.
+- `inspect_websites.py`, `monitor.py`, `verify_site_profile.py`,
+  `probe_authorities.py`, and `cycle_runner.py` must not request GSO.
 
-## Evidence
+## Compliant method: manual, link-only
 
-- GSO is WordPress: `/wp-json/` exposes `wp/v2` routes; `/wp-json/wp/v2/types`
-  lists only `post`, `page`, `attachment` (no custom circulars post type).
-- Arabic categories: `أخبار` id `221` (241 posts), `أخبار الهيئة في الصحافة`
-  id `216` (223 posts, mostly external press links).
-- Latest post (2026-12-03, id `10351`):
-  «هيئة التقييس الخليجية تعزز التعاون الفني مع جمهورية كوريا في مجالات
-  التقييس وتقويم المطابقة» —
-  <https://www.gso.org.sa/ar/media/2026/12/gso-strengthens-technical-cooperation-with-the-republic-of-korea-in-the-fields-of-standardization-and-conformity-assessment/>
-- Recent regulation/decision-related posts discovered via the API:
-  - «المجلس الفني لهيئة التقييس الخليجية يختتم اجتماعه الـ(63) ويعلن حزمة من
-    القرارات» (2026-09-18):
-    <https://www.gso.org.sa/ar/media/2026/09/gso-technical-council-concludes-63rd-meeting-in-riyadh/>
-  - «اللجنة الوزارية لشؤون التقييس تعقد اجتماعها العاشر في الكويت وتعتمد 14
-    مشروع لائحة فنية خليجية جديدة» (2025-10-30):
-    <https://www.gso.org.sa/ar/media/2025/10/the-ministerial-committee-for-standardization-holds-its-10th-meeting-in-kuwait/>
-  - «اللجنة الوزارية لشؤون التقييس تعتمد 17 لائحة فنية خليجية» (2024-05-02):
-    <https://www.gso.org.sa/ar/media/2024/05/the-ministerial-committee-for-standardization-affairs-approves-17-gulf-technical-regulations-for-a-number-of-goods-and-products/>
-- Official regulations/policies page
-  <https://www.gso.org.sa/ar/about-gso/guides-and-policies/> returns 4 Arabic
-  PDFs through the pages API `content.rendered`, e.g.
-  `https://www.gso.org.sa/wp-content/uploads/2026/11/سياسة-الجودة-الإصدار-3.pdf`,
-  `https://www.gso.org.sa/wp-content/uploads/2024/08/سياسة-إدارة-المعرفة-1.pdf`.
-- REST keyword search for `تعميم` / `تعاميم` / `circular` yields no circular
-  posts; decisions/regulations are announced inside news posts. The tenders
-  page `/ar/contact-gso/tenders/` is static.
-- RSS `/ar/feed/` is valid RSS 2.0 with 3 `<item>` entries (latest 2026-12-03,
-  2026-11-28, 2026-11-10), each with Arabic title, category, `pubDate`, link.
+Record only short descriptive metadata (authority name, title, date) with:
 
-## Limits
+- The official source URL (e.g. `https://www.gso.org.sa/ar/`, the terms-of-use
+  page, and the official regulations/policies page
+  `https://www.gso.org.sa/ar/about-gso/guides-and-policies/`).
+- Attribution to GSO as the source.
+- `link_only=true` with `pdf`/`html`/`img` fields set to `null` in any
+  manual/arbiter items. Never download or re-host any GSO file.
 
-- No dedicated circulars/regulations section or circular taxonomy exists;
-  circular-type content is mixed into news/announcements (`categories=221`).
-  Filter titles/excerpts by keywords (`تعميم`, `قرار`, `قرارات`, `لائحة`,
-  `لوائح`, `مواصفة`, `نظام`, `سياسة`, `دليل`, `circular`, `regulation`).
-- Category `216` is press coverage (often external links), not official
-  issuances; prefer `221`.
-- `per_page` max is 100, so covering all 241 Arabic posts requires 3 requests;
-  RSS only exposes the latest 3 items.
-- WordPress `posts` excludes static pages; fetch `guides-and-policies` via the
-  `pages?slug=` endpoint (returns both Arabic and English versions).
-- Many «لائحة فنية خليجية» news items report adoption without a direct PDF of
-  the regulation; policy PDFs on `wp-content/uploads` are directly accessible.
-- No WAF/Cloudflare block observed; no special headers or TLS bypass needed.
+## Resuming automation (only with written permission)
 
-## Proof command
+1. Send a written permission request to `csc@gso.org.sa` explicitly asking for
+   the right to copy/save site content electronically for extraction.
+2. Store the written reply verbatim in the audit record and in the fetch
+   profile before any programmatic fetching resumes.
+3. If granted: keep requests within the authorized scope only, use the honest
+   descriptive User-Agent `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)`,
+   enforce robots.txt/Crawl-delay programmatically per RFC 9309 (already
+   implemented in `common.py`), keep strict TLS (no `curl -k`/insecure
+   fallback), keep request rates low, and attribute GSO with the official
+   source link in every permitted display.
 
-```bash
-python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id gso --live
-```
+## Historical note (documentation only — do NOT fetch)
+
+robots.txt on both hosts allows all paths (empty `Disallow:`, HTTP 200), so
+robots alone never blocked this site; the block is driven by the site's terms
+of use / IP policy. The former profile discovered an open WordPress REST API
+(`wp-json/wp/v2/posts?categories=221`, `wp-json/wp/v2/pages?slug=guides-and-policies`)
+and RSS feeds (`/ar/feed/`, `/en/feed/`), all now listed under
+`discovered.disabled_urls`. These URLs are retained solely as an audit trail
+and must not be requested.

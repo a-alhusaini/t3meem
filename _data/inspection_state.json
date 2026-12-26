@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-26",
  "generated": "2026-12-22T01:55:19",
  "summary": {
   "total": 96,
@@ -5090,81 +5090,6 @@
    "error": "",
    "total_links": 228,
    "circular_links": 0,
-   "feeds": []
-  },
-  "gso": {
-   "id": "gso",
-   "name": "هيئة التقييس لدول مجلس التعاون لدول الخليج العربية (GSO)",
-   "method": "manual",
-   "url": "https://www.gso.org.sa/ar/",
-   "checked": "2026-12-22T01:55:19",
-   "date": "2026-12-22",
-   "status": "ok",
-   "http_status": 200,
-   "final_url": "https://www.gso.org.sa/ar/",
-   "title": "الرئيسية - هيئة التقييس لدول مجلس التعاون لدول الخليج العربية",
-   "bytes": 174423,
-   "tls_insecure": false,
-   "content_hash": "b31a6a25c1f2278cfe72cd644796f4cd73b5b8ed",
-   "content_changed": false,
-   "pages": [
-    {
-     "url": "https://www.gso.org.sa/ar/",
-     "kind": "listing",
-     "status": "ok",
-     "http_status": 200,
-     "final_url": "https://www.gso.org.sa/ar/",
-     "bytes": 174423,
-     "title": "الرئيسية - هيئة التقييس لدول مجلس التعاون لدول الخليج العربية",
-     "content_hash": "b31a6a25c1f2278cfe72cd644796f4cd73b5b8ed",
-     "total_links": 140,
-     "circular_links": 4,
-     "tls_insecure": false,
-     "error": "",
-     "content_changed": false
-    },
-    {
-     "url": "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
-     "kind": "discovered",
-     "status": "ok",
-     "http_status": 200,
-     "final_url": "https://www.gso.org.sa/ar/contact-gso/legal-agreement/",
-     "bytes": 147488,
-     "title": "الاتفاق القانوني وشروط الاستخدام | هيئة التقييس الخليجية",
-     "content_hash": "0523605a1149cefd816432c82942365619c1c30f",
-     "total_links": 128,
-     "circular_links": 4,
-     "tls_insecure": false,
-     "error": "",
-     "content_changed": false
-    },
-    {
-     "url": "https://www.gso.org.sa/ar/media/",
-     "kind": "discovered",
-     "status": "ok",
-     "http_status": 200,
-     "final_url": "https://www.gso.org.sa/ar/media/",
-     "bytes": 157079,
-     "title": "وسائل الإعلام | هيئة التقييس الخليجية",
-     "content_hash": "36c5b1ea261c11faffba85e5739ab3fa84577dd1",
-     "total_links": 151,
-     "circular_links": 4,
-     "tls_insecure": false,
-     "error": "",
-     "content_changed": false
-    }
-   ],
-   "keys": [
-    "278642d97dd0",
-    "4545dfe83d49",
-    "eba836a1c3d5",
-    "f82a3be4dd22"
-   ],
-   "new": [],
-   "last_ok": "2026-12-22",
-   "error": "",
-   "total_links": 419,
-   "circular_links": 4,
    "feeds": []
   },
   "hasi": {
