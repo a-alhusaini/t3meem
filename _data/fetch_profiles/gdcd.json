@@ -1,0 +1,50 @@
+{
+  "id": "gdcd",
+  "authority": "المديرية العامة للدفاع المدني (GDCD)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي 998.gov.sa لا يوفّر قسمًا مخصّصًا باسم «التعاميم» ولا خلاصة RSS/Atom ولا واجهة JSON عامة، لكنه يعرض من الخادم HTML كاملًا لأقسام رسمية ثابتة: صفحة «لوائح الدفاع المدني» التي تجمع ~28 ملف PDF للوائح والاشتراطات، وصفحة «التعليمات الخاصة بأعمال السلامة» التي تجمع ~13 تعليمات/PDF، وصفحة «الأخبار» التي تنشر الإعلانات والقرارات والتعليمات الجديدة (مثل الدليل الاسترشادي واشتراطات التأمين). الأفضل هو حصد هذه الأقسام HTML مباشرة مع ترويسات متصفح عادية، والاعتماد على sitemap.xml لاكتشاف الصفحات الجديدة.",
+  "listing": "https://998.gov.sa/",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
+    "Accept-Language: ar"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://998.gov.sa/ar/Page/civil_defense_lists_data/web/CivilDefenseLists/",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية «لوائح الدفاع المدني»: تعرض قائمة اللوائح والاشتراطات مع روابط PDF مباشرة تحت /Ar/CivilDefenseLists/Documents/2027/ (نحو 28 ملفًا) وعنوان الصفحة «لوائح الدفاع المدني». لا تحتوي تواريخ نشر لكل لائحة."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/News/",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة الأخبار والإعلانات الرسمية: تعرض أحدث الأخبار/القرارات/الإعلانات بروابط /ar/Page/News/<id>/ (مثل 2808..2725، وتشمل منشورات تنظيمية مثل الدليل الاسترشادي واشتراطات التأمين)، وهي المصدر الأقرب للإعلانات والتعاميم المستجدة."
+    },
+    {
+      "url": "https://998.gov.sa/ar/Page/Safety-instructions/web//Safety/",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «التعليمات الخاصة بأعمال السلامة»: تجمع تعليمات السلامة وأدلة PDF تحت /Ar/Documents/ و/Ar/Safety/Documents/new_editions/. الرابط القديم /Ar/Safety/Pages/Safety-instructions.aspx يعيد التحويل 301 إلى هذا العنوان."
+    },
+    {
+      "url": "https://998.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (100 رابط) لاكتشاف صفحات الأخبار (/ar/Page/News/<id>/) والأقسام الجديدة؛ تشير إليها robots.txt. ليست بديلًا عن قائمة الأخبار لأنها لا تحتوي كل العناصر القديمة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D9%86%D8%B8%D8%B1%20%D9%81%D9%8A%20%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%88%D9%84%D9%88%D8%A7%D8%A6%D8%AD%20%D8%A7%D9%84%D8%AF%D9%81%D8%A7%D8%B9%20%D8%A7%D9%84%D9%85%D8%AF%D9%86%D9%8A.pdf",
+      "https://998.gov.sa/Ar/CivilDefenseLists/Documents/2027/1.pdf",
+      "https://998.gov.sa/Ar/Documents/%D9%85%D8%AA%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20%D9%84%D9%84%D9%85%D8%B9%D8%A7%D8%B1%D8%B6%20%D8%A7%D9%84%D9%85%D8%A4%D9%82%D8%AA%D8%A9.pdf",
+      "https://998.gov.sa/ar/Page/News/2763/",
+      "https://998.gov.sa/ar/Page/News/2755/",
+      "https://998.gov.sa/ar/Page/News/2807/"
+    ],
+    "feeds": [],
+    "notes": "لا توجد خلاصة RSS/Atom: المسارات /rss.xml و/feed و/atom.xml و/ar/Page/News/rss تعيد HTML للموقع (200) لا XML. لا توجد واجهة JSON/API عامة: /_api/web/lists و/ar/_api/web/lists تعيد HTML (200/500) لا JSON، وروابط _api الداخلية في الصفحة تشير إلى http://10.16.19.60:8080 (شبكة داخلية غير متاحة). الصفحات المقترحة /ar/Page/Circulars/ و/Announcements/ و/Regulations/ تعيد قالبًا عامًا بلا محتوى (روابط وهمية). الأقسام الفعلية هي اللوائح (~28 PDF) والتعليمات (~13 PDF) والأخبار (روابط /ar/Page/News/<id>/ وتظهر فيها منشورات تنظيمية مثل «طرح الدليل الاسترشادي لمسؤوليات مختصي السلامة» و«يشترط التأمين التعاوني لإصدار وتجديد التراخيص»). يوجد انعكاس إنجليزي: https://998.gov.sa/en/Page/News/ و/en/page/civil_defense_lists_data/web/civildefenselists/."
+  },
+  "limits": "لا يوجد قسم رسمي مخصّص «تعميمات/تعاميم» ولا أرشيف منفصل لها؛ التعاميم التنظيمية تُنشر ضمن الأخبار أو كملفات لوائح/تعليمات PDF، لذا يلزم حصد الأقسام الثلاثة. روابط PDF تحت /Ar/CivilDefenseLists/Documents/2027/ تعيد 302 إلى /_files/Ar/CivilDefenseLists/Documents/2027/.../ (يجب متابعة التحويل). قائمة اللوائح لا تحمل تواريخ نشر لكل ملف. صفحة الأخبار تعرض ~18 خبرًا في الصفحة ومعامل ?page=N يُتجاهل (نفس المحتوى)؛ الاعتماد على sitemap.xml (100 رابط) يفيد لاكتشاف المعرفات الجديدة. الموقع متاح عبر HTTPS بلا WAF أو متصفح، ويعمل حتى بـ User-Agent افتراضي، والتفاوض TLS سليم مع fallback غير آمن عند الحاجة."
+}
