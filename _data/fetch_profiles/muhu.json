@@ -34,6 +34,30 @@
       "note": "واجهة أخبار الوزارة الرسمية (الإعلام/الإعلانات): 297 عنصرًا مرتبة تنازليًا بالتاريخ؛ الحقول title وdescription.value وpublishDate وitemPath وimageItem. الصفحات عبر PageNumber=1..3 (PageSize=100) أو PageSize=200."
     },
     {
+      "url": "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Procedures-of-the-Committee-for-Reviewing-Violations-of-Domestic-Hajj-Services",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة وثيقة HTML رسمية (إجراءات عمل لجنة النظر في مخالفات خدمة حجاج الداخل) تعرض العنوان ورابط PDF مباشر بصيغة <a href> تحت /s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/...؛ صفحات الوثائق الفردية هي المصدر الثابت الذي تظهر فيه روابط الملفات للاستخراج المباشر."
+    },
+    {
+      "url": "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة وثيقة HTML رسمية (كتيب التعليمات المنظمة لشؤون الحج عام 1443هـ) وتحتوي رابط PDF مباشر: https://haj.gov.sa/s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH/AR-Instruction-Manual-Regulating-Hajj-Affairs-for-the-Year-1443-AH.pdf"
+    },
+    {
+      "url": "https://haj.gov.sa/ar/About-the-ministry/Regulations-and-Rules/Security-Clearance-for-Companies-and-Institutions-Operating-in-Services-Rajab-1437-AH",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة وثيقة HTML رسمية (التصريح الأمني للشركات والمؤسسات العاملة في مجال خدمات معتمري الخارج رجب 1437هـ) وتحتوي رابط PDF مباشر تحت /s-core/-/media/Project/HAJJ/PDF-and-FILES/Document-Library/."
+    },
+    {
       "url": "https://haj.gov.sa/sitemap.xml",
       "kind": "sitemap",
       "headers": [
