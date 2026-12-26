@@ -1,0 +1,182 @@
+{
+  "id": "nazaha",
+  "authority": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع هيئة الرقابة ومكافحة الفساد (نزاهة) nazaha.gov.sa: البروفايل html-listing يستخدم الإدراج https://www.nazaha.gov.sa/ وصفحة /News (مع ترقيم ?PageNumber=N) وصفحتي /PageDetails/rules و/PageDetails/financial-settlement-rules، ولا توجد خلاصة RSS/Atom أو API عام أو مدخل في feeds.json أو المجمّعات. robots.txt يعيد HTTP 200 على www.nazaha.gov.sa وnazaha.gov.sa ويحوي User-agent: * وAllow: / وDisallow: /api/ وSitemap فقط بلا Crawl-delay؛ وفق RFC 9309 longest-match جميع المسارات المستخدمة مسموحة و/api/ وحده محظور وغير مستخدم (/api/news و/api/PageDetails/rules يعيدان 404). توجد شروط استخدام رسمية (/Terms و/PageDetails/service-level-agreement و/Privacy) لا تحظر الحصد/الزحف/البوتات صراحةً لكنها تمنع التدخل أو الحمل غير المعقول أو الوصول لبيانات غير مقصودة أو تحريف الهوية، وتؤكد ملكية نزاهة الحصرية لحقوق الطبع لجميع المحتوى و«لا يحق لأي جهة أو أي فرد استخدامها بأي شكل من الأشكال» لتصميم الموقع وصوره وشعاراته وقواعد بياناته؛ صفحة البيانات المفتوحة (/PageDetails/open-data) بلا ترخيص مرئي ومنصة open.data.gov.sa ترفض الطلب بـWAF. الأرشيف الحالي لا يحتوي أي عنصر أو ملف nazaha (0 في circulars.json وmanual_items.json)، فلا توجد إعادة استضافة قائمة. المخاطر: UA غير وصفي/منتحل (User-Agent: Mozilla/5.0 يتجاوز common.UA)، وسقوط TLS غير متحقق curl -k فعلي بسبب سلسلة شهادة ناقصة (curl exit 60 وinspection_state.tls_insecure=true)، وغياب فحص robots/Crawl-delay برمجيًا، وقيود حقوق واسعة تمنع أي نشر مستقبلي للـHTML/PDF دون إذن. الحكم conditional مع إبقاء الأرشيف link-only وتحسين UA/TLS/robots.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/nazaha.json + _data/authorities.json + docs/fetch/nazaha.md — البروفايل الرسمي (html-listing) والإدراج",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.nazaha.gov.sa/",
+        "https://www.nazaha.gov.sa/News",
+        "https://www.nazaha.gov.sa/News?PageNumber=0",
+        "https://www.nazaha.gov.sa/News?PageNumber=1",
+        "https://www.nazaha.gov.sa/News?PageNumber=29",
+        "https://www.nazaha.gov.sa/PageDetails/rules",
+        "https://www.nazaha.gov.sa/PageDetails/financial-settlement-rules",
+        "https://www.nazaha.gov.sa/News/new-8636",
+        "https://www.nazaha.gov.sa/News/news-8626",
+        "https://www.nazaha.gov.sa/News/president-of-the-oversight-and-anti-corruption-authority-2",
+        "https://www.nazaha.gov.sa/News/saudi-arabia-kazakhstan-sign-mou-on-preventing-corruption",
+        "https://www.nazaha.gov.sa/News/news-1008",
+        "https://www.nazaha.gov.sa/News/news-1009"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.nazaha.gov.sa/robots.txt وhttps://nazaha.gov.sa/robots.txt كلاهما HTTP 200 text/plain بحجم 88 bytes (IP 66.9.136.168) والمحتوى الحرفي: «User-agent: *» / «Allow: /» / «Disallow: /api/» / «Sitemap: https://www.nazaha.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match تنطبق المجموعة User-agent: * على common.UA (Chrome/122 المزيف) وعلى ترويسة البروفايل User-Agent: Mozilla/5.0 وعلى أي UA وصفي؛ المسارات / و/News و/News?PageNumber=N و/News/<slug> و/PageDetails/rules و/PageDetails/financial-settlement-rules تطابق Allow: / ولا تطابق Disallow: /api/ فهي مسموحة. المسار /api/ وحده محظور ولا يستخدمه أي سكربت؛ /api/news و/api/PageDetails/rules يعيدان HTTP 404. لا يوجد أي مسار مستخدم Disallowed، ولا Crawl-delay (null).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.nazaha.gov.sa/Terms",
+        "https://www.nazaha.gov.sa/Privacy",
+        "https://www.nazaha.gov.sa/PageDetails/service-level-agreement",
+        "https://www.nazaha.gov.sa/PageDetails/open-data",
+        "https://open.data.gov.sa/ar/publishers/8f3ec40a-dde7-412b-a0ac-bdb2e16db81a"
+      ],
+      "terms_findings": "صفحة «شروط الاستخدام الآمن» (/Terms، HTTP 200، 62,381 bytes) تنطبق على www.nazaha.gov.sa وجميع النطاقات الفرعية وتلزم المستخدم بالامتناع عن: «محاولة التدخل في عملية تشغيل الموقع أو الوظائف الخاصة به، بما في ذلك استخدام أي برامج أو إجراءات أو أجهزة بهدف التدخل في الموقع»، و«اتخاذ أي إجراء ينجم عنه تحميل مفرط أو غير معقول على البنية التحتية الأساسية للموقع»، و«الوصول إلى البيانات التي لا يُقصد تقديمها للمستخدم أو الزائر»، و«الوصول غير المسموح به للموقع سواء من خلال استخدام كلمة مرور زائفة، أو تحريف هويتك». لا توجد عبارة صريحة تمنع scraping/crawling/bots أو الحصد الآلي. في «حقوق الملكية الفكرية»: «إن تصميم الموقع وما يحتويه من صور وشعارات وقواعد بيانات هو ملك لهيئة الرقابة ومكافحة الفساد (نزاهة)، ولا يحق لأي جهة أو أي فرد استخدامها بأي شكل من الأشكال»، و«هيئة الرقابة ومكافحة الفساد (نزاهة) هي المالك الوحيد لحقوق الطبع والنشر فيما يخص جميع المحتوى المعروض على هذا الموقع»، و«تخضع جميع المعلومات والمواد الواردة في صفحات هذا الموقع لقوانين حقوق الملكية الفكرية». اتفاقية مستوى الخدمة (/PageDetails/service-level-agreement، HTTP 200، آخر تحديث 2024/09/09) تكرر منع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة» وتمنع إنشاء روابط إلكترونية خاصة بالموقع أو عرضه في إطار إلا لروابط خدمات في مواقع لا تتعارض أهدافها مع الهيئة. سياسة الخصوصية (/Privacy، HTTP 200، 67,333 bytes) تكرر منع «تحميل مفرط أو غير معقول» و«تحريف هوية المستخدم» ولا تحظر الحصد. صفحة البيانات المفتوحة (/PageDetails/open-data، HTTP 200، 70,119 bytes) تعرض روابط ملفات إحصاءات دون نص ترخيص أو شروط إعادة استخدام ظاهرة. صفحة منصة البيانات المفتوحة open.data.gov.sa (HTTP 200 ظاهريًا لكن الحجم 244 bytes) تعيد صفحة WAF «Request Rejected ... Your support ID is ...» ولا يمكن قراءة شروطها آليًا. التذييل يحمل «© هيئة الرقابة ومكافحة الفساد — جميع الحقوق محفوظة». الخلاصة: لا منع صريح للزحف الآلي، لكن قيود التدخل/الحمل/الوصول غير المقصود وادعاء ملكية حقوق الطبع لكل المحتوى تجعل أي إعادة استضافة علنية للـHTML/PDF أو نص مستخرج دون إذن محفوفة بالمخالفة.",
+      "issues": [
+        "لا منع صريح للحصد/الزحف في الشروط، لكنها تمنع التدخل في تشغيل الموقع أو الحمل غير المعقول أو الوصول إلى بيانات غير مقصودة أو تحريف الهوية، وتؤكد ملكية نزاهة الحصرية لحقوق الطبع لجميع المحتوى؛ إعادة استضافة HTML/PDF أو نص مستخرج علنًا دون إذن كتابي محفوفة بالمخالفة",
+        "البروفايل link-only حاليًا والأرشيف لا يحتوي أي عنصر nazaha، لكن docs/fetch/nazaha.md يوصي بجلب ?PageNumber=0..29 (30 صفحة) ومراقبة الأخبار؛ إذا نُفذ ذلك آليًا فيجب ضبط الوتيرة وتجنب الحمل الزائد",
+        "البروفايل يضيف ترويسة عامة User-Agent: Mozilla/5.0 غير وصفية ولا تذكر t3meem أو جهة اتصال (وتتجاوز common.UA Chrome/122 المزيف)",
+        "/api/ محظور في robots.txt ولا يجوز استخدامه مستقبلًا؛ جميع نقاط API المختبرة 404 ولا حاجة لأي نقطة داخلية",
+        "صفحة البيانات المفتوحة على open.data.gov.sa محجوبة بـWAF ولا يمكن التحقق من شروط إعادة الاستخدام آليًا؛ لا يستخدمها السكربت حاليًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص الدوري لـ nazaha",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.nazaha.gov.sa/",
+        "https://www.nazaha.gov.sa/News",
+        "https://www.nazaha.gov.sa/PageDetails/rules",
+        "https://www.nazaha.gov.sa/PageDetails/financial-settlement-rules"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200 text/plain 88 bytes على www.nazaha.gov.sa وnazaha.gov.sa، «User-agent: *» + «Allow: /» + «Disallow: /api/» + Sitemap، بلا Crawl-delay. مسارات الفحص / و/News و/PageDetails/rules و/PageDetails/financial-settlement-rules وأي رابط داخلي مكتشف من نفس المضيف (مثل /News/<slug> وروابط /Terms و/Privacy) مسموحة وفق RFC 9309 longest-match لأنها لا تطابق Disallow: /api/. common.fetch_page لا يقرأ robots.txt برمجيًا ولا يطبق Crawl-delay، لكنه لا يطلب /api/.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.nazaha.gov.sa/Terms",
+        "https://www.nazaha.gov.sa/Privacy",
+        "https://www.nazaha.gov.sa/PageDetails/service-level-agreement"
+      ],
+      "terms_findings": "طبقة common.py تجلب الصفحات آليًا بـGET عام دون تجاوز CAPTCHA أو تسجيل دخول أو paywall أو ترويسات تصريح؛ الشروط الرسمية لا تحظر الزحف الآلي صراحةً لكنها تقيد التدخل والحمل غير المعقول والوصول غير المقصود وتحريف الهوية وتؤكد ملكية حقوق الطبع. لا تُستخدم SharePoint _api أو _next/data أو Strapi أو search proxy؛ /api/news و/api/PageDetails/rules و/Circulars تعيد 404. TLS: سلسلة الشهادة غير مكتملة في مخزن النظام (curl بدونه يفشل exit 60 «unable to get local issuer certificate»)، وcommon.fetch_page يسقط تلقائيًا إلى curl -k عبر insecure_fallback=True، وinspection_state.nazaha.tls_insecure=true.",
+      "issues": [
+        "UA غير وصفي/منتحل: common.UA متصفح Chrome/122 وهمي، وترويسة البروفايل User-Agent: Mozilla/5.0 تحل محله فعليًا في طلبات البروفايل (تحقق محلي: الترويسة المرسلة User-Agent: Mozilla/5.0 فقط)؛ لا يوجد تعريف t3meem/جهة اتصال",
+        "تجاوز تحقق TLS فعلي: curl -k يُستخدم تلقائيًا بسبب سلسلة شهادة ناقصة (curl exit 60)، وinspection_state يسجل tls_insecure=true؛ لا يوجد تحقق من الشهادة ولا تثبيت CA موثوق",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Disallow أو Crawl-delay برمجيًا في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، والاعتماد على robots حالي متسامح هشّ",
+        "inspect_websites.py وmonitor.py يشغلان ThreadPoolExecutor(12) على مستوى جميع الجهات مع follow=2 وretries=1 وكاش 900s؛ nazaha يحصل على 3 صفحات بروفايل + حتى صفحتين داخليتين لكل فحص، والوتيرة مقبولة لكن بلا فاصل لكل مضيف؛ verify_site_profile.py --live يجلب بـforce=True دون فحص robots",
+        "لا توجد تجاوزات WAF/CAPTCHA/login/paywall أو نقاط داخلية غير معلنة، ولا تنزيل آلي لملفات PDF أو حفظ HTML كامل؛ coverage_audit.py يقرأ inspection_state محليًا ولا يجلب nazaha"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: المضيف المباشر الوحيد هو www.nazaha.gov.sa (وnazaha.gov.sa يشير لنفس الخادم IP 66.9.136.168 ويعيد نفس robots.txt). _data/authorities.json يسجل method=manual وlisting=https://www.nazaha.gov.sa/. _data/fetch_profiles/nazaha.json (strategy=html-listing، headers=[\"User-Agent: Mozilla/5.0\"]) يحدد ثلاثة fetch_urls: https://www.nazaha.gov.sa/News (HTTP 200 82,744 bytes) وhttps://www.nazaha.gov.sa/PageDetails/rules (HTTP 200 61,628 bytes) وhttps://www.nazaha.gov.sa/PageDetails/financial-settlement-rules (HTTP 200 64,444 bytes). الترقيم ?PageNumber=0 و1 و29 جميعها HTTP 200 (82,761 bytes لـ1 و60,523 bytes لـ29).",
+    "discovered.circular_urls في البروفايل يسجل ستة روابط /News/<slug>: new-8636 وnews-8626 وpresident-of-the-oversight-and-anti-corruption-authority-2 وsaudi-arabia-kazakhstan-sign-mou-on-preventing-corruption وnews-1008 وnews-1009؛ عيّنة /News/new-8636 أعادت HTTP 200 (85,653 bytes). لا يجلب سكربت مخصص هذه القائمة؛ inspect_websites.py يجلب fetch_urls الثلاثة ثم قد يتبع حتى صفحتين داخليتين (/News/<slug>) بحسب قواعد الاكتشاف.",
+    "لا وجود لـ nazaha في _data/feeds.json ولا في أي خلاصة RSS/Atom؛ و_data/feeds.json لا يحتوي أي مدخل للجهة. لا سكربت حاصد مخصص (لا harvest_nazaha) ولا SharePoint _api أو _next/data أو Strapi أو search proxy مستخدم. sitemap.xml (HTTP 200 text/xml 148,792 bytes) يسرد 283 عنوان <loc> على nazaha.gov.sa لصفحات /PageDetails و/News فقط ولا يسرد PDF أو تعاميم؛ /Sitemap (HTTP 200 HTML 241,333 bytes) صفحة خريطة موقع ظهرت في authority_probe فقط ولا يستخدمها البروفايل. /api/news و/api/PageDetails/rules و/Circulars أعادت HTTP 404.",
+    "robots.txt حي على المضيفين: HTTP 200 text/plain 88 bytes، المحتوى: «User-agent: *» / «Allow: /» / «Disallow: /api/» / «Sitemap: https://www.nazaha.gov.sa/sitemap.xml». لا Crawl-delay. وفق RFC 9309 longest-match كل المسارات المستخدمة (/, /News, /News?PageNumber=N, /News/<slug>, /PageDetails/rules, /PageDetails/financial-settlement-rules، وكذلك صفحات الشروط /Terms و/Privacy و/PageDetails/*) مسموحة لكل من common.UA وترويسة البروفايل Mozilla/5.0 وأي UA وصفي. /api/ وحده Disallowed وغير مستخدم؛ لا يوجد أي مسار مستخدم محظور.",
+    "الشروط الرسمية موجودة وقابلة للقراءة: /Terms («شروط الاستخدام الآمن» HTTP 200 62,381 bytes)، /Privacy (HTTP 200 67,333 bytes)، /PageDetails/service-level-agreement («إتفاقية مستوى الخدمة» HTTP 200 60,453 bytes، آخر تحديث 2024/09/09)، و/PageDetails/open-data (HTTP 200 70,119 bytes). لا تحظر الشروط scraping/crawling/bots أو الحصد الآلي صراحةً، لكنها تمنع التدخل في التشغيل باستخدام أي برامج أو إجراءات أو أجهزة، والحمل المفرط/غير المعقول، والوصول إلى بيانات لا يقصد تقديمها، وتحريف الهوية، وتؤكد ملكية نزاهة الحصرية لحقوق الطبع لجميع المحتوى وأن تصميم الموقع وصوره وشعاراته وقواعد بياناته «لا يحق لأي جهة أو أي فرد استخدامها بأي شكل من الأشكال». اتفاقية مستوى الخدمة تقيد الروابط/التأطير وتنص على الخضوع لأنظمة السعودية. التذييل: «© هيئة الرقابة ومكافحة الفساد — جميع الحقوق محفوظة».",
+    "صفحة البيانات المفتوحة على الموقع الرسمي تعرض روابط ملفات إحصاءات فقط دون نص ترخيص إعادة استخدام ظاهر. صفحة منصة البيانات المفتوحة (open.data.gov.sa/ar/publishers/8f3ec40a-dde7-412b-a0ac-bdb2e16db81a) وrobots.txt الخاص بها يعيدان HTTP 200 بحجم 244 bytes لكنهما صفحة WAF «Request Rejected ... Your support ID is ...» فلا يمكن التحقق من شروطها آليًا؛ السكربتات لا تجلب open.data.gov.sa إطلاقًا.",
+    "TLS: curl بدون -k يفشل على www.nazaha.gov.sa وnazaha.gov.sa بـexit 60 «SSL certificate problem: unable to get local issuer certificate» (ssl_verify_result=20)؛ curl -k يعمل (HTTP 200). common.fetch_page يسقط تلقائيًا إلى curl -k عبر insecure_fallback=True عند أخطاء TLS، و_data/inspection_state.json يسجل nazaha tls_insecure=true وHTTP 200 في 2026-12-22. هذا تجاوز فعلي للتحقق من الشهادة وليس مجرد خيار غير مستخدم، ويجب معالجته بتثبيت/تحديث CA أو سلسلة الشهادة بدلًا من -k الصامت.",
+    "سلوك السكربتات: inspect_websites.py يقرأ البروفايل ويجلب fetch_urls الثلاثة عبر common.fetch_page (GET عام، UA مزيف من common.UA لكن البروفايل يفرض User-Agent: Mozilla/5.0، BROWSER_HEADERS، كاش 900s، retries=1، timeout=20، insecure_fallback=True) ثم يتبع حتى صفحتين داخليتين (follow=2) ويستبعد PDF ويحفظ hashes فقط؛ verify_site_profile.py --live يجلب fetch_urls الثلاثة فقط بـforce=True؛ monitor.py يستدعي inspect_websites بـthreads=12 على مستوى جميع الجهات؛ probe_authorities.py يجلب الإدراج فقط؛ coverage_audit.py يقرأ الحالة المحفوظة ولا يجلب nazaha. لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات خفية ولا نقاط داخلية.",
+    "الوتيرة/الحجم: 3 صفحات بروفايل + حتى صفحتين داخليتين لكل فحص دوري لـ nazaha، مع كاش 900s وretries=1 وtimeout 20–25s وعدم تنزيل PDF أو HTML كامل. لا توجد زيادة متوازية خاصة بـ nazaha (خيوط 12 موزعة على جميع الجهات). إذا أُضيف جلب ?PageNumber=0..29 آليًا فيجب إدخال فاصل زمني/تخزين مؤقت أطول لتجنب الحمل غير المعقول الذي تمنعه الشروط.",
+    "الأرشيف الحالي لا يعيد نشر أي محتوى nazaha: فحص _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json و_data/bawadir_window.json و_data/watch_state.json و_data/feeds_window.json يعطي 0 تطابق لـ nazaha أو «نزاهة» أو «هيئة الرقابة ومكافحة الفساد»، ولا توجد ملفات PDF/HTML مخزنة للموقع. البروفايل link-only ويسجل روابط المصدر الرسمية. أي إضافة مستقبلية تنزّل PDF أو تحفظ لقطة HTML/نصًا وتنشره علنًا ستتعارض مع ادعاء حقوق الطبع ومنع الاستخدام دون إذن، فيلزم الاكتفاء بالبيانات الوصفية والرابط الرسمي والإسناد أو الحصول على إذن كتابي.",
+    "المجمّعات: nazaha غير موجود في _data/arbiter_items.json ولا _data/bawadir_window.json ولا _data/watch_state.json ولا _data/feeds_window.json، لذلك لا توجد مكوّنات مجمّعات لـ nazaha ولا مسألة GLOBAL/SHARED مرتبطة به في هذا التدقيق.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json (nazaha، 2026-12-22، status=ok، http_status=200، tls_insecure=true، صفحات / و/News، روابط تعاميم 0) و_data/authority_probe.json (HTTP 200، 82,856 bytes، feeds=[https://www.nazaha.gov.sa/Sitemap]) و_data/sweep_log.json (checked 2026-12-21، لا تعاميم داخل النافذة) متسقة مع الفحص الحي؛ لا تعارض مع robots ولا دليل على حصد مسار محظور."
+  ],
+  "required_changes": [
+    "إبقاء nazaha link-only: عدم إعادة استضافة ملفات PDF أو لقطات HTML كاملة أو نص مستخرج منشور علنًا دون إذن كتابي صريح من هيئة الرقابة ومكافحة الفساد (نزاهة)؛ عند إضافة أي سند مستقبلي اقتصر على البيانات الوصفية (العنوان/التاريخ/النوع) ورابط المصدر الرسمي www.nazaha.gov.sa مع إسناد واضح وعدم الإيحاء برعاية أو استخدام تجاري.",
+    "استبدال common.UA المزيف (Chrome/122) وترويسة البروفايل العامة User-Agent: Mozilla/5.0 بوكيل وصفي مثل «t3meem-archive/1.0 (+contact/URL)» وإزالة محاكاة المتصفح غير الضرورية (مع التحقق من أن الخادم لا يكرر User-Agent فيرد 500).",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Disallow وCrawl-delay برمجيًا قبل كل طلب في common.fetch_page وتعيممه على inspect_websites.py وverify_site_profile.py وprobe_authorities.py؛ والالتزام بعدم طلب /api/ أبدًا.",
+    "معالجة سلسلة شهادة nazaha الناقصة (تثبيت/تحديث CA أو تثبيت الشهادة) وتقييد/تعطيل insecure_fallback (curl -k) الصامت لهذا النطاق؛ لا يجوز الاعتماد الدائم على تجاوز تحقق TLS دون توثيق واستثناء صريح.",
+    "إن أُضيف جلب ترقيم /News?PageNumber=0..29 آليًا فليكن تدريجيًا مع فاصل زمني مهذب وتخزين مؤقت أطول، وتجنب جلب 30 صفحة في كل دورة؛ والإبقاء على عدم تنزيل PDF/KB الكبيرة في الفحص الدوري.",
+    "طلب توضيح/إذن من نزاهة بشأن الأرشفة الآلية وإعادة النشر قبل أي تخزين علني للمحتوى؛ ومراجعة شروط منصة البيانات المفتوحة يدويًا (محجوبة بـWAF) قبل استخدام أي ملف بيانات مفتوحة من open.data.gov.sa.",
+    "مراجعة /Terms و/Privacy و/PageDetails/service-level-agreement دوريًا وتوثيق أي تحديث؛ وإبقاء الإسناد «هيئة الرقابة ومكافحة الفساد (نزاهة) — nazaha.gov.sa» مع رابط المصدر الرسمي في أي عنصر مستقبلي."
+  ],
+  "mitigations": [
+    "البروفايل حاليًا link-only ويحفظ روابط المصدر الرسمية فقط؛ الأرشيف لا يحتوي أي عنصر أو ملف nazaha (0 في circulars.json وmanual_items.json وarbiter/bawadir/watch/feeds) فلا توجد إعادة استضافة قائمة الآن.",
+    "الطلبات محدودة بثلاث صفحات HTML في fetch_urls (+ حتى صفحتين داخليتين) مع كاش 900s وretries=1 وtimeout 20–25s وعدم تنزيل PDF؛ سلوك مهذب ولا يوجد حصد مكثف خاص بالجهة.",
+    "لا تُستخدم أي نقاط داخلية أو API (و/api/ محظور وغير مستخدم، وكل مسارات API المختبرة 404)، ولا CAPTCHA/login/paywall/WAF bypass ولا ترويسات خفية؛ GET عام فقط.",
+    "TLS: رغم أن curl -k يُستخدم تلقائيًا بسبب سلسلة الشهادة الناقصة، فإن الطلبات للقراءة العامة فقط ويُسجل tls_insecure؛ يُستحسن تثبيت CA موثوق وإيقاف السقوط الصامت.",
+    "الإسناد الواضح «هيئة الرقابة ومكافحة الفساد (نزاهة) — www.nazaha.gov.sa» وحفظ رابط المصدر الرسمي لأي عنصر مستقبلي، مع الامتناع عن أي استخدام تجاري أو إعادة نشر كاملة دون إذن.",
+    "إعادة التدقيق عند تغيّر robots.txt أو الشروط أو عند إضافة أرشفة/تنزيل فعلي؛ وعدم الاعتماد على sitemap.xml لتغطية التعاميم لأنه لا يسرد ملفات/تعاميم."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.nazaha.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nDisallow: /api/\n\n\nSitemap: https://www.nazaha.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 88 bytes؛ Last-Modified Mon, 05 Oct 2026 11:46:58 GMT؛ لا Crawl-delay. curl المتحقق منه يفشل exit 60 لسلسلة شهادة ناقصة، والجلب بـ-k أعاد 200 (IP 66.9.136.168، ssl_verify_result=20)."
+    },
+    {
+      "url": "https://nazaha.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nDisallow: /api/\n\n\nSitemap: https://www.nazaha.gov.sa/sitemap.xml",
+      "note": "المضيف المجرد يعيد نفس robots.txt (HTTP 200، 88 bytes، IP 66.9.136.168)؛ لا Crawl-delay؛ كل المسارات المستخدمة على www.nazaha.gov.sa مسموحة وفق longest-match."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Terms",
+      "quote": "محاولة التدخل في عملية تشغيل الموقع أو الوظائف الخاصة به، بما في ذلك استخدام أي برامج أو إجراءات أو أجهزة بهدف التدخل في الموقع.",
+      "note": "«شروط الاستخدام الآمن» HTTP 200 62,381 bytes؛ لا تمنع scraping/crawling صراحةً لكنها تمنع التدخل باستخدام برامج/إجراءات/أجهزة."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Terms",
+      "quote": "اتخاذ أي إجراء ينجم عنه تحميل مفرط أو غير معقول على البنية التحتية الأساسية للموقع.",
+      "note": "قيد الحمل غير المعقول؛ الفحص الحالي يجلب 3 صفحات + حتى صفحتين داخليتين فقط."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Terms",
+      "quote": "الوصول إلى البيانات التي لا يُقصد تقديمها للمستخدم أو الزائر، أو الدخول على خادم أو حساب لا يُصرّح للمستخدم بالدخول عليه.",
+      "note": "يمنع الوصول لبيانات غير مقصودة؛ السكربت يقتصر على صفحات HTML عامة ولا يستخدم /api/ المحظور."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Terms",
+      "quote": "الوصول غير المسموح به للموقع سواء من خلال استخدام كلمة مرور زائفة، أو تحريف هويتك، أو محاولة القيام بأي إجراء نيابة عن شخص آخر، أو غيره.",
+      "note": "قيد تحريف الهوية؛ البروفايل ينتحل User-Agent: Mozilla/5.0 وcommon.UA ينتحل Chrome/122 دون تعريف أداة الأرشفة."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Terms",
+      "quote": "إن تصميم الموقع وما يحتويه من صور وشعارات وقواعد بيانات هو ملك لهيئة الرقابة ومكافحة الفساد (نزاهة)، ولا يحق لأي جهة أو أي فرد استخدامها بأي شكل من الأشكال. هيئة الرقابة ومكافحة الفساد (نزاهة) هي المالك الوحيد لحقوق الطبع والنشر فيما يخص جميع المحتوى المعروض على هذا الموقع، بما في ذلك تنظيم وتخطيط هذا الموقع وبرامج الترميز الأساسية ذات الصلة به. تخضع جميع المعلومات والمواد الواردة في صفحات هذا الموقع لقوانين حقوق الملكية الفكرية، وتحتفظ هيئة الرقابة ومكافحة الفساد (نزاهة) بحقوقها القانونية تجاه أي مخالفة لذلك.",
+      "note": "حقوق الملكية الفكرية: ادعاء ملكية شامل لجميع المحتوى؛ لا نص ترخيص إعادة استخدام؛ يقتضي الإبقاء link-only أو الحصول على إذن."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/PageDetails/service-level-agreement",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة.",
+      "note": "«إتفاقية مستوى الخدمة» HTTP 200 60,453 bytes، آخر تحديث 2024/09/09 14:40:43؛ تكرر منع التعطيل والحمل غير المعقول."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/PageDetails/service-level-agreement",
+      "quote": "يمنع إنشاء أية روابط الكترونية خاصة بالموقع أو عرض أي منها في إطار أو وضع روابطها في أي موقع ما عدا وضع روابط خاصة بالخدمات في مواقع لا تتعارض في أهدافها وتوجهها العام مع أهداف وسياسات وأطر عمل الخدمات الإلكترونية التابعة لهيئة الرقابة ومكافحة الفساد.",
+      "note": "بند الروابط: يسمح بروابط الخدمات في مواقع غير متعارضة الأهداف ويمنع التأطير/الروابط الخاصة؛ يجب عدم عرض محتوى nazaha في إطار."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/Privacy",
+      "quote": "واتخاذ أي إجراء ينجم عنه تحميل مفرط أو غير معقول على البنية التحتية الأساسية للموقع. ... الوصول غير المسموح به للموقع سواء من خلال استخدام كلمة مرور زائفة، أو تحريف هوية المستخدم، أو محاولة القيام بأي إجراء نيابة عن شخص آخر، أو غيره.",
+      "note": "سياسة الخصوصية HTTP 200 67,333 bytes؛ تنظم البيانات الشخصية وتكرر قيود الحمل وتحريف الهوية ولا تحظر الحصد الآلي."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/PageDetails/open-data",
+      "quote": "البيانات المفتوحة للبلاغات ... البيانات المفتوحة للجولات الرقابية والموقوفين ... طلب بيانات مفتوحة ... احصائية البلاغات 2025م ... تحميل",
+      "note": "HTTP 200 70,119 bytes، آخر تحديث 2026/09/30؛ صفحة روابط ملفات فقط دون نص ترخيص أو شروط إعادة استخدام ظاهرة."
+    },
+    {
+      "url": "https://open.data.gov.sa/ar/publishers/8f3ec40a-dde7-412b-a0ac-bdb2e16db81a",
+      "quote": "Request Rejected ... The requested URL was rejected. Please consult with your administrator. Your support ID is: ...",
+      "note": "HTTP 200 ظاهريًا مع Content-Length 244 bytes (WAF rejection)؛ وصفحة robots.txt على open.data.gov.sa تعيد نفس الرفض؛ لذلك لا يمكن قراءة شروط المنصة آليًا، وهي غير مستخدمة من السكربت أصلًا."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/News",
+      "quote": "HTTP 200 text/html; charset=utf-8، 82,744 bytes (curl -k -A 'Mozilla/5.0')؛ /News?PageNumber=1 = 82,761 bytes؛ /News?PageNumber=29 = 60,523 bytes؛ /PageDetails/rules = 61,628 bytes؛ /PageDetails/financial-settlement-rules = 64,444 bytes؛ /News/new-8636 = 85,653 bytes",
+      "note": "جميع المصادر المستخدمة تعمل HTTP 200؛ curl دون -k يفشل exit 60 (ssl_verify_result=20، unable to get local issuer certificate)؛ /api/news و/api/PageDetails/rules و/Circulars = HTTP 404."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/sitemap.xml",
+      "quote": "<urlset ...> ... 283 <loc> ... (روابط /PageDetails/... و/News/... فقط)",
+      "note": "HTTP 200 text/xml 148,792 bytes؛ يسرد 283 عنوانًا لصفحات /PageDetails و/News ولا يسرد PDF أو تعاميم؛ مذكور في robots.txt ولا يجلب التعاميم."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/",
+      "quote": "جميع الحقوق محفوظة — © هيئة الرقابة ومكافحة الفساد ... شروط الاستخدام الآمن ... سياسة الخصوصية ... خريطة الموقع",
+      "note": "الصفحة الرئيسية HTTP 200 82,856 bytes؛ التذييل يضم /Terms و/Privacy و/Sitemap؛ _data/circulars.json وmanual_items.json وarbiter/bawadir/watch/feeds لا تحتوي أي عنصر nazaha (0 تطابق)، فلا إعادة استضافة حالية. القياس المحلي لطلبات common._curl_once مع ترويسات البروفايل أظهر User-Agent: Mozilla/5.0 فقط."
+    }
+  ]
+}
