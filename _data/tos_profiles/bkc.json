@@ -1,0 +1,206 @@
+{
+  "id": "bkc",
+  "authority": "لجنة الإفلاس (BKC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مواقع لجنة الإفلاس (bankruptcy.gov.sa) المستخدمة في البروفايل والإدراج والسكربتات المشتركة. robots.txt يعيد HTTP 200 وكل المسارات المستخدمة مسموحة وفق RFC 9309 (قاعدة Disallow: /_api/ من الجذر لا تطابق مسارات المواقع الفرعية مثل /ar/KnowledgeCenter/News/_api/)، ولا يوجد Crawl-delay. صفحة الشروط الرسمية /ar/Pages/TermsOfUse.aspx وصفحة الخصوصية متاحتان (HTTP 200)؛ لا يوجد بند يمنع الحصد/الزحف الآلي صراحةً، لكن البند (2) يمنع اعتراض التشغيل أو فرض حمل غير معقول، والبند (10) يسمح بالاستخدام الشخصي وغير الربحي مع الإشارة للمصدر ويمنع النسخ/النسخ/إعادة الطبع/النقل/التوزيع/العرض العلني للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة. الأرشيف الحالي لا يحوي أي عنصر bkc مؤرشفًا ولا يعيد نشر محتواه، لذا لا توجد مخالفة نشطة؛ لكن الإبقاء على واجهات SharePoint REST الداخلية غير الموثقة وواجهة الإعلانات غير الموثقة، وUA متصفح مزيف، وTLS fallback بـ curl -k، وغياب فحص robots/Crawl-delay برمجيًا، وخطر إعادة نشر PublishingPageContent/HTML/PDF مستقبلًا، كلها مخاطر قابلة للإدارة تجعل الحكم conditional. تُسجَّل مخالفة شروط bawadir.io (البند 8(a)(b)) كمسألة GLOBAL/SHARED فقط ولا تحدد حكم bkc لأن له بروفايلًا رسميًا مباشرًا.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/bkc.json — البروفايل الرسمي (SharePoint REST + Announcement API + HTML fallback)، يُشغَّل عبر inspect_websites.py وverify_site_profile.py",
+      "strategy": "json-api",
+      "urls": [
+        "https://bankruptcy.gov.sa/ar/",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/_api/web/lists(guid'9ff96a20-bf77-45f1-a1f8-356facfeb904')/items?$orderby=Created%20desc&$top=50",
+        "https://bankruptcy.gov.sa/eservices/api/AnnouncementNewDataPagedAPI?actionType=&page=1&pageSize=15",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/_api/web/lists(guid'1ebe453f-c704-4340-88a3-6e8d0bcd9b8b')/items?$orderby=order0%20asc",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/StatutoryDocuments/_api/web/lists(guid'6cf069b8-42f0-407b-b4a3-313a00451eaf')/items?$orderby=Modified%20desc",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/default.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P147.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P146.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P145.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P144.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P143.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P142.aspx",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P141.aspx",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/Pages/default.aspx",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/StatutoryDocuments/Pages/default.aspx",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/SystemAndRegulations/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bankruptcy.gov.sa/robots.txt يعيد HTTP 200 text/plain (304 bytes): «User-agent: *\\nDisallow: /_layouts/\\nDisallow: /_catalogs/\\nDisallow: /_vti_bin/\\nDisallow: /_api/\\nDisallow: /Forms/\\nDisallow: /Lists/\\nDisallow: /SiteAssets/\\nDisallow: /Style%20Library/\\nDisallow: /_private/\\nDisallow: /_controltemplates/\\n\\nAllow: /\\n\\nSitemap: https://bankruptcy.gov.sa/sitemap.xml». وفق RFC 9309 longest-match: أطول قاعدة مطابقة لمسارات /ar/... و/eservices/... هي Allow: / (طول 1)، أما Disallow: /_api/ (طول 6) فلا تطابق إلا المسارات التي تبدأ بـ /_api/ من الجذر؛ لذلك /ar/KnowledgeCenter/News/_api/... و/ar/BankruptcyLaw/.../_api/... مسموحة. كل الطلبات الحية أعادت HTTP 200 (REST أخبار 347,958 بايت Atom، إعلانات JSON 9,369 بايت، قرارات 43,882 بايت، وثائق نظامية 151,361 بايت، صفحة أخبار HTML 231,499 بايت، وصفحات P141–P147). لا Crawl-delay (null).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://bankruptcy.gov.sa/en/Pages/TermsOfUse.aspx",
+        "https://bankruptcy.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية (HTTP 200، 179,233 بايت) لا تتضمن بندًا يمنع الحصد/الزحف الآلي أو bots/data mining صراحةً. البند (2) «القيود على الاستخدام» يمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة لجنة الإفلاس» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة لجنة الإفلاس». البند (3) يذكر «يمنع نقل أو نسخ أي من محتويات بوابة لجنة الإفلاس أو إنشاء أية روابط إلكترونية خاصة بها أو عرض أي منها في إطار» مع السماح بوضع روابط للموقع في مواقع أخرى لا تتعارض أهدافها. البند (10) «حقوق الملكية»: «فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة لجنة الإفلاس هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من لجنة الإفلاس بالمملكة العربية السعودية». صفحة الخصوصية (HTTP 200، 170,208 بايت) تقول إن «الخصوصية وسرية المعلومات الموضحة أدناه جزءًا من شروط استخدام البوابة الإلكترونية للجنة الإفلاس وأحكامها» وتنص على إخلاء مسؤولية واسع. النسخة الإنجليزية TermsOfUse.aspx تعيد 200 لكنها تحيل للنص العربي. لا توجد صفحة شروط API أو بيانات مفتوحة منشورة (مسارات OpenData/API المقترحة 404).",
+      "issues": [
+        "يعتمد البروفايل على واجهات SharePoint REST داخلية غير موثقة (/ar/.../_api/web/lists(...)) وواجهة AnnouncementNewDataPagedAPI غير الموثقة في صفحة شروط عامة، مع أن الوصول لها علني بدون مصادقة",
+        "البند (10) يقيّد النسخ وإعادة النشر والتوزيع والعرض العلني للجمهور دون موافقة خطية مسبقة؛ أي أرشفة مستقبلية لـ PublishingPageContent أو HTML كامل أو PDF علنًا قد تخالف الشروط",
+        "البروفايل يذكر PublishingPageContent (نص HTML كامل) وترقيم Announcement API حتى 236 صفحة؛ يجب تقييد الحقول والترقيم لتقليل الحمل",
+        "لا توجد عبارة صريحة في الشروط ترخّص الحصد الآلي أو تحدد نمط API/rate limit",
+        "صفحة sitemap.xml المعلنة في robots.txt تعيد 404 والمعروفة في robots غير مستخدمة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py — طبقة الجلب المشتركة التي تنفذ طلبات bkc",
+      "strategy": "http-client",
+      "urls": [
+        "https://bankruptcy.gov.sa/ar/",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/_api/web/lists(guid'9ff96a20-bf77-45f1-a1f8-356facfeb904')/items?$orderby=Created%20desc&$top=50",
+        "https://bankruptcy.gov.sa/eservices/api/AnnouncementNewDataPagedAPI?actionType=&page=1&pageSize=15",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/_api/web/lists(guid'1ebe453f-c704-4340-88a3-6e8d0bcd9b8b')/items?$orderby=order0%20asc",
+        "https://bankruptcy.gov.sa/ar/BankruptcyLaw/StatutoryDocuments/_api/web/lists(guid'6cf069b8-42f0-407b-b4a3-313a00451eaf')/items?$orderby=Modified%20desc",
+        "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، User-agent: *، Allow: /، Disallow: /_api/ من الجذر فقط، بلا Crawl-delay). كل المسارات التي يستدعيها common.fetch_page عبر البروفايل/الإدراج/الإثبات الحي مطابقة لـ Allow: / ولا تبدأ بـ /_api/، فهي مسموحة وفق RFC 9309 longest-match. الطلبات الحية لكل المسارات أعادت HTTP 200.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx",
+        "https://bankruptcy.gov.sa/ar/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "الطلبات الحالية قراءة عامة محدودة (مصادر البروفايل الخمسة + صفحات HTML مكتشفة) مع كاش 900 ثانية وretries=1 وزمن مهلة 20–35 ثانية، فلا يظهر حمل غير معقول يخالف البند (2). لكن common.UA هو سلسلة متصفح Chrome/122 مزيفة غير وصفية ولا تذكر t3meem، وcommon.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا، وinsecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء شهادة TLS (والموقع فعلًا يفشل التحقق بـ rc 60). لا يوجد CAPTCHA/login/paywall/WAF bypass ولا ترويسات خفية.",
+      "issues": [
+        "common.UA متصفح Chrome 122 مزيف وغير وصفي ولا يذكر t3meem أو جهة الاتصال",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند فشل سلسلة الشهادة (tls_insecure=True على bkc) بدل تقييد الفallback أو توثيقه",
+        "common.fetch_page / inspect_websites.py / verify_site_profile.py لا تفحص robots.txt ولا تلتزم Crawl-delay برمجيًا (السماح الحالي بمحض الصدفة)",
+        "verify_site_profile.py --live يعيد جلب كل مصادر البروفايل (حتى 6) بنسخة كاش جديدة في كل إثبات؛ مقبول لكن يجب عدم توسيعه لترقيم آلاف الإعلانات"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json#bkc — رابط الإدراج الرسمي (method=manual) وسجل sweep_log اليدوي",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bankruptcy.gov.sa/ar/",
+        "https://bankruptcy.gov.sa/ar/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bankruptcy.gov.sa/robots.txt يعيد HTTP 200 ويسمح بـ /ar/ و/ar/Pages/default.aspx عبر Allow: / (longest-match؛ لا قاعدة Disallow مطابقة)، بلا Crawl-delay. الرابط يعيد 302 إلى /ar/Pages/default.aspx ثم 200 (150,415 بايت عبر common مع TLS غير متحقق).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx"
+      ],
+      "terms_findings": "الإدراج اليدوي يستخدم الصفحة الرئيسية العلنية فقط؛ لم يرد بند يمنع تصفح الصفحة العامة، لكن تبقى قيود البند (10) على نسخ المحتوى وإعادة نشره سارية. لقطة الفحص اليدوي في sweep_log تعتمد على لقطة بوادر فقط ولا يوجد محتوى bkc مؤرشف في الأرشيف.",
+      "issues": [
+        "sweep_log.authorities.bkc يعتمد على لقطة بوادر (8 إصدارات، لا تعاميم) وقد يكون بحاجة لتحديث دوري رغم أن الفحص الآلي أصبح ممكنًا عبر البروفايل"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io؛ يظهر bkc بثمانية إصدارات في اللقطة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/bkc?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 بايت): «User-agent: *\\nAllow: /\\nDisallow: /api/\\nDisallow: /en/signin ... Disallow: /*?*partial=\\nDisallow: /*?*count=»؛ مسارا /en/regulators و/en/regulators/bkc?from=...&to=...&sort=newest غير مطابقين لأي Disallow ومسموحان، ولا Crawl-delay. الصفحتان أعادتا HTTP 200 (55,319 و33,489 بايت).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (HTTP 200، 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» البند 9 يؤكد أن تصميم الخدمة وبرمجياتها وتجميعها وملخصاتها مملوكة لبوادر أو مرخّصيها. هذا منع صريح للحصد الآلي وإعادة النشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بـ UA متصفح مزيف و8 خيوط، وشروط bawadir.io البند 8(b) تمنع صراحةً scrape/crawl/robot/automated means، والبند 8(a) يمنع copy/republish/redistribute خارج الاستعمال الداخلي",
+        "تظهر bkc في _data/bawadir_window.json بثمانية بنود (7 Press Release + 1 guide)؛ تُدرج هذه المخالفة كمكوّن GLOBAL/SHARED ولا تُستخدم لتحديد حكم bkc لأن لـ bkc بروفايلًا رسميًا مباشرًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt لـ bankruptcy.gov.sa يعيد HTTP 200؛ كل المسارات المستخدمة في البروفايل والإدراج (HTML وSharePoint REST الفرعية و/eservices/api/AnnouncementNewDataPagedAPI) مسموحة وفق RFC 9309 longest-match: Allow: / أقصر/مطابق، وDisallow: /_api/ لا يطابق إلا ما يبدأ بـ /_api/ من الجذر. لا Crawl-delay.",
+    "الموقع لا يحتوي قسم «تعاميم» منفصل ولا RSS/Atom ولا sitemap فعلي (sitemap.xml المعلن في robots.txt يعيد 404، وكذلك /ar/sitemap.xml؛ /_layouts/15/RssFeed.aspx غير مستخدم). _data/feeds.json لا يذكر bkc.",
+    "صفحة الشروط الرسمية موجودة: https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx (HTTP 200، 179,233 بايت) بعنوان «الاستخدام وإخلاء المسؤولية»، وصفحة الخصوصية https://bankruptcy.gov.sa/ar/Pages/PrivacyPolicy.aspx (HTTP 200، 170,208 بايت). لا يوجد بند يمنع الحصد/الزحف الآلي أو bots/data mining صراحةً، لكن البند (2) يمنع اعتراض التشغيل أو فرض حمل غير معقول، والبند (3) يمنع نقل/نسخ المحتوى أو عرضه في إطار، والبند (10) يسمح بالاستخدام الشخصي غير الربحي مع الإسناد ويمنع البيع/الترخيص/التعديل/النسخ/إعادة الطبع/التحميل/النقل/التوزيع/العرض العلني/الأعمال المشتقة للجمهور أو تجاريًا دون موافقة خطية مسبقة.",
+    "لا يوجد ترخيص API أو بيانات مفتوحة منشور لهذا الموقع (مسارات OpenData/API المقترحة 404)؛ البروفايل يعتمد على SharePoint REST داخلي لمواقع فرعية (/ar/KnowledgeCenter/News/_api، /ar/BankruptcyLaw/Decisions/_api، /ar/BankruptcyLaw/StatutoryDocuments/_api) وواجهة AnnouncementNewDataPagedAPI التي يستدعيها سكربت الموقع announcementsListDate.js. هذه واجهات قراءة علنية بدون مصادقة لكنها غير موثقة وقد تقع خارج أي ترخيص عام منشور.",
+    "سلوك الجلب: common.UA متصفح Chrome/122 مزيف غير وصفي. common.fetch_page يعيد المحاولة بـ curl -k عند فشل الشهادة؛ الموقع فعلًا يفشل التحقق (curl rc 60: unable to get local issuer certificate) والطلبات تنجح بـ tls_insecure=True. لا يوجد WAF/CAPTCHA/login/paywall bypass ولا ترويسات خفية، لكن السقوط الصامت إلى -k مخاطرة أمنية/امتثالية.",
+    "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py؛ السماح الحالي بمحض الصدفة لأن robots لا يمنع المسارات المستخدمة. الحمل المهذب حاليًا: 5 مصادر بروفايل لكل فحص + حتى صفحتين مكتشفتين، كاش 900 ثانية، retries=1، بلا تنزيل PDF تلقائي؛ لكن الإعلانات تدعم 236 صفحة ويجب عدم ترقيمها كاملة.",
+    "الأرشيف الحالي لا يتضمن أي عنصر bkc في _data/circulars.json أو _data/manual_items.json أو _data/arbiter_items.json أو assets/ ولا في _data/feeds.json؛ _data/coverage.json يسجل auth:bkc بندًا مستبعدًا واحدًا («لا تعاميم داخل النافذة») و0 مؤرشف. فحص inspect_websites يخزن فقط hash وبيانات وصفية/مرشحات، لا يعيد نشر HTML أو PDF لـ bkc. لذلك لا توجد حاليًا إعادة نشر علنية لمحتوى bkc، وأي أرشفة مستقبلية يجب أن تلتزم بالبند (10) وتقتصر على الرابط الرسمي والإسناد أو تحصل على إذن خطي مسبق.",
+    "تذييل الموقع: «© جميع الحقوق محفوظة لإيسار». أي عرض يجب أن ينسب المحتوى إلى «لجنة الإفلاس (إيسار)» ويضع رابط المصدر الرسمي دون إيحاء برعاية رسمية.",
+    "GLOBAL/SHARED: شروط bawadir.io البند 8(a)(b)(c) تمنع صراحةً النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي و«scrape, crawl, or use any robot or automated means to access the Service» واستخدام المحتوى لتدريب النماذج؛ bawadir_probe.py يخالف ذلك آليًا، ويشمل bkc بثمانية بنود في لقطة النافذة. تُسجَّل كمسألة مشتركة يجب معالجتها على مستوى المشروع ولا تُستخدم لتحديد حكم bkc."
+  ],
+  "required_changes": [
+    "قبل أي إعادة نشر علنية لمحتوى bkc (PublishingPageContent أو HTML كامل أو PDF)، الحصول على موافقة خطية مسبقة من لجنة الإفلاس أو الاكتفاء بالبيانات الوصفية والمقتطفات القصيرة ورابط المصدر الرسمي مع الإسناد «لجنة الإفلاس (إيسار)».",
+    "استبدال common.UA المزيف (Chrome/122) بمعرّف وصفي يذكر t3meem والغرض ورابط المشروع/جهة اتصال، أو تعيين User-Agent وصفي في ترويسات البروفايل لطلبات bankruptcy.gov.sa.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (مطابقة UA + longest-match + wildcards) وCrawl-delay برمجيًا قبل الطلبات في common.fetch_page/الطبقة المشتركة، مع رفض المسارات Disallowed وتسجيلها.",
+    "تقييد insecure_fallback أو توثيقه صراحةً لمضيف bankruptcy.gov.sa (سلسلة شهادة ناقصة): لا يُستخدم curl -k لتجاوز WAF أو حجب، ويُفضّل التحقق من السلسلة أو تثبيت CA عند الإمكان.",
+    "توثيق الاعتماد على واجهات SharePoint REST الفرعية وAnnouncementNewDataPagedAPI كواجهات قراءة علنية غير موثقة، وعدم توسيع الترقيم إلى كل صفحات الإعلانات الـ236؛ استخدام $select=Id,Title,ArticleStartDate,Created,FileRef,Summary وتفضيل صفحة الأخبار HTML الرسمية عند الإمكان.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي، وعدم استخدامه لتدريب النماذج."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم المنخفض الحالي (5 مصادر بروفايل فقط + صفحات HTML قليلة، كاش 900 ثانية، retries=1، بلا تنزيل تلقائي للـ PDF) وعدم ترقيم مئات صفحات الإعلانات.",
+    "الاكتفاء بالبيانات الوصفية/المقتطفات القصيرة والروابط الرسمية في أي عرض لـ bkc، والإشارة الصريحة إلى «لجنة الإفلاس (إيسار)» وربط كل بند بمصدره الرسمي دون تعديل أو إيحاء برعاية.",
+    "الاعتماد على صفحة الأخبار HTML الرسمية وواجهات REST العلنية للقراءة فقط دون أي محاولة تجاوز مصادقة أو CAPTCHA أو WAF، وعدم إرسال ترويسات منتحلة إضافية.",
+    "إبقاء الفحص الدوري للشروط وrobots.txt (آخر تدقيق 2026-12-26) قبل أي تغيير في المسارات أو إضافة مضيف، والتحقق من أن أي تعديل مستقبلي لا يمس البند (10) أو (2).",
+    "معالجة مخالفة بوادر على مستوى المشروع (GLOBAL/SHARED) دون أن تؤثر على حكم bkc الحالي؛ والتحقق يدويًا من أي بند يُراد أرشفته عبر المصدر الرسمي ثم تقييم حقوق إعادة النشر قبل النشر."
+  ],
+  "evidence": [
+    {
+      "url": "https://bankruptcy.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /_layouts/\nDisallow: /_catalogs/\nDisallow: /_vti_bin/\nDisallow: /_api/\nDisallow: /Forms/\nDisallow: /Lists/\nDisallow: /SiteAssets/\nDisallow: /Style%20Library/\nDisallow: /_private/\nDisallow: /_controltemplates/\n\nAllow: /\n\nSitemap: https://bankruptcy.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (304 bytes، Last-Modified Thu, 30 Apr 2026 08:51:15 GMT). لا Crawl-delay. قاعدة Disallow: /_api/ من الجذر فقط؛ مسارات /ar/.../_api/ المستخدمة لا تطابقها وفق RFC 9309 longest-match، لذا جميعها allowed."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx",
+      "quote": "فيسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى البوابة وأية معلومات منشورة عليها مع ضرورة الإشارة إلى أن بوابة لجنة الإفلاس هي مصدر ذلك المحتوى وتلك المعلومات. وعلى الجانب الآخر فلا يجوز بأي شكل من الأشكال بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية دون الحصول على الموافقة الخطية المسبقة من لجنة الإفلاس بالمملكة العربية السعودية.",
+      "note": "HTTP 200، 179,233 بايت. البند (10) حقوق الملكية: يسمح بالاستخدام الشخصي غير الربحي مع الإسناد ويمنع النسخ/إعادة النشر/العرض العلني/التوزيع/الأعمال المشتقة دون موافقة خطية مسبقة."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/Pages/TermsOfUse.aspx",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة لجنة الإفلاس. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة لجنة الإفلاس. ... يمنع نقل أو نسخ أي من محتويات بوابة لجنة الإفلاس أو إنشاء أية روابط إلكترونية خاصة بها أو عرض أي منها في إطار.",
+      "note": "البندان (2) القيود على الاستخدام و(3) الروابط إلى بوابتنا؛ لا يوجد ذكر صريح للحصد/الزحف الآلي أو bots/data mining في الصفحة."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/Pages/PrivacyPolicy.aspx",
+      "quote": "تعتبر الخصوصية وسرية المعلومات الموضحة أدناه جزءًا من شروط استخدام البوابة الإلكترونية للجنة الإفلاس وأحكامها.",
+      "note": "HTTP 200، 170,208 بايت. سياسة الخصوصية مكملة لشروط الاستخدام وتتضمن إخلاء مسؤولية واسعًا؛ لا ترخّص الحصد الآلي."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/",
+      "quote": "© جميع الحقوق محفوظة لإيسار",
+      "note": "تذييل الصفحة الرئيسية؛ الصفحة تعيد 302 إلى /ar/Pages/default.aspx ثم HTTP 200 (150,415 بايت)."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/sitemap.xml",
+      "note": "HTTP 404 رغم إعلانه في robots.txt؛ كما أن /ar/sitemap.xml يعيد 404. لا توجد خلاصة RSS/Atom ولا feeds.json لـ bkc."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/_api/web/lists(guid'9ff96a20-bf77-45f1-a1f8-356facfeb904')/items?$orderby=Created%20desc&$top=50",
+      "note": "HTTP 200 application/atom+xml;type=feed (347,958 بايت)؛ 151 عنصرًا، الأحدث P147 (2026-12-22). يُجلب عبر common.fetch_page مع tls_insecure=True."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/eservices/api/AnnouncementNewDataPagedAPI?actionType=&page=1&pageSize=15",
+      "note": "HTTP 200 application/json (9,369 بايت)؛ واجهة الإعلانات العامة (TotalRecords=3528، 236 صفحة بحجم 15). غير موثقة في صفحة شروط منشورة."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/_api/web/lists(guid'1ebe453f-c704-4340-88a3-6e8d0bcd9b8b')/items?$orderby=order0%20asc",
+      "note": "HTTP 200 Atom (43,882 بايت)؛ 8 قرارات. واجهة SharePoint REST فرعية للقراءة العلنية."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/default.aspx",
+      "note": "HTTP 200 text/html (231,499 بايت)؛ صفحة أخبار مُصيَّرة على الخادم تعرض أحدث 50 خبرًا، احتياط HTML مباشر."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/robots.txt",
+      "note": "فشل curl المتحقق: rc=60 «SSL certificate problem: unable to get local issuer certificate؛ لذلك common.fetch_page يعيد المحاولة بـ -k وtls_insecure=True. هذا سبب TLS fallback وليس تجاوز WAF/CAPTCHA."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n... Disallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 (4,099 بايت)؛ مسارا /en/regulators و/en/regulators/bkc?... مسموحان، بلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 (23,919 بايت)؛ البند 8 Acceptable use. يمنع الحصد الآلي وإعادة التوزيع صراحةً — مخالفة GLOBAL/SHARED لـ bawadir_probe.py، لا تحدد حكم bkc."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/bkc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "note": "HTTP 200 (33,489 بايت)؛ _data/bawadir_window.json يحوي 8 بنود bkc (Press Release ×7 وguide ×1). يُستخدم للمقارنة فقط ولا يوجد محتوى bkc مؤرشف رسميًا."
+    }
+  ]
+}
