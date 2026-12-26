@@ -21,6 +21,7 @@ The official listing `https://www.chamber.org.sa/chamber-service/isc/memos` (can
 - 423 listing pages must be traversed via `?page=N`; pagination is server-side.
 - Dates are in `<time datetime>` attributes, not link text; Arabic URL/PDF filenames are percent-encoded.
 - The site is the Eastern Province Chamber (غرفة الشرقية), not a consolidated portal for every Saudi chamber.
+- Harvest strategy: collect memo detail links from the paginated listing pages, then fetch each detail page to extract its `<time datetime>` date and `/documents/...pdf` attachment links.
 
 ## Proof command
 
