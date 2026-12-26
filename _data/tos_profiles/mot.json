@@ -1,0 +1,139 @@
+{
+  "id": "mot",
+  "authority": "وزارة النقل والخدمات اللوجستية",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "بروفايل mot.gov.sa وروابطه الصريحة (/، /ar/news، /ar/regulations-rules-and-guides، /sitemap.xml، وروابط /ar/w/...) مسموحة في robots.txt ولا يوجد Crawl-delay، والشروط المنشورة (الخصوصية والمشاركة المجتمعية والبيانات المفتوحة والوصول للمعلومات وSLA) لا تحظر الحصد الآلي صراحةً رغم وجود «جميع الحقوق محفوظة» وشروط إسناد للبيانات المفتوحة. لكن الفحص الآلي inspect_websites.py يختار من صفحة /ar/news الحية رابط الترقيم /ar/news?delta=4 (نص «4 الإدخالات لكل صفحة») ويجلبه عند follow=2، وهذا المسار محجوب صراحةً بـ Disallow: /ar/news? في robots.txt، ما يجعل السلوك الحالي مخالفًا. يلزم فلترة robots قبل الجلب ومنع اكتشاف روابط /ar/news?، مع تحسين UA وإلغاء fallback TLS غير الآمن لهذا المضيف.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mot.json — البروفايل الرسمي (HTML listing + section + sitemap)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mot.gov.sa/",
+        "https://mot.gov.sa/ar/news",
+        "https://mot.gov.sa/ar/regulations-rules-and-guides",
+        "https://mot.gov.sa/sitemap.xml",
+        "https://mot.gov.sa/ar/postregulations",
+        "https://mot.gov.sa/ar/w/transport-minister-inspects-hail-international-airport",
+        "https://mot.gov.sa/ar/w/transport-minister-inspects-hail-passenger-train-station",
+        "https://mot.gov.sa/ar/w/transport-minister-transport-and-logistics-sector-investments-to-reach-sar45-billion-in-2026",
+        "https://mot.gov.sa/ar/w/transport-minister-visits-early-warning-center-at-general-food-security-authority",
+        "https://mot.gov.sa/ar/w/transport-ministry-university-of-jeddah-launch-the-container-incubator-to-develop-innovative-transport-solutions",
+        "https://mot.gov.sa/ar/w/transport-ministry-showcases-efforts-to-serve-pilgrims-at-hajj-conference"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://mot.gov.sa/robots.txt أعاد HTTP 200 (text/plain;charset=UTF-8، 568 bytes): «User-agent: *\\nAllow: /\\n... Disallow: /ar/news?\\nDisallow: /en/news?\\n... Sitemap: https://mot.gov.sa/sitemap.xml». لا توجد Allow مخصصة ولا Crawl-delay. وفق RFC 9309 longest-match: / و/ar/news و/ar/regulations-rules-and-guides و/sitemap.xml و/ar/postregulations و/ar/w/<slug> لا تطابق أي Disallow (قاعدة /ar/news? تتطلب وجود ? بعد /ar/news)، فكلها مسموحة لـ common.UA (Chrome/122) ولأي UA ضمن *. www.mot.gov.sa/robots.txt يحوّل 301 إلى mot.gov.sa/robots.txt بنفس المحتوى.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mot.gov.sa/ar/privacy-policy",
+        "https://mot.gov.sa/en/privacy-policy",
+        "https://mot.gov.sa/ar/social-sharing-policy",
+        "https://mot.gov.sa/ar/open-data",
+        "https://mot.gov.sa/ar/information-access-policy",
+        "https://mot.gov.sa/ar/service-level-agreement",
+        "https://mot.gov.sa/ar/e-participation"
+      ],
+      "terms_findings": "لا توجد صفحة «شروط الاستخدام/الشروط والأحكام» مستقلة؛ المسارات /ar/terms-of-use و/ar/terms و/ar/terms-and-conditions و/ar/usage-policy و/ar/copyright و/ar/disclaimer و/en/terms-of-use و/en/terms و/en/disclaimer و/en/copyright كلها HTTP 404. الصفحات الرسمية المنشورة: سياسة الخصوصية (تعرض المعلومات «كما هي» وتحدد إخلاء المسؤولية وحدود المسؤولية دون منع للزحف/الحصد)، سياسة المشاركة المجتمعية (تمنع «استخدام صفحات الوزارة بأية طريقة لأي عمل ترويجي تجاري» و«إساءة استخدام أنظمة الوزارة ... بما يؤثر على أدائها أو مستوى أمانها أو سرعتها أو استمراريتها»)، البيانات المفتوحة (تشترط «عدم تحريف هذه البيانات أو مصدرها» و«الإشارة إلى مصدر المعلومات ... عن طريق وضع رابط البوابة الإلكترونية»)، وسياسة الوصول للمعلومات وSLA (إجرائية/خدمية). تذييل الصفحات يقول «جميع الحقوق محفوظة لوزارة النقل والخدمات اللوجستية». لا يوجد منع صريح للوصول الآلي أو الحصد، لكن لا يوجد ترخيص صريح لإعادة نشر محتوى الأخبار؛ البروفايل يحفظ روابط وبيانات وصفية فقط ولا يعيد استضافة HTML/PDF/محتوى.",
+      "issues": [
+        "البروفايل نفسه لا يجلب أي مسار محجوب، لكن سلوك الاكتشاف المرتبط به في inspect_websites.py يجلب /ar/news?delta=4 المحجوب",
+        "لا يوجد إسناد صريح/ملف ترخيص منفصل لمحتوى الأخبار رغم عبارة «جميع الحقوق محفوظة»؛ يلزم الاكتفاء بالروابط والإسناد وعدم إعادة نشر النص الكامل",
+        "شروط البيانات المفتوحة (17 ملف xlsx مرتبط من صفحة اللوائح) تشترط عدم التحريف والإشارة إلى رابط البوابة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + common.py — الفحص الدوري واكتشاف الروابط وطبقة HTTP لـ mot.gov.sa",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mot.gov.sa/ar/news",
+        "https://mot.gov.sa/ar/regulations-rules-and-guides",
+        "https://mot.gov.sa/sitemap.xml",
+        "https://mot.gov.sa/ar/news?delta=4"
+      ],
+      "robots": "partial",
+      "robots_evidence": "robots.txt (HTTP 200، 568 bytes) يسمح بالمسارات الثلاثة الصريحة عبر Allow: /، لكنه يحجب /ar/news? عبر السطر «Disallow: /ar/news?». محاكاة select_discovery_links على HTML الحية لـ /ar/news أعادت ['https://mot.gov.sa/ar/regulations-rules-and-guides', 'https://mot.gov.sa/ar/news?delta=4']، و_inspect_authority (سطور 555-563) يجلب الروابط المكتشفة عند follow=2 (وهو الافتراضي في inspect_websites.py وmonitor.py). وفق RFC 9309 longest-match فإن /ar/news?delta=4 يطابق Disallow: /ar/news? (طول 9) أكثر من Allow: / (طول 1) فهو محجوب لـ User-agent: *. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mot.gov.sa/ar/privacy-policy",
+        "https://mot.gov.sa/ar/social-sharing-policy",
+        "https://mot.gov.sa/ar/open-data"
+      ],
+      "terms_findings": "الطلبات الفردية خفيفة عبر كاش 900 ثانية وretries=1، ولا يوجد تجاوز WAF/CAPTCHA/login/paywall ولا حتى الحاجة إلى -k (TLS يتحقق طبيعيًا وtls_insecure=false). لكن common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow/Crawl-delay برمجيًا، وcommon.UA وترويسة البروفايل (لا توجد) يستخدمان سلسلة متصفح Chrome/122 مزيفة غير وصفية. الشروط المنشورة لا تمنع الحصد الآلي صراحةً لكنها تقيد إساءة استخدام الأنظمة والاستخدام التجاري الترويجي وتشترط الإسناد للبيانات المفتوحة.",
+      "issues": [
+        "fetch_page/inspect_websites لا يفحص robots.txt؛ يختار ويجلب /ar/news?delta=4 المحجوب من رابط «4 الإدخالات لكل صفحة» في /ar/news",
+        "common.UA = Mozilla/5.0 ... Chrome/122.0 متصفح مزيف غير وصفي ولا يذكر t3meem",
+        "insecure_fallback=True في fetch_page يسقط تلقائيًا إلى curl -k عند أخطاء TLS رغم أن mot.gov.sa يتحقق بنجاح دون -k",
+        "لا حد معدل لكل مضيف؛ يعتمد على الكاش وretries=1 وthreads=12 على مستوى كل الجهات"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "المسارات الصريحة في البروفايل (/، /ar/news، /ar/regulations-rules-and-guides، /sitemap.xml، /ar/w/...، /ar/postregulations) كلها مسموحة في robots.txt ولا يوجد Crawl-delay.",
+    "مخالفة robots قائمة: inspect_websites.py يكتشف من /ar/news رابط الترقيم /ar/news?delta=4 ويجلبه تلقائيًا عند follow=2 (الافتراضي في monitor.py)، والمسار /ar/news? محجوب بـ Disallow: /ar/news? لـ User-agent: *.",
+    "لا توجد صفحة شروط استخدام/شروط وأحكام مستقلة على mot.gov.sa (كل المسارات المرشحة 404)؛ السياسات المنشورة لا تحظر الزحف/الحصد الآلي صراحةً، لكن تذييل الموقع يقول «جميع الحقوق محفوظة» وسياسة البيانات المفتوحة تشترط الإسناد وعدم التحريف.",
+    "سلوك الحاصد غير مثالي: User-Agent متصفح مزيف، عدم وجود تطبيق برمجي لـ robots.txt، ووجود insecure_fallback إلى curl -k على مستوى common.py (لم يُستخدم فعليًا مع mot لأن TLS سليم).",
+    "لا توجد إعادة استضافة حالية لمحتوى mot: الأرشيف يحتوي 0 سندات من mot.gov.sa والبروفايل يحفظ روابط/بيانات وصفية فقط؛ أي تنزيل مستقبلي لـ17 ملف xlsx أو أخبار يجب أن يلتزم بشروط إعادة الاستخدام والإسناد.",
+    "لا تظهر جهة mot كمصدر/منظّم في لقطات arbiter أو rufof أو bawadir (ذكر «وزير النقل» في bawadir يعود لمصدر gfsa وليس mot)، لذلك لا توجد مكوّنات مجمّعات لهذه الجهة.",
+    "TLS لـ mot.gov.sa يتحقق طبيعيًا دون -k (tls_insecure=false في inspection_state)، ولا توجد حاجة لترويسات خاصة أو تجاوز WAF/CAPTCHA."
+  ],
+  "required_changes": [
+    "منع جلب أي مسار يطابق Disallow في robots.txt: إضافة فحص robots.txt/RFC 9309 قبل fetch_page، أو على الأقل استبعاد روابط /ar/news?... (و/ar/en/news? و/web/guest/ و/c/ و/login/signin) في select_discovery_links قبل الجلب.",
+    "تعديل select_discovery_links أو EXCLUDE_PATH_RE بحيث لا تُختار روابط الترقيم ذات الاستعلام (/ar/news?delta=...) كروابط اكتشاف؛ الاكتفاء بـ /ar/news و/ar/regulations-rules-and-guides و/sitemap.xml كما يوثق البروفايل.",
+    "استبدال common.UA (Chrome/122 المزيف) بـ User-Agent وصفي يذكر t3meem ورابط المشروع/جهة اتصال، وعدم إرسال ترويسات انتحال متصفح غير ضرورية.",
+    "تقييد insecure_fallback/-k: تعطيله لمضيف mot.gov.sa أو اشتراط تسجيل صريح عند استخدامه، لأن شهادة TLS تعمل بدون -k.",
+    "عند أي أرشفة مستقبلية لمحتوى mot (أخبار أو ملفات xlsx)، حفظ الرابط الرسمي والإسناد وعدم إعادة نشر النص/الملف كاملًا دون مراجعة شروط «جميع الحقوق محفوظة» وشروط إعادة استخدام البيانات المفتوحة (عدم التحريف + رابط البوابة)."
+  ],
+  "mitigations": [
+    "الاكتفاء بالصفحة الأولى من /ar/news وsitemap.xml وعدم اتباع أي رابط /ar/news? (وهو ما يذكره البروفايل في limits لكن لا يطبقه الكود).",
+    "إضافة كاش أطول/فاصل زمني بين الطلبات إن زاد التردد، والاحتفاظ بـ retries=1 وعدم رفع threads لهذا المضيف.",
+    "إبقاء الأرشيف على الروابط والإسناد فقط وعدم استضافة HTML/PDF/XLSX من mot محليًا دون ترخيص واضح."
+  ],
+  "evidence": [
+    {
+      "url": "https://mot.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n...\nDisallow: /ar/news?\nDisallow: /en/news?\n...\nSitemap: https://mot.gov.sa/sitemap.xml",
+      "note": "HTTP 200، text/plain، 568 bytes؛ لا Crawl-delay؛ المسارات الصريحة مسموحة و/ar/news? محجوب."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/news",
+      "quote": "4 الإدخالات لكل صفحة  ->  https://mot.gov.sa/ar/news?delta=4 ; الصفحة التالية -> https://mot.gov.sa/ar/news?delta=12&start=2",
+      "note": "HTTP 200 (~296876 bytes). محاكاة select_discovery_links على هذه الصفحة الحية تختار https://mot.gov.sa/ar/news?delta=4، ويجلبه _inspect_authority عند follow=2 رغم أنه محجوب في robots.txt."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/news?delta=4",
+      "quote": "Disallow: /ar/news?",
+      "note": "وفق RFC 9309 longest-match: المسار /ar/news?delta=4 يبدأ بالبادئة المحجوبة /ar/news? وطولها 9 أكبر من Allow: /، فهو محجوب لـ User-agent: *."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/privacy-policy",
+      "quote": "إخلاء المسؤولية يتم توفير المعلومات والخدمات والصفحات على هذا الموقع \"كما هي\" وفق لأفضل الممارسات والمعايير التقنية والأمنية دون أي ضمانات أو إقرار ... حدود المسؤولية تقع مسؤولية الاستخدام، والتصفح، وتحميل المواد، وتقديم المعلومات، وكافة السلوكيات التي تصدر منك تجاه هذا الموقع على عاتق مسؤوليتك الشخصية.",
+      "note": "HTTP 200؛ سياسة الخصوصية/الاستخدام لا تتضمن منعًا صريحًا للزحف أو الحصد الآلي. نسختها الإنجليزية /en/privacy-policy تعرض نفس المضمون."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/social-sharing-policy",
+      "quote": "عدم استخدام صفحات الوزارة بأية طريقة لأي عمل ترويجي تجاري أو غير مرغوب فيه أو أية إساءة استخدام ... عدم إساءة استخدام أنظمة الوزارة للمشاركة الإلكترونية بما يؤثر على أدائها، أو مستوى أمانها، أو سرعتها، أو استمراريتها، أو حرمان الآخرين من الاستفادة منها.",
+      "note": "HTTP 200؛ تخص المشاركة المجتمعية وتمنع الإساءة/الاستخدام التجاري الترويجي دون منع صريح للوصول الآلي."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/open-data",
+      "quote": "شروط إعادة الاستخدام • يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها. ... • يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية لوزارة النقل للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200؛ شروط إعادة استخدام البيانات المفتوحة تشترط الإسناد وعدم التحريف (صفحة اللوائح تعرض 17 ملف xlsx)."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/terms-of-use",
+      "quote": "HTTP 404",
+      "note": "لا توجد صفحة شروط استخدام مستقلة؛ كما أعادت /ar/terms و/ar/terms-and-conditions و/ar/usage-policy و/ar/copyright و/ar/disclaimer و/en/terms-of-use و/en/terms HTTP 404."
+    },
+    {
+      "url": "https://mot.gov.sa/ar/regulations-rules-and-guides",
+      "quote": "17 رابط xlsx للبيانات المفتوحة تحت /documents/7507107/7507109/ وبطاقة /ar/postregulations",
+      "note": "HTTP 200 (~262947 bytes)؛ لا توجد ملفات PDF أو تعاميم، والبروفايل يحفظ الروابط فقط دون تنزيل/إعادة نشر."
+    },
+    {
+      "url": "https://mot.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml;charset=utf-8; 224 رابطًا فريدًا على المضيف mot.gov.sa",
+      "note": "خريطة الموقع مصرح بها في robots.txt وتمثل مصدر اكتشاف مسموحًا."
+    }
+  ]
+}
