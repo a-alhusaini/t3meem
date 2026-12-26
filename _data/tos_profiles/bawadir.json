@@ -1,0 +1,209 @@
+{
+  "id": "bawadir",
+  "authority": "مجمّع بوادر (78 جهة — مقارنة)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت هوية مجمّع بوادر نفسها (id=bawadir، authority=مجمّع بوادر، method=aggregator، listing=https://bawadir.io/en/regulators). لا يوجد بروفايل _data/fetch_profiles/bawadir.json ولا docs/fetch/bawadir.md (verify_site_profile.py --id bawadir يفشل لغياب البروفايل و--all يستبعد method=aggregator)، ولا توجد خلاصة في _data/feeds.json. المضيف الوحيد المستخدم هو bawadir.io. الجلب الحي النشط يتم عبر bawadir_probe.py الذي يجلب /en/regulators ثم 78 صفحة جهة (‎/en/regulators/<rid>?from=...&to=...&sort=newest مع ترقيم حتى page=4، عبر ThreadPoolExecutor(8) وcommon.fetch)، بينما يجلب inspect_websites.py (ضمن monitor.py وci.sh اليومي) وprobe_authorities.py صفحة الإدراج وأحيانًا /en/topics و/en/roundup. coverage_audit.py يقرأ اللقطة المحلية _data/bawadir_window.json (1,478 عنصرًا لـ45 جهة داخل النافذة) ويعيد نشر عناوين وروابط 209 مرشحًا في docs/COVERAGE.md داخل مستودع GitHub العام. robots.txt يعيد HTTP 200 (4,099 بايت) بقاعدة User-agent: * / Allow: / مع Disallow لمسارات /api/ وsignin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/*?*partial= و/*?*count=؛ جميع المسارات المستخدمة فعليًا مسموحة وفق RFC 9309 longest-match ولا يوجد Crawl-delay. لكن شروط خدمة بوادر https://bawadir.io/en/terms (و/ar/terms، سارية 29 أغسطس 2026) البند 8 «Acceptable use» تحظر صراحةً: «(b) scrape, crawl, or use any robot or automated means to access the Service» وتحظر في 8(a) نسخ/إعادة نشر/توزيع/بيع/ترخيص المحتوى لغير الاستخدام الداخلي، وفي 8(c) استخدام الخدمة أو محتواها لتدريب نموذج ذكاء اصطناعي. الجلب الآلي نشط ومجدول (bawadir_probe.py في cycle_runner.py وفحص inspect_websites اليومي)، واللقطة منشورة في مستودع عام؛ لذلك الحكم noncompliant مع تغييرات إلزامية بإيقاف الوصول الآلي أو الحصول على إذن كتابي من hello@bawadir.io، وحصر/إزالة اللقطة والمخرجات المشتقة من المستودع العام، واستبدال UA المزيف وفرض robots/Crawl-delay برمجيًا.",
+  "components": [
+    {
+      "name": "bawadir_probe.py — الزحف المباشر لبوادر (78 جهة، عبر common.py) [id=bawadir]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/{rid}?from={since}&to={until}&sort=newest",
+        "https://bawadir.io/en/regulators/{rid}?from={since}&to={until}&sort=newest&page={2..4}",
+        "https://bawadir.io/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest&page=2"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP/2 200 text/plain; charset=utf-8 (4,099 بايت، 2026-12-26). مجموعة User-agent: * تنص على Allow: / ثم Disallow: /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتتكرر القواعد نفسها للمجموعات OAI-SearchBot وPerplexityBot وGPTBot وClaudeBot وanthropic-ai وGoogle-Extended وCCBot وMeta-ExternalAgent وApplebot-Extended) ولا يوجد أي Crawl-delay. وفق RFC 9309 longest-match، وكيل common.UA (Mozilla/5.0 Chrome/122) وأي وكيل وصفي لا يطابق مجموعة بوت محددة فتسري عليه User-agent: *؛ المسار /en/regulators يطابق Allow: / (طول 1) فلا يطابقه أي Disallow؛ والمسار /en/regulators/<rid>?from=...&to=...&sort=newest[&page=N] لا يبدأ بـ /api/ ولا يطابق /en/browse? ولا يحوي partial= أو count= لذلك فهو Allowed. تم التحقق حيًا: /en/regulators أعاد HTTP 200 HTML 55,319 بايت (78 معرّف جهة)، و/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest أعاد HTTP 200 HTML 33,127 بايت (9 مقالات و18 رابط أداة) وpage=2 أعاد HTTP 200 HTML 6,488 بايت؛ tls_insecure=false. المسارات المحظورة /api/ (404)، /en/browse?q=…، وأي partial=/count= غير مستخدمة في السكربت. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms",
+        "https://bawadir.io/en/disclaimer",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) وhttps://bawadir.io/ar/terms (HTTP 200 HTML 30,508 بايت، «ساري اعتباراً من 29 أغسطس 2026»؛ النسخة العربية هي الحاكمة عند الاختلاف بموجب البند 15). البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والنص العربي: «توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل؛ (هـ) تستخدم الخدمة على نحو مخالف للنظام أو بما يضرّ بتشغيلها.» والبند 9 «Intellectual property»: «The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors and protected by applicable laws. The underlying official documents remain the property of their respective sources.» لا توجد شروط API أو بيانات مفتوحة منفصلة (/api/ يعيد 404)؛ الشروط العامة تنطبق على أي وصول آلي إلى الخدمة. تشغيل bawadir_probe.py (GET آلي لعشرات الصفحات) يخالف البند 8(b) صراحةً، وحفظ اللقطة/تمريرها في مستودع عام يلامس 8(a)، بينما لا دليل على استخدام المحتوى لتدريب نموذج AI (8(c)).",
+      "issues": [
+        "مخالفة صريحة للبند 8(b) من شروط خدمة بوادر: bawadir_probe.py يجلب /en/regulators ثم 78 صفحة جهة آليًا عبر common.fetch في كل تشغيل (مجدول في cycle_runner.py job=bawadir)",
+        "البند 8(a) يمنع نسخ/إعادة نشر/توزيع المحتوى لغير الاستخدام الداخلي؛ اللقطة _data/bawadir_window.json (1,478 عنصرًا) منشورة في مستودع GitHub عام وتُشتق منها عناوين/روابط في docs/COVERAGE.md",
+        "bawadir_probe.py يستخدم ThreadPoolExecutor الافتراضي 8 خيوط بلا تأخير بين الطلبات، وقد يصل إلى 4 صفحات لكل جهة (نظريًا حتى 313 طلبًا في التشغيل) مع retries=1 وكاش 900s فقط؛ لا يوجد حد معدل مهذب لكل مضيف",
+        "is_circularish/parse_page يستخرج title وnotation وdate وaction وurl وsource من صفحات بوادر ويحفظها؛ action/tag (Action required/No action needed) وnotation/compilation عناصر مملوكة لبوادر وفق البند 9",
+        "الوكيل common.UA متصفح Chrome/122 مزيف وترويسات BROWSER_HEADERS تحاكي المتصفح، ولا يفحص السكربت robots.txt أو Crawl-delay برمجيًا",
+        "common.fetch_page يحتفظ بـ insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ لم يُستخدم فعليًا لأن bawadir.io يجتاز TLS (tls_insecure=false)، لكنه خطر سلوكي"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py + monitor.py + probe_authorities.py — فحص إدراج المجمّع الدوري (عبر common.py)",
+      "strategy": "aggregator-listing-inspection",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/topics",
+        "https://bawadir.io/en/roundup"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://bawadir.io/robots.txt (HTTP 200 text/plain 4,099 بايت، User-agent: * / Allow: /، Disallow لمسارات /api/ وsignin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/*?*partial= و/*?*count=، بلا Crawl-delay). مسارات الفحص /en/regulators و/en/topics و/en/roundup لا تطابق أي Disallow وفق RFC 9309 longest-match (Allow: / هو القاعدة المطابقة طول 1)؛ لا Disallowed. الحالة المحفوظة _data/inspection_state.json (2026-12-22) تسجل 3 صفحات ناجحة HTTP 200: /en/regulators (55,319 بايت)، /en/topics (18,620 بايت)، /en/roundup (31,892 بايت)، tls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms",
+        "https://bawadir.io/en/disclaimer",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "تنطبق شروط https://bawadir.io/en/terms (و/ar/terms، Effective 29 August 2026) على أي «access to or use of Bawadir»؛ البند 8(b) يحظر «scrape, crawl, or use any robot or automated means to access the Service» و8(a) يحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي. إدراج bawadir في _data/authorities.json بوصفه method=aggregator وcoverage_sources=[\"bawadir\"] يجعل inspect_websites.py (يُشغّله monitor.py وci.sh يوميًا في GitHub Actions) وprobe_authorities.py يزوران https://bawadir.io/en/regulators آليًا؛ وinspect_websites يتبع رابطين مكتشفين (/en/topics و/en/roundup) حسب select_discovery_links(follow=2). هذا وصول آلي مباشر يخالف 8(b) حتى لو كانت robots تسمح. verify_site_profile.py --all يستبعد الجهة ذات method=aggregator ولا يجلب شيئًا، و--id bawadir يفشل مسبقًا لغياب _data/fetch_profiles/bawadir.json.",
+      "issues": [
+        "inspect_websites.py (ضمن monitor.py وci.sh في GitHub Actions اليومي) يجلب https://bawadir.io/en/regulators ثم يتبع /en/topics و/en/roundup آليًا رغم أن method=aggregator؛ مخالفة 8(b)",
+        "probe_authorities.py يجلب صفحة إدراج bawadir ضمن فحصه لكل الجهات (قدرة auto) ويحفظ النتيجة في _data/authority_probe.json (HTTP 200، 55,319 بايت)",
+        "لا يوجد بروفايل _data/fetch_profiles/bawadir.json ولا docs/fetch/bawadir.md؛ لذلك verify_site_profile.py --id bawadir يفشل بخطأ missing profile و--all يتخطى المجمّعات",
+        "الفحص يستخدم common.UA متصفح Chrome/122 مزيف وBROWSER_HEADERS، ولا يقرأ robots.txt أو Crawl-delay برمجيًا، ويحتفظ بـ insecure_fallback=True",
+        "inspect_websites.py يُشغّل ThreadPoolExecutor(12) لكل الجهات (96 مدخلًا) مع follow=2 وكاش 900s؛ bawadir يُفحص كأنه جهة عادية بلا استثناء للمجمّعات"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة في طلبات bawadir.io",
+      "strategy": "http-client",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/{rid}?from={since}&to={until}&sort=newest",
+        "https://bawadir.io/en/topics",
+        "https://bawadir.io/en/roundup"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt (HTTP 200 text/plain 4,099 بايت): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= وبلا Crawl-delay. كل المسارات التي يجلبها common لبوادر عبر bawadir_probe/inspect_websites/probe_authorities مسموحة وفق RFC 9309 longest-match؛ لا Disallowed. اختبار حي عبر common.fetch_page أعاد ok=True وHTTP 200 وtls_insecure=False للأربعة مسارات دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms",
+        "https://bawadir.io/en/disclaimer",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "شروط https://bawadir.io/en/terms (البند 8(b)) تحظر scraping/crawling/robot/automated means، والبند 8(a) تحظر نسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي، والبند 8(c) تحظر تدريب نماذج AI. common.fetch_page يجلب الصفحات بـ GET عام دون تسجيل دخول أو CAPTCHA أو paywall أو ترويسات API سرية، لكنه غير مصمم ليكون وكيلًا وصفيًا ولا يفحص robots.txt/Crawl-delay؛ ويقدم قيمًا افتراضية (ttl=900، retries=1، timeout=35، insecure_fallback=True) وعند فشل TLS يعيد المحاولة بـ curl -k صامتًا. لا يوجد في common.py أي استدعاء لـ robots أو لقاعدة Crawl-delay. في اختبار حي لبوادر: TLS متحقق (tls_insecure=False) ولم يُستخدم -k؛ الاستدعاء الآلي نفسه لا يزال مخالفًا 8(b) لكونه «automated means to access the Service».",
+      "issues": [
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 وهو متصفح مزيف غير وصفي؛ مع BROWSER_HEADERS يوهم الموقع أنه متصفح حقيقي",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow/Crawl-delay برمجيًا؛ الاعتماد على فحص يدوي فقط",
+        "insecure_fallback=True مع SSL_RCS يسقط صامتًا إلى curl -k عند أي خطأ TLS؛ لم يُستخدم حاليًا لأن bawadir.io يتحقق بنجاح (tls_insecure=false)",
+        "الكاش 900s وretries=1 مهذبان نسبيًا، لكن bawadir_probe يتجاوزهما بثمانية خيوط متزامنة وطلبات متعددة الصفحات؛ ولا حد معدل لكل مضيف",
+        "لا يوجد تجاوز WAF/TLS/CAPTCHA/login/paywall ولا نقاط API داخلية؛ الطلبات HTML عامة فقط"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/bawadir_window.json + coverage_audit.py + docs/COVERAGE.md — لقطة محلية وإعادة نشر في مستودع عام (لا طلب HTTP لبوادر)",
+      "strategy": "local-snapshot",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/instruments/{slug}",
+        "https://bawadir.io/en/instruments/balady-2ba06386b3ff"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP إلى bawadir.io؛ يقرأ _data/bawadir_window.json محليًا ويكتب _data/coverage.json و_data/coverage_summary.json وdocs/COVERAGE.md. هذا المكوّن لا ينطبق عليه robots لأن لا شبكة؛ ومع ذلك فإن روابط /en/regulators و/en/instruments/{slug} المخزنة/المعروضة مسموحة في robots.txt (Allow: /) لو فُحصت. المسألة هنا هي الشروط (البند 8(a)) وإعادة النشر لا robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms",
+        "https://bawadir.io/en/disclaimer",
+        "https://bawadir.io/en/privacy"
+      ],
+      "terms_findings": "البند 8(a) من https://bawadir.io/en/terms يحظر «copy, republish, redistribute, sell, or sub-license the content other than for your own internal use»، والبند 9 يقرر أن «The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors». اللقطة _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22، 1,478 عنصرًا، 45 جهة، لكل عنصر title/url/notation/date/source/action) محفوظة في git ومرفوعة إلى المستودع العام https://github.com/a-alhusaini/t3meem (visibility=public confirmed عبر GitHub API)، وcoverage_audit.py تنقل 209 عناوين/روابط بوادر إلى _data/coverage.json وdocs/COVERAGE.md العامين (منها 2 archived و207 excluded و0 gaps). هذه إعادة توزيع علنية لبيانات/تصنيفات منسوبة إلى بوادر خارج الاستخدام الداخلي، وتلامس 8(a)؛ لا توجد إعادة استضافة لنص كامل أو PDF أو HTML من بوادر (الحقول وصفية فقط وتحتوي روابط مصدر رسمية لكل العناصر الـ1,478)، ولا دليل على تدريب نموذج AI (8(c)).",
+      "issues": [
+        "اللقطة _data/bawadir_window.json (1,478 عنصرًا، 45 جهة) مثبتة في git ومتاحة في مستودع GitHub العام؛ وهذا يلامس منع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي في البند 8(a)",
+        "docs/COVERAGE.md و_data/coverage.json يعيدان نشر 209 عناوين وروابط بوادر (بالعنوان والتاريخ والنوع ورابط /en/instruments/...) في ملفات عامة",
+        "اللقطة تتضمن حقول action (Action required / No action needed) وnotation وتجميعًا/تصنيفًا من عمل بوادر، مملوكة وفق البند 9، وليست كلها محتوى رسميًا خامًا",
+        "الحقول المخزنة وصفية فقط (لا نص كامل/PDF/HTML) وكل العناصر الـ1,478 تحمل source رسميًا؛ ومع ذلك لا يوجد إذن كتابي من بوادر لإعادة النشر",
+        "coverage_audit.py لا يجلب بوادر مباشرة (لا مخالفة robots إضافية) لكنه يعتمد على لقطة ممسوحة آليًا في مخالفة 8(b) أصلًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المستندات/الإعداد: _data/authorities.json يحتوي مدخل id=bawadir بالاسم «مجمّع بوادر (78 جهة — مقارنة)» وmethod=aggregator وlisting=https://bawadir.io/en/regulators وcoverage_sources=[\"bawadir\"] وملاحظة أن اللقطة في _data/bawadir_window.json عبر bawadir_probe.py. _data/fetch_profiles/bawadir.json وdocs/fetch/bawadir.md غير موجودين (verify_site_profile.py --id bawadir يطبع missing profile ويخرج 1؛ و--all يستبعد method=aggregator). _data/feeds.json لا يحتوي أي خلاصة لبوادر. المضيف المستخدم الوحيد هو bawadir.io.",
+    "جرد الـendpoints الحية المستخدمة:\n(1) bawadir_probe.py: GET https://bawadir.io/en/regulators ثم لكل rid مستخرج من روابط /en/regulators/<rid> (78 معرفًا حيًا: balady, bkc, boe, bog, cchi, citc, cma, dga, dgda, ecza, expro, gaca, gaft, gami, gastat, gca, gdcd, geosa, gfsa, gmedia, gosi, gso, hasi, hrc, ia, infath, kacst, mcit, mda, mewa, mhrsd, mim, misa, moci, modon, moe, mof, mofa, moh, mohu, moi, moim, moj, momrah, monshaat, mwan, nazaha, nca, ncosh, nhic, nrrc, pp, rcjy, rcmc, rcrc, rcu, rdia, rega, saac, saip, sama, saso, sba, sce, scfhs, sdaia, sera, sfda, sgs, sjc, socpa, srsa, swa, taqeem, tvtc, uqn, weqaya, zatca) على النمط https://bawadir.io/en/regulators/<rid>?from=<since>&to=<until>&sort=newest ثم &page=2..4 — القيم الحالية since=2026-09-21 وuntil=2026-12-22 من _data/window.json.\n(2) inspect_websites.py (يستدعيه monitor.py وci.sh): https://bawadir.io/en/regulators ثم يتبع حتى صفحتين داخليتين مكتشفتين: https://bawadir.io/en/topics وhttps://bawadir.io/en/roundup (كما في _data/inspection_state.json).\n(3) probe_authorities.py: https://bawadir.io/en/regulators فقط.\n(4) روابط /en/instruments/<slug> (1,478 رابطًا فريدًا) مخزنة في اللقطة ومعروضة في docs/COVERAGE.md ولا يجلبها أي سكربت.\nلا توجد RSS/Atom ولا JSON API ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا PDF مستخدمة؛ /api/ يعيد HTTP 404؛ sitemap.xml (HTTP 200، 7 مدخلات فرعية) معلن في robots لكنه غير مستخدم. لا توجد ملفات bawadir في assets/ ولا في _data/circulars.json/manual_items.json.",
+    "robots.txt الحي: https://bawadir.io/robots.txt يعيد HTTP/2 200 text/plain 4,099 بايت. القاعدة الفعّالة لوكيلنا common.UA (Chrome/122) هي مجموعة User-agent: *: Allow: / ثم Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=؛ لا توجد قاعدة Crawl-delay. وفق RFC 9309 longest-match فإن /en/regulators و/en/regulators/<rid>?from=...&to=...&sort=newest[&page=N] و/en/topics و/en/roundup و/en/instruments/<slug> مسموحة (تطابق Allow: / بطول 1 ولا تطابق أي Disallow؛ المعاملات from/to/sort/page لا تحوي partial= أو count= ولا يبدأ المسار بـ /api/ أو /en/browse?). تم التحقق حيًا أن /en/browse?q=x و?…&partial=1 و?…&count=10 تعيد HTTP 200 لكنها محظورة في robots وغير مستخدمة. لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay.",
+    "الشروط الرسمية: https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) وhttps://bawadir.io/ar/terms (HTTP 200 HTML 30,508 بايت، ساري اعتباراً من 29 أغسطس 2026) موجودتان ومرتبطتان في تذييل كل الصفحات. البند 8 «Acceptable use» / «الاستخدام المقبول» يحظر صراحةً scraping/crawling/robot/automated means (8(b): «You agree not to: … (b) scrape, crawl, or use any robot or automated means to access the Service») ويحظر النسخ/إعادة النشر/التوزيع/البيع/الترخيص لغير الاستخدام الداخلي (8(a)) وتدريب نماذج AI (8(c)) وتجاوز إجراءات الوصول/الأمان/تحديد المعدل (8(d)) والاستخدام الضار (8(e)). البند 9 يقرر ملكية بوادر للخدمة وتصميمها وبرمجياتها وتجميعها وملخصاتها وتصنيفاتها مع بقاء الوثائق الرسمية ملكًا لمصادرها. تم فحص https://bawadir.io/en/privacy (200، 9,019 بايت) و/en/disclaimer (200، 5,025 بايت) و/en/about (200) و/en/faq (200)؛ لا توجد صفحة شروط API/بيانات مفتوحة منفصلة (/api/ 404، /terms 404). لا يوجد بند يمنح إذنًا للزحف الآلي أو الاستخدام التجاري/إعادة النشر.",
+    "سلوك السكربتات الحقيقي: bawadir_probe.py يجلب الإدراج عبر common.fetch (GET، UA Chrome/122 مزيف، BROWSER_HEADERS، كاش 900s، retries=1، timeout 35) ثم يستخرج 78 rid ويستدعي grab لكل rid داخل ThreadPoolExecutor(default 8)؛ كل grab يجلب صفحات ?from=...&to=...&sort=newest&page=N حتى data-pages أو page=4 بلا sleep/تأخير بين الطلبات. يخزّن كل العناصر في _data/bawadir_window.json ويطبع GAPs ويخرج 1 عند وجود فجوات. cycle_runner.py يشغّل bawadir_probe.py في job=bawadir كل دورة، وinspect_websites.py يعمل يوميًا (ci.sh + GitHub Actions) على كل الجهات ومنها bawadir. لا يوجد أي استدعاء لـ robots.txt أو Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/coverage_audit.py/bawadir_probe.py/probe_authorities.py (بحث نصي: لا ذكر لـ robots/Crawl-delay). common.fetch_page فيه insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ الاختبار الحي لبوادر أظهر tls_insecure=false وssl_verify_result=0، فلا يُستخدم -k فعليًا. لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو API داخلي؛ المشكلة الأساسية هي الوصول الآلي نفسه.",
+    "إعادة النشر/حقوق النشر: الأرشيف العام لا يعيد استضافة PDF أو HTML كامل من بوادر؛ _data/bawadir_window.json يحوي 1,478 عنصرًا (45 جهة داخل النافذة من أصل 78 في الإدراج) بالحقول title/url/notation/date/source/action، وجميع العناصر الـ1,478 تحمل source إلى موقع الجهة الرسمية (مثل mofa.gov.sa وnca.gov.sa وmoi.gov.sa وuqn.gov.sa) وليس إلى نص بوادر. لكن اللقطة مثبتة في git ومرفوعة إلى مستودع GitHub العام https://github.com/a-alhusaini/t3meem (API: private=false, visibility=public؛ raw file HTTP 200 1,629,353 بايت)، وdocs/COVERAGE.md العام (raw HTTP 200 305,617 بايت) يعيد نشر 209 عناوين وروابط بوادر (2 archived، 207 excluded، 0 gaps). هذا يلامس البند 8(a) والبند 9 (التجميع/التصنيفات) ويتطلب حصر اللقطة/المخرجات في الاستخدام الداخلي أو إذنًا كتابيًا أو إزالتها.",
+    "التدقيق يشمل id=bawadir نفسه (مجمّع) لذلك مخالفة شروط بوادر تقع في نطاق حكم هذه الجهة مباشرة، ولا تُعامل كـGLOBAL/SHARED فقط. لا توجد مكوّنات arbiter/rufof لأن bawadir لا يظهر في _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json (0 ذكر)، وهما ليسا مصادر لجهة مجمّع؛ والأصل أن تُستبدل الاعتمادات بمصادر الجهات الرسمية.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json (bawadir، checked 2026-12-22، status=ok، HTTP 200، 3 صفحات، tls_insecure=false، new=[]) و_data/authority_probe.json (ok=true، HTTP 200، 55,319 بايت، capability=auto، hints=[\"api-hint\"] فقط بسبب وجود كلمة api في HTML) و_data/coverage_summary.json (bawadir: candidates=209, archived=2, excluded=207, gaps=0) متسقة مع السلوك أعلاه؛ الفحص الحي في 2026-12-26 أعاد HTTP 200 لكل من robots و/en/terms و/ar/terms و/en/regulators وعينة صفحات جهة، مع TLS متحقق."
+  ],
+  "required_changes": [
+    "إيقاف bawadir_probe.py فورًا (وإزالة job=bawadir من cycle_runner.py والمهام المجدولة) ووقف أي جلب آلي لـ bawadir.io عبر inspect_websites.py/monitor.py/probe_authorities.py لمدخل id=bawadir، لأن البند 8(b) من https://bawadir.io/en/terms (و/ar/terms) يحظر صراحةً scrape/crawl/robot/automated means to access the Service. لا يُستأنف أي وصول آلي إلا بإذن كتابي صريح من hello@bawadir.io يحدد النطاق والمعدل، ويُوثّق في هذا الملف.",
+    "معالجة البند 8(a): إزالة _data/bawadir_window.json من المستودع العام (ومع تاريخ git إن لزم) وإخراج بيانات بوادر (العناوين/التصنيفات/action/الروابط المجمعة) من المخرجات العامة مثل docs/COVERAGE.md و_data/coverage.json، أو حصرها في استخدام داخلي خاص غير منشور بعد إذن كتابي؛ وعدم الاعتماد على لقطة بوادر كمصدر وحيد بل استخراج البيانات من المصادر الرسمية للجهات مع الإسناد.",
+    "الامتناع عن أي استخدام لمحتوى بوادر أو لقطته في تدريب نموذج تعلّم آلي أو ذكاء اصطناعي التزامًا بالبند 8(c)، وعن أي محاولة لتجاوز الوصول/الأمان/تحديد المعدل التزامًا بالبند 8(d).",
+    "استبدال common.UA المزيف (Chrome/122) وترويسات BROWSER_HEADERS بوكيل وصفي مثل «t3meem-archive/1.0 (+URL/contact)» وإزالة محاكاة المتصفح؛ فبوادر لا تحجب curl/الوكلاء الوصفيين (استجابت HTTP 200 لوكيل t3meem-tos-audit/1.0).",
+    "تعطيل insecure_fallback (curl -k) لبوادر أو جعله صريحًا اختياريًا فقط بعد تسجيل الخطأ؛ الاختبار الحي يثبت أن TLS سليم (tls_insecure=false) فلا حاجة لأي -k.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا قبل أي جلب في common.fetch_page وكل المستدعين، مع منع المسارات المحظورة /api/ و/en/browse? و/*?*partial= و/*?*count=؛ لا يوجد Crawl-delay حاليًا لكن يجب ألا يعتمد ذلك على فحص يدوي.",
+    "تقليل الحجم/الوتيرة إن مُنح إذن مستقبلي: إلغاء ThreadPoolExecutor(8) على 78 صفحة، إضافة تأخير/حد معدل لكل مضيف وretry/backoff مهذب، وتقييد الصفحات بالحد الأدنى؛ والاكتفاء بالمصادر الرسمية للمقارنة بدل المجمّع.",
+    "إعادة تدقيق هذا الملف فورًا عند أي تغيير في شروط بوادر أو robots.txt أو عند الحصول على إذن/ترخيص؛ وتحديث مكوّنات inspect_websites/probe_authorities لاستثناء method=aggregator من الجلب الآلي أو إخضاعها لسياسة الإذن."
+  ],
+  "mitigations": [
+    "المسارات المستخدمة فعليًا مسموحة في robots.txt (User-agent: * / Allow: /) ولا يوجد Crawl-delay؛ لا توجد مخالفة robots مباشرة، والمخالفة الأساسية هي شروط الخدمة البند 8(b) والبند 8(a).",
+    "اللقطة لا تعيد استضافة نص كامل أو PDF أو HTML من بوادر: 1,478 عنصرًا وصفية فقط وكل عنصر يحمل رابط مصدر رسمي إلى الجهة، والأرشيف الحالي لا يحوي ملفات بوادر في assets/.",
+    "TLS متحقق فعليًا (tls_insecure=false) ولا يُستخدم curl -k حاليًا؛ لا CAPTCHA/login/paywall/WAF bypass ولا API داخلي/SharePoint/_next/data/Strapi/search proxy، و/api/ غير موجود (404).",
+    "coverage_audit.py يقرأ اللقطة محليًا ولا يجري طلب HTTP إضافيًا إلى بوادر؛ أوقف/قلّل الجلب الآلي وأزل اللقطة من العلن لتقليل المخالفة فورًا."
+  ],
+  "evidence": [
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=\n\nSitemap: https://bawadir.io/sitemap.xml",
+      "note": "HTTP/2 200 text/plain; charset=utf-8، 4,099 بايت (2026-12-26)، بلا Crawl-delay. جميع المسارات المستخدمة /en/regulators و/en/regulators/<rid>?from=...&to=...&sort=newest[&page=N] و/en/topics و/en/roundup مسموحة وفق RFC 9309 longest-match؛ /api/ و/en/browse? وpartial=/count= محظورة وغير مستخدمة."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/taqeem?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html; 33,127 bytes; 9 articles; 18 instrument links; data-pages=\"1\"",
+      "note": "عينة من مسار bawadir_probe.py الحي؛ المعاملات from/to/sort لا تطابق أي Disallow. page=2 يعيد HTTP 200 HTML 6,488 بايت. الاستدعاء مسموح robots لكنه محظور بشروط الخدمة 8(b)."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators",
+      "quote": "Regulators — Bawadir؛ HTTP 200 text/html؛ 55,319 bytes؛ 78 معرّف /en/regulators/<rid>",
+      "note": "صفحة الإدراج الرسمية للمجمّع؛ يستدعيها bawadir_probe.py وinspect_websites.py وprobe_authorities.py. الحالة المحفوظة تسجلها ضمن 3 صفحات مع /en/topics و/en/roundup (HTTP 200، 18,620 و31,892 بايت)."
+    },
+    {
+      "url": "https://bawadir.io/en/topics",
+      "quote": "HTTP 200 text/html; 5,509 bytes (uncompressed 18,620 bytes in inspection_state)",
+      "note": "أحد الرابطين الداخليين اللذين يتبعهما inspect_websites.py (follow=2) عقب فحص إدراج bawadir؛ مسموح في robots.txt لكنه وصول آلي محظور بالبند 8(b)."
+    },
+    {
+      "url": "https://bawadir.io/en/roundup",
+      "quote": "HTTP 200 text/html; 6,185 bytes (uncompressed 31,892 bytes in inspection_state)",
+      "note": "الرابط الداخلي الثاني الذي يتبعه inspect_websites.py لإدراج bawadir؛ مسموح في robots.txt لكنه وصول آلي محظور بالبند 8(b)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,919 بايت، Effective 29 August 2026، البند 8 Acceptable use. نشط: bawadir_probe.py وinspect_websites.py/probe_authorities.py يستخدمان وسائل آلية للوصول؛ واللقطة _data/bawadir_window.json وdocs/COVERAGE.md العامان يلامسان 8(a)."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors and protected by applicable laws. The underlying official documents remain the property of their respective sources.",
+      "note": "البند 9 Intellectual property؛ اللقطة تحوي تجميع/تصنيفات بوادر مثل notation وaction وروابط الأدوات، مع بقاء الوثائق الرسمية لمصادرها."
+    },
+    {
+      "url": "https://bawadir.io/ar/terms",
+      "quote": "توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل؛ (هـ) تستخدم الخدمة على نحو مخالف للنظام أو بما يضرّ بتشغيلها.",
+      "note": "HTTP 200 text/html 30,508 بايت، «ساري اعتباراً من 29 أغسطس 2026»؛ النسخة العربية حاكمة عند الاختلاف (البند 15)."
+    },
+    {
+      "url": "https://bawadir.io/en/privacy",
+      "quote": "Effective 29 August 2026 — Cloudflare Turnstile is used to prevent abuse on our forms; Cloudflare edge security may set its own short-lived cookie",
+      "note": "HTTP 200 HTML 9,019 بايت؛ صفحة خصوصية ولا تمنح إذن زحف آلي. تم فحص /en/disclaimer (200، 5,025 بايت) و/en/about و/en/faq أيضًا؛ لا صفحة شروط API/بيانات مفتوحة."
+    },
+    {
+      "url": "https://github.com/a-alhusaini/t3meem/blob/main/_data/bawadir_window.json",
+      "quote": "GitHub API: {\"full_name\":\"a-alhusaini/t3meem\",\"private\":false,\"visibility\":\"public\"}؛ raw file HTTP 200 1,629,353 bytes",
+      "note": "اللقطة التي يولّدها bawadir_probe.py (1,478 عنصرًا، 45 جهة، 2026-09-21..2026-12-22) مثبتة في مستودع عام؛ كل عنصر يحمل title/url/notation/date/source/action، وجميع الـ1,478 لها source رسمي. إعادة نشر علنية تلامس 8(a)."
+    },
+    {
+      "url": "https://github.com/a-alhusaini/t3meem/blob/main/docs/COVERAGE.md",
+      "quote": "raw file HTTP 200 305,617 bytes؛ قسم «مجمّع بوادر — 78 جهة (لقطة النافذة) (bawadir)» يعرض 209 عناوين/روابط (2 archived، 207 excluded، 0 gaps)",
+      "note": "coverage_audit.py يعيد نشر عناوين وروابط بوادر في مستند عام مشتق من اللقطة دون طلب HTTP إضافي؛ إعادة نشر/توزيع خارج الاستخدام الداخلي تلامس 8(a)."
+    },
+    {
+      "url": "https://bawadir.io/sitemap.xml",
+      "quote": "sitemapindex with 7 child sitemaps: blog.xml, static.xml, regulators.xml, briefs.xml, roundups.xml, topics.xml, instruments-1.xml",
+      "note": "HTTP 200 application/xml 218 بايت (uncompressed 818 بايت) ومعلن في robots.txt؛ غير مستخدم في أي سكربت حاليًا."
+    }
+  ]
+}
