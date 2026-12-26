@@ -1,0 +1,49 @@
+{
+  "id": "gca",
+  "authority": "الديوان العام للمحاسبة (GCA)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي https://gca.gov.sa/ مبني على SharePoint Server ويعرض القوائم عبر JavaScript، بينما واجهته الرسمية SharePoint REST API تعمل anonymously عبر GET وتعيد JSON كاملًا عند إرسال Accept: application/json; odata=verbose. لا يوجد قسم منفصل للتعاميم ولا خلاصة RSS/Atom ولا sitemap فعلي (sitemap0.xml فارغ)، ولذلك أفضل طريقة رسمية للحصد هي واجهات JSON للقوائم: News (968 خبرًا/إعلانًا، منها آخر 20 في الصفحة الأولى) وIssuances (11 إصدارًا/نشرة مع روابط PDF) وAnnouncement (4 إعلانات منقولات) وStandardsAndPronouncements (معياران بمرفقات PDF). يُستخدم قسم News أساسًا لالتقاط الإعلانات والأخبار، وتُستخدم Issuances وAnnouncement وStandards للتحقق من المحتوى الرسمي ذي الصلة. TLS يتحقق عاديًا بلا -k ولا توجد ترويسات إضافية غير Accept.",
+  "listing": "https://gca.gov.sa/",
+  "headers": [
+    "Accept: application/json; odata=verbose"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('News')/items?$select=Id,NameAR,NameEN,DescriptionAR,DescriptionEN,publishingDateEN,ThumbnailImageURL,IsActive&$filter=IsActive%20eq%201&$orderby=publishingDateEN%20desc&$top=20",
+      "kind": "json-api",
+      "headers": [],
+      "note": "المصدر الأساسي: أحدث 20 خبرًا/إعلانًا من قائمة News الرسمية (HTTP 200، JSON عبر d.results، ~260KB). الحقول: Id، NameAR، NameEN، DescriptionAR، DescriptionEN، publishingDateEN (ISO)، ThumbnailImageURL، IsActive. رابط التفصيل يُبنى كـ /Pages/ViewNewsDetails.aspx?newsId=<Id>. أعلى العناصر: 1143 (2026-12-20) و1142 (2026-12-19) و1141 (2026-12-10)."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Issuances')/items?$select=Id,Title,TitleAR,IssuanceDate,IsActive,Category/Title,Category/TitleAR,Category/CategoryNumber,AttachmentFiles&$filter=IsActive%20eq%201%20or%20IsActive%20eq%20null&$expand=Category,AttachmentFiles&$orderby=Id%20desc&$top=50",
+      "kind": "json-api",
+      "headers": [],
+      "note": "قائمة إصدارات الديوان الرسمية (11 عنصرًا): نشرات المحاسبة وأعداد المجلة والكتيب التعريفي وكتيب 100 عام، وليست تعاميم تنظيمية. الحقول: Title/TitleAR، IssuanceDate، Category.CategoryNumber/TitleAR، AttachmentFiles.results[].ServerRelativeUrl لروابط PDF مثل /Lists/Issuances/Attachments/15/Nashra46.pdf."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('Announcement')/items?$select=Id,Title,TitleAR,AnnouncementDate,DescriptionAR,DescriptionEN&$orderby=AnnouncementDate%20desc&$top=20",
+      "kind": "json-api",
+      "headers": [],
+      "note": "قائمة Announcement الرسمية (4 إعلانات منقولات/مزادات للفترة 2024-2025 فقط، أحدثها 2025-01-14)؛ الحقول: AnnouncementDate وDescriptionAR/DescriptionEN وTitleAR."
+    },
+    {
+      "url": "https://gca.gov.sa/_api/web/lists/getbytitle('StandardsAndPronouncements')/items?$select=Id,Title,TitleAR,ItemOrder,AttachmentFiles&$expand=AttachmentFiles&$top=20",
+      "kind": "json-api",
+      "headers": [],
+      "note": "قائمة المعايير والإصدارات الرسمية (عنصران: معايير المراجعة وميثاق السلوك وآداب المهنة) مع AttachmentFiles.results[].ServerRelativeUrl لملفات PDF."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1143",
+      "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1142",
+      "https://gca.gov.sa/Pages/ViewNewsDetails.aspx?newsId=1141",
+      "https://gca.gov.sa/Lists/Issuances/Attachments/15/Nashra46.pdf",
+      "https://gca.gov.sa/Lists/Issuances/Attachments/14/GCA_Majalah_45.pdf",
+      "https://gca.gov.sa/Lists/StandardsAndPronouncements/Attachments/3/%D9%85%D8%B9%D8%A7%D9%8A%D9%8A%D8%B1%20%D8%A7%D9%84%D9%85%D8%B1%D8%A7%D8%AC%D8%B9%D8%A9%20%D9%84%D9%84%D8%AF%D9%8A%D9%88%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%20%D9%84%D9%84%D9%85%D8%AD%D8%A7%D8%B3%D8%A8%D8%A9.pdf"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: الرئيسية https://gca.gov.sa/ تحوّل 302 إلى https://gca.gov.sa/Pages/homePage.aspx (HTTP 200، ~49KB) وهي قشرة SharePoint تُملأ عبر JavaScript، بلا روابط تعاميم في HTML. تعداد جميع قوائم الموقع الرسمي (68 قائمة) عبر /_api/web/lists أظهر عدم وجود قائمة Circulars/تعاميم؛ القوائم ذات الصلة: News (968 عنصرًا)، Issuances (11)، Announcement (4)، StandardsAndPronouncements (2)، IssuancesCategory (3 فئات: أحدث الإصدارات، الكتيب التعريفي، نشأة الديوان). فحص عناوين الأخبار الـ968 لم يجد أي عنوان يحتوي «تعميم/تعاميم»، وستة نصوص وصفية فقط تذكر الجذر لفظًا عرضيًا وليست تعاميم تنظيمية. واجهة SharePoint REST على /_api/web/lists/getbytitle('...')/items تعمل دون مصادقة بـ GET وHTTP 200، وتعيد application/json عند Accept: application/json; odata=verbose (وبدونه تعيد Atom XML). الحقول الأساسية في News: Id, NameAR, NameEN, DescriptionAR, DescriptionEN, publishingDateEN, ThumbnailImageURL, IsActive؛ ورابط التفصيل /Pages/ViewNewsDetails.aspx?newsId=<Id>. أحدث أخبار: 1143 «الديوان العام للمحاسبة ووزارة المالية يعقدان النسخة الثانية من ملتقى الرقابة المالية» (2026-12-20)، 1142 (2026-12-19)، 1141 (2026-12-10). Issuances أحدثها العدد 46 بتاريخ 2026-05-18 وملفه /Lists/Issuances/Attachments/15/Nashra46.pdf، والعدد 45 بتاريخ 2025-08-12. لا توجد خلاصة RSS/Atom (rss.xml وfeed يعيدان 404 ولا يوجد link rel=alternate)؛ robots.txt يسمح بـ /_api ويحظر فقط /_layouts/ و/_vti_bin/ و/_catalogs/. sitemap.xml يعيد 200 بحجم 355 بايت كفهرس لـ sitemap0.xml وsitemap_mobile0.xml وكلاهما فارغ (161 بايت). TLS يتحقق بنجاح دون -k. الروابط القديمة /Lists/Issuances/AllItems.aspx تعيد 401 بينما صفحات العرض /Pages/NewsListing.aspx و/Pages/Issuances.aspx تعيد 200 كقشرة HTML فقط."
+  },
+  "limits": "لا يوجد قسم أو قائمة تعاميم مخصصة على الموقع، ولا خلاصة RSS/Atom، وخريطة الموقع الفعلية فارغة؛ لذلك الحصد الرسمي يغطي الأخبار والإعلانات والإصدارات والمعايير فقط ولا يجوز اعتبارها تعاميم تنظيمية دون مراجعة بشرية. الصفحات HTML للقوائم فارغة المحتوى لأنها تُحمّل عبر JavaScript، لذا يجب استخدام SharePoint REST API مع ترويسة Accept: application/json; odata=verbose؛ وبدونها يعيد الخادم Atom XML. الاستجابة مقسمة إلى d.results وربما d.__next للترقيم (قائمة News تضم 968 عنصرًا؛ الصفحة الأولى top=20 لا تجلب الأرشيف كله). بعض حقول الروابط داخل DescriptionAR/DescriptionEN/AttachmentFiles تحتاج بناء روابط مطلقة من ServerRelativeUrl أو newsId. واجهة /_api/web/webs تعيد 401 ولا توجد مواقع فرعية معلنة. لا حاجة إلى TLS غير متحقق أو ترويسات متصفح خاصة."
+}
