@@ -1,0 +1,27 @@
+{
+  "id": "mof",
+  "authority": "وزارة المالية",
+  "strategy": "html-listing",
+  "summary": "صفحة «الإعلانات والتعاميم» الرسمية تُخدم HTML ثابتًا (HTTP 200) دون ترويسات خاصة أو JavaScript، وتعرض 429 نتيجة على 27 صفحة (16 بطاقة لكل صفحة) مع تاريخ بصيغة YYYY/MM/DD ورابط تفصيلي على /w/<slug>. الترقيم يعمل من الخادم عبر معامل الاستعلام page_number_<collectionId>=N؛ ولا توجد خلاصة RSS/Atom ولا sitemap مفيد ولا واجهة JSON عامة.",
+  "listing": "https://www.mof.gov.sa/ar/announcements-and-circulars",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.mof.gov.sa/ar/announcements-and-circulars",
+      "kind": "listing",
+      "headers": [],
+      "note": "الصفحة الرسمية للإعلانات والتعاميم (الصفحة 1 من 27). لبقية الصفحات: https://www.mof.gov.sa/ar/announcements-and-circulars?page_number_d6352673-e973-9779-9b3a-aab003ab87d9=N حيث N=1..27."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.mof.gov.sa/w/saudi-ministry-of-finance-announces-intent-to-lease-a-site-for-business-that-serves-tea-and-light-snacks",
+      "https://www.mof.gov.sa/w/saudi-ministry-of-finance-extends-deadline-for-submitting-bids-to-lease-mini-market-location",
+      "https://www.mof.gov.sa/w/%D8%AA%D8%B9%D9%85%D9%8A%D9%85-%D8%A8%D8%B4%D8%A3%D9%86-%D8%A5%D8%AC%D8%B1%D8%A7%D8%A1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B9-%D8%A7%D9%84%D8%B4%D9%8A%D9%83%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%AF%D9%8A%D9%85%D8%A9-%D9%88%D8%A7",
+      "https://www.mof.gov.sa/ar/new-tenders-procurement-low/orders-decisions-circulars"
+    ],
+    "feeds": [],
+    "notes": "تم فحص الصفحة الحية: 429 نتيجة في 27 صفحة؛ الصفحة 1 تعرض «عرض 1 - 16 من 429» وفيها 16 بطاقة (العنوان في h3.general-card-title والتاريخ في p[data-lfr-editable-id=general-card-date] والرابط على /w/<slug>). الترقيم يُبنى عبر Liferay Collection ID d6352673-e973-9779-9b3a-aab003ab87d9: طلب ?page_number_d6352673-e973-9779-9b3a-aab003ab87d9=2 يعيد «عرض 17 - 32 من 429» و=27 يعيد «عرض 417 - 429 من 429». معظم العناصر إعلانات تأجير/رجيع وتظهر فيها تعاميم قليلة (مثل «تعميم بشأن إجراءات التعامل مع الشيكات القديمة والشيكات المفقودة» بتاريخ 2015/12/27). للتعاميم المرتبطة بنظام المنافسات توجد صفحة رسمية بديلة /ar/new-tenders-procurement-low/orders-decisions-circulars تقدم ملف أرشيف RAR واحد (/documents/d/group-328541/govtendandproclow-24-rar). كما تعرض /ar/rules-and-regulation مجلدات مكتبة مستندات (قرارات، مراسيم، تعليمات، تشريعات، قواعد وإجراءات، أنظمة، أدلة) بملفات PDF. لا توجد خلاصة RSS/Atom (rss.xml/rss/feed تعيد 404)، وsitemap.xml فهرس بـ320 خريطة فرعية جميعها ترجع جسمًا فارغًا (0 بايت)، و/api/jsonws متاح لكن لم تُعثر على واجهة JSON عامة لقائمة الإعلانات."
+  },
+  "limits": "قائمة الإعلانات والتعاميم الرسمية تحتوي أساسًا على إعلانات مناقصات/تأجير/رجيع وليس تعاميم تنظيمية بكثرة؛ يلزم تصفية العناوين بالكلمات المفتاحية (تعميم/قرار/آلية/ضوابط/قواعد) وتجاهل إعلانات التأجير. الترقيم ديناميكي في الواجهة لكنه يعمل من الخادم بمعامل page_number_<collectionId>، وعدد الصفحات محدد حاليًا بـ27 (16 عنصرًا/صفحة). روابط /w/ قد تكون مشفّرة URL وقد تكرر بمسافات/محارف خفية. لا توجد ملفات PDF مباشرة في القائمة (المستندات في صفحات /w/ أو صفحات الأنظمة واللوائح/المكتبة). التعاميم المالية المنشورة في أم القرى لا تظهر بالضرورة هنا وتُحصد من أم القرى. سمة sitemap.xml موجودة لكن خرائطها الفرعية فارغة، ولا يوجد RSS أو JSON API عام."
+}
