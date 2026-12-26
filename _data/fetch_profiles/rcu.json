@@ -1,0 +1,61 @@
+{
+  "id": "rcu",
+  "authority": "الهيئة الملكية لمحافظة العلا (RCU)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (Umbraco/ASP.NET) يعرض الوثائق التنظيمية والقرارات والأدلة في صفحة «الأدوات التنظيمية» /about-rcu/regulatory-pages كروابط PDF مباشرة عبر /getmedia/<guid>/<file>.pdf داخل HTML ثابت دون JavaScript أو ترويسات خاصة. تُضاف النسخة الإنجليزية /en/about-rcu/regulatory-pages (تضم نظام الهيئة Statute والنسخ الإنجليزية للقرارات) وصفحة أدلة المخططات الرئيسية /about-rcu/regulatory-pages/alula-masterplans-guidelines، وصفحة الأخبار/البيانات الصحفية /media-resources/news-press للإعلانات. لا توجد خلاصة RSS/Atom ولا واجهة JSON API؛ sitemap.xml يسرد صفحات فقط ولا يسرد ملفات PDF.",
+  "listing": "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.rcu.gov.sa/about-rcu/regulatory-pages",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة الأدوات التنظيمية العربية: 7 ملفات PDF رسمية (تنظيم الهيئة، قرار حظر القيادة خارج الطرق، الدليل الفني للإضاءة الخارجية، اشتراطات الرعي، مخالفات الغطاء النباتي، دليل مظلات المواقف، حقوق السياح) بروابط /getmedia/...pdf مباشرة."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/en/about-rcu/regulatory-pages",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "النسخة الإنجليزية من الأدوات التنظيمية: 8 ملفات PDF منها نظام الهيئة rcu-statute-english.pdf والنسخ الإنجليزية للقرارات والأدلة."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/about-rcu/regulatory-pages/alula-masterplans-guidelines",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "أدلة المخططات الرئيسية والتخطيط العمراني: 6 ملفات PDF (الدليل العام للتصميم العمراني، أدلة استعمالات الأراضي السكنية/التجارية/المرافق/الخدمات، دليل التصميم المعماري)."
+    },
+    {
+      "url": "https://www.rcu.gov.sa/media-resources/news-press",
+      "kind": "listing",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة الأخبار والبيانات الصحفية الرسمية (22 بيانًا في الصفحة الأولى مع ترقيم /media-resources/news-press/1..23) لرصد الإعلانات والقرارات المنشورة كأخبار."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.rcu.gov.sa/getmedia/74d47a42-d4e0-460b-b9c3-cf2074c1282c/RCU-Regulation-Arabic-1.pdf",
+      "https://www.rcu.gov.sa/getmedia/cdb2c86a-be54-43cd-ac51-f0bbd2478c4d/Regulatory-Guidelines-for-Parking-Sunshade-Canopies_1.pdf",
+      "https://www.rcu.gov.sa/getmedia/2879801d-1150-4ce3-acc7-430cff33d45e/Ban-Off-road-Driving-Activities-AR_1.pdf",
+      "https://www.rcu.gov.sa/getmedia/2b44cc54-5067-455f-87bf-0b51dd1426ec/RCU-External-Lighting-Resolution-and-Instructions-Arabic-(1).pdf",
+      "https://www.rcu.gov.sa/getmedia/f695c8af-2fa4-442f-91cd-48da838a5222/vegetation-Land-Violations-(1).pdf",
+      "https://www.rcu.gov.sa/getmedia/63e1eea1-7039-4e3e-a07c-850400e14658/Grazing-licenses-(2).pdf",
+      "https://www.rcu.gov.sa/getmedia/b6e80b2a-19c7-4b7c-8e72-a2981cc70c84/Tourist-Rights_AR.pdf",
+      "https://www.rcu.gov.sa/getmedia/209394fe-abec-4c7e-9dc2-7856b46a3e31/rcu-statute-english.pdf",
+      "https://www.rcu.gov.sa/getmedia/c81cea3a-3016-4fe5-b109-cc7cd0cbe68a/urban-design-general-guidelines-AR.pdf",
+      "https://www.rcu.gov.sa/getmedia/44afd64f-972d-4dc3-8a0e-b9c597ef13df/5-AR_architectural-design-guideline.pdf"
+    ],
+    "feeds": [],
+    "notes": "صفحة الأدوات التنظيمية العربية أعادت HTTP 200 بحجم ~149KB و7 روابط PDF فريدة تحت /getmedia/ (كل منها يعيد application/pdf، مثال RCU-Regulation-Arabic-1.pdf بحجم 1,718,187 بايت). النسخة الإنجليزية ~134KB و8 روابط PDF. صفحة أدلة المخططات ~139KB و6 روابط PDF. صفحة الأخبار ~295KB و22 رابط خبر/بيان. robots.txt يسمح بالزحف ويشير إلى https://www.rcu.gov.sa/sitemap.xml (~388KB، صفحات فقط دون ملفات PDF). المسارات /rss و/feed و/api/search و/umbraco/api و/rss.xml الفرعية ترجع 404؛ لا توجد خلاصة RSS/Atom ولا JSON API. الموقع خلف Cloudflare لكنه يستجيب لـ curl وcm.fetch_page دون ملفات تعريف ارتباط أو JavaScript. TLS يعمل دون -k."
+  },
+  "limits": "المحتوى صفحات HTML ثابتة مولّدة بـ Umbraco؛ لا حاجة لمتصفح. لا توجد تواريخ نشر على بطاقات الأدوات التنظيمية (التاريخ يُقرأ من PDF أو من الأخبار). بعض روابط PDF تحتوي أقواسًا ومسافات مشفّرة في المسار (مثل (1).pdf) فيجب عدم إعادة ترميزها خطأً عند التنزيل. صفحة الأخبار تعرض 22 عنصرًا فقط في الصفحة الأولى مع ترقيم /media-resources/news-press/<n> حتى 23؛ يجب تتبع الصفحات لاستكمال الأرشيف. لا توجد خلاصة RSS/Atom أو API؛ sitemap.xml لا يسرد ملفات PDF. لا تحتاج ترويسات خاصة عدا User-Agent متصفح، وTLS صالح دون -k."
+}
