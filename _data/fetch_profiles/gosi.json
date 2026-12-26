@@ -1,0 +1,47 @@
+{
+  "id": "gosi",
+  "authority": "المؤسسة العامة للتأمينات الاجتماعية",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي (واجهة Angular) لا يُرجع محتوى التعاميم/الإعلانات في HTML بل يحمّله من واجهة CMS الرسمية https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar التي تعيد كل الأخبار والإعلانات/التعاميم المنشورة (381 عنصرًا حتى 2026-12-24) كـ JSON مع العنوان والتاريخ والملخص وPageName، وتُستخدم GetNewsContent?lang=ar&pageName=<PageName> لجلب النص الكامل. تعمل بدون ترويسات خاصة أو WAF وتُعد أفضل من خلاصة RSS غير المتوفرة أو صفحات SPA الفارغة.",
+  "listing": "https://www.gosi.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetAllNewsList?lang=ar",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي: كل أخبار/إعلانات/تعاميم المؤسسة (NewsList: ID, Title, ArticleAbstract, ArticleDate, PageName, ArticleUrlImage) في طلب JSON واحد"
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetHomeNewsList?lang=ar",
+      "kind": "api",
+      "headers": [],
+      "note": "أحدث 5 عناصر فقط للفحص السريع الدوري"
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetMediaReleasesList?lang=ar",
+      "kind": "api",
+      "headers": [],
+      "note": "النشرات الإعلامية الرسمية مع روابط PDF (MediaReleasesList: Title, PdfUrl, ReleaseDate)"
+    },
+    {
+      "url": "https://cmsapi.gosi.gov.sa/api/SharePoint/GetNewsContent?lang=ar&pageName=0002122026",
+      "kind": "api",
+      "headers": [],
+      "note": "نص الخبر/الإعلان الكامل HTML عبر PageContent؛ استبدل pageName بقيمة PageName من GetAllNewsList"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/024122026",
+      "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/24122026",
+      "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/002412202600",
+      "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/0024122026",
+      "https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/0002122026",
+      "https://beta.gosi.gov.sa/news/0002122026"
+    ],
+    "feeds": [],
+    "notes": "GetAllNewsList?lang=ar يعيد ItemsCount=390 بينما NewsList يحتوي 381 عنصرًا فعليًا (الأحدث 2026-12-24: PageName=024122026 بعنوان معايير استحقاق القطاعات والمنشآت لدعم أجور السعوديين عبر ساند؛ والأقدم 2025-06-03). حقول العنصر: ID, Title, ArticleAbstract, ArticleDate (YYYY-MM-DD), PageName, ArticleUrlImage. رابط الخبر على الموقع القديم: https://www.gosi.gov.sa/ar/MediaCenter/News/NewsDetails/1/<PageName> (قوقعة SPA)، وعلى الموقع الجديد beta.gosi.gov.sa: /news/<PageName> (SSR كامل). واجهة GetNewsContent?lang=ar&pageName=<PageName> تعيد PageContent HTML. GetMediaReleasesList?lang=ar يعيد 3 نشرات مع PDF على cmsgosi.gosi.gov.sa. لا توجد خلاصة RSS/Atom؛ sitemap الموقع القديم https://www.gosi.gov.sa/assets/sitemap.xml (47 رابط EN ثابت) وsitemap الموقع الجديد https://beta.gosi.gov.sa/sitemap.xml (182 رابطًا ثابتًا) لا يتضمنان التعاميم/الأخبار. صفحات /ar/MediaCenter/News و/ar/SystemsAndRegulations ترجع قوقعة HTML ثابتة ~14.5KB بلا محتوى."
+  },
+  "limits": "المحتوى يُحمّل عبر JavaScript في www.gosi.gov.sa لذا لا يصح الاعتماد على HTML الصفحة مباشرة؛ يجب استخدام واجهة cmsapi.gosi.gov.sa/api/SharePoint/*. لا توجد ترقيم صفحات في GetAllNewsList (يعيد كل العناصر المتاحة مرة واحدة، ~195KB عربي/~175KB إنجليزي؛ lang=en يعيد 319 عنصرًا) وقد يختلف ItemsCount عن طول القائمة. التعاميم تُنشر ضمن الأخبار/الإعلانات وليس في قسم تعاميم مخصص، وقد يلزم تصفية العناوين/الملخصات بكلمات مثل تعميم/آلية/ضوابط/قرار. رابط التفاصيل على الموقع القديم قوقعة SPA فارغة؛ استخدم GetNewsContent أو نسخة beta.gosi.gov.sa/news/<PageName>. الواجهة عبر Cloudflare لكنها تعيد HTTP 200 بدون ترويسات أو مفاتيح API."
+}
