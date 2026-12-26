@@ -1,0 +1,242 @@
+{
+  "id": "sce",
+  "authority": "الهيئة السعودية للمهندسين (SCE)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جهة الهيئة السعودية للمهندسين (id=sce، method=manual، listing=https://www.saudieng.sa/Arabic/) ومكوّناتها المباشرة: بروفايل الجلب _data/fetch_profiles/sce.json (واجهتا SharePoint REST JSON لأخبار/إعلانات الهيئة + صفحة الأخبار HTML + صفحة الأنظمة HTML مع 23 رابط PDF)، والصفحة الرسمية www.saudieng.sa/Arabic/ التي تحوّل 302 إلى www.sce.gov.sa/Arabic/Pages/default.aspx، وطبقة common.py المشتركة. robots.txt على www.sce.gov.sa يعيد HTTP 200 (6,754 بايت مفكوكة) ويسمح ضمن User-agent: * بكل المسارات المستخدمة فعليًا وفق RFC 9309 longest-match (لا يوجد مسار Disallowed)، لكنه يعلن Crawl-delay: 30 وهو غير مطبّق برمجيًا في أي سكربت. شروط الاستخدام الرسمية (سياسة الاستخدام وإخلاء المسؤولية عربي/إنجليزي) متاحة HTTP 200 ولا تمنع الحصد الآلي بالاسم، لكنها تحصر البوابة في الاستخدام الشخصي، وتحظر أي وسيلة لاعتراض التشغيل الصحيح أو فرض حمل غير معقول، وتشترط طلبًا وموافقة مسبقة قبل إنشاء روابط إلكترونية للبوابة أو أي من محتوياتها، وتنص في بند حقوق الملكية على أنه «يمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة». لا توجد حاليًا أي تعاميم SCE في _data/circulars.json ولا ملفات SCE معاد استضافتها في assets/ (المستودع بلا مجلد assets أصلًا)؛ الأرشيف الحالي يكتفي بالفحص/الروابط والوصف ولا يعيد نشر PDF/HTML رسمي، لذلك الحكم conditional لا noncompliant. المخاطر القابلة للمعالجة: User-Agent متصفح Chrome مزيف (common.UA Chrome/122 وبروفايل Chrome/120)، غياب قراءة robots.txt وتطبيق Crawl-delay=30 برمجيًا، وجود insecure_fallback=True في common.fetch_page (لم يُستخدم لأن TLS متحقق ssl=0)، استخدام endpoint SharePoint _api/web/lists غير الموثّق كواجهة عامة بلا شروط API منشورة، وبند الروابط وحقوق النشر/الاستخدام الشخصي الذي يستلزم تجنّب إعادة استضافة أي PDF/HTML والحصول على إذن خطي عند الحاجة. ظهور SCE في لقطة بوادر (4 عناصر إخبارية/دليل، كلها مستبعدة ولا تعاميم فيها) يلامس مخالفة بوادر للبند 8(b) وهذا مسجّل كمسألة GLOBAL/SHARED لا تُستخدم لتحديد حكم sce لأن للجهة فاحصًا رسميًا مباشرًا وid ليس bawadir.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sce.json + docs/fetch/sce.md + verify_site_profile.py — واجهتا SharePoint REST JSON (/News/_api/web/lists/getbytitle('الصفحات')/items)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items?$select=Id,Title,ArticleStartDate,Modified,File/ServerRelativeUrl,File/Name&$expand=File&$orderby=ArticleStartDate%20desc&$top=50",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items?$select=Id,Title,ArticleStartDate,Modified,File/ServerRelativeUrl,File/Name&$expand=File&$filter=substringof%28%27%D8%AA%D8%B9%D9%85%D9%8A%D9%85%27%2CTitle%29%20or%20substringof%28%27%D8%B6%D9%88%D8%A7%D8%A8%D8%B7%27%2CTitle%29%20or%20substringof%28%27%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%27%2CTitle%29%20or%20substringof%28%27%D8%A5%D8%B9%D9%84%D8%A7%D9%86%27%2CTitle%29%20or%20substringof%28%27%D9%86%D8%B8%D8%A7%D9%85%27%2CTitle%29&$orderby=ArticleStartDate%20desc&$top=100"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.sce.gov.sa/robots.txt أعاد HTTP/1.1 200 OK وContent-Type: text/plain (755 بايت مضغوطة، 6,754 بايت مفكوكة، Last-Modified 2026-10-05). مجموعة User-agent: * تنص على Disallow لـ /Arabic/Courses/Pages/ و/English/Courses/Pages/ و/_layouts/ و/_catalogs/ و/_vti_bin/ و/sites/ و/personal/ مع Allow لملفات ثابتة داخل /_layouts و/_catalogs وCrawl-delay: 30؛ والتعليق يقول «Public pages and query-string URLs are crawlable unless excluded below». بمسارات /Arabic/MediaCenter/News/_api/... لا يطابق أي Disallow (أطول قاعدة مطابقة غير موجودة => مسموح ضمنيًا وفق RFC 9309)، واستعلامات $select/$expand/$filter/$orderby/$top ليست محظورة. www.saudieng.sa/robots.txt يعيد 302 إلى https://www.sce.gov.sa/robots.txt ثم 200 بنفس المحتوى. GPTBot وClaudeBot محظوران بالكامل لكن وكيلنا common.UA متصفح Chrome/122 فيطبق عليه مجموعة * وCrawl-delay 30. اختبار حي: الواجهتان أعادتا HTTP 200 application/json;odata=nometadata (9,131 و6,947 بايت مضغوطتين/30,346 و38,593 محفوظة) بـ50 و48 عنصرًا، وssl_verify_result=0 دون -k.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/PrivacyPolicy.aspx",
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/OpenData/Pages/OpenDataPolicy.aspx"
+      ],
+      "terms_findings": "سياسة الاستخدام وإخلاء المسؤولية (العربية HTTP 200 170,994 بايت محفوظة/48,762 منقولة؛ الإنجليزية HTTP 200 159,119/44,712) تنص: «تعتبر البوابة الإلكترونية للهيئة السعودية للمهندسين والتطبيقات التابعة لها متاحة لاستخدامك الشخصي»، و«تقر بالامتناع عما يلي: … استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة السعودية للمهندسين»، و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية». وتحت «استخدام الروابط»: «يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة السعودية للمهندسين أو أي من محتوياتها» و«يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة السعودية للمهندسين قبل إنشاء روابط إلكترونية لهذه البوابة». وتحت «حقوق الملكية»: «إن حقوق الطبع والنشر والمعلومات والمواد وكافة حقوق الملكية الفكرية … أصول تعود ملكيتها للهيئة أو جهات أخرى تابعة أو تتعامل مع الهيئة ويمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. وفي حال موافقة الهيئة الخطية، تجب الإشارة إلى بوابة الهيئة السعودية للمهندسين كمصدر». لا يوجد بند صريح يحظر scraping/crawling/bots بالاسم في صفحة الشروط أو الخصوصية (HTTP 200)؛ سياسة البيانات المفتوحة (HTTP 200) تتيح إعادة استخدام «6 مجموعات» من البيانات المفتوحة مجانًا بشرط ذكر المصدر «الهيئة السعودية للمهندسين» وعدم التحريف والاستخدام المشروع/التعليمي، ولا تشمل الأخبار أو التعاميم أو ملفات الأنظمة/PDF. لا توجد صفحة شروط API منشورة لواجهة SharePoint REST.",
+      "issues": [
+        "الواجهة /Arabic/MediaCenter/News/_api/web/lists/getbytitle(...)/items هي SharePoint REST endpoint عام غير موثّق كواجهة API للجمهور ولا توجد له شروط API/ترخيص منشورة؛ تعمل دون مصادقة ولا حجب",
+        "common.UA وترويسة البروفايل User-Agent متصفح Chrome مزيفان (Chrome/122 وChrome/120) وغير وصفيين لهوية t3meem",
+        "Crawl-delay: 30 معلن في robots.txt لمجموعة User-agent: * ولا يقرأه common.py أو verify_site_profile.py أو أي سكربت؛ الجلب المتتالي للواجهتين/المصادر لا ينتظر 30 ثانية",
+        "الشروط تحصر البوابة في الاستخدام الشخصي وتمنع نسخ/نشر المحتوى بطريقة تخالف ما نُشر لأجله أو لأهداف شخصية دون إذن خطي مسبق، وتشترط موافقة مسبقة للروابط الإلكترونية",
+        "common.fetch_page يحتفظ بـ insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ الاختبار الحي أثبت TLS سليمًا (ssl_verify_result=0) ولم يُستخدم -k"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/sce.json + docs/fetch/sce.md + inspect_websites.py — صفحة الأخبار HTML وصفحة الأنظمة وروابط PDF المكتشفة",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/default.aspx",
+        "https://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/updated-engineering-expert-services-regulations.aspx",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/OfficesCompanies.aspx",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/OfficesEngineeringCompanies.aspx",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/CompanyOfficesRegulation.aspx",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/Regulations-and-Conditions-Governing-Candidate-Introductions-in-Board-of-Directors-Elections.aspx",
+        "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/RegulationsAndProcedures-ar.pdf",
+        "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/sce-compliance-requirements-guideline-engineering-sector-ar.pdf",
+        "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/معايير_مزاولة_المهن_الهندسية.pdf",
+        "https://www.sce.gov.sa/Admin/NPDepartmentsDocs/ضوابط الاستقدام.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس https://www.sce.gov.sa/robots.txt (HTTP 200، Allow ضمني ضمن User-agent: *، Crawl-delay: 30). مسارات /Arabic/MediaCenter/News/Pages/default.aspx و/Arabic/MediaCenter/News/Pages/*.aspx و/Arabic/RegulationsAndProcedures/Pages/default.aspx و/Admin/NPDepartmentsDocs/*.pdf لا تطابق أي Disallow (المحظور فقط /Arabic/Courses/Pages/ و/English/Courses/Pages/ و/_layouts/ و/_catalogs/ و/_vti_bin/ و/sites/ و/personal/). اختبار حي: صفحة الأخبار HTTP 200 text/html (47,717 منقولة/188,228 محفوظة)، صفحة الأنظمة HTTP 200 (49,740/204,000) وفيها 23 رابط PDF فريدًا داخل window.open(...)، وعينة PDF /Admin/NPDepartmentsDocs/RegulationsAndProcedures-ar.pdf أعادت HTTP 200 application/pdf بحجم 161,510 بايت (نسخة حالية 2 صفحات) مع ssl_verify_result=0 دون -k. الموقع يفرض TLS متحققًا ولا يحتاج -k.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/OpenData/Pages/OpenDataPolicy.aspx"
+      ],
+      "terms_findings": "تنطبق سياسة الاستخدام وإخلاء المسؤولية نفسها على صفحات الأخبار وصفحة الأنظمة وملفات PDF: الاستخدام الشخصي، ومنع اعتراض التشغيل الصحيح، ومنع الحمل غير المعقول، واشتراط موافقة مسبقة للروابط، وحظر نسخ/نشر/استخدام المحتوى بما يخالف الغرض المنشور له أو لأهداف شخصية دون إذن خطي مسبق من الهيئة مع وجوب الإشارة إلى البوابة كمصدر عند الموافقة الخطية. سياسة البيانات المفتوحة لا تمنح ترخيصًا للأخبار أو الأنظمة/PDF (تخص 6 مجموعات بيانات مفتوحة فقط). الوضع الحالي: البروفايل يوثّق الروابط وregex لاستخراج 23 PDF من window.open فقط، ولا يوجد سكربت SCE مخصص ينزّل هذه الملفات أو يحفظ HTML في assets/؛ الأرشيف لا يحوي أي عنصر SCE.",
+      "issues": [
+        "وثائق البروفايل _data/fetch_profiles/sce.json وdocs/fetch/sce.md تعرض روابط إلكترونية مباشرة لبوابة الهيئة ومحتوياتها (صفحات أخبار و23 PDF) في مستودع عام؛ بند الروابط يشترط طلبًا وموافقة مسبقة قبل إنشاء روابط إلكترونية للبوابة أو أي من محتوياتها",
+        "إذا أُضيفت تعاميم SCE مستقبلًا عبر sync_originals/حفظ PDF أو لقطة HTML في assets/ فسيصطدم ذلك ببند حقوق الملكية الذي يحظر نسخ/نشر المحتوى لأهداف شخصية دون إذن خطي مسبق",
+        "صفحة الأنظمة تعرض 23 ملف PDF داخل window.open وليست href؛ أي استخراج آلي لها ينبغي ألا يتبعها بتحميل جماعي دون إذن وحسب Crawl-delay",
+        "لا يوجد RSS/Atom أو sitemap للأخبار/التعاميم (sitemap.xml بـ90 عنوان تنقّل فقط، 0 PDF)؛ لا حاجة لطلبات إضافية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py + probe_authorities.py + monitor.py + coverage_audit.py — فحص إدراج www.saudieng.sa/Arabic/ وما يتبعه",
+      "strategy": "authority-listing-inspection",
+      "urls": [
+        "https://www.saudieng.sa/Arabic/",
+        "https://www.sce.gov.sa/Arabic/Pages/default.aspx",
+        "https://www.sce.gov.sa/Arabic/AboutSCE/Pages/Regulations.aspx",
+        "https://www.saudieng.sa/Arabic/Inquiry/Pages/MembersSearch.aspx",
+        "https://www.saudieng.sa/English/Inquiry/Pages/MembersSearch.aspx",
+        "https://www.saudieng.sa/Arabic/HelpandSupport/SiteInfo/Pages/SiteMap.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.saudieng.sa/robots.txt يعيد HTTP 301/302 إلى https://www.sce.gov.sa/robots.txt (HTTP 200 بنفس قواعد User-agent: * وCrawl-delay: 30). مسار الإدراج /Arabic/ يعيد HTTP 302 إلى https://www.sce.gov.sa/Arabic/Pages/default.aspx (HTTP 200، 266,751 بايت) وهو مسموح؛ والمسارات المكتشفة/المفحوصة /Arabic/AboutSCE/Pages/Regulations.aspx و/Arabic/Inquiry/Pages/MembersSearch.aspx (عربي/إنجليزي) و/Arabic/HelpandSupport/SiteInfo/Pages/SiteMap.aspx أعادت جميعها HTTP 200 text/html (42-45KB) ومسموحة ضمن User-agent: * (لا Disallow يطابقها). robots.txt على apex sce.gov.sa لا يوجد (DNS لا يحل sce.gov.sa). الحالة المحفوظة _data/inspection_state.json (2026-12-22) تسجل status=ok، HTTP 200، 3 صفحات (/Arabic/Pages/default.aspx، /Arabic/AboutSCE/Pages/Regulations.aspx، /Arabic/RegulationsAndProcedures/Pages/default.aspx)، tls_insecure=false، new=[]، feeds=[].",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "صفحة الإدراج www.saudieng.sa/Arabic/ وشروط www.sce.gov.sa/terms المسماة «سياسة الاستخدام وإخلاء المسؤولية» تنص على أن البوابة متاحة للاستخدام الشخصي وأن الدخول إليها موافقة غير مشروطة على الشروط، وتحظر اعتراض التشغيل الصحيح أو الحمل غير المعقول، وتشترط موافقة مسبقة للروابط الإلكترونية، وتمنع نسخ/نشر المحتوى لأهداف شخصية دون إذن خطي. لا يوجد منع صريح للزحف الآلي/الروبوتات؛ الفحص الآلي الحالي محدود الحجم (صفحة إدراج + حتى صفحتين مكتشفتين + مصادر البروفايل) ولا يخزن محتوى SCE في الأرشيف العام.",
+      "issues": [
+        "inspect_websites.py يعمل في ci.sh/GitHub Actions يوميًا بـ ThreadPoolExecutor(12) لكل الجهات (96 مدخلًا) دون حد معدل/تأخير لكل مضيف ودون قراءة robots.txt أو Crawl-delay=30؛ طلبات SCE نفسها متسلسلة ومحدودة لكنها قد تتجاوز 30 ثانية بين الطلب والآخر",
+        "probe_authorities.py يجلب https://www.saudieng.sa/Arabic/ بـ ThreadPoolExecutor(8)، ثم يعتبر 3 روابط ليست خلاصات ضمن feeds في _data/authority_probe.json (MembersSearch لاحتوائها حروف r-s-S وSiteMap) ويعيد جلبها للتحقق من كونها feed — طلبات زائدة غير ضرورية على www.saudieng.sa",
+        "coverage_audit.py لا يجلب SCE مباشرة؛ يقرأ state/sweep_log المحلي فقط، ويُنشئ مصدر auth:sce من الإدراج",
+        "common.UA متصفح Chrome/122 مزيف وBROWSER_HEADERS تحاكي المتصفح؛ لا يستطيع الموقع تمييز بوت أرشيف وصفي",
+        "لا توجد خلاصة RSS/Atom لـ SCE في _data/feeds.json (0 ذكر لـ sce/saudieng)؛ sitemap.xml يعيد 200 (90 loc، 0 PDF) وغير مستخدم"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة في طلبات www.sce.gov.sa وwww.saudieng.sa",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.saudieng.sa/Arabic/",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items",
+        "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/default.aspx",
+        "https://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الطلبات المستخدمة عبر common.fetch_page إلى www.saudieng.sa وwww.sce.gov.sa تقع على مسارات robots.txt المسموحة ضمن User-agent: *؛ لا Disallowed (راجع مكوّنات SCE أعلاه). لكن common.py لا يقرأ robots.txt ولا يطبق أي Disallow أو Crawl-delay (بحث نصي في كل السكربتات: لا ذكر لـ robots أو Crawl-delay خارج verify_tos_profile.py)، وCrawl-delay المعلن 30 ثانية غير محترم برمجيًا. الاختبار الحي: tls_insecure=false وssl_verify_result=0 لجميع الطلبات دون curl -k.",
+      "crawl_delay_seconds": 30,
+      "terms_urls": [
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+        "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/PrivacyPolicy.aspx"
+      ],
+      "terms_findings": "common.fetch_page يجلب الصفحات/الـJSON بـ GET عام دون تسجيل دخول أو CAPTCHA أو paywall أو ترويسة API سرية، لكنه يستخدم User-Agent متصفح Chrome/122 مزيفًا (common.UA) وترويسات BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) توحي بمتصفح حقيقي، ولا يفحص robots.txt أو Crawl-delay. توجد أداة insecure_fallback=True مع SSL_RCS تعيد المحاولة بـ curl -k عند أي خطأ TLS؛ هي خطر سلوكي عام لكنها لم تُستخدم حيًا لأن TLS الموقع سليم. الشروط الرسمية تحظر اعتراض التشغيل الصحيح والحمل غير المعقول وتقيد النسخ/النشر؛ سلوك common الحالي متحفظ الحجم (كاش 900s، retries=1، timeout=35) ولا يبدو حملًا غير معقول لكنه غير ممتثل لـ Crawl-delay=30 ولا يستخدم وكيلًا وصفيًا.",
+      "issues": [
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36 متصفح مزيف غير وصفي، مع BROWSER_HEADERS التي تحاكي المتصفح",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق Disallow/Crawl-delay برمجيًا؛ الاعتماد على فحص يدوي فقط",
+        "insecure_fallback=True يسقط صامتًا إلى curl -k عند أخطاء TLS؛ لم يُستخدم حيًا لأن ssl_verify_result=0 لكن يجب تعطيله أو عدم استخدامه لهذا الموقع",
+        "الكاش 900s وretries=1 مهذبان نسبيًا، لكن لا يوجد حد معدل لكل مضيف ولا تأخير 30 ثانية بين الطلبات المتتابعة (inspect_websites/verify_site_profile/probe_authorities)",
+        "لا يوجد تجاوز WAF/TLS/CAPTCHA/login/paywall ولا ترويسات سرية؛ نقطة API الوحيدة غير الموثقة هي SharePoint REST /_api/web/lists"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — ظهور SCE في لقطة بوادر (4 عناصر إخبارية/دليل، كلها مستبعدة) [GLOBAL/SHARED]",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/sce?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/sce-8ed5ee1c45d7",
+        "https://bawadir.io/en/instruments/sce-a649f27ca574",
+        "https://bawadir.io/en/instruments/sce-dcf3dcee4483",
+        "https://bawadir.io/en/instruments/sce-e2e32cf86b51"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt (HTTP 200، 4,099 بايت، Allow: / ضمن User-agent: * مع Disallow لمسارات /api/ و/en/browse? وpartial=/count= وsignin/settings/digest/confirm/unsubscribe وبلا Crawl-delay). مسارات /en/regulators و/en/regulators/sce?... و/en/instruments/sce-* لا تطابق أي Disallow وفق RFC 9309 longest-match؛ لذلك robots يسمح بها. المسألة هنا شروط بوادر لا robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط https://bawadir.io/en/terms (HTTP 200، 7,743 بايت مضغوطة/23,919 مفكوكة) البند 8(b) تنص: «scrape, crawl, or use any robot or automated means to access the Service» ضمن «You agree not to»، والبند 8(a) يمنع «copy, republish, redistribute, sell, or sub-license the content other than for your own internal use». bawadir_probe.py يجلب /en/regulators و/en/regulators/sce?... آليًا بـ8 خيوط ضمن لقطة النافذة، وهذا مخالفة GLOBAL/SHARED موثقة في تدقيق id=bawadir. لا يعيد الأرشيف أي PDF/HTML من بوادر، وSCE يظهر في اللقطة بـ4 عناصر Press Release/guide جميعها disposition=excluded في coverage (0 archived، 0 gaps) ومصدرها الرسمي صفحات www.saudieng.sa/Arabic/MediaCenter/News/Pages/*.aspx. لأن id=sce ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر، لا تُستخدم هذه المخالفة لتحديد حكم sce.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py (وعبره inspect_websites/probe_authorities لمدخل bawadir) يخالف البند 8(b) من شروط بوادر بحصد آلي، والبند 8(a) بلقطة _data/bawadir_window.json المنشورة؛ مسجّل في تدقيق bawadir ولا يغيّر حكم sce",
+        "SCE يظهر في _data/bawadir_window.json بأربعة عناصر (3 Press Release + دليل ضوابط الخبرة) جميعها مستبعدة في _data/coverage.json/docs/COVERAGE.md ولا تعاميم مؤرشفة منها",
+        "لا اعتماد مباشر على بوادر كمصدر وحيد لـ SCE؛ البروفايل الرسمي المباشر موجود ومُختبر حيًا"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد الملفات والإعداد: _data/authorities.json يحتوي id=sce باسم «الهيئة السعودية للمهندسين (SCE)» method=manual وlisting=https://www.saudieng.sa/Arabic/ وbawadir_id=sce. _data/fetch_profiles/sce.json موجود (أُضيف في 2026-12-26) وdocs/fetch/sce.md موجود؛ _data/feeds.json لا يحوي أي خلاصة لـ sce أو saudieng. لا يوجد سكربت SCE مخصص؛ الجلب يتم عبر البروفايل وinspect_websites.py (يستدعيه monitor.py وci.sh/GitHub Actions) وverify_site_profile.py وprobe_authorities.py وعبر common.py. لا توجد مكوّنات arbiter/rufof لأن SCE غير موجود في _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json؛ ويظهر في _data/bawadir_window.json/coverage عبر بوادر فقط (4 عناصر مستبعدة).",
+    "جرد الـendpoints الحية المستخدمة (المضيفان الرسميان www.sce.gov.sa وwww.saudieng.sa، والأول يحوّل www.saudieng.sa → sce عبر 302، وapex sce.gov.sa لا يحل DNS):\n(1) SharePoint REST JSON: https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle('%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA')/items?...&$top=50 (أحدث 50) و...&$filter=substringof('تعميم',Title) or ...&$top=100 (48 عنصرًا) مع ترويسة Accept: application/json;odata=nometadata.\n(2) HTML: https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/default.aspx (21 بطاقة) وhttps://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx (23 رابط PDF في window.open).\n(3) الإدراج الرسمي: https://www.saudieng.sa/Arabic/ (302) وhttps://www.sce.gov.sa/Arabic/Pages/default.aspx (200)؛ والصفحات المكتشفة المحفوظة: https://www.sce.gov.sa/Arabic/AboutSCE/Pages/Regulations.aspx وhttps://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx.\n(4) probe_authorities يجلب كذلك روابط «feeds» False-positive: https://www.saudieng.sa/Arabic/Inquiry/Pages/MembersSearch.aspx و/English/Inquiry/Pages/MembersSearch.aspx و/Arabic/HelpandSupport/SiteInfo/Pages/SiteMap.aspx (كلها 200).\n(5) PDFs المكتشفة من صفحة الأنظمة (23): https://www.sce.gov.sa/Admin/NPDepartmentsDocs/RegulationsAndProcedures-ar.pdf (عينة حية 200 application/pdf 161,510 بايت)، CoordinationCommitteeRules.pdf، EngOfficesCompaniesClassification.pdf، EngOfficesGuide.pdf، EngineeringChaptersRules.pdf، ExamGuideline.pdf، ImplementingRegulationsOfTheProfessionalCompanisLaw.pdf، Professional-Accreditation-Guide-for-Engineering-Categories.pdf، SaudiBuildingCode.pdf، Sce-qualification-guide-for-experts-to-practice-engineering-expertise.pdf، SocialInsuranceSystem.pdf، Standardsforqualifyingandclassifyinginstitutes-ar.pdf، Trainer-Join-Standards-Ar.pdf، ZakatJebaya.pdf، ZakatTax.pdf، sce-compliance-requirements-guideline-engineering-sector-ar.pdf، sce-guide-professional-certifications-engineering-sector-2025.pdf، sce-guide-to-engineering-expertise.pdf، sce-training-programs-guide.pdf، Rules of Control and Inspection on the Engineering.pdf، دليل التسجيل و الدرجات للفنيين.pdf، ضوابط الاستقدام.pdf، معايير_مزاولة_المهن_الهندسية.pdf. هذه الروابط موثقة/مستخرجة بالـregex فقط ولا ينزّلها أي سكربت SCE حاليًا (sync_originals.py لا يخص SCE ولا توجد عناصر SCE مؤرشفة).\n(6) sitemap.xml معلن في robots: https://www.saudieng.sa/sitemap.xml → https://www.sce.gov.sa/sitemap.xml (200، 90 loc، 0 PDF، عنوانان أخبار فقط) وغير مستخدم؛ لا RSS/Atom/Next.js _next/data/Strapi/search proxy؛ الخلاصة /_layouts/15/RssFeed.aspx محظورة في robots وغير مستخدمة.",
+    "robots.txt الحي (2026-12-26): https://www.sce.gov.sa/robots.txt أعاد HTTP/1.1 200 OK text/plain، Last-Modified 2026-10-05، 755 بايت مضغوطة (6,754 مفكوكة). https://www.saudieng.sa/robots.txt وhttps://saudieng.sa/robots.txt يعيدان 301/302 إلى نفس الملف بنفس المحتوى؛ https://sce.gov.sa/robots.txt يفشل DNS (Could not resolve host). نص المجموعة المطبقة على وكيلنا (User-agent: * لأن common.UA متصفح Chrome/122 لا يطابق Googlebot/Bingbot/SiteAuditBot/GPTBot/ClaudeBot): Disallow: /Arabic/Courses/Pages/، /English/Courses/Pages/، /_layouts/، /_catalogs/، /_vti_bin/، /sites/، /personal/؛ Allow لملفات css/js/صور/خطوط داخل /_layouts و/_catalogs؛ Crawl-delay: 30؛ Sitemap: https://www.saudieng.sa/sitemap.xml. وفق RFC 9309 longest-match: /Arabic/، /Arabic/Pages/default.aspx، /Arabic/MediaCenter/News/_api/web/lists/... (بما فيها سلاسل الاستعلام)، /Arabic/MediaCenter/News/Pages/*.aspx، /Arabic/RegulationsAndProcedures/Pages/default.aspx، /Arabic/AboutSCE/Pages/Regulations.aspx، /Admin/NPDepartmentsDocs/*.pdf، /robots.txt، /sitemap.xml كلها مسموحة ضمنيًا (لا قاعدة Disallow تطابقها). المسارات المحظورة /Arabic/Courses/Pages/ و/_layouts/ و/_vti_bin/ غير مستخدمة. لا يوجد مسار Disallowed مستخدم؛ Crawl-delay=30 معلن ولا يطبّقه أي سكربت برمجيًا.",
+    "الشروط الرسمية الحية: الصفحة المعنونة «سياسة الاستخدام وإخلاء المسؤولية» على https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx (HTTP 200، 48,762 بايت منقولة) ونسختها الإنجليزية /English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx (HTTP 200، 44,712) مرتبطة في تذييل الصفحة الرئيسية. النصوص الحرفية: «تعتبر البوابة الإلكترونية للهيئة السعودية للمهندسين والتطبيقات التابعة لها متاحة لاستخدامك الشخصي» / «available for your personal use»؛ «تقر بالامتناع عما يلي: … استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة السعودية للمهندسين» / «Using any means, program, or procedure to intercept, or attempt to intercept, the correct operation»؛ «القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية» / «Taking any action that imposes an unreasonable or inappropriately large load»؛ «يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة السعودية للمهندسين أو أي من محتوياتها» مع «يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة السعودية للمهندسين قبل إنشاء روابط إلكترونية لهذه البوابة»؛ «إن حقوق الطبع والنشر والمعلومات والمواد وكافة حقوق الملكية الفكرية … أصول تعود ملكيتها للهيئة … ويمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. وفي حال موافقة الهيئة الخطية، تجب الإشارة إلى بوابة الهيئة السعودية للمهندسين كمصدر». لا يوجد أي بند صريح يحظر scraping/crawling/bots/automated access بالاسم. صفحة الخصوصية (HTTP 200، 2025/02/10) تعتبر جزءًا من الشروط ولا تذكر الزحف الآلي. سياسة البيانات المفتوحة (HTTP 200) تتيح «6 مجموعات» بيانات مفتوحة مجانًا للاستخدام مع ذكر المصدر «الهيئة السعودية للمهندسين» وعدم التحريف والاستخدام المشروع/التعليمي فقط، ولا تشمل الأخبار/الأنظمة/PDF. صفحة اتفاقية مستوى الخدمة (200) وصفحة اشتراطات التجديد (200) وصفحة سياسة الوصول للمعلومات (200) وسياسة المشاركة الإلكترونية (200) فُحصت ولا تمنح ترخيصًا للزحف أو إعادة النشر. منصة البيانات المفتوحة https://open.data.gov.sa/ar/publishers/3ff1ba74-09ba-46b1-b075-f470c8ce2875 تعيد 200 (SPA) وrobots.txt لها Allow: / فقط (72 بايت)؛ غير مستخدمة في أي سكربت SCE.",
+    "سلوك السكربتات الفعلي: لا يوجد أي استدعاء لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py أو coverage_audit.py أو probe_authorities.py (بحث نصي شامل). inspect_websites.py يجلب عبر ThreadPoolExecutor(12) لكل الجهات لكن طلبات الجهة الواحدة متسلسلة (مصادر البروفايل الأربعة ثم حتى رابطين مكتشفين) دون sleep/تأخير 30 ثانية؛ verify_site_profile.py --live يجلب أول 6 مصادر بكاش مؤقت فارغ بتسلسل؛ probe_authorities.py يستخدم ThreadPoolExecutor(8) ويجلب الإدراج ثم يتحقق من 3 «feeds» وهمية. common.fetch_page يستخدم UA متصفح Chrome/122 مزيفًا وترويسات BROWSER_HEADERS، كاش 900s، retries=1، timeout=35، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS. الاختبار الحي أظهر TLS سليمًا (ssl_verify_result=0، tls_insecure=false) لجميع الطلبات ولم يُستخدم -k. لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو تفضيلية؛ ترويسة Accept: application/json;odata=nometadata مطلوبة فقط لصيغة JSON. الواجهة /News/_api/web/lists/getbytitle('الصفحات')/items هي SharePoint REST داخلية غير موثقة كواجهة عامة ولا توجد لها شروط API منشورة، لكنها تعيد 200 دون مصادقة.",
+    "إعادة النشر/حقوق النشر: الأرشيف العام لا يعيد استضافة أي PDF أو HTML أو لقطة من SCE؛ لا يوجد مجلد assets/ في المستودع، ولا ذكر لـ sce/saudieng في _data/circulars.json أو _data/manual_items.json أو _data/feeds.json، وdocs/COVERAGE.md يسجل auth:sce بـ0 تعاميم (اختبار يدوي عبر لقطة بوادر: 4 إصدارات، other×3 وguide×1، جميعها مستبعدة). الموجود هو URLs في البروفايل/docs/fetch وinspection_state/authority_probe وروابط بوادر في _data/bawadir_window.json (4 عناصر Press Release مصدرها صفحات www.saudieng.sa الرسمية). هذا يقلل خطر حقوق النشر حاليًا لكنه لا يمنح ترخيصًا: أي إضافة مستقبلية تحفظ PDF كاملًا أو HTML snapshot في assets/ ستصطدم ببند حقوق الملكية (منع النسخ/النشر دون إذن خطي مسبق) وببند الاستخدام الشخصي.",
+    "مسألة GLOBAL/SHARED (بوادر): bawadir_probe.py في job=looted snapshot يجلب bawadir.io آليًا ويمثل مخالفة البند 8(b) من https://bawadir.io/en/terms («scrape, crawl, or use any robot or automated means to access the Service») والبند 8(a) بالنسبة للقطة المنشورة. هذه مسجلة في تدقيق id=bawadir ولا تُستخدم لحكم sce لأن id=sce ليس arbiter/bawadir/rufof وللجهة فاحص رسمي مباشر (البروفايل) وليس الاعتماد الحصري على المجمّع؛ ومع ذلك يُوصى بعدم الاعتماد على لقطة بوادر لمقارنة SCE والاكتفاء بالمصادر الرسمية.",
+    "اتساق الحالة المحفوظة: _data/inspection_state.json (sce، checked 2026-12-22T01:55:19، status=ok، HTTP 200، final_url=https://www.sce.gov.sa/Arabic/Pages/default.aspx، 3 صفحات، tls_insecure=false، feeds=[]) و_data/authority_probe.json (ok=true، HTTP 200، 264,181 بايت، capacity=page-no-circ، tls_insecure=false) و_data/coverage_summary.json (auth:sce candidates=1 excluded=1 gaps=0) و_data/sweep_log.json (sce: لا تعاميم داخل النافذة) متسقة مع السلوك أعلاه؛ الفحص الحي 2026-12-26 أعاد 200 لـ robots وlisting/الواجهتين وصفحتي HTML وصفحة الشروط عربي/إنجليزي وصفحات السياسات، مع TLS متحقق."
+  ],
+  "required_changes": [
+    "إضافة قراءة robots.txt برمجيًا وتطبيق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay=30 ثانية لـ www.sce.gov.sa وwww.saudieng.sa قبل كل طلب في common.fetch_page أو في مستدعيه (inspect_websites.py وverify_site_profile.py وprobe_authorities.py)؛ حالياً لا يوجد أي كود لـ robots/Crawl-delay رغم إعلان 30 ثانية.",
+    "استبدال common.UA المزيف (Chrome/122) وترويسة البروفايل User-Agent (Chrome/120) وترويسات BROWSER_HEADERS المحاكية للمتصفح بوكيل وصفي مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem; contact)» في common.py و_data/fetch_profiles/sce.json.",
+    "تعطيل insecure_fallback (curl -k) لهذا الموقع أو جعله خارج common.fetch_page افتراضيًا؛ TLS متحقق حيًا (ssl_verify_result=0) ولا حاجة لأي -k.",
+    "عدم تحويل أي PDF/HTML/lقطة من SCE إلى assets/ أو نشر نص كامل في المستودع العام؛ الاكتفاء بالبيانات الوصفية والروابط إلى المصدر الرسمي مع الإسناد، وطلب إذن خطي مسبق من الهيئة قبل أي إعادة نشر أو إنشاء روابط علنية واسعة وفق بندي الروابط وحقوق الملكية في سياسة الاستخدام وإخلاء المسؤولية.",
+    "إصلاح فحص feeds الوهمي في probe_authorities.py الذي يعيد جلب Arabic/English MembersSearch.aspx وSiteMap.aspx كأنها خلاصات بسبب مطابقة regex خاطئة (rss داخل MembersSearch وsitemap داخل SiteMap)، وإضافة استثناء يمنع طلبات زائدة على SCE.",
+    "توثيق/مراجعة استخدام SharePoint REST /_api/web/lists/getbytitle('الصفحات')/items كواجهة غير موثّقة: تقييد الاستخدام بالحد الأدنى من الصفحات/الحقول والاعتماد على الصفحات العلنية عند تعذّرها، وعدم إرسال طلبات متتابعة تفصل بينها أقل من 30 ثانية."
+  ],
+  "mitigations": [
+    "المسارات المستخدمة فعليًا كلها مسموحة في robots.txt (لا Disallowed) والموقع لا يحجب الجلب ولا يحتاج -k؛ TLS متحقق (ssl_verify_result=0).",
+    "لا يوجد حاليًا أي محتوى SCE معاد نشره أو محفوظ في assets/ أو _data/circulars.json؛ الأرشيف يكتفي بجرد/فحص وروابط مصدر رسمية، ما يبقي مخاطرة حقوق النشر محتملة مستقبلًا لا نشطة الآن.",
+    "سياسة البيانات المفتوحة تسمح بإعادة استخدام مجموعات البيانات المفتوحة الستة مع ذكر المصدر وعدم التحريف والاستخدام المشروع/التعليمي؛ يمكن الاعتماد عليها فقط للبيانات المفتوحة المنشورة في منصة البيانات المفتوحة وليس للأخبار/التعاميم/PDF.",
+    "تقليل الطلبات أكثر: استخدام كاش 900s الحالي، والاعتماد على البروفايل (4 مصادر) بدل زيارات discover إضافية، وتجنّب تحميل الـ23 PDF إلا عند الحاجة وبعد إذن/مراجعة.",
+    "إبقاء إسناد المصدر الرسمي (www.sce.gov.sa / www.saudieng.sa) في أي بيانات وصفية مستقبلية، وعدم الإيحاء بملكية محتوى الهيئة."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.sce.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /Arabic/Courses/Pages/\nDisallow: /English/Courses/Pages/\nDisallow: /_layouts/\nDisallow: /_catalogs/\nDisallow: /_vti_bin/\nDisallow: /sites/\nDisallow: /personal/\nAllow: /_layouts/*.css$\n...\nCrawl-delay: 30\n\nUser-agent: GPTBot\nDisallow: /\n\nUser-agent: ClaudeBot\nDisallow: /\n\nSitemap: https://www.saudieng.sa/sitemap.xml",
+      "note": "HTTP/1.1 200 OK text/plain، 755 بايت مضغوطة/6,754 بايت مفكوكة، Last-Modified Mon, 05 Oct 2026 04:34:36 GMT. www.saudieng.sa/robots.txt يعيد 302 إلى نفس الملف؛ sce.gov.sa بلا DNS. كل مسارات SCE المستخدمة (/Arabic/، /Arabic/MediaCenter/News/_api/...، /Arabic/MediaCenter/News/Pages/*.aspx، /Arabic/RegulationsAndProcedures/Pages/default.aspx، /Admin/NPDepartmentsDocs/*.pdf) لا تطابق أي Disallow وفق longest-match؛ Crawl-delay 30 لمجموعة * المطبقة على UA المتصفح."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+      "quote": "تعتبر البوابة الإلكترونية للهيئة السعودية للمهندسين والتطبيقات التابعة لها متاحة لاستخدامك الشخصي، ويخضع دخولك واستخدامك لهذه البوابة بما فيه الخدمات الإلكترونية لبنود سياسة الاستخدام وإخلاء المسؤولية ... باستخدامك لبوابة الهيئة السعودية للمهندسين، تقر بالامتناع عما يلي: ... استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة السعودية للمهندسين. القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة الهيئة السعودية للمهندسين. ... يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة السعودية للمهندسين أو أي من محتوياتها ... يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة السعودية للمهندسين قبل إنشاء روابط إلكترونية لهذه البوابة ... إن حقوق الطبع والنشر والمعلومات والمواد وكافة حقوق الملكية الفكرية المتوفرة والموجودة على بوابة الهيئة السعودية للمهندسين هي أصول تعود ملكيتها للهيئة أو جهات أخرى تابعة أو تتعامل مع الهيئة ويمنع منعاً باتاً نسخها أو نشرها أو استخدامها بطريقة تخالف ما نشرت لأجله أو أن تستغل لأهداف ومصالح شخصية دون إذن خطي مسبق من الهيئة. وفي حال موافقة الهيئة الخطية، تجب الإشارة إلى بوابة الهيئة السعودية للمهندسين كمصدر لتلك المعلومات خلال الاستخدام.",
+      "note": "HTTP 200 text/html، 48,762 بايت منقولة/170,994 محفوظة (2026-12-26). لا يوجد منع صريح لـ scraping/crawling/bots؛ توجد قيود الاستخدام الشخصي والاعتراض والحمل والروابط وحقوق الملكية/النسخ/النشر. الصفحة مرتبطة في تذييل الرئيسية."
+    },
+    {
+      "url": "https://www.sce.gov.sa/English/HelpandSupport/SiteInfo/Pages/UsagePolicyAndDisclaimer.aspx",
+      "quote": "The electronic portal of the Saudi Council of Engineers and its affiliated applications are available for your personal use ... Using any means, program, or procedure to intercept, or attempt to intercept, the correct operation of the Saudi Council of Engineers portal. Taking any action that imposes an unreasonable or inappropriately large load on the infrastructure ... you are prohibited from transferring, copying, or creating electronic links to the Saudi Council of Engineers portal or any of its contents ... You shall submit a specific request and obtain the approval of the Saudi Council of Engineers before creating electronic links to this portal ... it is strictly prohibited to copy, publish, or use them in a way that contradicts what they were published for or to be exploited for personal aims and interests without prior written permission from the Council. In the event of written approval from the Council, the Saudi Council of Engineers portal shall be referred to as the source of this information during use.",
+      "note": "HTTP 200 text/html، 44,712 بايت منقولة (2026-12-26). النسخة الإنجليزية «Terms of Use and Disclaimer» مطابقة للعربية وتؤكد القيود نفسها."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/HelpandSupport/SiteInfo/Pages/PrivacyPolicy.aspx",
+      "quote": "تُعد هذه السياسة جزءًا لا يتجزأ من شروط استخدامك للموقع الإلكتروني والتطبيقات والخدمات التابعة للهيئة السعودية للمهندسين ... بإمكانك استخدام البوابة الخارجية للهيئة والاستفادة منها دون الكشف عن هويتك ... تم إجراء آخر تحديث على سياسة الخصوصية بتاريخ 2025/02/10م.",
+      "note": "HTTP 200 (50,325 منقولة/181,032 محفوظة). سياسة خصوصية مرتبطة بالشروط، لا تمنع الحصد الآلي ولا تمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/HelpandSupport/OpenData/Pages/OpenDataPolicy.aspx",
+      "quote": "تتيح الهيئة السعودية للمهندسين بوابة للبيانات المفتوحة بغرض مشاركة المعرفة ... يتمكّن المهندسون والمهتمّون وأصحاب المكاتب والشركات الهندسية من الاستفادة من البيانات المنشورة واستخدامها حسب الحاجة والرغبة مع مراعاة متطلبات الرخص القانونية مثل حفظ الحقوق وذكر مصدر البيانات؛ توفر الهيئة بوابة مفتوحة تحتوي على 6 مجموعات مختلفة من البيانات ... يجب على مستخدم البيانات ذكر مصدر البيانات وعدم تحريفها ومراعاة حقوق الهيئة. يجب استخدام هذه البيانات في الأنشطة المشروعة والتعليمية فقط ... يجب عند استخدام البيانات ذكر مصدرها \"الهيئة السعودية للمهندسين\".",
+      "note": "HTTP 200 (45,627 منقولة/161,488 محفوظة). ترخيص إعادة استخدام مجموعات البيانات المفتوحة الست فقط مع الإسناد وعدم التحريف والاستخدام المشروع/التعليمي؛ لا يغطي الأخبار أو التعاميم أو الأنظمة/PDF. صفحة منصة البيانات المفتوحة https://open.data.gov.sa/ar/publishers/3ff1ba74-09ba-46b1-b075-f470c8ce2875 تعيد 200 (SPA 583 بايت) وrobots.txt لها «User-agent: *\\nAllow: /\\n\\nSitemap: ...» (72 بايت)."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/Eservices/Pages/ServiceLevelAgreement.aspx",
+      "quote": "تماشياً مع توجهات الهيئة السعودية للمهندسين للارتقاء بجودة الخدمات المقدمة إلى المستفيدين ... يجب على المستفيدين الالتزام بشروط ومتطلبات كل خدمة كما هو موضح في دليل الخدمات الإلكترونية.",
+      "note": "HTTP 200 (45,557 منقولة/178,151 محفوظة)؛ اتفاقية مستوى خدمة للخدمات الإلكترونية وليست شروط زحف/API. صفحة اشتراطات التجديد ClassificationRenewConditions.aspx أعادت 200 (45,189) ولا تتضمن شروط زحف."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/MediaCenter/News/_api/web/lists/getbytitle(%27%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A7%D8%AA%27)/items?$select=Id,Title,ArticleStartDate,Modified,File/ServerRelativeUrl,File/Name&$expand=File&$orderby=ArticleStartDate%20desc&$top=50",
+      "quote": "{\"odata.nextLink\":\"...\",\"value\":[{\"File\":{\"Name\":\"sce-detects-603-invalid-and-990-unaccredited-certificates-in-10-months.aspx\",\"ServerRelativeUrl\":\"/Arabic/MediaCenter/News/Pages/sce-detects-603-invalid-and-990-unaccredited-certificates-in-10-months.aspx\"},\"Id\":...,\"Title\":\"هيئة المهندسين تكشف 603 شهادات غير صحيحة و990 شهادة غير معتمدة خلال عشرة أشهر\",\"ArticleStartDate\":\"2026-11-16T21:00:00Z\",...}]}",
+      "note": "HTTP 200 application/json;odata=nometadata;streaming=true;charset=utf-8، 9,131 بايت مضغوطة/38,593 محفوظة، 50 عنصرًا مع odata.nextLink، ssl_verify_result=0. الواجهة المفلترة $filter=substringof... أعادت HTTP 200 بنفس النوع 6,947 بايت مضغوطة/30,346 محفوظة و48 عنصرًا (أحدثها updated-engineering-expert-services-regulations.aspx بتاريخ 2026-11-14T21:00:00Z)."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/MediaCenter/News/Pages/default.aspx",
+      "quote": "HTTP 200 text/html; charset=utf-8؛ 47,717 بايت منقولة/188,228 محفوظة؛ العنوان: أخبار الهيئة السعودية للمهندسين",
+      "note": "صفحة الأخبار/الإعلانات المصيَّرة على الخادم (21 بطاقة)؛ مربوطة كأحد fetch_urls في البروفايل. robots يسمح بها."
+    },
+    {
+      "url": "https://www.sce.gov.sa/Arabic/RegulationsAndProcedures/Pages/default.aspx",
+      "quote": "window.open('https://www.sce.gov.sa/Admin/NPDepartmentsDocs/RegulationsAndProcedures-ar.pdf','_blank') ... 23 رابط PDF فريدًا داخل window.open (CoordinationCommitteeRules.pdf، EngOfficesCompaniesClassification.pdf، ... ضوابط الاستقدام.pdf، معايير_مزاولة_المهن_الهندسية.pdf)",
+      "note": "HTTP 200 text/html؛ 49,740 بايت منقولة/204,000 محفوظة. عينة PDF أعادت HTTP 200 application/pdf بحجم 161,510 بايت (2 صفحات) مع ssl_verify_result=0. لا يوجد سكربت SCE ينزّل هذه الملفات أو يعيد نشرها حاليًا."
+    },
+    {
+      "url": "https://www.saudieng.sa/Arabic/",
+      "quote": "HTTP/1.0 302 Moved Temporarily -> Location: https://www.sce.gov.sa/Arabic/Pages/default.aspx (HTTP 200، 266,751 بايت، title الهيئة السعودية للمهندسين)",
+      "note": "رابط الإدراج الرسمي في _data/authorities.json؛ يُستخدم في probe_authorities.py وفي الحالة القديمة لـ inspect_websites.py. الحالة المحفوظة تسجل 3 صفحات ناجحة وtls_insecure=false."
+    },
+    {
+      "url": "https://www.saudieng.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml؛ 90 عنوان <loc> (2 أخبار فقط، 0 PDF؛ أولها https://www.saudieng.sa/Arabic/Pages/default.aspx)",
+      "note": "معلن في robots.txt لكنه غير مستخدم في أي سكربت؛ ينتهي إلى https://www.sce.gov.sa/sitemap.xml. لا يقدم خلاصة أخبار/تعاميم."
+    },
+    {
+      "url": "https://www.saudieng.sa/Arabic/Inquiry/Pages/MembersSearch.aspx",
+      "quote": "HTTP 200 text/html 45,498 بايت؛ English/Inquiry/Pages/MembersSearch.aspx 200 42,522؛ HelpandSupport/SiteInfo/Pages/SiteMap.aspx 200 45,753",
+      "note": "تظهر في _data/authority_probe.json ضمن feeds لمدخل sce بسبب مطابقة regex خاطئة (حروف r-s-S داخل MembersSearch وsitemap داخل SiteMap)، ويجلبها probe_authorities.py للتحقق من الخلاصات؛ مسموحة في robots لكنها طلبات زائدة."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 7,743 بايت مضغوطة/23,919 مفكوكة (2026-12-26). مخالفة bawadir_probe.py للبند 8(b) مسألة GLOBAL/SHARED موثقة في تدقيق bawadir ولا تُستخدم لحكم sce؛ SCE يظهر في لقطة بوادر بـ4 عناصر Press Release/guide جميعها مستبعدة في coverage ولا تعاميم مؤرشفة."
+    }
+  ]
+}
