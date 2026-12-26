@@ -1,0 +1,37 @@
+{
+  "id": "misa",
+  "authority": "وزارة الاستثمار",
+  "strategy": "html-with-headers",
+  "summary": "قسم التعاميم الرسمي https://misa.gov.sa/circulars/ (وصفحته العربية /ar/circulars/) هو صفحة WordPress ثابتة تعرض روابط PDF مباشرة تحت قسم «المعايير الدولية والعقوبات المالية المتعلقة بتمويل الإرهاب وغسل الأموال» (تعميم Circulars ودليل Guide). الصفحة لا تحتاج JavaScript لكنها تحجب الطلبات بلا User-Agent متصفح (HTTP 403)، لذا يكفي إرسال ترويسة User-Agent: Mozilla/5.0. لا تحتوي الصفحة على خلاصة RSS للتعاميم ولا على قائمة أرشيف أوسع؛ الإعلانات الرسمية فارغة حالياً.",
+  "listing": "https://misa.gov.sa/circulars/",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://misa.gov.sa/circulars/",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "صفحة التعاميم الإنجليزية الرسمية (WordPress page ID 3666، آخر تعديل 2026-09-18)؛ تعرض روابط ملفات PDF المباشرة تحت class=\"dga-card__title\" (Circulars وGuide)."
+    },
+    {
+      "url": "https://misa.gov.sa/ar/circulars/",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "النسخة العربية الرسمية لنفس صفحة التعاميم (التعاميم ودليل) مع نفس ملفي PDF؛ تُستخدم للتحقق أو كبديل عند الحاجة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://misa.gov.sa/app/uploads/2026/01/5198.pdf",
+      "https://misa.gov.sa/app/uploads/2026/01/%D8%AF%D9%84%D9%8A%D9%84-%D8%AA%D8%B7%D8%A8%D9%8A%D9%82-%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%87%D8%AF%D9%81%D8%A9-%D8%A7%D9%84%D8%A3%D9%85%D9%85%D9%8A%D8%A9-%D9%88%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A%D8%A9-%D8%B0%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D9%84%D8%A9-%D8%A8%D8%AC%D8%B1%D9%8A%D9%85%D8%A9-%D8%A7%D9%84%D8%A5%D8%B1%D9%87%D8%A7%D8%A8-%D9%88%D8%AA%D9%85%D9%88%D9%8A%D9%84%D9%87-%D8%AA%D8%AD%D8%AF%D9%8A%D8%AB-%D9%A8-%D9%8A%D9%86%D8%A7%D9%8A%D8%B1_-1.pdf"
+    ],
+    "feeds": [],
+    "notes": "صفحة /circulars/ أعادت HTTP 200 (~158KB) وروابط PDF مباشرة: 5198.pdf بعنوان Circulars (HTTP 200، application/pdf، 213799 بايت، صفحة واحدة) وملف الدليل العربي (HTTP 200، 450233 بايت، 15 صفحة). النسخة العربية /ar/circulars/ تعيد نفس الملفين بعنوانين «التعاميم» و«دليل». صفحة /media-center/announcements/ تقول «There are no announcements available»، والأخبار في /media-center/latest-news/ لا تتضمن تعاميم. WordPress REST: https://misa.gov.sa/wp-json/wp/v2/pages/3666 يعيد نفس المحتوى مع روابط PDF لكنه يبدأ بـ UTF-8 BOM؛ وhttps://misa.gov.sa/wp-json/wp/v2/pages?slug=circulars يعيد صفحة واحدة (3666). لا توجد خلاصة RSS للتعاميم: /feed/ لأخبار الموقع فقط و/circulars/feed/ خلاصة تعليقات فارغة. sitemap.xml (post/page/category) يسرد الصفحات والأخبار فقط ولا يسرد ملفات PDF. robots.txt يطلب Crawl-delay: 30. الطلب بدون User-Agent متصفح يعيد HTTP 403 بحجم 134 بايت (صفحة 403 Forbidden). TLS يتحقق بنجاح (TLS 1.3) وwww.misa.gov.sa يفشل في مصافحة TLS."
+  },
+  "limits": "قسم التعاميم الرسمي بسيط جداً: صفحة ثابتة تعرض ملفين PDF فقط (تعميم مجمّع 5198.pdf ودليل الإجراءات) ولا يوجد أرشيف تعاميم مؤرخ أو ترقيم صفحات أو خلاصة RSS للتعاميم. يلزم إرسال User-Agent متصفح وإلا يرجع 403، ويلتزم بفاصل زحف لا يقل عن 30 ثانية حسب robots.txt. ملف 5198.pdf صفحة واحدة (يُرجّح مسح ضوئي/صورة) فلا يعتمد استخراج نصه آلياً دون OCR. لا يعمل wp-json مع json.loads المباشر بسبب BOM؛ إن استخدم كبديل يجب إزالة BOM (utf-8-sig). الأخبار في /feed/ وsitemap لا تحتوي تعاميم حالياً."
+}
