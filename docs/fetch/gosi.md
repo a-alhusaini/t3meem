@@ -59,6 +59,35 @@ Sample response fields from `GetAllNewsList?lang=ar`:
 - Cloudflare-fronted API returns `200` without special headers; respect polite
   scheduling and caching (responses include `cache-control: max-age=14400`).
 
+## Compliance (link-only archive)
+
+- robots.txt is enforced programmatically in `common.fetch_page` (RFC 9309
+  longest-match, honest `t3meem-archive/1.0 (+contact)` UA — no browser
+  impersonation, per-host Crawl-delay/polite delay, strict TLS with no silent
+  `curl -k`). Current state: `www.gosi.gov.sa` (empty `Disallow`) and
+  `beta.gosi.gov.sa` (`Allow: /`) allow all used paths; `cmsapi`/`cmsgosi`
+  robots return 404 → treated as "unavailable/allowed" per RFC 9309. No
+  Crawl-delay on any host; re-check periodically for changes.
+- Archive records for GOSI items must stay **link-only**: official source
+  link + attribution to «المؤسسة العامة للتأمينات الاجتماعية» + short excerpt
+  only. Never re-host or download PDFs from `cmsgosi.gosi.gov.sa`, full
+  `PageContent` HTML, or SSR snapshots from `beta.gosi.gov.sa` without prior
+  written permission — the site's terms forbid distributing site material and
+  any other use without prior written permission, and forbid modifying it.
+- Do not add `auto_ingest`/`sync_originals` for gosi; keep `EXCLUDE_EXT .pdf`
+  (no automatic PDF downloads).
+- Rate: fetch the four profile sources sequentially at low cadence, cache 900s
+  (respect the API's `cache-control: max-age=14400`), `retries=1`; do not call
+  `GetNewsContent` for every `PageName` in one batch.
+- The terms also forbid using any part of the site on another site or linking
+  other sites to it without prior written permission — prefer textual
+  references/manual verification over publishing `gosi.gov.sa` links in public
+  t3meem material until written permission is obtained.
+- Keep plain GET without headers/keys for the official `cmsapi` interface; do
+  not extend to undocumented endpoints or bypass WAF/CAPTCHA/login. Any future
+  GOSI document must preserve the official source link, attribution, and must
+  not imply official endorsement or be used commercially.
+
 ## Proof command
 
 ```bash
