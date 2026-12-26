@@ -1,0 +1,43 @@
+{
+  "id": "chambers",
+  "authority": "الغرف التجارية (تعاميم منقولة)",
+  "strategy": "html-listing",
+  "summary": "صفحة التعاميم الرسمية لغرفة الشرقية (chamber.org.sa/chamber-service/isc/memos/) تُعرض من الخادم بصيغة HTML مع ترقيم صفحات (?page=N، حتى 423 صفحة) وروابط مباشرة لصفحات التعاميم، وكل صفحة تعميم تحتوي تاريخًا في <time datetime> ورابط PDF مباشر تحت /documents/. لا توجد خلاصة RSS/Atom، لذا فإن حصد قائمة HTML والانتقال إلى صفحات التعاميم هو الطريقة الرسمية الأفضل.",
+  "listing": "https://www.chamber.org.sa/chamber-service/isc/memos/",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36",
+    "Accept-Language: ar"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية لقائمة التعاميم (HTML من الخادم، 12 تعميمًا في الصفحة) مع ترقيم عبر ?page=N؛ الرابط الأصلي بدون / الأخير يعيد تحويل 301 إلى هذا العنوان."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/?page=2",
+      "kind": "section",
+      "headers": [],
+      "note": "نموذج صفحة الترقيم التالية؛ كل تعميم يظهر برابط /chamber-service/isc/memos/<slug>/ وتاريخ بصيغة <time datetime=\"YYYY-MM-DD\">."
+    },
+    {
+      "url": "https://www.chamber.org.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "فهرس خرائط الموقع الرسمي (sitemapindex) كخيار مكتشف إضافي، وليس بديلًا عن قائمة التعاميم المرقمة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9-%D9%85%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D9%86%D8%B5%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF/",
+      "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%AF%D8%AE%D9%88%D9%84-%D8%A7%D9%84%D9%85%D9%82%D8%A7%D8%A8%D9%84-%D8%A7%D9%84%D9%85%D8%A7%D9%84%D9%8A-%D9%84%D8%AA%D8%B1%D8%A7%D8%AE%D9%8A%D8%B5-%D8%A7%D9%86%D8%B4%D8%B7%D8%A9-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D8%A7%D9%84%D8%A8%D8%B1%D9%8A/",
+      "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%AA%D8%AE%D9%81%D9%8A%D8%B6%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D9%8A%D9%86/",
+      "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A8%D8%AF%D8%A1-%D8%AA%D8%AD%D9%82%D9%8A%D9%82-%D9%85%D9%83%D8%A7%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%A7%D8%BA%D8%B1%D8%A7%D9%82-%D8%B6%D8%AF-%D9%88%D8%A7%D8%B1%D8%AF%D8%A7%D8%AA-%D8%A7%D9%84%D9%85%D9%85%D9%84%D9%83%D8%A9-%D9%85%D9%86-%D9%85%D9%86%D8%AA%D8%AC-%D8%A7%D9%84%D8%AF%D8%AC%D8%A7%D8%AC-%D8%A7%D9%84%D9%85%D8%AC%D9%85%D8%AF/",
+      "https://www.chamber.org.sa/documents/3044/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9_%D9%85%D9%86_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D9%85%D9%86%D8%B5%D8%A9_%D8%AA%D8%AC%D8%A7%D8%B1_%D8%AA%D8%B3%D9%88%D9%8A%D9%82_%D8%AE%D8%AF%D9%85%D8%A9_%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF_-_1604.pdf"
+    ],
+    "feeds": [],
+    "notes": "القائمة تعرض 12 تعميمًا في الصفحة مع ترقيم href=\"?page=2\" حتى ?page=423، وتواريخ مثل 2026-12-23. صفحة التعميم الأولى تعيد HTML بحجم ~68KB وتحتوي <time datetime=\"2026-12-23\"> ورابط PDF مباشر /documents/3044/...pdf. لا توجد خلاصة RSS/Atom (rss.xml و/feed/ يعيدان 404)، ولا واجهة JSON API معلنة؛ robots.txt يحظر /api/ ويشير إلى sitemap.xml. توجد نسخة إنجليزية موازية: https://www.chamber.org.sa/en/chamber-service/home/memos/."
+  },
+  "limits": "الموقع متاح عبر HTTPS بدون حجب WAF أو حاجة لمتصفح (يرد الخادم waitress بصفحة HTML كاملة). القائمة مقسمة إلى 423 صفحة ويجب حصدها تسلسليًا عبر ?page=N مع احترام مهلة مناسبة. الموقع يخص غرفة الشرقية (chamber.org.sa) ويمثل التعاميم المنقولة المنشورة هناك وليس كل الغرف السعودية. تواريخ التعاميم تظهر في وسم <time datetime> وليست داخل نص الرابط، وروابط PDF تحت مسار /documents/ بأسماء عربية مُرمّزة."
+}
