@@ -1,0 +1,265 @@
+{
+  "id": "mawani",
+  "authority": "الهيئة العامة للموانئ",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "تدقيق حي لموقع الهيئة العامة للموانئ (mawani.gov.sa) أظهر أن robots.txt (HTTP 200، 6714 بايت، متطابق على mawani.gov.sa وwww.mawani.gov.sa) يبدأ بـ User-agent: * ثم Disallow: / ويسمح بمسارات محددة فقط، كما يمنع صراحةً /api/ و/mawani-api/. واجهة Strapi المستخدمة فعليًا في البروفايل وharvest_mawani.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py على المسار /api/circulars محجوبة بـ Disallow: /api/ وفق أطول تطابق في RFC 9309، وملفات PDF تحت /uploads/ محجوبة أيضًا لأنها لا تطابق أي Allow وتبقى تحت Disallow: /. لا يوجد Crawl-delay. شروط الاستخدام (/terms) وسياسة الاستخدام الآمن والخصوصية (/privacy-policy) بلا بند صريح يمنع الحصد الآلي، لكنهما يمنعان إعادة إنتاج المواد المملوكة/المرخصة (البند 3) والاستخدام غير المصرح به (البند 5)، ويشترطان موافقة خطية مسبقة لعمل وصلة إلى الموقع من موقع آخر (البند 7)؛ والأرشيف يعيد استضافة 6 ملفات PDF كاملة و6 لقطات HTML علنًا مع إسناد رابط المصدر. الحكم noncompliant بسبب الاستخدام النشط لمسارات robots-disallowed، مع تسجيل مكوّن آربيتر المشترك (GLOBAL/SHARED) لأنه يغطي الموانئ دون أن يحدد الحكم.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mawani.json — fetch_urls[0] (واجهة Strapi /api/circulars)",
+      "strategy": "json-api",
+      "urls": [
+        "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
+        "https://mawani.gov.sa/api/circulars?populate=*&locale=ar",
+        "https://mawani.gov.sa/api/circulars"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "https://mawani.gov.sa/robots.txt يعيد HTTP 200 (text/plain، 1253 بايت مضغوطًا/6714 بايت مفكوكًا). المجموعة الوحيدة User-agent: * تحتوي Disallow: / ثم Disallow: /api/ وDisallow: /mawani-api/ وDisallow: /cgi-bin/، ولا يوجد أي Allow يطابق /api/. وفق RFC 9309 (أطول تطابق) فإن /api/ (5 octets) يتغلب على Disallow: / (1 octet) => /api/circulars محجوب. نسخة www.mawani.gov.sa/robots.txt متطابقة تمامًا (diff فارغ). لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy",
+        "https://mawani.gov.sa/assets/translation-BKmE9Jsm.js",
+        "https://mawani.gov.sa/assets/translation-Duj6GhW5.js"
+      ],
+      "terms_findings": "صفحتا /terms و/privacy-policy تعيدان HTTP 200 (هيكل SPA) والنصوص في ملفَي الترجمة. لا يوجد بند يمنع صراحةً bots/scraping/crawling، لكن شروط الاستخدام تنص: «إن أي استخدام غير مصرح به لموقع الإنترنت هذا قد يؤدي إلى نشوء مطالبة بدفع تعويضات عن أضرار و/أو يشكل مخالفة جنائية»، و«تحظر إعادة إنتاج هذه المواد فيما عدا بموجب شروط إشعار حقوق الملكية المحفوظة»، و«لا يجوز لك عمل وصلة إلى موقع الإنترنت هذا من موقع إنترنت آخر أو من مستند بدون موافقة خطية مسبقة من الموانئ السعودية». لا توجد شروط API منفصلة؛ واجهة Strapi مستخدمة من الواجهة الأمامية لكن robots.txt يمنع مسار /api/ صراحةً.",
+      "issues": [
+        "المسار /api/circulars المستخدم في fetch_urls[0] محجوب صراحةً بـ Disallow: /api/ في robots.txt لوكيلنا (common.UA)",
+        "البروفايل يعتمد كليًا على واجهة Strapi خلفية (/api/) بدل المسار العام المسموح /regulations/circulars",
+        "لا يوجد فحص robots.txt أو Crawl-delay في common.fetch_page قبل الطلب"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/mawani.json — discovered PDF URLs تحت /uploads/",
+      "strategy": "pdf-download",
+      "urls": [
+        "https://mawani.gov.sa/uploads/temym_rqm_43_leam_2026m_2482_5e78e92d7c.pdf",
+        "https://mawani.gov.sa/uploads/temym_rqm_42_2605_affbec47bf.pdf",
+        "https://mawani.gov.sa/uploads/temym_rqm_41_27dee6752c.pdf",
+        "https://mawani.gov.sa/uploads/temym_rqm_40_leam_2026m_ca4016028b.pdf"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "في robots.txt لا توجد قاعدة Allow لـ /uploads/؛ المسار /uploads/<file>.pdf يطابق فقط Disallow: / (1 octet) في مجموعة User-agent: * => محجوب وفق RFC 9309. لا يوجد Crawl-delay. التحقق الحي لـ /uploads/temym_rqm_41_27dee6752c.pdf أعاد HTTP 200 (application/pdf، 1142523 بايت) رغم الحجب في robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy",
+        "https://mawani.gov.sa/assets/translation-BKmE9Jsm.js"
+      ],
+      "terms_findings": "شروط الاستخدام (البند 3) تنص على أن الموقع يحتوي مواد مملوكة للهيئة أو مرخّصة لها وتشمل «التصميم والتخطيط والمظهر العام والرسومات. تحظر إعادة إنتاج هذه المواد فيما عدا بموجب شروط إشعار حقوق الملكية المحفوظة»، والبند 5 يحذر من «أي استخدام غير مصرح به»، والبند 7 يشترط «موافقة خطية مسبقة من الموانئ السعودية» لعمل وصلة إلى الموقع. لا يوجد إذن صريح بحصد أو إعادة نشر ملفات PDF.",
+      "issues": [
+        "ملفات /uploads/*.pdf محجوبة في robots.txt (Disallow: / بلا Allow لـ /uploads/)",
+        "البروفايل يوثّق هذه الروابط كأصول مكتشفة، والأرشيف يعيد استضافة نسخ PDF كاملة منها علنًا"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/harvest_mawani.py + monitor.py + coverage_audit.py — الحاصد المباشر وفحص الدفتر",
+      "strategy": "json-api",
+      "urls": [
+        "https://mawani.gov.sa/api/circulars",
+        "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
+        "https://mawani.gov.sa/uploads/temym_rqm_43_leam_2026m_2482_5e78e92d7c.pdf"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "كل استدعاءات harvest_mawani.collect() تذهب إلى https://mawani.gov.sa/api/circulars?... وrobots.txt يمنع /api/ صراحةً (Disallow: /api/، أطول تطابق 5 octets مقابل Disallow: /). روابط media_url المبنية على /uploads/ محجوبة كذلك بـ Disallow: /. لا يوجد Crawl-delay؛ والفحص الحي أكد HTTP 200 للـ API وPDF رغم الحجب.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/assets/translation-BKmE9Jsm.js"
+      ],
+      "terms_findings": "لا بند صريح للحصد الآلي، لكن البند 5 «إن أي استخدام غير مصرح به لموقع الإنترنت هذا قد يؤدي إلى نشوء مطالبة بدفع تعويضات عن أضرار و/أو يشكل مخالفة جنائية» والبند 3 «تحظر إعادة إنتاج هذه المواد» والبند 7 اشتراط موافقة خطية مسبقة للوصلات تنطبق كتحفّظات. الحاصد يبني روابط /uploads/ التي يعيد auto_ingest تنزيلها لاحقًا.",
+      "issues": [
+        "harvest_mawani.py يستخدم واجهة Strapi الداخلية المحجوبة /api/circulars كمصدر وحيد",
+        "monitor.py وcoverage_audit.py يستدعيان harvest_mawani.collect() دوريًا فيكرران الوصول للمسار المحجوب",
+        "الحاصد لا يفحص robots.txt ولا Crawl-delay ويعتمد UA متصفح مموّه من common.UA",
+        "طلب الصفحات متتابع (3 صفحات × 100 حاليًا) مع كاش 900 ثانية، أي حجم منخفض لكن دون إذن مسار"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/auto_ingest.py --source mawani — تنزيل وإعادة نشر PDF/HTML",
+      "strategy": "archive-republish",
+      "urls": [
+        "https://mawani.gov.sa/uploads/temym_rqm_41_27dee6752c.pdf",
+        "https://mawani.gov.sa/regulations/circulars"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "auto_ingest.py --source mawani ينزّل x['pdf'] من https://mawani.gov.sa/uploads/... عبر curl -A UA؛ ومسار /uploads/ محجوب في robots.txt بموجب Disallow: / فقط دون Allow مطابق. رابط الصفحة /regulations/circulars مسموح به (Allow: /regulations/circulars$) لكن التنزيل الفعلي للأصل يتم من مسار محجوب.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy",
+        "https://mawani.gov.sa/assets/translation-BKmE9Jsm.js"
+      ],
+      "terms_findings": "البند 3 من شروط الاستخدام: «يحتوي موقع الإنترنت هذا على مواد مملوكة لنا أو لدينا ترخيص باستخدامها... تحظر إعادة إنتاج هذه المواد فيما عدا بموجب شروط إشعار حقوق الملكية المحفوظة»؛ البند 5 يحذر من الاستخدام غير المصرح به؛ البند 7: «لا يجوز لك عمل وصلة إلى موقع الإنترنت هذا من موقع إنترنت آخر أو من مستند بدون موافقة خطية مسبقة من الموانئ السعودية». تنزيل PDF الأصلي وإعادة نشره في assets/pdf ثم GitHub Pages قد يشكل إعادة إنتاج علنية دون إذن، مع وجود إسناد ورابط مصدر لكن دون موافقة خطية موثقة.",
+      "issues": [
+        "auto_ingest ينزّل ملفات PDF كاملة من مسار /uploads/ المحجوب في robots.txt",
+        "الأرشيف العام (GitHub Pages) يعيد استضافة 6 ملفات PDF كاملة و6 لقطات HTML لموانئ (مثل assets/pdf/mawani-circulars-0001.pdf بحجم 2068927 بايت في git HEAD) مع روابط «الأصل (PDF)» و«صفحة المصدر المحفوظة»",
+        "شروط الاستخدام تمنع إعادة إنتاج المواد وتشترط موافقة خطية مسبقة للوصلات؛ الإسناد وحده لا يعالج هذين البندين"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py — طبقة HTTP والفحص والإثبات الحي",
+      "strategy": "http-client",
+      "urls": [
+        "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
+        "https://mawani.gov.sa/regulations/circulars",
+        "https://mawani.gov.sa/robots.txt"
+      ],
+      "robots": "partial",
+      "robots_evidence": "المسار العام /regulations/circulars مسموح (Allow: /regulations/circulars$ طوله 22 مقابل Disallow: /)، و/terms و/privacy-policy و/assets/ و/sitemap.xml مسموحة أيضًا. لكن inspect_websites._profile_sources وverify_site_profile.live_proof يستخدمان fetch_urls[0] = /api/circulars المحجوب بـ Disallow: /api/؛ لذلك الحالة partial. لا يوجد Crawl-delay في robots.txt.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "الفحص الحي لـ /terms و/privacy-policy أعاد HTTP 200 (SPA)؛ لا بند خاص بالحصد الآلي، لكن تنطبق بنود إعادة الإنتاج (3) والاستخدام غير المصرح به (5) واشتراط الموافقة للوصلات (7). طبقة common.py لا تجلب robots.txt ولا تحترم Crawl-delay، وتستخدم UA مموّهًا «Mozilla/5.0 ... Chrome/122.0 Safari/537.36» مع Accept-Language وUpgrade-Insecure-Requests. TLS يتحقق طبيعيًا لـ mawani (ssl_verify_result=0) ولم يُفعّل fallback -k؛ retries=1؛ كاش 900 ثانية؛ inspect_websites يوزّع الطلبات على 12 خيطًا للجهات المختلفة.",
+      "issues": [
+        "inspect_websites.py وverify_site_profile.py يطلبان /api/circulars المحجوب تلقائيًا من البروفايل",
+        "common.UA مموّه كمتصفح Chrome 122 بدل وكيل وصفي صادق",
+        "لا يوجد فحص RFC 9309 لـ robots.txt ولا احترام لـ Crawl-delay قبل الجلب",
+        "common.fetch_page يملك fallback غير آمن TLS (-k) افتراضيًا للقراءة العامة رغم أن mawani.gov.sa يتحقق بشهادة سليمة؛ يجب ألا يُستخدم -k لهذا المضيف"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json (listing) + docs/fetch/mawani.md + profile listing — الصفحة الرسمية /regulations/circulars",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mawani.gov.sa/regulations/circulars",
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt (HTTP 200 على mawani.gov.sa وwww.mawani.gov.sa) يسمح بالمسار عبر Allow: /regulations/circulars$ (22 octet) وAllow: /terms$ وAllow: /privacy-policy$، وهي تتغلب على Disallow: / (1 octet). لا يوجد Crawl-delay. الصفحة تعيد HTTP 200 (text/html، هيكل SPA 3232 بايت مضغوطًا/9789 بايت) ولا تحتوي التعاميم في HTML.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://mawani.gov.sa/terms",
+        "https://mawani.gov.sa/privacy-policy"
+      ],
+      "terms_findings": "شروط الاستخدام تصرّح بأن المحتويات «لمعلوماتك العامة واستخدامك العام فقط»، وتمنع إعادة الإنتاج (البند 3) والاستخدام غير المصرح به (البند 5) وتشترط موافقة خطية مسبقة لعمل وصلة إلى الموقع من موقع آخر (البند 7). الصفحة الرسمية بذاتها مسموحة في robots.txt لكنها SPA بلا بيانات تعاميم في HTML.",
+      "issues": [
+        "الصفحة الرسمية مسموحة لكنها لا تعرض التعاميم في HTML؛ الاعتماد عليها وحدها يتطلب حصدًا من أصول مسموحة أو إذنًا رسميًا للـ API",
+        "رابط المصدر الرسمي في الأرشيف يستوفي الإسناد، لكن البند 7 يشترط موافقة خطية مسبقة لعمل وصلة من موقع آخر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "harvest_arbiter.py + _data/arbiter_items.json / law.arbiter.sa — مجمّع مشترك (GLOBAL/SHARED؛ الموانئ تظهر فيه)",
+      "strategy": "aggregator",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/mawani-circulars-0001",
+        "https://law.arbiter.sa/robots.txt",
+        "https://law.arbiter.sa/about",
+        "https://law.arbiter.sa/privacy"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://law.arbiter.sa/robots.txt يعيد HTTP 200 (text/plain، 125 بايت): User-agent: * / Allow: / / Disallow: /admin / Disallow: /account / Disallow: /api/؛ مسارات /circulars و/circular/mawani-circulars-0001 لا تطابق أي Disallow. لا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/about",
+        "https://law.arbiter.sa/privacy",
+        "https://law.arbiter.sa/terms"
+      ],
+      "terms_findings": "https://law.arbiter.sa/about (HTTP 200) يصف المنصة بأنها «ناقلٌ للمنشور الرسمي مع تحسينات عرض وبحث... ونبقي المصدر الرسمي مرجعًا مرفقًا في كل صفحة»؛ /privacy يعيد HTTP 200 ولا يتضمن منعًا للحصد الآلي؛ /terms يعيد HTTP 404. لم يُعثر على بند يمنع الزحف الآلي أو إعادة النشر في الصفحات المتاحة. هذه مخالفة/مكوّن مشترك GLOBAL/SHARED لا يحدد حكم mawani لأن للجهة حاصدًا رسميًا مباشرًا.",
+      "issues": [
+        "GLOBAL/SHARED: arbiter authority يذكر الموانئ ضمن تغطيته وlaw.arbiter.sa/circulars يعرض mawani-circulars-0001/0004؛ _data/arbiter_items.json يضم 6 عناصر من الهيئة العامة للموانئ",
+        "لقطات HTML المعاد استضافتها في الأرشيف لموانئ مأخوذة من صفحات law.arbiter.sa/circular/mawani-circulars-000x وليس من mawani.gov.sa مباشرة",
+        "هذا المكوّن المشترك لا يُستخدم لتحديد حكم mawani (id=mawani له حاصد رسمي مباشر)"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "robots.txt على mawani.gov.sa وwww.mawani.gov.sa متطابق (HTTP 200، 6714 بايت): User-agent: * مع Disallow: / افتراضي، وAllow لمسارات محددة تنتهي بـ $، وDisallow: /api/ و/mawani-api/؛ لا يوجد Crawl-delay.",
+    "المسار /api/circulars (واجهة Strapi) المستخدم في البروفايل وharvest_mawani.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py محجوب بـ Disallow: /api/ وفق أطول تطابق RFC 9309 (5 octets > 1).",
+    "ملفات PDF تحت /uploads/ المحجوبة لا تطابق أي Allow وتبقى تحت Disallow: /؛ استخدامها في discovered بالبروفايل وفي media_url/auto_ingest محجوب كذلك.",
+    "المسار /regulations/circulars مسموح (Allow: /regulations/circulars$)، لكنه هيكل React SPA بلا تعاميم في HTML؛ /terms و/privacy-policy و/sitemap.xml و/assets/ مسموحة أيضًا.",
+    "لا توجد خلاصة RSS/Atom لموانئ في _data/feeds.json ولا خلاصة تعاميم مكتشفة؛ harvest_feeds.py غير منطبق على mawani. sitemap.xml يعيد HTTP 200 ولا يتضمن روابط تعاميم.",
+    "سلوك الحاصد: common.UA متصفح مموّه (Chrome/122)، لا فحص robots.txt ولا Crawl-delay، لا تجاوز CAPTCHA/login/paywall، TLS يتحقق سليمًا (لا -k فعليًا لموانئ) رغم وجود fallback -k في common.py، طلبات متسلسلة قليلة (3 صفحات API حاليًا) مع كاش 900 ثانية.",
+    "شروط الاستخدام /terms وسياسة الاستخدام الآمن والخصوصية /privacy-policy (HTTP 200، نصوصهما في assets/translation-*.js): لا بند صريح يمنع scraping/bots، لكن البند 3 يمنع إعادة إنتاج المواد المملوكة/المرخصة إلا وفق إشعار حقوق الملكية، والبند 5 يحذر من الاستخدام غير المصرح به، والبند 7 يشترط موافقة خطية مسبقة من الموانئ السعودية لعمل وصلة إلى الموقع من موقع آخر. لا توجد شروط API/open-data منفصلة على موقع الهيئة.",
+    "إعادة النشر: git HEAD يتضمن 6 ملفات PDF كاملة لموانئ تحت assets/pdf/mawani-circulars-0001..0006.pdf (مثال 2068927 بايت) و6 لقطات HTML تحت assets/html/ (مثال 28046 بايت لصفحة arbiter)؛ الموقع العام يعرض روابط «الأصل (PDF)» و«صفحة المصدر المحفوظة» مع إسناد رابط المصدر الرسمي https://mawani.gov.sa/regulations/circulars.",
+    "المكوّن المشترك law.arbiter.sa يغطي الموانئ (6 عناصر في _data/arbiter_items.json وظهور mawani-circulars-0001/0004 في /circulars)، وrobots.txt يسمح بالمسارات ولم يُعثر على منع حصد في /about أو /privacy (/terms 404)؛ يسجّل GLOBAL/SHARED ولا يحدد الحكم. mawani لا يظهر كـ regulator في _data/bawadir_window.json ولا يوجد فهرس rufof له في watch_state."
+  ],
+  "required_changes": [
+    "إيقاف استخدام واجهة Strapi المحجوبة https://mawani.gov.sa/api/circulars (وكل مسارات /api/ و/mawani-api/) في fetch_profile وharvest_mawani.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py فورًا؛ إما الاعتماد على مسار مسموح أو الحصول على إذن/تفويض كتابي رسمي من الهيئة للـ API وتوثيقه.",
+    "إيقاف تنزيل ملفات /uploads/*.pdf المحجوبة في auto_ingest.py والبروفايل (media_url)؛ وعدم طلب أي مسار غير مسموح في robots.txt.",
+    "مراجعة وإزالة/تعليق إعادة الاستضافة العلنية الكاملة لملفات PDF والـ HTML الخاصة بموانئ (assets/pdf/mawani-circulars-*.pdf وassets/html/mawani-circulars-*.html) حتى الحصول على موافقة كتابية؛ والتحول إلى نموذج link-only/metadata مع رابط رسمي وإسناد واضح، والامتثال للبند 7 (موافقة خطية مسبقة للوصلات) والبند 3 (حظر إعادة الإنتاج).",
+    "إضافة بوابة فحص robots.txt وفق RFC 9309 (أطول تطابق) في common.fetch_page قبل أي طلب، مع احترام Crawl-delay إن وجد، ورفض/تخطي مصادر البروفايل المحجوبة تلقائيًا.",
+    "تعديل UA المشترك أو توفير UA وصفي صادق لحاصد موانئ (مثل t3meem-archive/1.0 مع رابط المشروع) بدل انتحال متصفح Chrome، ومنع fallback -k لمضيفات تتحقق شهاداتها مثل mawani.gov.sa.",
+    "تحديث _data/fetch_profiles/mawani.json وdocs/fetch/mawani.md ليعكسا عدم قانونية/حجب المسارات الحالية وإزالة توثيق الاعتماد على /api/circulars و/uploads كطريقة حصد."
+  ],
+  "mitigations": [
+    "تعليق monitor.py وcoverage_audit.py وauto_ingest.py --source mawani مؤقتًا إلى أن يُعتمد مصدر مسموح أو يُمنح إذن كتابي من الهيئة.",
+    "الإبقاء على رابط المصدر الرسمي والإسناد الظاهر في كل عنصر، وإضافة إشعار حقوق/مصدر صريح، وتجنب إعادة استضافة PDF الأصلي (ربط رسمي بدل نسخة محلية).",
+    "إبطاء الطلبات (فاصل زمني ≥ ثانية بين الصفحات) والإبقاء على الكاش (TTL 900 ثانية) وتقليل التكرار الدوري.",
+    "إبقاء التحقق من TLS مفعّلًا لـ mawani.gov.sa وعدم استخدام -k إلا باستثناء موثق لجهة أخرى.",
+    "إضافة اختبارات تحقق robots لـ common.fetch_page وverify_tos_profile/CI تضمن عدم إضافة مسارات محجوبة مستقبلًا."
+  ],
+  "evidence": [
+    {
+      "url": "https://mawani.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /\n...\nAllow: /regulations/circulars$\n...\nDisallow: /api/\nDisallow: /mawani-api/\nDisallow: /cgi-bin/",
+      "note": "HTTP 200 text/plain (6714 bytes decompressed). No Crawl-delay. Longest-match RFC 9309: /api/circulars matches Disallow: /api/ (5) => Disallowed; /uploads/*.pdf matches only Disallow: / (1) => Disallowed; /regulations/circulars matches Allow: /regulations/circulars$ (22) => Allowed."
+    },
+    {
+      "url": "https://www.mawani.gov.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /\n...\nDisallow: /api/",
+      "note": "HTTP 200 text/plain (6714 bytes decompressed); diff with non-www robots.txt is empty (identical rules)."
+    },
+    {
+      "url": "https://mawani.gov.sa/api/circulars?populate=*&locale=ar&pagination%5BpageSize%5D=100&pagination%5Bpage%5D=1&sort=ReleaseDate:desc",
+      "quote": "\"meta\":{\"pagination\":{\"page\":1,\"pageSize\":100,\"pageCount\":3,\"total\":205}}",
+      "note": "HTTP 200 application/json; x-ratelimit-remaining: 99; robots.txt says Disallow: /api/ so this in-use endpoint is Disallowed despite technical accessibility."
+    },
+    {
+      "url": "https://mawani.gov.sa/regulations/circulars",
+      "quote": "<!DOCTYPE html> ... <div id=\"root\"></div> (React SPA shell, no circulars in HTML)",
+      "note": "HTTP 200 text/html (3232 bytes compressed / 9789 bytes); Allowed by robots.txt via Allow: /regulations/circulars$."
+    },
+    {
+      "url": "https://mawani.gov.sa/uploads/temym_rqm_41_27dee6752c.pdf",
+      "quote": "HTTP 200 application/pdf; size_download=1142523 bytes",
+      "note": "Official PDF fetch succeeds technically but /uploads/ is Disallowed in robots.txt (no Allow rule, falls under Disallow: /). Repository git HEAD also tracks full copies assets/pdf/mawani-circulars-0001.pdf (2068927 bytes) .. 0006 and HTML snapshots, publicly linked by index.html as الأصل (PDF) / صفحة المصدر المحفوظة with source link https://mawani.gov.sa/regulations/circulars."
+    },
+    {
+      "url": "https://mawani.gov.sa/terms",
+      "quote": "HTTP 200 text/html SPA shell; content from https://mawani.gov.sa/assets/translation-BKmE9Jsm.js",
+      "note": "Footer labels it Terms and Conditions / شروط وأحكام استخدام موقع الإنترنت. No separate API or open-data terms on mawani.gov.sa; Open Data footer link goes to external https://open.data.gov.sa/ar/datasets?searchValue=للموانئ."
+    },
+    {
+      "url": "https://mawani.gov.sa/assets/translation-BKmE9Jsm.js",
+      "quote": "terms.items.3: يحتوي موقع الإنترنت هذا على مواد مملوكة لنا أو لدينا ترخيص باستخدامها. تشمل هذه المواد، دون حصر، التصميم والتخطيط والمظهر العام والرسومات. تحظر إعادة إنتاج هذه المواد فيما عدا بموجب شروط إشعار حقوق الملكية المحفوظة والذي يشكل جزءا لا يتجزأ من هذه الشروط والأحكام. | terms.items.5: إن أي استخدام غير مصرح به لموقع الإنترنت هذا قد يؤدي إلى نشوء مطالبة بدفع تعويضات عن أضرار و/أو يشكل مخالفة جنائية. | terms.items.7: لا يجوز لك عمل وصلة إلى موقع الإنترنت هذا من موقع إنترنت آخر أو من مستند بدون موافقة خطية مسبقة من الموانئ السعودية.",
+      "note": "HTTP 200 application/javascript (Arabic translation chunk, 123017 decoded chars). No explicit bots/scraping clause; reproduction/unauthorized-use/linking-consent clauses are the relevant terms."
+    },
+    {
+      "url": "https://mawani.gov.sa/assets/translation-Duj6GhW5.js",
+      "quote": "terms.items.3: This web site contains material owned by us or our license to use it... Prohibit the reproduction of these materials with the exception of a notice under the terms of the rights of property saved... | terms.items.5: Any unauthorized use of this website may give rise to a claim for compensation for damages and / or constitutes a criminal offense. | terms.items.7: You may not work and a link to this website from another website or document without prior written consent of the Saudi Ports.",
+      "note": "HTTP 200 application/javascript (English translation chunk)."
+    },
+    {
+      "url": "https://mawani.gov.sa/privacy-policy",
+      "quote": "في شروط الاستخدام: «إن أي استخدام غير مصرح به للموقع الإلكتروني قد يؤدي إلى نشوء مطالبة بدفع تعويضات عن أضرار أو يشكل مخالفة جنائية» و«لا يمكنك إضافة رابط لهذا الموقع الإلكتروني من موقع إلكتروني آخر أو من مستند بدون موافقة خطية مسبقة من الهيئة العامة للموانئ»",
+      "note": "HTTP 200 text/html SPA shell (Safe Usage and Privacy Policy). Disclaimer says information is for general information only and no warranties; personal-data privacy sections not anti-scraping."
+    },
+    {
+      "url": "https://mawani.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml (1168 bytes); 58 static URLs, no circular detail URLs",
+      "note": "No RSS/Atom feed found and _data/feeds.json has no mawani entry; harvest_feeds.py does not touch mawani."
+    },
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/",
+      "note": "HTTP 200 text/plain (125 bytes); no Crawl-delay. /circulars and /circular/mawani-circulars-0001 allowed. GLOBAL/SHARED aggregator component (authority appears in arbiter coverage/snapshot: 6 mawani items in _data/arbiter_items.json; law.arbiter.sa/circulars lists mawani-circulars-0001/0004). Not used to set mawani verdict."
+    },
+    {
+      "url": "https://law.arbiter.sa/about",
+      "quote": "ناقلٌ للمنشور الرسمي مع تحسينات عرض وبحث. لا نعدّل مضمون نظام ولا نضيف رأيًا إليه... ونبقي المصدر الرسمي مرجعًا مرفقًا في كل صفحة.",
+      "note": "HTTP 200 text/html; /privacy HTTP 200 has no scraping prohibition; /terms HTTP 404. No aggregator ToS violation found."
+    }
+  ]
+}
