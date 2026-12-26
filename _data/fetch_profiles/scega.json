@@ -1,0 +1,60 @@
+{
+  "id": "scega",
+  "authority": "الهيئة العامة للمعارض والمؤتمرات",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي الجديد (www.scega.gov.sa) تطبيق Angular أحادي الصفحة (SPA) بلا خلاصة RSS/Atom ولا sitemap.xml ولا robots.txt ولا قسم مخصص للتعاميم؛ الصفحات العامة مثل /h-news-list و/instructions-for-services تعيد قوقعة HTML فقط. الواجهة الرسمية الخلفية هي /api على نفس المضيف: GET /api/News يعيد جميع الأخبار/الإعلانات (3 عناصر) مع الحقول nameAr وdescriptionAr وnewsDate وid، ويمكن ترقيمها بـ POST /api/News/GetWithPaging?pageNumber=1&pageSize=100&orderBy=NewsDate&sortDir=DESC، والتفاصيل الكاملة في GET /api/News/{id}. كما يعرض GET /api/file-configuration سجل الملفات الرسمية (نماذج وتقارير بأزواج key/value base64) وتُنزَّل الملفات عبر GET /api/fileupload/Download?AttachmentsId=<value>. النصوص التنظيمية الثابتة (قواعد وإجراءات إقامة المعارض والمؤتمرات والمحاضرات وورش العمل) مضمّنة في أصول الترجمة /assets/i18n/ar.json وفي حِزم JavaScript للصفحات /instruction-details*؛لذلك فالأفضل هو حصد إعلانات الأخبار من JSON API ومتابعة صفحات القواعد والملفات الرسمية مباشرةً. TLS صحيح على www فقط؛ النطاق القديم scega.gov.sa يفشل في TLS، ولا تلزم ترويسات خاصة.",
+  "listing": "https://www.scega.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.scega.gov.sa/api/News",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة الأخبار/الإعلانات الرسمية (GET، HTTP 200 application/json ~11.7KB): status=200 وdata[] من 3 عناصر بالحقول id, nameAr, description, descriptionAr, newsDate, isActive, ishomeShow, icon. كل عنصر يقابل صفحة /h-news-details/{id} وواجهة التفاصيل /api/News/{id}. تعمل بلا ترويسات خاصة."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/News/GetActiveOrHomeShownServicesAsync?IsActive=true&IsHomeShow=true",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة الأخبار النشطة المعروضة في الصفحة الرئيسية (GET، HTTP 200 JSON)؛ تعيد العناصر نفسها (id 47,46,40) بصيغة data[]."
+    },
+    {
+      "url": "https://www.scega.gov.sa/api/file-configuration",
+      "kind": "json-api",
+      "headers": [],
+      "note": "سجل الملفات الرسمية (GET، HTTP 200 JSON، 14 عنصرًا): id, key, value (Base64 لاسم ملف GUID)، category=file|report. يشمل النماذج (ACCOUNT_UPDATE_FORM_AR/EN, SPEAKERS_FORM_AR/EN, CIVIL_DEFENSE_FORM_AR/EN, CYBERSECURITY_FORM_AR/EN) والتقارير/الأدلة (EXHIBITION_AND_CONFERENCE_AR/EN, GUIDE_BUILD_OPERATE_AR/EN, ANNUAL_REPORT_2025_AR/EN). التنزيل عبر https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=<value>."
+    },
+    {
+      "url": "https://www.scega.gov.sa/instructions-for-services",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «القواعد والإجراءات» الرسمية (HTTP 200 لكنها قوقعة Angular SPA ~30.7KB بلا محتوى في HTML). محتواها يُحمّل من حِزم JS و/assets/i18n/ar.json، وتربط 7 صفحات: /instruction-details (المحاضرات والاجتماعات وورش العمل)، /instruction-details2 (المعارض التعريفية)، /instruction-details4 (المعارض التجارية)، /instruction-details5 (المؤتمرات)، /instruction-details6 (المعارض التجارية/تنزيل PDF)، /instruction-details7 (معارض السلع الاستهلاكية)، وشروط ترخيص المراكز (/instruction-details3). يلزم متصفح/جافاسكربت أو قراءة الأصل ar.json."
+    },
+    {
+      "url": "https://www.scega.gov.sa/assets/i18n/ar.json",
+      "kind": "json-api",
+      "headers": [],
+      "note": "ملف الترجمة الرسمي (GET، HTTP 200 JSON ~225KB) الذي يحتوي النصوص الكاملة الثابتة للقواعد والإجراءات تحت مفاتيح RULES_PAGE وDETAILS5 وDETAILS7 وINSTRUCTIONSFORSERVICES وDETAILS3 وFORM_STATIC، إضافة إلى أسماء الصفحات. مصدر رسمي ثابت لاستخراج النصوص التنظيمية غير المؤرخة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.scega.gov.sa/h-news-details/47",
+      "https://www.scega.gov.sa/h-news-details/40",
+      "https://www.scega.gov.sa/h-news-details/46",
+      "https://www.scega.gov.sa/instructions-for-services",
+      "https://www.scega.gov.sa/instruction-details",
+      "https://www.scega.gov.sa/instruction-details2",
+      "https://www.scega.gov.sa/instruction-details4",
+      "https://www.scega.gov.sa/instruction-details5",
+      "https://www.scega.gov.sa/instruction-details6",
+      "https://www.scega.gov.sa/instruction-details7",
+      "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=OWRmMTEyNTktYWE2Yi00YWM2LWFjNGEtOTYzZDNmMmExMWM4LnBkZg==",
+      "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=NTBjZDQ4ZmUtODU2ZC00YWJlLWEwZjctYjI4YjE5YjYxMDcxLnBkZg==",
+      "https://www.scega.gov.sa/api/fileupload/Download?AttachmentsId=ZWY1OWY0M2QtZmRjYi00NGI1LWJjMGQtZmZjMzI4MWE0NTZmLnBkZg=="
+    ],
+    "feeds": [],
+    "notes": "1) لا توجد خلاصات RSS/Atom ولا sitemap: /rss.xml و/feed و/atom.xml و/sitemap.xml و/robots.txt كلها تعيد قوقعة SPA (HTTP 200 text/html ~30.7KB) عبر fallback، و/api/rss يعيد 404. 2) API الأساس على /api (من chunk-YYPD5NSQ.js: ENVIRONMENTS_URLS='/api'). واجهات GET التي تعمل: /api/News (3 أخبار: id=47 بتاريخ 2025-11-05، id=40 بتاريخ 2025-10-27، id=46 بتاريخ 2025-10-15)، /api/News/{id} للتفاصيل، /api/News/GetActiveOrHomeShownServicesAsync?IsActive=true(&IsHomeShow=true)، /api/file-configuration، /api/open-data-libarary (مؤشر بيانات مفتوحة واحد)، /api/mainservice/GetAllMainServiceWithItsSubService، /api/about-us، /api/events، /api/faqs/GetActiveServicesAsync?isActive=true. 3) الترقيم الرسمي: POST https://www.scega.gov.sa/api/News/GetWithPaging?pageNumber=1&pageSize=100&orderBy=NewsDate&sortDir=DESC مع Content-Type: application/json وجسم {\"isActive\":true} (أو {}) يعيد HTTP 200 JSON: data.items.item1[] وdata.items.item2[0].{totalPages,currentPage,pageSize,totalItems=3}. 4) لا يوجد في /api/News أي تعميم/برقية صريح؛ العناصر أخبار/إعلانات عامة (أحدثها 2025-11-05) وبعضها يذكر «الضوابط والمعايير». 5) الملفات الرسمية: /api/fileupload/Download?AttachmentsId=<Base64 value> يعيد PDF فعليًا (HTTP 200 application/pdf)؛ أمثلة: downloadfile6 184,660 بايت (2 صفحات)، downloadfile1/downloadfile2 703,669 بايت (5 صفحات، نفس الملف sha256 8627e01a4d9b)، Report (التقرير السنوي/المعارض والمؤتمرات) 49,876,126 بايت. يجب تمرير قيمة Base64 كما هي (أو بترميز %3D%3D) وليس فكّها. 6) النطاق scega.gov.sa (بدون www) يفشل TLS (unexpected eof)؛ www.scega.gov.sa بشهادة صحيحة (tls_insecure=false). 7) لا تلزم ترويسات خاصة: يكفي User-Agent متصفح عادي؛ Content-Type: application/json مطلوب فقط لطلب POST /GetWithPaging."
+  },
+  "limits": "لا يوجد قسم تعاميم/برقيات مخصص ولا خلاصة RSS/Atom ولا sitemap ولا robots.txt؛ الصفحات العامة /h-news-list و/instructions-for-services و/instruction-details* قوقعات Angular SPA لا تسرد المحتوى في HTML الأولي (تحتاج JavaScript أو قراءة /assets/i18n/ar.json وحِزم JS). واجهة /api/News تعيد 3 أخبار فقط (آخرها 2025-11-05) ولا تحتوي حقول URL جاهزة، لذا يجب بناء رابط التفاصيل من id (/h-news-details/{id}) وفلترة nameAr/descriptionAr بالكلمات (تعميم/تعاميم/برقية/آلية/آليات/ضوابط/توجيه/تعليمات). الترقيم الكامل يتطلب POST /api/News/GetWithPaging (أداة verify_site_profile تجلب GET فقط، لذلك يُتحقق عبر GET /api/News). النصوص التنظيمية (قواعد وإجراءات المعارض والمؤتمرات والمحاضرات وورش العمل) ثابتة وغير مؤرخة ولا تُنشر كتعاميم دورية؛ لا تفترض وتيرة شهرية. بعض الملفات كبيرة جدًا (التقرير ~49.9MB) فلا تُجلب في الفحص الدوري. النطاق القديم scega.gov.sa غير صالح (TLS)، و/eservices.scega.gov.sa نطاق منفصل يتطلب تسجيل دخول. لا حاجة لترويسات خاصة ولا TLS -k على www."
+}
