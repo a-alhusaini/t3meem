@@ -1,0 +1,49 @@
+{
+  "id": "ecza",
+  "authority": "هيئة المدن والمناطق الاقتصادية الخاصة (ECZA)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي لهيئة المدن والمناطق الاقتصادية الخاصة (Next.js مُصيَّر على الخادم) لا يحتوي قسمًا منفصلًا للتعاميم ولا خلاصة RSS/Atom ولا واجهة JSON؛ أفضل طريقة هي جلب صفحات HTML الرسمية الثابتة: «الأنظمة واللوائح» /ar/regulations (17 عنصرًا على 3 صفحات عبر ?page=2 و?page=3، وتشمل «ضوابط» و«قواعد» و«لوائح» تنظيمية مؤرخة، أحدثها 2026-07-24)، و«الإعلانات» /ar/media-center/announcements، و«مركز المعرفة» /ar/knowledge-centre (المنشورات وإفصاحات المستثمرين)، مع خريطة الموقع /sitemap.xml (278 رابطًا) لاستكشاف كل روابط صفحات الأنظمة واللوائح والإعلانات والأخبار. صفحات التفاصيل تُعيد النص الكامل مباشرة (HTML) وبعضها يرفق PDF تحت /api/media/sites/default/files/. لا يلزم أي ترويسة خاصة وTLS سليم.",
+  "listing": "https://ecza.gov.sa/ar/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://ecza.gov.sa/ar/regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الأنظمة واللوائح» الرسمية (HTTP 200 ~156KB) وتعرض 6 بطاقات في الصفحة الأولى؛ الصفحتان التاليتان ?page=2 (6 بطاقات) و?page=3 (5 بطاقات) وكلها HTML ثابت. الإجمالي المعلن 17 عنصرًا (16 slug فريدًا؛ cloud-computing-sez-regulations مكرر). عناوين مثل «ضوابط التسميات التسويقية للمدن الاقتصادية والمناطق الاقتصادية الخاصة» و«قواعد العناية بالعملاء في المدن الاقتصادية» و«قواعد الأسماء التجارية في المناطق الاقتصادية الخاصة» مع تصنيفات (تنظيم/لوائح/قواعد) والجهة المعتمدة (مجلس الوزراء/مجلس إدارة الهيئة)."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/media-center/announcements",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «الإعلانات» الرسمية (HTTP 200 ~126KB) وتعرض إعلانين مؤرخين حاليًا: «إشعار صيانة مجدولة للمنصة الرقمية» (2026-07-01) و«إطلاق دليل الخدمات الإلكترونية المحدث» (2026-06-20) مع روابط التفاصيل /ar/media-center/announcements/<slug>."
+    },
+    {
+      "url": "https://ecza.gov.sa/ar/knowledge-centre",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «مركز المعرفة» الرسمية (HTTP 200 ~130KB) وتضم المنشورات وإفصاحات المستثمرين؛ تحتوي حاليًا على كتيّب المناطق الاقتصادية الخاصة برابط PDF مباشر /api/media/sites/default/files/knowledge-documents/SEZ-Brochure.pdf، وثلاثة مستندات إفصاحات إرشادية (بدون PDF بعد)."
+    },
+    {
+      "url": "https://ecza.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (HTTP 200 ~100KB، 278 رابطًا) وتعلن في robots.txt؛ تسرد جميع صفحات الأنظمة واللوائح (17 رابطًا) والإعلانات (2) والأخبار (5) وصفحات الخدمات، ولا تسرد ملفات PDF."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://ecza.gov.sa/ar/regulations/marketing-naming-controls-ec-sez",
+      "https://ecza.gov.sa/ar/regulations/customer-care-rules-in-ec",
+      "https://ecza.gov.sa/ar/regulations/trade-name-rules",
+      "https://ecza.gov.sa/ar/regulations/companies-rules",
+      "https://ecza.gov.sa/ar/regulations/companies-registry-rules",
+      "https://ecza.gov.sa/ar/regulations/economic-substance-requirements-regulations-sez",
+      "https://ecza.gov.sa/ar/media-center/announcements/system-maintenance-window",
+      "https://ecza.gov.sa/ar/media-center/announcements/new-service-catalog-launch"
+    ],
+    "feeds": [],
+    "notes": "1) robots.txt (200) يعلن https://ecza.gov.sa/sitemap.xml ويسمح بـ / ويحجب /api/ باستثناء /api/media/. 2) sitemap.xml (200 application/xml، 278 رابطًا) يسرد 17 رابطًا تحت /ar/regulations/ (16 slug فريدًا؛ cloud-computing-sez-regulations مكرر)، ورابطي إعلان، و5 أخبار، ولا يسرد أي PDF. 3) صفحة /ar/regulations صفحة قائمة مُصيَّرة على الخادم مع ترقيم ?page=2 و?page=3: الصفحة 1 فيها 6 عناصر و2 فيها 6 و3 فيها 5. صفحات التفاصيل تُعيد HTML كامل النص مع التاريخ الهجري/الميلادي، مثل «ضوابط التسميات التسويقية...» (1448-2-10 الموافق 2026-07-24)، «قواعد الأسماء التجارية...» و«قواعد الشركات...» و«قواعد سجل الشركات...» (1448-1-25 الموافق 2026-07-10)، «قواعد العناية بالعملاء...» وفيها رابط PDF مباشر https://ecza.gov.sa/api/media/sites/default/files/2026-10/customer-care-rules-economic-cities.pdf. 4) صفحة /ar/knowledge-centre تُظهر منشورًا واحدًا «كتيّب المناطق الاقتصادية الخاصة» (2026-07-25) برابط PDF https://ecza.gov.sa/api/media/sites/default/files/knowledge-documents/SEZ-Brochure.pdf، وثلاثة مستندات إفصاحات إرشادية مؤرخة 2026-09-27 نصًا صريحًا «المستندات أدناه إرشادية وسيتم استبدالها بالوثائق الرسمية فور اعتمادها» وبدون ملفات. 5) صفحة /ar/media-center/news تضم 5 أخبار (أحدثها 2026-09-10) وليست تعاميم. 6) صفحة البحث /ar/search?q=تعميم تُعيد نتائج مُصيَّرة على الخادم لكن عدد النتائج 0 حاليًا، والبحث آلي عبر /api/assistant لا يحتاج إليه. 7) لا توجد خلاصات RSS/Atom: rss.xml وar/rss.xml وfeed وar/feed أعادت 404. ولا واجهات JSON متاحة: /jsonapi و/api/node/article و/api/pages أعادت 404؛ مسارات /api/assistant و/api/feedback فقط. 8) الروابط القديمة www.ecza.gov.sa/ar/ تعيد 308 ثم 301 إلى https://ecza.gov.sa/ar. 9) TLS يتحقق عاديًا (tls_insecure=false) دون -k، ويعمل GET دون أي ترويسة مخصصة (حتى curl الافتراضي)، والموقع خلف وكيل F5 (كوكيز TS/INGRESSCOOKIE) لكن لم يظهر حجب WAF. 10) الصفحات مبنية على Next.js (RSC payload) لكن المحتوى القوائم والتفاصيل مُصيَّر كاملًا في HTML الأولي."
+  },
+  "limits": "لا يوجد قسم مخصص للتعاميم/البرقيات ولا خلاصة RSS/Atom ولا واجهة API/JSON للقوائم؛ التعاميم التنظيمية تظهر ضمن «الأنظمة واللوائح» (ضوابط/قواعد/لوائح) أو «الإعلانات» أو «مركز المعرفة». يجب جلب 3 صفحات لقائمة الأنظمة (?page=1..3) لأن الصفحة الأولى لا تسرد كل العناصر، ولا توجد في بطاقات القائمة تواريخ (التاريخ يُستخرج من صفحة التفاصيل بصيغة هجرية/ميلادية عربية أو أرقام). معظم صفحات التفاصيل نص HTML وليس PDF، وبعضها فقط يرفق PDF تحت /api/media/sites/default/files/. مركز المعرفة شبه فارغ حاليًا (منشور واحد + إفصاحات إرشادية بدون ملفات). خريطة الموقع تسرد الصفحات فقط ولا تسرد ملفات PDF. لا يوجد تعميم بعنوان «تعميم» في الموقع حاليًا والبحث عن «تعميم» يعيد 0 نتائج؛ يلزم متابعة صفحة الأنظمة والإعلانات ومركز المعرفة دوريًا وتصفية العناوين (ضوابط/قواعد/لائحة/إعلان) واستبعاد الأنظمة الأساسية والأخبار. TLS عادي ولا حاجة لترويسات، لكن احترام robots.txt يقتضي تجنب /api/ غير /api/media/."
+}
