@@ -290,6 +290,13 @@ BLOCK_PAGE_RE = re.compile(
     r'checking your browser|enable javascript and cookies|attention required|access denied)',
     re.I,
 )
+# Size-independent WAF interstitial titles (large pages such as the mos.gov.sa
+# «تعذّر الوصول | Access Unavailable» WAF page, ~30 KB, are still blocked pages).
+BLOCK_TITLE_RE = re.compile(
+    r'<title[^>]*>[^<]{0,160}?(access unavailable|access denied|تعذ[ّر]+ الوصول|'
+    r'request rejected|just a moment|attention required)',
+    re.I,
+)
 # F5 ASM / BIG-IP interception pages (e.g. www.stats.gov.sa): positive content
 # signatures that mean the response is a WAF block/challenge, not real content.
 # These must be detected regardless of page size (TSPD challenges can exceed 6KB).
@@ -301,9 +308,13 @@ F5_BLOCK_RE = re.compile(
 
 
 def is_blocked_page(body: str | None) -> bool:
-    """Detect tiny WAF / JS-challenge / F5 ASM pages so they are never counted as healthy."""
+    """Detect WAF / JS-challenge / F5 ASM pages so they are never counted as healthy."""
     body = body or ''
     if F5_BLOCK_RE.search(body[:20000]):
+        return True
+    # WAF interstitials can exceed 6 KB (e.g. www.mos.gov.sa «تعذّر الوصول |
+    # Access Unavailable» page is ~30 KB); match their <title> at any body size.
+    if BLOCK_TITLE_RE.search(body[:2000]):
         return True
     if len(body) > 6000:
         return False

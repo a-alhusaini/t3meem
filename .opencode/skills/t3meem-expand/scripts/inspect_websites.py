@@ -506,6 +506,12 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
         return dict(id=aid, status='skipped', error='automated_disabled', http_status=0, pages=[],
                     candidates=[], keys=[], tls_insecure=False)
     sources = _profile_sources(au, profile)
+    # GET-based fetching cannot prove POST-only APIs (kind=api, e.g. the Sitecore
+    # GraphQL endpoint on www.mos.gov.sa whose WAF blocks GET queries); skip them
+    # to avoid false WAF failures — the documented POST proof lives in
+    # docs/fetch/<id>.md. Fall back to the full list if nothing else remains.
+    non_api = [s for s in sources if str(s.get('kind') or '').lower() not in ('api', 'json-api')]
+    sources = non_api or sources
     if not sources or not any(s.get('url') for s in sources):
         err = 'automated_disabled' if profile and (profile.get('automated_disabled')
               or profile.get('compliance_blocked') or profile.get('strategy') == 'blocked') else 'no_listing_url'

@@ -48,7 +48,7 @@ query RulesAndRegulationsWithFilters($where: ItemSearchPredicate!, $orderBy: Ite
 }
 ```
 
-الرؤوس المطلوبة/المستحسنة: `Content-Type: application/json`، `Accept: application/json`، `Origin: https://www.mos.gov.sa`، `Referer: https://www.mos.gov.sa/ar/about-us/rules-and-regulations`، مع `User-Agent` متصفح و`Accept-Language: ar-SA,ar;q=0.9` (يفحص السكربت تلقائيًا TLS دون مشكلة).
+الرؤوس: `Content-Type: application/json` و`Accept: application/json` فقط. يُستخدم دائمًا معرّف t3meem الوصفي `User-Agent: t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` عبر `common.fetch_page` — **يُمنع انتحال رؤوس المتصفح** (User-Agent/Origin/Referer/Accept-Language ترفضها طبقة الامتثال `_UNSAFE_HEADER_PREFIXES`). الطلب POST واحد `first=100` لكل دورة، وتباعد مهذب، وتوقف عند صفحات WAF.
 
 ## الأدلة والروابط المكتشفة
 
@@ -70,8 +70,8 @@ query RulesAndRegulationsWithFilters($where: ItemSearchPredicate!, $orderBy: Ite
 
 ## القيود
 
-- WAF قد يحجب الطلبات السريعة أو غير الشبيهة بالمتصفح؛ استخدم رؤوس متصفح (`User-Agent` كامل، `Accept-Language`، `Origin`، `Referer`) وتجنب تكرار الطلبات بسرعة.
-- GraphQL يجب أن يكون `POST` JSON، لذا لا يستطيع سكربت التحقق (`fetch_page` الذي يجلب GET فقط) إثبات الاستدعاء نفسه؛ يثبت السكربت صفحة القسم/الأخبار بينما توثق هذه الصفحة استدعاء POST مع أمر curl أدناه.
+- WAF قد يحجب الطلبات السريعة أو غير المتوقعة؛ **لا تُستخدم رؤوس انتحال متصفح** (تُرفض برمجيًا عبر `_UNSAFE_HEADER_PREFIXES`)؛ يكفي المعرّف الوصفي `t3meem-archive/1.0` مع تباعد مهذب وتوقف فوري عند أي صفحة WAF «تعذّر الوصول | Access Unavailable» (تُكتشف الآن بأي حجم عبر عنوان الصفحة في `common.is_blocked_page`).
+- GraphQL يجب أن يكون `POST` JSON، ومحرّك الجلب المشترك (`common.fetch_page`) يدعم GET فقط؛ لذلك **يتخطى `inspect_websites.py` و`verify_site_profile.py` مصدر `kind=api` صراحةً** (بدل تسجيل فشل WAF زائف) ويثبتان صفحتي القسم/الأخبار، بينما يوثق هذا الصفحة استدعاء POST اليدوي أدناه (طلب واحد `first=100` لكل دورة).
 - لا توجد خلاصة RSS/Atom ولا `sitemap.xml` صالح، وGraphQL introspection معطّل.
 - مسارات تفاصيل اللوائح الراجعة من `url.path` (`/ar/data/rules-and-regulations-folder/...`) تعيد 404، فيجب الاعتماد على `file.jsonValue.value.href` من GraphQL.
 - بعض العناصر ملفات DOCX (مثل لائحة رعايات الأندية)، وعنصر واحد يشير إلى صفحة الاتحادات بدل PDF، وعنصر واحد بتاريخ `$date`. النصوص العربية قد تحتوي محارف تحكم/تشكيل؛ يُطبّع العنوان عند الحصد.
@@ -87,8 +87,15 @@ python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . -
 
 ```bash
 curl -sS -X POST 'https://www.mos.gov.sa/sitecore/api/graph/edge?sc_apikey=3E84E8D8-D72B-4A26-8758-5D7C19FDE9C7' \
+  -H 'User-Agent: t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)' \
   -H 'Content-Type: application/json' -H 'Accept: application/json' \
-  -H 'Origin: https://www.mos.gov.sa' \
-  -H 'Referer: https://www.mos.gov.sa/ar/about-us/rules-and-regulations' \
   --data '{"operationName":"RulesAndRegulationsWithFilters","variables":{"where":{"AND":[{"name":"_templates","value":"{587D0BE0-6204-4FE1-926A-2C5F88FB787B}","operator":"EQ"},{"name":"_language","value":"ar"}]},"orderBy":{"name":"Date","direction":"DESC"},"first":100},"query":"query RulesAndRegulationsWithFilters($where:ItemSearchPredicate!,$orderBy:ItemSearchOrderByInput,$first:Int){search(where:$where,orderBy:$orderBy,first:$first){total results{id name title:field(name:\"Title\"){value} date:field(name:\"Date\"){value} file:field(name:\"File\"){jsonValue}}}}"}'
 ```
+
+## سياسة الامتثال (أرشيف روابط فقط — تدقيق 2026-12-26)
+
+- **لا إعادة نشر/استضافة علنية** لأي PDF/DOCX/HTML كامل من www.mos.gov.sa؛ الأرشيف **روابط فقط** (metadata: العنوان/التاريخ/النوع + الرابط الرسمي canonical) دون حقول pdf/html/img، ودون تنزيل تلقائي للملفات.
+- تمنع صفحة حقوق الملكية الفكرية نسخ/إعادة توزيع/نشر أي جزء من البيانات لأي **استخدام تجاري** إلا بموافقة خطية صريحة؛ أي بطاقة مستقبلية تحمل الإسناد الصريح لـ«وزارة الرياضة» دون تعديل أو شطب الشعارات ودون الإيحاء برعاية رسمية.
+- سياسة البيانات المفتوحة في opendata.mos.gov.sa **ليست ترخيصًا عامًا** لكل ملفات/أخبار www.mos.gov.sa (روابط تذييل مرجعية فقط؛ لا يجلبها أي سكربت).
+- الحجم المتعمد منخفض: 3 مصادر بروفايل، كاش 900 ثانية، retries=1، بلا تنزيل PDF؛ يُمنع استدعاء SharePoint `_api` أو `_next/data` أو Strapi أو search proxies.
+- TLS صارم دائمًا (بدون `-k`)، وrobots.txt يقيَّم برمجيًا عبر `common.fetch_page` (صفحة WAF HTML تُسجَّل `robots_unavailable` ولا يُزحف أعمى)، مع مراجعة دورية لـrobots/الشروط/الملكية الفكرية/البيانات المفتوحة قبل أي تغيير بالمسارات أو إضافة حاصد ينزّل PDFs.

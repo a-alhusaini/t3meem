@@ -118,6 +118,11 @@ def live_proof(repo: Path, aid: str, au: dict[str, Any], prof: dict[str, Any],
                timeout: int = 25) -> dict[str, Any]:
     """Fetch the profile sources freshly and prove the documented method works."""
     sources = _sources(au, prof)
+    # Skip POST-only API sources (kind=api, e.g. Sitecore GraphQL on www.mos.gov.sa):
+    # the GET-based fetcher cannot prove them and the WAF blocks GET queries;
+    # the documented POST proof lives in docs/fetch/<id>.md.
+    non_api = [s for s in sources if str(s.get('kind') or '').lower() not in ('api', 'json-api')]
+    sources = non_api or sources
     old_cache = cm.CACHE_DIR
     tmp = tempfile.TemporaryDirectory(prefix=f't3meem-proof-{aid}-')
     results: list[dict[str, Any]] = []
