@@ -85,7 +85,7 @@
   "name": "مجلس الضمان الصحي",
   "method": "manual",
   "listing": "https://www.chi.gov.sa/Rules/Pages/DecisionsCirculars.aspx",
-  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024",
+  "notes": "القرارات والتعاميم؛ اختصاصات التأمين الصحي انتقلت إلى هيئة التأمين 2024. حصد وصفي link-only عبر بروفايل chi.json (SharePoint REST بأقل الطلبات)؛ User-Agent وصفي t3meem-archive/1.0؛ robots.txt مطبق RFC 9309 وبرمجيًا؛ TLS مفعّل بلا سقوط صامت إلى -k؛ الأرشيف روابط وصفية فقط مع الإسناد الرسمي دون إعادة استضافة؛ أي أرشفة/نشر علني يتطلب موافقة خطية من المجلس (portal@cchi.gov.sa / info@chi.gov.sa). bawadir_id مرجعي فقط — تجميع بوادر معطل عالميًا لحظر ToS.",
   "bawadir_id": "cchi"
  },
  {
