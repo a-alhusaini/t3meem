@@ -1,0 +1,150 @@
+{
+  "id": "expro",
+  "authority": "هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص بروفايل expro.json وdocs/fetch/expro.md ومدخل authorities.json (manual) والسكربتات المشتركة. المضيف الحي الوحيد هو expro.gov.sa؛ robots.txt يعيد HTTP 200 «User-agent: * / Allow: /» بلا Crawl-delay وكل مسارات البروفايل (مركز المعرفة، المجلدات، الأخبار، sitemap، و/api/uploads PDF) مسموحة وفق RFC 9309. صفحة الشروط والأحكام متاحة حيًا (HTTP 200) ولا تمنع الزحف/البوتات صراحةً، لكنها تقصر النسخ والتحميل على الاستخدام الشخصي ونسخة مطبوعة واحدة/مقتطفات وتمنع الاستخدام التجاري دون ترخيص وتشترط الاعتراف بالحقوق وعدم التعديل؛ وسياسة الخصوصية للبيانات الشخصية فقط؛ والبيانات المفتوحة تسمح بإعادة الاستخدام مع مراعاة الترخيص/النسبة. الأرشيف الحالي لا يحتوي أي عنصر من expro.gov.sa ولا إعادة استضافة PDF/HTML. الحكم conditional بسبب UA متصفح Chrome/122 مزيف في common.py، وعدم فرض robots/Crawl-delay برمجيًا، وfallback إلى curl -k، ومخاطر حقوق النشر إن أُعيد نشر PDFs أو المحتوى مستقبلًا. لا مسار robots محظور مستخدم ولا منع صريح للوصول الآلي، لذا لا يصح noncompliant.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/expro.json + docs/fetch/expro.md — بروفايل html-section والإدراج الرسمي",
+      "strategy": "html-section",
+      "urls": [
+        "https://expro.gov.sa/",
+        "https://expro.gov.sa/knowledge/sections/a-1",
+        "https://expro.gov.sa/knowledge/sections/alsyasat-walnmadhj",
+        "https://expro.gov.sa/knowledge/sections/books/book-16/volume-1",
+        "https://expro.gov.sa/media-center/news",
+        "https://expro.gov.sa/__sitemap__/ar-SA.xml",
+        "https://expro.gov.sa/sitemap_index.xml",
+        "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_lltamyn_alshy_d4d2a0fb41.pdf",
+        "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_ltamyn_almrkbat_alhkwmyt_c337b695fd.pdf",
+        "https://expro.gov.sa/api/uploads/EXP_LT_001954_temym_alitfaqyt_alitaryt_ltqnyt_almelwmat_33918a8198.pdf",
+        "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_ltwryd_almrkbat_bnzam_alajar_twyl_almda_298bbe4f00.pdf",
+        "https://expro.gov.sa/api/uploads/EXP_LT_001955_temym_alatfaqyt_alitaryt_lshwahn_almrkbat_alkhrbayyt_f9151b3bc5.pdf",
+        "https://expro.gov.sa/api/uploads/EXP_LT_001950_1_58fa46d36a.pdf",
+        "https://expro.gov.sa/knowledge/sections/books/book-17/volume-1",
+        "https://expro.gov.sa/knowledge/sections/books/book-24/volume-1",
+        "https://expro.gov.sa/knowledge/sections/books/book-31/volume-1",
+        "https://expro.gov.sa/knowledge/sections/books/book-49/volume-1",
+        "https://expro.gov.sa/knowledge/sections/books/book-51/volume-17"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://expro.gov.sa/robots.txt يعيد HTTP 200 (text/plain؛ 65 bytes): «User-agent: * / Allow: / / Sitemap: https://my.site/sitemap_index.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match فإن Allow: / يسمح لكل المسارات المستخدمة: / و/knowledge/* و/media-center/news و/__sitemap__/ar-SA.xml و/sitemap_index.xml و/api/uploads/*. لا يوجد أي مسار Disallowed. www.expro.gov.sa/robots.txt يعيد نفس المحتوى، وknowledge-api-prd.expro.gov.sa لا يحل عبر DNS العام ولا يستخدمه البروفايل.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://expro.gov.sa/terms-conditions",
+        "https://expro.gov.sa/privacy-policy",
+        "https://expro.gov.sa/request-data",
+        "https://expro.gov.sa/information-freedom",
+        "https://expro.gov.sa/open-api"
+      ],
+      "terms_findings": "صفحة الشروط والأحكام (HTTP 200) تنص: «بالإمكان استخراج نسخة مطبوعة واحدة، كما أنه بالإمكان تحميل مقتطفات، من أي صفحة (صفحات) من مواقعنا لاستخدامكم الشخصي» و«يجب عدم استخدام أي جزء من المحتوى المنشور على مواقعنا لأغراض تجارية دون الحصول على ترخيص بذلك منا» و«يجب عدم تعديل النسخ الورقية أو أي نسخ رقمية... ويجب دائما الاعتراف بحقوقنا... يجب عدم استخدام أي جزء من المحتوى المنشور على مواقعنا لأغراض تجارية دون الحصول على ترخيص». لا يوجد نص يمنع الزحف/البوتات/الوصول الآلي صراحةً. سياسة الخصوصية (HTTP 200) تنظم البيانات الشخصية والكوكيز ولا تمنع الحصد. صفحة البيانات المفتوحة (HTTP 200) تعرّف البيانات المفتوحة بأنها «يمكن لأي فرد أو جهة استخدامها، إعادة نشرها، أو مشاركتها بحرية، مع مراعاة متطلبات الترخيص أو النسبة للمصدر» وتوجه للمنصة الوطنية للبيانات المفتوحة. سياسة حرية المعلومات (HTTP 200) تنظم طلبات المعلومات ولا تمنع الحصد الآلي. واجهة open-api صفحة JS تحمّل الوثائق ولا يستخدمها البروفايل.",
+      "issues": [
+        "الشروط تقصر النسخ/التحميل على الاستخدام الشخصي ونسخة ورقية واحدة أو مقتطفات وتمنع الاستخدام التجاري دون ترخيص؛ إعادة نشر PDFs كاملة أو لقطات HTML علنًا قد تتجاوز ذلك",
+        "common.UA يستخدم User-Agent متصفح Chrome/122 مزيف وBROWSER_HEADERS، وهو غير ضروري إذ يعيد الموقع 200 لكل من UA المتصفح وcurl",
+        "common.fetch_page لا يفحص robots.txt أو Crawl-delay برمجيًا، ويحتفظ بـ insecure_fallback=True الذي يسقط صامتًا إلى curl -k",
+        "البروفايل لا يحتوي Crawl-delay ولا حدود وتيرة؛ inspect_websites.py يعمل افتراضيًا بـ12 خيطًا على كل الجهات",
+        "صفحة /accessibility-policy تعيد HTTP 500 حيًا (ليست جزءًا من الحصد)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py — طبقة HTTP والفحص لـ expro",
+      "strategy": "http-client",
+      "urls": [
+        "https://expro.gov.sa/",
+        "https://expro.gov.sa/knowledge/sections/a-1",
+        "https://expro.gov.sa/knowledge/sections/alsyasat-walnmadhj",
+        "https://expro.gov.sa/knowledge/sections/books/book-16/volume-1",
+        "https://expro.gov.sa/media-center/news",
+        "https://expro.gov.sa/__sitemap__/ar-SA.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200 «User-agent: * / Allow: /» بلا Crawl-delay. كل المسارات التي يجلبها inspect_websites.py وverify_site_profile.py من البروفايل (5 fetch_urls + الإدراج /) مسموحة وفق RFC 9309 longest-match؛ monitor.py يشغّل inspect_websites.py وcoverage_audit.py لا يجلب expro مباشرة (يقرأ sweep_log/inspection_state). لا توجد مسارات Disallowed.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://expro.gov.sa/terms-conditions",
+        "https://expro.gov.sa/privacy-policy",
+        "https://expro.gov.sa/request-data"
+      ],
+      "terms_findings": "الشروط الحية للاستخدام الشخصي/منع التجارة دون ترخيص؛ لا نص صريح ضد الزحف الآلي. طبقة common.py لا تفرض robots.txt ولا Crawl-delay، وتستخدم UA متصفح Chrome/122 مزيفًا مع Accept-Language وUpgrade-Insecure-Requests، وinsecure_fallback=True (curl -k) عند فشل TLS؛ TLS لـexpro.gov.sa متحقق عادي ولم يُستخدم -k. لا CAPTCHA/login/paywall bypass ولا endpoints داخلية غير موثقة: البروفايل لا يستخدم knowledge-api-prd.expro.gov.sa (DNS غير قابل للحل)، ولا _next/data أو Strapi أو SharePoint _api أو search proxy.",
+      "issues": [
+        "common.UA منتحل لمتصفح Chrome/122 بدل UA وصفي يذكر t3meem",
+        "لا احترام برمجي لـrobots.txt أو Crawl-delay قبل الطلبات",
+        "insecure_fallback=True يمكّن curl -k صامتًا رغم أن TLS سليم",
+        "الوتيرة: طلبات GET متسلسلة لصفحات قليلة مع كاش 900s وretries=1 وtimeout 20s؛ لا تنزيل جماعي حالي"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: البروفايل _data/fetch_profiles/expro.json (html-section) يستخدم 5 fetch_urls: /knowledge/sections/a-1، /knowledge/sections/alsyasat-walnmadhj، /knowledge/sections/books/book-16/volume-1، /media-center/news، /__sitemap__/ar-SA.xml؛ وdiscovered.circular_urls يضيف صفحات مجلدات books/book-{17,24,31,49,51} و6 ملفات PDF على /api/uploads/. الإدراج https://expro.gov.sa/ في authorities.json (method=manual، bawadir_id=expro) وinspection_state.json. sitemap_index.xml يشير إلى __sitemap__/ar-SA.xml وen-US.xml (48 رابطًا ثابتًا لكل منهما). _data/feeds.json لا يحتوي expro. لا RSS/Atom، لا JSON API مستخدم، لا SharePoint _api، لا _next/data، لا Strapi، لا search proxy؛ knowledge-api-prd.expro.gov.sa غير قابل للحل (curl exit 6).",
+    "robots.txt حي 2026-12-26: https://expro.gov.sa/robots.txt وhttps://www.expro.gov.sa/robots.txt كلاهما HTTP 200 «User-agent: * / Allow: / / Sitemap: https://my.site/sitemap_index.xml» (65 bytes، text/plain؛ خريطة الموقع placeholder). لا Crawl-delay. وفق RFC 9309 longest-match جميع المسارات المستخدمة مسموحة: / و/knowledge/* و/media-center/news و/__sitemap__/ar-SA.xml و/sitemap_index.xml و/api/uploads/*. لا يوجد مسار Disallowed.",
+    "التحقق الحي: verify_site_profile.py --id expro --live نجح (proven=true)؛ صفحة القسم HTTP 200 155,343 bytes، صفحة المجلد HTTP 200 94,048 bytes، الأخبار HTTP 200 313,263 bytes، وPDF تجريبي HTTP 206 application/pdf. TLS متحقق (tls_insecure=false).",
+    "الشروط والأحكام الحية https://expro.gov.sa/terms-conditions HTTP 200 82,751 bytes: «بالإمكان استخراج نسخة مطبوعة واحدة، كما أنه بالإمكان تحميل مقتطفات، من أي صفحة (صفحات) من مواقعنا لاستخدامكم الشخصي»؛ «يجب عدم تعديل النسخ الورقية أو أي نسخ رقمية... ويجب عدم استخدام أي من النصوص الرسوم التوضيحية بشكل منفصل عن أي نص مرافق»؛ «يجب دائما الاعتراف بحقوقنا...»؛ «يجب عدم استخدام أي جزء من المحتوى المنشور على مواقعنا لأغراض تجارية دون الحصول على ترخيص بذلك منا»؛ «في حال قيامكم بطباعة، أو نسخ أو تحميل أي جزء من موقعنا بطريقة مخالفة لشروط الاستخدام هذه، فإن حقكم في استخدام موقعنا سيتوقف فورًا». لا نص صريح يمنع الزحف/البوتات/الوصول الآلي.",
+    "سياسة الخصوصية https://expro.gov.sa/privacy-policy HTTP 200 115,377 bytes تخص حماية البيانات الشخصية والكوكيز ولا تمنع الزحف/الحصد. صفحة البيانات المفتوحة https://expro.gov.sa/request-data HTTP 200 تذكر إتاحة البيانات للاستخدام وإعادة النشر «مع مراعاة متطلبات الترخيص أو النسبة للمصدر» وتحيل إلى المنصة الوطنية للبيانات المفتوحة. سياسة حرية المعلومات https://expro.gov.sa/information-freedom HTTP 200 تنظم طلبات الاطلاع. صفحة /open-api HTTP 200 تحمّل وثائق API ديناميكيًا ولا يستخدمها أي سكربت. صفحة /accessibility-policy تعيد HTTP 500 حيًا.",
+    "سلوك السكربتات: common.py يستخدم UA متصفح Chrome/122 مزيفًا وBROWSER_HEADERS، لا يفحص robots/Crawl-delay، وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS (لم يُستخدم لأن TLS سليم). البروفايل لا يستخدم أي endpoint داخلي غير موثق ولا تجاوز WAF/CAPTCHA/login/paywall. الوتيرة معتدلة: طلبات GET قليلة للصفحات مع كاش 900s وretries=1 وtimeout 20/25s، ولا توجد حاليًا عملية تنزيل جماعي PDF.",
+    "حقوق النشر/إعادة النشر: الأرشيف الحالي لا يحتوي أي عنصر من expro.gov.sa (coverage.json: «لا إصدارات لهذه الجهة داخل النافذة»؛ لا expro في circulars.json أو manual_items.json أو assets). البروفايل يقتصر على الاستكشاف والتحقق، لكن أي إعادة استضافة مستقبلية لملفات PDF كاملة أو لقطات HTML علنًا قد تتعارض مع قصر الاستخدام على الاستخدام الشخصي/مقتطفات ومنع الاستخدام التجاري دون ترخيص. يلزم الاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي مع الإسناد.",
+    "المجمّعات: لا وجود لـexpro في _data/bawadir_window.json أو _data/arbiter_items.json أو _data/watch_state.json أو _data/feeds.json، وauthorities.json يذكر bawadir_id=expro كمصدر مقارنة فقط بلا عناصر داخل النافذة؛ لا مكوّنات مجمّعات لهذه الجهة ولا مخالفة GLOBAL/SHARED."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وترويسات محاكاة المتصفح بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL)؛ الموقع لا يتطلب انتحال متصفح.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة User-agent + longest-match) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page وinspect_websites.py وverify_site_profile.py.",
+    "تعطيل/تقييد insecure_fallback (curl -k) لمضيف expro.gov.sa لأن TLS يتحقق بنجاح، ومنع السقوط الصامت إلى اتصال غير متحقق.",
+    "عدم إعادة استضافة ملفات PDF كاملة أو لقطات HTML من expro.gov.sa علنًا دون إذن كتابي؛ الاكتفاء بالبيانات الوصفية والروابط الرسمية مع إسناد صريح للهيئة ومراعاة شرط الاستخدام الشخصي ومنع الاستخدام التجاري.",
+    "إضافة حد وتيرة/تأخير بين الطلبات عند تتبع صفحات الكتب/المجلدات وتنزيل المرفقات (مثلاً طلب واحد متسلسل لكل مضيف) وتجنب أي استدعاء لـknowledge-api-prd.expro.gov.sa غير القابل للحل."
+  ],
+  "mitigations": [
+    "الإبقاء على الطلبات المحدودة الحالية (5 fetch_urls في البروفايل) مع كاش 900s وretries=1 وtimeout 20–25s وعدم تشغيل تنزيل جماعي للمرفقات.",
+    "الاحتفاظ برابط المصدر الرسمي https://expro.gov.sa/... وإسناد «هيئة كفاءة الإنفاق والمشروعات الحكومية (EXPRO)» في أي عنصر مستقبلي وعدم الإيحاء برعاية أو استخدام تجاري.",
+    "قراءة الشروط والأحكام دوريًا (https://expro.gov.sa/terms-conditions) وسياسة الخصوصية والبيانات المفتوحة وتحديث البروفايل عند أي تغيير أو صدور سياسة وصول آلي.",
+    "عدم استخدام endpoints داخلية مثل knowledge-api-prd.expro.gov.sa أو أي مسار يتطلب تجاوز WAF/CAPTCHA أو تسجيل دخول."
+  ],
+  "evidence": [
+    {
+      "url": "https://expro.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nSitemap: https://my.site/sitemap_index.xml",
+      "note": "HTTP 200 text/plain 65 bytes بلا Crawl-delay. www.expro.gov.sa/robots.txt يعيد نفس المحتوى. Allow: / يسمح لكل مسارات البروفايل بما فيها /api/uploads/؛ لا مسار Disallowed."
+    },
+    {
+      "url": "https://expro.gov.sa/terms-conditions",
+      "quote": "بالإمكان استخراج نسخة مطبوعة واحدة، كما أنه بالإمكان تحميل مقتطفات، من أي صفحة (صفحات) من مواقعنا لاستخدامكم الشخصي ... يجب عدم استخدام أي جزء من المحتوى المنشور على مواقعنا لأغراض تجارية دون الحصول على ترخيص بذلك منا أو من الجهات المُرَخِّصة لنا ... في حال قيامكم بطباعة، أو نسخ أو تحميل أي جزء من موقعنا بطريقة مخالفة لشروط الاستخدام هذه، فإن حقكم في استخدام موقعنا سيتوقف فورًا",
+      "note": "HTTP 200 82,751 bytes. تقييد النسخ/التحميل على الاستخدام الشخصي ونسخة واحدة/مقتطفات، منع الاستخدام التجاري دون ترخيص، والاعتراف بالحقوق وعدم التعديل. لا نص يمنع الزحف أو البوتات أو الوصول الآلي صراحةً."
+    },
+    {
+      "url": "https://expro.gov.sa/privacy-policy",
+      "quote": "تحرص الهيئة على حماية خصوصية وسرية البيانات الشخصية لجميع مستخدمي الموقع الإلكتروني الخاص بها ... لا تقوم الهيئة بجمع بياناتك الشخصية عند زيارة الموقع ... إلا بمعرفتك واختيارك تقديم هذه البيانات",
+      "note": "HTTP 200 115,377 bytes. سياسة خصوصية للبيانات الشخصية والكوكيز ولا تتضمن منعًا للزحف/الحصد الآلي."
+    },
+    {
+      "url": "https://expro.gov.sa/request-data",
+      "quote": "البيانات المفتوحة هي البيانات التي تُتاح للجميع دون قيود تُذكر، بحيث يمكن لأي فرد أو جهة استخدامها، إعادة نشرها، أو مشاركتها بحرية، مع مراعاة متطلبات الترخيص أو النسبة للمصدر",
+      "note": "HTTP 200 85,144 bytes. تشجع إعادة استخدام البيانات المفتوحة مع الترخيص/النسبة وتوجه للمنصة الوطنية للبيانات المفتوحة؛ ليست ترخيصًا تلقائيًا لكل ملفات PDF."
+    },
+    {
+      "url": "https://expro.gov.sa/__sitemap__/ar-SA.xml",
+      "quote": "HTTP 200 text/xml 19,441 bytes؛ 48 رابطًا ثابتًا فقط تشمل /terms-conditions و/privacy-policy و/open-data و/request-data و/knowledge و/media-center/news ولا تسرد صفحات الكتب/المجلدات",
+      "note": "sitemap_index.xml (459 bytes) يحيل إلى __sitemap__/ar-SA.xml وen-US.xml. verify_site_profile.py --id expro --live نجح (proven=true) لصفحات القسم والمجلد والأخبار."
+    },
+    {
+      "url": "https://expro.gov.sa/api/uploads/temym_alatfaqyt_alataryt_lltamyn_alshy_d4d2a0fb41.pdf",
+      "quote": "Range: bytes=0-1023 -> HTTP 206 application/pdf 1,024 bytes",
+      "note": "ملفات PDF على نفس المضيف تحت /api/uploads/ مع TLS متحقق (tls_insecure=false). ليست مستضافة حاليًا في الأرشيف؛ تبقى مخاطر إعادة النشر قائمة إن نُسخت علنًا."
+    },
+    {
+      "url": "https://expro.gov.sa/",
+      "quote": "common.py: UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'; BROWSER_HEADERS = ['Accept-Language: ar,en;q=0.9','Upgrade-Insecure-Requests: 1']; fetch_page(... insecure_fallback=True, retries=1) بلا فحص robots/Crawl-delay",
+      "note": "دليل سلوك السكربتات المشتركة: UA متصفح مزيف، لا احترام برمجي لـrobots/Crawl-delay، وfallback إلى curl -k مع أن TLS سليم؛ طلبات GET محدودة مع كاش 900s ولا تجاوز CAPTCHA/login/paywall."
+    },
+    {
+      "url": "https://expro.gov.sa/accessibility-policy",
+      "quote": "HTTP 500 text/html 11,812 bytes",
+      "note": "صفحة سياسة سهولة الوصول تعيد خطأ خادم حيًا؛ غير مستخدمة في البروفايل."
+    },
+    {
+      "url": "https://knowledge-api-prd.expro.gov.sa/robots.txt",
+      "quote": "curl: (6) Could not resolve host: knowledge-api-prd.expro.gov.sa",
+      "note": "نطاق الواجهة الداخلية المذكور في إعدادات Nuxt/ملاحظات البروفايل غير قابل للحل عبر DNS العام ولا يستخدمه أي سكربت؛ لا مكوّن نشط."
+    }
+  ]
+}
