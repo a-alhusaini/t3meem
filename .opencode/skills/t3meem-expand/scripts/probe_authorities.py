@@ -75,10 +75,20 @@ def probe(au):
             r'<link[^>]+(?:type="application/(?:rss|atom)\+xml"[^>]*href="([^"]+)"|'
             r'href="([^"]+)"[^>]*type="application/(?:rss|atom)\+xml")', h, re.I):
         out['feeds'].append(up.urljoin(url, html.unescape(m.group(1) or m.group(2))))
-    for m in re.finditer(r'href="([^"]*(?:rss|feed|sitemap)[^"]*)"', h, re.I):
+    # Feed/sitemap hints only for genuine feed-looking URLs: a path segment
+    # exactly rss/feed/feeds/atom, or a file ending in .xml/.rss/.atom.
+    # Substring matching is wrong (e.g. "rss" inside MembersSearch.aspx or
+    # "sitemap" inside SiteMap.aspx caused extra requests to non-feed pages).
+    for m in re.finditer(r'href="([^"]+)"', h, re.I):
         u = up.urljoin(url, html.unescape(m.group(1)))
-        if u not in out['feeds'] and len(out['feeds']) < 5:
-            out['feeds'].append(u)
+        sp = up.urlsplit(u)
+        path = sp.path.lower()
+        head, _, name = path.rpartition('/')
+        segs = [s for s in head.split('/') if s]
+        if (name.endswith(('.xml', '.rss', '.atom'))
+                or any(s in ('rss', 'feed', 'feeds', 'atom') for s in segs)):
+            if u not in out['feeds'] and len(out['feeds']) < 5:
+                out['feeds'].append(u)
     if re.search(r'__NEXT_DATA__|__NUXT__|self\.__next_f|<base href="/">|ng-version', h):
         out['hints'].append('js-app')
     if re.search(r'/_api/|/api/|graphql|strapi', h, re.I):
