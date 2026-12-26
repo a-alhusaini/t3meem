@@ -1,0 +1,226 @@
+{
+  "id": "chambers",
+  "authority": "الغرف التجارية (تعاميم منقولة)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت المصادر الرسمية المستخدمة لجهة chambers على www.chamber.org.sa (قائمة تعاميم غرفة الشرقية HTML مع ترقيم ?page=N، صفحات التعاميم، ملفات PDF تحت /documents/، وsitemap.xml). robots.txt يعيد HTTP 200 (163 bytes) ويحظر فقط /admin/ و/django-admin/ و/search/ و/en/search/ و/api/ ضمن User-agent: *، ووفق RFC 9309 longest-match فإن جميع المسارات المستخدمة مسموحة ولا يوجد Crawl-delay. لا توجد أي واجهة API/Feed مستخدمة (rss.xml و/feed/ يعيدان 404 بحسب البروفايل، وfeeds.json لا يذكر chambers). صفحتا الشروط والأحكام (/policy/) وسياسة الخصوصية (/privacy/) عامتان وخاليتان من أي منع صريح للحصد الآلي أو النسخ/إعادة النشر، لكن تذييل الموقع يحمل «© 2026 غرفة الشرقية. جميع الحقوق محفوظة»، والأرشيف يعيد استضافة نسخة HTML كاملة وPDF كامل لتعميم واحد (assets/html/commerce-chemical-permits.html وassets/pdf/commerce-chemical-permits.pdf) مع حقل source يشير إلى القائمة العامة فقط لا إلى صفحة التعميم/PDF. المخاطر المتبقية إدارية: User-Agent متصفح مزيف في البروفايل وcommon.py، غياب فحص robots/Crawl-delay برمجيًا، سقوط common.py إلى curl -k عند خطأ TLS، حصد 423 صفحة تسلسليًا بلا حد معدل واضح، وإعادة نشر الأصول الكاملة دون إذن صريح. لذلك الحكم conditional مع تغييرات ومخففات موصى بها، ولا يوجد أي خرق robots أو بند تعاقدي صريح.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/chambers.json — البروفايل الرسمي (قائمة التعاميم + الترقيم + sitemap + صفحات التعاميم وPDF)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.chamber.org.sa/chamber-service/isc/memos/",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/?page=2",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/?page=423",
+        "https://www.chamber.org.sa/sitemap.xml",
+        "https://www.chamber.org.sa/sitemap-pages.xml",
+        "https://www.chamber.org.sa/sitemap-pages.xml?p=2",
+        "https://www.chamber.org.sa/sitemap-pages.xml?p=3",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9-%D9%85%D9%86-%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA-%D9%85%D9%86%D8%B5%D8%A9-%D8%AA%D8%AC%D8%A7%D8%B1-%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%AE%D8%AF%D9%85%D8%A9-%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF/",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%AA%D8%AE%D9%81%D9%8A%D8%B6%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D9%8A%D9%86/",
+        "https://www.chamber.org.sa/documents/3044/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9_%D9%85%D9%86_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D9%85%D9%86%D8%B5%D8%A9_%D8%AA%D8%AC%D8%A7%D8%B1_%D8%AA%D8%B3%D9%88%D9%8A%D9%82_%D8%AE%D8%AF%D9%85%D8%A9_%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF_-_1604.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "curl -L https://www.chamber.org.sa/robots.txt أعاد HTTP 200 text/plain 163 bytes (وhttps://chamber.org.sa/robots.txt أعاد نفس المحتوى 200): User-agent: * / Disallow: /admin/ / Disallow: /django-admin/ / Disallow: /search/ / Disallow: /en/search/ / Disallow: /api/ / Sitemap: https://www.chamber.org.sa/sitemap.xml. وفق RFC 9309 longest-match لا تطابق أي قاعدة Disallow مسارات /chamber-service/isc/memos/ أو ?page=N أو /sitemap.xml أو /sitemap-pages.xml أو /chamber-service/isc/memos/<slug>/ أو /documents/<id>/*.pdf أو /events/events-news/ أو /media-center/chamber-news/ أو /policy/ أو /privacy/، فهي مسموحة لـ common.UA (Chrome 122) ولـ User-Agent في البروفايل (Chrome 120) وكلاهما يقع تحت *. لا يوجد Crawl-delay. الطلبات الحية: /chamber-service/isc/memos بدون / يعيد 301 إلى المسار مع /، والقائمة 200 text/html 91,946 bytes (12 تعميمًا وروابط ?page=2 حتى ?page=423)، ?page=2 200 90,718 bytes، ?page=423 200 72,124 bytes، sitemap.xml 200 application/xml 353 bytes (sitemapindex)، صفحة تعميم 200 text/html 69,055 bytes مع <time datetime=\"2026-12-20\">، وملف PDF 200 application/pdf 149,869 bytes يبدأ بـ %PDF-1.7؛ لا حجب WAF ولا حاجة إلى -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chamber.org.sa/policy/",
+        "https://www.chamber.org.sa/privacy/",
+        "https://www.chamber.org.sa/en/policy/",
+        "https://www.chamber.org.sa/en/privacy/"
+      ],
+      "terms_findings": "صفحة «الشروط و الأحكام» https://www.chamber.org.sa/policy/ (HTTP 200، 63,712 bytes) تبدأ بـ «يرجى قراءة الشروط والأحكام التالية بعناية قبل استخدام الموقع» ثم أقسام «أولاً: المقدمة» و«ثانياً: التسجيل» و«الأحكام والشروط العامة» حول تصحيح المعلومات والروابط الخارجية، ولا تتضمن أي بند عن الحصد الآلي أو الزحف أو bots أو النسخ/إعادة النشر أو الاستخدام التجاري أو الملكية الفكرية. صفحة «سياسة الخصوصية» https://www.chamber.org.sa/privacy/ (HTTP 200، 65,942 bytes) تقول «تلتزم غرفة الشرقية ... بحماية خصوصية زوار موقعها» وتذكر «و تتابع غرفة الشرقية حركة المستخدم وفقا لأسماء النطاقات الخاصة بالمستخدمين ، وأنواع المتصفح ، وتاريخ ووقت الوصول والصفحات» و«غرفة الشرقية قد تستخدم الكوكيز على هذا الموقع» دون منع للوصول الآلي. النسختان الإنجليزية /en/policy/ و/en/privacy/ (HTTP 200) تكرران نفس النص العام. تذييل الصفحة الرئيسية يحمل «© 2026 غرفة الشرقية. جميع الحقوق محفوظة». صفحات /terms/ و/disclaimer/ و/copyright/ و/usage/ و/ar/policy/ و/ar/privacy/ أعادت 404. المرشح المسبق https://www.chamber.org.sa/chamber-service/legalservice/ (HTTP 200) هو صفحة «مركز التحكيم» وليس شروط استخدام، ومرشح التعميم هو صفحة تعميم عادية وليس شروطًا.",
+      "issues": [
+        "البروفايل يستخدم ترويسة «User-Agent: Mozilla/5.0 (X11; Linux x86_64) ... Chrome/120 Safari/537.36» وهي متصفح مزيف غير وصفي بدل معرّف t3meem",
+        "البروفايل يوجّه لحصد 423 صفحة ترقيم ثم صفحة كل تعميم وتنزيل PDF من /documents/ بلا حد معدل أو تأخير موصى به صراحةً سوى «مهلة مناسبة»",
+        "لا يوجد في الموقع بند شروط صريح يسمح بإعادة نشر المحتوى؛ التذييل يقول «جميع الحقوق محفوظة» فتبقى إعادة نشر PDF/HTML محفوفة بحقوق النشر",
+        "لا يفحص البروفايل robots.txt برمجيًا ولا يطبق Crawl-delay (المسارات مسموحة حاليًا)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + verify_site_profile.py + monitor.py — الفحص الدوري والإثبات الحي للجهة",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.chamber.org.sa/chamber-service/isc/memos",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/?page=2",
+        "https://www.chamber.org.sa/sitemap.xml",
+        "https://www.chamber.org.sa/events/events-news/",
+        "https://www.chamber.org.sa/media-center/chamber-news/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 163 bytes) بلا Disallow مطابق: /chamber-service/isc/memos و/ و?page=2 و/sitemap.xml و/events/events-news/ و/media-center/chamber-news/ كلها مسموحة تحت User-agent: *. الطلبات الحية أعادت 200 HTML: القائمة 91,946 bytes، ?page=2 90,718 bytes، /events/events-news/ 83,858 bytes، /media-center/chamber-news/ 90,150 bytes، وsitemap.xml 200 application/xml. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chamber.org.sa/policy/",
+        "https://www.chamber.org.sa/privacy/"
+      ],
+      "terms_findings": "هذه السكربتات تجلب صفحات HTML عامة فقط (القائمة و?page=2 وsitemap ثم صفحتين داخليتين مكتشفتين) دون تسجيل دخول أو تجاوز حماية أو واجهات API. لا يوجد في /policy/ أو /privacy/ منع للحصد الآلي، لكن سياسة الخصوصية تذكر تسجيل أنواع المتصفح ووقت الوصول والصفحات، والتذييل يحفظ جميع الحقوق؛ ولا يفحص inspect_websites.py أو monitor.py robots.txt أو Crawl-delay.",
+      "issues": [
+        "inspect_websites.py يفتح القائمة ثم ?page=2 ثم sitemap.xml ويستكشف صفحتين إضافيتين (events-news وchamber-news) بلا فحص robots/Crawl-delay",
+        "monitor.py يستدعي iw.run(threads=12, follow=2) — 12 خيطًا على مستوى جميع الجهات مع كاش 900 ثانية وretries=1؛ طلبات chambers التسلسلية محدودة لكنها غير مصرّحة بمهلة بين الطلبات",
+        "يستخدم common.UA المزيف (Chrome 122) ولا يعرّف نفسه كزاحف t3meem",
+        "coverage_audit.py لا يجلب الموقع مباشرةً؛ يعتمد على sweep_log.authorities.chambers أو inspection_state فقط"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.chamber.org.sa/chamber-service/isc/memos/",
+        "https://www.chamber.org.sa/chamber-service/isc/memos/?page=2",
+        "https://www.chamber.org.sa/sitemap.xml",
+        "https://www.chamber.org.sa/events/events-news/",
+        "https://www.chamber.org.sa/media-center/chamber-news/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page يجلب جميع مسارات chambers المذكورة عبر curl -L --compressed مع -A common.UA؛ وكلها مسموحة في robots.txt (User-agent: * بلا Disallow مطابق) ولا يوجد Crawl-delay. الطلبات الحية نجحت بـ TLS متحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chamber.org.sa/policy/",
+        "https://www.chamber.org.sa/privacy/"
+      ],
+      "terms_findings": "الطبقة لا تقرأ robots.txt ولا تفرض Crawl-delay، وتستخدم UA متصفح Chrome 122 مزيفًا غير وصفي، وتتيح insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أي خطأ شهادة (لم يُرصد tls_insecure=true لطلبات chambers الحالية). الكاش 900 ثانية وretries=1 وtimeout 20-35 ثانية تجعل الحمل خفيفًا، ولا توجد في الشروط صفحة تمنع الوصول الآلي؛ المخاطرة سياسة استخدام UA/TLS وليست خرقًا حاليًا.",
+      "issues": [
+        "لا يوجد فحص برمجي لـ robots.txt ولا التزام بـ Crawl-delay (السماح الحالي صدفةً)",
+        "User-Agent متصفح مزيف غير وصفي (Chrome 122) بلا هوية t3meem أو جهة اتصال",
+        "insecure_fallback=True يتيح curl -k صامتًا عند فشل TLS"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "assets/pdf/commerce-chemical-permits.pdf + assets/html/commerce-chemical-permits.html — إعادة استضافة الأصل الكامل علنًا",
+      "strategy": "archive-republish",
+      "urls": [
+        "https://www.chamber.org.sa/chamber-service/isc/memos/%D9%86%D9%82%D9%84-%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5-%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D8%B0%D9%86-%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D9%84%D8%BA%D8%B0%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1/",
+        "https://www.chamber.org.sa/documents/2931/%D9%86%D9%82%D9%84_%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5_%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1_%D8%A7%D8%B0%D9%86_%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF_%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9_%D9%81%D9%8A_%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85%D8%A9_%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9_%D9%85%D9%86_%D9%88%D8%B2%D8%A7%D8%B1%D8%A9_%D8%A7%D9%84%D8%AA_niGXsWa.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "صفحة التعميم الرسمية و/PDF و/التعميم و/الملف يقعان تحت /chamber-service/ و/documents/ وهما مسموحان في robots.txt (User-agent: * بلا Disallow مطابق). المشكلة هنا تتعلق بحقوق النشر والإسناد لا robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chamber.org.sa/policy/",
+        "https://www.chamber.org.sa/privacy/",
+        "https://www.chamber.org.sa/"
+      ],
+      "terms_findings": "لا توجد في /policy/ أو /privacy/ رخصة صريحة لإعادة نشر المحتوى أو حقه؛ الشروط صامتة بشأن الملكية الفكرية والحصد الآلي، بينما تذييل الموقع يعلن «© 2026 غرفة الشرقية. جميع الحقوق محفوظة». الأرشيف يحتوي assets/pdf/commerce-chemical-permits.pdf (145,012 bytes، %PDF-1.7) وassets/html/commerce-chemical-permits.html (70,951 bytes، لقطة HTML كاملة لصفحة التعميم) ويُعرضان علنًا بعنوان «الأصل (PDF)» و«صفحة المصدر المحفوظة». حقل source في _data/circulars.json و_data/manual_items.json هو https://www.chamber.org.sa/chamber-service/isc/memos/ (القائمة العامة) وليس صفحة التعميم الأصلية أو رابط PDF، رغم أن الملاحظة تذكر رقم التعميم وتاريخه.",
+      "issues": [
+        "الأرشيف يعيد نشر نسخة PDF كاملة ولقطة HTML كاملة من صفحة التعميم العلنية رغم غياب ترخيص صريح وإعلان «جميع الحقوق محفوظة»",
+        "حقل source يشير إلى قائمة التعاميم العامة فقط بدلاً من الرابط القانوني (canonical) لصفحة التعميم ورابط الـPDF الرسمي",
+        "لا يوجد إشعار حقوق طبع/إسناد صريح داخل بطاقة السند بجانب العنوان الرسمي"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + coverage_audit.py + _data/feeds.json — سجل الجهة اليدوي (لا اتصال مباشر بالموقع)",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://www.chamber.org.sa/chamber-service/isc/memos"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الرابط المدرج في authorities.json (https://www.chamber.org.sa/chamber-service/isc/memos) يعيد 301 إلى https://www.chamber.org.sa/chamber-service/isc/memos/ وهو مسموح في robots.txt تحت User-agent: *. coverage_audit.py لا يجلب هذا الموقع؛ يكتفي بقراءة _data/sweep_log.json و_data/inspection_state.json.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.chamber.org.sa/policy/",
+        "https://www.chamber.org.sa/privacy/"
+      ],
+      "terms_findings": "السجل اليدوي لا ينفذ طلبات شبكة ولا يخالف أي بند؛ _data/feeds.json لا يحتوي أي خلاصة RSS/Atom لـ chambers. لا توجد إشارة إلى chamber.org.sa في _data/arbiter_items.json أو _data/bawadir_window.json، لذا لا توجد مكوّنات مجمّعة (arbiter/bawadir/rufof) مطلوبة لهذه الجهة.",
+      "issues": [
+        "التغطية تعتمد على فحص يدوي/آلي غير موقّع الهوية ولا يوجد تحقق برمجي من robots قبل الفحص"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "جميع المسارات المستخدمة على www.chamber.org.sa مسموحة في robots.txt وفق RFC 9309؛ لا يوجد مسار محظور ولا Crawl-delay.",
+    "صفحتا /policy/ و/privacy/ لا تمنعان صراحةً الحصد الآلي أو النسخ أو إعادة النشر؛ الشروط عامة وصامتة عن الملكية الفكرية والتشغيل الآلي، لكن التذييل يعلن «© 2026 غرفة الشرقية. جميع الحقوق محفوظة».",
+    "البروفايل يستخدم User-Agent متصفح Chrome 120 مزيفًا وcommon.py يستخدم Chrome 122 مزيفًا؛ لا هوية t3meem ولا جهة اتصال.",
+    "common.py وinspect_websites.py وverify_site_profile.py لا تفحص robots.txt أو Crawl-delay برمجيًا؛ السماح الحالي ناتج عن سياسة robots المتسامحة.",
+    "common.fetch_page يتيح insecure_fallback=True (curl -k) عند أي خطأ TLS؛ لم يُستخدم فعليًا مع chambers (TLS متحقق) لكنه مخاطرة قائمة.",
+    "الطلبات الحالية خفيفة: 3 مصادر في البروفايل (القائمة + ?page=2 + sitemap) وصفحتان مكتشفتان لكل دورة، بكاش 900 ثانية وretries=1؛ لا توجد endpoints داخلية (لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy) ولا يوجد RSS مستخدم.",
+    "الأرشيف يعيد استضافة PDF كامل (145,012 bytes) ولقطة HTML كاملة (70,951 bytes) للتعميم commerce-chemical-permits، وsource يشير إلى قائمة التعاميم العامة فقط وليس رابط صفحة التعميم/PDF؛ إسناد الجهة موجود في entity/note لكنه لا يحل مخاطر حقوق النشر.",
+    "المرشحات المسبقة لصفحات الشروط كانت: تعميم عادي، صفحة مركز التحكيم، /privacy/، /policy/؛ فُحصت جميعها حيًا ولا يوجد صفحة شروط إضافية (روابط /terms/ /disclaimer/ /copyright/ /usage/ أعادت 404).",
+    "لا توجد عناصر لـ chambers في لقطات arbiter أو bawadir؛ لا توجد مسؤولية مجمّع مشتركة تنطبق على هذه الجهة."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف في البروفايل وcommon.py بوكيل وصفي مثل t3meem-archive/1.0 (+contact) قبل الطلبات الآلية.",
+    "إضافة فحص برمجي لـ robots.txt واحترام Crawl-delay/تأخير مهذب بين صفحات الترقيم الـ423 وصفحات التعاميم وملفات PDF، مع تحديد سقف معدل واضح.",
+    "تقييد insecure_fallback في common.py بحيث لا يُسمح بـ curl -k إلا باستثناء موثق ومُسجّل، وعدم استخدامه افتراضيًا.",
+    "تحديث حقل source للسند commerce-chemical-permits إلى رابط صفحة التعميم القانوني (canonical) ورابط PDF الرسمي بدل قائمة التعاميم العامة، وإضافة إسناد صريح لغرفة الشرقية/وزارة التجارة."
+  ],
+  "mitigations": [
+    "الاكتفاء برابط المصدر الرسمي والبيانات الوصفية وإيقاف نشر النسخة الكاملة assets/pdf/commerce-chemical-permits.pdf وassets/html/commerce-chemical-permits.html علنًا، أو رفعها فقط بعد إذن كتابي من غرفة الشرقية؛ أو الإبقاء على الأصل داخليًا مع إشعار «جميع الحقوق محفوظة» ورابط رسمي.",
+    "إبقاء الحصد على صفحات HTML الرسمية فقط وعدم إضافة أي نقاط API داخلية أو تجاوز WAF/TLS/CAPTCHA/تسجيل دخول.",
+    "استخدام الكاش 900 ثانية وretries=1 كما هو، وإضافة sleep قصير بين طلبات الترقيم إذا تم توسيع الحصد إلى 423 صفحة.",
+    "مراجعة دورية لـ robots.txt وأي تحديث لصفحتي /policy/ و/privacy/ وتسجيل نتيجة الفحص في _data/sweep_log.json."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.chamber.org.sa/robots.txt",
+      "quote": "User-agent: *\nDisallow: /admin/\nDisallow: /django-admin/\nDisallow: /search/\nDisallow: /en/search/\nDisallow: /api/\n\nSitemap: https://www.chamber.org.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 163 bytes (وchamber.org.sa/robots.txt أعاد نفس المحتوى 200)؛ لا Disallow يطابق مسارات chambers المستخدمة ولا يوجد Crawl-delay."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/",
+      "quote": "التعاميم | غرفة الشرقية",
+      "note": "HTTP 200 text/html 91,946 bytes؛ 12 رابط تعميم وروابط ترقيم ?page=2 حتى ?page=423؛ الرابط بدون / يعيد 301 إلى هذا المسار."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/?page=2",
+      "quote": "التعاميم | غرفة الشرقية",
+      "note": "HTTP 200 text/html 90,718 bytes؛ صفحة ترقيم نموذجية مسموحة في robots.txt."
+    },
+    {
+      "url": "https://www.chamber.org.sa/sitemap.xml",
+      "quote": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+      "note": "HTTP 200 application/xml 353 bytes يشير إلى sitemap-pages.xml و?p=2 و?p=3."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%AA%D8%AE%D9%81%D9%8A%D8%B6%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D9%8A%D9%86/",
+      "quote": "الالتزام بضوابط التخفيضات والمسابقات التجارية واستضافة المؤثرين",
+      "note": "HTTP 200 text/html 69,055 bytes؛ صفحة التعميم تحتوي <time datetime=\"2026-12-20\"> ورابط PDF تحت /documents/3042/...pdf."
+    },
+    {
+      "url": "https://www.chamber.org.sa/documents/3044/%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%A7%D8%AF%D8%A9_%D9%85%D9%86_%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA_%D9%85%D9%86%D8%B5%D8%A9_%D8%AA%D8%AC%D8%A7%D8%B1_%D8%AA%D8%B3%D9%88%D9%8A%D9%82_%D8%AE%D8%AF%D9%85%D8%A9_%D8%A7%D8%B3%D8%AA%D8%B1%D8%AF%D8%A7%D8%AF_-_1604.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf 149,869 bytes؛ مسار /documents/ مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.chamber.org.sa/policy/",
+      "quote": "يرجى قراءة الشروط والأحكام التالية بعناية قبل استخدام الموقع",
+      "note": "HTTP 200 text/html 63,712 bytes؛ «الشروط و الأحكام» تتضمن مقدمة وتسجيلًا وأحكامًا عامة حول تصحيح المعلومات والروابط الخارجية فقط، بلا أي بند للحصد الآلي أو النسخ أو إعادة النشر أو حقوق الملكية الفكرية."
+    },
+    {
+      "url": "https://www.chamber.org.sa/privacy/",
+      "quote": "و تتابع غرفة الشرقية حركة المستخدم وفقا لأسماء النطاقات الخاصة بالمستخدمين ، وأنواع المتصفح ، وتاريخ ووقت الوصول والصفحات.",
+      "note": "HTTP 200 text/html 65,942 bytes؛ سياسة خصوصية تذكر الكوكيز وتسجيل الحركة دون منع للوصول الآلي أو إعادة النشر."
+    },
+    {
+      "url": "https://www.chamber.org.sa/en/policy/",
+      "quote": "Please read the following terms and conditions carefully before using the website.",
+      "note": "HTTP 200 text/html 61,666 bytes؛ النسخة الإنجليزية تعيد نفس المحتوى العام بلا بند حصد/نسخ/نشر."
+    },
+    {
+      "url": "https://www.chamber.org.sa/",
+      "quote": "© 2026 غرفة الشرقية. جميع الحقوق محفوظة",
+      "note": "HTTP 200 text/html 122,423 bytes؛ تذييل الصفحة الرئيسية يحمل إشعار حقوق النشر وروابط سياسة الخصوصيه والشروط و الاحكام."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/legalservice/",
+      "quote": "مركز التحكيم",
+      "note": "HTTP 200 89,789 bytes؛ المرشح المسبق لصفحة شروط هو صفحة خدمات مركز التحكيم وليس شروط استخدام."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/%D8%A7%D9%84%D8%A7%D9%84%D8%AA%D8%B2%D8%A7%D9%85-%D8%A8%D8%B6%D9%88%D8%A7%D8%A8%D8%B7-%D8%A7%D9%84%D8%AA%D8%AE%D9%81%D9%8A%D8%B6%D8%A7%D8%AA-%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%A8%D9%82%D8%A7%D8%AA-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%A9-%D9%88%D8%A7%D8%B3%D8%AA%D8%B6%D8%A7%D9%81%D8%A9-%D8%A7%D9%84%D9%85%D8%A4%D8%AB%D8%B1%D9%8A%D9%86/",
+      "quote": "الالتزام بضوابط التخفيضات والمسابقات التجارية واستضافة المؤثرين",
+      "note": "HTTP 200 69,055 bytes؛ المرشح المسبق «صفحة شروط» هو تعميم عادي عن التخفيضات والمسابقات وليس صفحة شروط."
+    },
+    {
+      "url": "https://www.chamber.org.sa/chamber-service/isc/memos/%D9%86%D9%82%D9%84-%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5-%D8%A7%D8%B5%D8%AF%D8%A7%D8%B1-%D8%A7%D8%B0%D9%86-%D8%A7%D8%B3%D8%AA%D9%8A%D8%B1%D8%A7%D8%AF-%D8%A7%D9%84%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D9%83%D9%8A%D9%85%D9%8A%D8%A7%D8%A6%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%86-%D9%88%D8%B2%D8%A7%D8%B1%D8%A9-%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9-%D8%A5%D9%84%D9%89-%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D9%84%D8%BA%D8%B0%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%AF%D9%88%D8%A7%D8%A1/",
+      "quote": "نقل اختصاص اصدار اذن استيراد المواد الكيميائية في القائمة الثانية من وزارة التجارة إلى الهيئة العامة للغذاء والدواء",
+      "note": "صفحة التعميم القانونية المؤرشفة في assets/html/commerce-chemical-permits.html (70,951 bytes) وفيها <time datetime=\"2026-11-09\"> ورابط PDF /documents/2931/...pdf؛ لكن حقل source في الأرشيف يشير فقط إلى /chamber-service/isc/memos/."
+    }
+  ]
+}
