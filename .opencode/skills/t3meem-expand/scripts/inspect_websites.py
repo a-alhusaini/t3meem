@@ -186,6 +186,90 @@ def extract_page(page_html: str, base_url: str) -> dict[str, Any]:
     return dict(title=title, text=text, links=links, feeds=feeds)
 
 
+PROFILE_STRATEGIES = {
+    'html-listing', 'html-section', 'html-with-headers', 'alternate-listing',
+    'rss', 'atom', 'json-api', 'api', 'sitemap', 'blocked',
+}
+PROFILE_DIR = Path('_data') / 'fetch_profiles'
+
+
+def profile_path(repo: str | os.PathLike, aid: str) -> Path:
+    return Path(repo) / PROFILE_DIR / f'{aid}.json'
+
+
+def load_profile(repo: str | os.PathLike, aid: str) -> dict[str, Any] | None:
+    """Load a per-authority fetch profile, or None when absent/invalid."""
+    if not aid or not re.fullmatch(r'[a-z0-9_-]+', aid):
+        return None
+    p = profile_path(repo, aid)
+    if not p.exists():
+        return None
+    data = load_json(p, None)
+    return data if isinstance(data, dict) else None
+
+
+def _extract_feed_items(page: str, base_url: str) -> list[dict[str, Any]]:
+    links: list[dict[str, Any]] = []
+    for block in re.findall(r'<(?:item|entry)\b[\s\S]*?</(?:item|entry)>', page or '', re.I):
+        tm = re.search(r'<title[^>]*>([\s\S]*?)</title>', block, re.I)
+        lm = re.search(r'<link[^>]+href=["\']([^"\']+)["\']', block, re.I) or \
+            re.search(r'<link[^>]*>([\s\S]*?)</link>', block, re.I)
+        if not lm:
+            continue
+        href = up.urljoin(base_url, html.unescape(cm.strip_tags(lm.group(1)).strip()))
+        title = norm_ws(html.unescape(cm.strip_tags(tm.group(1)))) if tm else ''
+        if href.startswith(('http://', 'https://')):
+            links.append(dict(href=href, text=title, title=title, date=''))
+    return links
+
+
+def _extract_json_links(page: str, base_url: str) -> tuple[list[dict[str, Any]], str]:
+    title = ''
+    try:
+        obj = json.loads(page or '')
+    except Exception:
+        return [], ''
+    links: list[dict[str, Any]] = []
+    url_keys = ('url', 'link', 'href', 'pdf', 'file', 'fileUrl', 'document', 'attachment')
+    title_keys = ('title', 'name', 'subject', 'heading', 'label', 'description')
+
+    def walk(x: Any) -> None:
+        if isinstance(x, dict):
+            u = next((x.get(k) for k in url_keys if isinstance(x.get(k), str) and x.get(k)), '')
+            t = next((x.get(k) for k in title_keys if isinstance(x.get(k), str) and x.get(k)), '')
+            if u and t and not u.startswith(('#', 'mailto:', 'javascript:')):
+                href = up.urljoin(base_url, html.unescape(u))
+                if href.startswith(('http://', 'https://')):
+                    links.append(dict(href=href, text=norm_ws(html.unescape(cm.strip_tags(t))),
+                                      title='', date=''))
+            for v in x.values():
+                walk(v)
+        elif isinstance(x, list):
+            for v in x:
+                walk(v)
+
+    walk(obj)
+    return links, title
+
+
+def extract_any_page(body: str, base_url: str, kind: str = '', content_type: str = '') -> dict[str, Any]:
+    """Extract links from HTML, RSS/Atom XML or JSON API responses."""
+    low_kind = (kind or '').lower()
+    low_ct = (content_type or '').lower()
+    body = body or ''
+    is_json = low_kind in ('api', 'json', 'json-api') or 'json' in low_ct or \
+        body.lstrip().startswith(('{', '['))
+    is_feed = low_kind in ('feed', 'rss', 'atom', 'sitemap') or 'xml' in low_ct or \
+        bool(re.match(r'\s*<(?:rss|feed|urlset)\b', body, re.I))
+    if is_json:
+        links, _ = _extract_json_links(body, base_url)
+        return dict(title='', text=cm.strip_tags(body)[:400000], links=links, feeds=[])
+    if is_feed:
+        links = _extract_feed_items(body, base_url)
+        return dict(title='', text=cm.strip_tags(body)[:400000], links=links, feeds=[base_url])
+    return extract_page(body, base_url)
+
+
 def candidate_key(url: str, title: str) -> str:
     clean = url.split('#')[0].rstrip('/')
     return hashlib.sha1((clean + '|' + norm(title)).encode('utf-8')).hexdigest()[:12]
@@ -361,21 +445,56 @@ def pending_news(state: dict[str, Any]) -> list[dict[str, Any]]:
     return out
 
 
-def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: int) -> dict[str, Any]:
+def _profile_sources(au: dict[str, Any], profile: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """Return ordered fetch sources from a profile, falling back to the authority listing."""
+    default = [dict(url=(au.get('listing') or '').strip(), kind='listing', headers=[])]
+    if not profile or profile.get('strategy') == 'blocked':
+        return default
+    raw = profile.get('fetch_urls')
+    if not isinstance(raw, list) or not raw:
+        return default
+    global_headers = [str(x) for x in (profile.get('headers') or [])]
+    out: list[dict[str, Any]] = []
+    for entry in raw:
+        if isinstance(entry, str):
+            entry = dict(url=entry)
+        if not isinstance(entry, dict):
+            continue
+        u = (entry.get('url') or '').strip() if isinstance(entry.get('url'), str) else ''
+        if not u.startswith(('http://', 'https://')):
+            continue
+        hdrs = global_headers + [str(x) for x in (entry.get('headers') or [])]
+        out.append(dict(url=u, kind=str(entry.get('kind') or 'section'), headers=hdrs))
+    return out or default
+
+
+def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: int,
+                       profile: dict[str, Any] | None = None) -> dict[str, Any]:
     url = (au.get('listing') or '').strip()
     aid = au.get('id', '')
-    if not url:
+    sources = _profile_sources(au, profile)
+    if not any(s.get('url') for s in sources):
         return dict(id=aid, status='skipped', error='no_listing_url', http_status=0, pages=[],
                     candidates=[], keys=[], tls_insecure=False)
-    main = cm.fetch_page(url, force=force, timeout=timeout, allow_stale=False)
-    if main['ok'] and cm.is_blocked_page(main.get('body') or ''):
-        main = dict(main, ok=False, error='blocked_waf')
-    if not main['ok']:
-        return dict(id=aid, status='failed', error=main.get('error') or 'fetch_failed',
-                    http_status=int(main.get('http_status') or 0), pages=[], candidates=[],
-                    keys=[], tls_insecure=bool(main.get('tls_insecure')))
-    main_url = main.get('final_url') or url
-    parsed_main = extract_page(main['body'], main_url)
+    main: dict[str, Any] | None = None
+    main_source: dict[str, Any] = sources[0]
+    last_fail: dict[str, Any] = {}
+    for source in sources:
+        attempt = cm.fetch_page(source['url'], force=force, timeout=timeout,
+                                headers=source.get('headers') or None, allow_stale=False)
+        if attempt['ok'] and cm.is_blocked_page(attempt.get('body') or ''):
+            attempt = dict(attempt, ok=False, error='blocked_waf')
+        if attempt['ok']:
+            main, main_source = attempt, source
+            break
+        last_fail = attempt
+    if main is None:
+        return dict(id=aid, status='failed', error=last_fail.get('error') or 'fetch_failed',
+                    http_status=int(last_fail.get('http_status') or 0), pages=[], candidates=[],
+                    keys=[], tls_insecure=bool(last_fail.get('tls_insecure')))
+    main_url = main.get('final_url') or main_source['url']
+    parsed_main = extract_any_page(main['body'], main_url, main_source.get('kind', ''),
+                                   main.get('content_type') or '')
     pages: list[dict[str, Any]] = []
     candidates: list[dict[str, Any]] = []
 
@@ -395,8 +514,34 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
             error='',
         ))
 
-    add_page(main_url, 'listing', main, parsed_main)
-    for durl in select_discovery_links(parsed_main, main_url, follow, exclude=[url]):
+    add_page(main_url, main_source.get('kind', 'listing'), main, parsed_main)
+    fetched = {main_source['url'], main_url}
+    # Named profile sources are fetched explicitly (HTML section, API, feed, sitemap).
+    for source in sources:
+        if source is main_source or source['url'] in fetched:
+            continue
+        fetched.add(source['url'])
+        resp = cm.fetch_page(source['url'], force=force, timeout=timeout,
+                             headers=source.get('headers') or None, allow_stale=False)
+        if resp['ok'] and cm.is_blocked_page(resp.get('body') or ''):
+            resp = dict(resp, ok=False, error='blocked_waf')
+        if resp['ok']:
+            add_page(source['url'], source.get('kind') or 'profile', resp,
+                     extract_any_page(resp['body'], resp.get('final_url') or source['url'],
+                                      source.get('kind', ''), resp.get('content_type') or ''))
+        else:
+            pages.append(dict(
+                url=source['url'], kind=source.get('kind') or 'profile', status='failed',
+                http_status=int(resp.get('http_status') or 0),
+                final_url=resp.get('final_url') or source['url'], bytes=0, title='',
+                content_hash='', total_links=0, circular_links=0,
+                tls_insecure=bool(resp.get('tls_insecure')),
+                error=resp.get('error') or 'fetch_failed',
+            ))
+    for durl in select_discovery_links(parsed_main, main_url, follow, exclude=list(fetched)):
+        if durl in fetched:
+            continue
+        fetched.add(durl)
         resp = cm.fetch_page(durl, force=force, timeout=timeout, allow_stale=False)
         if resp['ok'] and cm.is_blocked_page(resp.get('body') or ''):
             resp = dict(resp, ok=False, error='blocked_waf')
@@ -588,8 +733,10 @@ def run(repo: str | os.PathLike, cache: str | os.PathLike | None = None, threads
 
     if not auths:
         notes.append('لا توجد جهات مطابقة للفحص')
+    profiles = {a['id']: load_profile(repo, a['id']) for a in auths}
     with cf.ThreadPoolExecutor(max_workers=max(1, int(threads))) as ex:
-        raw = list(ex.map(lambda au: _inspect_authority(au, follow, force, timeout), auths))
+        raw = list(ex.map(lambda au: _inspect_authority(
+            au, follow, force, timeout, profiles.get(au['id'])), auths))
 
     registered = {a['id'] for a in all_auths}
     updated = {aid: rec for aid, rec in prev_auths.items() if aid in registered}

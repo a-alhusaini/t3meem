@@ -1245,5 +1245,50 @@ class ScheduledCITest(unittest.TestCase):
         self.assertIn('ops/cron.example', (self.REPO / 'docs/how-to-monitor.md').read_text(encoding='utf-8'))
 
 
+class SiteFetchProfileTest(unittest.TestCase):
+    def test_profile_sources_headers_and_extractors(self):
+        au = dict(id='x1', name='جهة', listing='https://x.example/')
+        prof = dict(strategy='json-api', headers=['Accept: application/json'],
+                    fetch_urls=[dict(url='https://x.example/api/circulars', kind='api',
+                                     headers=['X-Test: 1'])])
+        src = iw._profile_sources(au, prof)
+        self.assertEqual(src[0]['url'], 'https://x.example/api/circulars')
+        self.assertEqual(src[0]['headers'], ['Accept: application/json', 'X-Test: 1'])
+        # blocked profile falls back to the registry listing for normal failure handling
+        self.assertEqual(iw._profile_sources(au, dict(strategy='blocked'))[0]['url'], au['listing'])
+        js = json.dumps({'items': [{'title': 'تعميم بشأن ضوابط', 'url': '/c/1.pdf'}]}, ensure_ascii=False)
+        parsed = iw.extract_any_page(js, 'https://x.example/api/circulars', kind='api')
+        self.assertEqual(parsed['links'][0]['href'], 'https://x.example/c/1.pdf')
+        cands = iw.circular_candidates(parsed, 'https://x.example/api/circulars')
+        self.assertEqual(len(cands), 1)
+        rss = ('<rss><channel><item><title>تعميم جديد</title>'
+               '<link>https://x.example/c/2.pdf</link></item></channel></rss>')
+        parsed = iw.extract_any_page(rss, 'https://x.example/feed.xml', kind='rss')
+        self.assertEqual(parsed['links'][0]['href'], 'https://x.example/c/2.pdf')
+        self.assertEqual(len(iw.circular_candidates(parsed, 'https://x.example/feed.xml')), 1)
+
+    def test_verify_site_profile_structure(self):
+        import verify_site_profile as vsp
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            cm.save_json(root / '_data/authorities.json', [dict(
+                id='x1', name='جهة تجريبية', method='manual', listing='https://x.example/')])
+            cm.save_json(root / '_data/fetch_profiles/x1.json', dict(
+                id='x1', authority='جهة تجريبية', strategy='html-section',
+                summary='official circulars section URL',
+                fetch_urls=[dict(url='https://x.example/circulars', kind='section')]))
+            (root / 'docs/fetch').mkdir(parents=True)
+            (root / 'docs/fetch/x1.md').write_text(
+                '# x1 — جهة تجريبية\n\nApproach: official circulars section.\n'
+                'Proof: `python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py '
+                '--repo . --id x1 --live`\n', encoding='utf-8')
+            prof, errs = vsp.validate_structure(root, 'x1', vsp._load_auths(root)['x1'])
+            self.assertEqual(errs, [])
+            self.assertEqual(prof['strategy'], 'html-section')
+            cm.save_json(root / '_data/fetch_profiles/x1.json', dict(id='x1', strategy='nope'))
+            _prof, errs = vsp.validate_structure(root, 'x1', vsp._load_auths(root)['x1'])
+            self.assertTrue(any('strategy must be one of' in e for e in errs))
+
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

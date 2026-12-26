@@ -1,0 +1,22 @@
+{
+  "id": "example-id",
+  "authority": "اسم الجهة",
+  "strategy": "html-section",
+  "summary": "الطريقة الأفضل للحصد من الموقع الرسمي (صفحة/قسم/واجهة/خلاصة) ولماذا.",
+  "listing": "https://example.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://example.gov.sa/circulars",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية التي تجمع التعاميم/الإعلانات"
+    }
+  ],
+  "discovered": {
+    "circular_urls": [],
+    "feeds": [],
+    "notes": "ما اكتُشف فعليًا من روابط تعاميم/خلاصات/واجهة API"
+  },
+  "limits": "قيود مثل حجب WAF أو حاجة متصفح أو صفحات ديناميكية"
+}

@@ -101,6 +101,7 @@ Full step-by-step process map, correction rules and verification gates: `docs/ho
 | `inspect_websites.py` | **automated inspection of every authority website**: fetches listing + up to 2 relevant internal pages, diffs circular-like links vs `_data/inspection_state.json`, writes `docs/WEBSITE_INSPECTIONS.md`, flags new candidates; `--update-baseline`, `--only`, `--follow`, `--no-network`, `--strict` |
 | `monitor.py` | read-only watch for newly issued circulars (range: after `window.until` .. today); runs `inspect_websites.py` + `watch_indexes.py`, writes `docs/INBOX.md`; exit 1 if pending or stale/failed authority |
 | `probe_authorities.py` | probes all registry listing URLs for harvesting capability (keywords/PDF/candidates/RSS/HTTP status/TLS fallback) → `_data/authority_probe.json` + `docs/SOURCE_HEALTH.md`; `--update-feeds` auto-adds valid RSS |
+| `verify_site_profile.py` | validates `_data/fetch_profiles/<id>.json` + `docs/fetch/<id>.md` and (with `--live`) freshly proves the documented fetch method works; `inspect_websites.py` loads these profiles automatically |
 | `auto_ingest.py` | auto-download + add gaps found by direct harvesters (--source mt|mawani|ia), then rebuild |
 | `harvest_feeds.py` | direct RSS/Atom feed harvester (_data/feeds.json) → circular-like items in range; called by monitor.py |
 | `harvest_mt.py` | direct Tourism page harvester (full browser headers; li.doc list → title/date/url; matches archive) |
