@@ -1,0 +1,52 @@
+{
+  "id": "gami",
+  "authority": "الهيئة العامة للصناعات العسكرية (GAMI)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي https://www.gami.gov.sa/ مبني على Drupal 11 ويصيّر صفحات الأقسام والتفاصيل على الخادم (HTML كامل عبر GET دون ترويسات خاصة ومع TLS متحقق). لا يوجد قسم منفصل للتعاميم ولا JSON:API (كل مسارات /jsonapi تعيد 404)، وخلاصة /ar/rss.xml تعرض «الممكنات» فقط وليست تعاميم/أخبارًا. أفضل طريقة رسمية للحصد هي صفحات الأقسام: صفحة السياسات واللوائح /ar/policies-and-regulations التي تجمع 26 ملف PDF عربيًا (اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية، حوكمة الصناعات العسكرية، سياسات الجودة/البيانات/الأمن/التحكم بالصادرات والأدلة الإرشادية) مع عناوين h2 مقترنة بروابط PDF، وصفحة الأخبار /ar/news للإعلانات والأخبار (18 عنصرًا في الصفحة مع ترقيم ?page=0..19 ويضم إعلانات تنظيمية مثل طرح مسودة تحديث اللائحة المنظمة)، مع sitemap.xml الرسمي (275 رابطًا منها 177 خبرًا) لاكتشاف كل الروابط. يمكن استخدام صفحة /ar/policies-regulations البديلة التي تعرض نفس المستندات مع تبويب إضافي لسياسات البيانات الوطنية.",
+  "listing": "https://www.gami.gov.sa/ar/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.gami.gov.sa/ar/policies-and-regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "المصدر الأساسي للوثائق التنظيمية: HTTP 200، ~149KB، 26 رابط PDF عربي مع عنوان h2 لكل مستند (اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية، حوكمة الصناعات العسكرية، سياسات أمن البيانات والجودة والملكية الفكرية والتحكم بالصادرات والأدلة الإرشادية). روابط PDF نسبية على /sites/default/files/YYYY-MM/..."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/news",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم الأخبار والإعلانات الرسمية: HTTP 200، ~138KB، 18 بطاقة في الصفحة مع ترقيم ?page=0..19 (177 خبرًا في sitemap) وتواريخ ISO ضمن datetime. يضم إعلانات تنظيمية مثل «الهيئة تطرح مسودة تحديث اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية عبر منصة استطلاع»."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/policies-regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة بديلة رسمية «السياسات و الأنظمة»: HTTP 200، ~219KB، تعرض نفس 26 ملف PDF مع تبويبات (السياسات واللوائح / سياسة وإشعار الخصوصية) ورابط خارجي لسياسات حوكمة البيانات الوطنية؛ تصلح للتحقق والاحتياط."
+    },
+    {
+      "url": "https://www.gami.gov.sa/ar/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (معلنة في robots.txt، HTTP 200، 58KB، 275 رابطًا): 177 رابط /ar/news/ و24 /ar/multimedia/ و13 /ar/achievements/ و13 /ar/conferences-and-events/ وصفحات السياسات واللوائح؛ تُستخدم لاكتشاف كل روابط الأخبار وتفاصيلها."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.gami.gov.sa/sites/default/files/2024-07/GAMI_Licensing_Regulations_OP%20%281%29_1_0_0_0.pdf",
+      "https://www.gami.gov.sa/sites/default/files/2023-04/%D8%AD%D9%88%D9%83%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9.pdf",
+      "https://www.gami.gov.sa/sites/default/files/2026-11/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A3%D9%85%D9%86%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9.pdf",
+      "https://www.gami.gov.sa/sites/default/files/2026-04/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9%20%D8%A7%D9%84%D8%A7%D8%AE%D8%AA%D8%A8%D8%A7%D8%B1%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D9%8A%D9%8A%D9%85%20%D9%84%D9%82%D8%B7%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B5%D9%86%D8%A7%D8%B9%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B9%D8%B3%D9%83%D8%B1%D9%8A%D8%A9_0.pdf",
+      "https://www.gami.gov.sa/sites/default/files/2026-02/Investor%20Guide_AR-2_0.pdf",
+      "https://www.gami.gov.sa/ar/news/alhyyt-ttrh-mswdt-thdyth-allayht-almnzmt-lmzawlt-anshtt-alsnaat-alskryt-br-mnst-asttla",
+      "https://www.gami.gov.sa/ar/news/alhyyt-alamt-llsnaat-alskryt-ttlq-dlylana-astrshadyana-ladart-astmraryt-alamal-fy-qta-alsnaat",
+      "https://www.gami.gov.sa/ar/news/alhyyt-alamt-llsnaat-alskryt-tln-artfa-nsbt-twtyn-alanfaq-alskry-aly-2730-fy-2025"
+    ],
+    "feeds": [
+      "https://www.gami.gov.sa/ar/rss.xml",
+      "https://www.gami.gov.sa/en/rss.xml"
+    ],
+    "notes": "فحص حي 2026-12-26: الموقع Drupal 11 (X-Generator: Drupal 11) ويعيد HTML كاملًا عبر GET مع X-Drupal-Cache/X-Drupal-Dynamic-Cache وContent-language: ar وTLS متحقق (ssl_verify_result=0) دون ترويسات أو ملفات تعريف. robots.txt يسمح بالزحف (Allow: /، /ar/، /en/) ويعلن sitemap.xml فقط. sitemap.xml (58,152 بايت) يحتوي 275 رابطًا: 177 /ar/news/، 24 /ar/multimedia/، 13 /ar/achievements/، 13 /ar/conferences-and-events/، وصفحات ثابتة منها /ar/policies-and-regulations و/ar/policies-regulations و/ar/enablers و/ar/data-sharing؛ لا يحتوي أي مسار بعنوان تعاميم/circulars. /ar/policies-and-regulations (HTTP 200، 148,546 بايت) يعرض 26 ملف PDF عربيًا بعناوين h2 منها اللائحة المنظمة لمزاولة أنشطة الصناعات العسكرية، حوكمة الصناعات العسكرية، سياسة أمن البيانات (2026-11)، سياسة الاختبار والتقييم (2026-04)، دليل المستثمر (2026-02)، سياسات الجودة/المعايير/حماية البيانات/التحكم بالصادرات والواردات/السلامة والصحة المهنية وأدلة استمرارية الأعمال والمخاطر؛ /ar/policies-regulations (219,354 بايت) نسخة بديلة تعرض نفس المستندات وتبويبًا لسياسة الخصوصية ورابط sdaia.gov.sa/ndmo/Files/PoliciesAr.pdf. /ar/news (HTTP 200، 142,578 بايت) يعرض 18 بطاقة في الصفحة وترقيمًا حتى ?page=19 (177 خبرًا في sitemap) مع تواريخ datetime ISO 8601 أحدثها 2026-12-13، ويضم إعلان طرح مسودة تحديث اللائحة المنظمة؛ الصفحة الرئيسية /ar تحوّل 301→/ar. المسارات /jsonapi و/ar/jsonapi و/ar/ar/jsonapi/node/news و/circulars و/announcements و/regulations و/ar/news/rss.xml و/feed تعيد 404. خلاصة /ar/rss.xml (HTTP 200، application/rss+xml، 74,123 بايت، 10 عناصر) و/en/rss.xml تعرضان عناصر «الممكنات» (enablers) فقط مثل برنامج طموح وجدير ومنصة مزايا وليست أخبارًا أو تعاميم. النسخة الإنجليزية /en/policies-and-regulations تعرض مستندات إنجليزية منفصلة (~13 PDF) وليست مطلوبة للحصد العربي."
+  },
+  "limits": "لا يوجد قسم رسمي منفصل للتعاميم ولا مسار circulars/announcements (404)، ولا JSON:API (404)، وخلاصة RSS الحالية للممكنات فقط؛ لذا تُحصد الوثائق التنظيمية من /ar/policies-and-regulations (26 PDF) والأخبار/الإعلانات من /ar/news مع ترقيم ?page=0..19 (177 عنصرًا). عناوين PDF في الصفحة تظهر عمومًا كـ«تحميل الملف» لذا يلزم استخراج العنوان من h2/bطاقة المحيطة بالرابط لا من نص الرابط نفسه، ودمج روابط /sites/default/files/... مع الأصل https://www.gami.gov.sa. صفحة /ar/policies-regulations البديلة مكررة جزئيًا وتربط بسياسات خارجية على sdaia.gov.sa. لا توجد تواريخ نشر لملفات السياسات في HTML (التاريخ في مسار الملف YYYY-MM فقط)، بينما الأخبار تحمل datetime. الموقع لا يحتاج ترويسات خاصة ولا fallback TLS غير متحقق؛ ومع ذلك يبقى خيار insecure_fallback متاحًا في common.fetch_page كاحتياط. robots.txt يمنع /search/ و/admin/ و/comment/reply/ و/node/add/ لذا لا يُعتمد على البحث الداخلي."
+}
