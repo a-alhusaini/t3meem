@@ -1,0 +1,261 @@
+{
+ "id": "swa",
+ "authority": "الهيئة السعودية للمياه (SWA)",
+ "audited": "2026-12-26",
+ "verdict": "conditional",
+ "summary": "فُحص موقع الهيئة السعودية للمياه (swa.gov.sa) حيًا في 2026-12-26 عبر البروفايل الرسمي html-section والإدراج والسكربتات المشتركة. robots.txt على www.swa.gov.sa وswa.gov.sa (يحوّل إلى www) يعيد HTTP 200 بجسم «User-agent: * / Disallow: / Sitemap: https://www.swa.gov.sa/sitemap.xml» (Disallow فارغ) وبلا Crawl-delay؛ وswa-cdn.swa.gov.sa/robots.txt يعيد HTTP 404 (NoSuchKey) أي لا قيود وفق RFC 9309؛ لذلك كل المسارات المستخدمة (الصفحات الثلاث للبروفايل، الإدراج، sitemap.xml، الأخبار التفصيلية، وروابط PDF على CDN و/assets) مسموحة ولا يوجد أي مسار Disallowed. لكن صفحتا «الاستخدام وإخلاء المسؤولية» و«حقوق الملكية الفكرية» تنصان صراحةً على منع إعادة إنتاج أو نشر أو توزيع أو تعديل أي محتوى من الموقع دون إذن كتابي مسبق، وقصر الاستخدام على الاستخدام الشخصي غير التجاري؛ كما أن البروفايل وcommon.UA يستخدمان UA متصفح مزيفًا (Chrome/122 و«User-Agent: Mozilla/5.0»)، ولا يوجد فحص برمجي لـ robots/Crawl-delay، وinsecure_fallback (-k) مفعّل افتراضيًا رغم سلامة TLS. الأرشيف الحالي لا يعيد استضافة أي أصل من SWA (0 عناصر و0 ملفات assets) ويحتفظ فقط بميتاداتا/بصمات، لذلك لا يوجد سبب noncompliant الآن؛ لكن أي تنزيل أو نشر مستقبلي لـPDF/HTML كامل دون إذن كتابي سيخالف الشروط. كما أن swa يظهر فعليًا في لقطة بوادر (35 عنصرًا) وشروط bawadir.io البند 8(b) تحظر الوصول الآلي وتُسجَّل كمخالفة GLOBAL/SHARED لا تحدد حكم swa لأنه يملك بروفايل رسميًا مباشرًا. الحكم conditional.",
+ "components": [
+  {
+   "name": "_data/fetch_profiles/swa.json + docs/fetch/swa.md + _data/authorities.json (swa) + common.py + inspect_websites.py + verify_site_profile.py + probe_authorities.py + monitor.py/coverage_audit.py — الجلب الرسمي المباشر لصفحات HTML والـsitemap والأخبار على www.swa.gov.sa",
+   "strategy": "html-section",
+   "urls": [
+    "https://www.swa.gov.sa/ar/",
+    "https://www.swa.gov.sa/ar/regulations-rules",
+    "https://www.swa.gov.sa/ar/news",
+    "https://www.swa.gov.sa/sitemap.xml",
+    "https://www.swa.gov.sa/ar/news/Launches",
+    "https://www.swa.gov.sa/ar/news/SWaIssues",
+    "https://www.swa.gov.sa/en/regulations-rules",
+    "https://www.swa.gov.sa/ar/media-library",
+    "https://www.swa.gov.sa/assets/regulationsRules/Regulations_Governing_the_Licensee%E2%80%99s_Compliance_in_Providing_Water_Services.pdf",
+    "https://www.swa.gov.sa/ar/chunk-LBWOH2WW.js",
+    "https://www.swa.gov.sa/ar/api/search?term=%D9%86%D8%B8%D8%A7%D9%85"
+   ],
+   "robots": "allowed",
+   "robots_evidence": "https://www.swa.gov.sa/robots.txt يعيد HTTP 200 text/plain (67 بايت): «User-agent: *\\nDisallow:\\nSitemap: https://www.swa.gov.sa/sitemap.xml»؛ وhttps://swa.gov.sa/robots.txt يعيد HTTP 200 محولًا إلى www بنفس المحتوى. Disallow فارغ ⇒ لا قواعد منع؛ وفق RFC 9309 longest-match جميع المسارات المستخدمة (/ar/، /ar/regulations-rules، /ar/news، /sitemap.xml، /ar/news/<slug>، /en/regulations-rules، /ar/media-library، /ar/chunk-LBWOH2WW.js، /ar/api/search?term=...، و/assets/regulationsRules/...) مسموحة لكل الوكلاء (common.UA المزيف، وUser-Agent: Mozilla/5.0 في البروفايل، وأي وكيل وصفي) ولا يوجد Crawl-delay. كل هذه المسارات أُعيدت 200 في الفحص الحي، ولا مسار Disallowed مستخدم.",
+   "crawl_delay_seconds": null,
+   "terms_urls": [
+    "https://www.swa.gov.sa/ar/use-and-disclaimer",
+    "https://www.swa.gov.sa/en/use-and-disclaimer",
+    "https://www.swa.gov.sa/ar/intellectual-property-rights",
+    "https://www.swa.gov.sa/en/intellectual-property-rights",
+    "https://www.swa.gov.sa/ar/safe-usage-policy",
+    "https://www.swa.gov.sa/en/safe-usage-policy",
+    "https://www.swa.gov.sa/ar/terms-and-policies",
+    "https://www.swa.gov.sa/en/terms-and-policies",
+    "https://www.swa.gov.sa/ar/privacy-policy",
+    "https://www.swa.gov.sa/ar/open-data-policy",
+    "https://www.swa.gov.sa/en/open-data-policy",
+    "https://www.swa.gov.sa/ar/open-data-overview",
+    "https://www.swa.gov.sa/ar/open-data-library",
+    "https://www.swa.gov.sa/ar/local-content",
+    "https://www.swa.gov.sa/ar/e-participation/open-data",
+    "https://www.swa.gov.sa/ar/e-participation/participation-policy"
+   ],
+   "terms_findings": "صفحة «الاستخدام وإخلاء المسؤولية» /ar/use-and-disclaimer (HTTP 200) تنص في «حدود الاستخدام»: «يُمنع إعادة إنتاج، أو نشر أيّ محتوى من الموقع دون إذن كتابي مسبق. يجب استخدام المعلومات المتاحة على الموقع بشكل شخصي وغير تجاري، ولا يُسمح بتوزيع أو تعديل المحتوى لأغراض تجارية.» والنسخة الإنجليزية: «Reproduction or redistribution of any content from the site without prior written consent is prohibited. Information available on the site should be used for personal and non-commercial purposes, and content cannot be distributed or modified for commercial purposes.» كما تنص «سياسة الاستخدام» على أن «أيّ استخدام غير مصرح به للمحتويات؛ أو الخدمات المعروضة قد يعرض المستخدم للمساءلة القانونية». وصفحة حقوق الملكية الفكرية /ar/intellectual-property-rights (HTTP 200) تكرر: «يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة» وتجيز الاستخدام غير التجاري التعليمي/البحثي فقط «بشرط الحصول على إذن كتابي مسبق، والالتزام بسياسة الاستخدام العادل». لا يوجد منع صريح لفظ scraping/crawling/bots/data mining، لكن سياسة الاستخدام الآمن تمنع «أي إجراء يفرض حملًا غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية» و«استخدام أي وسيلة تعترض الطريقة الصحيحة التي تستخدمها الهيئة في عرض بياناتها وأعمالها». سياسة البيانات المفتوحة تسمح بإعادة استخدام البيانات المفتوحة فقط مع الإشارة إلى المصدر وعدم تحريفها ولأغراض غير ربحية/توعوية، وليست ترخيصًا عامًا لكل PDF/أخبار الموقع. صفحة /ar/terms-and-policies لا تحوي شروط استخدام بل سياسات الجودة والأمن والشفافية والترشيد فقط. تذييل الموقع: «جميع الحقوق محفوظة للهيئة السعودية للمياه © 2026». لا توجد صفحة شروط API مستقلة.",
+   "issues": [
+    "شروط الاستخدام وإخلاء المسؤولية تحظر صراحةً إعادة إنتاج أو نشر أي محتوى من الموقع دون إذن كتابي مسبق وتقصر الاستخدام على الشخصي غير التجاري؛ الأرشيف الحالي لا ينشر أي محتوى SWA، لكن أي أرشفة/نشر مستقبلي لـPDF/HTML/أخبار كاملة يتطلب إذنًا كتابيًا مسبقًا.",
+    "سياسة حقوق الملكية الفكرية تحظر إعادة إنتاج/توزيع/تعديل المحتويات دون إذن كتابي مسبق وتشترط إذنًا كتابيًا للاستخدام غير التجاري التعليمي/البحثي؛ يجب الاكتفاء بالربط والإسناد ما لم يُمنح إذن.",
+    "User-Agent غير صادق/مزيف: common.UA ينتحل Chrome/122 على Windows وترويسة البروفايل تضبط «User-Agent: Mozilla/5.0»؛ لا يوجد وكيل وصفي يوضح أنه بوت أرشفة.",
+    "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو monitor.py (الاعتماد على هذا التدقيق اليدوي)، رغم أن robots الحالي يسمح بكل المسارات وبلا Crawl-delay.",
+    "common.fetch_page يفعّل insecure_fallback=True افتراضيًا فيسقط إلى curl -k عند أخطاء TLS؛ لم يُستخدم فعليًا لأن TLS متحقق (ssl_verify_result=0) لكنه خطر افتراضي.",
+    "البروفايل يوثّق /ar/chunk-LBWOH2WW.js و/ar/api/search كخيارات استخراج لكنهما ليسا ضمن fetch_urls النشطة؛ لا يجوز تحويلهما إلى endpoint غير معلن دون مراجعة الشروط، ولا يوجد SharePoint _api أو Next.js _next/data أو Strapi."
+   ],
+   "severity": "medium"
+  },
+  {
+   "name": "روابط PDF الأصلية المكتشفة على swa-cdn.swa.gov.sa (discovered.circular_urls في _data/fetch_profiles/swa.json؛ غير منزّلة ولا منشورة في الأرشيف الحالي)",
+   "strategy": "pdf-cdn-metadata",
+   "urls": [
+    "https://swa-cdn.swa.gov.sa/Reports/Rules_and_conditions_for_a_non-network_water_services_management_license.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/tariff-261123-ar.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/Arabic_version_11_4%20original_2.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/WWSPG-1.5.1.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/Water_Meter_Inspection_Guide_2025.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/GIWSP-ar.pdf",
+    "https://swa-cdn.swa.gov.sa/ServiceGuides/ar/RPWWstSADDP.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/WSTG_V8.pdf",
+    "https://swa-cdn.swa.gov.sa/Reports/Water_Sector_Regulatory_Documents_2026_1447H.pdf"
+   ],
+   "robots": "allowed",
+   "robots_evidence": "https://swa-cdn.swa.gov.sa/robots.txt يعيد HTTP 404 application/xml بجسم Alibaba OSS «NoSuchKey / The specified key does not exist»؛ وفق RFC 9309 (4xx) لا توجد قواعد robots على المضيف فيكون الوصول غير مقيّد، وجميع مسارات /Reports/*.pdf و/ServiceGuides/ar/*.pdf المستخدمة مسموحة ولا يوجد Crawl-delay. جميع الروابط التسعة أُعيدت HTTP 200 application/pdf في الفحص الحي (أحجام 454KB–30.8MB) مع tls_verify_result=0.",
+   "crawl_delay_seconds": null,
+   "terms_urls": [
+    "https://www.swa.gov.sa/ar/use-and-disclaimer",
+    "https://www.swa.gov.sa/ar/intellectual-property-rights"
+   ],
+   "terms_findings": "شروط SWA على www.swa.gov.sa هي المرجع؛ «يُمنع إعادة إنتاج، أو نشر أيّ محتوى من الموقع دون إذن كتابي مسبق» و«يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة». ملفات PDF الكاملة على CDN مشمولة بهذا الحظر لأي تنزيل/إعادة نشر علني دون إذن؛ لا ترخيص مفتوح معلن لهذه الملفات التنظيمية (سياسة البيانات المفتوحة تخص منصة البيانات المفتوحة فقط).",
+   "issues": [
+    "روابط PDF هي وثائق كاملة (حتى ~30.8MB) على swa-cdn.swa.gov.sa؛ تنزيلها أو إعادة استضافتها علنًا دون إذن كتابي يصطدم بمنع إعادة الإنتاج/النشر/التوزيع.",
+    "الأرشيف الحالي لا يحتوي أي عنصر أو ملف من swa.gov.sa/swa-cdn.swa.gov.sa (0 في circulars/manual/arbiter و0 في assets)، فلا توجد إعادة استضافة قائمة الآن.",
+    "robots.txt غير موجود (404) على CDN؛ لا قيود آلية لكن ذلك لا يمنح ترخيص حقوق النشر."
+   ],
+   "severity": "medium"
+  },
+  {
+   "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py (bawadir.io؛ swa مدرج فعليًا في لقطة بوادر وتغطية auth:swa)",
+   "strategy": "aggregator-probe",
+   "urls": [
+    "https://bawadir.io/en/regulators",
+    "https://bawadir.io/en/regulators/swa?from=2026-09-21&to=2026-12-22&sort=newest",
+    "https://bawadir.io/en/instruments/swa-6c677acde0cf",
+    "https://bawadir.io/en/terms",
+    "https://bawadir.io/robots.txt"
+   ],
+   "robots": "allowed",
+   "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain: User-agent: * مع Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=؛ لا Crawl-delay. مسار /en/regulators و/en/regulators/swa?from=2026-09-21&to=2026-12-22&sort=newest لا يطابقان أي Disallow فهما allowed وفق RFC 9309، لكن شروط bawadir.io البند 8(b) تحظر الوصول الآلي.",
+   "crawl_delay_seconds": null,
+   "terms_urls": [
+    "https://bawadir.io/en/terms",
+    "https://bawadir.io/ar/terms"
+   ],
+   "terms_findings": "https://bawadir.io/en/terms (HTTP 200) البند 8 «Acceptable use» ينص: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يبين أن الوثائق الرسمية الأصلية تبقى ملكًا لمصادرها. النسخة العربية /ar/terms تطابق ذلك: «توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة...». bawadir_probe.py يجلب bawadir.io آليًا و_lقطة _data/bawadir_window.json تضم 35 عنصرًا لـ swa، فهي مخالفة GLOBAL/SHARED.",
+   "issues": [
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا رغم أن البند 8(b) يمنع «scrape, crawl, or use any robot or automated means to access the Service»، والبند 8(a) يمنع نسخ/إعادة نشر/توزيع المحتوى خارج الاستخدام الداخلي.",
+    "swa يظهر فعلًا في تغطية بوادر: 35 عنصرًا في _data/bawadir_window.json (regulator=swa؛ other×34 وregulation×1) و_coverage.json يسجل auth:swa بناءً على اللقطة؛ الصفحة الحية /en/regulators/swa أعادت HTTP 200 HTML 63,017 بايت مع data-pages=\"1\" و35 مقالًا و35 رابط أداة ومصادر رسمية إلى www.swa.gov.sa/ar/news/...",
+    "اللقطة المحفوظة تعيد نشر عناوين/تصنيفات/روابط عناصر swa المأخوذة من تجميع بوادر في مستودع عام، وتلامس 8(a)؛ هذه المخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم swa لأن swa له بروفايل رسمي مباشر وليس arbiter/bawadir/rufof ولا يُفحص حصريًا عبر المجمّع."
+   ],
+   "severity": "high"
+  }
+ ],
+ "findings": [
+  "جرد المصادر والـendpoints الحية: المضيفان الرسميان المستخدمان هما www.swa.gov.sa (وswa.gov.sa يحوّل إلى www) وswa-cdn.swa.gov.sa، إضافة إلى bawadir.io كمكوّن مشترك لأن swa يظهر في لقطة/تغطية بوادر. _data/fetch_profiles/swa.json (strategy=html-section) يستخدم ثلاث مصادر GET: https://www.swa.gov.sa/ar/regulations-rules (HTTP 200 HTML 150,673 بايت)، https://www.swa.gov.sa/ar/news (200 HTML 138,474 بايت)، https://www.swa.gov.sa/sitemap.xml (200 application/xml 83,676 بايت، 696 رابط <loc>). الإدراج في _data/authorities.json: https://www.swa.gov.sa/ar/ (200 HTML 178,967 بايت، method=manual، bawadir_id=swa). discovered.circular_urls يضم 9 روابط PDF على swa-cdn.swa.gov.sa (كلها 200 application/pdf، أحجام 454,406–30,828,957 بايت) وخطابان/صفحتا خبر /ar/news/Launches و/ar/news/SWaIssues (200 HTML). الفحص الحي لصفحة اللوائح وجد أيضًا روابط PDF حية ليست في discovered.circular_urls: /Reports/SWA_Brand_Guideline_V2.pdf (200 application/pdf 47,432,536 بايت) و/Reports/The_Guidance_Manual_for_Disclosure_of_Sustainability_Practices(ESG).pdf (200 application/pdf 4,756,400 بايت) ورابط نسبي يُحسم إلى https://www.swa.gov.sa/assets/regulationsRules/Regulations_Governing_the_Licensee%E2%80%99s_Compliance_in_Providing_Water_Services.pdf (200 application/pdf 1,220,549 بايت). البروفايل يذكر أيضًا /ar/chunk-LBWOH2WW.js (200 JS 64,129 بايت، 38 عنصر TitleAr) و/ar/api/search?term=... (200 application/json 26,614 بايت، 38 عنصرًا) و/en/regulations-rules (200 HTML 147,476 بايت) و/ar/media-library (200 HTML 128,042 بايت) كخيارات/ملاحظات غير مستدعاة في fetch_urls. لا مدخل لـ swa في _data/feeds.json، والخلاصات /ar/rss.xml و/rss.xml و/ar/feed و/feed و/sitemap_index.xml كلها HTTP 404. لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا search proxy؛ السكربتات العامة لا تحتوي كودًا خاصًا بـ swa وتتعامل معه عبر البروفايل/الإدراج فقط؛ coverage_audit.py يقرأ الحالة/اللقطة ولا يجري طلب HTTP للموقع.",
+  "robots.txt وRFC 9309: https://www.swa.gov.sa/robots.txt وhttps://swa.gov.sa/robots.txt (يحوّل إلى www) يعيدان HTTP 200 text/plain charset=utf-8 بجسم 67 بايت: «User-agent: *\\nDisallow:\\nSitemap: https://www.swa.gov.sa/sitemap.xml»؛ لا Crawl-delay ولا مجموعة بوت خاصة. Disallow فارغ يعني السماح بكل المسارات؛ جميع المسارات المستخدمة المستخرجة من البروفايل والإدراج والوثائق والفحص الحي مسموحة ولا يوجد أي Disallowed. https://swa-cdn.swa.gov.sa/robots.txt يعيد HTTP 404 application/xml (Alibaba OSS NoSuchKey)؛ وفق RFC 9309 4xx تعني عدم وجود قواعد robots فالوصول غير مقيّد لمسارات PDF. النتيجة: لا مسار Disallowed مستخدم، ولكن لا يوجد فحص برمجي لـ robots/Crawl-delay في common.py أو أي سكربت (بحث نصي: لا RobotFileParser ولا robots/Crawl-delay).",
+  "الشروط الرسمية: الصفحة الفعلية للشروط هي «سياسة الاستخدام وإخلاء المسؤولية» https://www.swa.gov.sa/ar/use-and-disclaimer (HTTP 200 HTML 104,837 بايت) و/en/use-and-disclaimer (200 HTML 101,610 بايت). «حدود الاستخدام» تنص: «يُمنع إعادة إنتاج، أو نشر أيّ محتوى من الموقع دون إذن كتابي مسبق. يجب استخدام المعلومات المتاحة على الموقع بشكل شخصي وغير تجاري، ولا يُسمح بتوزيع أو تعديل المحتوى لأغراض تجارية. أيّ محاولة للاختراق، أو التلاعب ببيانات الموقع ستُعد مخالفة قانونية، وستتعامل الهيئة معها بحزم.» والنسخة الإنجليزية: «Reproduction or redistribution of any content from the site without prior written consent is prohibited. Information available on the site should be used for personal and non-commercial purposes, and content cannot be distributed or modified for commercial purposes.» صفحة «حقوق الملكية الفكرية» https://www.swa.gov.sa/ar/intellectual-property-rights (200 HTML 105,204 بايت) تنص: «تعد جميع المحتويات المتاحة على موقع الهيئة السعودية للمياه، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة. أي استخدام غير مصرح به قد يؤدي إلى اتخاذ إجراءات قانونية ضد المخالفين.» وتقول إن الاستخدام غير التجاري التعليمي/البحثي «قد» يُسمح به «بشرط الحصول على إذن كتابي مسبق، والالتزام بسياسة الاستخدام العادل». صفحة /ar/terms-and-policies (200) لا تحوي شروط استخدام بل سياسات الجودة والسلامة والشفافية والترشيد. «سياسة الاستخدام الآمن» /ar/safe-usage-policy (200 HTML 118,472 بايت) لا تحظر scraping/crawling صراحةً لكنها تمنع «القيام بأي إجراء يفرض حملًا غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة الهيئة» و«استخدام أي وسيلة تعترض الطريقة الصحيحة التي تستخدمها الهيئة في عرض بياناتها وأعمالها» و«استخدام البيانات التي تحتويها بشكل مسيء بحقوق الملكية الفكرية». «سياسة البيانات المفتوحة» /ar/open-data-policy (200) تجيز إعادة استخدام البيانات المفتوحة فقط مع «الإشارة إلى مصدر المعلومات ... عن طريق وضع رابط البوابة ... للمحافظة على الملكية الفكرية للبيانات» وعدم تحريفها ومنع الأغراض السياسية/غير المشروعة، وكلها «توعوية وغير ربحية»؛ لا توجد صفحة شروط API/بيانات مفتوحة مستقلة لغير منصة البيانات المفتوحة. تذييل الرئيسية: «جميع الحقوق محفوظة للهيئة السعودية للمياه © 2026».",
+  "سلوك الجالب: يتوافق مع robots الحالي لكنه غير نموذجي في الشفافية والتقييد: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/122.0 Safari/537.36» مع BROWSER_HEADERS، وكل مصدر في بروفايل swa يضيف «User-Agent: Mozilla/5.0»؛ لا وكيل وصفي يعلن أن الجالب أرشفة. الموقع يقبل الوكلاء المذكورين ويعيد 200 بلا WAF/CAPTCHA، TLS متحقق (ssl_verify_result=0، server cloudflare) ولا حاجة لـ-k؛ لكن common.fetch_page يفعّل insecure_fallback=True افتراضيًا (curl -k عند أخطاء TLS) ولم يُستخدم فعليًا. لا CAPTCHA/login/paywall bypass ولا POST/auth/ترويسات سرية ولا نقاط API داخلية/غير موثقة؛ /ar/api/search و/ar/chunk-LBWOH2WW.js موثقان فقط وغير مستخدمين في fetch_urls. الوتيرة معتدلة: 3 طلبات مصادر + حتى رابطَي discovery في inspect_websites/verify، وطلب إدراج واحد في probe_authorities، كاش 900s، retries=1، timeout 25–35s، وThreadPoolExecutor(12) مشترك بين كل الجهات (والطلبات على swa نفسها متتابعة) لكن لا Crawl-delay مُعلن ولا حد معدل/فاصل لكل مضيف ولا احترام Retry-After.",
+  "حقوق النشر وإعادة الاستضافة الحالية: الأرشيف الحالي لا يعيد استضافة أي أصل من swa.gov.sa أو swa-cdn.swa.gov.sa — 0 عناصر swa في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json، وgit ls-files assets يسرد 81 ملفًا بلا أي ملف SWA، و_data/coverage.json يسجل auth:swa «فُحص عبر لقطة بوادر (النافذة): 35 إصدارًا — other×34، regulation×1؛ لا تعاميم/Circular» مع 0 archived و1 excluded، و_data/inspection_state.json (2026-12-22، status=ok) يحفظ 3 صفحات (/, /ar/regulations-rules، /ar/news) كعناوين/بصمات/أعداد روابط فقط بلا PDFs. الاستثناء ميتاداتا 35 عنصرًا في _data/bawadir_window.json مع source رسمي إلى www.swa.gov.sa/ar/news/<slug> (وهي لقطة بوادر المثبتة في المستودع العام). أي إضافة مستقبلية تنزّل أو تنشر PDF/HTML/صور/أخبار SWA كاملة علنًا ستخالف بند «يُمنع إعادة إنتاج، أو نشر أيّ محتوى من الموقع دون إذن كتابي مسبق» وبند «يُحظر إعادة إنتاج، توزيع، أو تعديل ... دون إذن كتابي مسبق»؛ الصواب حاليًا الاكتفاء بالربط والميتاداتا والإسناد أو الحصول على إذن كتابي.",
+  "GLOBAL/SHARED — بوادر: swa مدرج فعلًا في _data/bawadir_window.json بـ35 عنصرًا regulator=swa داخل نافذة 2026-09-21..2026-12-22 (كل مصدر إلى www.swa.gov.sa/ar/news/...) وفي _data/coverage.json (auth:swa) وdocs/COVERAGE.md. الصفحة الحية https://bawadir.io/en/regulators/swa?from=2026-09-21&to=2026-12-22&sort=newest أعادت HTTP 200 HTML 63,017 بايت مع data-pages=\"1\" و35 مقالًا و35 رابط /en/instruments/swa-* ومصادر www.swa.gov.sa. robots.txt الخاص ببوادر يسمح بالمسارات المستخدمة وبلا Crawl-delay، لكن شروط https://bawadir.io/en/terms (HTTP 200) البند 8(b) تحظر «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) تحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي؛ bawadir_probe.py يخالفها بانتظام. هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق id=bawadir ولا تحدد حكم swa لأن id=swa له بروفايل رسمي مباشر وليس arbiter/bawadir/rufof ولا يُفحص حصريًا عبر المجمّع؛ يجب متابعتها في تدقيق bawadir.",
+  "فروق/اتساق: الفحص الحي لـ /ar/regulations-rules أعاد 200 HTML 150,673 بايت بـ12 رابط PDF فريدًا (منها SWA_Brand_Guideline_V2.pdf وESG manual ورابط /assets/regulationsRules النسبي) بينما discovered.circular_urls في البروفايل يسرد 9 CDN + 2 خبر ويوثّق 10 PDF دون الرابطين الإضافيين والرابط النسبي؛ verify_site_profile.py --live --json أعاد PROFILES: total=1 passed=1 failed=0 live=True بمصادر 200 وtls_insecure=false. verify_site_profile.py يفحص حتى 6 مصادر متتالية، وinspect_websites.py يجلب المصادر الثلاثة ثم يختار حتى رابطَي discovery من /ar/regulations-rules فقط إذا كانا على نفس المضيف؛ الوضع المحفوظ 2026-12-22 يسبق البروفايل الحالي ويحفظ /ar/news كـdiscovered.",
+  "Pre-scan candidate pages: كل المرشحات المذكورة في المعاينة أُعيدت HTTP 200 وهي صفحات حقيقية: /ar/local-content (محتوى محلي، لا شروط)، /ar/open-data-overview و/ar/open-data-library و/ar/open-data-policy و/ar/open-data-request و/ar/public-data-request (بيانات مفتوحة ونماذج طلبات؛ سياستها تخص البيانات المفتوحة)، /ar/terms-and-policies (سياسات جودة/سلامة/شفافية/ترشيد)، /ar/use-and-disclaimer (الشروط الفعلية). الصفحة المخصصة لحقوق الملكية /ar/intellectual-property-rights (200) وسياسة الاستخدام الآمن /ar/safe-usage-policy (200) والخصوصية /ar/privacy-policy (200) فُحصت أيضًا؛ /ar/right-to-access-information أعادت 404."
+ ],
+ "required_changes": [
+  "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)»، وإزالة ترويسة البروفايل «User-Agent: Mozilla/5.0» أو استبدالها بنفس الوكيل الوصفي؛ www.swa.gov.sa يعيد 200 للوكيل الوصفي.",
+  "إضافة فحص robots.txt وفق RFC 9309 (مطابقة مجموعة UA + longest-match + Allow/Disallow) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة تُستدعى قبل inspect_websites.py/verify_site_profile.py/probe_authorities.py/monitor.py/coverage_audit.py؛ حاليًا لا مسار محظور مستخدم لكن الاعتماد يدوي بالكامل.",
+  "تعطيل insecure_fallback (curl -k) افتراضيًا أو جعله اختياريًا صريحًا مع تسجيل السبب؛ TLS لـ swa.gov.sa وswa-cdn.swa.gov.sa يتحقق سليمًا (ssl_verify_result=0) فلا حاجة لـ-k.",
+  "إبقاء أرشيف SWA على الميتاداتا/الروابط فقط مع إسناد ظاهر ورابط المصدر الرسمي، وعدم تنزيل أو إعادة استضافة PDF/HTML/صور/نصوص أخبار SWA كاملة علنًا دون موافقة كتابية مسبقة من الهيئة؛ عدم تفسير سياسة البيانات المفتوحة كترخيص عام لملفات اللوائح/الأخبار، وطلب إذن كتابي للاستخدام التعليمي/البحثي غير التجاري وفق صفحة حقوق الملكية الفكرية.",
+  "إضافة حد معدل/فاصل 1–2 ثانية وتزامن 1 لكل مضيف لـ swa.gov.sa/swa-cdn.swa.gov.sa وعدم تشغيل verify_site_profile --live وinspect_websites/probe_authorities بالتوازي أو التكرار على الموقع؛ احترام Retry-After عند 429/503 وتخفيف تنزيلات PDF الكبيرة (حتى 30.8MB) وعدم تنزيلها آليًا بلا حاجة.",
+  "عدم تحويل /ar/chunk-LBWOH2WW.js أو /ar/api/search إلى مصدر حصد/واجهة غير معلنة أو الاعتماد عليها برمجيًا دون مراجعة الشروط؛ تفضيل الصفحات الرسمية HTML وsitemap.xml فقط، وتوثيق أن لا SharePoint _api ولا _next/data ولا Strapi مستخدم.",
+  "معالجة مخالفة شروط بوادر GLOBAL/SHARED (البند 8(b)/(a)) ضمن تدقيق id=bawadir عبر إيقاف bawadir_probe.py/الوصول الآلي أو الحصول على إذن كتابي من hello@bawadir.io، وإزالة/عدم نشر لقطة بوادر أو العناصر المشتقة في المستودع العام، وعدم جعل لقطة بوادر أساس تغطية auth:swa بل تفضيل الفحص الرسمي المباشر وتحديث sweep_log.",
+  "تحديث discovered.circular_urls/docs/fetch/swa.md ليشمل روابط PDF الحية الإضافية (SWA_Brand_Guideline_V2.pdf وESG manual والرابط النسبي /assets/regulationsRules/...) إن أُريد جرد كامل، وإعادة التدقيق عند تغيير robots.txt أو السياسات أو إضافة أي أصل SWA إلى الأرشيف العام أو استخدام API/خلاصة/وكيل/TLS جديد."
+ ],
+ "mitigations": [
+  "الوتيرة الحالية منخفضة: 3 مصادر فقط للبروفايل (regulations-rules/news/sitemap) لكل inspect/verify، وطلب إدراج واحد في probe_authorities، وحد أقصى رابطا discovery، كاش 900s، retries=1، timeout 25–35s؛ لا تنزيل لملفات PDF ولا صفحات تفاصيل بواسطة أي سكربت.",
+  "جميع المسارات المستخدمة مسموحة في robots.txt (www HTTP 200، Disallow فارغ؛ swa-cdn 404 فلا قيود) ولا Crawl-delay، ولا مسار Disallowed مستخدم.",
+  "TLS متحقق فعليًا بلا -k (ssl_verify_result=0، tls_insecure=false)؛ لا CAPTCHA/login/paywall/WAF bypass ولا POST/auth/ترويسات سرية ولا نقاط API داخلية/غير موثقة.",
+  "الأرشيف الحالي لا يعيد استضافة أي PDF/HTML/صور من SWA (0 عناصر و0 ملفات assets)؛ _data/inspection_state.json يحفظ بصمات وروابط فقط، ولقطة بوادر الوصفية (35 عنوانًا/رابطًا) تحمل source رسميًا إلى www.swa.gov.sa/ar/news/<slug>.",
+  "سياسة البيانات المفتوحة تسمح بإعادة استخدام البيانات المفتوحة مع الإسناد وعدم التحريف ولأغراض غير ربحية؛ لا تُستخدم كترخيص لملفات اللوائح/الأخبار العامة.",
+  "مخالفة شروط بوادر GLOBAL/SHARED مُسجلة في تدقيق id=bawadir ولا تحدد حكم swa؛ يمكن تقليل أثرها على swa بحصر الاعتماد على المصدر الرسمي المباشر وإزالة عناصر بوادر من التغطية."
+ ],
+ "evidence": [
+  {
+   "url": "https://www.swa.gov.sa/robots.txt",
+   "quote": "User-agent: *\nDisallow:\nSitemap: https://www.swa.gov.sa/sitemap.xml",
+   "note": "HTTP 200 text/plain charset=utf-8، 67 بايت (2026-12-26)، بلا Crawl-delay؛ Disallow فارغ ⇒ كل المسارات مسموحة وفق RFC 9309. وhttps://swa.gov.sa/robots.txt يعيد 200 محولًا إلى www بنفس الجسم."
+  },
+  {
+   "url": "https://swa-cdn.swa.gov.sa/robots.txt",
+   "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<Error>\n <Code>NoSuchKey</Code>\n <Message>The specified key does not exist.</Message>...\n</Error>",
+   "note": "HTTP 404 application/xml 362 بايت (Alibaba OSS)؛ وفق RFC 9309 4xx = لا قواعد robots/الوصول غير مقيّد؛ لا Crawl-delay."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/use-and-disclaimer",
+   "quote": "يُمنع إعادة إنتاج، أو نشر أيّ محتوى من الموقع دون إذن كتابي مسبق. يجب استخدام المعلومات المتاحة على الموقع بشكل شخصي وغير تجاري، ولا يُسمح بتوزيع أو تعديل المحتوى لأغراض تجارية. أيّ محاولة للاختراق، أو التلاعب ببيانات الموقع ستُعد مخالفة قانونية، وستتعامل الهيئة معها بحزم.",
+   "note": "HTTP 200 HTML 104,837 بايت؛ قسم «حدود الاستخدام» في سياسة الاستخدام وإخلاء المسؤولية (الشروط الفعلية للموقع)."
+  },
+  {
+   "url": "https://www.swa.gov.sa/en/use-and-disclaimer",
+   "quote": "Reproduction or redistribution of any content from the site without prior written consent is prohibited. Information available on the site should be used for personal and non-commercial purposes, and content cannot be distributed or modified for commercial purposes.",
+   "note": "HTTP 200 HTML 101,610 بايت؛ الترجمة الإنجليزية الرسمية لقسم Usage Limits."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/intellectual-property-rights",
+   "quote": "تعد جميع المحتويات المتاحة على موقع الهيئة السعودية للمياه، بما في ذلك النصوص، الصور، الرسومات، التصاميم، والشعارات، ملكًا للهيئة ومحميّة بموجب قوانين حقوق الملكية الفكرية المحلية والدولية. يُحظر إعادة إنتاج، توزيع، أو تعديل أي من هذه المحتويات دون إذن كتابي مسبق من الهيئة. أي استخدام غير مصرح به قد يؤدي إلى اتخاذ إجراءات قانونية ضد المخالفين.",
+   "note": "HTTP 200 HTML 105,204 بايت؛ صفحة حقوق الملكية الفكرية الرسمية من تذييل الرئيسية."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/intellectual-property-rights",
+   "quote": "قد تسمح الهيئة السعودية للمياه باستخدام بعض المحتويات المتاحة على موقعها لأغراض غير تجارية، بشرط الحصول على إذن كتابي مسبق، والالتزام بسياسة الاستخدام العادل. هذا الاستخدام يجب أن يكون لأغراض تعليمية، أو بحثية، ولا يجب أن يؤثر في حقوق الملكية للهيئة، أو أن يتسبب في أي أضرار مادية.",
+   "note": "التراخيص والاستخدام العادل: لا يمنح ترخيصًا تلقائيًا بل يشترط إذنًا كتابيًا مسبقًا."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/safe-usage-policy",
+   "quote": "القيام بأي إجراء يفرض حملًا غير معقول متكررًا بصورة كبيرة أو غير مناسبة على البنية التحتية لبوابة الهيئة. ... استخدام أي وسيلة تعترض الطريقة الصحيحة التي تستخدمها الهيئة في عرض بياناتها وأعمالها.",
+   "note": "HTTP 200 HTML 118,472 بايت؛ لا يحظر scraping/crawling صراحةً لكنه يحظر الحمل غير المعقول والاعتراض/المس بحقوق الملكية."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/open-data-policy",
+   "quote": "يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية للهيئة السعودية للمياه للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+   "note": "HTTP 200 HTML 107,677 بايت؛ شروط إعادة استخدام البيانات المفتوحة: عدم التحريف، لا أغراض سياسية/غير مشروعة، الإسناد ورابط البوابة؛ البيانات توعوية وغير ربحية."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/terms-and-policies",
+   "quote": "سياسة الجودة ... سياسة الأمن والسلامة ... سياسة الشفافية ... سياسة الترشيد",
+   "note": "HTTP 200 HTML 105,178 بايت؛ الصفحة المرشحة «الأحكام والسياسات» لا تحوي شروط استخدام بل سياسات مؤسسية أخرى."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/",
+   "quote": "جميع الحقوق محفوظة للهيئة السعودية للمياه © 2026",
+   "note": "HTTP 200 HTML 178,967 بايت؛ تذييل الرئيسية وكل الصفحات؛ 72 رابطًا في الصفحة وروابط السياسات في التذييل."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/regulations-rules",
+   "quote": "HTTP 200 text/html; charset=utf-8; 150673 bytes; tls_verify_result=0; روابط PDF تشمل Rules_and_conditions...pdf وtariff-261123-ar.pdf وSWA_Brand_Guideline_V2.pdf و...",
+   "note": "أحد مصادر البروفايل الثلاثة؛ يعرض 10 صفوف/روابط PDF مباشرة على swa-cdn.swa.gov.sa و/assets/regulationsRules؛ ?page=2 يعيد نفس 150,673 بايت."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/news",
+   "quote": "HTTP 200 text/html; charset=utf-8; 138474 bytes; 9 بطاقات من 224 خبرًا",
+   "note": "مصدر البروفايل الثاني؛ الترقيم client-side و?page=2 يعيد نفس 138,474 بايت؛ يكمله sitemap.xml."
+  },
+  {
+   "url": "https://www.swa.gov.sa/sitemap.xml",
+   "quote": "HTTP 200 application/xml; 83676 bytes; 696 <loc> URLs; includes /ar/news/<slug>, /ar/regulations-rules, /ar/use-and-disclaimer, /ar/intellectual-property-rights",
+   "note": "مصدر البروفايل الثالث؛ معلن في robots.txt؛ لا يسرد ملفات PDF."
+  },
+  {
+   "url": "https://swa-cdn.swa.gov.sa/Reports/Rules_and_conditions_for_a_non-network_water_services_management_license.pdf",
+   "quote": "HTTP 200 application/pdf; 499306 bytes; tls_verify_result=0",
+   "note": "عينة من روابط PDF المكتشفة؛ بقية الروابط التسعة كلها 200 application/pdf وبأحجام 454,406–30,828,957 بايت."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/api/search?term=%D9%86%D8%B8%D8%A7%D9%85",
+   "quote": "HTTP 200 application/json; 26614 bytes; JSON list of 38 items with route/title/description/snippet/score",
+   "note": "واجهة بحث رسمية موثقة في ملاحظات البروفايل لكنها غير مستخدمة في fetch_urls؛ ليست قائمة شاملة ولا تفهرس PDFs."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/chunk-LBWOH2WW.js",
+   "quote": "HTTP 200 application/javascript; 64129 bytes; 38 occurrences of TitleAr",
+   "note": "حزمة JS رسمية موثقة في البروفايل/الدليل كخيار لاستخراج كتالوج 35 مستندًا؛ غير مستدعاة برمجيًا في أي سكربت."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/rss.xml",
+   "quote": "HTTP 404 text/html; charset=utf-8; 74512 bytes (ونفس 404 لـ /rss.xml و/ar/feed و/feed و/sitemap_index.xml)",
+   "note": "لا توجد خلاصات RSS/Atom؛ _data/feeds.json بلا مدخل لـ swa."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/privacy-policy",
+   "quote": "HTTP 200 HTML 132655 bytes; تعرّف سياسة الخصوصية البيانات الشخصية التي تُجمع (IP، معلومات الحساب، إلخ) ولا تحظر الحصد الآلي",
+   "note": "صفحة سياسة الخصوصية عربي/إنجليزي (200)؛ لا تتضمن بند scraping/crawling."
+  },
+  {
+   "url": "https://bawadir.io/en/terms",
+   "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+   "note": "HTTP 200 HTML 23,919 بايت؛ البند 9: الوثائق الرسمية الأصلية تبقى ملكًا لمصادرها. مخالفة GLOBAL/SHARED لـ bawadir_probe.py؛ لا تحدد حكم swa."
+  },
+  {
+   "url": "https://bawadir.io/ar/terms",
+   "quote": "توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل؛ (هـ) تستخدم الخدمة على نحو مخالف للنظام أو بما يضرّ بتشغيلها.",
+   "note": "HTTP 200 HTML 30,508 بايت؛ النسخة العربية مطابقة لبند الاستخدام المقبول 8."
+  },
+  {
+   "url": "https://bawadir.io/en/regulators/swa?from=2026-09-21&to=2026-12-22&sort=newest",
+   "quote": "HTTP 200 text/html; 63017 bytes; data-pages=\"1\"; 35 articles; 35 unique /en/instruments/swa-* links; sources include https://www.swa.gov.sa/ar/news/...",
+   "note": "swa يظهر فعليًا في بوادر: _data/bawadir_window.json يحتوي 35 عنصرًا regulator=swa (other×34، regulation×1) و_data/coverage.json يسجل auth:swa؛ لذلك يُدرج مكوّن بوادر كمكوّن مشترك."
+  },
+  {
+   "url": "https://bawadir.io/robots.txt",
+   "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+   "note": "HTTP 200 text/plain؛ بلا Crawl-delay؛ مسارات /en/regulators و/en/regulators/swa?... المستخدمة مسموحة في robots لكنها مخالفة لشروط bawadir البند 8(b)."
+  },
+  {
+   "url": "https://www.swa.gov.sa/ar/",
+   "quote": "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) ... Chrome/122.0 Safari/537.36 / profile also sets User-Agent: Mozilla/5.0",
+   "note": "UA مزيف غير وصفي؛ الموقع أعاد HTTP/2 200 مع server: cloudflare وssl_verify_result=0 لكل من وكيل Chrome/122 و«Mozilla/5.0»، كما أعاد 200 للوكيل الوصفي t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem) على /ar/ و/ar/use-and-disclaimer و/robots.txt؛ لا WAF/CAPTCHA ولا حاجة لـ-k."
+  },
+  {
+   "url": "https://www.swa.gov.sa/en/regulations-rules",
+   "quote": "HTTP 200 text/html; 147476 bytes",
+   "note": "صفحة إنجليزية موثقة في البروفايل (ملاحظات/limits) وليست ضمن fetch_urls؛ 200 وبلا حاجة لترويسات خاصة."
+  }
+ ]
+}
