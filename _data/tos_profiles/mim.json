@@ -1,0 +1,276 @@
+{
+  "id": "mim",
+  "authority": "وزارة الصناعة والثروة المعدنية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "جميع المسارات النشطة على www.mim.gov.sa (واجهة /api/news، صفحة اللوائح والتقارير وصفحاتها، صفحة الأخبار، وsitemap.xml) مسموحة في robots.txt (Allow: / بلا Crawl-delay)، ولا تمنع سياسة الاستخدام وإخلاء المسؤولية الحصد الآلي صراحةً لكنها تحظر اعتراض التشغيل الصحيح والتحميل الكبير للبنية التحتية وتذييل الموقع يقول «جميع الحقوق محفوظة». المخاطر الرئيسية قابلة للإدارة: مضيف الملفات cdn.mim.gov.sa يعيد robots.txt نصه Disallow: / لكل الوكلاء، بينما docs/fetch/mim.md يأمر بتنزيل PDF من cdn (غير موجود في fetch_urls ولا ينفذه أي سكربت حاليًا)؛ كذلك common.UA متصفح مزيف ولا يوجد فحص برمجي لـ robots/Crawl-delay، ولا توجد إعادة نشر حالية لمحتوى mim. الحكم conditional بشرط إزالة أمر تنزيل PDF من cdn وعدم تفعيله مستقبلًا وتصحيح UA وإضافة احترام robots.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/mim.json — البروفايل الرسمي (واجهة JSON /api/news + صفحة اللوائح والتقارير + صفحة الأخبار + sitemap.xml)",
+      "strategy": "json-api",
+      "urls": [
+        "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+        "https://www.mim.gov.sa/api/news?locale=ar&page=1",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports?page=2",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports?page=3",
+        "https://www.mim.gov.sa/ar/media-center/news",
+        "https://www.mim.gov.sa/sitemap.xml",
+        "https://www.mim.gov.sa/ar/sitemap.xml",
+        "https://www.mim.gov.sa/en/sitemap.xml",
+        "https://www.mim.gov.sa/ar/media-center/news/industrial-activities-regulations-outside-industrial-sites",
+        "https://www.mim.gov.sa/ar/media-center/news/suspension-acceptance-silica-sands-exploration-licenses",
+        "https://www.mim.gov.sa/ar/media-center/news/saudi-ministry-extends-exploration-tender-prequalification-deadline",
+        "https://www.mim.gov.sa/ar/media-center/news/saudi-arabia-extends-window-of-application-submission-eep"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.mim.gov.sa/robots.txt أعاد HTTP 200 text/plain (68 bytes): «User-Agent: *\\nAllow: /\\n\\nSitemap: https://www.mim.gov.sa/sitemap.xml» بلا أي Disallow وبلا Crawl-delay. https://mim.gov.sa/robots.txt يعيد HTTP 301 إلى https://www.mim.gov.sa/robots.txt ثم 200 بنفس المحتوى. وفق RFC 9309، كل من common.UA (Chrome/122) وUser-Agent الافتراضي لـ curl يطابقان مجموعة User-Agent: *؛ لا توجد قاعدة Disallow، وأطول قاعدة مطابقة هي Allow: /، لذا فإن كل مسارات www.mim.gov.sa أعلاه (بما فيها /api/news، وصفحات regulations-reports و?page=2/?page=3، وصفحة الأخبار، وsitemap.xml و/ar//en sitemap، وصفحات الأخبار) مسموحة. لا Crawl-delay (null).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+        "https://www.mim.gov.sa/en/knowledge-legislation/policies/usage-and-disclaimer",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/privacy-policy",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/accessibility-policy",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/electronic-service-level-agreement",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies",
+        "https://open.data.gov.sa/ar/publishers/2601d6d6-ee7b-4a03-aaa9-7f2a2412f7e5"
+      ],
+      "terms_findings": "صفحة «سياسة الاستخدام وإخلاء المسؤولية» (HTTP 200، آخر تعديل 2025/10/15 - 02:19 PM) لا تمنع الحصد أو الزحف أو الروبوتات أو data mining صراحةً. البند «القيود الاستخدام» يذكر: «استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة» و«القيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة»؛ النسخة الإنجليزية تؤكد: «Using any means, software, or procedure to interfere with or attempt to interfere with the proper operation of the platform» و«Taking any action that imposes a significant burden on the infrastructure of the platform». لا يوجد بند صريح يمنع النسخ أو إعادة النشر أو الاستخدام التجاري أو التعديل؛ لكن تذييل كل الصفحات يقول «جميع الحقوق محفوظة @ 2026 وزارة الصناعة والثروة المعدنية». سياسة الخصوصية (HTTP 200، آخر تعديل 2025/10/27) لا تحظر الحصد الآلي. لا توجد شروط API منشورة لواجهة /api/news. رابط «البيانات المفتوحة» في التذييل يشير إلى صفحة ناشر على open.data.gov.sa تعيد هيكل SPA (1,245 bytes) وليست مصدر جلب لـ t3meem؛ /ar/terms و/en/terms على open.data.gov.sa يعيدان صفحة WAF «Request Rejected».",
+      "issues": [
+        "User-Agent في common.UA هو متصفح Chrome/122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال",
+        "لا يقرأ common.fetch_page ولا inspect_websites.py ملف robots.txt ولا يطبق Disallow أو Crawl-delay برمجيًا (السماح الحالي ناتج عن مسارات www فقط)",
+        "البروفايل يذكر روابط PDF على cdn.mim.gov.sa، وdocs/fetch/mim.md يطلب تنزيل PDF منها، بينما robots.txt على cdn يمنع كل المسارات (انظر مكوّن cdn)",
+        "واجهة /api/news عامة وتعيد 75 خبرًا بلا شروط API منشورة؛ لا يُستخدم أي endpoint داخلي مثل SharePoint _api أو _next/data أو Strapi",
+        "لا توجد إعادة نشر حالية: لا عناصر mim في _data/circulars.json أو _data/manual_items.json ولا ملفات mim في assets/"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "https://cdn.mim.gov.sa — ملفات PDF المرتبطة بصفحة اللوائح والتقارير (26 رابطًا فريدًا؛ غير مفعّلة في fetch_urls أو السكربتات الحالية)",
+      "strategy": "document-links",
+      "urls": [
+        "http://cdn.mim.gov.sa/u/0v8Grs",
+        "http://cdn.mim.gov.sa/u/1jkerE",
+        "http://cdn.mim.gov.sa/u/718ISz",
+        "http://cdn.mim.gov.sa/u/9oap1R",
+        "http://cdn.mim.gov.sa/u/Q8OgUi",
+        "http://cdn.mim.gov.sa/u/l4r5xx",
+        "https://cdn.mim.gov.sa/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A5%D8%AF%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B2%D9%85%D8%A7%D8%AA%20(4).pdf",
+        "https://cdn.mim.gov.sa/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D8%B3%D8%AA%D9%85%D8%B1%D8%A7%D8%B1%D9%8A%D8%A9%20%D8%A7%D9%84%D8%A3%D8%B9%D9%85%D8%A7%D9%84%20(1).pdf",
+        "https://cdn.mim.gov.sa/IND_BOOKLET_V3.pdf",
+        "https://cdn.mim.gov.sa/Industrial%20Enablers%20and%20Incentives%20Guide.pdf",
+        "https://cdn.mim.gov.sa/Report_2025.pdf",
+        "https://cdn.mim.gov.sa/business_continuity_guide.pdf",
+        "https://cdn.mim.gov.sa/executiveregulationsAR.pdf",
+        "https://cdn.mim.gov.sa/guide_prominent_enablers.pdf",
+        "https://cdn.mim.gov.sa/invGuidEN.pdf",
+        "https://cdn.mim.gov.sa/invLawAR.pdf",
+        "https://cdn.mim.gov.sa/u/1jkerE",
+        "https://cdn.mim.gov.sa/u/718ISz",
+        "https://cdn.mim.gov.sa/u/9oap1R",
+        "https://cdn.mim.gov.sa/u/Mg5vQF",
+        "https://cdn.mim.gov.sa/u/l4r5xx",
+        "https://cdn.mim.gov.sa/u/tprByU",
+        "https://cdn.mim.gov.sa/violations_guide_mining_investors.pdf",
+        "https://cdn.mim.gov.sa/yearly_report_2023.pdf",
+        "https://cdn.mim.gov.sa/yearly_report_2024.pdf",
+        "https://cdn.mim.gov.sa/دليل%20الممكنات%20والحوافز%20الصناعية.pdf"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "جلب https://cdn.mim.gov.sa/robots.txt أعاد HTTP 200 text/plain (25 bytes، Content-Length: 25) ونصه الحرفي: «User-Agent: *\\nDisallow: /» بلا أي Allow وبلا Crawl-delay. وفق RFC 9309، أطول قاعدة مطابقة لأي مسار على هذا المضيف هي Disallow: / (طول 1) مقابل لا يوجد Allow، لذا فكل روابط PDF الـ26 و/و/ مسارات cdn محظورة لكلٍّ من common.UA (Chrome/122) وUA الافتراضي لـ curl وUser-Agent: t3meem-compliance-audit/1.0. الفحص الحي: https://cdn.mim.gov.sa/invLawAR.pdf أعاد HTTP 200 application/pdf بحجم 5,746,828 bytes، وexecutiveregulationsAR.pdf أعاد 200 application/pdf بحجم 2,253,728 bytes، وReport_2025.pdf أعاد 200 application/pdf بحجم 21,328,745 bytes؛ الاستجابة لا تلغي حظر robots. هذه الروابط ليست في fetch_urls الخمسة، وinspect_websites.py لا ينزّل PDF (EXCLUDE_EXT يتضمن .pdf)، وverify_site_profile.py لا يتابع روابط HTML؛ لكن docs/fetch/mim.md الخطوة 4 تقول صراحةً «ثم نزّل PDF من cdn.mim.gov.sa» والبروفايل يذكر روابط PDF على cdn، لذا يجب إزالة/تقييد هذه الخطوة وعدم تفعيل أي جلب آلي لـ cdn.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/privacy-policy",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports"
+      ],
+      "terms_findings": "لا يوجد نص صريح في سياسة الاستخدام يمنع تنزيل الملفات العلنية، لكن تذييل الموقع يقول «جميع الحقوق محفوظة @ 2026 وزارة الصناعة والثروة المعدنية»، وسياسة الاستخدام تمنع إحداث حمل كبير أو اعتراض التشغيل. المسألة الحاسمة هنا هي robots.txt على cdn.mim.gov.sa الذي يمنع كل المسارات لكل الوكلاء؛ لذلك أي جلب آلي لملفات PDF من cdn سيكون مخالفًا لـ robots. الملفات نفسها معاد نشرها رسميًا على cdn وروابطها من صفحة الوزارة، لكن لا يجوز لـ t3meem جلبها آليًا.",
+      "issues": [
+        "robots.txt على cdn.mim.gov.sa هو «User-Agent: *\\nDisallow: /»؛ كل روابط PDF الـ26 المستخرجة من صفحات اللوائح والتقارير محظورة",
+        "docs/fetch/mim.md الخطوة 4 تأمر بتنزيل PDF من cdn.mim.gov.sa، والبروفايل يذكر روابط PDF على cdn؛ لم يُنفَّذ ذلك في fetch_urls/السكربتات الحالية، لكن أي تنفيذ حرفي للتوثيق سيخالف robots.txt",
+        "إعادة استضافة/أرشفة ملفات PDF كاملة علنًا (إن حدثت مستقبلًا) تجمع بين مخالفة robots على cdn وغموض حقوق إعادة النشر مع عبارة «جميع الحقوق محفوظة»",
+        "لا توجد عناصر mim مؤرشفة حاليًا في _data/circulars.json أو _data/manual_items.json ولا ملفات تحت assets/، لذا لا توجد إعادة نشر قائمة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py + inspect_websites.py — تسجيل الجهة والفحص الدوري",
+      "strategy": "html-listing",
+      "urls": [
+        "https://mim.gov.sa/",
+        "https://www.mim.gov.sa/ar",
+        "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+        "https://www.mim.gov.sa/api/news?locale=ar&page=1",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
+        "https://www.mim.gov.sa/ar/media-center/news",
+        "https://www.mim.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://mim.gov.sa/robots.txt يعيد HTTP 301 إلى https://www.mim.gov.sa/robots.txt ثم HTTP 200 بنص «User-Agent: *\\nAllow: /\\n\\nSitemap: https://www.mim.gov.sa/sitemap.xml» بلا Disallow وبلا Crawl-delay. الإدراج https://mim.gov.sa/ يعيد 301 إلى https://www.mim.gov.sa/ ثم 302 إلى /ar (الوجهة النهائية https://www.mim.gov.sa/ar). جميع مسارات fetch_urls الخمسة المستخدمة في الفحص الدوري تقع على www.mim.gov.sa ومطابقة لـ Allow: /؛ لا يوجد مسار محظور لمكوّن الفحص نفسه.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/privacy-policy"
+      ],
+      "terms_findings": "inspect_websites.py يجلب الإدراج/مصادر البروفايل الخمسة فقط (واجهة JSON، صفحة اللوائح والتقارير، صفحة الأخبار، sitemap) وعدد الطلبات قليل؛ لا يخالف بند «حملاً كبيراً» ولا يعترض التشغيل. ليس في سياسة الاستخدام منع صريح للقراءة الآلية للصفحات العامة. يظل التذييل محفوظ الحقوق، ولا يجوز أرشفة/إعادة نشر PDF من cdn.",
+      "issues": [
+        "probe_authorities.py وinspect_websites.py لا يفحصان robots.txt برمجيًا ويعتمدان على common.UA المزيف (Chrome/122)",
+        "inspect_websites.py يقرأ fetch_urls الخمسة فقط ولا ينزّل PDF تلقائيًا (EXCLUDE_EXT يتضمن .pdf) ولا يتبع روابط cdn",
+        "الفحص الحالي مسجل في inspection_state.json بلا عناصر mim جديدة ضمن النافذة (2026-09-21..2026-12-22)؛ لا توجد خلاصة RSS/Atom لـ mim في _data/feeds.json"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + verify_site_profile.py — طبقة HTTP المشتركة والإثبات الحي للبروفايل",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+        "https://www.mim.gov.sa/api/news?locale=ar&page=1",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
+        "https://www.mim.gov.sa/ar/media-center/news",
+        "https://www.mim.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات www.mim.gov.sa التي تستدعيها common.fetch_page لـ mim تقع تحت Allow: / في robots.txt (HTTP 200، 68 bytes، لا Disallow ولا Crawl-delay). لا يوجد في البروفايل headers خاصة. لا يستدعي verify_site_profile.py سوى مصادر البروفايل الخمسة (أول 6 كحد أقصى) ولا يستدعي cdn.mim.gov.sa.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/privacy-policy"
+      ],
+      "terms_findings": "common.fetch_page يجلب 5 URLs فقط لكل تحقق/دورة مع كاش 900 ثانية وretries=1 وtimeout 20-35 ثانية، فلا يفرض حملًا كبيرًا ولا يعترض عمل المنصة. لا يوجد منع صريح للحصد الآلي في سياسة الاستخدام؛ لكن UA المزيف وغياب فحص robots مخاطر امتثال. TLS على www.mim.gov.sa سليم (التحقق ينجح دون -k، tls_insecure=false) رغم أن insecure_fallback=True موجود عالميًا.",
+      "issues": [
+        "common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف غير وصفي",
+        "common.fetch_page لا يقرأ robots.txt ولا يطبق RFC 9309/Crawl-delay؛ يعتمد على أن المسارات المستخدمة أو أن robots يسمح بها",
+        "insecure_fallback=True يسقط إلى curl -k عند أخطاء TLS عمومًا؛ لم يُستخدم مع mim لأن TLS سليم، لكنه مخاطرة مشتركة غير مقيدة",
+        "verify_site_profile.py --live يستخدم force=True ويتجاوز الكاش لكل المصادر الخمسة في كل إثبات، وهو حجم ضئيل ومقبول"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "monitor.py + coverage_audit.py — التشغيل الدوري ودفتر التغطية (auth:mim)",
+      "strategy": "orchestration",
+      "urls": [
+        "https://www.mim.gov.sa/ar",
+        "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+        "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "monitor.py يستدعي inspect_websites.py الذي يجلب مصادر البروفايل الخمسة على www.mim.gov.sa (مسموحة بـ Allow: /، بلا Crawl-delay). coverage_audit.py لا يجلب mim عبر الشبكة؛ يقرأ _data/inspection_state.json وsweep_log وcoverage. لا يستدعي أي منهما cdn.mim.gov.sa.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer"
+      ],
+      "terms_findings": "لا طلبات إضافية مباشرة لـ mim من coverage_audit.py؛ monitor.py يعيد استخدام نفس فحص inspect_websites الخفيف. مدخل التغطية auth:mim فحص يدوي بلا مرشحين داخل النافذة (مستبعد «لا تعاميم داخل النافذة»)، فلا تعارض مع الشروط من حيث الحجم أو الاستخدام.",
+      "issues": [
+        "التشغيل الدوري يرث مخاطر common.UA المزيف وغياب فحص robots/Crawl-delay",
+        "auth:mim في coverage.json فحص يدوي (method=manual، bawadir_id=moim)؛ لا عناصر mim في _data/circulars.json أو _data/manual_items.json",
+        "لا يوجد مدخل RSS/Atom لـ mim في _data/feeds.json، ولا يستدعي monitor.py أي مصدر خاص بـ mim غير inspect_websites"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "جرد المضيفين والمسارات: المضيف النشط الوحيد للجلب هو www.mim.gov.sa (5 مصادر في fetch_urls: /api/news?locale=ar&limit=100، /api/news?locale=ar&page=1، /ar/knowledge-legislation/regulations-reports، /ar/media-center/news، /sitemap.xml، إضافة إلى صفحات ?page=2..3 وصفحات sitemap /ar و/en وصفحات الأخبار المكتشفة). المضيف mim.gov.sa للإدراج فقط (301 إلى www). المضيف cdn.mim.gov.sa تظهر فيه 26 روابط PDF مستخرجة من صفحات اللوائح والتقارير (documentUrlAr/En) وليس في fetch_urls ولا يجلبها أي سكربت حالي. لا يوجد أي مدخل لـ mim في _data/feeds.json ولا خلاصة RSS/Atom.",
+    "robots.txt على https://www.mim.gov.sa/robots.txt يعيد HTTP 200 text/plain (68 bytes): «User-Agent: *\\nAllow: /\\n\\nSitemap: https://www.mim.gov.sa/sitemap.xml» بلا Disallow وبلا Crawl-delay. https://mim.gov.sa/robots.txt يعيد 301 إلى www ثم 200. وفق RFC 9309 longest-match، جميع المسارات النشطة في البروفايل والسكربتات على www.mim.gov.sa مسموحة لكل من common.UA (Chrome/122) وUA الافتراضي لـ curl وUser-Agent المخصص؛ لا مسار www محظور.",
+    "robots.txt على https://cdn.mim.gov.sa/robots.txt يعيد HTTP 200 text/plain (25 bytes): «User-Agent: *\\nDisallow: /» بلا Allow وبلا Crawl-delay. وفق RFC 9309، كل مسارات PDF الـ26 و/أو أي مسار تحت cdn محظورة لكل الوكلاء. العينات الحية invLawAR.pdf (5,746,828 bytes) وexecutiveregulationsAR.pdf (2,253,728 bytes) وReport_2025.pdf (21,328,745 bytes) تعيد 200 application/pdf لكن ذلك لا يلغي الحظر.",
+    "البروفايل لا يجلب cdn.mim.gov.sa: fetch_urls الخمسة كلها على www، وinspect_websites.py يستبعد .pdf عبر EXCLUDE_EXT ولا يتابع روابط HTML من الصفحات، وverify_site_profile.py يقتصر على مصادر البروفايل. لكن docs/fetch/mim.md الخطوة 4 تنص صراحةً «واستخرج ... ثم نزّل PDF من cdn.mim.gov.sa»، والبروفايل يذكر روابط PDF على cdn؛ لذا يجب إزالة/تقييد هذا الأمر وعدم تفعيل أي جلب آلي لـ cdn مستقبلًا.",
+    "الشروط الرسمية متاحة: «سياسة الاستخدام وإخلاء المسؤولية» https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer HTTP 200 (آخر تعديل 2025/10/15 - 02:19 PM)، والنسخة الإنجليزية HTTP 200. لا يوجد نص يمنع الحصد/الزحف/الروبوتات/data mining ولا بند صريح يمنع النسخ أو إعادة النشر أو الاستخدام التجاري أو التعديل؛ توجد قيود على «اعتراض التشغيل الصحيح للمنصة» و«إجراء يفرض حملاً كبيراً على البنية التحتية». تذييل الموقع يقول «جميع الحقوق محفوظة @ 2026 وزارة الصناعة والثروة المعدنية».",
+    "سياسة الخصوصية (HTTP 200، آخر تعديل 2025/10/27) وسياسة إمكانية الوصول واتفاقية مستوى الخدمات الإلكترونية وصفحة السياسات لا تتضمن منعًا صريحًا للحصد الآلي. لا توجد شروط API منشورة لواجهة /api/news. رابط البيانات المفتوحة في التذييل يشير إلى open.data.gov.sa (SPA بحجم 1,245 bytes)، و/ar/terms و/en/terms يعيدان صفحة WAF «Request Rejected»؛ وليست مصادر جلب لـ t3meem.",
+    "سلوك الحاصد: common.py يستخدم UA متصفح Chrome/122 مزيفًا غير وصفي وترويسات Accept-Language/Upgrade-Insecure-Requests، ولا يوجد أي قراءة أو تطبيق لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py. لا توجد تجاوزات TLS (-k لم يُستخدم؛ الشهادة سليمة وtls_insecure=false) ولا WAF/CAPTCHA/login/paywall bypass ولا ترويسات خفية. لا يستخدم البروفايل SharePoint _api ولا _next/data ولا Strapi ولا search proxy؛ واجهة /api/news هي JSON عام مباشر.",
+    "المعدل مهذب: inspect_websites.py يجلب 5 مصادر فقط لكل جهة في الدورة (معالجة متسلسلة لكل جهة داخل thread pool 12 على مستوى الجهات)، كاش 900 ثانية، retries=1، وtimeout 20-35 ثانية؛ verify_site_profile.py يجلب 5 مصادر فقط لكل إثبات حي. لا يوجد Crawl-delay معلن ليلتزم به.",
+    "لا توجد إعادة نشر حالية لمحتوى mim: _data/circulars.json و_data/manual_items.json لا تحويان أي عنصر لوزارة الصناعة والثروة المعدنية، ولا توجد ملفات mim تحت assets/، وauth:mim في coverage.json فحص يدوي بلا مرشحين. البروفايل يحفظ روابط وبيانات وصفية فقط مع الإسناد الرسمي «وزارة الصناعة والثروة المعدنية» وبناء روابط الأخبار من slug على www.mim.gov.sa.",
+    "GLOBAL/SHARED (لا يحدد حكم mim): bawadir_probe.py يزحف آليًا إلى bawadir.io، وشروط bawadir.io البند 8 Acceptable use تنص: «You agree not to: ... (b) scrape, crawl, or use any robot or automated means to access the Service». تظهر صفحة /en/regulators/moim على bawadir.io حية، لكن _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22، 1,478 عنصرًا) لا يحوي أي عنصر regulator=moim أو mim، وauth:mim تغطية يدوية؛ لذا لم يُدرج مكوّن مجمّع في هذا الملف وتُسجَّل المخالفة كمشكلة مشتركة فقط."
+  ],
+  "required_changes": [
+    "إزالة/تصحيح الخطوة 4 في docs/fetch/mim.md التي تقول «ثم نزّل PDF من cdn.mim.gov.sa» وتوضيح أن robots.txt على cdn.mim.gov.sa هو Disallow: / لكل الوكلاء؛ عدم إضافة أي رابط cdn إلى fetch_urls وعدم جلب أي PDF من cdn آليًا في أي سكربت أو حاصد مستقبلي.",
+    "استبدال User-Agent المزيف Chrome/122 في common.py (وعدم استخدام User-Agent متصفح في أي بروفايل) بمعرّف وصفي يذكر t3meem والغرض وجهة اتصال/رابطًا للمشروع.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (مطابقة UA + longest-match + wildcards) وCrawl-delay برمجيًا قبل الطلبات في common.fetch_page (أو طبقة مشتركة قبل الجلب)، مع تخطي/تسجيل أي مسار Disallowed، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "قبل أي أرشفة مستقبلية لمحتوى mim: الاكتفاء بالبيانات الوصفية والمقتطفات القصيرة والروابط الرسمية مع الإسناد وعدم الإيحاء برعاية رسمية؛ عدم إعادة استضافة PDF كاملة (خاصة من cdn) أو لقطات HTML كاملة دون موافقة كتابية من الوزارة (info@mim.gov.sa / 199001).",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض (5 مصادر فقط لكل دورة/إثبات، كاش 900 ثانية، retries=1، بلا تنزيل PDF تلقائي) وعدم توسيع الزحف.",
+    "الإبقاء على الإسناد الرسمي «وزارة الصناعة والثروة المعدنية» ورابط المصدر الرسمي على www.mim.gov.sa في أي عرض، وعدم تعديل المحتوى أو الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "مراقبة robots.txt وسياسة الاستخدام دوريًا (آخر تعديل للسياسة 2025/10/15) قبل أي تغيير في المسارات أو إضافة مضيف، خصوصًا robots الخاص بـ cdn.mim.gov.sa.",
+    "الاعتماد على واجهة /api/news الرسمية وصفحة اللوائح والتقارير وصفحة الأخبار وsitemap كرموز اكتشاف فقط، وعدم استدعاء واجهات SharePoint _api أو _next/data أو Strapi أو search proxies.",
+    "إبقاء التحقق من TLS مفعّلًا لـ www.mim.gov.sa (يعمل دون -k) وتقييد أي insecure_fallback مستقبلي بدل السقوط الصامت إلى curl -k.",
+    "الاكتفاء بروابط PDF الرسمية للإشارة إلى المستندات دون جلبها من cdn.mim.gov.sa، ومراجعة أي محتوى جديد قبل نشره علنًا."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.mim.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\n\nSitemap: https://www.mim.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain (68 bytes)؛ لا Disallow ولا Crawl-delay. https://mim.gov.sa/robots.txt يعيد 301 إلى www ثم 200 بنفس النص. كل مسارات www المستخدمة في البروفايل والسكربتات مسموحة وفق RFC 9309."
+    },
+    {
+      "url": "https://cdn.mim.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nDisallow: /",
+      "note": "HTTP 200 text/plain (25 bytes، Content-Length: 25)؛ لا Allow ولا Crawl-delay. كل مسارات PDF الـ26 المستخرجة من صفحات اللوائح والتقارير محظورة لكل الوكلاء (common.UA، default curl UA، وt3meem-compliance-audit/1.0)."
+    },
+    {
+      "url": "https://cdn.mim.gov.sa/invLawAR.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf بحجم 5,746,828 bytes. متاح تقنيًا لكنه محظور في robots.txt على cdn (Disallow: /)؛ ليس في fetch_urls ولا يجلبه أي سكربت حاليًا."
+    },
+    {
+      "url": "https://cdn.mim.gov.sa/Report_2025.pdf",
+      "quote": "%PDF-1.5",
+      "note": "HTTP 200 application/pdf بحجم 21,328,745 bytes؛ مثال آخر على PDF على المضيف المحظور robots. كذلك executiveregulationsAR.pdf أعاد 200 application/pdf بحجم 2,253,728 bytes."
+    },
+    {
+      "url": "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+      "quote": "{\"success\":true,\"data\":[{\"id\":\"deputy-governor-makkah-launches-future-industrialists\"",
+      "note": "HTTP 200 application/json بحجم 748,483 bytes؛ totalCount=75، totalPages=1، 75 عنصرًا. المسار /api/news?locale=ar&page=1 يعيد 200 application/json بحجم 91,174 bytes و9 عناصر وtotalPages=9. مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
+      "quote": "\"documentUrlEn\":\"https://cdn.mim.gov.sa/",
+      "note": "HTTP 200 text/html بحجم 426,603 bytes؛ ?page=2 بحجم 426,293 bytes و?page=3 بحجم 407,808 bytes. تعرض 19 مستندًا و26 رابط CDN فريدًا. البروفايل يذكر تنزيل PDF من cdn لكن السكربتات لا تفعل ذلك."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/media-center/news",
+      "quote": "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"",
+      "note": "HTTP 200 text/html بحجم 546,062 bytes (75 خبرًا على 10 صفحات حسب البروفايل). مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://www.mim.gov.sa/sitemap.xml",
+      "quote": "<sitemap><loc>https://www.mim.gov.sa/en/sitemap.xml</loc></sitemap>",
+      "note": "HTTP 200 application/xml بحجم 261 bytes (فهرس). /ar/sitemap.xml و/en/sitemap.xml يعيدان 200 application/xml بحجم 26,089 bytes و208 روابط لكل لغة. مسار مسموح."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/media-center/news/industrial-activities-regulations-outside-industrial-sites",
+      "quote": "<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"",
+      "note": "HTTP 200 text/html بحجم 432,061 bytes؛ خبر/إعلان تنظيمي مدرج في البروفايل ضمن circular_urls. صفحة الأخبار suspension-acceptance-silica-sands-exploration-licenses أعادت 200 بحجم 422,482 bytes."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+      "quote": "استخدام أي وسيلة، أو برنامج، أو إجراء لاعتراض، أو محاولة اعتراض التشغيل الصحيح للمنصة.\nالقيام بأي إجراء يفرض حملاً كبيراً على البنية التحتية للمنصة.",
+      "note": "HTTP 200 text/html؛ عنوان الصفحة «سياسة الاستخدام وإخلاء المسؤولية»، آخر تعديل 2025/10/15 - 02:19 PM. البندان 7 و8 من قسم «القيود الاستخدام»؛ لا يذكر الحصد أو الزحف أو الروبوتات أو إعادة النشر صراحةً."
+    },
+    {
+      "url": "https://www.mim.gov.sa/en/knowledge-legislation/policies/usage-and-disclaimer",
+      "quote": "Using any means, software, or procedure to interfere with or attempt to interfere with the proper operation of the platform.\nTaking any action that imposes a significant burden on the infrastructure of the platform.",
+      "note": "النسخة الإنجليزية HTTP 200 text/html (332,178 bytes)، عنوان «Usage and Disclaimer»، آخر تعديل 2025/10/15 - 02:19 PM؛ تؤكد القيود نفسها ولا تمنع الحصد الآلي صراحةً."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/knowledge-legislation/policies/usage-and-disclaimer",
+      "quote": "جميع الحقوق محفوظة @ 2026 وزارة الصناعة والثروة المعدنية.",
+      "note": "تذييل صفحة السياسة وكل صفحات الموقع. لا يوجد بند صريح في السياسة يمنع النسخ أو إعادة النشر أو الاستخدام التجاري، لكن عبارة جميع الحقوق محفوظة تستدعي الحذر قبل أي إعادة نشر كاملة."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/knowledge-legislation/policies/privacy-policy",
+      "quote": "قد تقوم الوزارة بتحديث سياسة الخصوصية هذه لتعكس التغييرات في الممارسات المتعلقة بخدماتنا أو التعديلات التنظيمية.",
+      "note": "HTTP 200 text/html؛ آخر تعديل 2025/10/27 - 09:57 AM؛ تشرح جمع البيانات الشخصية والاتصال info@mim.gov.sa ولا تتضمن منعًا صريحًا للحصد الآلي."
+    },
+    {
+      "url": "https://open.data.gov.sa/ar/publishers/2601d6d6-ee7b-4a03-aaa9-7f2a2412f7e5",
+      "quote": "<title>Platform | Open Data Platform</title>",
+      "note": "رابط «البيانات المفتوحة» في تذييل الموقع؛ HTTP 200 text/html بحجم 1,245 bytes (هيكل SPA). ليس مصدر جلب لـ t3meem. صفحات /ar/terms و/en/terms على open.data.gov.sa تعيد صفحة WAF «Request Rejected»."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html بحجم 23,919 bytes. GLOBAL/SHARED: bawadir_probe.py يزحف آليًا إلى bawadir.io وصفحة /en/regulators/moim حية، لكن _data/bawadir_window.json لا يحوي أي عنصر لـ moim/mim (0) وauth:mim تغطية يدوية؛ لذا لا يُدرج مكوّن مجمّع ولا يستند حكم mim إلى هذه المخالفة."
+    }
+  ]
+}
