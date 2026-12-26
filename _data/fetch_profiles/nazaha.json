@@ -1,0 +1,43 @@
+{
+  "id": "nazaha",
+  "authority": "هيئة الرقابة ومكافحة الفساد (نزاهة)",
+  "strategy": "html-listing",
+  "summary": "الموقع الرسمي الجديد (ASP.NET Core) لا يحتوي قسم تعاميم منفصلًا ولا PDF/web service للتعاميم؛ أفضل مصدر رسمي للإعلانات والأخبار هو صفحة /News الثابتة (HTML) المقسمة إلى صفحات عبر ?PageNumber=N، وتُضاف إليها صفحتا الأنظمة/القواعد /PageDetails/rules و/PageDetails/financial-settlement-rules. لا توجد RSS/Atom أو JSON API عام (robots.txt يحظر /api/)، وsitemap.xml يسرد الأخبار والصفحات فقط دون تعاميم. الشهادة تحتاج fallback TLS غير متحقق (curl -k / verify_site_profile.py يتعامل معها تلقائيًا).",
+  "listing": "https://www.nazaha.gov.sa/News",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.nazaha.gov.sa/News",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة الأخبار/الإعلانات الرسمية؛ HTML ثابت (HTTP 200) يعرض 10 بطاقات dga-news-card لكل صفحة مع رابط /News/<slug> والعنوان والتاريخ الهجري (يوم + شهر بلا سنة في البطاقة). الصفحة الأولى /News (أو ?PageNumber=0)، والصفحات التالية ?PageNumber=1..29."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/PageDetails/rules",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «قواعد السلوك الوظيفي» الرسمية بنص تنظيمي ثابت (HTTP 200، ~59KB)؛ تُستخرج منها القواعد/الأنظمة المنشورة."
+    },
+    {
+      "url": "https://www.nazaha.gov.sa/PageDetails/financial-settlement-rules",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة «قواعد إجراء التسويات المالية» الرسمية بنص تنظيمي ثابت (HTTP 200، ~64KB)."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.nazaha.gov.sa/News/new-8636",
+      "https://www.nazaha.gov.sa/News/news-8626",
+      "https://www.nazaha.gov.sa/News/president-of-the-oversight-and-anti-corruption-authority-2",
+      "https://www.nazaha.gov.sa/News/saudi-arabia-kazakhstan-sign-mou-on-preventing-corruption",
+      "https://www.nazaha.gov.sa/News/news-1008",
+      "https://www.nazaha.gov.sa/News/news-1009"
+    ],
+    "feeds": [],
+    "notes": "فُحص الموقع الحقيقي: /News أعاد HTTP 200 بحجم ~82KB و63 رابطًا بما فيها 10 بطاقات أخبار بروابط /News/<slug> وفهرس صفحات 1..29 (آخر صفحة تعرض عناصر أقدم مثل news-1008 وnews-1009)؛ هذه الصفحات تمثل الإعلانات/الأخبار الرسمية ولا تحمل كلمة «تعميم» في العناوين. صفحة تفصيل الخبر /News/new-8636 أعادت 200 وتحتوي التاريخ الميلادي في «تاريخ آخر تحديث لمحتوى الصفحة: 2026/11/12» بينما بطاقة القائمة تعرض التاريخ الهجري (02 جمادى الآخرة 1448). /PageDetails/rules و/PageDetails/financial-settlement-rules أعادتا 200 (~59KB و~64KB) كنصوص تنظيمية ثابتة بدون روابط PDF. sitemap.xml (283 عنوانًا) يسرد صفحات /PageDetails و/News/... فقط ولا يسرد أي تعاميم أو PDF، وrobots.txt يعلن sitemap.xml ويحظر /api/. المسارات /Circulars و/Regulations و/Decisions و/MediaCenter و/RulesRegulations و/rss و/feed و/News/rss و/api/news و/api/PageDetails/rules كلها 404. الموقع يخدم HTML ثابتًا دون JavaScript للقوائم، والاتصال يحتاج fallback TLS (شهادة السلسلة غير موثوقة في النظام؛ curl -k يعمل)."
+  },
+  "limits": "لا يوجد قسم تعاميم/لوائح بمسمى مستقل ولا ملفات PDF أو RSS/Atom أو JSON API عام؛ المحتوى المتاح هو أخبار/إعلانات /News (نحو 29 صفحة × 10 بطاقات) وصفحات تنظيمية قليلة تحت /PageDetails. ترقيم صفحات الأخبار بـ ?PageNumber=N حيث N=0 (أو بلا معامل) هي الصفحة الأولى ثم 1..29، ويلزم جلب كل الصفحات لاكتشاف الإعلانات الجديدة. تواريخ بطاقات القائمة هجرية بلا سنة (يوم + شهر فقط)؛ السنة الميلادية تظهر داخل صفحة التفصيل أو من ترتيب المعرفات. TLS يحتاج insecure fallback بسبب سلسلة شهادة غير مكتملة، ولا تحتاج ترويسات خاصة عدا User-Agent متصفح. لا تعدّل sitemap.xml كبديل لأنها لا تحتوي روابط التعاميم/الملفات."
+}
