@@ -83,17 +83,11 @@ def main():
         infos.append('arbiter: no harvest cache (run harvest_arbiter.py first)')
 
     if not a.no_network:
-        # 2) SAMA
-        h = fetch(src.SAMA_URL)
-        if not h:
-            infos.append('SAMA: page fetch failed (check manually)')
-        for it in src.parse_sama(h):
-            if not (since <= it['iso'] <= until):
-                continue
-            if it['num'] in nums or f"node/{it['node']}" in hay or is_covered_text(it['title'], hay):
-                continue
-            gap('SAMA', it['iso'], f"{it['num']} — {it['title']}", it['url'],
-                f"add manual item; PDF: https://rulebook.sama.gov.sa/sites/default/files/ar_net_file_store/SAMA_AR_{it['node']}_VER1.pdf")
+        # 2) SAMA — compliance-blocked (blocklist + robots Disallow: /): no automated fetch.
+        # Manual review only; record link-only metadata with the official source link and
+        # attribution «البنك المركزي السعودي» — never download or re-host the PDFs.
+        infos.append('SAMA: compliance-blocked (robots/ToS) — manual review only via '
+                     'https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي (link-only; no PDF download)')
 
         # 3) SFDA listing (skip import-ban decisions)
         h = fetch(src.SFDA_URL)

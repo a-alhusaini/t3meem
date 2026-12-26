@@ -477,7 +477,11 @@ def run(repo: str | Path, cache: str | Path | None = None, no_network: bool = Fa
                                since, until, today, ids)]
 
     if not no_network:
-        sources.append(_sama_source(fetch(SAMA_URL), items, since, until, today))
+        # SAMA — compliance-blocked (blocklist + robots Disallow: /): no fetch attempted;
+        # manual sweep only, link-only metadata with the official source link.
+        sources.append(_source('sama', 'البنك المركزي السعودي — تعاميم البنك المركزي (موقوف امتثالًا)', SAMA_URL, today, [],
+                               'robots.txt (Disallow: / لوكيلنا) وشروط الاستخدام تمنعان الجلب الآلي؛ '
+                               'الفحص يدوي عبر _data/sweep_log.json مع رابط المصدر الرسمي فقط دون إعادة استضافة.'))
         sources.append(_sfda_source(fetch(SFDA_URL), items, since, until, today))
         sources.append(_cma_circulars_source(fetch(CMA_CIRC), items, sweeps, since, until, today))
         sources.append(_cma_card_source('cma_pr', 'هيئة السوق المالية — البيانات الصحفية (PR)',

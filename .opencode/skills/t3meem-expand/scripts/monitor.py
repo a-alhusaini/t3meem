@@ -275,14 +275,11 @@ def main() -> None:
         note('[WARN] no arbiter cache — run harvest_arbiter.py --refresh to include arbiter in this check')
 
     if not a.no_network:
-        # 3) SAMA
-        h = fetch(src.SAMA_URL)
-        if not h:
-            note('[WARN] SAMA page fetch failed — check manually')
-        for it in src.parse_sama(h):
-            if since <= it['iso'] <= until and not archived_id(f"{it['num']} {it['title']}", [f"/node/{it['node']}", it['num']]):
-                add('SAMA', it['iso'], f"{it['num']} — {it['title']}", it['url'],
-                    'manual follow-up only (SAMA rulebook blocked by robots); if written permission later, add metadata/link only — never re-host PDFs')
+        # 3) SAMA — compliance-blocked: rulebook.sama.gov.sa is in _data/compliance_blocklist.json
+        # and its robots.txt Disallows all paths for our UA (RFC 9309). No automated fetch is
+        # attempted; review manually via _data/sweep_log.json and the official listing link only
+        # (link-only metadata + attribution «البنك المركزي السعودي»; never re-host PDFs).
+        note('[SKIP] SAMA compliance-blocked (robots/ToS) — manual review only: https://rulebook.sama.gov.sa/ar/تعاميم-البنك-المركزي')
 
         # 4) SFDA
         h = fetch(src.SFDA_URL)
