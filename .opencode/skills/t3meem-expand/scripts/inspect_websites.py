@@ -261,8 +261,16 @@ def _extract_json_links(page: str, base_url: str) -> tuple[list[dict[str, Any]],
                 if u2.startswith(('/', '//', 'http://', 'https://')):
                     href = up.urljoin(base_url, u2)
                 if href.startswith(('http://', 'https://')):
-                    links.append(dict(href=href, text=norm_ws(html.unescape(cm.strip_tags(t))),
-                                      title='', date=''))
+                    # Compliance (sera audit): JSON payloads (Sitecore SSC Url/@odata.context
+                    # fields) may carry absolute URLs on backend/internal hosts such as
+                    # wera-prod-ex.sera.gov.sa (unresolvable DNS). Only the public host of
+                    # base_url (or relative links, already joined above) may be recorded or
+                    # followed, so no DNS requests go to internal names.
+                    hp = (up.urlparse(href).hostname or '').lower()
+                    bp = (up.urlparse(base_url).hostname or '').lower()
+                    if not (hp and bp and hp != bp):
+                        links.append(dict(href=href, text=norm_ws(html.unescape(cm.strip_tags(t))),
+                                          title='', date=''))
             for v in x.values():
                 walk(v)
         elif isinstance(x, list):
