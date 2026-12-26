@@ -1,0 +1,239 @@
+{
+  "id": "scfhs",
+  "authority": "الهيئة السعودية للتخصصات الصحية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر الهيئة السعودية للتخصصات الصحية (scfhs): البروفايل _data/fetch_profiles/scfhs.json (صفحات /ar/ClassGuide و/ar/news و/ar/general/instructions وخريطة /ar/sitemap.xml مع روابط PDF مكتشفة)، ومدخل scfhs في _data/authorities.json، وdocs/fetch/scfhs.md، و_data/feeds.json (لا يوجد فيه scfhs)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py، ولقطة بوادر _data/bawadir_window.json التي تضم 6 عناصر regulator=scfhs. robots.txt على https://scfhs.org.sa/robots.txt يعيد HTTP 200 (text/plain، 2027 bytes) بقاعدة User-agent: * تحظر /search/ و/admin/ و/core/ و/profiles/ وبعض مسارات Drupal فقط، بلا Crawl-delay وبلا Sitemap directive؛ وفق RFC 9309 longest-match فكل المسارات المستخدمة فعليًا (/, /ar, /ar/ClassGuide, /ar/news?page=0..14, /ar/sitemap.xml, /ar/general/instructions, /ar/regulations, /node/2269, /sites/default/files/*.pdf, /ar/news/<slug>) مسموحة. البحث الداخلي /ar/search/data?que= محظور عبر Disallow: /search/ لكنه غير مستخدم في fetch_urls ولا في أي سكربت. لا يوجد بند صريح يمنع الحصد/الزحف/الروبوتات/data mining في السياسات، لكن سياسة حقوق الملكية الفكرية (/ar/سياسة-حقوق-الملكية-الفكرية/ و/en/Intellectual-Property-Rights-for-Websites-of-SCFHS) تمنع صراحة «إعادة إنتاج أي جزء من هذا الموقع أو تخزينه أو نقله بأي شكل من الأشكال دون الحصول على موافقة خطية مسبقة من الهيئة» و«No part of this website may be reproduced, stored, or transmitted in any form or by any means without prior written consent from the Commission»، وصفحة «الخصوصية وشروط الاستخدام» هي إشعار خصوصية فقط. الأرشيف الحالي لا يحوي أي عنصر أو PDF/HTML معاد استضافته من scfhs.org.sa (0 في circulars.json وmanual_items.json ولا assets)، والسكربتات تكتفي بجلب صفحات HTML الرسمية وsitemap وتسجيل الروابط/البصمات دون تنزيل PDFs. المخاطر القائمة: UA متصفح مزيف (Chrome/122 في common.py) غير وصفي، غياب فحص robots/Crawl-delay برمجيًا، وجود insecure_fallback=True قد يسقط إلى curl -k رغم سلامة TLS (لم يُستخدم؛ ssl_verify_result=0 وtls_insecure=false)، وأي إعادة استضافة مستقبلية لملفات PDF/نص كامل تصطدم مباشرة ببند حقوق الملكية. كما توجد مخالفة GLOBAL/SHARED في لقطة/مكشطة بوادر (6 عناصر scfhs) لا تُستخدم وحدها للحكم لأن للهيئة بروفايلًا رسميًا مباشرًا. الحكم conditional.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/scfhs.json — fetch_urls (ClassGuide + news + sitemap + general/instructions) وdocumented PDFs/news URLs",
+      "strategy": "html-section",
+      "urls": [
+        "https://scfhs.org.sa/",
+        "https://scfhs.org.sa/ar/ClassGuide",
+        "https://scfhs.org.sa/ar/news",
+        "https://scfhs.org.sa/ar/news?page=0",
+        "https://scfhs.org.sa/ar/news?page=14",
+        "https://scfhs.org.sa/ar/sitemap.xml",
+        "https://scfhs.org.sa/sitemap.xml",
+        "https://scfhs.org.sa/ar/general/instructions",
+        "https://scfhs.org.sa/ar/regulations",
+        "https://scfhs.org.sa/node/1086",
+        "https://scfhs.org.sa/node/2269",
+        "https://scfhs.org.sa/sites/default/files/2024-10/Executive-Regulations-Health-Profession.pdf",
+        "https://scfhs.org.sa/sites/default/files/2025-03/lay_ht__dwyt_alhyy_t__alm_tmdt_2024.pdf",
+        "https://scfhs.org.sa/sites/default/files/2026-06/_%D8%A7%D9%84%D9%85%D9%85%D8%A7%D8%B1%D8%B3%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%20AR.pdf",
+        "https://scfhs.org.sa/sites/default/files/2025-08/__%D8%A7%D9%84%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A5%D8%AC%D8%B1%D8%A7%D8%A6%D9%8A%20%D9%84%D8%AA%D9%82%D8%AF%D9%8A%D9%85%20%D8%B7%D9%84%D8%A8%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AA%D8%B5%D9%86%D9%8A%D9%81%20%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D8%AC%D9%8A%D9%84.pdf",
+        "https://scfhs.org.sa/ar/news/%D8%A7%D9%84%D8%AA%D8%AE%D8%B5%D8%B5%D8%A7%D8%AA-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9-%D9%88%D9%83%D9%84%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1-%D9%88%D8%A7%D9%84%D8%AC%D8%B1%D8%A7%D8%AD%D9%8A%D9%86-%D9%81%D9%8A-%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86-%D8%AA%D9%88%D9%82%D8%B9%D8%A7%D9%86-%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D8%A7%D9%84%D9%83%D9%88%D8%A7%D8%AF%D8%B1-%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://scfhs.org.sa/robots.txt (وكل المستخدمين UA متصفح Chrome/122 وcurl الافتراضي) أعاد HTTP 200، content-type text/plain; charset=UTF-8، 2027 bytes، Last-Modified: Thu, 10 Dec 2026 09:41:33 GMT. المحتوى: «User-agent: *» مع Allow لملحقات CSS/JS/الصور تحت /core/ و/profiles/، ثم Disallow: /core/ و/profiles/ و/README.md و/web.config و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/user/register و/user/password و/user/login و/user/logout و/media/oembed و/*/media/oembed و/index.php/admin/... إلخ. لا توجد Allow عامة ولا Crawl-delay ولا Sitemap directive. وفق RFC 9309 longest-match لكل UA لدينا (common.UA = Chrome/122؛ البروفايل بلا headers فيستخدم common.UA؛ لا UA خاص آخر): لا يبدأ أي مسار مستخدم بـ /core/ أو /profiles/ أو /admin/ أو /search/ أو /user/... أو /media/oembed، لذا / و/ar و/ar/ClassGuide و/ar/news?page=0..14 و/ar/sitemap.xml و/sitemap.xml (يحوّل 301 إلى /ar/sitemap.xml) و/ar/general/instructions و/ar/regulations و/node/1086 (يحوّل إلى /ar/regulations) و/node/2269 (يحوّل إلى /ar/OfficialOath) و/sites/default/files/*.pdf و/ar/news/<slug> كلها مسموحة. المسار الوحيد المحظور المذكور في ملاحظات البروفايل هو البحث /ar/search/data?que= (مطابق لـ Disallow: /search/) وهو غير موجود في fetch_urls ولا يستدعيه أي سكربت. الطلبات الحية: / → 200 نهائي /ar (114,444 bytes)، /ar/ClassGuide → 200 text/html (126,897 bytes، 30 رابط PDF)، /ar/news → 200 (141,788 bytes)، /ar/sitemap.xml → 200 text/xml (124,882 bytes، 436 رابط <loc>)، /ar/general/instructions → 200 (109,624 bytes)، /ar/regulations → 200 (114,326 bytes)؛ روابط PDF المفحوصة بـ Range أعادت HTTP 206 application/pdf وبداية %PDF-1.4/%PDF-1.7.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://scfhs.org.sa/ar/privacy-and-terms-of-use",
+        "https://scfhs.org.sa/en/privacy-and-terms-of-use",
+        "https://scfhs.org.sa/ar/policies",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9",
+        "https://scfhs.org.sa/en/Intellectual-Property-Rights-for-Websites-of-SCFHS",
+        "https://scfhs.org.sa/ar/E-Participation",
+        "https://scfhs.org.sa/en/E-Participation",
+        "https://scfhs.org.sa/ar/%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D8%A9-%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA",
+        "https://scfhs.org.sa/en/general-information-security-policy",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AC%D9%88%D8%AF%D8%A9",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%84-%D9%85%D8%B9-%D8%B4%D9%83%D8%A7%D9%88%D9%89-%D8%A7%D9%84%D8%B9%D9%85%D9%84%D8%A7%D8%A1",
+        "https://public.scfhs.org.sa/"
+      ],
+      "terms_findings": "لا يوجد في أي من صفحات السياسات/الشروط بند صريح يمنع الحصد أو الزحف أو الروبوتات أو data mining. صفحة «الخصوصية وشروط الاستخدام» /ar/privacy-and-terms-of-use (HTTP 200، 122,545 bytes) ونسختها الإنجليزية /en/privacy-and-terms-of-use (200) هي إشعار خصوصية بموجب نظام حماية البيانات الشخصية فقط، وتنص: «إن زيارتك لموقع الهيئة السعودية للتخصصات الصحية واستخدامك للمنصات التابعة لها تعني اطلاعك وموافقتك على ما ورد في إشعار الخصوصية هذا». صفحة السياسات /ar/policies (200) تعرض: سياسة الجودة، سياسة التعامل مع شكاوى العملاء، السياسة العامة لأمن المعلومات، سياسة إمكانية الوصول، سياسة حقوق الملكية الفكرية، سياسة استمرارية الأعمال، سياسة إدارة المخاطر — كلها 200 ولا تتضمن منعًا آليًا. سياسة أمن المعلومات (200) تصف أهداف حماية أصول الهيئة وISO 27001 دون منع وصول عام. سياسة حقوق الملكية الفكرية (200) هي البند الجوهري: «جميع محتويات هذا الموقع، بما في ذلك على سبيل المثال لا الحصر (النصوص، الرسومات، الشعارات، الأيقونات، الصور، والمقاطع الصوتية، والبرمجيات) هي ملك للهيئة السعودية للتخصصات الصحية ومحمية بموجب الأنظمة المطبقة في المملكة العربية السعودية والاتفاقيات الدولية لحماية حقوق التأليف والنشر والملكية الفكرية. لا يجوز إعادة إنتاج أي جزء من هذا الموقع أو تخزينه أو نقله بأي شكل من الأشكال دون الحصول على موافقة خطية مسبقة من الهيئة.» والنسخة الإنجليزية /en/Intellectual-Property-Rights-for-Websites-of-SCFHS (200): «All content on this website... is the property of the Saudi Commission for Health Specialties (SCFHS)... No part of this website may be reproduced, stored, or transmitted in any form or by any means without prior written consent from the Commission.» صفحة المشاركة الإلكترونية /ar/E-Participation (200) تضع ضوابط للمشاركات («ألا تتضمن المشاركة أي انتهاك للحقوق النظامية أو حقوق الملكية الفكرية») وقسم البيانات المفتوحة يشير إلى منصة البيانات المفتوحة الوطنية دون ترخيص إعادة استخدام لملفات التعاميم/PDF. التذييل ينص: «جميع الحقوق محفوظة لـ الهيئة السعودية للتخصصات الصحية © 2026». الموقع الفرعي https://public.scfhs.org.sa/ (HTTP 200، 5292 bytes، لوحات بيانات عامة) لا يعرض شروط استخدام ولا ترخيص إعادة استخدام وrobots.txt لديه HTTP 404، وهو غير مستخدم في الجلب. لذا: الجلب الآلي لصفحات HTML العامة غير محظور صراحةً، لكن إعادة إنتاج/تخزين/نقل أي جزء من الموقع علنًا (بما فيها PDFs الكاملة أو لقطات HTML أو النص الكامل) يتطلب موافقة خطية مسبقة وفق سياسة حقوق الملكية الفكرية.",
+      "issues": [
+        "سياسة حقوق الملكية الفكرية تمنع صراحة «إعادة إنتاج أي جزء من هذا الموقع أو تخزينه أو نقله بأي شكل من الأشكال دون الحصول على موافقة خطية مسبقة من الهيئة»؛ أي إعادة استضافة مستقبلية لملفات PDF أو لقطات HTML أو نص كامل من scfhs.org.sa قد تخالف السياسة مباشرة",
+        "البروفايل/السكربتات تستخدم common.UA وهو User-Agent متصفح مزيف (Chrome/122) غير وصفي بلا هوية t3meem أو وسيلة اتصال",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في البروفايل/السكربتات؛ الامتثال الحالي مبني على مراجعة يدوية (robots.txt لا يتضمن Crawl-delay أصلًا)",
+        "common.fetch_page يستخدم insecure_fallback=True فيسقط تلقائيًا إلى curl -k عند أخطاء شهادة؛ لم يُستدعَ مع scfhs.org.sa لأن الشهادة صالحة وtls_insecure=false لكنه خطر عام",
+        "ملاحظات البروفايل وتوثيق الجلب تذكر البحث الداخلي /ar/search/data?que= المحظور بـ Disallow: /search/؛ يجب إبقاؤه غير مستخدم نهائيًا في أي كود",
+        "صفحة public.scfhs.org.sa منفصلة وبلا شروط/ترخيص إعادة استخدام وrobots.txt 404، ولا يجوز اعتبارها ترخيصًا لإعادة نشر محتوى scfhs.org.sa"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + verify_site_profile.py + monitor.py — الفحص الدوري واكتشاف الروابط والإثبات الحي لـ scfhs",
+      "strategy": "html-section",
+      "urls": [
+        "https://scfhs.org.sa/",
+        "https://scfhs.org.sa/ar/ClassGuide",
+        "https://scfhs.org.sa/ar/news",
+        "https://scfhs.org.sa/ar/sitemap.xml",
+        "https://scfhs.org.sa/ar/general/instructions"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 2027 bytes، User-agent: *، بلا Crawl-delay). inspect_websites.py يجلب مصادر البروفايل الأربعة ثم يضيف حتى 2 رابط اكتشاف داخلي (select_discovery_links، EXCLUDE_EXT يمنع PDFs، _same_site على scfhs.org.sa، ويستبعد مسارات EXCLUDE_PATH_RE) — المسارات المحتملة (/ar/news، /ar/ClassGuide، /ar/regulations، /node/...) كلها خارج قواعد Disallow. verify_site_profile.py يجلب أول 6 مصادر من البروفايل (4 هنا) للتحقق الحي. لا يظهر أي استدعاء لـ /ar/search/ المحظور ولا لأي PDF تنزيلًا. الطلبات الحية عبر common.py أعادت 200 لكل المصارات وtls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://scfhs.org.sa/ar/privacy-and-terms-of-use",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9"
+      ],
+      "terms_findings": "الفحص الدوري يجلب صفحات HTML الرسمية وخريطة الموقع ويستخرج الروابط والعناوين والبصمات (hash) في _data/inspection_state.json ولا ينزّل PDFs ولا يعيد نشر نصًا كاملًا. تنطبق عليه قيود سياسة حقوق الملكية الفكرية بشأن عدم إعادة الإنتاج/التخزين/النقل العلني دون موافقة خطية، وبند «جميع الحقوق محفوظة © 2026». لا يوجد منع صريح للفحص الآلي، لكن أي تحويل للروابط المكتشفة (PDFs/news) إلى أرشفة عامة/إعادة استضافة يحتاج موافقة خطية.",
+      "issues": [
+        "inspect_websites.py وverify_site_profile.py لا يفحصان robots.txt برمجيًا ولا يطبقان Crawl-delay؛ الاعتماد على المراجعة اليدوية",
+        "inspect_websites.py يستخدم ThreadPoolExecutor بـ12 خيطًا على مستوى جميع الجهات (متسلسل داخل الجهة الواحدة) مع كاش 900 ثانية وretries=1 وتايم أوت 20–35 ثانية؛ الحجم للجهة قليل لكن لا يوجد تأخير/حد معدل صريح لكل مضيف",
+        "الطلبات تستخدم UA متصفح مزيف (common.UA Chrome/122) بدل وكيل وصفي",
+        "لا تُستخدم واجهات داخلية أو غير موثقة (لا SharePoint _api ولا Strapi ولا _next/data ولا search proxy)؛ يجب إبقاء ذلك وعدم إدخال /ar/search/data المحظور"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (UA، ترويسات، كاش، retries، TLS fallback) لـ scfhs",
+      "strategy": "http-client",
+      "urls": [
+        "https://scfhs.org.sa/",
+        "https://scfhs.org.sa/ar/ClassGuide",
+        "https://scfhs.org.sa/ar/news",
+        "https://scfhs.org.sa/ar/sitemap.xml",
+        "https://scfhs.org.sa/ar/general/instructions"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "الطلبات تمر عبر common.fetch_page إلى مسارات scfhs.org.sa المذكورة، وكلها مسموحة في robots.txt (HTTP 200، 2027 bytes، User-agent: *، Disallow فقط /core/ و/profiles/ و/admin/ و/search/ و/user/... وملفات Drupal الحساسة، بلا Crawl-delay). common.py لا يقرأ robots.txt أصلًا؛ السماح مثبت بالفحص اليدوي الحي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://scfhs.org.sa/ar/privacy-and-terms-of-use",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9"
+      ],
+      "terms_findings": "common.fetch_page يرسل UA ثابتًا «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» وترويسات Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، مع كاش 900 ثانية وretries=1 (محاولتان) وتايم أوت 30/35 ثانية. سلوك خفيف لكن الوكيل مزيف وغير وصفي. insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء شهادة؛ لم يُستخدم مع scfhs لأن TLS متحقق عاديًا (SSL certificate verify ok، CN=scfhs.org.sa، issuer Sectigo Public Server Authentication CA OV R36، tls_insecure=false). تنطبق سياسة حقوق الملكية الفكرية على أي تخزين/إعادة إنتاج للمحتوى.",
+      "issues": [
+        "common.UA وكيل متصفح Chrome/122 مزيف بلا تعريف t3meem أو وسيلة اتصال",
+        "insecure_fallback=True يسمح بالسقوط الصامت إلى curl -k عند أي خطأ شهادة (خطر عام؛ لم يحدث مع scfhs.org.sa)",
+        "لا يوجد فحص robots.txt أو Crawl-delay داخل common.fetch_page",
+        "الكاش 900 ثانية وretries=1 يحدان من الحجم، لكن لا يوجد حد معدل/تأخير لكل مضيف عند تشغيل inspect_websites بـ12 خيطًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json (scfhs) + _data/feeds.json + _data/coverage.json (auth:scfhs) + coverage_audit.py — السجل والتغطية (لا اتصال شبكي مباشر بـ scfhs)",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://scfhs.org.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجلب موقع scfhs مباشرة؛ يقرأ _data/inspection_state.json و_data/sweep_log.json و_data/coverage.json و_data/authorities.json. مسار الإدراج https://scfhs.org.sa/ مسموح في robots.txt (User-agent: *، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://scfhs.org.sa/ar/privacy-and-terms-of-use",
+        "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9"
+      ],
+      "terms_findings": "مدخل scfhs في authorities.json بوصفه method=manual وlisting=https://scfhs.org.sa/ وnotes=«تعاميم الممارسين الصحيين»، ولا يوجد في _data/feeds.json أي خلاصة scfhs (6 خلاصات لجهات أخرى فقط). _data/coverage.json يسجل auth:scfhs كمصدر فحص يدوي بمرشح واحد مستبعد («لا تعاميم داخل النافذة»)، ولا توجد عناصر scfhs في _data/circulars.json أو _data/manual_items.json ولا ملفات/مجلدات assets لـ scfhs. لا اتصال شبكي إضافي من coverage_audit.py.",
+      "issues": [
+        "لا توجد عناصر scfhs مؤرشفة حاليًا ولا ملفات PDF/HTML معاد استضافتها؛ أي إضافة مستقبلية يجب أن تكتفي بالرابط الرسمي والإسناد وفق سياسة حقوق الملكية الفكرية"
+      ],
+      "severity": "none"
+    },
+    {
+      "name": "_data/bawadir_window.json (6 عناصر regulator=scfhs) + bawadir_probe.py / coverage_audit.py — مكوّن مجمّع مشترك [GLOBAL/SHARED]",
+      "strategy": "html-listing",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/instruments/scfhs-750ad41dc67c",
+        "https://bawadir.io/en/instruments/scfhs-cf088a429313",
+        "https://bawadir.io/en/instruments/scfhs-c3a809c48808",
+        "https://bawadir.io/en/instruments/scfhs-fa28b15e831f",
+        "https://bawadir.io/en/instruments/scfhs-3e312917e35f",
+        "https://bawadir.io/en/instruments/scfhs-e8bcdf019fd7"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain (4099 bytes) بـ User-agent: * Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/en/settings و/en/digest و/en/browse? و/*?*partial= و/*?*count= فقط، وبلا Crawl-delay، ومعه Sitemap: https://bawadir.io/sitemap.xml. مسارات /en/regulators و/en/instruments/* غير محظورة في robots.txt؛ الحظر في شروط الخدمة لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200، 23,919 bytes) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 يقر ملكية التصميم والبرمجيات والتجميع والملخصات لبوادر. _data/bawadir_window.json يضم 6 عناصر regulator=scfhs (Press Release/Unclassified، sources على scfhs.org.sa/ar/news/...)، ما يلامس 8(b) للحصد الآلي و8(a) للنسخ/إعادة التوزيع خارج الاستخدام الداخلي. هذا GLOBAL/SHARED ولا يحدد حكم scfhs لأن للجهة بروفايلًا رسميًا مباشرًا؛ coverage_audit يدرج بوادر كمقارنة عبر الجهات فقط.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يستخدم وسائل آلية لجلب خدمة بوادر بينما البند 8(b) من شروطها يمنع صراحةً scrape/crawl/robot/automated means",
+        "GLOBAL/SHARED: لقطة _data/bawadir_window.json محفوظة في المستودع وتضم 6 عناصر regulator=scfhs؛ البند 8(a) يمنع النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي",
+        "GLOBAL/SHARED: يجب إيقاف/تسوية استخدام بوادر على مستوى المشروع في تدقيق bawadir المخصص، مع عدم الاعتماد عليه كمصدر أساسي لـ scfhs"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جميع المسارات المستخدمة فعليًا لـ scfhs.org.sa مسموحة في robots.txt (HTTP 200، 2027 bytes، User-agent: *، بلا Crawl-delay) وفق RFC 9309 longest-match؛ المسار المحظور الوحيد المتعلق بالبحث /ar/search/data?que= (Disallow: /search/) غير مستخدم في البروفايل ولا أي سكربت",
+    "لا يوجد بند صريح يمنع الحصد/الزحف/الروبوتات/data mining في السياسات الرسمية؛ صفحة «الخصوصية وشروط الاستخدام» هي إشعار خصوصية فقط",
+    "سياسة حقوق الملكية الفكرية الرسمية عريضة: «لا يجوز إعادة إنتاج أي جزء من هذا الموقع أو تخزينه أو نقله بأي شكل من الأشكال دون الحصول على موافقة خطية مسبقة من الهيئة» و«No part of this website may be reproduced, stored, or transmitted in any form or by any means without prior written consent from the Commission»؛ التذييل: «جميع الحقوق محفوظة للهيئة السعودية للتخصصات الصحية © 2026»",
+    "الأرشيف الحالي لا يحوي أي عنصر scfhs في circulars.json/manual_items.json ولا PDFs/HTML snapshots معاد استضافتها؛ السكربتات تكتفي بجلب صفحات HTML وsitemap وتسجيل الروابط/البصمات (لا تنزيل PDF تلقائيًا)",
+    "common.UA (Chrome/122) وكيل متصفح مزيف غير وصفي؛ common.py لا يفحص robots.txt ولا يفرض Crawl-delay، وinsecure_fallback=True قد يسقط إلى curl -k رغم سلامة TLS لـ scfhs.org.sa (tls_insecure=false)",
+    "الوتيرة مهذبة نسبيًا: 4 مصادر HTML/sitemap + حتى رابطي اكتشاف لكل دورة، كاش 900 ثانية، retries=1، معالجة متسلسلة لكل جهة، تايم أوت 20–35 ثانية، ولا تجاوز CAPTCHA/تسجيل/جدار دفع ولا endpoints داخلية غير موثقة",
+    "الموقع الفرعي public.scfhs.org.sa (HTTP 200) بلا شروط استخدام/ترخيص إعادة استخدام وrobots.txt HTTP 404، وغير مستخدم في الجلب؛ لا يُعد ترخيصًا لإعادة نشر محتوى scfhs.org.sa",
+    "GLOBAL/SHARED: بوادر يمنع في شروط خدمته البند 8(a) النسخ/إعادة التوزيع خارج الاستخدام الداخلي و8(b) الحصد الآلي، ولقطة _data/bawadir_window.json تضم 6 عناصر regulator=scfhs؛ هذا لا يحدد حكم scfhs لأن له بروفايلًا رسميًا مباشرًا لكنه يجب تسويته في تدقيق bawadir",
+    "أربيتر ورفوف غير مستخدمين لـ scfhs: لا عناصر scfhs في _data/arbiter_items.json ولا _data/watch_state.json، ولا يوجد ملف rufof؛ لا يوجد خلاصة scfhs في _data/feeds.json"
+  ],
+  "required_changes": [
+    "عدم تنزيل أو إعادة استضافة ملفات PDF أو لقطات HTML أو نص كامل من scfhs.org.sa علنًا؛ الاكتفاء بروابط المصدر الرسمية والإسناد وحفظ حقل source وبيانات وصفية، وطلب موافقة خطية مسبقة من الهيئة قبل أي أرشفة/إعادة نشر فعلية وفق سياسة حقوق الملكية الفكرية.",
+    "استبدال User-Agent المزيف (common.UA Chrome/122) بوكيل وصفي يذكر t3meem والغرض وجهة اتصال مثل «t3meem-archive/1.0 (+contact)»، وعدم إضافة ترويسات متصفح منتحلة.",
+    "إضافة قراءة وتطبيق robots.txt برمجيًا وفق RFC 9309 (longest-match للـ UA الفعلي) وفرض Crawl-delay إن وجد قبل أي طلب لـ scfhs.org.sa، وتخطي/تسجيل أي مسار Disallowed بدل جلبه؛ والإبقاء على /ar/search/data?que= (المحظور عبر /search/) غير مستخدم.",
+    "تقييد أو تعطيل insecure_fallback (curl -k) لمضيف scfhs.org.sa لأن شهادته صالحة (ssl_verify_result=0) ومنع السقوط الصامت إلى TLS غير متحقق.",
+    "الإبقاء على وتيرة منخفضة وعدم إضافة تنزيل تلقائي لملفات PDF أثناء الفحص الدوري (منع تحويل روابط ClassGuide إلى أرشيف عام دون موافقة خطية)، والاكتفاء بالفحص الدوري لصفحات HTML/sitemap.",
+    "GLOBAL/SHARED: إيقاف/تسوية الحصد الآلي لبوادر (bawadir_probe.py) في تدقيق bawadir المخصص وإزالة الاعتماد على _data/bawadir_window.json أو عدم توسيعه، مع إبقاء المصدر الرسمي scfhs.org.sa هو الأساس."
+  ],
+  "mitigations": [
+    "الأرشيف الحالي خالٍ من أي عنصر أو ملف PDF/HTML معاد استضافته من scfhs.org.sa (0 عناصر في circulars.json وmanual_items.json ولا assets)، فلا توجد إعادة نشر عامة تخالف بند حقوق الملكية الآن.",
+    "inspect_websites.py وverify_site_profile.py يكتفيان بجلب صفحات HTML وsitemap الرسمية ويستخرجان الروابط/العناوين/البصمات فقط؛ لا ينزّلان PDFs ولا يخزنان نسخ HTML كاملة في المستودع.",
+    "جميع المسارات المستخدمة مسموحة في robots.txt ولا يوجد Crawl-delay؛ robots.txt صغير وواضح (2027 bytes) والبحث الداخلي المحظور غير مستخدم.",
+    "TLS متحقق فعليًا دون -k (SSL certificate verify ok، tls_insecure=false)؛ لا توجد محاولات تجاوز WAF/CAPTCHA/تسجيل دخول/جدار دفع ولا endpoints داخلية غير موثقة.",
+    "الوتيرة محدودة بالكاش 900 ثانية وretries=1 وتايم أوت 20–35 ثانية وطلبات قليلة لكل جهة (4 مصادر + حتى رابطي اكتشاف)، مع استبعاد الامتدادات الثنائية من الاكتشاف.",
+    "مكوّن بوادر المشترك مسجل كـ GLOBAL/SHARED ولا يستخدم وحده لتحديد حكم scfhs لأن للجهة بروفايلًا رسميًا مباشرًا؛ يتطلب معالجة في تدقيق bawadir المخصص."
+  ],
+  "evidence": [
+    {
+      "url": "https://scfhs.org.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /core/*.css$\nAllow: /core/*.js$\n...\nDisallow: /core/\nDisallow: /profiles/\nDisallow: /admin/\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/login\nDisallow: /media/oembed\nDisallow: /*/media/oembed",
+      "note": "HTTP 200، text/plain; charset=UTF-8، 2027 bytes، Last-Modified Thu, 10 Dec 2026 09:41:33 GMT؛ لا Allow عامة ولا Crawl-delay ولا Sitemap directive. كل المسارات المستخدمة لـ scfhs خارج Disallow؛ /search/ محظور لكنه غير مستخدم."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%AD%D9%82%D9%88%D9%82-%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9-%D8%A7%D9%84%D9%81%D9%83%D8%B1%D9%8A%D8%A9",
+      "quote": "جميع محتويات هذا الموقع، بما في ذلك على سبيل المثال لا الحصر (النصوص، الرسومات، الشعارات، الأيقونات، الصور، والمقاطع الصوتية، والبرمجيات) هي ملك للهيئة السعودية للتخصصات الصحية ومحمية بموجب الأنظمة المطبقة في المملكة العربية السعودية والاتفاقيات الدولية لحماية حقوق التأليف والنشر والملكية الفكرية. لا يجوز إعادة إنتاج أي جزء من هذا الموقع أو تخزينه أو نقله بأي شكل من الأشكال دون الحصول على موافقة خطية مسبقة من الهيئة.",
+      "note": "HTTP 200 (109,334 bytes)؛ سياسة حقوق الملكية الفكرية الرسمية — تمنع إعادة الإنتاج/التخزين/النقل دون موافقة خطية مسبقة، ولا تذكر الحصد الآلي صراحةً."
+    },
+    {
+      "url": "https://scfhs.org.sa/en/Intellectual-Property-Rights-for-Websites-of-SCFHS",
+      "quote": "All content on this website, including but not limited to (text, graphics, logos, icons, images, audio clips, and software), is the property of the Saudi Commission for Health Specialties (SCFHS) and is protected by the applicable laws of the Kingdom of Saudi Arabia and international copyright and intellectual property treaties. No part of this website may be reproduced, stored, or transmitted in any form or by any means without prior written consent from the Commission.",
+      "note": "HTTP 200 (102,694 bytes)؛ النسخة الإنجليزية المطابقة لسياسة حقوق الملكية الفكرية."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/privacy-and-terms-of-use",
+      "quote": "إن زيارتك لموقع الهيئة السعودية للتخصصات الصحية واستخدامك للمنصات التابعة لها تعني اطلاعك وموافقتك على ما ورد في إشعار الخصوصية هذا وعلى أي تحديثات تتم عليه",
+      "note": "HTTP 200 (122,545 bytes)؛ رغم عنوان «الخصوصية وشروط الاستخدام» فالمحتوى إشعار خصوصية بموجب نظام حماية البيانات الشخصية ولا يتضمن بندًا يمنع الحصد/الزحف/الروبوتات."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/E-Participation",
+      "quote": "شروط وضوابط المشاركة الإلكترونية: الالتزام بالأنظمة واللوائح المرعية في المملكة العربية السعودية... ألا تتضمن المشاركة أي انتهاك للحقوق النظامية أو حقوق الملكية الفكرية.",
+      "note": "HTTP 200 (122,255 bytes)؛ ضوابط المشاركة الإلكترونية وقسم البيانات المفتوحة يشير إلى المنصة الوطنية للبيانات المفتوحة دون ترخيص إعادة استخدام لملفات التعاميم/PDF."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/policies",
+      "quote": "جميع الحقوق محفوظة لـ الهيئة السعودية للتخصصات الصحية © 2026",
+      "note": "HTTP 200 (109,222 bytes)؛ صفحة السياسات تعرض سياسات الجودة/الشكاوى/أمن المعلومات/إمكانية الوصول/الملكية الفكرية/استمرارية الأعمال/إدارة المخاطر، وتذييل الموقع يحمل إشعار الحقوق."
+    },
+    {
+      "url": "https://public.scfhs.org.sa/",
+      "quote": "SCFHS Public Data / البيانات العامة — لوحات بيانات أداء المتدربين والمراكز والبرامج التدريبية",
+      "note": "HTTP 200 (5,292 bytes)؛ الموقع الفرعي للبيانات العامة لا يعرض شروط استخدام أو ترخيص إعادة استخدام؛ robots.txt لديه HTTP 404 (1,245 bytes)، وهو غير مستخدم في fetch_urls."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/ClassGuide",
+      "quote": "اللوائح والقواعد التنظيمية — 30 رابط PDF مباشر تحت /sites/default/files/ وروابط node/1086 وnode/2269",
+      "note": "HTTP 200 text/html (126,897 bytes)؛ الطلبات الحية لملفات PDF المفحوصة بـ Range أعادت HTTP 206 application/pdf ببداية %PDF-1.4/%PDF-1.7. البروفايل يسجل الروابط ولا ينزّلها/يعيد استضافتها."
+    },
+    {
+      "url": "https://scfhs.org.sa/ar/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"> ... 436 <loc> URLs منها /ar/news/ و/ar/ClassGuide",
+      "note": "HTTP 200 text/xml; charset=utf-8 (124,882 bytes)؛ /sitemap.xml يحوّل 301 إلى /ar/sitemap.xml. لا يوجد Sitemap directive في robots.txt."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /en/browse?\nDisallow: /*?*count=\nSitemap: https://bawadir.io/sitemap.xml",
+      "note": "HTTP 200 text/plain (4099 bytes)؛ مسارات /en/regulators و/en/instruments/* مسموحة في robots.txt وبلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 (23,919 bytes)؛ GLOBAL/SHARED: _data/bawadir_window.json يضم 6 عناصر regulator=scfhs، ما يلامس البندين 8(a) و8(b) على مستوى المشروع دون تحديد حكم scfhs."
+    }
+  ]
+}
