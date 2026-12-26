@@ -1,0 +1,267 @@
+{
+  "id": "nca",
+  "authority": "الهيئة الوطنية للأمن السيبراني",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مصادر الهيئة الوطنية للأمن السيبراني الحية: البروفايل _data/fetch_profiles/nca.json (خمسة مسارات JSON عامة على backend.nca.gov.sa + صفحة /ar/regulatory-documents/)، ومدخل nca في _data/authorities.json (https://nca.gov.sa/)، وملفات _data/feeds.json (لا خلاصة nca)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، ولقطة المجمّع bawadir_window (يظهر nca فيها بـ200 عنصر). robots.txt على nca.gov.sa يعيد HTTP 200 ويسمح بكل المسارات المستخدمة (Allow: / مع Disallow: /404 و/strategic فقط) بلا Crawl-delay، بينما robots.txt على backend.nca.gov.sa وcdn.nca.gov.sa يعيد 404 (بلا قواعد؛ الافتراضي السماح وفق RFC 9309). صفحة الشروط الفعلية هي «مبادئ الاستخدام» /ar/principles-of-use/ ولا تمنع الحصد/الزحف/الروبوتات صراحة، لكن بند حقوق الملكية الفكرية يمنع بيع/نسخ/استنساخ/إعادة طبع/تحميل/نقل/توزيع/عرض علني/تعديل/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، ويقصر الاستفادة على المستخدم الشخصي والاستخدام غير الربحي مع ضرورة الإسناد. لا توجد حاليًا إعادة استضافة لأي ملف PDF/HTML من nca.gov.sa: العنصر المؤرشف الوحيد uqn-nca-2026-10-02 مصدره جريدة أم القرى portal.uqn.gov.sa مع ملف العدد المحلي، مع إسناد الهيئة. الحكم conditional بسبب قيود حقوق النشر الصريحة وخطر إعادة النشر المستقبلي، وUser-Agent متصفح مزيف، وغياب فحص robots/Crawl-delay برمجيًا، وسقوط TLS الصامت العام إلى curl -k (لم يُستخدم هنا؛ TLS متحقق). كما لوحظ مخالفة شروط استخدام في المجمّع المشترك bawadir.io (المادة 8 تمنع الحصد/الزحف/الوسائل الآلية وإعادة النشر) وهي مشكلة GLOBAL/SHARED لا تُستخدم لتحديد حكم nca لأن للجهة بروفايلًا رسميًا مباشرًا.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/nca.json — واجهة CMS العامة على backend.nca.gov.sa (JSON API)",
+      "strategy": "json-api",
+      "urls": [
+        "https://backend.nca.gov.sa/api/public/cms/content/controls-list?size=100&page=0",
+        "https://backend.nca.gov.sa/api/public/cms/content/frameworks-and-standard-list?size=100&page=0",
+        "https://backend.nca.gov.sa/api/public/cms/content/guidelines-list?size=100&page=0",
+        "https://backend.nca.gov.sa/api/public/cms/content/news?size=50&page=0&sort=publishDate,desc",
+        "https://backend.nca.gov.sa/api/public/cms/content/search?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&size=100&page=0",
+        "https://backend.nca.gov.sa/api/public/cms/content/controls-list/175",
+        "https://backend.nca.gov.sa/api/public/cms/content/controls-list/osmacc",
+        "https://backend.nca.gov.sa/api/public/cms/content/news/2656"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "جلب https://backend.nca.gov.sa/robots.txt أعاد HTTP 404 text/html (95 bytes) بمحتوى «<title>nca-website</title>...<h3>Forbidden</h3>». وفق RFC 9309 فإن استجابة 4xx تعني عدم توفر robots.txt (unreachable) ولا توجد قواعد Allow/Disallow مطبقة؛ الافتراضي السماح بكل المسارات. لا يوجد Crawl-delay. كل المسارات الثمانية أعلاه (5 قوائم/بحث في fetch_urls + 3 مسارات تفاصيل موثقة/مختبرة) أعادت HTTP 200 application/json عبر TLS متحقق دون -k. ملاحظة: مسارات fetch_urls الخمسة فقط هي التي تستدعيها السكربتات فعليًا؛ الثلاثة الأخرى موثقة في البروفايل/توثيقه ومختبرة حيًا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nca.gov.sa/ar/principles-of-use/",
+        "https://nca.gov.sa/en/principles-of-use/",
+        "https://nca.gov.sa/ar/privacy-statement/",
+        "https://nca.gov.sa/en/privacy-statement/",
+        "https://nca.gov.sa/ar/electronic-participation/",
+        "https://nca.gov.sa/ar/service-level-agreement/",
+        "https://nca.gov.sa/ar/identity-usage-guidelines/",
+        "https://nca.gov.sa/ar/terms-of-use/"
+      ],
+      "terms_findings": "صفحة الشروط الفعلية «مبادئ الاستخدام» https://nca.gov.sa/ar/principles-of-use/ (HTTP 200، 453,899 bytes) لا تمنع الحصد/الزحف/الروبوتات/data mining بعبارة صريحة، لكنها تنص في «حقوق الملكية الفكرية»: «ولا يجوز بيع خدمات الموقع أو موادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة» وتضيف «يسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى الموقع وأية معلومات منشورة عليه مع ضرورة الإشارة إلى أن هذا الموقع هو مصدر ذلك المحتوى وتلك المعلومات». لا توجد شروط API أو بيانات مفتوحة منشورة لهذا المسار؛ واجهة /api/public/cms/content مكتشفة من ملفات JS الرسمية وعامة بلا مصادقة، لكن لا يوجد ترخيص صريح للاستخدام البرمجي الآلي. استخدام الاستعلامات الخمسة للفهرسة والاكتشاف بوتيرة منخفضة دون إعادة نشر المحتوى لا يصطدم بمنع صريح للحصد، لكن أي إعادة نشر علنية/تجارية لمحتوى الموقع أو ملفاته تتطلب موافقة خطية مسبقة وفق البند أعلاه. المستندات التنظيمية في الصفحات المرشحة (identity-usage-guidelines، ncnicc، dcc، otcc، ccc، npmcoc) ليست شروط استخدام بل وثائق/أدلة رسمية؛ /ar/terms-of-use/ يعيد HTTP 200 لكنه هيكل تطبيق بلا نص شروط (1,425 حرفًا من التنقل فقط) وليس صفحة شروط.",
+      "issues": [
+        "الواجهة /api/public/cms/content عامة وغير موثقة كواجهة API رسمية بشروط استخدام منشورة؛ يجب الاكتفاء بمسارات GET العامة الخمسة وعدم استخدامها بكثافة أو لأي غرض غير الفهرسة",
+        "لا يوجد robots.txt على backend.nca.gov.sa (HTTP 404)؛ الافتراضي في RFC 9309 هو السماح، لكن غياب الملف يعني عدم وجود إذن زحف صريح",
+        "بند حقوق الملكية الفكرية في مبادئ الاستخدام يمنع النسخ/الاستنساخ/التحميل/التوزيع/العرض العلني/التعديل للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، ويقصر الاستخدام على الشخصي وغير الربحي مع الإسناد"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/nca.json + _data/authorities.json — الموقع الرسمي nca.gov.sa (HTML، الصفحات المكتشفة، sitemap)",
+      "strategy": "html-section",
+      "urls": [
+        "https://nca.gov.sa/",
+        "https://nca.gov.sa/ar/",
+        "https://nca.gov.sa/ar/regulatory-documents/",
+        "https://nca.gov.sa/ar/laws-and-regulations/",
+        "https://nca.gov.sa/ar/news/",
+        "https://nca.gov.sa/sitemap.xml",
+        "https://nca.gov.sa/ar/regulatory-documents/controls-list/ecc/",
+        "https://nca.gov.sa/ar/regulatory-documents/controls-list/ncnicc/",
+        "https://nca.gov.sa/ar/regulatory-documents/controls-list/dcc/",
+        "https://nca.gov.sa/ar/regulatory-documents/controls-list/otcc/",
+        "https://nca.gov.sa/ar/regulatory-documents/controls-list/ccc/",
+        "https://nca.gov.sa/ar/regulatory-documents/frameworks-and-standard-list/ncs/",
+        "https://nca.gov.sa/ar/regulatory-documents/frameworks-and-standard-list/npmcoc/",
+        "https://nca.gov.sa/ar/regulatory-documents/guidelines-list/igcc/",
+        "https://nca.gov.sa/ar/news/registration/",
+        "https://nca.gov.sa/ar/news/cybersecurity-violations/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://nca.gov.sa/robots.txt أعاد HTTP 200 text/plain (100 bytes): «User-Agent: *\\nAllow: /\\nDisallow: /404\\nDisallow: /strategic\\n\\nSitemap: https://nca.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match: Allow / (طول 1) يغطي كل المسارات، وتُستثنى فقط المسارات المبدوءة بـ /404 (طول 4) أو /strategic (طول 10). لا يبدأ أي مسار مستخدم بـ /404 أو /strategic، لذا جميع مسارات المكوّن (الجذر /ar/، regulatory-documents، laws-and-regulations، news، sitemap.xml، وصفحات التفاصيل والوثائق والمرفقات) مسموحة لـ common.UA (Chrome/122) ولأي UA آخر. https://www.nca.gov.sa/robots.txt يحوّل إلى https://nca.gov.sa/robots.txt بنفس المحتوى (200). جميع الصفحات المذكورة أعادت HTTP 200 text/html؛ sitemap.xml أعاد HTTP 200 application/xml (21,751 bytes، 1,956 رابطًا) وهو غير مستخدم في الطلبات النشطة. TLS متحقق دون -k (tls_insecure=false في verify_site_profile.py --live).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nca.gov.sa/ar/principles-of-use/",
+        "https://nca.gov.sa/en/principles-of-use/",
+        "https://nca.gov.sa/ar/privacy-statement/",
+        "https://nca.gov.sa/en/privacy-statement/",
+        "https://nca.gov.sa/ar/electronic-participation/",
+        "https://nca.gov.sa/ar/service-level-agreement/",
+        "https://nca.gov.sa/ar/identity-usage-guidelines/",
+        "https://nca.gov.sa/ar/terms-of-use/",
+        "https://nca.gov.sa/ar/privacy-policy/"
+      ],
+      "terms_findings": "صفحة «مبادئ الاستخدام» https://nca.gov.sa/ar/principles-of-use/ (HTTP 200، 453,899 bytes، آخر تعديل 01/05/2025) هي الشروط الفعلية للاستخدام، وتعرض «إخلاء المسؤولية» و«حدود المسؤولية» و«حقوق الملكية الفكرية». البند الحاسم: «يعد هذا الموقع تابعاً للهيئة الوطنية للأمن السيبراني وجميع محتويات الموقع من برامج ومعلومات تعد محمية بالكامل وفقاً للأنظمة في المملكة العربية السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية الفكرية وغيرها ولا يجوز بيع خدمات الموقع أو موادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة، كما يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع ... يسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى الموقع وأية معلومات منشورة عليه مع ضرورة الإشارة إلى أن هذا الموقع هو مصدر ذلك المحتوى وتلك المعلومات». النسخة الإنجليزية /en/principles-of-use/ (HTTP 200، 453,192 bytes) لا تتضمن بند الملكية الفكرية (تقتصر على Disclaimer وLimitations of Liability)، بينما تنص سياسة الخصوصية على أن «اللغة العربية هي المعتمدة في تطبيق الأحكام والشروط وهي ما تسود في حال الاختلاف». لا يوجد نص صريح يمنع scraping/crawling/bots/data mining في مبادئ الاستخدام أو سياسة الخصوصية → /ar/privacy-statement/ (HTTP 200، 465,979 bytes؛ تخص البيانات الشخصية) أو المشاركة الإلكترونية → /ar/electronic-participation/ (HTTP 200، 466,348 bytes؛ تمنع «أي عمل ترويجي تجاري أو غير مرغوب فيه أو أي إساءة استخدام للموقع» و«إساءة استخدام أنظمة الهيئة للمشاركة الإلكترونية بما يؤثر على أدائها أو مستوى أمانها وموثوقيتها أو سرعتها أو استمراريتها») أو اتفاقية مستوى الخدمة → /ar/service-level-agreement/ (HTTP 200). دليل استخدام الهوية /ar/identity-usage-guidelines/ (HTTP 200، 465,233 bytes) إرشادات هوية بصرية وليس شروط استخدام. /ar/terms-of-use/ و/ar/privacy-policy/ يعيدان HTTP 200 كهيكل تطبيق فارغ (1,425 حرفًا من التنقل فقط) وليستا صفحتي شروط/خصوصية فعليتين. لم يُعثر في خريطة الموقع أو التذييل على شروط بيانات مفتوحة أو شروط API منشورة.",
+      "issues": [
+        "شروط الاستخدام (مبادئ الاستخدام) تمنع النسخ والاستنساخ وإعادة الطبع والتحميل والنشر والتوزيع والعرض العلني والتعديل وإنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، وتقصر الاستفادة على الاستخدام الشخصي وغير الربحي مع الإسناد؛ يجب عدم إعادة نشر PDF/HTML الخاص بالهيئة علنًا دون إذن كتابي",
+        "User-Agent في common.UA هو متصفح Chrome/122 مزيف وغير وصفي ولا يعرّف t3meem أو وسيلة تواصل، ولا يوجد UA مخصص في البروفايل",
+        "common.fetch_page لا يفحص robots.txt ولا يحترم Crawl-delay برمجيًا، رغم أن robots.txt الحالي يسمح بكل المسارات المستخدمة",
+        "common.fetch_page يحتوي insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء شهادة؛ لم يُستخدم مع nca.gov.sa (TLS متحقق tls_insecure=false) لكنه خطر عام",
+        "الأرشيف الحالي لا يحتوي أي ملف/صفحة من nca.gov.sa؛ العنصر الوحيد uqn-nca-2026-10-02 مصدره portal.uqn.gov.sa ويحمل ملف عدد أم القرى محليًا، مع إسناد الهيئة لكن دون رابط لصفحة الهيئة الرسمية المطابقة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "cdn.nca.gov.sa — مرفقات PDF/مستندات الهيئة (روابط مكتشفة داخل JSON/HTML)",
+      "strategy": "document-links",
+      "urls": [
+        "https://cdn.nca.gov.sa/api/public/cms/files/5cf65ef5-2be6-4d20-abf5-b1385eb6abb5_NCS-2-ar_13-12-2026-.pdf",
+        "https://cdn.nca.gov.sa/api/files/public/upload/721bed5c-5304-497c-a5ac-a92a049e6306_NCNICC-AR-.pdf",
+        "https://cdn.nca.gov.sa/api/files/public/upload/32bf3911-3c6d-4802-af66-773c2174aee5_DCC-.pdf"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "جلب https://cdn.nca.gov.sa/robots.txt أعاد HTTP 404 text/html (77 bytes) بمحتوى «<title>CDN</title>...<p>Not Found</p>». وفق RFC 9309 تعني استجابة 4xx عدم توفر robots.txt (unreachable) وبلا قواعد Allow/Disallow؛ الافتراضي السماح. لا يوجد Crawl-delay. الملفات الثلاثة المذكورة أعادت HTTP 200 application/pdf (420,536؛ 872,356؛ 1,442,054 bytes على الترتيب) وتبدأ بـ %PDF. الملفات مذكورة في JSON/HTML الرسمي؛ لا تقوم السكربتات الحالية بتنزيلها (inspect_websites.py وverify_site_profile.py يكتفون بتحليل JSON/HTML وعدّ الروابط).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://nca.gov.sa/ar/principles-of-use/",
+        "https://nca.gov.sa/en/principles-of-use/",
+        "https://nca.gov.sa/ar/privacy-statement/"
+      ],
+      "terms_findings": "ملفات cdn.nca.gov.sa هي «محتويات الموقع من برامج ومعلومات» المشمولة ببند حقوق الملكية الفكرية في https://nca.gov.sa/ar/principles-of-use/: لا يجوز «نسخها أو استنساخها أو إعادة طبعها أو تحميلها ... أو نقلها أو توزيعها أو عرضها بصورة علنية ... للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة»، ويُسمح فقط بالاستخدام الشخصي وغير الربحي مع الإشارة إلى الموقع كمصدر. لا يوجد robots.txt على المضيف (404) ولا شروط CDN/API منشورة. السكربتات الحالية لا تنزّل هذه الملفات ولا تعيد استضافتها؛ أي تنزيل/إعادة نشر مستقبلي للـPDF كاملًا علنًا يتطلب موافقة خطية مسبقة أو يقتصر على البيانات الوصفية/الرابط مع الإسناد.",
+      "issues": [
+        "cdn.nca.gov.sa بلا robots.txt (HTTP 404؛ افتراضي السماح وفق RFC 9309) وبلا شروط استخدام منشورة خاصة بالمضيف",
+        "إعادة استضافة PDF/HTML كامل من CDN علنًا قد تخالف بند حقوق الملكية الفكرية الذي يشترط موافقة خطية مسبقة للنشر/التوزيع/العرض العلني",
+        "السكربتات الحالية تكتفي بعدّ الروابط ولا تنزّل الملفات؛ يجب الإبقاء على ذلك وتجنّب تنزيل المرفقات آليًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py على bawadir.io (مجمّع مشترك؛ nca يظهر في لقطته بـ200 عنصر) — ليس أساس حكم nca",
+      "strategy": "aggregator",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/nca?from=2026-09-26&to=2026-12-26&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://bawadir.io/robots.txt أعاد HTTP 200 text/plain; charset=utf-8 (4,099 bytes) وفيه «User-agent: * / Allow: / / Disallow: /api/ ... /en/browse? ... /*?*partial= ... /*?*count=». المسارات المستخدمة بواسطة bawadir_probe.py (/en/regulators و/en/regulators/<id>?from=...&to=...&sort=newest) لا تطابق أي Disallow (ليست /api/ ولا /browse? ولا تحتوي partial=/count=)، لذا فهي مسموحة وفق RFC 9309 longest-match. لا يوجد Crawl-delay. المسارات المستخدمة أعادت HTTP 200 (صفحة /en/regulators/nca تعرض «336 instruments tracked» و«251 results» والصفحة الأولى 50 عنصرًا).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms",
+        "https://bawadir.io/en/privacy",
+        "https://bawadir.io/en/disclaimer"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io السارية 29 أغسطس 2026 (https://bawadir.io/en/terms، HTTP 200، 23,827 bytes؛ والعربية https://bawadir.io/ar/terms، HTTP 200، 23,419 bytes) تمنع صراحة في المادة 8 «Acceptable use»: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure». والنص العربي: «توافق على ألّا: (أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة؛ (ج) تستخدم الخدمة أو محتواها لتدريب أي نموذج تعلّم آلي أو ذكاء اصطناعي؛ (د) تتجاوز أي إجراء للوصول أو الأمان أو تحديد المعدّل». يستخدم bawadir_probe.py دالة common.fetch مع UA متصفح Chrome/122 مزيف ويحصد صفحات الجهات؛ هذا خرق صريح لشروط bawadir (GLOBAL/SHARED لمعرّف bawadir)، ولا يُستخدم لتحديد حكم nca لأن للهيئة بروفايلًا رسميًا مباشرًا. _data/bawadir_window.json يضم 200 عنصر regulator=nca ومصدرها nca.gov.sa/en/cert/... (معظمها Press Release)، بينما لا توجد عناصر nca في arbiter_items.json أو watch_state.json (rufof).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يخالف المادة 8(ب) من شروط bawadir.io التي تمنع صراحة الحصد/الزحف/استخدام الروبوتات أو أي وسيلة آلية للوصول إلى الخدمة، والمادة 8(أ) التي تمنع النسخ/إعادة النشر/إعادة التوزيع لغير الاستخدام الداخلي",
+        "GLOBAL/SHARED: السكربت يستخدم common.UA المزيف (Chrome/122) دون تعريف t3meem ويجلب /en/regulators لكل الجهات مع 8 خيوط متوازية",
+        "بيانات nca في لقطة bawadir (200 عنصر، أغلبها NCA · Press Release من /en/cert/) لا تُعد مكوّنًا مباشرًا لـ nca ولا تستخدم لتحديد حكمه؛ يلزم معالجتها في تدقيق المجمّع bawadir",
+        "لا توجد عناصر nca في arbiter_items.json (21 عنصرًا) ولا في watch_state.json (rufof) ولا خلاصة nca في _data/feeds.json"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على https://nca.gov.sa/robots.txt يعيد HTTP 200 text/plain (100 bytes) ويحتوي «User-Agent: * / Allow: / / Disallow: /404 / Disallow: /strategic / Sitemap: https://nca.gov.sa/sitemap.xml» بلا Crawl-delay. وفق RFC 9309 longest-match كل المسارات المستخدمة (/, /ar/, /ar/regulatory-documents/, /ar/laws-and-regulations/, /ar/news/, /sitemap.xml، صفحات التفاصيل، ومسارات PDF على CDN) لا تبدأ بـ /404 أو /strategic فهي مسموحة لـ common.UA (Chrome/122) ولأي UA آخر. www.nca.gov.sa/robots.txt يحوّل إلى nca.gov.sa/robots.txt بنفس المحتوى.",
+    "robots.txt على https://backend.nca.gov.sa/robots.txt يعيد HTTP 404 text/html (95 bytes، «Forbidden»)، وعلى https://cdn.nca.gov.sa/robots.txt يعيد HTTP 404 text/html (77 bytes، «Not Found»). وفق RFC 9309 استجابة 4xx تعني robots غير متاح (unreachable) ولا توجد قواعد مطبقة؛ الافتراضي السماح، ولا يوجد Crawl-delay. لا يوجد أي مسار Disallowed في أي من المضيفين الثلاثة.",
+    "جرد المسارات: البروفايل يستخدم 5 مسارات JSON على backend.nca.gov.sa/api/public/cms/content هي controls-list وframeworks-and-standard-list وguidelines-list وnews (sort=publishDate,desc) وsearch?q=تعميم، إضافة إلى صفحة HTML https://nca.gov.sa/ar/regulatory-documents/. مسارات تفاصيل موثقة ومختبرة: /api/public/cms/content/news/{id} و/api/public/cms/content/{schemaSlug}/{idOrSlug} (مثل controls-list/175 وcontrols-list/osmacc وnews/2656، كلها 200). روابط مكتشفة من JSON/HTML: صفحة /ar/regulatory-documents/ وصفحات التفاصيل (ecc/ncnicc/dcc/otcc/ccc/ncs/npmcoc/igcc/registration/cybersecurity-violations) وملفات PDF على cdn.nca.gov.sa (مثل NCS-2 وNCNICC وDCC، 200 application/pdf). _data/authorities.json يستخدم https://nca.gov.sa/ (يحوّل إلى /ar/) ويجلبها probe_authorities.py؛ inspect_websites.py يعتمد أساسًا على البروفايل. لا يستخدم أي سكربت SharePoint _api ولا _next/data ولا Strapi ولا search proxy خارجي؛ واجهة backend هي CMS عامة مكتشفة من JS الرسمي بلا مصادقة ولا WAF.",
+    "لا توجد خلاصة RSS/Atom: https://nca.gov.sa/rss.xml و/feed و/atom.xml تعيد HTTP 200 text/html (~100.7KB) بهيكل التطبيق فقط وليست XML؛ _data/feeds.json لا يحتوي أي مدخل nca. sitemap.xml (HTTP 200 application/xml، 21,751 bytes، 1,956 رابطًا) معلن في robots.txt ويضم صفحات السياسات وملفات CDN لكنه غير مستخدم في الجلب النشط ولا يفصل التعاميم.",
+    "الشروط الفعلية هي «مبادئ الاستخدام» https://nca.gov.sa/ar/principles-of-use/ (HTTP 200، 453,899 bytes، آخر تعديل 01/05/2025)؛ لا يوجد منع صريح لـ scraping/crawling/bots/data mining. لكن بند حقوق الملكية الفكرية يمنع «بيع خدمات الموقع أو موادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة» ويمنع منعًا باتًا أي تعديل، ويقصر الاستخدام المسموح على «المستخدم الشخصي وللاستخدام غير الربحي ... مع ضرورة الإشارة إلى أن هذا الموقع هو مصدر ذلك المحتوى». النسخة الإنجليزية /en/principles-of-use/ تفتقد بند الملكية الفكرية، وسياسة الخصوصية تقرر أن العربية هي المعتمدة عند الاختلاف.",
+    "سياسة الخصوصية https://nca.gov.sa/ar/privacy-statement/ (HTTP 200، 465,979 bytes، آخر تعديل 30/04/2026) تخص البيانات الشخصية والحقوق بموجب نظام حماية البيانات الشخصية ولا تحظر الحصد الآلي. المشاركة الإلكترونية https://nca.gov.sa/ar/electronic-participation/ (HTTP 200، 466,348 bytes) تمنع «أي عمل ترويجي تجاري أو غير مرغوب فيه أو أي إساءة استخدام للموقع» و«إساءة استخدام أنظمة الهيئة للمشاركة الإلكترونية بما يؤثر على أدائها أو مستوى أمانها وموثوقيتها أو سرعتها أو استمراريتها». اتفاقية مستوى الخدمة https://nca.gov.sa/ar/service-level-agreement/ (HTTP 200) لا تتضمن بند حصد. دليل استخدام الهوية https://nca.gov.sa/ar/identity-usage-guidelines/ (HTTP 200، 465,233 bytes) دليل هوية بصرية وليس شروط استخدام. الصفحات المرشحة ncnicc/dcc/otcc/ccc/npmcoc وثائق تنظيمية رسمية وليست شروط استخدام. /ar/terms-of-use/ و/ar/privacy-policy/ يعيدان HTTP 200 كهيكل تنقل فارغ (~1,425 حرفًا) وليستا صفحتي شروط/خصوصية؛ لم توجد شروط بيانات مفتوحة أو شروط API منشورة.",
+    "سلوك الجالب: common.UA هو «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» أي متصفح مزيف غير وصفي بلا تعريف t3meem، ولا يوجد UA مخصص في البروفايل. common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا (السلامة الحالية لأن robots.txt يسمح). insecure_fallback=True يسقط تلقائيًا إلى curl -k عند أخطاء شهادة، لكن لم يُستخدم مع أي مضيف nca (TLS متحقق، tls_insecure=false في verify_site_profile.py --live). لا توجد تجاوزات WAF/CAPTCHA/تسجيل دخول/paywall ولا ترويسات خفية؛ الترويسات المستخدمة Accept: application/json وAccept-Language: ar فقط. الوتيرة منخفضة: حتى 6 مصادر لكل فحص دوري، كاش 900 ثانية، retries=1، timeout 20-35 ثانية، 12 خيطًا على مستوى الجهات مع معالجة متسلسلة لكل جهة، ولا تنزيل تلقائي لملفات PDF (تحليل JSON/HTML وعدّ الروابط فقط).",
+    "الأرشيف الحالي لا يحوي أي عنصر مصدره nca.gov.sa ولا أي ملف/أصل من nca.gov.sa؛ لذلك لا توجد إعادة استضافة حالية لمحتوى الهيئة الرسمي. يوجد عنصر واحد فقط uqn-nca-2026-10-02 في _data/circulars.json و_data/manual_items.json مصدره https://portal.uqn.gov.sa/digital?date=2026-10-02 مع ملف محلي assets/pdf/uqn-issue-2026-10-02.pdf (عدد أم القرى 5187، صفحة 36، قسم الإعلانات) وإسناد الجهة «الهيئة الوطنية للأمن السيبراني». الإسناد موجود لكنه يشير إلى أم القرى ولا يربط صفحة الهيئة الرسمية المطابقة (https://nca.gov.sa/ar/news/registration/)؛ كما أن الملف المعاد استضافته هو عدد أم القرى وليس ملفًا من nca.gov.sa.",
+    "GLOBAL/SHARED (لا يُستخدم لحكم nca): bawadir.io يظهر في _data/bawadir_window.json بـ200 عنصر regulator=nca مصدرها https://nca.gov.sa/en/cert/... (189 Press Release و11 Unclassified). شروط bawadir.io المادة 8(أ) و8(ب) تمنع صراحة نسخ/إعادة نشر/توزيع المحتوى لغير الاستخدام الداخلي، و«scrape, crawl, or use any robot or automated means to access the Service» / «تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة»، بينما يستخدم bawadir_probe.py دالة common.fetch مع UA Chrome/122 مزيف ليجلب /en/regulators وصفحات الجهات. هذه مخالفة لمجمّع bawadir المشترك (معرّف bawadir) وليست مخالفة موقع nca المباشر؛ nca لديه بروفايل رسمي مباشر فلا ينطبق استثناء «مجمّع فقط». لا توجد عناصر nca في _data/arbiter_items.json ولا في _data/watch_state.json (rufof).",
+    "الوثائق والنمط: docs/fetch/nca.md و_data/fetch_profiles/nca.json يطابقان الواقع الحي (المسارات الخمسة، صفحة regulatory-documents، sitemap، غياب الخلاصات)؛ verify_site_profile.py --live --id nca نجح لكل المصادر الستة (200، TLS متحقق tls_insecure=false) وأظهر controls-list 79 keyword hits وصفحة regulatory-documents 47 رابطًا مستخرجًا. coverage_audit.py يعامل nca كـ auth:nca يدوي (فحص 2026-12-21) ولا يجلب موقع nca شبكيًا؛ monitor.py يشغّل inspect_websites.py دوريًا فيجلب البروفايل."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف Chrome/122 في common.py (أو تخصيص UA في بروفايل nca) بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) وعدم انتحال متصفح.",
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (مطابقة UA + longest-match، وتعامل 4xx كافتراضي سماح موثق) واحترام Crawl-delay إن وجد قبل الطلبات في common.fetch_page، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "جعل insecure_fallback صريحًا ومسجلًا لكل مضيف أو تعطيله افتراضيًا بدل السقوط الصامت إلى curl -k؛ مضيفات nca تعمل بشهادة صالحة دون -k.",
+    "عدم إعادة نشر PDF/HTML الكامل من nca.gov.sa أو cdn.nca.gov.sa علنًا دون موافقة خطية مسبقة من الهيئة؛ الاكتفاء بالبيانات الوصفية/الرابط الرسمي مع إسناد «الهيئة الوطنية للأمن السيبراني» وحفظ إشعارات حقوق النشر، وعدم التعديل أو الاستخدام التجاري، ومراجعة النص العربي لأنه المعتمد.",
+    "إضافة رابط صفحة الهيئة الرسمية المطابقة (مثل https://nca.gov.sa/ar/news/registration/) إلى العنصر المؤرشف uqn-nca-2026-10-02 مع توضيح أن PDF المعاد استضافته من عدد أم القرى 5187 وليس منشورًا من موقع الهيئة.",
+    "GLOBAL/SHARED (معرّف bawadir منفصل عن nca): إيقاف bawadir_probe.py أو طلب إذن كتابي/واجهة رسمية من bawadir.io قبل أي حصد، لأن شروطها المادة 8(ب) تمنع الحصد/الزحف/الوسائل الآلية والمادة 8(أ) تمنع إعادة النشر/التوزيع."
+  ],
+  "mitigations": [
+    "إبقاء الوتيرة منخفضة: 5 مسارات JSON + صفحة HTML في البروفايل، كاش 900 ثانية، retries=1، timeout 20-35 ثانية، ومعالجة متسلسلة لكل جهة؛ عدم تحميل ملفات PDF آليًا أثناء الفحص (تحليل JSON/HTML وعدّ الروابط فقط).",
+    "الاكتفاء في الأرشيف بالبيانات الوصفية ومقتطف قصير عند الحاجة مع رابط المصدر الرسمي وإسناد الهيئة، وعدم إعادة استضافة ملفات PDF أو لقطات HTML كاملة من nca.gov.sa/cdn.nca.gov.sa دون إذن خطي مسبق.",
+    "عدم تجاوز CAPTCHA أو تسجيل الدخول أو WAF أو استخدام endpoints داخلية؛ الاكتفاء بمسارات GET العامة الخمسة في /api/public/cms/content والترويسات Accept/Accept-Language.",
+    "مراجعة «مبادئ الاستخدام» وسياسة الخصوصية دوريًا (آخر تعديل 2025-05-01 و2026-04-30 على التوالي) لرصد أي إضافة تمنع الحصد الآلي صراحة، والاعتماد على النص العربي المعتمد.",
+    "توثيق أن robots.txt غير موجود على backend/cdn (404) وأن المسارات مسموحة افتراضيًا وفق RFC 9309، مع تجنّب أي زحف كثيف؛ وrobots.txt على nca.gov.sa يمنع فقط /404 و/strategic ولا يمس أي مسار مستخدم.",
+    "فصل مخالفة bawadir.io المشتركة (GLOBAL/SHARED) عن حكم nca المباشر ومتابعتها في تدقيق المجمّع bawadir؛ وعدم استخدام بيانات bawadir كمصدر وحيد لتعاميم nca."
+  ],
+  "evidence": [
+    {
+      "url": "https://nca.gov.sa/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\nDisallow: /404\nDisallow: /strategic\n\nSitemap: https://nca.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 100 bytes؛ لا يوجد Crawl-delay. www.nca.gov.sa/robots.txt يحوّل إلى نفس الملف. لا يبدأ أي مسار مستخدم بـ /404 أو /strategic."
+    },
+    {
+      "url": "https://backend.nca.gov.sa/robots.txt",
+      "quote": "<html>\n<head>\n    <title>nca-website</title>\n</head>\n<body>\n<h3>Forbidden</h3>",
+      "note": "HTTP 404 text/html 95 bytes؛ وفق RFC 9309 استجابة 4xx تعني robots غير متاح وبلا قواعد (الافتراضي السماح)، ولا يوجد Crawl-delay."
+    },
+    {
+      "url": "https://cdn.nca.gov.sa/robots.txt",
+      "quote": "<title>CDN</title>\n<p>Not Found</p>",
+      "note": "HTTP 404 text/html 77 bytes؛ robots غير متاح وبلا قواعد (الافتراضي السماح وفق RFC 9309)، ولا يوجد Crawl-delay."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/principles-of-use/",
+      "quote": "يعد هذا الموقع تابعاً للهيئة الوطنية للأمن السيبراني وجميع محتويات الموقع من برامج ومعلومات تعد محمية بالكامل وفقاً للأنظمة في المملكة العربية السعودية لحقوق النشر والعلامات التجارية وحقوق الملكية الفكرية وغيرها ولا يجوز بيع خدمات الموقع أو موادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة، كما يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع ... يسمح فقط للمستخدم الشخصي وللاستخدام غير الربحي بالاستفادة من محتوى الموقع وأية معلومات منشورة عليه مع ضرورة الإشارة إلى أن هذا الموقع هو مصدر ذلك المحتوى وتلك المعلومات.",
+      "note": "HTTP 200 text/html 453,899 bytes، عنوان «مبادئ الاستخدام | NCA»، آخر تعديل 01/05/2025. لا يوجد ذكر لـ scraping/crawling/bots/data mining؛ القيد الأساسي هو حقوق الملكية الفكرية والنشر العلني/التجاري."
+    },
+    {
+      "url": "https://nca.gov.sa/en/principles-of-use/",
+      "quote": "Disclaimer ... Limitations of Liability ... The information, services, and pages are provided on this site \"as is\" ... The NCA expressly disclaims its responsibility to provide any legal or implied warranties",
+      "note": "HTTP 200 text/html 453,192 bytes؛ النسخة الإنجليزية لا تتضمن قسم حقوق الملكية الفكرية الموجود في العربية (آخر تحديث 14/02/2023)."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/privacy-statement/",
+      "quote": "اللغة العربية هي المعتمدة في تطبيق الأحكام والشروط وهي ما تسود في حال الاختلاف بين النص العربي والإنجليزي.",
+      "note": "HTTP 200 text/html 465,979 bytes، آخر تعديل 30/04/2026؛ سياسة خصوصية للبيانات الشخصية ولا تمنع الحصد الآلي."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/electronic-participation/",
+      "quote": "عدم استخدام صفحات موقع الهيئة الإلكتروني أو منصاتها الاجتماعية بأي طريقة كانت لأي عمل ترويجي تجاري أو غير مرغوب فيه أو أي إساءة استخدام للموقع الإلكتروني أو المنصة الاجتماعية. عدم إساءة استخدام أنظمة الهيئة للمشاركة الإلكترونية بما يؤثر على أدائها، أو مستوى أمانها وموثوقيتها، أو سرعتها، أو استمراريتها أو بيئة عملها المفترضة، أو حرمان الآخرين من الاستفادة منها.",
+      "note": "HTTP 200 text/html 466,348 bytes؛ يمنع إساءة الاستخدام التجاري وتعطيل الأداء ولا يذكر الحصد/الزحف."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/identity-usage-guidelines/",
+      "quote": "دليل استخدام هوية الهيئة الوطنية للأمن السيبراني | NCA ... يُقدم الملف المرفق دليلاً إرشادياً حول استخدام الهوية البصرية المعتمدة للهيئة الوطنية للأمن السيبراني",
+      "note": "HTTP 200 text/html 465,233 bytes؛ دليل هوية بصرية وليس صفحة شروط استخدام (رغم وروده في hints)."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/terms-of-use/",
+      "quote": "الهيئة الوطنية للأمن السيبراني",
+      "note": "HTTP 200 text/html 419,968 bytes لكن العنوان العام فقط ومحتوى نصي 1,425 حرفًا من التنقل بلا نص شروط (SPA fallback)؛ /ar/privacy-policy/ كذلك؛ صفحة الخصوصية الفعلية هي /ar/privacy-statement/. لا توجد صفحة terms-of-use منفصلة."
+    },
+    {
+      "url": "https://backend.nca.gov.sa/api/public/cms/content/controls-list?size=100&page=0",
+      "quote": "ضوابط الأمن السيبراني لحسابات التواصل الاجتماعي للجهات",
+      "note": "HTTP 200 application/json (5,108 bytes مع Accept-Language: ar)، totalElements=8؛ أحد مسارات fetch_urls الخمسة. frameworks-and-standard-list يعيد 6، guidelines-list 5، news 50 من 362 مع sort=publishDate,desc، search?q=تعميم 43 نتيجة؛ كلها TLS متحقق بلا -k."
+    },
+    {
+      "url": "https://backend.nca.gov.sa/api/public/cms/content/search?q=%D8%AA%D8%B9%D9%85%D9%8A%D9%85&size=100&page=0",
+      "quote": "للتقليل من المخاطر.. الهيئة الوطنية للأمن السيبراني تعتمد وثيقة الضوابط الأساسية",
+      "note": "HTTP 200 application/json (122,686 bytes)، totalElements=43، نتائج مختلطة منها أخبار ووثائق تنظيمية؛ بحث CMS الرسمي العام المستخدم في fetch_urls بلا مصادقة ولا WAF ولا ترويسات خفية."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/regulatory-documents/",
+      "quote": "الوثائق التنظيمية | NCA",
+      "note": "HTTP 200 text/html; charset=utf-8 (661,957 bytes في verify_site_profile.py --live؛ 135,063 bytes في طلب curl مضغوط)؛ 47 رابطًا مستخرجًا و1 مرشح تعاميم؛ المصدر HTML الوحيد في fetch_urls وصفحة بديلة رسمية بجانب JSON API."
+    },
+    {
+      "url": "https://nca.gov.sa/ar/regulatory-documents/controls-list/ncnicc/",
+      "quote": "ضوابط الأمن السيبراني لجهات القطاع الخاص من غير ذوات البنى التحتية الحساسة | NCA ... 28/12/2025",
+      "note": "HTTP 200 text/html 453,015 bytes؛ صفحة وثيقة تنظيمية (وليست شروط استخدام) تضم رابط PDF على cdn.nca.gov.sa/api/files/public/upload/721bed5c-..._NCNICC-AR-.pdf (HTTP 200 application/pdf 872,356 bytes)."
+    },
+    {
+      "url": "https://cdn.nca.gov.sa/api/public/cms/files/5cf65ef5-2be6-4d20-abf5-b1385eb6abb5_NCS-2-ar_13-12-2026-.pdf",
+      "quote": "%PDF-1.6",
+      "note": "HTTP 200 application/pdf 420,536 bytes؛ TLS متحقق؛ مثال ملف من CDN مذكور في discovered.circular_urls. السكربتات لا تنزّل الملفات."
+    },
+    {
+      "url": "https://nca.gov.sa/sitemap.xml",
+      "quote": "<loc>https://nca.gov.sa/ar/principles-of-use/</loc> ... <loc>https://cdn.nca.gov.sa/ar/Cybersecurity_Incident_and_Threat_Management_Policy_Template_v1.0.pdf</loc>",
+      "note": "HTTP 200 application/xml 21,751 bytes، 1,956 رابطًا؛ معلن في robots.txt ويضم السياسات وملفات CDN؛ غير مستخدم في الجلب النشط ولا يفصل التعاميم؛ لا يحوي شروط بيانات مفتوحة/API."
+    },
+    {
+      "url": "https://nca.gov.sa/rss.xml",
+      "quote": "<!DOCTYPE html><html id=\"root\" dir=\"rtl\" lang=\"ar\" data-testid=\"html-tag\"",
+      "note": "HTTP 200 text/html 100,711 bytes (يحوّل إلى /ar/rss.xml)؛ /feed و/atom.xml كذلك يعيدان HTML وليسا خلاصات RSS/Atom."
+    },
+    {
+      "url": "https://portal.uqn.gov.sa/digital?date=2026-10-02",
+      "quote": "منشور في صفحة 36 من عدد أم القرى 5187 (2 أكتوبر 2026) — قسم الإعلانات.",
+      "note": "مصدر العنصر المؤرشف الوحيد uqn-nca-2026-10-02 في _data/circulars.json و_data/manual_items.json؛ entity «الهيئة الوطنية للأمن السيبراني»، pdf=/assets/pdf/uqn-issue-2026-10-02.pdf (ملف عدد أم القرى محليًا)، لا مصدر nca.gov.sa ولا إعادة استضافة لملفات الهيئة."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin ... Disallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 bytes بلا Crawl-delay؛ مسارات bawadir_probe.py (/en/regulators، /en/regulators/nca?from=...&to=...&sort=newest) مسموحة وفق longest-match."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure",
+      "note": "HTTP 200 text/html 23,827 bytes، Terms of Service Effective 29 August 2026؛ العربية /ar/terms: «(أ) تنسخ المحتوى أو تعيد نشره أو توزيعه أو بيعه أو ترخيصه لغير استخدامك الداخلي؛ (ب) تستخرج البيانات آلياً أو تستخدم أي روبوت أو وسيلة آلية للوصول إلى الخدمة». مخالفة GLOBAL/SHARED لمعرّف bawadir ولا تُستخدم لحكم nca."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/nca?from=2026-09-26&to=2026-12-26&sort=newest",
+      "quote": "National Cybersecurity Authority (NCA) ... 336 instruments tracked ... 251 results ... 01 Adobe Alert NCA · Press Release",
+      "note": "HTTP 200؛ _data/bawadir_window.json يضم 200 عنصر regulator=nca مصدرها nca.gov.sa/en/cert/...؛ لا توجد عناصر nca في arbiter_items.json أو watch_state.json (rufof)."
+    }
+  ]
+}
