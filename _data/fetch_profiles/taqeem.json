@@ -1,0 +1,33 @@
+{
+  "id": "taqeem",
+  "authority": "الهيئة السعودية للمقيمين المعتمدين",
+  "strategy": "html-section",
+  "summary": "قسم «تعاميم» الرسمي داخل صفحة الأنظمة واللوائح على موقع Odoo: https://taqeem.gov.sa/rules/category/t-mym-8 يعيد HTML ثابتًا (خادم Odoo عبر Cloudflare) يضم بطاقات التعاميم الأربعة، لكل بطاقة عنوان عربي ورابط تحميل مباشر للملف /web/content/portal.rules/<id>/attachment_ar?download=false يخدم PDF. لا حاجة إلى JavaScript أو ترويسات خاصة أو سقوط TLS، ولا توجد حاليًا خلاصة RSS/Atom أو واجهة JSON مفيدة.",
+  "listing": "https://taqeem.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://taqeem.gov.sa/rules/category/t-mym-8",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية لقسم «تعاميم» (category id=8) ضمن الأنظمة واللوائح؛ تعرض البطاقات الأربعة مع العنوان ورابط PDF مباشرة في HTML الأولي."
+    },
+    {
+      "url": "https://taqeem.gov.sa/en/rules/category/generalization-8",
+      "kind": "section",
+      "headers": [],
+      "note": "المسار الإنجليزي الرسمي لنفس قسم التعاميم؛ يعيد نفس روابط المرفقات الأربعة (78/79/77/75)."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://taqeem.gov.sa/web/content/portal.rules/78/attachment_ar?download=false",
+      "https://taqeem.gov.sa/web/content/portal.rules/79/attachment_ar?download=false",
+      "https://taqeem.gov.sa/web/content/portal.rules/77/attachment_ar?download=false",
+      "https://taqeem.gov.sa/web/content/portal.rules/75/attachment_ar?download=false"
+    ],
+    "feeds": [],
+    "notes": "قسم «تعاميم» هو /rules/category/t-mym-8 (المسار الإنجليزي /en/rules/category/generalization-8، و/rules/category/generalization-8 يحوّل إليه). الصفحة (HTTP 200، ~86KB، Content-Type: text/html; charset=utf-8، Server: cloudflare، TLS verify=0) تسرد 4 بطاقات: «تعميم اختيار أساليب التقييم» (portal.rules/78)، «تعميم تقارير التقييم لمنتج تمويل البناء الذاتي» (79)، «تعميم موثوقية المعلومات» (77)، «تعميم متطلبات التقرير وملف العمل» (75). روابط التحميل بصيغة /web/content/portal.rules/<id>/attachment_ar?download=false وتعيد HTTP 200 مع Content-Type: application/pdf (مثال 78: 9,319,148 بايت، آخر تعديل 2026-12-20). صفحة الأب /rules تعرض «الأنظمة واللوائح» وتصنيفاتها (منها تعاميم id=8)، وsitemap.xml الرسمي (~10KB) يسرد /rules/category/t-mym-8 مع بقية التصنيفات (وإن كان بصيغة http). robots.txt يشير إلى sitemap.xml فقط. فحوص RSS/Atom: /rss.xml و/feed و/atom.xml و/sitemap_index.xml كلها 404. الموقع مبني على Odoo (web/assets، /web/content). لا حاجة لترويسات مخصصة؛ لا يوجد JavaScript مطلوب لعرض القسم."
+  },
+  "limits": "القسم الحالي يحتوي 4 تعاميم فقط ولا يوجد ترقيم صفحات (لا روابط /page/N). لا توجد تواريخ على البطاقات نفسها؛ يمكن أخذ تاريخ النشر من content-disposition/last-modified للمرفق أو نص PDF أو من «تاريخ اخر تعديل» للصفحة. أسماء الملفات المرفقة عامة (attachment_ar.pdf) لذا يجب استخدام عنوان البطاقة ومعرّف portal.rules. روابط التحميل لا تنتهي بـ .pdf (يُتحقق من نوع المحتوى application/pdf). الملفات كبيرة نسبيًا (~9MB لأول تعميم). بقية تصنيفات /rules/category/* (أنظمة/لوائح/معايير/سياسات) ليست تعاميم؛ الاعتماد على t-mym-8 وحده. لا توجد واجهة JSON عامة أو RSS. TLS متحقق بنجاح ولا حاجة إلى -k؛ Cloudflare لا يحجب الطلبات العادية."
+}
