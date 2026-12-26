@@ -32,7 +32,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import fridays, load_json, save_json
+from common import fridays, load_json, save_json, valid_iso
 from rebuild import MONTH_NAMES
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -51,16 +51,6 @@ class Step:
 def die(msg: str) -> None:
     print(f'expand: {msg}', file=sys.stderr)
     raise SystemExit(1)
-
-
-def valid_iso(value: str | None) -> bool:
-    if not isinstance(value, str) or len(value) != 10:
-        return False
-    try:
-        datetime.date.fromisoformat(value)
-        return True
-    except ValueError:
-        return False
 
 
 def window_config(a: argparse.Namespace) -> dict:

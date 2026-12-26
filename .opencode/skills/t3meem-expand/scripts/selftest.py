@@ -14,6 +14,7 @@ import http.server
 import io
 import json
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
@@ -25,12 +26,15 @@ from unittest import mock
 SCRIPTS = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPTS))
 
+import auto_ingest as ai
 import common as cm
 import coverage_audit as ca
 import expand as exp
 import inspect_websites as iw
 import monitor as mon
+import rebuild as reb
 import sources as src
+import verify as ver
 import watch_indexes as wi
 
 
@@ -758,6 +762,217 @@ class MonitorTest(unittest.TestCase):
             self.assertEqual(code, 1)
             self.assertEqual(payload['new'][0]['source'], 'UmmAlQura')
             self.assertEqual(payload['new'][0]['date'], '2026-12-04')
+
+
+class AddOneCircularTest(unittest.TestCase):
+    """End-to-end coverage for the 'add one circular / correct one item' process."""
+
+    def _fixture(self):
+        td = tempfile.TemporaryDirectory()
+        self.addCleanup(td.cleanup)
+        root = Path(td.name)
+        (root / '_data').mkdir()
+        (root / 'assets/pdf').mkdir(parents=True)
+        (root / 'assets/data').mkdir(parents=True)
+        (root / '_site').mkdir()
+        (root / '_config.yml').write_text('baseurl: ""\n', encoding='utf-8')
+        (root / 'assets/pdf/arb-1.pdf').write_bytes(b'%PDF-1.4\n')
+        (root / 'assets/pdf/man-1.pdf').write_bytes(b'%PDF-1.4\n')
+        cm.save_json(root / '_data/window.json', dict(
+            since='2026-12-08', until='2026-12-21', recent_start='2026-12-15',
+            recent_label_ar='آخر أسبوعين', other_label_ar='آخر 3 أشهر',
+            collected='2026-12-22', label_ar='نافذة الاختبار'))
+        cm.save_json(root / '_data/arbiter_items.json', [])
+        cm.save_json(root / '_data/manual_items.json', [])
+        cm.save_json(root / '_data/overrides.json', {})
+        cm.save_json(root / '_data/authorities.json', [])
+        cm.save_json(root / '_data/sweep_log.json', dict(authorities={}))
+        cm.save_json(root / '_data/inspection_state.json', dict(authorities={}))
+        cm.save_json(root / '_data/coverage.json', dict(sources=[]))
+        return root
+
+    def _item(self, iid, greg='2026-12-18', **kw):
+        rec = dict(id=iid, kind='تعميم', entity='هيئة السوق المالية',
+                   title='تعميم بشأن ضوابط التداول', greg=greg,
+                   pdf=f'/assets/pdf/{iid}.pdf', source='https://example.org/' + iid)
+        rec.update(kw)
+        return rec
+
+    def _build_site(self, root, items):
+        cards = ''.join(f'<div class="item" id="item-{i["id"]}">'
+                        f'<a href="{i["pdf"]}">أصل</a></div>' for i in items)
+        (root / '_site/index.html').write_text('<html><body>' + cards + '</body></html>',
+                                               encoding='utf-8')
+        for i in items:
+            if i.get('pdf'):
+                src = root / i['pdf'].lstrip('/')
+                dst = root / '_site' / i['pdf'].lstrip('/')
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(src, dst)
+
+    def test_valid_iso_shared(self):
+        self.assertIs(cm.valid_iso, reb.valid_iso)
+        self.assertIs(cm.valid_iso, exp.valid_iso)
+        self.assertIs(cm.valid_iso, ver.valid_iso)
+        for good in ('2026-12-21', '2024-02-29'):
+            self.assertTrue(cm.valid_iso(good))
+        for bad in ('2026-02-30', '2026-12-3', '2026-12-31T00:00:00', '٢٠٢٦-١٢-٢١', None, 20261221):
+            self.assertFalse(cm.valid_iso(bad))
+
+    def test_clean_item_paths_and_defaults(self):
+        root = self._fixture()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            out = reb.clean_item(dict(id='man-1', title='تعميم', greg='2026-12-18',
+                                      pdf='assets/pdf/man-1.pdf', html='/assets/html/absent.html',
+                                      extra='kept'), root)
+        self.assertEqual(out['pdf'], '/assets/pdf/man-1.pdf')
+        self.assertIsNone(out['html'])
+        self.assertEqual(out['extra'], 'kept')
+        self.assertIsNone(out['num'])
+        self.assertIn('WARN missing local file for man-1: /assets/html/absent.html', buf.getvalue())
+
+    def test_apply_overrides_and_build_items(self):
+        rows = [self._item('arb-1', greg='2026-12-18', num='111'),
+                self._item('arb-1', greg='2026-12-19', num='999'),  # duplicate id
+                self._item('man-1', greg='2026-12-01', title='خارج النافذة'),
+                self._item('bad-date', greg='2026-02-30'),
+                self._item('no-date', greg=None),
+                dict(kind='تعميم', greg='2026-12-18')]
+        overrides = {'arb-1': dict(num='111-A', hijri='1448-06-08', note='تصحيح من الأصل'),
+                     'unknown-id': dict(title='لا شيء')}
+        merged = reb.apply_overrides(rows, overrides)
+        self.assertEqual(merged[0]['num'], '111-A')
+        self.assertEqual(merged[0]['note'], 'تصحيح من الأصل')
+        self.assertEqual(merged[1]['num'], '111-A')  # every row with that id gets the override
+        root = self._fixture()
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            out = reb.build_items(merged, cm.load_json(root / '_data/window.json'), root)
+        self.assertEqual([i['id'] for i in out], ['arb-1'])
+        self.assertEqual(out[0]['window'], 'آخر أسبوعين')
+        self.assertIn('dup skipped: arb-1', buf.getvalue())
+        self.assertIn('WARN invalid greg skipped: bad-date', buf.getvalue())
+
+    def test_add_manual_circular_flow(self):
+        root = self._fixture()
+        (root / 'assets/pdf/new-1.pdf').write_bytes(b'%PDF-1.4\n')
+        man = cm.load_json(root / '_data/manual_items.json')
+        man.append(self._item('new-1', greg='2026-12-10', entity='وزارة التجارة',
+                              title='تعميم جديد', pdf='/assets/pdf/new-1.pdf'))
+        cm.save_json(root / '_data/manual_items.json', man)
+        res = reb.run(root)
+        self.assertEqual(res['count'], 1)
+        self.assertEqual(res['recent'], 0)
+        circulars = cm.load_json(root / '_data/circulars.json')
+        self.assertEqual(circulars[0]['id'], 'new-1')
+        self.assertEqual(circulars[0]['window'], 'آخر 3 أشهر')
+        self.assertEqual(cm.load_json(root / 'assets/data/circulars.json'), circulars)
+        self.assertEqual(cm.load_json(root / '_data/groups.json')[0]['key'], '2026-12')
+        self.assertEqual(cm.load_json(root / '_data/meta.json')['count'], 1)
+        self._build_site(root, circulars)
+        rep = ver.verify(root)
+        self.assertTrue(rep['ok'], rep['fails'])
+        self.assertEqual(rep['lines'][-1], 'OK: 1 items | pdf 1 | html 0 | img 0 | recent 0')
+
+    def test_override_survives_arbiter_resync(self):
+        root = self._fixture()
+        cm.save_json(root / '_data/arbiter_items.json',
+                     [self._item('arb-1', greg='2026-12-18', num='wrong')])
+        cm.save_json(root / '_data/overrides.json',
+                     {'arb-1': dict(num='409', hijri='1448-06-08',
+                                    note='صدر بقرار وزير المالية رقم (409)')})
+        reb.run(root)
+        it = cm.load_json(root / '_data/circulars.json')[0]
+        self.assertEqual((it['num'], it['hijri']), ('409', '1448-06-08'))
+        # Re-harvesting arbiter restores the wrong number: the override still wins.
+        cm.save_json(root / '_data/arbiter_items.json',
+                     [self._item('arb-1', greg='2026-12-18', num='wrong')])
+        reb.run(root)
+        it = cm.load_json(root / '_data/circulars.json')[0]
+        self.assertEqual(it['num'], '409')
+        self.assertIn('409', it['note'])
+
+    def test_verify_failure_gates_and_json(self):
+        root = self._fixture()
+        cm.save_json(root / '_data/manual_items.json', [self._item('man-1')])
+        reb.run(root)
+        circulars = cm.load_json(root / '_data/circulars.json')
+        self._build_site(root, circulars)
+        self.assertTrue(ver.verify(root)['ok'])
+
+        cases = [
+            ('missing local original', lambda: (root / 'assets/pdf/man-1.pdf').unlink(),
+             'FAIL missing file: man-1 /assets/pdf/man-1.pdf'),
+            ('out of sync public export', lambda: cm.save_json(root / 'assets/data/circulars.json', []),
+             'out of sync (run rebuild.py)'),
+            ('unknown override id', lambda: cm.save_json(root / '_data/overrides.json', {'ghost': {'num': '1'}}),
+             'overrides.json references unknown ids:'),
+            ('bad id', lambda: cm.save_json(root / '_data/circulars.json',
+                                            [dict(circulars[0], id='Bad_ID')]),
+             'bad id (expected kebab-case): Bad_ID'),
+            ('out of window', lambda: cm.save_json(root / '_data/circulars.json',
+                                                   [dict(circulars[0], greg='2026-01-01')]),
+             'out-of-window:'),
+            ('built page card count', lambda: (root / '_site/index.html').write_text('<html></html>', encoding='utf-8'),
+             'built page has 0 cards, expected 1'),
+            ('broken built link', lambda: (root / '_site/index.html').write_text(
+                '<div class="item"><a href="/assets/pdf/missing.pdf">x</a></div>', encoding='utf-8'),
+             'broken built link: /assets/pdf/missing.pdf'),
+            ('stale manual authority', lambda: cm.save_json(root / '_data/authorities.json',
+                                                            [dict(id='muhu', method='manual')]),
+             'manual authority without sweep_log entry'),
+        ]
+        for label, mutate, expected in cases:
+            with self.subTest(case=label):
+                # restore the clean fixture state before each mutation
+                cm.save_json(root / '_data/circulars.json', circulars)
+                cm.save_json(root / 'assets/data/circulars.json', circulars)
+                cm.save_json(root / '_data/overrides.json', {})
+                cm.save_json(root / '_data/authorities.json', [])
+                (root / 'assets/pdf/man-1.pdf').write_bytes(b'%PDF-1.4\n')
+                self._build_site(root, circulars)
+                mutate()
+                rep = ver.verify(root)
+                self.assertFalse(rep['ok'], label)
+                self.assertTrue(any(expected in ln for ln in rep['lines']), rep['lines'])
+                self.assertFalse(any(ln.startswith('OK:') for ln in rep['lines']))
+
+        # restore clean state after the last subtest
+        cm.save_json(root / '_data/authorities.json', [])
+
+        # Pure --json CLI on a failing repo: valid JSON on stdout, exit 1.
+        cm.save_json(root / '_data/overrides.json', {'ghost': {'num': '1'}})
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'verify.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 1)
+        payload = json.loads(proc.stdout)
+        self.assertFalse(payload['ok'])
+        self.assertTrue(any('unknown ids' in f for f in payload['fails']))
+
+        # Pure --json CLI on a clean repo: exit 0.
+        cm.save_json(root / '_data/overrides.json', {})
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'verify.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0)
+        self.assertTrue(json.loads(proc.stdout)['ok'])
+
+    def test_rebuild_cli_json(self):
+        root = self._fixture()
+        cm.save_json(root / '_data/manual_items.json', [self._item('man-1')])
+        proc = subprocess.run([sys.executable, str(SCRIPTS / 'rebuild.py'), '--repo', str(root), '--json'],
+                              capture_output=True, text=True)
+        self.assertEqual(proc.returncode, 0)
+        payload = json.loads(proc.stdout)
+        self.assertEqual(payload['count'], 1)
+        self.assertEqual(payload['recent'], 1)
+        self.assertEqual(payload['meta']['count'], 1)
+
+    def test_auto_ingest_gap_archived_uses_common_helper(self):
+        arch = [dict(id='a', title='تعميم أول', source='https://x/c/123.pdf', note='')]
+        self.assertEqual(ai.gap_archived(arch, 'عنوان آخر', 'https://x/c/123.pdf'), 'a')
+        self.assertIsNone(ai.gap_archived(arch, 'تعميم أول', None))
+        self.assertIsNone(ai.gap_archived(arch, 'عنوان آخر', 'https://x/c/999.pdf'))
 
 
 if __name__ == '__main__':

@@ -6,11 +6,11 @@ For every in-window circular found on the official source that is not yet archiv
   download the original (PDF/image) to assets/pdf|img/, add a record to _data/manual_items.json,
   then run rebuild.py. Exit 0 always (prints the number added); errors are reported, not fatal.
 """
-import argparse, hashlib, json, os, re, subprocess, sys
+import argparse, hashlib, json, os, subprocess, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import UA, fetch, find_archived
+from common import UA, archived_by_paths, fetch, find_archived
 
 REPO = Path(__file__).resolve().parents[4]
 
@@ -44,12 +44,9 @@ def add_item(repo, iid, title, date, entity, url, source, note, kind='تعميم
 
 
 def gap_archived(arch, title, url):
+    # Path/filename match only; callers separately check title/number via find_archived.
     fn = url.rsplit('/', 1)[-1] if url else ''
-    for it in arch:
-        blob = (it.get('source') or '') + ' ' + (it.get('note') or '')
-        if (url and url in blob) or (fn and fn in blob):
-            return it['id']
-    return None
+    return archived_by_paths(arch, '', [url, fn])
 
 
 def main():

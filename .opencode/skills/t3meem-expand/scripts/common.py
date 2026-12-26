@@ -401,6 +401,20 @@ def sweep_entry_for_authority(au: dict[str, Any], sweeps: dict[str, Any]) -> dic
 # Date helpers
 # --------------------------------------------------------------------------
 
+ISO_DATE_RE = re.compile(r'^\d{4}-\d{2}-\d{2}$')
+
+
+def valid_iso(value: Any) -> bool:
+    """True for a real calendar date formatted exactly ``YYYY-MM-DD``."""
+    if not isinstance(value, str) or not ISO_DATE_RE.match(value):
+        return False
+    try:
+        datetime.date.fromisoformat(value)
+        return True
+    except ValueError:
+        return False
+
+
 def _valid_iso(y: int, m: int, d: int) -> str:
     try:
         return datetime.date(y, m, d).isoformat()

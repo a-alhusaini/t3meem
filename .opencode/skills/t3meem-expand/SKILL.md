@@ -227,12 +227,15 @@ python3 .opencode/skills/t3meem-expand/scripts/monitor.py          # range: day 
 
 ## Troubleshooting
 
+For adding one circular or correcting an existing item, follow `docs/how-to-add-one-circular.md`.
+
 | Symptom | Fix |
 |---|---|
 | `sync_originals` prints `NO-FILE` | open the arbiter detail page, use its «الملفّ»/«المصدر الرسمي»; SFDA needs a browser UA **and** `Referer`; MOJ shares one PDF (`moj-monthly-report-91.pdf`); SOCPA is `GetFile.aspx?guid=…` (magic-bytes detection now handles both automatically) |
 | `inspect_websites.py` reports a failed site | check `docs/WEBSITE_INSPECTIONS.md`: fix the listing URL in `authorities.json` if the body moved/renamed, or record a dated manual fallback in `sweep_log.authorities.<id>` for WAF/JS-blocked sites |
 | `verify.py` says `missing file` | the record points at a path that does not exist — download it into `assets/` or set the field to `null` |
 | `verify.py` says `out of sync` | run `rebuild.py` then `jekyll build -d _site` |
+| `verify.py` says `overrides.json references unknown ids` | the key must be an existing item `id`; fix the key or move the correction to `_data/manual_items.json` |
 | `audit_gaps.py` lists a `[GAP]` you believe is excluded | verify it is a قرار/لائحة; if genuinely excluded, do nothing (only SFDA حظر/قائمة are auto-skipped) — otherwise add it |
 | arbiter dates look wrong | the parser maps `<bdi>DATE</bdi>` by the following `هـ`/`م`; do not change that logic |
 | uqn `api/widget/52/json` ignores `date_range`/`pdfnumber` | expected — it only supports `query` + `pgno`; scan issues via the digital pages instead |

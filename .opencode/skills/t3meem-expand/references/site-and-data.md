@@ -55,16 +55,22 @@ re-creates groups, and writes the public JSON export.
 
 ## Adding one manual circular (recipe)
 
+Full step-by-step process map, correction rules and verification gates: `docs/how-to-add-one-circular.md`.
+
 1. Save the original under `assets/pdf/<id>.pdf` (or `assets/html/<id>.html` snapshot) — keep the real file
    from the agency; never link only to a live URL.
 2. Append a record to `_data/manual_items.json` (copy an existing one). Use `greg` = publication date.
+   To correct an existing item, edit `manual_items.json` or add a per-id entry to `_data/overrides.json`
+   (applied last by `rebuild.py`; survives arbiter re-harvests).
 3. Run:
    ```sh
    python3 .opencode/skills/t3meem-expand/scripts/rebuild.py
    jekyll build -d _site
    python3 .opencode/skills/t3meem-expand/scripts/verify.py
    ```
-4. Restart the running server (`jekyll serve` runs with `--no-watch`).
+   Both Python scripts accept `--json` for machine-readable output (same exit codes).
+4. Prove correctness (`selftest.py`, `audit_gaps.py`, `coverage_audit.py`, `reconcile.py`), then restart the
+   running server (`jekyll serve` runs with `--no-watch`) and commit.
 
 ## Site features (`index.html`)
 
@@ -88,8 +94,8 @@ re-creates groups, and writes the public JSON export.
 | `harvest_arbiter.py` | download + parse all arbiter catalogue pages → `<cache>/items.jsonl` |
 | `sync_originals.py` | detail pages + official files (magic-byte detection; handles MOJ/SOCPA) → `assets/`, `<cache>/originals.json` |
 | `update_arbiter_data.py` | merge harvest into `_data/arbiter_items.json` |
-| `rebuild.py` | merge arbiter + manual → `_data/circulars.json`, groups, meta, `assets/data/circulars.json` |
-| `verify.py` | integrity + built-HTML link check; exits 1 on failure |
+| `rebuild.py` | merge arbiter + manual + `overrides.json` → `_data/circulars.json`, groups, meta, `assets/data/circulars.json` (`--json` for summary) |
+| `verify.py` | integrity + built-HTML link check; exits 1 on failure (`--json` for report) |
 | `audit_gaps.py` | quick gap finder: SAMA, SFDA, CMA (PDFs + PR + NEWS), arbiter cache, Umm Al-Qura Fridays; exits 1 on gaps |
 | `coverage_audit.py` | full ledger: every in-window candidate from every source gets archived/excluded disposition; writes `_data/coverage.json` + `docs/COVERAGE.md`; exits 1 on gaps/orphans; accepts fresh healthy automated inspections for manual authorities/zatca/chambers |
 | `inspect_websites.py` | **automated inspection of every authority website**: fetches listing + up to 2 relevant internal pages, diffs circular-like links vs `_data/inspection_state.json`, writes `docs/WEBSITE_INSPECTIONS.md`, flags new candidates; `--update-baseline`, `--only`, `--follow`, `--no-network`, `--strict` |
