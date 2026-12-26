@@ -1,0 +1,54 @@
+{
+  "id": "uqn",
+  "authority": "جريدة أم القرى (الجريدة الرسمية)",
+  "strategy": "rss",
+  "summary": "الموقع الرسمي لجريدة أم القرى ينشر خلاصة RSS رسمية لقسم القرارات والأنظمة (rssFeed/21) تضم أحدث القرارات والتعاميم واللوائح والأوامر الملكية مع العناوين والتواريخ والروابط المباشرة، وهي الطريقة الأفضل والأخف للحصد مقارنة بجلب صفحة HTML الكبيرة.",
+  "listing": "https://www.uqn.gov.sa/decisions",
+  "headers": [
+    "User-Agent: Mozilla/5.0"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.uqn.gov.sa/rssFeed/21",
+      "kind": "rss",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "خلاصة RSS رسمية لقسم القرارات والأنظمة (50 عنصرًا) بروابط مثل /decisions-and-regulations/... مع pubDate."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/decisions",
+      "kind": "section",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "الصفحة الرسمية لقسم القرارات والأنظمة كبديل HTML عند الحاجة."
+    },
+    {
+      "url": "https://www.uqn.gov.sa/rssFeed/pdf",
+      "kind": "rss",
+      "headers": [
+        "User-Agent: Mozilla/5.0"
+      ],
+      "note": "خلاصة RSS لأعداد الجريدة الرسمية (PDF/أعداد الجمعة) بروابط /digital?date=YYYY-MM-DD."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002698",
+      "https://www.uqn.gov.sa/decisions-and-regulations/authorities/4002696",
+      "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002689",
+      "https://www.uqn.gov.sa/decisions-and-regulations/rules-and-regulations/4002687",
+      "https://www.uqn.gov.sa/decisions-and-regulations/ministerial-decisions/4002684"
+    ],
+    "feeds": [
+      "https://www.uqn.gov.sa/rssFeed/21",
+      "https://www.uqn.gov.sa/rssFeed/pdf",
+      "https://www.uqn.gov.sa/rssFeed/19",
+      "https://www.uqn.gov.sa/rssFeed/20",
+      "https://www.uqn.gov.sa/rssFeed/23"
+    ],
+    "notes": "تم اكتشاف خلاصات RSS رسمية: rssFeed/21 للقرارات والأنظمة (يحتوي عناوين مثل «تعديلات وثيقة دليل تقديم الخدمة الكهربائية» و«آلية معالجة أوضاع التراخيص السياحية»)، وrssFeed/pdf لأعداد الجريدة (العدد 5203 بتاريخ 2026-12-25)، وrssFeed/19 للإعلانات، وrssFeed/20 للأخبار، وrssFeed/23 للإنفوجرافيك. كما يوجد sitemap_0.xml في robots.txt وواجهات /api/widget/*/json و/api/menu_items/7/json. التصنيفات: /decisions/royal-orders، /decisions/rules-and-regulations، /decisions/council-of-ministers-decisions وغيرها."
+  },
+  "limits": "الخلاصة تعرض آخر 50 عنصرًا فقط، فالحصد التاريخي يحتاج تصفح صفحات القسم أو sitemap. عناوين الأخبار/الإعلانات تأتي في خلاصات منفصلة. الموقع يعيد التوجيه من portal.uqn.gov.sa إلى www.uqn.gov.sa، ويتطلب User-Agent عادي. ملفات PDF للأعداد مستثناة مؤقتًا من الفهرسة في robots.txt عبر /pdf-download/ (ديسمبر 2026) لكن روابط الأعداد /digital?date=... متاحة."
+}
