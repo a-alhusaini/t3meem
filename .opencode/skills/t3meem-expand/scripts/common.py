@@ -241,6 +241,30 @@ def _eval_robots(entry: dict[str, Any], url: str) -> dict[str, Any]:
     return out
 
 
+_META_TAG_RE = re.compile(r'<meta\b[^>]*>', re.I)
+_META_ROBOTS_NAME_RE = re.compile(r'name=["\']?\s*robots\s*["\']?', re.I)
+_META_ROBOTS_CONTENT_RE = re.compile(r'content=["\']([^"\']*)["\']', re.I)
+
+
+def meta_robots_flags(body: str) -> set[str]:
+    '''Directives from ``<meta name="robots">`` tags (noindex/nofollow/none).
+
+    Sites under maintenance (e.g. saso.gov.sa) serve ``noindex,nofollow``; we
+    honour them by not indexing page content and not following its links.
+    '''
+    flags: set[str] = set()
+    for tag in _META_TAG_RE.findall(body or ''):
+        if not _META_ROBOTS_NAME_RE.search(tag):
+            continue
+        cm = _META_ROBOTS_CONTENT_RE.search(tag)
+        if not cm:
+            continue
+        for token in re.split(r'[,\s]+', cm.group(1).lower()):
+            if token in ('noindex', 'nofollow', 'none'):
+                flags.add(token)
+    return flags
+
+
 def check_url_compliance(url: str, respect_robots: bool = True) -> tuple[bool, str]:
     """Central gate for scripts that call curl directly."""
     reason = compliance_block_reason(url)
@@ -483,7 +507,8 @@ def fetch_page(url: str, ttl: int | None = None, force: bool = False, timeout: i
     if not force and ttl > 0 and cached and time.time() - cached['mtime'] < ttl:
         return dict(ok=True, url=url, final_url=cached['final_url'], http_status=cached['http_status'],
                     content_type=cached['content_type'], body=cached['body'], error='',
-                    tls_insecure=cached['tls_insecure'], from_cache=True, stale_cache=False)
+                    tls_insecure=cached['tls_insecure'], from_cache=True, stale_cache=False,
+                    meta_robots=sorted(meta_robots_flags(cached['body'])))
 
     last: dict[str, Any] = {}
     tls_insecure = False
@@ -520,7 +545,8 @@ def fetch_page(url: str, ttl: int | None = None, force: bool = False, timeout: i
                 os.unlink(tmp_name)
         return dict(ok=True, url=url, final_url=meta['final_url'], http_status=status,
                     content_type=meta['content_type'], body=body, error='',
-                    tls_insecure=tls_insecure, from_cache=False, stale_cache=False)
+                    tls_insecure=tls_insecure, from_cache=False, stale_cache=False,
+                    meta_robots=sorted(meta_robots_flags(body)))
 
     if rc == 0:
         if status >= 400:

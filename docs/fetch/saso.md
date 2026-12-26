@@ -28,6 +28,13 @@
 - النطاق الفرعي <https://e.saso.gov.sa/> هو بوابة الخدمات الإلكترونية (Angular) بواجهات `/api/...` خاصة بالخدمات والشهادات والمواصفات القياسية (Wasif) وليس للتعاميم أو اللوائح الفنية.
 - TLS: الشهادة صالحة ولا تحتاج `curl -k` / `insecure_fallback`؛ HTTP يعيد 302 إلى HTTPS.
 
+## الالتزام والامتثال (ToS/robots)
+- الشروط وسياسات الخصوصية/المشاركة الإلكترونية/البيانات المفتوحة غير متاحة حاليًا (جميع روابطها تعرض `maintenance.html?page=...`)، و`robots.txt` غير موجود (404)، وصفحات الموقع تحمل `<meta name="robots" content="noindex,nofollow">` — الحكم التدقيقي **conditional**.
+- الالتزامات المطبَّقة: ولاء صادق `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` دون ترويسات متصفح مزيفة؛ فرض robots.txt برمجيًا (RFC 9309 longest-match + Crawl-delay) في `common.fetch_page`؛ TLS صارم دون `curl -k` صامت (`ssl_verify_result=0`)؛ احترام `noindex,nofollow` بعدم فهرسة صفحات الصيانة وعدم تتبّع روابط الاكتشاف منها (`common.meta_robots_flags` في `inspect_websites.py`).
+- الأرشيف **link-only**: عنوان/تاريخ/رابط المصدر الرسمي + إسناد صريح «الهيئة السعودية للمواصفات والمقاييس والجودة»؛ ممنوع حفظ أو إعادة نشر PDF/HTML كامل لـ saso علنًا دون إذن خطي مسبق (التذييل يعلن «جميع الحقوق محفوظة ... © 2026» والشروط غير قابلة للتحقق). لا توجد عناصر saso في الأرشيف ولا مجلد assets حاليًا.
+- الحد الأدنى من الفحص أثناء الصيانة: الصفحة الرئيسية + مراقبة `maintenance.html?page=laws|technical|news` فقط؛ **إعادة التدقيق** فور عودة صفحات terms/privacy/epolicy/opendata أو عودة نشر المحتوى في laws/technical، مع تحديث `_data/sweep_log.json`/`_data/inspection_state.json`.
+- ممنوع إضافة `e.saso.gov.sa` (روابط تنقّل فقط؛ robots غير صالح وواجهاته `/api/` غير مستخدمة) أو `open.data.gov.sa` (WAF «Request Rejected») إلى أي مكشطة دون تدقيق منفصل. لا خلاصات RSS/Atom ولا sitemap ولا مدخل saso في `_data/feeds.json`.
+
 ## القيود
 - الموقع الرسمي حاليًا في وضع صيانة/إعادة بناء: **لا توجد تعاميم فنية أو لوائح فنية منشورة** ولا ملفات PDF ولا خلاصة ولا sitemap ولا API للتعاميم. الصفحة الرئيسية تعرض 5 بطاقات أخبار/إعلانات فقط وروابطها تشير إلى صفحات صيانة.
 - يجب إعادة فحص `maintenance.html?page=laws` و`maintenance.html?page=technical` دوريًا (ومعرفة ذلك عبر تغيّر العنوان/الحجم عن ~24.3KB أو ظهور روابط PDF/تعاميم) ثم تحديث البروفايل عند استعادة القسم الرسمي.

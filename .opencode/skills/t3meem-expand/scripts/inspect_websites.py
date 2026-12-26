@@ -542,8 +542,10 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
     pages: list[dict[str, Any]] = []
     candidates: list[dict[str, Any]] = []
 
-    def add_page(page_url: str, kind: str, resp: dict[str, Any], parsed: dict[str, Any]) -> None:
-        cands = circular_candidates(parsed, resp.get('final_url') or page_url)
+    def add_page(page_url: str, kind: str, resp: dict[str, Any], parsed: dict[str, Any],
+                 harvest: bool = True) -> None:
+        # meta robots noindex/none pages are not indexed: no circular candidates.
+        cands = circular_candidates(parsed, resp.get('final_url') or page_url) if harvest else []
         candidates.extend(cands)
         pages.append(dict(
             url=page_url, kind=kind, status='ok',
@@ -558,7 +560,14 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
             error='',
         ))
 
-    add_page(main_url, main_source.get('kind', 'listing'), main, parsed_main)
+    # Honour <meta name="robots" content="noindex,nofollow"> (e.g. saso.gov.sa
+    # maintenance mode): noindex pages are not indexed and nofollow pages are
+    # not followed for discovery links.
+    main_meta_flags = set(main.get('meta_robots') or cm.meta_robots_flags(main.get('body') or ''))
+    no_index = bool(main_meta_flags & {'noindex', 'none'})
+    no_follow = bool(main_meta_flags & {'nofollow', 'none'})
+
+    add_page(main_url, main_source.get('kind', 'listing'), main, parsed_main, harvest=not no_index)
     fetched = {main_source['url'], main_url}
     # Named profile sources are fetched explicitly (HTML section, API, feed, sitemap).
     for source in sources:
@@ -572,7 +581,8 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
         if resp['ok']:
             add_page(source['url'], source.get('kind') or 'profile', resp,
                      extract_any_page(resp['body'], resp.get('final_url') or source['url'],
-                                      source.get('kind', ''), resp.get('content_type') or ''))
+                                      source.get('kind', ''), resp.get('content_type') or ''),
+                     harvest=not bool(set(resp.get('meta_robots') or []) & {'noindex', 'none'}))
         else:
             pages.append(dict(
                 url=source['url'], kind=source.get('kind') or 'profile', status='failed',
@@ -582,7 +592,9 @@ def _inspect_authority(au: dict[str, Any], follow: int, force: bool, timeout: in
                 tls_insecure=bool(resp.get('tls_insecure')),
                 error=resp.get('error') or 'fetch_failed',
             ))
-    for durl in select_discovery_links(parsed_main, main_url, follow, exclude=list(fetched)):
+    discovery_urls: list[str] = [] if no_follow else select_discovery_links(
+        parsed_main, main_url, follow, exclude=list(fetched))
+    for durl in discovery_urls:
         if durl in fetched:
             continue
         fetched.add(durl)
