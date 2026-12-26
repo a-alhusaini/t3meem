@@ -1,0 +1,146 @@
+{
+  "id": "lcgpa",
+  "authority": "هيئة المحتوى المحلي والمشتريات الحكومية",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "lcgpa.gov.sa خلف F5 WAF وتطبيق Mendix SPA مع تحدي TSPD؛ البروفايل الرسمي يجلب فقط https://lcgpa.gov.sa/sitemap.xml (HTTP 200 application/xml، 10,899 bytes، 114 مسارًا) وهو مسموح في robots.txt وفق RFC 9309 ولا يوجد Crawl-delay. robots.txt يعيد 200 (215 bytes) ويمنع /api/ و/mxapi/ و/login و/admin و/private و/*?session= و/*?token= وهي غير مستخدمة. لا توجد خلاصة RSS/Atom ولا مدخل في feeds.json ولا SharePoint/_api أو Next/Strapi/search proxy مستخدم. صفحات Terms_of_Use وUsage_Policy وPrivacy_Policy وOpen_Data مدرجة في sitemap لكن محتواها الحي غير قابل للقراءة عبر curl/المتصفح (هيكل SPA + تحدي TSPD وPOST /xas/ يرد Request Rejected)؛ نسخة Wayback الرسمية لصفحة Usage-Policy القديمة تنص على «Reproduction of this material is prohibited» وقيود ربط مباشر، وسياسة الخصوصية للبيانات الشخصية فقط. الحكم conditional: لا مسار robots محظور مستخدم ولا إعادة استضافة حالية لمحتوى lcgpa (السند الحالي مصدره alwatan.com.sa)، لكن يلزم UA وصفي بدل Chrome/122 المزيف، وفحص robots/Crawl-delay برمجيًا، وتعطيل -k غير المستخدم، وتوضيح/متابعة شروط الاستخدام الحالية، والحذر من حقوق النشر وعدم استخدام /xas/ الداخلي دون توضيح.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/lcgpa.json + docs/fetch/lcgpa.md — بروفايل sitemap والإدراج الرسمي",
+      "strategy": "sitemap",
+      "urls": [
+        "https://lcgpa.gov.sa/",
+        "https://lcgpa.gov.sa/sitemap.xml",
+        "https://lcgpa.gov.sa/Link/ar_SA/Systems___Guidelines",
+        "https://lcgpa.gov.sa/Link/ar_SA/Legislation",
+        "https://lcgpa.gov.sa/Link/ar_SA/Policy",
+        "https://lcgpa.gov.sa/Link/ar_SA/DocumentAndForms",
+        "https://lcgpa.gov.sa/Link/ar_SA/GuidenceManual",
+        "https://lcgpa.gov.sa/Link/ar_SA/MandatoryListNationalProducts",
+        "https://lcgpa.gov.sa/Link/ar_SA/Factories_National_Sources_of_Mandatory_List_Products",
+        "https://lcgpa.gov.sa/Link/ar_SA/News_and_Articles",
+        "https://lcgpa.gov.sa/Link/ar_SA/Media_Center",
+        "https://lcgpa.gov.sa/Link/ar_SA/Initiatives_Legislation",
+        "https://lcgpa.gov.sa/p/ar_SA/MandatoryListNationalProducts/Documents",
+        "https://lcgpa.gov.sa/Link/en_US/Systems___Guidelines"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://lcgpa.gov.sa/robots.txt يعيد HTTP 200 (text/plain غير معلن، 215 bytes) ومحتواه: سطر أول مشوّه «User-agent: * Allow /» ثم مجموعة صحيحة «User-agent: * / Allow: / / Disallow: /login / Disallow: /admin / Disallow: /private / Disallow: /api/ / Disallow: /mxapi/ / Disallow: /*?session= / Disallow: /*?token= / Sitemap: https://lcgpa.gov.sa/sitemap.xml». لا يوجد Crawl-delay. وفق RFC 9309 longest-match المجموعة User-agent: * تنطبق على common.UA وعلى أي UA وصفي؛ كل المسارات المستخدمة (sitemap.xml، و/، و/Link/*، و/p/*) مسموحة، والمسارات المحظورة /api/ و/mxapi/ و/*?session= و/*?token= وغيرها غير مستخدمة. لا يوجد أي مسار Disallowed.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://lcgpa.gov.sa/Link/ar_SA/Terms_of_Use",
+        "https://lcgpa.gov.sa/Link/ar_SA/Usage_Policy",
+        "https://lcgpa.gov.sa/Link/ar_SA/Privacy_Policy",
+        "https://lcgpa.gov.sa/Link/ar_SA/Open_Data",
+        "https://lcgpa.gov.sa/en/DataCenter/OpenData/Pages/Usage-Policy.aspx"
+      ],
+      "terms_findings": "خريطة sitemap تدرج مسارات Terms_of_Use وUsage_Policy وPrivacy_Policy وOpen_Data بالعربية والإنجليزية، لكن الصفحات الحية تعيد 301 ثم 301 إلى SPA (‏/#/ar_SA/Terms_of_Use) بحجم 19,610 bytes بلا أي نص شروط في HTML الثابت (TSPD/Mendix فقط)، وPOST /xas/ من متصفح فعلي يعيد صفحة Request Rejected فلا تُحمَّل بيانات الصفحة. المسار القديم /en/DataCenter/OpenData/Pages/Usage-Policy.aspx يعيد الآن 302 إلى /#/error-page/404.html. في نسخة Wayback الرسمية المؤرشفة (2024-11-05) لصفحة Usage-Policy الرسمية: «The Website contains materials owned by the Authority... Reproduction of this material is prohibited» و«The user may not place a direct link... without a prior written approval of the Authority»، مع «available for your browsing and personal use». هذه شروط النسخة القديمة ولا يمكن تأكيد سريانها الحرفي على النسخة الحالية المحجوبة؛ سياسة الخصوصية المؤرشفة (تحديث 2025-02-11) تخص البيانات الشخصية ولا تمنع الحصد الآلي. لم يوجد نص منشور يمنع الزحف صراحةً في الأدلة المتاحة، لكن غموض الشروط الحالية وقيود النسخ/الربط يستوجبان الحذر.",
+      "issues": [
+        "البروفايل يعتمد على User-Agent متصفح Chrome/122 مزيف وترويسات متصفح كاملة لتجاوز F5 WAF؛ الاختبار الحي أثبت أن UA وصفي t3meem-archive/1.0 يعيد 200 لـsitemap.xml أيضًا، بينما curl/8.5.0 وحده يرفض بصفحة Request Rejected",
+        "لا توجد صفحة شروط استخدام حالية قابلة للقراءة آليًا (SPA/TSPD و/xas/ مرفوض من WAF) والنسخة القديمة المؤرشفة تحظر نسخ مواد الموقع وتشترط موافقة كتابية للربط المباشر",
+        "ملاحظات البروفايل تطرح مستقبلًا استخدام متصفح فعلي/جلسة TSPD وواجهة Mendix الداخلية /xas/ و/filetransfer/ و/mxclientsystem/؛ هذه غير مستخدمة حاليًا لكنها غير موثقة في شروط عامة",
+        "قد تتطلب إعادة استضافة أي PDF أو لقطة HTML من lcgpa.gov.sa إذنًا/إسنادًا بسبب إشعار الحقوق وقيود النسخ في سياسة الاستخدام القديمة",
+        "مستخرج sitemap الحالي في inspect_websites.py لا يلتقط عناصر <ns1:url>/<ns1:loc> (يعيد 0 روابط و0 مرشحين)، فلا يحصد تعاميم فعلية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + coverage_audit.py + probe_authorities.py — طبقة HTTP والفحص لـ lcgpa",
+      "strategy": "http-client",
+      "urls": [
+        "https://lcgpa.gov.sa/sitemap.xml",
+        "https://lcgpa.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200، User-agent: *، Allow: /، Disallow: /login و/admin و/private و/api/ و/mxapi/ و/*?session= و/*?token=، بلا Crawl-delay. المساران المستخدمان فعليًا (sitemap.xml عبر inspect_websites.py/verify_site_profile.py، والإدراج / عبر probe_authorities.py والحالة المحفوظة) مسموحان وفق RFC 9309 longest-match. لا يفحص common.fetch_page robots.txt برمجيًا لكنه لا يجلب أي مسار محظور.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://lcgpa.gov.sa/Link/ar_SA/Terms_of_Use",
+        "https://lcgpa.gov.sa/Link/ar_SA/Usage_Policy",
+        "https://lcgpa.gov.sa/Link/ar_SA/Privacy_Policy",
+        "https://lcgpa.gov.sa/Link/ar_SA/Open_Data"
+      ],
+      "terms_findings": "طبقة common.py لا تفرض robots.txt أو Crawl-delay برمجيًا؛ تستخدم UA متصفح Chrome/122 مزيفًا مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) وinsecure_fallback=True يسقط إلى curl -k عند أخطاء TLS (TLS هنا سليم ssl_verify_result=0 ولم يُستخدم -k). لا توجد تجاوزات CAPTCHA/login/paywall أو ترويسات خفية، والوتيرة مهذوبة (طلب GET واحد لـsitemap.xml لكل دورة، كاش 900s، retries=1، timeout 20s؛ monitor يشغّل inspect وcoverage_audit يقرأ الحالة فقط). الشروط الحالية غير قابلة للقراءة بسبب TSPD/رفض /xas/، والنسخة القديمة تمنع نسخ مواد الموقع وتشترط موافقة للربط المباشر.",
+      "issues": [
+        "common.fetch_page لا يطبق RFC 9309 robots.txt ولا Crawl-delay برمجيًا قبل أي طلب",
+        "common.UA وBROWSER_HEADERS تحاكي متصفح Chrome/122 المزيف بدل UA وصفي يذكر t3meem، رغم أن UA وصفي نجح حيًا على sitemap.xml",
+        "insecure_fallback=True يمكّن السقوط الصامت إلى curl -k عند أخطاء TLS وإن لم يُستخدم مع lcgpa.gov.sa لأن TLS متحقق",
+        "monitor.py يشغّل inspect_websites.py بخيوط عامة (افتراضي 12) لكن لـlcgpa طلب واحد فقط لكل دورة؛ لا يوجد Crawl-delay معلن أصلًا"
+      ],
+      "severity": "medium"
+    }
+  ],
+  "findings": [
+    "جرد المصادر الحية: البروفايل _data/fetch_profiles/lcgpa.json (استراتيجية sitemap، ترويسات fetch_urls: User-Agent Chrome/122 وAccept xml وAccept-Language) يستخدم عنوانًا حيًا واحدًا هو https://lcgpa.gov.sa/sitemap.xml؛ الإدراج https://lcgpa.gov.sa/ في authorities.json وprobe_authorities.py؛ discovered.circular_urls تضم 12 مسار /Link/ و/p/ فقط. لا RSS/Atom، لا JSON/API، لا SharePoint _api، لا Next.js _next/data، لا Strapi، لا search proxy، ولا PDF في sitemap؛ _data/feeds.json لا يحتوي lcgpa. ملاحظات البروفايل تذكر /xas/ و/filetransfer/ و/mxclientsystem/ وTSPD وlcgpa.futurex.sa/mod/folder/view.php?id=1096 كمستقبل/غير نشط ولا يجلبها أي سكربت.",
+    "الاختبار الحي 2026-12-26: robots.txt = HTTP 200 (215 bytes) بالمحتوى المذكور، بلا Crawl-delay؛ www.lcgpa.gov.sa/robots.txt يعيد نفس المحتوى. وفق RFC 9309 longest-match جميع مسارات lcgpa المستخدمة مسموحة: /sitemap.xml و / و /Link/* و /p/*. المحظورات /login و/admin و/private و/api/ و/mxapi/ و/*?session= و/*?token= غير مستخدمة. لا يوجد مسار Disallowed.",
+    "sitemap.xml حيًا: HTTP 200 application/xml 10,899 bytes، 114 <ns1:loc> (57 ar_SA و57 en_US) تحت /Link/<lang>/...، ويعلن robots.txt موقعه؛ verify_site_profile.py --live نجح: http=200 bytes=10899 candidates=0 kw=4. لا يسرد PDFs ولا تعاميم تفصيلية ولا RSS. مستخرج inspect_websites.py يعيد 0 روابط من هذا Sitemap لأن العناصر namespaced وليست <item>/<entry>.",
+    "الشروط الحية: مسارات Terms_of_Use وUsage_Policy وPrivacy_Policy وOpen_Data موجودة في sitemap (ar_SA وen_US)، لكن /Link/ar_SA/Terms_of_Use يعيد 301 → /p/ar_SA/Terms_of_Use ثم 301 → /#/ar_SA/Terms_of_Use بحجم 19,610 bytes (Mendix SPA + TSPD فقط، لا نص شروط). تشغيل Chromium فعلي حمّل الصفحة لكن POST /xas/ أعاد «Request Rejected» فلم يظهر نص. المسار القديم /en/DataCenter/OpenData/Pages/Usage-Policy.aspx يعيد 302 إلى /#/error-page/404.html. لم يوجد إذن منشور للحصد الآلي ولا نص حديث قابل للقراءة.",
+    "الأدلة المؤرشفة الرسمية: Wayback (2024-11-05) لصفحة Usage-Policy الرسمية تقول «available for your browsing and personal use» و«The Website contains materials owned by the Authority... Reproduction of this material is prohibited» و«The user may not place a direct link... without a prior written approval of the Authority»؛ وسياسة الخصوصية (Wayback 2025-04-21، آخر تحديث 2025-02-11) تنظم البيانات الشخصية والكوكيز ولا تمنع الزحف/الحصد. لا يمكن الجزم بأن نص 2024 ما زال نافذًا حرفيًا على النسخة الحالية المحجوبة، لذا تبقى الشروط غامضة/محجوبة.",
+    "سلوك السكربتات: البروفايل وcommon.py يستخدمان User-Agent متصفح Chrome/122 مزيفًا وترويسات BROWSER_HEADERS؛ الفحص الحي أثبت أن curl/8.5.0 يُرفض بصفحة Request Rejected (HTTP 200، 244 bytes) بينما UA وصفي t3meem-archive/1.0 يعيد 200 application/xml 10,899 bytes، أي أن انتحال المتصفح غير ضروري لـsitemap. TLS متحقق (ssl_verify_result=0) ولم يُستخدم -k؛ لكن common.fetch_page يحتفظ بـinsecure_fallback=True. لا CAPTCHA/login/paywall bypass ولا استخدام لـ/xas/ الداخلي حاليًا.",
+    "الوتيرة والحجم: طلب شبكة واحد فقط لـlcgpa لكل فحص (sitemap.xml، ~10.9KB) عبر inspect_websites.py/verify_site_profile.py، مع كاش 900s وretries=1 وtimeout 20s؛ لا تنزيل PDF ولا تتبع روابط sitemap. monitor.py يستدعي inspect_websites.py دوريًا؛ probe_authorities.py يجلب الإدراج https://lcgpa.gov.sa/ (SPA shell ~19.6KB)؛ coverage_audit.py يقرأ sweep_log/inspection_state ولا يجلب الموقع.",
+    "حقوق النشر/إعادة النشر: لا يوجد في الأرشيف الحالي عنصر مصدره lcgpa.gov.sa؛ السند lcgpa-local-content-roads في circulars.json/manual_items.json مصدره https://www.alwatan.com.sa/article/1189643 ويشير html إلى /assets/html/lcgpa-local-content-roads.html (لا توجد إعادة استضافة لملفات PDF أو HTML رسمية من lcgpa.gov.sa). مستقبلًا، أي إعادة نشر لملفات PDF أو لقطات HTML أو محتوى من lcgpa.gov.sa قد تتعارض مع «Reproduction of this material is prohibited» وقيود الربط المباشر، ويلزم الاكتفاء بالبيانات الوصفية والروابط الرسمية مع الإسناد.",
+    "المجمّعات: لا توجد إشارة إلى lcgpa في _data/bawadir_window.json أو _data/arbiter_items.json أو _data/watch_state.json أو _data/feeds.json، ولا توجد مكوّنات مجمّعات لهذه الجهة. المضيف lcgpa.futurex.sa مذكور في ملاحظات البروفايل فقط ولا يستخدمه أي سكربت؛ robots.txt الخاص به يعيد Cloudflare HTTP 403 «Just a moment...»."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وترويسات محاكاة المتصفح بوكيل وصفي مثل t3meem-archive/1.0 (+contact/URL) في common.py وبروفايل lcgpa، لأن UA الوصفي أثبت حيًا أنه يعيد 200 application/xml لـsitemap.xml بينما WAF يرفض UA الذي يحتوي curl/ فقط.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة User-agent + longest-match) واحترام Crawl-delay برمجيًا قبل الطلبات في common.fetch_page مع تعميمها على inspect_websites.py وverify_site_profile.py وprobe_authorities.py.",
+    "تقييد/تعطيل insecure_fallback (curl -k) لمضيف lcgpa.gov.sa لأن TLS يتحقق بنجاح (ssl_verify_result=0)، ومنع السقوط الصامت إلى اتصال غير متحقق.",
+    "متابعة يدوية لصفحات Terms_of_Use/Usage_Policy/Privacy_Policy/Open_Data الحالية المحجوبة بـTSPD/رفض /xas/ للحصول على نسخة شروط حالية موثقة، وعدم استخدام /xas/ الداخلي أو جلسات/تحديات TSPD لحصد المحتوى قبل توضيح الشروط والسماح.",
+    "عدم إعادة استضافة ملفات PDF أو لقطات HTML كاملة من lcgpa.gov.sa في المستودع العلني دون إذن؛ الاكتفاء بالبيانات الوصفية والروابط الرسمية مع إسناد الجهة، وعدم تجاوز قيود الربط المباشر في سياسة الاستخدام القديمة.",
+    "إصلاح/توثيق استخراج sitemap namespaced (<ns1:url><ns1:loc>) إن أريد حصد مسارات الأقسام فعليًا من sitemap.xml مع الالتزام بالوتيرة المهذوبة."
+  ],
+  "mitigations": [
+    "الإبقاء على طلب sitemap.xml واحد فقط لكل دورة (~10.9KB) مع كاش 900s وretries=1 وtimeout 20s وعدم تحميل PDFs أو تتبع 114 مسارًا من sitemap.",
+    "الاحتفاظ بروابط المصدر الرسمي lcgpa.gov.sa وإسناد واضح لهيئة المحتوى المحلي والمشتريات الحكومية في أي عنصر مستقبلي، وعدم الإيحاء برعاية أو استخدام تجاري.",
+    "الاكتفاء حاليًا بجلب sitemap.xml المسموح فقط وعدم استدعاء /xas/ أو /mxapi/ أو /api/ أو /filetransfer/ أو أي مسار داخلي محجوب.",
+    "إبقاء TLS متحققًا عاديًا دون -k والاكتفاء بطلبات GET عامة دون ترويسات تجاوز أو CAPTCHA/login/paywall.",
+    "مراجعة دورية لـrobots.txt والشروط الحالية (Terms_of_Use/Usage_Policy/Privacy_Policy/Open_Data) وتحديث البروفايل عند توفر نصها أو صدور سياسة وصول آلي/API."
+  ],
+  "evidence": [
+    {
+      "url": "https://lcgpa.gov.sa/robots.txt",
+      "quote": "User-agent: * Allow /\nUser-agent: *\nAllow: /\nDisallow: /login\nDisallow: /admin\nDisallow: /private\nDisallow: /api/\nDisallow: /mxapi/\nDisallow: /*?session=\nDisallow: /*?token=\nSitemap: https://lcgpa.gov.sa/sitemap.xml",
+      "note": "HTTP 200، 215 bytes، بلا Content-Type معلن وبلا Crawl-delay. أول سطر مشوّه يليه مجموعة User-agent: * صحيحة. www.lcgpa.gov.sa/robots.txt يعيد نفس المحتوى. المسارات المستخدمة (/sitemap.xml و/ و/Link/* و/p/*) مسموحة وفق RFC 9309 longest-match، والمحظورات غير مستخدمة."
+    },
+    {
+      "url": "https://lcgpa.gov.sa/sitemap.xml",
+      "quote": "<ns1:urlset xmlns:ns1=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n<ns1:url><ns1:loc>https://lcgpa.gov.sa/Link/ar_SA/Home</ns1:loc></ns1:url>...\n<ns1:loc>https://lcgpa.gov.sa/Link/ar_SA/Terms_of_Use</ns1:loc>...<ns1:loc>https://lcgpa.gov.sa/Link/ar_SA/Usage_Policy</ns1:loc>...<ns1:loc>https://lcgpa.gov.sa/Link/ar_SA/Privacy_Policy</ns1:loc>...<ns1:loc>https://lcgpa.gov.sa/Link/ar_SA/Open_Data</ns1:loc>",
+      "note": "HTTP 200 application/xml، 10,899 bytes، 114 <ns1:loc> (57 ar_SA و57 en_US). يثبت وجود مسارات الشروط/الخصوصية/البيانات المفتوحة لكنه لا يسرد PDFs أو تعاميم. verify_site_profile.py --live نجح (http=200 bytes=10899 candidates=0 kw=4)."
+    },
+    {
+      "url": "https://lcgpa.gov.sa/Link/ar_SA/Terms_of_Use",
+      "quote": "301 Location: /p/ar_SA/Terms_of_Use -> 301 Location: /#/ar_SA/Terms_of_Use -> 200 text/html 19,610 bytes; HTML: <script>window[\"loaderConfig\"] = \"/TSPD/?type=20\";</script> ... mxclientsystem/mxui/mxui.js",
+      "note": "الصفحة الحية هيكل Mendix SPA + تحدي F5 TSPD فقط ولا تحتوي نص شروط. تشغيل Chromium فعلي حمّل الصفحة ثم فشل POST https://lcgpa.gov.sa/xas/ برسالة Request Rejected، فلم يُعرض المحتوى. لا يمكن قراءة الشروط الحالية آليًا."
+    },
+    {
+      "url": "https://lcgpa.gov.sa/en/DataCenter/OpenData/Pages/Usage-Policy.aspx",
+      "quote": "HTTP 200 FINAL=https://lcgpa.gov.sa/#/error-page/404.html (REDIRS=2, 19,610 bytes SPA shell)",
+      "note": "المسار القديم لصفحة Usage Policy لم يعد يعرض المحتوى بل يحول إلى صفحة خطأ SPA. النسخة الرسمية المؤرشفة متاحة في Wayback: https://web.archive.org/web/20241105012145id_/https://lcgpa.gov.sa/en/DataCenter/OpenData/Pages/Usage-Policy.aspx"
+    },
+    {
+      "url": "https://web.archive.org/web/20241105012145id_/https://lcgpa.gov.sa/en/DataCenter/OpenData/Pages/Usage-Policy.aspx",
+      "quote": "This website ... is available for your browsing and personal use in communicating with the Local Content and Government Procurement Authority. ... The Website contains materials owned by the Authority, either under a license or a permission to use such materials. These materials include, but are not limited to, design, planning, general appearance and graphics. Reproduction of this material is prohibited. ... The user may not place a direct link to transfer the Browser from any website to this Website or from a document to this Website without a prior written approval of the Authority.",
+      "note": "نسخة Wayback (2024-11-05، HTTP 200 text/html 19,013 bytes) لصفحة Usage-Policy الرسمية القديمة. تنص على الاستخدام الشخصي ومنع نسخ مواد الموقع واشتراط موافقة كتابية للربط المباشر؛ لا يظهر منع صريح للزحف/الحصد الآلي لكنها شروط قديمة ولا يمكن تأكيد تطابقها الحرفي مع النسخة الحالية المحجوبة."
+    },
+    {
+      "url": "https://web.archive.org/web/20250421151310id_/https://lcgpa.gov.sa/EN/GeneralServices/Pages/PrivacyPolicy.aspx",
+      "quote": "This Policy aims to outline how collected personal data is handled, the purpose of collecting it, methods of sharing, exchanging, storing, and disposing of it, as well as the rights of its owners. ... when visiting the website, the Authority collects cookie data, Internet Protocol (IP) address, visit date and time, the type of internet browser used, and the URL address of any referring website. ... The last update to this Policy was on Tuesday, February 11, 2025.",
+      "note": "نسخة Wayback (2025-04-21، HTTP 200) لسياسة الخصوصية الرسمية. تختص بالبيانات الشخصية والكوكيز ولا تتضمن منعًا للزحف/الحصد/البوتات."
+    },
+    {
+      "url": "https://lcgpa.gov.sa/sitemap.xml",
+      "quote": "UA curl/8.5.0 -> HTTP 200 size 244: <html><head><title>Request Rejected</title></head>...; UA t3meem-archive/1.0 (+https://example.org/t3meem) -> HTTP 200 application/xml size 10,899",
+      "note": "اختبار حي لسلوك WAF: الوكيل الافتراضي الذي يحتوي curl/ يُرفض بصفحة Request Rejected، بينما UA وصفي يعيد sitemap.xml بنجاح. يثبت أن انتحال Chrome/122 في البروفايل/common.UA غير ضروري."
+    },
+    {
+      "url": "https://lcgpa.gov.sa/",
+      "quote": "common.py: UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36'; BROWSER_HEADERS = ['Accept-Language: ar,en;q=0.9','Upgrade-Insecure-Requests: 1']; fetch_page(... insecure_fallback=True, retries=1) with no robots/Crawl-delay check",
+      "note": "دليل سلوك السكربتات المشتركة: UA متصفح مزيف، ترويسات متصفح، لا فحص robots/Crawl-delay، وfallback عام إلى -k؛ لكن الطلبات الفعلية لـlcgpa هي GET واحد لـsitemap.xml مع كاش 900s، TLS متحقق ssl_verify_result=0، ولا تُستخدم CAPTCHA/login/paywall أو /xas/ الداخلي."
+    },
+    {
+      "url": "https://lcgpa.futurex.sa/robots.txt",
+      "quote": "HTTP 403 text/html 2,894 bytes: <title>Just a moment...</title> (Cloudflare challenge)",
+      "note": "المضيف futurex مذكور فقط في ملاحظات البروفايل (منصة تدريب Moodle) ولا يستخدمه أي fetch_url في البروفايل أو سكربت؛ غير مكوّن نشط."
+    }
+  ]
+}
