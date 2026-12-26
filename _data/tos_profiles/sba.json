@@ -1,0 +1,189 @@
+{
+  "id": "sba",
+  "authority": "الهيئة السعودية للمحامين",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت واجهة API الرسمية api.sba.gov.sa وموقع sba.gov.sa المستخدمان في بروفايل sba: robots.txt على sba.gov.sa يعيد 200 بقاعدة User-agent: * / Allow: / بلا Disallow أو Crawl-delay، وrobots.txt على api.sba.gov.sa يعيد 404 (لا قيود وفق RFC 9309)، فكل المسارات المستخدمة مسموحة. لا توجد في «سياسة الاستخدام وإخلاء المسؤولية» عبارة تمنع الحصد الآلي صراحةً، لكنها تمنع فرض حمل غير معقول، وتحظر نسخ/توزيع/عرض محتوى البوابة علنًا أو لأغراض تجارية دون موافقة خطية مسبقة وتدعو لاستخدام شخصي، كما تطلب موافقة قبل إنشاء روابط للبوابة. الأرشيف الحالي لا يحتوي أي عنصر لـ sba (لا إعادة استضافة PDF/HTML)، لذا الحكم conditional مع توصيات: وكيل وصفي، تعطيل -k، فحص robots/Crawl-delay، وإبقاء sba على الروابط والإسناد دون إعادة نشر المحتوى إلا بإذن.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sba.json — واجهة API الرسمية api.sba.gov.sa",
+      "strategy": "json-api",
+      "urls": [
+        "https://api.sba.gov.sa/api/news?page=1&pageSize=100",
+        "https://api.sba.gov.sa/api/news/search?q=%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85",
+        "https://api.sba.gov.sa/api/news/cb72a047-c51a-4a71-b1e1-c11303bb214d"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://api.sba.gov.sa/robots.txt يعيد HTTP 404 بجسم فارغ (لا ملف robots.txt). وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني أن الزاحف يجوز له افتراض عدم وجود قيود، فكل مسارات /api/news و/api/news/search و/api/news/{id} مسموحة لـ common.UA ولأي وكيل آخر. لا توجد ترويسة Crawl-delay. المسارات الثلاثة أعادت HTTP 200 application/json; charset=utf-8 بطلب حقيقي مع UA البروفايل/common.UA، والشهادة TLS صالحة دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sba.gov.sa/ar/authority/strategies-policies/policies/usage-disclaimer",
+        "https://sba.gov.sa/assets/routes-Bngb2Vll.js",
+        "https://sba.gov.sa/assets/endpoints-BNI_EvB-.js"
+      ],
+      "terms_findings": "الواجهة رسمية ومستخدمة من حزمة الموقع نفسها (endpoints-BNI_EvB-.js يحدد https://api.sba.gov.sa ويستدعي /api/news و/api/news/{id} و/api/news/search) ولا تتطلب مفتاحًا أو تسجيل دخول ولا تتجاوز حماية. «سياسة الاستخدام وإخلاء المسؤولية» (نصها داخل حزمة routes) تمنع «القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية» وتمنع اعتراض التشغيل الصحيح، ولا تمنع القراءة الآلية صراحةً. بند حقوق الملكية يحظر «نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية ... للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة» ويقصر الاستخدام على «استخدامك الشخصي»، وبند الروابط يطلب «الحصول على موافقة الهيئة ... قبل إنشاء روابط إلكترونية لهذه البوابة». لا توجد صفحة شروط API منفصلة ولا نص لسياسة البيانات المفتوحة (صفحتها Placeholder).",
+      "issues": [
+        "common.UA وcommon.py يستخدمان User-Agent متصفح Chrome مزيف غير وصفي (Mozilla/5.0 ... Chrome/122.0) بدل معرّف مثل t3meem-archive/1.0",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Crawl-delay برمجيًا؛ السماح الحالي مبني على عدم وجود قيود فقط",
+        "insecure_fallback=True مفعّل افتراضيًا في common.fetch_page فيسقط إلى curl -k عند أي خطأ TLS رغم أن شهادة sba صالحة دون -k",
+        "البروفايل يطلب pageSize=100 وقد يجلب 13 صفحة (1238 عنصرًا)؛ يجب الإبقاء على التمهيد/الكاش وعدم زيادة المعدل",
+        "شروط الموقع تقصر استخدام المحتوى على الاستخدام الشخصي وتمنع النسخ/النشر العلني/التجاري دون إذن خطي، وتشترط موافقة على الروابط؛ أي أرشفة كاملة مستقبلًا لأخبار/تعاميم sba قد تخالف ذلك"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "الموقع الرسمي sba.gov.sa — قوقعة SPA وملفات PDF الثابتة (/docs/*.pdf) في discovered",
+      "strategy": "html-listing",
+      "urls": [
+        "https://sba.gov.sa/",
+        "https://sba.gov.sa/ar/media-center/news/21d0ce36-956b-453d-a2f3-7fb256c2f318",
+        "https://sba.gov.sa/ar/media-center/news/c6ba5416-7e9d-4806-a2ee-d99d5c1c1002",
+        "https://sba.gov.sa/ar/media-center/news/cb72a047-c51a-4a71-b1e1-c11303bb214d",
+        "https://sba.gov.sa/docs/law-of-practice.pdf",
+        "https://sba.gov.sa/docs/executive-regulation-law-of-practice.pdf",
+        "https://sba.gov.sa/docs/professional-conduct-rules.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://sba.gov.sa/robots.txt يعيد HTTP 200 text/plain 23 بايت: «User-agent: *\\nAllow: /». لا توجد قواعد Disallow ولا Crawl-delay؛ وفق RFC 9309 longest-match تطابق Allow: / جميع المسارات المستخدمة لكلٍّ من common.UA و«Mozilla/5.0» (المجموعة *). صفحة https://sba.gov.sa/ وكل مسارات SPA أعادت 200 text/html بحجم 6991 بايت (قوقعة ثابتة)، وhttps://sba.gov.sa/docs/law-of-practice.pdf أعاد 200 application/pdf بحجم 446,420 بايت. TLS يتحقق دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sba.gov.sa/ar/authority/strategies-policies/policies/usage-disclaimer",
+        "https://sba.gov.sa/assets/routes-Bngb2Vll.js"
+      ],
+      "terms_findings": "صفحات SPA تعيد قوقعة HTML فقط ولا يحصدها السكربت فعليًا للحصول على تعاميم (البروفايل يستخدم api.sba.gov.sa). الموقع يضم سياسة استخدام وإخلاء مسؤولية وسياسة خصوصية (نصوصها في حزمة routes-Bngb2Vll.js) تمنع إعادة نشر/نسخ المحتوى للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة وتشترط موافقة قبل الروابط، لكنها لا تحظر الزحف الآلي ولا توفر شروط API؛ ملفات PDF رسمية (نظام المحاماة واللائحة التنفيذية وقواعد السلوك) ليست محصودة بواسطة السكربت.",
+      "issues": [
+        "مكاشط الأرشيف العامة تعيد نشر PDF/HTML كاملين عادةً؛ يجب عدم إضافة PDF/HTML الخاص بـ sba للأصول العامة دون إذن خطي واكتفاء بالرابط والإسناد",
+        "بند الروابط في الشروط يطلب «الحصول على موافقة الهيئة ... قبل إنشاء روابط إلكترونية لهذه البوابة» — مخاطرة منخفضة/متوسطة عند حفظ روابط source",
+        "لا توجد صفحة شروط API أو سياسة بيانات مفتوحة منشورة (صفحة open-data-policy Placeholder)؛ الشروط العامة هي المرجع"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) المستدعاة للبروفايل",
+      "strategy": "http-client",
+      "urls": [
+        "https://api.sba.gov.sa/api/news?page=1&pageSize=100",
+        "https://api.sba.gov.sa/api/news/search?q=%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85",
+        "https://api.sba.gov.sa/api/news/cb72a047-c51a-4a71-b1e1-c11303bb214d",
+        "https://sba.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل روابط sba.gov.sa المستخدمة عبر common.fetch_page مسموحة في robots.txt (User-agent: * / Allow: /)، وروابط api.sba.gov.sa بلا robots.txt (404) أي بلا قيود؛ لا Crawl-delay. الطلبات على sba وapi.sba تعمل بشهادة موثّقة دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sba.gov.sa/ar/authority/strategies-policies/policies/usage-disclaimer"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة: بضع نداءات API لكل دورة مع كاش 900 ثانية وretries=1 وtimeout 20-35 ثانية، فلا تخالف بند «الحمل غير المعقول». لكن UA هو متصفح Chrome مزيف غير وصفي، وinsecure_fallback=True يسقط إلى curl -k عند أي خطأ TLS (مخاطرة عامة رغم أن sba لا يحتاجها)، ولا يوجد فحص robots.txt أو Crawl-delay برمجيًا.",
+      "issues": [
+        "User-Agent غير وصفي/مزيف (Chrome 122) ولا يذكر t3meem",
+        "insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء TLS بلا استثناء لـ sba",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py / verify_site_profile.py — مستهلكو بروفايل sba",
+      "strategy": "json-api",
+      "urls": [
+        "https://api.sba.gov.sa/api/news?page=1&pageSize=100",
+        "https://api.sba.gov.sa/api/news/search?q=%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85",
+        "https://api.sba.gov.sa/api/news/cb72a047-c51a-4a71-b1e1-c11303bb214d"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: api.sba.gov.sa يعيد 404 لـ robots.txt (بلا قيود وفق RFC 9309) وsba.gov.sa يعيد 200 بـ Allow: /؛ كل الروابط الثلاثة للبروفايل مسموحة ولا يوجد Crawl-delay. الطلبات الحية للمسارات الثلاثة أعادت 200 application/json.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sba.gov.sa/ar/authority/strategies-policies/policies/usage-disclaimer"
+      ],
+      "terms_findings": "inspect_websites يفحص سلطات authorities.json ضمن ThreadPoolExecutor (افتراضي 12 خيطًا) لكن الطلبات لكل سلطة تُنفذ تسلسليًا على مصادر البروفايل الثلاثة فقط مع كاش مشترك وretries=1؛ verify_site_profile يجلب مصدرين على الأكثر بمخزن مؤقت مستقل. لم يُعثر على منع آلي في الشروط، والاستخدام الحالي قراءة JSON رسمي فقط دون إعادة نشر.",
+      "issues": [
+        "التوازي بين السلطات (threads=12) يعني طلبات متزامنة محتملة عبر عدة سلطات؛ مع خفض الطلبات لكل سلطة يبقى الحمل مقبولًا لكن يفضّل تحديد معدل/تأخير صغير",
+        "يفتقر إلى فحص robots.txt/Crawl-delay برمجيًا ويعتمد على common.UA المزيف"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "كل المسارات المستخدمة مسموحة: sba.gov.sa/robots.txt = «User-agent: *\\nAllow: /» (HTTP 200، 23 بايت، بلا Disallow أو Crawl-delay)، وapi.sba.gov.sa/robots.txt = HTTP 404 بلا قيود وفق RFC 9309.",
+    "البروفايل يستخدم الواجهة الرسمية api.sba.gov.sa/api/news و/api/news/search و/api/news/{id} المكتشفة من حزمة الموقع الرسمية؛ لا SharePoint _api ولا _next/data ولا Strapi ولا بروكسي بحث غير موثق ولا ملفات RSS/sitemap.",
+    "لا يوجد في «سياسة الاستخدام وإخلاء المسؤولية» منع صريح للحصد/الزحف الآلي، لكنها تمنع فرض «حمل غير معقول» على البنية التحتية وتمنع اعتراض التشغيل الصحيح.",
+    "بند حقوق الملكية يحظر «نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية ... للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة» ويقصر البوابة على «استخدامك الشخصي»، وبند الروابط يشترط موافقة مسبقة للروابط.",
+    "الأرشيف الحالي لا يتضمن أي عنصر لـ sba (لا PDF ولا HTML ولا لقطة)؛ الحالة تسجيل يدوي «لا تعاميم داخل النافذة» في sweep_log/COVERAGE، فلا يوجد إعادة نشر فعلية لمحتوى sba.",
+    "لا يظهر sba في أي من نصوص المجمعات الشريكة (bawadir_window.json وarbiter_items.json وwindow.json لا تحتوي sba.gov.sa)، لذا لا توجد مكوّنات مجمّعة لهذا الموقع.",
+    "monitor.py وcoverage_audit.py لا يستدعيان روابط sba الحية (sba سلطة يدوية)؛ الفحص الآلي يعتمد inspect_websites على بروفايل sba فقط.",
+    "المخاطر الإدارية: common.UA متصفح مزيف، insecure_fallback=True، غياب فحص robots/Crawl-delay، وبند الروابط/حقوق النشر يمنع إعادة النشر العلني أو التجاري دون إذن."
+  ],
+  "required_changes": [
+    "حفظ عناصر sba المستقبلية كروابط مصدر وإسناد (source + entity) دون إعادة استضافة PDF/HTML أو نسخ النص للجمهور إلا بإذن خطي مسبق أو في حدود الاستخدام الشخصي/الاقتباس المحدود",
+    "استبدال common.UA (أو تجاوزها لـ sba) بوكيل وصفي من نوع t3meem-archive/1.0 (المعرف باسم الأرشيف)",
+    "تعطيل insecure_fallback (curl -k) لـ sba أو تقييده بعدم وجود سقوط TLS لأن الشهادة صالحة",
+    "إضافة فحص robots.txt وCrawl-delay قبل جلب روابط sba في common.py/inspect_websites.py"
+  ],
+  "mitigations": [
+    "الإبقاء على عدد الطلبات منخفضًا: pageSize=100 (13 صفحة كحد أقصى) واستخدام الكاش 900 ثانية وretries=1 وعدم تشغيل حصد متكرر لـ sba",
+    "الاعتماد على الواجهة الرسمية api.sba.gov.sa فقط وعدم استخدام أي مسارات داخلية أو تجاوزات",
+    "توثيق إسناد الهيئة السعودية للمحامين ورابط المصدر الرسمي لكل عنصر منشور مستقبلًا، والنظر في التواصل مع الهيئة (DMO@sba.gov.sa) بخصوص بند الروابط/النشر إن أُضيف محتوى sba"
+  ],
+  "evidence": [
+    {
+      "url": "https://sba.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /",
+      "note": "HTTP 200 text/plain 23 بايت؛ لا توجد Disallow ولا Crawl-delay؛ Allow: / يطابق كل المسارات المستخدمة."
+    },
+    {
+      "url": "https://api.sba.gov.sa/robots.txt",
+      "quote": "HTTP/2 404\ncontent-length: 0",
+      "note": "لا ملف robots.txt على مضيف الـ API (4xx)؛ وفق RFC 9309 يجوز افتراض عدم وجود قيود على /api/news و/api/news/search و/api/news/{id}."
+    },
+    {
+      "url": "https://sba.gov.sa/assets/endpoints-BNI_EvB-.js",
+      "quote": "var t=`https://api.sba.gov.sa`... e.get(`/api/news`,t)... `/api/news/${t}`... `/api/news/search`",
+      "note": "الحزمة الرسمية للموقع تحدد مضيف الـ API والمسارات الثلاثة؛ يؤكد أن الواجهة عامة ورسمية وليست داخلية."
+    },
+    {
+      "url": "https://sba.gov.sa/assets/routes-Bngb2Vll.js",
+      "quote": "باستخدامك لبوابة الهيئة السعودية للمحامين، تقر بالامتناع عما يلي: ... استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة السعودية للمحامين. ... القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية لبوابة الهيئة السعودية للمحامين.",
+      "note": "شروط الاستخدام (سياسة الاستخدام وإخلاء المسؤولية) داخل حزمة routes؛ لا منع صريح للحصد الآلي لكن تمنع تعطيل التشغيل والحمل غير المعقول."
+    },
+    {
+      "url": "https://sba.gov.sa/assets/routes-Bngb2Vll.js",
+      "quote": "باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة السعودية للمحامين أو أي من محتوياتها، أو عرض أي منها في إطار. ... يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة السعودية للمحامين قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار",
+      "note": "بند الروابط من وإلى البوابة يشترط موافقة مسبقة للروابط/الإطار؛ يرفع درجة الحذر عند حفظ روابط source."
+    },
+    {
+      "url": "https://sba.gov.sa/assets/routes-Bngb2Vll.js",
+      "quote": "وباستثناء ما يبين خلاف ذلك، لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة السعودية للمحامين بالمملكة العربية السعودية. ويمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.",
+      "note": "بند حقوق الملكية: يحظر النسخ والتوزيع والنشر العام/التجاري دون موافقة خطية مسبقة ويمنع التعديل؛ يقتضي عدم إعادة نشر محتوى sba علنًا دون إذن."
+    },
+    {
+      "url": "https://sba.gov.sa/assets/routes-Bngb2Vll.js",
+      "quote": "إن بوابة الهيئة السعودية للمحامين والخدمات والمعلومات والمواد والوظائف المتاحة بها ... تُوفر لاستخدامكم الشخصي “كما هي” و”كما هي متاحة” دون أي إقرار أو وعود أو ضمانات من أي نوع.",
+      "note": "بند التنازل عن المطالبات يحدد الاستخدام الشخصي للمواد؛ دليل إضافي على قيد الاستخدام الشخصي."
+    },
+    {
+      "url": "https://api.sba.gov.sa/api/news?page=1&pageSize=1",
+      "quote": "{\"success\":true,\"data\":{\"items\":[{\"id\":\"cb72a047-c51a-4a71-b1e1-c11303bb214d\",\"titleAr\":\"وزير العدل يستعرض توجهات تطوير قطاع المحاماة ويدشّن عددًا من المشاريع والخدمات\"",
+      "note": "HTTP 200 application/json; charset=utf-8؛ يعمل مع UA البروفايل/common.UA ومع وكيل وصفي t3meem-archive/1.0 ومع UA فارغ، وبلا ترويسات مخصصة."
+    },
+    {
+      "url": "https://api.sba.gov.sa/api/news/search?q=%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85",
+      "quote": "{\"success\":true,\"data\":{\"items\":[{\"newsId\":\"21d0ce36-956b-453d-a2f3-7fb256c2f318\",\"titleAr\":\"تتيح الهيئة السعودية للمحامين الاطلاع على تشريعات مهنة المحاماة، والتعاميم ذات الصلة الصادرة من وزارة العدل\"",
+      "note": "HTTP 200 application/json؛ نقطة البحث الرسمية تعمل كما هو موثق في البروفايل."
+    },
+    {
+      "url": "https://api.sba.gov.sa/api/news/cb72a047-c51a-4a71-b1e1-c11303bb214d",
+      "quote": "HTTP 200 application/json; charset=utf-8 4616 bytes",
+      "note": "نقطة التفاصيل بالمعرّف تعمل وتعرض النص الكامل؛ نفس المسار المستخدم في البروفايل."
+    },
+    {
+      "url": "https://sba.gov.sa/docs/law-of-practice.pdf",
+      "quote": "HTTP 200 application/pdf 446420 bytes",
+      "note": "ملف PDF رسمي ضمن discovered؛ غير محصود بواسطة السكربت حاليًا ولا يوجد في الأرشيف."
+    },
+    {
+      "url": "https://sba.gov.sa/ar/authority/strategies-policies/policies/usage-disclaimer",
+      "quote": "HTTP 200 text/html 6991 bytes (SPA shell)",
+      "note": "مسار صفحة سياسة الاستخدام وإخلاء المسؤولية يعيد قوقعة SPA الثابتة (6991 بايت)؛ النص الفعلي يُحمَّل من حزمة routes-Bngb2Vll.js المذكورة أعلاه."
+    }
+  ]
+}
