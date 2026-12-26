@@ -1,0 +1,290 @@
+{
+  "id": "gae",
+  "authority": "الهيئة العامة للترفيه",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع الهيئة العامة للترفيه (gea.gov.sa → www.gea.gov.sa) عبر بروفايل gae.json، ومدخل authorities.json، وdocs/fetch/gae.md، والسكربتات المشتركة common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt على www.gea.gov.sa يعيد HTTP 200 برسالة User-agent: * / Allow: / وSitemap فقط (كل Disallow معلّقة) بلا Crawl-delay؛ وفق RFC 9309 فإن جميع المسارات المستخدمة (regulations/news/sitemap/api/News/GetNews/media/*.pdf و/gea.gov.sa/) مسموحة، وTLS صالح دون -k (ssl_verify_result=0). لكن الموقع خلف Cloudflare WAF يرد 403 «تعذر الوصول إلى الصفحة» لكل UA متصفح/curl، والبروفايل يتجاوزه بترويسة User-Agent منتحلة لـ Googlebot لكل fetch_urls بما فيها PDF وواجهة الأخبار؛ كما لا يوجد فحص robots/Crawl-delay برمجيًا. شروط الاستخدام الرسمية (القسم 9 حقوق الملكية) تقصر الاستفادة على الاستخدام الشخصي غير الربحي وتمنع صراحةً البيع/الترخيص/التعديل/النسخ/الطباعة/التحميل/الإعلان/التوزيع/العرض العام/الأعمال المشتقة للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة، وتمنع القسم 2 «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة». الأرشيف حاليًا لا يحوي أي عنصر أو ملف من gae (link-only/بيانات وصفية فقط في البروفايل)، فلا توجد إعادة استضافة علنية قائمة الآن؛ الحكم conditional بشرط إزالة انتحال Googlebot، وإضافة تطبيق robots، والإبقاء link-only وعدم إعادة نشر PDF/HTML/نصوص علنًا دون إذن كتابي مسبق.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/gae.json — fetch_urls الثلاثة (regulations ar/en، news، sitemap) + sitemap.xml/llms.txt الموثقان",
+      "strategy": "html-with-headers",
+      "urls": [
+        "https://www.gea.gov.sa/ar/regulations/",
+        "https://www.gea.gov.sa/en/regulations/",
+        "https://www.gea.gov.sa/ar/media-center/news/",
+        "https://www.gea.gov.sa/sitemap-ar-sa.xml",
+        "https://www.gea.gov.sa/sitemap.xml",
+        "https://www.gea.gov.sa/llms.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gea.gov.sa/robots.txt عبر ترويسة Googlebot (نفس UA البروفايل) يعيد HTTP 200 text/plain، 1,279 بايت منقولة gzip / 2,776 بايت مفكوكة، Last-Modified Wed, 24 Jun 2026 15:05:54 GMT. القواعد النشطة فقط: «User-agent: *» و«Allow: /» و«Sitemap: https://www.gea.gov.sa/sitemap.xml»؛ جميع أسطر Disallow معلّقة بـ #، ولا يوجد Crawl-delay. وفق RFC 9309 longest-match فإن Allow: / هو القاعدة المطابقة الوحيدة لكل المسارات المستخدمة: /ar/regulations/ و/en/regulations/ و/ar/media-center/news/ و/sitemap-ar-sa.xml و/sitemap.xml و/llms.txt و/api/News/GetNews و/media/<id>/<slug>.pdf، وكلها Allowed لكل UA مطابق لـ * (بما فيه common.UA وUA Googlebot في البروفايل). ملاحظة مهمة: نفس robots.txt يعيد HTTP 403 text/html (صفحة WAF «تعذر الوصول إلى الصفحة | Access Unavailable») مع Chrome/122 أو curl، لذلك scripts التي تستخدم common.UA لا تستطيع حتى قراءة robots.txt. الجلب الحي بـ Googlebot UA: /ar/regulations/ 200 HTML 111,660 حرفًا (6 روابط PDF)، /en/regulations/ 200 HTML 97,569 حرفًا (نفس 6 PDFs)، /ar/media-center/news/ 200 HTML 149,040 حرفًا، /sitemap-ar-sa.xml 200 application/xml 247,866 حرفًا (1,750 <loc>، 1,556 أخبار، 6 announc)، sitemap.xml 200 فهرس يضم ar/en، llms.txt 200 text/plain 6,672 بايت. لا RSS/Atom: /ar/rss.xml و/ar/feed يعيدان 404، ولا مدخل gae في _data/feeds.json.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/",
+        "https://www.gea.gov.sa/en/terms-of-services/",
+        "https://www.gea.gov.sa/ar/privacy-policy/",
+        "https://www.gea.gov.sa/en/privacy-policy/",
+        "https://www.gea.gov.sa/ar/open-data/",
+        "https://www.gea.gov.sa/en/open-data/",
+        "https://www.gea.gov.sa/media/deyblkqb/open-data-policy.pdf"
+      ],
+      "terms_findings": "صفحة شروط الاستخدام الرسمية https://www.gea.gov.sa/ar/terms-of-services/ (HTTP 200 HTML 97,324 بايت؛ آخر تعديل 10/09/2026 9:18 ص) و/en/terms-of-services/ (HTTP 200 HTML 76,518 بايت) تنص في القسم 9 «حقوق الملكية»: «يمكن فقط للأستخدام الشخصي وغير الربحي الاستفادة من المحتويات وأي معلومات منشورة على الموقع ... يُحظر تمامًا بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو طباعة، أو تحميل، أو الإعلان، أو التوزيع، أو العرض العام، أو إعداد أي أعمال مشتقة من أي مواد أو محتويات من هذا الموقع للجمهور أو استخدامها للأغراض التجارية دون الحصول على موافقة خطية مسبقة من الهيئة العامة للترفيه». الإنجليزية: «the content and any published information may only be used for personal, non-profit purposes ... it is strictly prohibited to sell, license, lease, modify, copy, print, download, publish, distribute, publicly display, or prepare derivative works from any materials or content from this Website for public or commercial purposes without prior written consent from General Entertainment Authority». القسم 2 «قيود الاستخدام» يمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للترفيه» (بالإنجليزية: «Use any means, software, or procedure to interfere with or attempt to interfere with the proper functioning of the Website»). لا يرد ذكر صريح لـ scraping/crawling/bots/data mining، لكن بند الملكية الفكرية يمنع صراحةً النسخ والتحميل والنشر والتوزيع والعرض العام والأعمال المشتقة للجمهور أو للأغراض التجارية. سياسة الخصوصية (ar/en، HTTP 200، آخر تحديث 16/1/2025) للبيانات الشخصية ولا تحظر الحصد. صفحة البيانات المفتوحة (ar/en، HTTP 200) تخص مجموعات البيانات المفتوحة وتقول «المبدأ السابع: ترخيص البيانات المفتوحة — تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي والشروط والقيود المفروضة على الاستخدام» وتحيل ملف open-data-policy.pdf (HTTP 200 application/pdf 417,943 بايت)؛ ليست رخصة عامة لصفحات اللوائح أو الأخبار أو ملفات PDF. llms.txt دليل عام للأقسام وليس ترخيص إعادة نشر.",
+      "issues": [
+        "البروفايل يضيف User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html) لكل fetch_urls ليتجاوز Cloudflare WAF الذي يعيد 403 لـ Chrome/curl؛ انتحال Googlebot غير وصفي وغير صادق ولا يذكر t3meem، وrobots.txt نفسه ينص أن Allow لا يتجاوز قواعد Cloudflare/WAF",
+        "بند حقوق الملكية (القسم 9) يمنع النسخ والطباعة والتحميل والنشر والتوزيع والعرض العام والأعمال المشتقة للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة؛ الأرشيف لا يحوي gae حاليًا لكن أي أرشفة/إعادة نشر كاملة مستقبلية لملفات PDF أو صفحات HTML/نصوص ستتعارض معه",
+        "لا يوجد فحص robots.txt أو Crawl-delay برمجيًا في البروفايل أو common.fetch_page؛ والسماح الحالي ناتج فقط من Allow: / العام",
+        "common.UA (Chrome/122) يفشل أمام WAF ويعيد 403 حتى لـ /robots.txt، ما يجعل الفحص البرمجي المستقبلي للـ robots بلا UA صادق غير ممكن دون حل قناة رسمية",
+        "سردية discovered.notes تذكر واجهة POST /api/News/GetNews وروابط PDF، والمطلوب الالتزام الصارم بالإبقاء link-only وعدم إعادة استضافة المحتوى"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "_data/fetch_profiles/gae.json — discovered.circular_urls (6 ملفات PDF رسمية تحت /media/، روابط فقط)",
+      "strategy": "static-pdf",
+      "urls": [
+        "https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf",
+        "https://www.gea.gov.sa/media/dfqnzbzu/licensing-and-supervision-regulations.pdf",
+        "https://www.gea.gov.sa/media/zufbdxgx/entertainment-and-supporting-activities-requirements.pdf",
+        "https://www.gea.gov.sa/media/kisfso23/recreational-and-supportive-activities-regulations.pdf",
+        "https://www.gea.gov.sa/media/srrjms2s/violations-and-sanctions.pdf",
+        "https://www.gea.gov.sa/media/f1yhtxp1/musical-concerts-and-festivals-requirements.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.gea.gov.sa/robots.txt (HTTP 200 عبر Googlebot UA) يحوي «User-agent: * / Allow: /» فقط بلا Disallow نشط ولا Crawl-delay؛ مسارات /media/<id>/<slug>.pdf مسموحة وفق RFC 9309. الفحص الحي بترويسة Googlebot UA وطلب range 0-1023 أعاد HTTP 206 application/pdf لكل من authority-regulations.pdf وviolations-and-sanctions.pdf (TLS ssl_verify_result=0 دون -k). الصفحتان /ar/regulations/ و/en/regulations/ تعرضان الروابط الستة نفسها. السكربتات لا تنزل PDF تلقائيًا (EXCLUDE_EXT في inspect_websites.py يتضمن .pdf) وهذه الروابط في discovered فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/",
+        "https://www.gea.gov.sa/en/terms-of-services/",
+        "https://www.gea.gov.sa/ar/open-data/",
+        "https://www.gea.gov.sa/media/deyblkqb/open-data-policy.pdf"
+      ],
+      "terms_findings": "ملفات PDF للوائح والضوابط مشمولة ببند حقوق الملكية في شروط الاستخدام (القسم 9) الذي يمنع «نسخ ... طباعة ... تحميل ... الإعلان ... التوزيع أو العرض العام ... للجمهور أو استخدامها للأغراض التجارية دون الحصول على موافقة خطية مسبقة». سياسة البيانات المفتوحة لا تنطبق على هذه اللوائح/الضوابط (تخص مجموعات البيانات المفتوحة فقط). تحميل الملفات أو إعادة استضافتها علنًا يتطلب موافقة كتابية مسبقة أو يبقى رابطًا رسميًا مع إسناد.",
+      "issues": [
+        "تنزيل ملفات PDF كاملة وإعادة نشرها علنًا في الأرشيف قد يخالف بند حقوق الملكية الصريح؛ يجب الإبقاء على روابط المصدر الرسمي فقط أو الحصول على إذن كتابي مسبق",
+        "الجلب المباشر لروابط PDF يتطلب ترويسة Googlebot المنتحلة حالياً لتجاوز WAF",
+        "الروابط في discovered فقط ولا يحملها أي سكربت حاليًا؛ لا توجد أصول PDF محلية للهيئة في المستودع"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "POST https://www.gea.gov.sa/api/News/GetNews — واجهة JSON الرسمية لصفحة الأخبار (discovered.notes فقط، غير مستخدمة في fetch_urls/السكربتات)",
+      "strategy": "api",
+      "urls": [
+        "https://www.gea.gov.sa/api/News/GetNews"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على www.gea.gov.sa (HTTP 200 عبر Googlebot UA) قواعده النشطة «User-agent: * / Allow: /» فقط؛ لا يوجد Disallow: /api/ نشط (كل أسطر Disallow معلّقة). وفق RFC 9309 أطول قاعدة مطابقة لـ /api/News/GetNews هي Allow: / فهي مسموحة. الفحص الحي بـ POST وContent-Type: application/json وجسم {\"Keyword\":\"\",\"NewsType\":null,\"DateFilterBy\":null,\"StartDate\":null,\"EndDate\":null,\"SortBy\":0,\"CurrentPage\":1} أعاد HTTP 200 application/json (12,641 بايت منقولة/46,856 بايت مفكوكة) بالمفاتيح items (9 عناصر) وpagesCount=186 وpageNumber=1 وpageSize=9 وtotalCount=1673. الواجهة غير موجودة في fetch_urls ولا يستدعيها أي سكربت (inspect_websites/verify يقرآن fetch_urls فقط).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/",
+        "https://www.gea.gov.sa/en/terms-of-services/",
+        "https://www.gea.gov.sa/ar/privacy-policy/"
+      ],
+      "terms_findings": "لا توجد شروط API مستقلة منشورة؛ تسري شروط الاستخدام العامة على الموقع، وبند حقوق الملكية (القسم 9) يمنع النسخ/التحميل/النشر/التوزيع للجمهور أو للأغراض التجارية دون موافقة خطية. الواجهة عامة وتستدعيها صفحة الأخبار الرسمية لنفس الموقع (ليست SharePoint _api ولا _next/data ولا Strapi ولا search proxy خارجي)، لكنها غير مذكورة في شروط API ولا في robots بشكل خاص؛ يجب عدم تحميلها بضغط عالٍ والاكتفاء بجلب الصفحات الرسمية أعلاه إن أمكن.",
+      "issues": [
+        "واجهة POST غير موثقة بشروط API عامة؛ استخدامها الكثيف (186 صفحة لـ 1,673 عنصرًا بحجم 9) قد يلامس بند الاعتراض/التحميل غير المعقول أو يتجاوز غرض الاستخدام الشخصي غير الربحي",
+        "لا تستخدمها أي سكربتات حالياً؛ إن استُخدمت مستقبلاً فيجب أن تحترم robots (مسموحة حالياً) والوتيرة المنخفضة والكاش وعدم إعادة نشر المحتوى كاملاً",
+        "تتطلب ترويسة Googlebot المنتحلة حالياً لتجاوز WAF"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + monitor.py — الجالب المشترك والفحص الدوري لبروفايل gae (listing + 3 fetch_urls + discovery)",
+      "strategy": "html-with-headers",
+      "urls": [
+        "https://gea.gov.sa/",
+        "https://www.gea.gov.sa/ar/",
+        "https://www.gea.gov.sa/ar/regulations/",
+        "https://www.gea.gov.sa/ar/media-center/news/",
+        "https://www.gea.gov.sa/sitemap-ar-sa.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات المذكورة مسموحة وفق robots.txt على www.gea.gov.sa (HTTP 200 عبر Googlebot UA): User-agent: * / Allow: / بلا Disallow نشط ولا Crawl-delay؛ gea.gov.sa/robots.txt يحوّل 301 إلى www.gea.gov.sa/robots.txt ويعيد 200 بنفس المحتوى. common.py وinspect_websites.py وmonitor.py لا يقرؤون robots.txt برمجيًا. ملاحظة: common.UA (Chrome/122) يعيد 403 WAF حتى على robots.txt، بينما البروفايل يمرر Googlebot UA لكل source. inspect_websites.py يجلب مصادر البروفايل الثلاثة، ثم يتبع حتى صفحتين داخليتين مكتشفتين عبر common.fetch_page بدون ترويسات البروفايل (أي بـ common.UA) فتصطدم بـ WAF 403؛ monitor.py ينادي iw.run(threads=12, follow=2) على مستوى جميع الجهات، والطلبات الفعلية لـ gae قليلة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/",
+        "https://www.gea.gov.sa/en/terms-of-services/"
+      ],
+      "terms_findings": "الفحص الحالي يرث انتحال Googlebot UA ويتجاوز WAF بدل تعريف t3meem بصدق؛ يتطلب استبدال UA بوكيل وصفي وطلب إذن/قناة رسمية إن رفض WAF. بند «عدم الاعتراض» والقسم 9 (منع النسخ/التحميل/النشر) ينطبقان. الوتيرة منخفضة: كاش TTL=900 ثانية، retries=1، timeout 20-35s، معالجة مصادر الجهة تسلسليًا، EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا، لكن لا يوجد حد معدل/مهلة صريح لكل مضيف. TLS صالح دون -k (ssl_verify_result=0؛ tls_insecure=false في inspection_state/authority_probe)، مع بقاء insecure_fallback=True خطرًا كامنًا عامًا غير مفعّل لـ gae.",
+      "issues": [
+        "common.UA = Chrome/122 متصفح مزيف غير وصفي، والبروفايل يستبدله بترويسة Googlebot منتحلة لكل fetch_urls لتجاوز Cloudflare WAF",
+        "inspect_websites.py يتبع روابط داخلية مكتشفة بدون ترويسات البروفايل (common.UA) فتفشل 403 أمام WAF؛ يجب ألا يُفسر الفشل كغياب محتوى",
+        "غياب فحص robots.txt/Crawl-delay برمجيًا في common.fetch_page وinspect_websites.py وmonitor.py",
+        "threads=12 على مستوى كل الجهات وبلا فاصل زمني لكل طلب/مضيف؛ الحمل الحالي منخفض لكن يجب إضافة حد معدل مهذب",
+        "insecure_fallback=True في common.fetch_page قد يسقط تلقائيًا إلى curl -k عند أخطاء شهادة لأي مضيف مستقبلاً (غير مفعّل لـ gae حالياً)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "verify_site_profile.py --live — إثبات حي لمصادر بروفايل gae الثلاثة",
+      "strategy": "live-proof",
+      "urls": [
+        "https://www.gea.gov.sa/ar/regulations/",
+        "https://www.gea.gov.sa/ar/media-center/news/",
+        "https://www.gea.gov.sa/sitemap-ar-sa.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الثلاثة (fetch_urls) مسموحة في robots.txt على www.gea.gov.sa (HTTP 200 عبر Googlebot UA، Allow: /، لا Crawl-delay) ولا يفحص verify_site_profile.py robots برمجيًا. الفحص الحي الفعلي أعاد: [OK] gae (الهيئة العامة للترفيه) | http=200 bytes=113098 candidates=0 kw=1 — live=True.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/"
+      ],
+      "terms_findings": "ثلاثة طلبات GET فقط لكل إثبات (force=True يتجاوز الكاش) ولا ينزل PDF؛ يرث ترويسة Googlebot المنتحلة من البروفايل ولا يفحص robots. الحمل خفيف ولا يخالف بند الاعتراض/التحميل غير المعقول، لكن انتحال UA وعدم فحص robots يتطلبان تغييرًا.",
+      "issues": [
+        "force=True يجلب المصادر الثلاثة في كل تحقق دون فحص robots/Crawl-delay",
+        "يرث User-Agent المنتحل Googlebot من البروفايل"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (listing) + probe_authorities.py + inspection_state.json/authority_probe.json — فحص الإدراج gea.gov.sa",
+      "strategy": "html-listing",
+      "urls": [
+        "https://gea.gov.sa/",
+        "https://www.gea.gov.sa/ar/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://gea.gov.sa/robots.txt يحوّل 301 إلى https://www.gea.gov.sa/robots.txt (HTTP 200 text/plain عبر Googlebot UA، 2,776 بايت مفكوكة، Allow: /، لا Crawl-delay). الإدراج https://gea.gov.sa/ يحوّل 301/302 إلى https://www.gea.gov.sa/ar/ وكلاهما مسموح. مع Chrome/122 أو curl يعيد الإدراج/robots 403 WAF «تعذر الوصول إلى الصفحة»؛ authority_probe.json يسجل ok=false http_status=200 error=blocked_waf tls_insecure=false، وinspection_state.gae يسجل checked 2026-12-22 status=failed http_status=403 error=http_403 pages=[] (سجل سابق قبل/بدون ترويسة البروفايل).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/",
+        "https://www.gea.gov.sa/en/terms-of-services/"
+      ],
+      "terms_findings": "لا يوجد تجاوز CAPTCHA/تسجيل دخول/paywall؛ الحجب هو Cloudflare WAF على UA. الشروط تنطبق على الوصول للموقع؛ انتحال Googlebot لتجاوز الحجب يلامس بند الاعتراض/السلوك غير الصادق. التحقق الحي: Chrome/122 وcurl → HTTP 403 text/html (580 بايت منقولة/1,410 مفكوكة)؛ Googlebot UA → HTTP 200 text/html 21,693 بايت منقولة/123,824 مفكوكة النهائي /ar/.",
+      "issues": [
+        "probe_authorities.py وinspection fallback يستخدمان common.UA (Chrome/122) فيُحجبان 403 WAF؛ السجل الحالي failed/bloked_waf",
+        "لا يوجد UA وصفي صادق ولا ترويسة جهة اتصال",
+        "مدخل authorities.json method=manual ويعتمد على sweep_log للحداثة؛ هذا ليس مخالفة لكنه يخفي أن profile الجديد صار يجلب الموقع آليًا بترويسة Googlebot"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/sweep_log.json + _data/coverage.json — سجل يدوي auth:gae بلا اتصال شبكي",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://gea.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "coverage_audit.py لا يجلب gea.gov.sa/www.gea.gov.sa مباشرةً؛ يقرأ _data/sweep_log.json و_data/inspection_state.json فقط. مدخل auth:gae في coverage.json (checked 2026-12-21) يسجل مرشحًا واحدًا مستبعدًا «لا تعاميم داخل النافذة؛ مشروع اللائحة التنفيذية لنظام الأنشطة الترفيهية استطلاع (29 نوفمبر) مستبعد»، وsweep_log.gae (checked 2026-12-21، found=[]) مطابق. الرابط المسجل https://gea.gov.sa/ مسموح في robots.txt على www.gea.gov.sa (HTTP 200 عبر Googlebot UA، Allow: /، لا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.gea.gov.sa/ar/terms-of-services/"
+      ],
+      "terms_findings": "لا ينفذ أي طلب شبكي لـ gae ولا يعيد نشر محتوى؛ لا يخالف أي بند. السجل اليدوي يؤكد عدم وجود عناصر gae في الأرشيف الحالي.",
+      "issues": [
+        "التغطية تعتمد على سجل يدوي/مخزّن ولا تتحقق برمجيًا من robots قبل أي فحص مستقبلي (لا مخالفة فعلية)"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "النطاق: المضيفان المستخدمان هما gea.gov.sa (يحوّل إلى www.gea.gov.sa) وwww.gea.gov.sa؛ لا توجد مضيفات أخرى ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy. جرد المسارات الحية: /ar/regulations/ و/en/regulations/ (6 روابط PDF لكل منهما)، /ar/media-center/news/، /sitemap-ar-sa.xml (1,750 رابطًا: 1,556 أخبار و6 announc)، /sitemap.xml (فهرس ar/en)، /llms.txt، POST /api/News/GetNews (JSON رسمي، pagesCount=186، pageSize=9، totalCount=1673)، 6 ملفات PDF تحت /media/<id>/<slug>.pdf، والإدراج gea.gov.sa/ → /ar/.",
+    "لا توجد خلاصات RSS/Atom ولا تعاميم مخصصة: /ar/rss.xml و/ar/feed يعيدان 404، و/ar/circulars يعيد 404؛ لا مدخل gae في _data/feeds.json (6 خلاصات لجهات أخرى فقط) ولا feeds في authority_probe.json.",
+    "robots.txt على www.gea.gov.sa (وgea.gov.sa عبر 301) يعيد HTTP 200 text/plain (2,776 بايت مفكوكة، 1,279 منقولة gzip، Last-Modified Wed, 24 Jun 2026 15:05:54 GMT) عبر ترويسة Googlebot. القواعد النشطة: «User-agent: *» و«Allow: /» و«Sitemap: https://www.gea.gov.sa/sitemap.xml» فقط؛ كل Disallow معلّق. لا Crawl-delay. وفق RFC 9309 longest-match جميع المسارات المستخدمة (بما فيها /api/News/GetNews و/media/*.pdf) Allowed لكل UA مطابق لـ *.",
+    "robots.txt يعيد HTTP 403 text/html (580 بايت منقولة/1,410 مفكوكة، صفحة «تعذر الوصول إلى الصفحة | Access Unavailable») مع Chrome/122 أو curl، فلا يستطيع common.UA قراءة robots أصلاً؛ robots عبر Googlebot UA فقط هو 200. ملف robots نفسه يحذر: «This file controls crawl DIRECTIVES only. It does NOT override Cloudflare/WAF bot rules. If a crawler is challenged or blocked at the edge, the \"Allow\" rules below have no effect».",
+    "الموقع خلف Cloudflare WAF: Chrome/122 وcurl يحصلان على HTTP 403 لكل الصفحات (منها /ar/terms-of-services/ و/robots.txt)؛ Googlebot UA يحصل على HTTP 200. البروفايل يرسل «User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)» مع كل fetch_urls (regulations/news/sitemap) ويوصي بإرساله مع PDF؛ هذا انتحال صريح لعناكب Google وغير وصفي ولا يذكر t3meem أو جهة اتصال. TLS سليم دون -k (ssl_verify_result=0 لجميع الفحوص الحية؛ tls_insecure=false).",
+    "شروط الاستخدام الرسمية موجودة في تذييل الموقع: https://www.gea.gov.sa/ar/terms-of-services/ و/en/terms-of-services/ (HTTP 200 HTML 97,324/76,518 بايت، آخر تعديل 10/09/2026)، و/ar/privacy-policy/ و/en/privacy-policy/ (HTTP 200، آخر تحديث 16/1/2025). القسم 9 «حقوق الملكية» يقصر الاستفادة على «الاستخدام الشخصي وغير الربحي» ويمنع «بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو طباعة، أو تحميل، أو الإعلان، أو التوزيع، أو العرض العام، أو إعداد أي أعمال مشتقة ... للجمهور أو استخدامها للأغراض التجارية دون الحصول على موافقة خطية مسبقة». الإنجليزية: «strictly prohibited to sell, license, lease, modify, copy, print, download, publish, distribute, publicly display, or prepare derivative works ... for public or commercial purposes without prior written consent».",
+    "القسم 2 «قيود الاستخدام» في الشروط يمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للترفيه» (بالإنجليزية «Use any means, software, or procedure to interfere with or attempt to interfere with the proper functioning of the Website»). لا يرد منع صريح بكلمة scraping/crawling/bots/data mining، لكن تجاوز WAF بانتحال Googlebot وعدم فحص robots يلامسان هذا البند روحًا ومبدأ الشفافية.",
+    "صفحة البيانات المفتوحة https://www.gea.gov.sa/ar/open-data/ و/en/open-data/ (HTTP 200) وسياسة open-data-policy.pdf (HTTP 200 application/pdf 417,943 بايت) تخص مجموعات البيانات المفتوحة وتقول «المبدأ السابع: ترخيص البيانات المفتوحة — تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي والشروط والقيود المفروضة على الاستخدام»؛ لا تنطبق على اللوائح أو الأخبار أو ملفات PDF. llms.txt (HTTP 200 text/plain 6,672 بايت) دليل أقسام وليس رخصة إعادة نشر.",
+    "سلوك الجالب: لا CAPTCHA/تسجيل دخول/paywall/تجاوز TLS؛ TLS صالح دون -k. لكن common.UA = Chrome/122 مزيف، والبروفايل يستبدله بترويسة Googlebot منتحلة لكل المصادر. لا قراءة لـ robots.txt أو تطبيق Crawl-delay برمجيًا في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/probe_authorities.py. الوتيرة منخفضة: كاش 900 ثانية، retries=1، timeout 20-35s، معالجة مصادر الجهة تسلسليًا، EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا، monitor threads=12 على مستوى كل الجهات بلا حد معدل صريح لكل مضيف؛ inspect يتبع حتى صفحتين مكتشفتين بـ common.UA فتفشلان 403.",
+    "الواجهة POST /api/News/GetNews تعمل حيًا (HTTP 200 application/json، 9 عناصر/صفحة، 186 صفحة، 1,673 عنصرًا) وهي واجهة رسمية على نفس المضيف تستدعيها صفحة الأخبار، وليست في fetch_urls ولا يستدعيها أي سكربت حاليًا؛ لا توجد شروط API مستقلة، وrobots يسمح بها (Allow: / مع عدم وجود Disallow /api/ نشط). يجب عدم تحميلها بضغط أو إعادة نشر محتواها كاملاً.",
+    "الأرشيف الحالي لا يحوي أي عنصر مصدره gea.gov.sa/www.gea.gov.sa في _data/circulars.json (50 عنصرًا، 0 gae) أو _data/manual_items.json (29 عنصرًا، 0 gae) ولا توجد ملفات/أصول gae في المستودع (assets غير موجود)؛ البروفايل يحفظ روابط وبيانات وصفية فقط. لذلك لا توجد إعادة استضافة علنية قائمة الآن (لا أساس لـ noncompliant)، لكن أي تنزيل ونشر علني لاحق لملفات PDF أو لقطات HTML/نصوص كاملة يتطلب موافقة خطية مسبقة بموجب القسم 9.",
+    "المجمّعات: gae غير موجود في _data/bawadir_window.json ولا _data/arbiter_items.json ولا _data/watch_state.json (0 ذكر لـ gae/gea.gov.sa/الترفيه)، ومدخل authorities.json لا يحمل bawadir_id أو coverage_sources؛ لذلك لا توجد مكوّنات arbiter/bawadir/rufof ضمن هذا التدقيق ولا خرق GLOBAL/SHARED مرتبط بهذه الجهة."
+  ],
+  "required_changes": [
+    "إزالة ترويسة User-Agent المنتحلة «Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)» من fetch_urls في البروفايل، واستبدال common.UA المزيف (Chrome/122) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+contact/URL)» يوضح الغرض وجهة الاتصال؛ وعدم انتحال Googlebot أو أي متصفح لتجاوز Cloudflare WAF. إن رفض WAF الوكيل الصادق فيجب طلب إذن/قناة رسمية من الهيئة أو الاكتفاء بالروابط الرسمية دون تخفي.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 longest-match وCrawl-delay برمجيًا قبل كل طلب في common.fetch_page (ولكل مضيف)، واستخدامه في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، مع تسجيل حالة عدم إمكانية قراءة robots بسبب WAF بدل تجاهلها.",
+    "الإبقاء على gae link-only: عدم تنزيل أو إعادة نشر ملفات PDF أو لقطات HTML كاملة أو نصوص مستنسخة أو أعمال مشتقة علنًا دون الحصول على موافقة خطية مسبقة من الهيئة العامة للترفيه وفق القسم 9؛ الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد الهيئة وعدم تعديل المحتوى أو الإيحاء برعاية رسمية.",
+    "عدم استخدام واجهة POST /api/News/GetNews أو روابط PDF آليًا بكثافة دون مراجعة؛ إن استُخدمت واجهة الأخبار الرسمية مستقبلاً فيجب احترام robots (مسموحة حاليًا) والوتيرة المنخفضة والكاش وعدم إعادة نشر content كاملاً، وتفضيل الصفحات HTML المعلنة إن كانت كافية.",
+    "جعل insecure_fallback صريحًا ومسجلًا لكل مضيف بدل السقوط الصامت إلى curl -k (لم يُفعّل لـ gae حالياً لكن TLS سليم دون -k)، وإضافة حد معدل/مهلة مهذبة لكل مضيف وعدم توسيع الزحف أو زيادة threads/طلبات gae."
+  ],
+  "mitigations": [
+    "الإبقاء على الحجم الحالي المنخفض: 3 مصادر بروفايل + حتى صفحتين مكتشفتين، كاش TTL=900 ثانية، retries=1، timeout 20-35s، معالجة مصادر الجهة تسلسليًا، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا.",
+    "الحفاظ على التحقق الصارم من TLS بدون -k (ssl_verify_result=0؛ tls_insecure=false في inspection_state/authority_probe) وعدم تفعيل insecure_fallback لـ gae.",
+    "توثيق أن الأرشيف لا يحوي أي عنصر أو أصل من gea.gov.sa/www.gea.gov.sa حاليًا، ومراجعة بند حقوق الملكية قبل أي إضافة مستقبلية؛ أي أرشفة كاملة تتطلب موافقة كتابية مسبقة.",
+    "إبراز إسناد «الهيئة العامة للترفيه (GEA)» ورابط المصدر الرسمي (صفحة/PDF) في أي عرض مستقبلي، وعدم الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "مراجعة robots.txt (آخر تعديل 24 يونيو 2026) وشروط الاستخدام (آخر تعديل 10 سبتمبر 2026) وسياسة البيانات المفتوحة دوريًا وتسجيل نتيجة الفحص في _data/sweep_log.json قبل أي توسيع، والالتزام بأن سياسة البيانات المفتوحة لا ترخص اللوائح/الأخبار/PDF."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.gea.gov.sa/robots.txt",
+      "quote": "# Policy: public content is open to all reputable search-engine and AI\n# crawlers. AI / LLM guidance file: https://www.gea.gov.sa/llms.txt\n...\nUser-agent: *\nAllow: /\n# Disallow: /search\n# Disallow: /*?*q=\n...\nSitemap: https://www.gea.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain عبر Googlebot UA (1,279 بايت منقولة gzip / 2,776 بايت مفكوكة، Last-Modified Wed, 24 Jun 2026 15:05:54 GMT). كل Disallow معلّقة؛ لا Crawl-delay؛ لا قواعد UA خاصة. gea.gov.sa/robots.txt يحوّل 301 إلى هذا العنوان."
+    },
+    {
+      "url": "https://www.gea.gov.sa/robots.txt",
+      "quote": "IMPORTANT: This file controls crawl DIRECTIVES only. It does NOT override\n# Cloudflare/WAF bot rules. If a crawler is challenged or blocked at the edge,\n# the \"Allow\" rules below have no effect.",
+      "note": "نص robots.txt نفسه يوضح أن Allow لا يتجاوز Cloudflare/WAF؛ ومع Chrome/122 أو curl يعيد robots.txt HTTP 403 text/html 580 بايت منقولة/1,410 مفكوكة «تعذر الوصول إلى الصفحة | Access Unavailable» بينما Googlebot UA يعيد 200."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/terms-of-services/",
+      "quote": "جميع المواد المتوفرة على هذا الموقع ... محمية بموجب حقوق النشر والعلامات التجارية ... يمكن فقط للأستخدام الشخصي وغير الربحي الاستفادة من المحتويات وأي معلومات منشورة على الموقع ... ولذلك يُحظر تمامًا بيع، أو ترخيص، أو تأجير، أو تعديل، أو نسخ، أو طباعة، أو تحميل، أو الإعلان، أو التوزيع، أو العرض العام، أو إعداد أي أعمال مشتقة من أي مواد أو محتويات من هذا الموقع للجمهور أو استخدامها للأغراض التجارية دون الحصول على موافقة خطية مسبقة من الهيئة العامة للترفيه في المملكة العربية السعودية",
+      "note": "HTTP 200 HTML 97,324 بايت، القسم 9 «حقوق الملكية»، آخر تعديل 10/09/2026 9:18 ص. بند صريح يمنع النسخ والتحميل والنشر والتوزيع والعرض العام والأعمال المشتقة للجمهور أو تجاريًا دون موافقة كتابية."
+    },
+    {
+      "url": "https://www.gea.gov.sa/en/terms-of-services/",
+      "quote": "the content and any published information may only be used for personal, non-profit purposes ... Therefore, it is strictly prohibited to sell, license, lease, modify, copy, print, download, publish, distribute, publicly display, or prepare derivative works from any materials or content from this Website for public or commercial purposes without prior written consent from General Entertainment Authority in the Kingdom of Saudi Arabia.",
+      "note": "HTTP 200 HTML 76,518 بايت؛ النسخة الإنجليزية من القسم 9 (Intellectual Property Rights)."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/terms-of-services/",
+      "quote": "باستخدامك لموقع الهيئة العامة للترفيه، تقر بالامتناع عما يلي: ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للترفيه.",
+      "note": "القسم 2 «قيود الاستخدام»؛ الإنجليزية: «Use any means, software, or procedure to interfere with or attempt to interfere with the proper functioning of the Website». لا يذكر صراحة scraping/crawling/bots/data mining."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/privacy-policy/",
+      "quote": "تم اجراء آخر تحديث على سياسة الخصوصية بتاريخ 16/1/2025م.",
+      "note": "HTTP 200 HTML 112,102 بايت؛ سياسة الخصوصية للبيانات الشخصية وحقوق أصحاب البيانات ولا تحظر الحصد الآلي أو إعادة نشر محتوى الموقع. النسخة الإنجليزية /en/privacy-policy/ HTTP 200 HTML 100,372 بايت."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/open-data/",
+      "quote": "تتيح الهيئة العامة للترفيه من خلال هذه الصفحة بياناتها المفتوحة لجميع المستفيدين ... المبدأ السابع: ترخيص البيانات المفتوحة — تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي والشروط والقيود المفروضة على الاستخدام.",
+      "note": "HTTP 200 HTML 83,173 بايت (و/en/open-data/ 200 HTML 78,097 بايت)؛ تحيل open-data-policy.pdf (HTTP 200 application/pdf 417,943 بايت). تخص البيانات المفتوحة وليست رخصة للوائح أو الأخبار أو PDFs."
+    },
+    {
+      "url": "https://www.gea.gov.sa/llms.txt",
+      "quote": "This site (www.gea.gov.sa) is the Authority's official bilingual (Arabic/English) portal for corporate information, news, initiatives, events, and access to its digital service platforms.",
+      "note": "HTTP 200 text/plain 6,672 بايت؛ دليل أقسام رسمي يذكر Privacy Policy وTerms of Use وOpen Data، وليس ترخيص إعادة نشر أو شروط استخدام."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/regulations/",
+      "quote": "HTTP 200 text/html 113,098 بايت؛ 6 روابط PDF فريدة تحت /media/<id>/<slug>.pdf",
+      "note": "من fetch_urls الأولى في البروفايل؛ /en/regulations/ 200 HTML 98,910 بايت بنفس الملفات الستة. أسماء الملفات: authority-regulations، licensing-and-supervision-regulations، entertainment-and-supporting-activities-requirements، recreational-and-supportive-activities-regulations، violations-and-sanctions، musical-concerts-and-festivals-requirements."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/media-center/news/",
+      "quote": "HTTP 200 text/html 149,040 بايت",
+      "note": "من fetch_urls؛ صفحة الأخبار/الإعلانات الرسمية. لا PDFs في الصفحة الأولى؛ الأخبار تُحمّل أيضًا عبر واجهة JSON الرسمية POST /api/News/GetNews."
+    },
+    {
+      "url": "https://www.gea.gov.sa/sitemap-ar-sa.xml",
+      "quote": "HTTP 200 application/xml 247,866 بايت؛ 1,750 رابط <loc> منها 1,556 تحت /ar/media-center/news/ و6 عناوين announc",
+      "note": "من fetch_urls؛ لا يسرد /ar/regulations/ ولا ملفات PDF. sitemap.xml الجذر 200 ويعيد فهرس sitemap-ar-sa.xml وsitemap-en-us.xml."
+    },
+    {
+      "url": "https://www.gea.gov.sa/api/News/GetNews",
+      "quote": "POST {\"Keyword\":\"\",\"NewsType\":null,\"DateFilterBy\":null,\"StartDate\":null,\"EndDate\":null,\"SortBy\":0,\"CurrentPage\":1} -> HTTP 200 application/json؛ items=9، pagesCount=186، pageNumber=1، pageSize=9، totalCount=1673",
+      "note": "واجهة JSON رسمية بنفس المضيف مذكورة في discovered.notes فقط ولا يستدعيها أي سكربت؛ robots Allow: / بلا Disallow /api/ نشط؛ لا شروط API مستقلة."
+    },
+    {
+      "url": "https://www.gea.gov.sa/media/xp4ha35n/authority-regulations.pdf",
+      "quote": "HTTP 206 application/pdf (range 0-1023, 1,024 bytes)",
+      "note": "عينة من 6 PDFs في discovered.circular_urls؛ violations-and-sanctions.pdf أعاد 206 application/pdf أيضًا. ملفات PDF لا تنزلها السكربتات آليًا (EXCLUDE_EXT) ولا توجد أصول محلية؛ إعادة نشرها الكاملة ممنوعة دون موافقة كتابية."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/terms-of-services/",
+      "quote": "Chrome/122 -> HTTP 403 text/html 580 بايت؛ Googlebot UA -> HTTP 200 text/html 21,433 بايت؛ ssl_verify_result=0 لكليهما",
+      "note": "دليل حي على Cloudflare WAF وحجب UA العادي، وعلى أن TLS سليم دون -k. gea.gov.sa/ -> 403 مع Chrome/122 و200 النهائي /ar/ مع Googlebot UA؛ robots مع curl/Chrome -> 403."
+    },
+    {
+      "url": "https://www.gea.gov.sa/ar/rss.xml",
+      "quote": "HTTP 404؛ /ar/feed -> HTTP 404؛ /ar/circulars -> HTTP 404",
+      "note": "لا توجد خلاصات RSS/Atom ولا قسم تعاميم مخصص؛ _data/feeds.json لا يحوي gae، و_data/circulars.json و_data/manual_items.json لا يحويان أي عنصر gae/www.gea.gov.sa."
+    },
+    {
+      "url": "https://gea.gov.sa/",
+      "quote": "_data/inspection_state.json gae: status=failed, http_status=403, error=http_403 (checked 2026-12-22)؛ authority_probe.json: ok=false, http_status=200, error=blocked_waf, tls_insecure=false؛ sweep_log.gae checked=2026-12-21 found=[]",
+      "note": "الإدراج https://gea.gov.sa/ يحوّل إلى https://www.gea.gov.sa/ar/. مدخل method=manual؛ coverage.json auth:gae مرشح واحد مستبعد «لا تعاميم داخل النافذة»."
+    }
+  ]
+}
