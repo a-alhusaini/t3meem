@@ -1,0 +1,53 @@
+{
+  "id": "moi",
+  "authority": "وزارة الداخلية",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي لوزارة الداخلية (ASP.NET MVC + تطبيق Portal) لا يعرض محتوى صفحات MediaCenter أو الأنظمة والتعليمات في HTML الخادم (الصفحات قشور فارغة تُعبّأ عبر JavaScript)، لكنه يوفّر واجهات JSON رسمية مباشرة ومعلنة في robots.txt: واجهة الوثائق /api/MediaCenter/Documents (11 مستند PDF رسمي عربي على صفحتين، منها تعليمات الحج ووثيقة شروط كاميرات المراقبة ومنع التصوير، وتُحمَّل عبر https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?...) وواجهة الأخبار /api/MediaCenter/News (367 خبرًا/إعلانًا، 37 صفحة × 10 عناصر، تشمل إعلانات تنظيمية وتعليمات الحج والعقوبات). تُستخدم الواجهتان مع sitemap.xml لاكتشاف الروابط، ولا تحتاج ترويسات خاصة ولا TLS غير آمن.",
+  "listing": "https://www.moi.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/Documents?lang=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة JSON رسمية للوثائق الرسمية (HTTP 200، application/json، totalCount=11، pageSize=10، totalPageCount=2). الحقول: id, title, name (اسم ملف PDF), url (نسبي للتحميل: ws=&lid=HomeDocs&iid=<uuid>), createdDate, modifiedDate, isEn. رابط PDF الفعلي = https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?<url> (يعيد application/pdf). الصفحة الثانية عبر ?page=2&lang=ar. مع lang=en تعيد 5 عناصر إنجليزية."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/Documents?page=2&lang=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الثانية من الوثائق (عنصر واحد: «الأسئلة الشائعة المادة 75.pdf»). معامل الترقيم هو page (وليس pageNumber)."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/News?page=1",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة JSON رسمية للأخبار والإعلانات (HTTP 200، totalCount=367، pageSize=10، totalPageCount=37؛ الترقيم عبر ?page=1..37). الحقول: id, pageName (slug), itemId, title, details (HTML), url, imageUrl, createdDate. رابط الخبر: https://www.moi.gov.sa/Pages/MediaCenter/newsDetails/{pageName} أو عرض SPA /Portal/index.html#/media-center/newsDetails/{id}/{pageName}. تُستخدم لالتقاط الإعلانات التنظيمية وتعليمات الحج والعقوبات."
+    },
+    {
+      "url": "https://www.moi.gov.sa/api/MediaCenter/News?page=2",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الثانية من الأخبار/الإعلانات (10 عناصر؛ أكمل الترقيم حتى page=37 لتغطية 367 عنصرًا)."
+    },
+    {
+      "url": "https://www.moi.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية المعلنة في robots.txt (HTTP 200، application/xml، ~238KB، 1528 رابط <loc>) لاكتشاف صفحات الأخبار /Pages/MediaCenter/newsDetails/* وصفحة الأنظمة والتعليمات /Pages/AboutMoi/Rules_Regulations_and_guidelines."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=c69da79f-8620-4c4e-9b3a-f109521166ca",
+      "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=c5d2bf50-959e-4690-bce0-1a28da1b42fe",
+      "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=33c51b03-9da0-4ee9-906b-26e6eec23765",
+      "https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?ws=&lid=HomeDocs&iid=70492a93-903c-4f69-a11a-215deaf386eb",
+      "https://www.moi.gov.sa/Pages/MediaCenter/newsDetails/interior-ministry-publishes-guide-safety",
+      "https://www.moi.gov.sa/Pages/MediaCenter/newsDetails/interior-ministry-announces-punishments-violators"
+    ],
+    "feeds": [],
+    "notes": "الفحص الحي (2026-12-26): https://www.moi.gov.sa/ يحوّل إلى https://moi.gov.sa/Pages/home?lang=ar&... (HTTP 200). robots.txt يسمح بـ / ويستثني معظم /api/ لكنه يعلن صراحة Allow لـ /api/MediaCenter/Documents و/api/MediaCenter/News و/api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs و/api/Events/GetAnnouncements وغيرها، ويعلن Sitemap: https://moi.gov.sa/sitemap.xml. الواجهات المجرَّبة: /api/MediaCenter/Documents?lang=ar أعادت 200 application/json و5421 بايت و10 عناصر من أصل 11 (page=2 تعيد العنصر الأخير)، ومنها «تعليمات وارشادات حج عام 1447» و«وثيقة الشروط - كاميرات المراقبة الأمنية» و«منع تصوير أو نشر أو تداول معلومات...» و«إرشادات المحافظة على أمن وسلامة المعتمرين»؛ و/getMediaByURL على نطاق moi.gov.sa (وكذلك www) أعاد 200 application/pdf بحجم 6969500 بايت للمستند iid=33c51b03-9da0-4ee9-906b-26e6eec23765. /api/MediaCenter/News?page=1 أعادت 200 application/json و34393 بايت وtotalCount=367 وtotalPageCount=37، وبفحص الصفحات 1..37 وُجدت 21 نتيجة بكلمات (تعميم/تعليمات/ضوابط/لائحة/قرار/إجراءات) منها إعلان عقوبات مخالفي تعليمات الحج وإعلان إتاحة استقدام أسر الوافدين ودليل التعليمات والإرشادات للحج. /api/Events/GetAnnouncements أعاد 200 لكنه يحوي عنصر اختبار واحد فقط (title=test) فلا يُعتمد عليه. الصفحات /Pages/MediaCenter/documents و/Pages/MediaCenter/news و/Pages/MediaCenter/events تعيد 200 لكنها قشور HTML فارغة (183KB بلا محتوى) تعتمد على Portal SPA؛ وصفحة /Pages/AboutMoi/Rules_Regulations_and_guidelines تعيد 200 بلا عناصر (العنوان فقط)، وواجهة /api/RegulationsAndInstructions/GetRegulationsAndInstructionsDocs تعيد 404 رغم ذكرها في robots.txt. لا توجد خلاصة RSS/Atom معلنة. TLS سليم (ssl_verify_result=0) ولا توجد ترويسات إلزامية أو WAF."
+  },
+  "limits": "لا يوجد قسم HTML خادمي للتعاميم: المحتوى يُجلب من واجهات JSON فقط، والوثائق الرسمية المتاحة حالياً 11 مستند PDF فقط (وثائق/تعليمات عامة وليست أرشيف تعاميم الأحوال المدنية والمنافذ والأمن كاملاً). رابط التحميل في حقل url نسبي (ws=&lid=HomeDocs&iid=...) ويجب تركيبه على https://moi.gov.sa/SharePointMedia/api/Home/GetMediaByURL?<url>. الترقيم 10 عناصر لكل صفحة ويستخدم المعامل page (وليس pageNumber)؛ الأخبار 37 صفحة (367 عنصرًا) والوثائق صفحتان. واجهة الإعلانات GetAnnouncements شبه فارغة (عنصر اختبار واحد) وواجهة الأنظمة والتعليمات المذكورة في robots.txt ترجع 404؛ صفحة الأنظمة والتعليمات الحالية فارغة. بعض الإعلانات التنظيمية تُنشر ضمن الأخبار فقط فيلزم تصنيفها بالكلمات المفتاحية (تعميم/تعاميم/تعليمات/ضوابط/إجراءات/عقوبات/لائحة/قرار). لا توجد خلاصة RSS/Atom ولا حاجة لترويسات خاصة أو TLS fallback."
+}
