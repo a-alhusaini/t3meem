@@ -9,7 +9,8 @@ no special headers or cookies needed). The best official fetch method is
 
 1. **Regulations:** `https://www.rcjy.gov.sa/ar/rules-and-regulations`
    (الأنظمة واللوائح) lists regulation cards with an `h2` title, a
-   `لوائح` tag, and a direct Liferay Documents PDF link.
+   `لوائح` tag, and a Liferay Documents PDF link under `/documents/` —
+   **robots-disallowed: never fetch, download, or re-host it** (see Limits).
 2. **Announcements / press releases:** `https://www.rcjy.gov.sa/ar/news`
    (البيانات الصحفية) lists dated `.journal-content-article` cards with
    `data-analytics-asset-title`, an English month-date string
@@ -35,8 +36,15 @@ Live check 2026-12-26:
   - `https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries` (Sep 9, 2026)
   - `https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city` (Dec 16, 2025)
 - English mirrors `/en/rules-and-regulations` and `/en/news` also return 200.
-- `robots.txt` allows crawling (only `/c/`, `/delegate/`, `/group/` disallowed)
-  and declares `Sitemap: http://www.rcjy.gov.sa/sitemap.xml`.
+- `robots.txt` (archived snapshot, stable 2026-02-01 → 2026-05-01) disallows
+  `/documents/*`, `/w/*`, `/web/rcjy-internet/*` and Liferay portals
+  (`/c/`, `/delegate/`, `/group/` …), sets no `Crawl-delay`, and declares
+  `Sitemap: https://www.rcjy.gov.sa/sitemap.xml`. The active fetch paths
+  (`/ar/`, `/ar/rules-and-regulations`, `/ar/news`, `/ar/w/news/<slug>`) are
+  allowed. During the Dec 2026 audit the live site returned HTTP 503 for all
+  requests (including robots.txt), so this description relies on the archived
+  snapshot; re-fetch the live robots.txt manually once the 503 clears and
+  re-check the terms for new rules.
 - `sitemap.xml` is a Liferay sitemapindex with 62 child sitemaps listing 88
   static page URLs (including `/rules-and-regulations` and `/news`), but it
   does **not** list dynamic news detail URLs or `/documents/...` file links.
@@ -56,10 +64,19 @@ Live check 2026-12-26:
   return 200, so use a 30–40s timeout and one retry.
 - Document links are relative under `/documents/...`, include the Arabic
   filename followed by `.pdf/<uuid>`, and appear twice per card
-  (`تحميل` + `معاينة`). Join with `https://www.rcjy.gov.sa`, do not rely only
-  on links ending in `.pdf`, and deduplicate by the trailing UUID.
-- No insecure TLS fallback is needed; `insecure_fallback` remains available
-  in `common.fetch_page` as a last resort only.
+  (`تحميل` + `معاينة`). **Do NOT fetch or follow them** — `/documents/*` is
+  robots-disallowed and is also hard-blocked by `blocked_url_prefixes` in
+  `_data/compliance_blocklist.json`. Warn users away from both «تحميل» and
+  «معاينة» buttons and never follow the PDF link automatically or manually
+  through `/documents/`. Record the document's existence as descriptive
+  metadata only.
+- No public re-hosting or mirroring of rcjy PDFs or full HTML snapshots
+  without prior written permission from the authority (its terms forbid
+  transferring/copying content). Archive records stay link-only: metadata,
+  a short quote, the official source link, attribution, and no implied
+  official endorsement or iframe framing.
+- No insecure TLS fallback for rcjy: `insecure_fallback` must stay off
+  (no silent fall back to `curl -k` on TLS errors).
 
 ## Proof command
 

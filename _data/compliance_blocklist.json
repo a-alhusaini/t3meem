@@ -33,5 +33,12 @@
   "www.stats.gov.sa",
   "cdn.mim.gov.sa"
  ],
- "blocked_url_prefixes": []
+ "blocked_url_prefixes": [
+  "https://www.rcjy.gov.sa/documents/",
+  "http://www.rcjy.gov.sa/documents/",
+  "https://www.rcjy.gov.sa/w/",
+  "http://www.rcjy.gov.sa/w/",
+  "https://www.rcjy.gov.sa/web/rcjy-internet/",
+  "http://www.rcjy.gov.sa/web/rcjy-internet/"
+ ]
 }

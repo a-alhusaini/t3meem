@@ -655,7 +655,7 @@
     "method": "manual",
     "listing": "https://www.rcjy.gov.sa/ar/",
     "bawadir_id": "rcjy",
-    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي."
+    "notes": "أُضيف من مقارنة سجل بوادر (78 جهة)، لكن زحف bawadir.io معطّل بسياسة الالتزام (ToS §8(b)) ولا يُعتمد على لقطاته. الفحص عبر البروفايل الرسمي (html-section على /ar/rules-and-regulations و/ar/news) بسجل يدوي؛ robots.txt المؤرشف يمنع /documents/* و/w/* و/web/rcjy-internet/* (أُضيفت كمسارات محظورة في compliance_blocklist)، فملفات PDF تحت /documents/ لا تُجلب ولا تُنسخ ولا تُستضاف — الأرشيف link-only بميتاداتا ومقتطف قصير ورابط المصدر الرسمي مع الإسناد. الموقع أعاد HTTP 503 أثناء تدقيق 2026-12؛ أعد التحقق يدويًا من robots.txt والشروط عند عودته."
   },
   {
     "id": "rcmc",
