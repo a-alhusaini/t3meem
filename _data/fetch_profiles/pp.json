@@ -1,0 +1,22 @@
+{
+  "id": "pp",
+  "authority": "النيابة العامة",
+  "strategy": "html-listing",
+  "summary": "الموقع الرسمي https://www.pp.gov.sa/ يُخدم HTML ثابتًا (HTTP 200، ~50KB) دون ترويسات خاصة ومع TLS سليم، وهو الصفحة الرسمية الوحيدة القابلة للجلب حاليًا. الصفحة الرئيسية تعرض بطاقات الأخبار والإعلانات ومركز المعرفة (الأنظمة واللوائح) لكن جميع روابطها الداخلية href=\"#\" ولا توجد بها روابط تعاميم أو PDF مباشرة. جميع الأقسام التفصيلية المكتشفة من JS الموقع (/news، /pronews، /prosecution-education، /documents-library، /knowledge، /gallery، /faq، /events) ومسارات /ar/... تعيد 404 أو 403، ولا يوجد RSS/Atom ولا sitemap.xml ولا JSON API ولا robots.txt. لذلك الحصد الرسمي المباشر يقتصر حاليًا على الصفحة الرئيسية، مع تسجيل غياب قسم تعاميم فعلي.",
+  "listing": "https://www.pp.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.pp.gov.sa/",
+      "kind": "listing",
+      "headers": [],
+      "note": "الصفحة الرئيسية الرسمية الوحيدة العاملة (HTTP 200 text/html، ~50KB، Server: Apache، TLS verify=0). تعرض عناوين الأخبار والإعلانات ومركز المعرفة داخل HTML ثابت، لكن الروابط الداخلية كلها href=\"#\" ولا تحتوي روابط تفصيلية أو ملفات PDF."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [],
+    "feeds": [],
+    "notes": "تم الفحص الحي (2026-12-26): https://www.pp.gov.sa/ وhttps://pp.gov.sa/ يعيدان نفس الصفحة الثابتة (200، 50,218 بايت، generator=pp، Drupal settings currentPath=node/isFront=true) وتعمل بدون User-Agent خاص وبدون -k. الصفحة الرئيسية تتضمن عناوين مثل «بيان بالخطة السنوية للاستئجار لعام 2026م» و«نظام مكافحة غسل الأموال - انجليزي» وأخبار المركز الإعلامي، لكن جميع بطاقاتها <a href=\"#\"> بلا روابط. من ملف JS الرسمي (assets/js_...js) استُخرجت مسارات الأقسام: /news و/pronews و/prosecution-education (الثقافة النيابية، أنظمة ولوائح) و/documents-library (مكتبة الوثائق) و/knowledge (مركز المعرفة) و/gallery و/faq و/events و/servcies؛ جميعها مع /ar/... أعادت 404 (صفحة الخطأ 743 بايت) بينما /ar/ و/ar يعيدان 403. كما أن الروابط التاريخية الموثقة في المشروع مثل https://pp.gov.sa/ar/news/4711 أعادت 404، و/ar/prosecution-education و/ar/documents-library أعادت 404. لا توجد خلاصة RSS/Atom (rss.xml وfeed وrss و/ar/rss.xml كلها 404)، ولا robots.txt ولا sitemap.xml ولا sitemap_index.xml (كلها 404)، ولا JSON API (jsonapi و/api و/ar/rest و/ar/graphql كلها 404). ملف /sites/default/files/2019-12/employee_rules_1438.pdf المرتبط بصفحة الخصوصية يعيد 404 أيضًا. صفحة /ar/privacy-policy/ (200، 70,505 بايت) موجودة لكنها لا تحوي تعاميم."
+  },
+  "limits": "الموقع الحالي نسخة ثابتة/مصدّرة ناقصة من Drupal: الصفحة الرئيسية وصفحة الخصوصية فقط تعملان، وروابط القائمة والبطاقات كلها href=\"#\"، لذا لا يمكن استخراج أي روابط تعاميم أو إعلانات تفصيلية أو PDF من HTML. المسارات الرسمية للأقسام (/prosecution-education، /documents-library، /knowledge، /news وغيرها) تعيد 404 من الخادم، و/ar/ يعيد 403. لا يوجد RSS/Atom أو JSON API أو sitemap أو robots.txt للتحقق من فهرس المحتوى. TLS سليم (ssl_verify_result=0) ولا حاجة لترويسات متصفح أو -k. الموقع الثابت يمنع الحصد الآلي للتعاميم حاليًا؛ يلزم فحص يدوي أو متابعة تغيير النشر الرسمي، وعند عودة الأقسام التفصيلية يُفضّل فحص /ar/prosecution-education (الأنظمة واللوائح) و/documents-library و/news أولًا. لا توجد تعاميم داخل النافذة في الفحوص السابقة (2026-12-21) ولا يمكن تأكيد وجود أرشيف تعاميم من الواجهة الحالية."
+}
