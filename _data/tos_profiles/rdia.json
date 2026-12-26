@@ -1,0 +1,237 @@
+{
+  "id": "rdia",
+  "authority": "هيئة تنمية البحث والتطوير والابتكار (RDIA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي https://rdia.gov.sa/ وسكربتات الجلب المباشرة المرتبطة به (بروفايل html-section، authorities.json، inspect_websites.py، verify_site_profile.py، monitor.py، coverage_audit.py، common.py). robots.txt يعيد HTTP 200 بقاعدة User-agent: * / Allow: / بلا أي Disallow ولا Crawl-delay، وجميع المسارات المستخدمة (صفحة الأدلة واللوائح ومرآتها الإنجليزية والأخبار وsitemap و7 روابط PDF مكتشفة) مسموحة وفق RFC 9309 longest-match. صفحة «الشروط والأحكام» الرسمية (عربية وإنجليزية) لا تحظر الحصد أو الزحف أو البوتات صراحةً، لكنها تحظر «أي إجراء يفرض حملاً غير معقول أو كبير» وتشترط موافقة خطية مسبقة لبيع/نسخ/استنساخ/إعادة طبع/تحميل/نشر/توزيع محتوى البوابة للجمهور أو للأغراض التجارية، مع استثناء الاقتباس للأغراض العلمية والبحثية ونشر الوعي المجانية بشرط الإحالة إلى البوابة، وتمنع منعًا باتًا تعديل المحتوى. لا يحتوي الأرشيف حاليًا أي سند أو أصل لـ rdia فلا توجد إعادة نشر فعلية. المخاطر قابلة للإدارة: UA متصفح مزيف Chrome/122، غياب فحص robots/Crawl-delay برمجيًا، احتمال سقوط TLS إلى curl -k، وغموض «الاقتباس» مقابل إعادة نشر PDF كاملة مستقبلًا؛ إضافةً إلى مسألة GLOBAL/SHARED في مجمّع بوادر (بند 8(b) يمنع الحصد الآلي) لا تحدد حكم الموقع الرسمي. الحكم conditional مع mitigations.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/rdia.json — fetch_urls (strategy=html-section)",
+      "strategy": "html-section",
+      "urls": [
+        "https://rdia.gov.sa/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/en/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/media-center/news/",
+        "https://rdia.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://rdia.gov.sa/robots.txt يعيد HTTP 200 text/plain (69 bytes، TLS متحقق بلا -k) ومحتواه: 'User-agent: * / Allow: / / Sitemap: https://www.rdia.gov.sa/sitemap.xml'. لا توجد أي قاعدة Disallow ولا Crawl-delay. وفق RFC 9309 longest-match تنطبق User-agent: * على common.UA وعلى طلبات البروفايل (headers=[])؛ كل المسارات الأربعة المستخدمة (/reports/guidelines-regulations/، /en/reports/guidelines-regulations/، /media-center/news/، /sitemap.xml) مسموحة. الطلبات الحية: 200 text/html 81,611 bytes و200 text/html 63,994 bytes و200 text/html 88,478 bytes و200 text/xml 31,423 bytes (78 <loc>).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rdia.gov.sa/terms-and-conditions/",
+        "https://rdia.gov.sa/en/terms-and-conditions/",
+        "https://rdia.gov.sa/privacy-policy/",
+        "https://rdia.gov.sa/service-level-agreement/",
+        "https://rdia.gov.sa/programs/infrastructure/open-access2/"
+      ],
+      "terms_findings": "صفحة «الشروط والأحكام» (https://rdia.gov.sa/terms-and-conditions/، HTTP 200 73,105 bytes، والنسخة الإنجليزية /en/terms-and-conditions/ HTTP 200 58,590 bytes) لا تذكر الحصد أو الزحف أو البوتات أو data mining صراحةً. بند «القيود على الاستخدام»: «• القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الهيئة.» و«• استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة.» وبند «حقوق الملكية»: «ما لم ينص على خلاف ذلك، لا يجوز بيع محتويات البوابة وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة بوابة الهيئة إلا للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة.» و«يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» النسخة الإنجليزية تؤكد: '... except for scientific and research purposes and spreading awareness free of charge, it is permissible to quote provided referral to the portal.' سياسة الخصوصية (HTTP 200 65,456 bytes) واتفاقية مستوى الخدمة (HTTP 200 83,687 bytes) لا تتضمنان منعًا للحصد الآلي. صفحة الوصول المفتوح (/programs/infrastructure/open-access2/، HTTP 200 130,063 bytes) صفحة برنامج/سياسة وصول وليست شروط استخدام. المرشح my.gov.sa/ar/content/e-participation أعاد HTTP 403 (4,980 bytes). الاستخدام البحثي/التوثيقي غير التجاري مع الإحالة يبدو داخل استثناء «الاقتباس بشرط الإحالة»، لكن إعادة نشر PDF/HTML كاملة مستقبلًا أو أي استعمال تجاري يتطلب موافقة خطية مسبقة على الأرجح.",
+      "issues": [
+        "بند حقوق الملكية يشترط الموافقة الخطية المسبقة للنسخ/الاستنساخ/إعادة الطبع/التحميل/النشر/التوزيع للجمهور أو للأغراض التجارية، ويسمح فقط بالاقتباس المجاني للأغراض العلمية والبحثية ونشر الوعي بشرط الإحالة إلى البوابة؛ إعادة النشر الكامل المحتملة مستقبلًا تحتاج مراجعة الترخيص والإسناد",
+        "بند القيود على الاستخدام يمنع أي إجراء يفرض حملاً غير معقول أو كبير على البنية التحتية؛ يجب إبقاء الوتيرة منخفضة",
+        "البروفايل لا يحدد User-Agent وصفيًا ولا يفحص robots.txt برمجيًا (يستخدم common.py المشترك الذي لا يقرأ robots.txt ولا يطبق Crawl-delay)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/rdia.json — discovered.circular_urls (روابط PDF تحت /media/)",
+      "strategy": "discovered-pdfs",
+      "urls": [
+        "https://rdia.gov.sa/media/wigj2af3/%D9%84%D8%A7%D8%A6%D8%AD%D9%80%D8%A9-%D9%85%D9%86%D8%AD-%D8%A7%D9%84%D8%A8%D8%AD%D9%88%D8%AB-%D8%A7%D9%84%D9%85%D9%85%D9%88%D9%84%D8%A9-%D9%85%D9%86-%D9%87%D9%8A%D8%A6%D8%A9-%D8%AA%D9%86%D9%85%D9%8A%D8%A9-%D8%A7%D9%84%D8%A8%D8%AD%D8%AB-%D9%88%D8%A7%D9%84%D8%AA%D8%B7%D9%88%D9%8A%D8%B1-%D9%88%D8%A7%D9%84%D8%A7%D8%A8%D8%AA%D9%83%D8%A7%D8%B1-10.pdf",
+        "https://rdia.gov.sa/media/ssibtrvp/national-procurement-guidelines-for-rdi-materials_2024_v3_09112024.pdf",
+        "https://rdia.gov.sa/media/2jsnisrp/innovation-district-blueprint-feb-2026.pdf",
+        "https://rdia.gov.sa/media/3jrl111l/innovation-services-and-enablers-guide-2025-ar.pdf",
+        "https://rdia.gov.sa/media/v4ucluy0/researchers-innovators-guidebookv6-arb.pdf",
+        "https://rdia.gov.sa/media/k32n2dlh/rdia_technology_transfer_blueprint-f.pdf",
+        "https://rdia.gov.sa/media/u13mk4l3/file.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200، 69 bytes) يحتوي 'Allow: /' فقط بلا أي Disallow ولا Crawl-delay؛ جميع مسارات /media/*.pdf مسموحة وفق RFC 9309 longest-match. فحص حي بطلب Range 0-7 أعاد HTTP 206 application/pdf لكل الملفات السبعة (magic: %PDF-1.3 و%PDF-1.4 و%PDF-1.7)، وTLS متحقق بلا -k. هذه الروابط مدرجة في discovered.circular_urls ولا يجلبها fetch_urls ولا inspect_websites.py (لأن .pdf ضمن EXCLUDE_EXT) ولا verify_site_profile.py.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rdia.gov.sa/terms-and-conditions/",
+        "https://rdia.gov.sa/en/terms-and-conditions/"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام: «لا يجوز بيع محتويات البوابة وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة بوابة الهيئة إلا للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة» و«يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» «تحميلها» و«نسخها» و«توزيعها» قد تشمل تنزيل/إعادة استضافة ملفات PDF كاملة؛ الاستثناء البحثي/الوعي مقيّد بـ«الاقتباس بشرط الإحالة». لا توجد حاليًا أي نسخ PDF أو HTML من rdia في الأرشيف أو assets/.",
+      "issues": [
+        "الروابط مكتشفة في البروفايل فقط وغير مجلوبة حاليًا؛ أي أرشفة كاملة مستقبلية لـ PDF وإعادة نشرها علنًا قد تتجاوز «الاقتباس بشرط الإحالة» وتحتاج موافقة خطية مسبقة أو الاكتفاء بالربط الرسمي"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json + inspect_websites.py / probe_authorities.py / monitor.py / coverage_audit.py — الصفحة الرئيسية وصفحات الفحص الرسمية",
+      "strategy": "html-listing",
+      "urls": [
+        "https://rdia.gov.sa/",
+        "https://rdia.gov.sa/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/media-center/",
+        "https://rdia.gov.sa/en/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/media-center/news/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كلها مسارات على rdia.gov.sa تطابق 'Allow: /' فقط بلا Disallow في robots.txt (HTTP 200، 69 bytes، بلا Crawl-delay). الطلب الحي للصفحة الرئيسية https://rdia.gov.sa/ أعاد HTTP 200 text/html 102,869 bytes؛ /media-center/ (المذكورة في _data/inspection_state.json) و/reports/guidelines-regulations/ و/en/reports/guidelines-regulations/ و/media-center/news/ كلها 200. robots.txt يعلن Sitemap: https://www.rdia.gov.sa/sitemap.xml وwww.rdia.gov.sa يعيد التوجيه إلى https://rdia.gov.sa/ (200).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rdia.gov.sa/terms-and-conditions/",
+        "https://rdia.gov.sa/privacy-policy/",
+        "https://rdia.gov.sa/service-level-agreement/"
+      ],
+      "terms_findings": "الصفحة الرئيسية متاحة «لاستخدامك الشخصي» وفق شروط الاستخدام، ولا يوجد بند يمنع الزيارة الآلية للصفحات العامة. القيود ذات الصلة: عدم فرض حمل غير معقول على البنية التحتية، وعدم اعتراض التشغيل الصحيح، وعدم النسخ/إعادة النشر للجمهور أو للأغراض التجارية دون موافقة خطية مسبقة مع استثناء الاقتباس البحثي/الوعي بشرط الإحالة ومنع التعديل. inspect_websites.py يجلب المصادر الأربعة في البروفايل ثم يتابع حتى صفحتين داخليتين ذات صلة (follow=2) ويستبعد .pdf؛ probe_authorities.py يجلب الصفحة الرئيسية مرة واحدة؛ monitor.py يستدعي inspect_websites.py دوريًا؛ coverage_audit.py يقرأ سجلات محلية ولا يجلب الموقع.",
+      "issues": [
+        "probe_authorities.py / inspect_websites.py يسجلان في _data/authority_probe.json و_data/inspection_state.json عناوين/هاشات الصفحات فقط دون إعادة نشر محتوى الموقع",
+        "لا توجد عناصر أرشيفية لـ rdia في _data/circulars.json أو _data/manual_items.json أو assets/؛ docs/COVERAGE.md يذكر جهة الفحص اليدوي فقط"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py (طبقة HTTP المشتركة وسلوك الطلبات)",
+      "strategy": "http-client",
+      "urls": [
+        "https://rdia.gov.sa/",
+        "https://rdia.gov.sa/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/en/reports/guidelines-regulations/",
+        "https://rdia.gov.sa/media-center/news/",
+        "https://rdia.gov.sa/sitemap.xml",
+        "https://rdia.gov.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل المسارات التي يستدعيها common.fetch_page لـ rdia مسموحة في robots.txt (User-agent: * / Allow: / بلا Disallow وبلا Crawl-delay). common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا؛ الامتثال الحالي ناتج عن تسامح robots.txt. tls_insecure=false في جميع الفحوص الحية لـ rdia (ssl_verify_result=0 دون -k).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rdia.gov.sa/terms-and-conditions/",
+        "https://rdia.gov.sa/privacy-policy/"
+      ],
+      "terms_findings": "لا يوجد بند في شروط الاستخدام يمنع القراءة الآلية للصفحات العامة. البند الذي يهم السلوك هو منع «أي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية» ومنع اعتراض التشغيل الصحيح. السلوك الحالي خفيف: inspect_websites.py يجلب 4 مصادر للبروفايل + حتى صفحتين إضافيتين، verify_site_profile.py يجلب 4 مصادر، كاش common.py افتراضي TTL=900 ثانية، retries=1، timeout 20–35 ثانية، threads=12 على مستوى الجهات مع طلبات متسلسلة لكل جهة؛ لا تنزيل تلقائي لملفات PDF. لا CAPTCHA/تسجيل دخول/تجاوز WAF. لكن common.UA متصفح Chrome/122 مزيف، وBROWSER_HEADERS ترويسات متصفحية (Accept-Language وUpgrade-Insecure-Requests)، وinsecure_fallback=True يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة، ولا يوجد احترام برمجي لـ robots/Crawl-delay/Retry-After.",
+      "issues": [
+        "User-Agent غير وصفي/مزيف (Mozilla/5.0 ... Chrome/122.0) ولا يذكر t3meem أو جهة اتصال",
+        "لا قراءة برمجية لـ robots.txt ولا التزام Crawl-delay/Retry-After في common.fetch_page",
+        "insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء TLS (مخاطرة عامة لم تُستدعَ على rdia لأن الشهادة صحيحة)",
+        "لا يوجد توقف مبكر عند 429/403 أو احترام Retry-After"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json (bawadir.io، rdia ضمن قائمة 78 جهة)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/rdia?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 bytes): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/en/settings و/en/digest و/en/confirm و/en/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= ومسارات حسابية مشابهة، ثم User-agent: OAI-SearchBot. مسار /en/regulators/rdia?from=...&to=...&sort=newest لا يطابق أي Disallow ولا يوجد Crawl-delay. الطلب الحي أعاد HTTP 200 text/html 23,535 bytes مع data-pages=\"1\" و0 عناصر لـ rdia في النافذة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» يمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لكل الجهات في قائمة /en/regulators (ومنها rdia) بينما البند 8(b) من شروط bawadir.io يمنع scrape/crawl/automated means صراحةً",
+        "rdia مدرج في authorities.json بحقل bawadir_id=rdia وفي قائمة 78 جهة في _data/tos_profiles/bawadir.json، لكن _data/bawadir_window.json يحتوي 0 عنصر لـ rdia (data-pages=1)؛ لا يُستخدم هذا الخرق وحده لتحديد حكم rdia لأن للموقع مكشطة رسمية مباشرة",
+        "لا توجد عناصر rdia في _data/arbiter_items.json ولا في watch_indexes.py (rufof)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ rdia.gov.sa يعيد HTTP 200 text/plain (69 bytes) بمحتوى 'User-agent: * / Allow: / / Sitemap: https://www.rdia.gov.sa/sitemap.xml'؛ لا يوجد أي Disallow ولا Crawl-delay، وكل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match لكل من common.UA وطلبات البروفايل.",
+    "جرد المصادر الرسمية: 4 مصادر في fetch_urls (/reports/guidelines-regulations/، /en/reports/guidelines-regulations/، /media-center/news/، /sitemap.xml) + الصفحة الرئيسية في authorities.json + 7 روابط PDF في discovered.circular_urls تحت /media/؛ لا يوجد مدخل لـ rdia في _data/feeds.json، ولا RSS/Atom، ولا SharePoint _api، ولا _next/data، ولا Strapi API، ولا search proxy، ولا JSON API مستخدم. نموذج POST /umbraco/surface/Report/SearchReports مذكور في الحدود فقط وغير مستخدم (أعاد 400 في اختبار سابق).",
+    "صفحة «الشروط والأحكام» الرسمية (عربية/إنجليزية) لا تمنع الحصد أو الزحف أو البوتات أو data mining صراحةً؛ تمنع «أي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية» و«استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح».",
+    "بند حقوق الملكية في الشروط يمنع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/عرض علني/تحرير/إنشاء أعمال مشتقة من محتويات البوابة «للجمهور أو لأغراض تجارية» دون موافقة خطية مسبقة، ويستثني «الأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة»، ويمنع منعًا باتًا تعديل المحتوى.",
+    "سياسة الخصوصية واتفاقية مستوى الخدمة لا تتضمنان منعًا للحصد الآلي؛ صفحة الوصول المفتوح صفحة برنامج/سياسة وليست شروط استخدام؛ مرشح my.gov.sa/ar/content/e-participation أعاد HTTP 403.",
+    "الأرشيف العام لا يحتوي حاليًا أي سند أو أصل لـ rdia (_data/circulars.json وmanual_items.json وarbiter_items.json وoverrides.json وأصل assets/ بلا rdia)، وملفات PDF السبعة مدرجة في discovered فقط ولا يجلبها أي سكربت؛ فلا إعادة نشر فعلية لمحتوى rdia الآن.",
+    "سلوك المكشطة: لا CAPTCHA/تسجيل دخول/تجاوز WAF؛ TLS يتحقق على rdia دون -k؛ لكن common.UA متصفح Chrome/122 مزيف مع ترويسات BROWSER_HEADERS، ولا قراءة برمجية لـ robots/Crawl-delay/Retry-After، وinsecure_fallback=True قد يسقط إلى curl -k عند أخطاء شهادة. الوتيرة الحالية خفيفة: كاش 900 ثانية، retries=1، timeout 20–35 ثانية، 4 مصادر + صفحتان داخليتان لكل فحص، وthreads=12 على مستوى الجهات فقط.",
+    "في حال أرشفة أي وثيقة rdia مستقبلًا فإن رفع PDF كامل أو لقطة HTML إلى الأرشيف العلني قد يتجاوز «الاقتباس بشرط الإحالة» ويتطلب موافقة خطية مسبقة؛ يلزم إسناد واضح للجهة ورابط المصدر الرسمي وعدم تعديل المحتوى.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا رغم أن البند 8(b) من شروط bawadir.io يمنع scrape/crawl/automated means؛ rdia يظهر ضمن 78 جهة في قائمة الفحص (صفحة /en/regulators/rdia حية HTTP 200، data-pages=1، 0 عنصر في _data/bawadir_window.json). تُسجَّل كمسألة مشتركة منفصلة ولا تحدد حكم rdia لأن للموقع مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "تغيير User-Agent في common.py (أو ترويسة في بروفايل rdia) إلى وكيل وصفي مثل t3meem-archive/1.0 (+contact) بدلًا من Mozilla/Chrome/122 المزيف.",
+    "إضافة قراءة برمجية لـ robots.txt وتطبيق RFC 9309 وCrawl-delay وRetry-After قبل الطلبات في common.fetch_page، مع التوقف عند 429/403 وعدم إعادة المحاولة العنيفة.",
+    "تقييد insecure_fallback أو تسجيل سبب السقوط إلى curl -k لكل مضيف؛ على rdia الشهادة صحيحة ولا حاجة إلى -k.",
+    "عند أرشفة أي وثيقة rdia مستقبلًا: الإبقاء على رابط المصدر الرسمي وإسناد «هيئة تنمية البحث والتطوير والابتكار (RDIA)» وعدم تعديل النص؛ تفضيل الاقتباس/الربط الرسمي على إعادة نشر PDF/HTML كامل إلى أن يُحصل على إذن كتابي مسبق أو يتضح نطاق استثناء البحث/نشر الوعي.",
+    "الاستمرار في الاعتماد على صفحات HTML العامة وsitemap.xml فقط وعدم استدعاء POST /umbraco/surface/Report/SearchReports أو أي endpoints داخلية غير معلنة.",
+    "إبقاء الوتيرة منخفضة (كاش 900 ثانية، retries=1، عدم تنزيل PDFs تلقائيًا أثناء الفحص، وعدم تتبع روابط discovered).",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن/Terms تسمح بالحصد الآلي من bawadir.io التزامًا بالبند 8(b)."
+  ],
+  "evidence": [
+    {
+      "url": "https://rdia.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n\nSitemap: https://www.rdia.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 69 bytes، TLS متحقق (ssl_verify_result=0) بلا -k؛ لا Disallow ولا Crawl-delay. https://www.rdia.gov.sa/robots.txt يعيد 200 وينتهي عند https://rdia.gov.sa/."
+    },
+    {
+      "url": "https://rdia.gov.sa/terms-and-conditions/",
+      "quote": "ما لم ينص على خلاف ذلك، لا يجوز بيع محتويات البوابة وموادها أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من إدارة بوابة الهيئة إلا للأغراض العلمية والبحثية ونشر الوعي المجانية فيجوز الاقتباس بشرط الإحالة إلى البوابة.",
+      "note": "HTTP 200 text/html 73,105 bytes؛ بند «حقوق الملكية» في الشروط والأحكام. يعقبه: «يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.»"
+    },
+    {
+      "url": "https://rdia.gov.sa/terms-and-conditions/",
+      "quote": "• القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الهيئة.\n• استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة.",
+      "note": "HTTP 200؛ بند «القيود على الاستخدام» في الشروط والأحكام. لا يوجد ذكر صريح للحصد/الزحف/البوتات/scraping/crawling."
+    },
+    {
+      "url": "https://rdia.gov.sa/en/terms-and-conditions/",
+      "quote": "Unless stated otherwise, the portal’s contents and materials may not be sold, licensed, rented, modified, copied, reproduced, reprinted, uploaded, advertised, transmitted, distributed, publicly displayed, edited, and you may not create derivative works for the public or for commercial purposes without obtaining the prior written approval of the RDIA portal management, except for scientific and research purposes and spreading awareness free of charge, it is permissible to quote provided referral to the portal.",
+      "note": "HTTP 200 text/html 58,590 bytes؛ النسخة الإنجليزية من قسم Copyright، وتؤكد أن الاستثناء «quote provided referral to the portal»."
+    },
+    {
+      "url": "https://rdia.gov.sa/privacy-policy/",
+      "quote": "سياسة الخصوصية ... تحتفظ الهيئة بحــق إضافــة أو تغييــر أي من أحكام سياسة الخصوصية متى تطلب الأمر.",
+      "note": "HTTP 200 text/html 65,456 bytes؛ لا تتضمن منعًا للحصد الآلي أو الزحف. النسخة الإنجليزية /en/privacy-policy/ HTTP 200 58,036 bytes."
+    },
+    {
+      "url": "https://rdia.gov.sa/service-level-agreement/",
+      "quote": "اتفاقية مستوى الخدمة للخدمات الإلكترونية ... التزامات المستفيد ... الالتزام بالشروط والأحكام والضوابط المنظمة لكل خدمة.",
+      "note": "HTTP 200 text/html 83,687 bytes؛ اتفاقية مستوى خدمة ولا تتضمن بنود حصد/زحف."
+    },
+    {
+      "url": "https://rdia.gov.sa/programs/infrastructure/open-access2/",
+      "quote": "الوصول المفتوح ... وتحدد هذه السياسة المبادئ الوطنية لمنح الوصول المفتوح إلى البنية التحتية البحثية الممولة من الحكومة",
+      "note": "HTTP 200 text/html 130,063 bytes؛ صفحة برنامج/سياسة وصول مفتوح وليست صفحة شروط استخدام. صفحة زمالة الباحثين المرشحة أعادت HTTP 200 62,894 bytes وليست شروطًا أيضًا."
+    },
+    {
+      "url": "https://my.gov.sa/ar/content/e-participation",
+      "quote": "HTTP 403 text/html 4980 bytes",
+      "note": "مرشح صفحة «بيان المشاركة الإلكترونية» يعيد 403 (حجب/حماية)؛ لم يُستخدم في التقييم، واعتمدنا صفحة الشروط الرسمية لـ rdia."
+    },
+    {
+      "url": "https://rdia.gov.sa/reports/guidelines-regulations/",
+      "quote": "الأدلة الاسترشادية واللوائح",
+      "note": "HTTP 200 text/html 81,611 bytes؛ المصدر الأساسي في البروفايل، مسار مسموح في robots.txt (Allow: /، لا Disallow)."
+    },
+    {
+      "url": "https://rdia.gov.sa/en/reports/guidelines-regulations/",
+      "quote": "HTTP 200 text/html 63994 bytes",
+      "note": "المرآة الإنجليزية المطابقة (63,994 bytes)؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://rdia.gov.sa/media-center/news/",
+      "quote": "HTTP 200 text/html 88478 bytes",
+      "note": "صفحة الأخبار الرسمية (88,478 bytes)؛ قناة ثانوية في البروفايل، مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://rdia.gov.sa/",
+      "quote": "HTTP 200 text/html 102869 bytes — روابط الشروط والأحكام وسياسة الخصوصية والوصول المفتوح في الصفحة الرئيسية",
+      "note": "الصفحة الرئيسية/listing في authorities.json؛ 102,869 bytes، TLS متحقق؛ الروابط المكتشفة تشمل /terms-and-conditions/ و/privacy-policy/ و/programs/infrastructure/open-access2/."
+    },
+    {
+      "url": "https://rdia.gov.sa/sitemap.xml",
+      "quote": "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" ...>",
+      "note": "HTTP 200 text/xml 31,423 bytes؛ 78 مدخل <loc> لصفحات /ar و/en ومنها /reports/guidelines-regulations/ و/media-center/news/؛ لا يسرد PDFs؛ مسار مسموح في robots.txt."
+    },
+    {
+      "url": "https://rdia.gov.sa/media/2jsnisrp/innovation-district-blueprint-feb-2026.pdf",
+      "quote": "%PDF-1.4",
+      "note": "HTTP 206 application/pdf (Range 0-7، 7,591,066 bytes كاملًا)؛ جميع روابط PDF السبعة في discovered.circular_urls أعادت 206 application/pdf (magic %PDF-1.3/%PDF-1.4/%PDF-1.7)؛ غير مجلوبة تلقائيًا."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "البند 8 Acceptable use في شروط bawadir.io يمنع الحصد الآلي صراحةً؛ bawadir_probe.py يجلب /en/regulators/rdia ضمن 78 جهة (HTTP 200 23,535 bytes، data-pages=1، 0 عنصر rdia في _data/bawadir_window.json) — مسألة GLOBAL/SHARED لا تحدد حكم rdia."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...",
+      "note": "HTTP 200 text/plain 4,099 bytes؛ مسار /en/regulators/rdia?from=...&to=...&sort=newest غير محظور في robots ولا Crawl-delay، لكن شروط bawadir.io تمنع الحصد الآلي."
+    }
+  ]
+}
