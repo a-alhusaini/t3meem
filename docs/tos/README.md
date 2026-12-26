@@ -1,9 +1,11 @@
 # ToS & scraping compliance audits
 
 Per-site compliance checks for every t3meem site scraper / fetch profile.
+Aggregate report: [`../TOS_COMPLIANCE.md`](../TOS_COMPLIANCE.md).
 
 - Structured result: `_data/tos_profiles/<id>.json` (schema in `_data/tos_profiles/_template.json`)
 - Human-readable evidence: `docs/tos/<id>.md`
+- Compile report: `python3 .opencode/skills/t3meem-expand/scripts/compile_tos_audit.py`
 - Validate one: `python3 .opencode/skills/t3meem-expand/scripts/verify_tos_profile.py --repo . --id <id>`
 - Validate all: `python3 .opencode/skills/t3meem-expand/scripts/verify_tos_profile.py --repo . --all`
 

@@ -41,6 +41,7 @@ jekyll serve -H 0.0.0.0 -P 4000 --no-watch
 | [`docs/SOURCE_HEALTH.md`](docs/SOURCE_HEALTH.md) | فحص قدرة الحصد المباشر لكل الجهات (96) + الخلاصات المكتشفة |
 | [`docs/WEBSITE_INSPECTIONS.md`](docs/WEBSITE_INSPECTIONS.md) | **الفحص الآلي لمواقع الجهات**: حالة كل موقع، الصفحات المفحوصة، المرشحات الجديدة، والمواقع التي تحتاج فحصًا يدويًا — مُولَّد بواسطة `inspect_websites.py` |
 | [`docs/COVERAGE.md`](docs/COVERAGE.md) | **تقرير التغطية المُولَّد آليًا**: كل مرشح داخل النافذة وقراره (مُدرج/مستبعد بسبب) — 0 فراغات |
+| [`docs/TOS_COMPLIANCE.md`](docs/TOS_COMPLIANCE.md) | **تدقيق شروط الاستخدام وrobots.txt لكل المكشطات (97)**: `_data/tos_profiles/<id>.json` + `docs/tos/<id>.md` (24 غير ممتثل، 73 مشروط) |
 | [`docs/INBOX.md`](docs/INBOX.md) | صندوق وارد التعاميم الجديدة المُولَّد من `monitor.py` |
 | [`docs/how-to-add-one-circular.md`](docs/how-to-add-one-circular.md) | إضافة تعميم واحد أو تصحيح سند |
 | [`docs/how-to-run-and-publish.md`](docs/how-to-run-and-publish.md) | التشغيل، البحث، الوضع الليلي، البيانات والنشر |

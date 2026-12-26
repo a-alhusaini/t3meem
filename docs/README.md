@@ -11,6 +11,7 @@
 | [how-to-run-and-publish.md](how-to-run-and-publish.md) | تشغيل الموقع، تفتيشه (البحث/الوضع الليلي/JSON)، التحقق والنشر على GitHub Pages |
 | [sources.md](sources.md) | خريطة المصادر الرسمية وأين تجد التعاميم |
 | [fetch/README.md](fetch/README.md) | طرق الحصد لكل جهة: `_data/fetch_profiles/<id>.json` + `docs/fetch/<id>.md` والتحقق الحي بـ `verify_site_profile.py` |
+| [TOS_COMPLIANCE.md](TOS_COMPLIANCE.md) + [tos/README.md](tos/README.md) | تدقيق الامتثال لشروط الاستخدام وrobots.txt لكل مكشطة (94 بروفايل + 3 مجمّعات): `_data/tos_profiles/<id>.json` + `docs/tos/<id>.md` والتحقق بـ `verify_tos_profile.py` |
 | [how-to-automate.md](how-to-automate.md) | تشغيل `ci.sh` والجدولة (cron / GitHub Actions) |
 | [AUTHORITIES.md](AUTHORITIES.md) | دليل الجهات المرصودة (96 جهة) — مُولَّد آليًا |
 | [SOURCE_HEALTH.md](SOURCE_HEALTH.md) | صحة المصادر وقدرة الحصد المباشر لكل جهة (مُولَّد آليًا) |
