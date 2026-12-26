@@ -1,0 +1,202 @@
+{
+  "id": "geosa",
+  "authority": "الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع الهيئة العامة للمساحة والمعلومات الجيومكانية (geosa.gov.sa) عبر بروفايل الجلب الرسمي والإدراج والسكربتات المشتركة، مع التحقق الحي (2026-12-26). robots.txt يعيد HTTP 200 (980 بايت) على النطاقين geosa.gov.sa وwww.geosa.gov.sa بقاعدة User-agent: * وAllow: /، وDisallow لمسارات SharePoint الإدارية والبحثية، مع تعليق على /_layouts/ (أي أن /_layouts/ غير محظور). جميع المسارات المستخدمة فعليًا (واجهة HomepageHandler.handler JSON، صفحة organisation.aspx، ملفات PDF التسعة، صفحات الأخبار، sitemap.xml، الإدراج /ar، والصفحات المكتشفة Open_data.aspx وfaq.aspx) مسموحة وفق RFC 9309 longest-match ولا يوجد Crawl-delay. صفحة شروط الاستخدام الرسمية (عربي/إنجليزي، آخر تحديث 24/12/2026) موجودة وتُمنع فيها الوسائل المعترضة للتشغيل والأحمال غير المعقولة، ولا توجد فيها عبارة صريحة تحظر scraping/crawling/robots؛ لكنها تمنع نسخ/استنساخ/إعادة طبع/نشر/توزيع/عرض المحتوى علنًا لأغراض عامة أو تجارية دون موافقة خطية مسبقة، وتشترط تقديم طلب وموافقة قبل إنشاء روابط إلكترونية للبوابة أو محتواها. لا يوجد محتوى geosa مؤرشف أو ملفات PDF/HTML معاد استضافتها حاليًا في الأرشيف (فقط روابط وبيانات وصفية في سجل الفحص ولقطة بوادر)، لذلك لا توجد مخالفة فعّالة. الحكم conditional بسبب: UA متصفح مزيف (Chrome/122) مع ترويسات متصفح، غياب فحص robots/Crawl-delay برمجيًا، وجود insecure_fallback (curl -k) افتراضي، استخدام handler مخصص غير موثق علنًا (/ _layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler)، وقيود الشروط على النسخ/إعادة النشر والربط. تُسجَّل مخالفة شروط bawadir.io (البند 8(b)) كمسألة GLOBAL/SHARED فقط لأن geosa تظهر في لقطة بوادر (13 عنصرًا)، ولا تحدد حكم geosa لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/geosa.json + _data/authorities.json — البروفايل الرسمي (JSON handler + HTML sections + sitemap)، يُشغَّل عبر inspect_websites.py وverify_site_profile.py عبر common.py",
+      "strategy": "json-api",
+      "urls": [
+        "https://geosa.gov.sa/ar",
+        "https://geosa.gov.sa/ar/Pages/default.aspx",
+        "https://geosa.gov.sa/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews&act=fltr&weburl=/ar/mediacenter/news&itemscount=500&pagenumber=1&defaultimageurl=/&sortorder=Descending&search=",
+        "https://geosa.gov.sa/ar/controlAndcompliance/Pages/organisation.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/default.aspx",
+        "https://geosa.gov.sa/sitemap.xml",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/surveying-compliance.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-activities-tnc.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-panoramic-tnc.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-hydro-tnc.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/permits-aerial-tnc.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/licenses-guidelines.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/aerial-guidelines.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/hydrographic-guidelines.pdf",
+        "https://geosa.gov.sa/ar/controlAndcompliance/guidelines/panoramic-guidelines.pdf",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/News227026.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/News17007026.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/Newas0912025.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/News2382026.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/News80902026.aspx",
+        "https://geosa.gov.sa/ar/Pages/Open_data.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/Pages/faq.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://geosa.gov.sa/robots.txt وhttps://www.geosa.gov.sa/robots.txt كلاهما HTTP 200 text/plain (980 بايت، Last-Modified 2026-08-31، ssl_verify_result=0، 2026-12-26): «User-agent: * / Allow: /» ثم Disallow لـ /_vti_bin/ و/_vti_pvt/ و/_vti_txt/ و/_vti_cnf/ و/_vti_log/ و/_windows/ و/Forms/ و/Lists/ و/admin/ و/eservices/ و/general/ و/surveys/ و/landing/ و/Landing/ و/About/NationalProject/ و/en/products/Pages/ و/ar/products/Pages/ و/ar/Trainings/ و/en/Trainings/ و/ar/tenders/ و/en/tenders/ و/*/search.aspx و/*/results.aspx و/*/allitems.aspx و/*/viewlsts.aspx، وبلا Crawl-delay. سطر /_layouts/ معلّق كتعليق فقط («# Disallow: /_layouts/») وليس قاعدة فعّالة. وفق RFC 9309 longest-match: المسارات /ar (تحويل إلى /ar/Pages/default.aspx)، و/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?...، و/ar/controlAndcompliance/Pages/organisation.aspx، و/ar/controlAndcompliance/guidelines/*.pdf، و/ar/mediacenter/news/Pages/default.aspx و/ar/mediacenter/news/Pages/News*.aspx، و/sitemap.xml، و/ar/Pages/Open_data.aspx، و/ar/mediacenter/Pages/faq.aspx كلها تطابق Allow: / (طول 1) ولا تطابق أي Disallow فعّال (لا تبدأ بأي بادئة محظورة ولا تنتهي بـ search/results/allitems/viewlsts.aspx) => Allowed. لا يوجد أي مسار مستخدم Disallowed ولا Crawl-delay. تحقق حي: /ar 200 HTML 259,735 بايت (final /ar/Pages/default.aspx)، API 200 application/json 57,969 بايت (89 عنصرًا، Pages=1)، organisation.aspx 200 HTML 204,195 بايت، news default 200 HTML 184,648 بايت، sitemap.xml 200 text/xml 28,533 بايت، surveying-compliance.pdf 200 application/pdf 2,898,163 بايت، TLS متحقق (tls_insecure=false).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx",
+        "https://www.geosa.gov.sa/en/controlAndcompliance/Pages/terms.aspx",
+        "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/privacypolicy.aspx",
+        "https://www.geosa.gov.sa/en/controlAndcompliance/Pages/privacypolicy.aspx",
+        "https://www.geosa.gov.sa/ar/Pages/Open_data.aspx",
+        "https://www.geosa.gov.sa/en/Pages/Open_data.aspx",
+        "https://www.geosa.gov.sa/ar/Pages/service-level-agreement.aspx",
+        "https://www.geosa.gov.sa/ar/Pages/Digital-information-services-access-Policy.aspx",
+        "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/Governance.aspx",
+        "https://open.data.gov.sa/ar/home"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية موجودة على https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx (HTTP 200 HTML 203,846 بايت، «تاريخ آخر تعديل: 24/12/2026 - 12:31 م») وhttps://www.geosa.gov.sa/en/controlAndcompliance/Pages/terms.aspx (HTTP 200 HTML 247,038 بايت، Terms of Use). لا توجد عبارة صريحة تحظر scraping/crawling/robots/data mining (بحث نصي في النسخة الإنجليزية: scrape=-1، automated=-1، robot=-1، crawl=-1؛ ولا مقابل صريح في العربية)، لكن «القيود على الاستخدام» تنص: «باستخدامك لهذه المنصة، تقر بالامتناع عما يلي: ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. ... القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة.» والنسخة الإنجليزية: «Using any method, software, or procedure to interfere with or attempt to interfere with the proper operation of the Authority's website. Taking any action that imposes an unreasonable, excessive, or inappropriate load on the infrastructure of the Authority's website.» قسم الروابط يقيد الربط: «باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للمساحة والمعلومات الجيومكانية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للمساحة والمعلومات الجيومكانية قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.» وقسم حقوق الملكية ينص: «وباستثناء ما يبين خلاف ذلك، لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة العامة للمساحة والمعلومات الجيومكانية بالمملكة العربية السعودية. ويمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.» والإنجليزية: «you may not sell, license, lease, modify, copy, reproduce, republish, upload, advertise, transmit, distribute, publicly display, edit, or create derivative works from any materials or content on this Portal for public or commercial purposes without obtaining the prior written approval of the General Authority for Survey and Geospatial Information». صفحة البيانات المفتوحة (HTTP 200) تذكر أن البيانات المفتوحة «يمكن لأي شخص استخدامها بحرية... كما يمكن إعادة استخدامها وتوزيعها مع مراعاة متطلبات ترخيص البيانات المفتوحة» وتلزم «تضمين نسخة من إشعار حقوق النشر وترخيص البيانات المفتوحة عند نقل أو نشر البيانات»، لكنها تخص مجموعات البيانات المفتوحة (XLSX) وليس الأخبار/الإعلانات أو ملفات PDF التنظيمية المستهدفة بالبروفايل. صفحة الخصوصية (HTTP 200 HTML 208,677 بايت) لسياسة البيانات الشخصية ولا تمنح إذنًا بالحصد/إعادة النشر. اتفاقية مستوى الخدمات الإلكترونية وسياسة الوصول إلى المعلومات والخدمات الرقمية والحوكمة والسياسات كلها HTTP 200 ولا تمنح ترخيصًا للزحف الآلي. https://open.data.gov.sa/ar/home أعاد HTTP 200 HTML 1,245 بايت (هيكل JS) ولا توجد شروط API/بيانات مفتوحة خاصة بـ GEOSA. لا يوجد API terms مستقل لواجهة HomepageHandler.handler.",
+      "issues": [
+        "استخدام UA متصفح مزيف common.UA = Mozilla/5.0 ... Chrome/122.0 Safari/537.36 مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) بدل وكيل وصفي",
+        "common.fetch_page وinspect_websites.py وverify_site_profile.py لا تقرأ robots.txt ولا تطبق Disallow/Crawl-delay برمجيًا (لا توجد أي إشارة إلى robots.txt أو Crawl-delay في السكربتات عدا مدقق المخرجات verify_tos_profile.py)؛ الاعتماد على فحص يدوي فقط",
+        "common.fetch_page يفعّل insecure_fallback=True ويسقط صامتًا إلى curl -k عند أخطاء TLS؛ لم يُستخدم فعليًا لأن TLS يتحقق (ssl_verify_result=0، tls_insecure=false) لكنه خطر سلوكي",
+        "البروفايل يعتمد على واجهة handler مخصصة لـ SharePoint 2019: /_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?... (مكتشفة من custom.js، تعيد JSON عام 200 بحقول Data/Title/ReadmoreLink). ليست SharePoint _api (المجرّب 404) لكنها نقطة داخلية/غير موثقة بشروط API صريحة، وقد تتغير أو تُقيَّد",
+        "شروط الاستخدام تمنع نسخ/استنساخ/إعادة طبع/تحميل/نشر/نقل/توزيع/عرض المحتوى علنًا لأغراض عامة أو تجارية دون موافقة خطية مسبقة، وتشترط طلبًا وموافقة قبل إنشاء روابط إلكترونية للبوابة أو محتواها؛ الإسناد وحده ليس موافقة صريحة",
+        "لا يوجد حاليًا أي عنصر geosa مؤرشف في assets/data/circulars.json أو assets/pdf أو assets/html، لذا لا إعادة استضافة فعلية؛ لكن أي أرشفة مستقبلية لملفات PDF/HTML أو نشر مقتطفات كاملة سيحتاج مراجعة/إذنًا بموجب شروط حقوق الملكية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة المستخدمة في طلبات geosa.gov.sa (inspect_websites.py / verify_site_profile.py / monitor.py)",
+      "strategy": "http-client",
+      "urls": [
+        "https://geosa.gov.sa/ar",
+        "https://geosa.gov.sa/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews&act=fltr&weburl=/ar/mediacenter/news&itemscount=500&pagenumber=1&defaultimageurl=/&sortorder=Descending&search=",
+        "https://geosa.gov.sa/ar/controlAndcompliance/Pages/organisation.aspx",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/default.aspx",
+        "https://geosa.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://geosa.gov.sa/robots.txt (HTTP 200 text/plain 980 بايت): User-agent: * / Allow: / مع Disallow لمسارات SharePoint الإدارية والبحثية، و# Disallow: /_layouts/ معلّق، وبلا Crawl-delay. كل المسارات التي يجلبها common.fetch_page لجهة geosa مسموحة وفق RFC 9309 longest-match؛ لا Disallowed. اختبار حي بوكيل common.UA أظهر API HTTP 200 application/json 57,969 بايت وssl_verify_result=0.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx",
+        "https://www.geosa.gov.sa/en/controlAndcompliance/Pages/terms.aspx"
+      ],
+      "terms_findings": "تنطبق شروط الاستخدام https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx (آخر تحديث 24/12/2026) على أي دخول/استخدام للبوابة. لا تمنع الحصد الآلي صراحةً لكنها تحظر «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وتقيد النسخ/إعادة النشر/العرض العلني والربط بموافقة مسبقة. common.py يجلب GET عام دون تسجيل دخول أو CAPTCHA أو paywall أو ترويسات سرية، ويستخدم كاش 900s وretries=1 وtimeout 30/35 ثانية، لكنه لا يفحص robots.txt/Crawl-delay، وUA متصفح مزيف، وinsecure_fallback=True قد يستخدم -k عند فشل TLS.",
+      "issues": [
+        "common.UA مزيف وغير وصفي مع BROWSER_HEADERS",
+        "لا فحص برمجي لـ robots.txt/Crawl-delay قبل الطلب",
+        "insecure_fallback=True مع SSL_RCS يعيد المحاولة بـ curl -k صامتًا؛ لم يُستخدم حيًا (ssl_verify_result=0) لكن يجب تقييده",
+        "لا CAPTCHA/login/paywall/WAF bypass ولا ترويسات API داخلية؛ المشكلة في UA/robots/TLS fallback لا في تجاوز حجب"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — إدراج geosa في مجمّع بوادر (GLOBAL/SHARED؛ لا يحدد حكم geosa)",
+      "strategy": "aggregator-snapshot",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/geosa?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/geosa-227c892adb84",
+        "https://bawadir.io/en/instruments/geosa-667cfac60777",
+        "https://geosa.gov.sa/ar/mediacenter/news/Pages/News137026.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعيد جلبه حيًا HTTP 200 text/plain 4,099 بايت: User-agent: * / Allow: / ثم Disallow لـ /api/ وsignin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count=، بلا Crawl-delay. مسار /en/regulators/geosa?from=2026-09-21&to=2026-12-22&sort=newest و/en/regulators و/en/instruments/geosa-* مسموحة وفق RFC 9309 longest-match (لا تطابق أي Disallow)؛ الاختبار الحي لصفحة regulator أعاد HTTP 200 text/html 41,102 بايت مع data-pages=\"1\" و14 رابط geosa-*. المخالفة هنا شروط الخدمة لا robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms",
+        "https://bawadir.io/ar/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use» ينص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» هذا وصول آلي يخالف 8(b) وإعادة نشر اللقطة/المخرجات العامة تلامس 8(a)؛ وقد سُجّلت المخالفة في تدقيق id=bawadir. تظهر geosa في _data/bawadir_window.json بـ13 عنصرًا (regulator=geosa، جميعها source رسمي إلى geosa.gov.sa، action=\"No action needed\") وفي _data/coverage.json/docs/COVERAGE.md ضمن مصدر bawadir، ولا تظهر في arbiter أو rufof (0 ذكر). وفق نطاق التدقيق تُسجَّل هنا كمسألة GLOBAL/SHARED ولا تُستخدم لتحديد حكم geosa لأن للجهة بروفايل رسمي مباشر.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py وinspect_websites.py يجلبان بوادر آليًا بما في ذلك مسار /en/regulators/geosa، وشروط بوادر 8(b) تحظر scrape/crawl/robot/automated means؛ مخالفة تخص تدقيق bawadir ولا تحدد حكم geosa",
+        "GLOBAL/SHARED: _data/bawadir_window.json (13 عنصر geosa ضمن 1,478) وdocs/COVERAGE.md في مستودع عام؛ البيانات وصفية وكل العناصر تحمل source رسميًا إلى geosa.gov.sa ولا تعيد استضافة PDF/HTML، لكنها تلامس 8(a) الخاصة ببوادر",
+        "لا يوجد استخدام لأي محتوى geosa من لقطة بوادر في الأرشيف (0 عنصر geosa في circulars.json/manual_items/assets)"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المستندات/الإعداد: _data/authorities.json يحتوي id=geosa بالاسم «الهيئة العامة للمساحة والمعلومات الجيومكانية (GEOSA)» وmethod=manual وlisting=https://geosa.gov.sa/ar وbawadir_id=geosa. يوجد بروفايل _data/fetch_profiles/geosa.json وشرح docs/fetch/geosa.md (8,435 بايت). _data/feeds.json لا يحتوي أي خلاصة لـ geosa (6 خلاصات لجهات أخرى فقط). لا توجد أي إشارة مباشرة إلى geosa في سكربتات .opencode/skills (سوى مدقق مخرجات التدقيق)؛ الجلب يتم عبر common.py عبر inspect_websites.py/verify_site_profile.py/verify_site_profile.py --live ومؤشر monitor.py، وcoverage_audit.py يقرأ لقطة بوادر المحلية. _data/inspection_state.json يسجل geosa checked 2026-12-22 status=ok HTTP 200 tls_insecure=false بثلاث صفحات: /ar/Pages/default.aspx و/ar/Pages/Open_data.aspx و/ar/mediacenter/Pages/faq.aspx وnew=[]؛ _data/sweep_log.json authorities.geosa يقول «فُحص عبر لقطة بوادر (النافذة): 13 إصدارًا — other×13؛ لا تعاميم/Circular».",
+    "جرد الـendpoints الحية المستخدمة:\n(1) البروفايل (json-api): GET https://geosa.gov.sa/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews&act=fltr&weburl=/ar/mediacenter/news&itemscount=500&pagenumber=1&defaultimageurl=/&sortorder=Descending&search= — HTTP 200 application/json 57,969 بايت، {Data:[89 عنصرًا], Message, Pages:1}، حقول ID/Title/ImageURL/Description/LastModifiedDate/CreatedOn/ReadmoreLink/SortOrder/IsSpotLight/ArticleStartDate، وReadmoreLink نسبي مثل /ar/mediacenter/news/Pages/Newas0912025.aspx.\n(2) صفحة التنظيمات GET https://geosa.gov.sa/ar/controlAndcompliance/Pages/organisation.aspx — HTTP 200 HTML 204,195 بايت، وتعرض 9 ملفات PDF تحت /ar/controlAndcompliance/guidelines/ (surveying-compliance.pdf، permits-activities-tnc.pdf، permits-panoramic-tnc.pdf، permits-hydro-tnc.pdf، permits-aerial-tnc.pdf، licenses-guidelines.pdf، aerial-guidelines.pdf، hydrographic-guidelines.pdf، panoramic-guidelines.pdf)؛ surveying-compliance.pdf HTTP 200 application/pdf 2,898,163 بايت.\n(3) صفحة الأخبار GET https://geosa.gov.sa/ar/mediacenter/news/Pages/default.aspx — HTTP 200 HTML 184,648 بايت (الحاوية تُملأ من واجهة JSON).\n(4) sitemap.xml GET https://geosa.gov.sa/sitemap.xml — HTTP 200 text/xml 28,533 بايت.\n(5) الإدراج/التحقق GET https://geosa.gov.sa/ar — HTTP 200 (تحويل إلى https://geosa.gov.sa/ar/Pages/default.aspx، HTML 259,735 بايت).\n(6) الروابط المكتشفة التي يجلبها inspect_websites.py (follow=2) حسب الحالة: https://geosa.gov.sa/ar/Pages/Open_data.aspx (HTTP 200 HTML 204,304 بايت) وhttps://geosa.gov.sa/ar/mediacenter/Pages/faq.aspx (الحالة المحفوظة 200 HTML 256,655 بايت).\n(7) صفحات تفاصيل الأخبار الخمس المكتشفة: News227026.aspx وNews17007026.aspx وNewas0912025.aspx وNews2382026.aspx وNews80902026.aspx.\n(8) لا RSS/Atom ولا feeds.json ولا SharePoint REST /_api (المُجرّب 404) ولا _next/data ولا Strapi ولا search proxy ولا PDF/API إضافي. واجهة HomepageHandler.handler هي handler مخصص لـ SharePoint 2019 وليست API موثقًا بشروط.",
+    "robots.txt الحي: https://geosa.gov.sa/robots.txt وhttps://www.geosa.gov.sa/robots.txt أعادا HTTP 200 text/plain 980 بايت (ssl_verify_result=0، Last-Modified 2026-08-31). المحتوى: «User-agent: * / Allow: /» ثم Disallow لـ /_vti_bin/ /_vti_pvt/ /_vti_txt/ /_vti_cnf/ /_vti_log/ /_windows/ /Forms/ /Lists/ /admin/ /eservices/ /general/ /surveys/ /landing/ /Landing/ /About/NationalProject/ /en/products/Pages/ /ar/products/Pages/ /ar/Trainings/ /en/Trainings/ /ar/tenders/ /en/tenders/ و/*/search.aspx و/*/results.aspx و/*/allitems.aspx و/*/viewlsts.aspx، مع «# Disallow: /_layouts/» معلّقًا و«Sitemap: https://www.geosa.gov.sa/sitemap.xml». لا توجد مجموعة لبوتات محددة، لذا ينطبق User-agent: * على common.UA وأي وكيل. وفق RFC 9309 longest-match: جميع المسارات المستخدمة فعليًا تطابق Allow: / (طول 1) ولا تطابق أي Disallow فعّال؛ /_layouts/ غير محظور لأنه تعليق، لذا HomepageHandler.handler مسموح. لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay (null).",
+    "الشروط الرسمية: شروط الاستخدام متاحة على https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx (HTTP 200 HTML 203,846 بايت، آخر تحديث 24/12/2026) وhttps://www.geosa.gov.sa/en/controlAndcompliance/Pages/terms.aspx (HTTP 200 HTML 247,038 بايت). لا يوجد منع صريح لـ scraping/crawling/bots/data mining (بحث نصي إنجليزي: scrape/automated/robot/crawl = -1). تمنع «استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية». قسم الروابط يشترط «تقديم طلب محدد، والحصول على موافقة الهيئة... قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار» ويمنع نقل/نسخ/إنشاء روابط إلكترونية أو العرض في إطار دون ذلك. قسم حقوق الملكية يمنع بيع/ترخيص/تأجير/تعديل/نسخ/استنساخ/إعادة طبع/تحميل/إعلان/نقل/توزيع/عرض علني/تحرير/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة خطية مسبقة، ويمنع منعًا باتًا تعديل المحتوى. صفحة البيانات المفتوحة (HTTP 200) تسمح بإعادة استخدام وتوزيع البيانات المفتوحة بموجب ترخيص البيانات المفتوحة مع إشعار حقوق النشر، لكنها تخص مجموعات XLSX وليست الأخبار/الأدلة PDF؛ صفحة الخصوصية (HTTP 200) لسياسة البيانات الشخصية؛ اتفاقية مستوى الخدمة وسياسة الوصول والحوكمة HTTP 200 ولا تمنح ترخيص زحف أو API.",
+    "سلوك السكربتات الحقيقي: لا يوجد harvester مخصص لـ geosa؛ inspect_websites.py (يُشغّله monitor.py وci.sh يوميًا) يقرأ البروفايل ويجلب المصادر بالترتيب حتى أول نجاح ثم بقية المصادر (API + organisation + news + sitemap) ويتبع حتى رابطين مكتشفين (follow=2) عبر common.fetch_page (GET، UA Chrome/122 مزيف، BROWSER_HEADERS، كاش 900s، retries=1، timeout 20-35). verify_site_profile.py --live يجلب مصادر البروفايل فقط للتحقق.لا يوجد CAPTCHA/login/paywall/WAF bypass ولا ترويسات سرية أو API keys. common.py لا يفحص robots.txt أو Crawl-delay برمجيًا (بحث نصي في السكربتات: لا ذكر سوى verify_tos_profile.py)، وinsecure_fallback=True يسقط إلى curl -k عند فشل TLS لكن الاختبار الحي أظهر ssl_verify_result=0 وtls_insecure=false. الوتيرة مهذبة: ~4-6 طلبات متسلسلة لكل تشغيل لـ geosa مع كاش 900s، وThreadPoolExecutor(12) مشترك بين 96 جهة وليس 12 اتصالًا متزامنًا على geosa.gov.sa. لا إعادة استضافة حاليًا لأي PDF/HTML من geosa: 0 ملف في assets/pdf أو assets/html و0 عنصر في assets/data/circulars.json أو _data/manual_items.json؛ الموجود فقط روابط/ملاحظات في _data/sweep_log.json و_coverage.json ولقطة بوادر. المخاطر: UA مزيف، غياب robots/Crawl-delay برمجيًا، -k المحتمل، handler مخصص، وقيود الشروط على النسخ/النشر والربط.",
+    "المجمّعات: geosa تظهر في لقطة بوادر _data/bawadir_window.json بـ13 عنصرًا (regulator=geosa، داخل نافذة 2026-09-21..2026-12-22، جميعها source رسمي إلى geosa.gov.sa، action=No action needed) وفي _data/coverage.json/docs/COVERAGE.md ضمن مصدر bawadir. تم التحقق الحي أن https://bawadir.io/en/regulators/geosa?from=2026-09-21&to=2026-12-22&sort=newest يعيد HTTP 200 text/html 41,102 بايت مع data-pages=\"1\" و14 رابط geosa-*. شروط بوادر https://bawadir.io/en/terms البند 8(b) تحظر scrape/crawl/robot/automated means والبند 8(a) يحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي؛ هذه مخالفة GLOBAL/SHARED مسجلة في تدقيق bawadir ولا تحدد حكم geosa لأن للجهة بروفايل رسمي مباشر. لا تظهر geosa في _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json (0 ذكر)، ولا توجد مكوّنات arbiter/rufof.",
+    "اتساق الحالة المحفوظة: _data/authority_probe.json يسجل geosa ok=true HTTP 200 258,054 بايت capability=page-no-circ hints=[api-hint]؛ _data/inspection_state.json (2026-12-22) status=ok HTTP 200 3 صفحات tls_insecure=false new=[]؛ _data/coverage_summary.json يعرض auth:geosa candidates=1 archived=0 excluded=1 gaps=0؛ _data/sweep_log.json authorities.geosa found=[] notes تذكر 13 إصدارًا other×13 من لقطة بوادر. الفحص الحي في 2026-12-26 أعاد HTTP 200 لكل robots/terms/Open_data/Governance/SLA/DigitalAccess/API/organisation/news/sitemap/PDF عينة مع TLS متحقق (ssl_verify_result=0)."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) وBROWSER_HEADERS بوكيل وصفي مثل «t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem; contact)» وإزالة محاكاة المتصفح؛ الموقع يستجيب HTTP 200 لوكيل التدقيق الوصفي ولا يبدو أنه يشترط UA متصفح.",
+    "تعطيل insecure_fallback (curl -k) افتراضيًا في common.fetch_page أو جعله صريحًا اختياريًا بعد تسجيل الخطأ؛ الاختبار الحي يثبت TLS سليم (ssl_verify_result=0، tls_insecure=false) فلا حاجة لأي -k لـ geosa.gov.sa.",
+    "إضافة فحص robots.txt وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا في common.fetch_page أو طبقة يستدعيها inspect_websites.py/verify_site_profile.py قبل أي جلب؛ حاليًا لا يوجد أي فحص برمجي. يجب ألا يعتمد السماح الحالي على الفحص اليدوي، مع ملاحظة أن /_layouts/ معلّق الآن وقد يصبح محظورًا مستقبلًا فيلزم إيقاف HomepageHandler إن تغير robots.",
+    "عدم إعادة استضافة ملفات PDF/HTML كاملة من geosa.gov.sa أو نشر مقتطفات كاملة علنًا دون موافقة خطية مسبقة من الهيئة التزامًا بقسم حقوق الملكية في شروط الاستخدام؛ عند إضافة أي عنصر geosa مستقبلًا الاكتفاء ببيانات وصفية/رابط مباشر إلى المصدر الرسمي مع إسناد واضح وعدم الإيحاء برعاية رسمية، ومراجعة/طلب إذن بخصوص إنشاء الروابط وفق قسم «الروابط من وإلى بوابتنا»."
+  ],
+  "mitigations": [
+    "الإبقاء على معدل الطلب المنخفض الحالي (~4-6 طلبات لكل تشغيل) مع الكاش 900s وretries=1 وعدم تشغيل harvester متزامن/ضخم على geosa.gov.sa؛ تجنب أي حمولة غير معقولة التزامًا ببند البنية التحتية.",
+    "توثيق أن HomepageHandler.handler واجهة عرض عامة تُستخدم من custom.js وليست تجاوزًا لجدار/Paywall، ومراقبة استقرارها وتفضيل المصادر الستاتيكية (organisation.aspx وsitemap.xml وصفحات الأخبار) عند غيابها أو تغيرها.",
+    "الاحتفاظ بالإسناد ورابط المصدر الرسمي لكل عنصر geosa وأي مرجع مستقبلي، وعدم تعديل محتوى الهيئة أو إعادة توزيعه تجاريًا، ومراجعة الترخيص/الإشعار عند استخدام أي مجموعة بيانات مفتوحة فعلية من صفحة البيانات المفتوحة.",
+    "تسجيل مخالفة شروط bawadir.io (البند 8(b)) كمسألة GLOBAL/SHARED ومتابعة إصلاح bawadir_probe/lقطتها ضمن تدقيق id=bawadir؛ لا تُستخدم لتحديد حكم geosa الحالي.",
+    "إعادة تدقيق هذا الملف عند أي تغيير في robots.txt أو شروط الاستخدام أو عند إضافة عناصر geosa إلى الأرشيف العام."
+  ],
+  "evidence": [
+    {
+      "url": "https://geosa.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\n# Disallow: /_layouts/\nDisallow: /_vti_bin/\nDisallow: /Forms/\nDisallow: /Lists/\nDisallow: /*/search.aspx\n...\nSitemap: https://www.geosa.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 980 بايت (ssl_verify_result=0، 2026-12-26)، وwww.geosa.gov.sa/robots.txt متطابق (HTTP 200 980 بايت). لا Crawl-delay. أي Disallow يطابق أي مسار مستخدم؟ لا. /_layouts/ معلّق كتعليق لذا HomepageHandler.handler مسموح وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://geosa.gov.sa/_layouts/GEOSA/MediaCenterHandlers/HomepageHandler.handler?mediasection=getallnews&act=fltr&weburl=/ar/mediacenter/news&itemscount=500&pagenumber=1&defaultimageurl=/&sortorder=Descending&search=",
+      "quote": "HTTP 200 application/json; charset=utf-8; 57,969 bytes; keys Data/Message/Pages; 89 items; Pages=1; sample ReadmoreLink=/ar/mediacenter/news/Pages/Newas0912025.aspx",
+      "note": "المصدر الأساسي في ملف الجلب؛ مسموح في robots (لأن /_layouts/ معلّق). تم اختباره بوكيل التدقيق وبوكيل common.UA كلاهما 200 مع TLS متحقق. handler مخصص لـ SharePoint 2019 غير موثق بشروط API منفصلة."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx",
+      "quote": "استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة. ... القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة.",
+      "note": "HTTP 200 HTML 203,846 بايت، تاريخ آخر تعديل 24/12/2026. لا يوجد ذكر صريح لـ scraping/crawling/robots/data mining؛ القيد على الاعتراض والحمل غير المعقول."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx",
+      "quote": "باستثناء ما هو وارد أدناه، يمتنع عليك نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للمساحة والمعلومات الجيومكانية أو أي من محتوياتها، أو عرض أي منها في إطار. يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للمساحة والمعلومات الجيومكانية قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.",
+      "note": "قسم «الروابط من وإلى بوابتنا»؛ يشترط طلبًا وموافقة قبل إنشاء روابط إلكترونية للبوابة أو محتواها. t3meem يعرض روابط مصدر رسمية لجهة geosa في بعض الملفات الوصفية/سجلات الفحص."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/terms.aspx",
+      "quote": "وباستثناء ما يبين خلاف ذلك، لا يجوز لك بيع أو ترخيص أو تأجير أو تعديل أو نسخ أو استنساخ أو إعادة طبع أو تحميل أو إعلان أو نقل أو توزيع أو العرض بصورة علنية أو تحرير أو إنشاء أعمال مشتقة من أي مواد أو محتويات من هذه البوابة للجمهور أو لأغراض تجارية، دون الحصول على الموافقة الخطية المسبقة من الهيئة العامة للمساحة والمعلومات الجيومكانية بالمملكة العربية السعودية. ويمنع منعاً باتاً أي تعديل لأي من محتويات البوابة.",
+      "note": "قسم «حقوق الملكية»؛ يقيّد النسخ وإعادة النشر والعرض العلني والاشتقاق دون موافقة خطية مسبقة. لا يوجد حاليًا محتوى geosa معاد نشره في الأرشيف العام."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/en/controlAndcompliance/Pages/terms.aspx",
+      "quote": "Using any method, software, or procedure to interfere with or attempt to interfere with the proper operation of the Authority's website. Taking any action that imposes an unreasonable, excessive, or inappropriate load on the infrastructure of the Authority's website. ... you may not sell, license, lease, modify, copy, reproduce, republish, upload, advertise, transmit, distribute, publicly display, edit, or create derivative works from any materials or content on this Portal for public or commercial purposes without obtaining the prior written approval of the General Authority for Survey and Geospatial Information",
+      "note": "HTTP 200 HTML 247,038 بايت. النسخة الإنجليزية مطابقة للمعنى؛ بحث نصي: scrape/automated/robot/crawl غير موجودة (-1)."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/ar/Pages/Open_data.aspx",
+      "quote": "هي البيانات التي يمكن لأي شخص استخدامها بحرية دون قيود فنية أو مالية أو قانونية. كما يمكن إعادة استخدامها وتوزيعها مع مراعاة متطلبات ترخيص البيانات المفتوحة التي تُنشر بموجبها. ... تضمين نسخة من إشعار حقوق النشر وترخيص البيانات المفتوحة عند نقل أو نشر البيانات.",
+      "note": "HTTP 200 HTML 204,304 بايت (النسخة الإنجليزية HTTP 200 HTML 214,497 بايت). تخص مجموعات البيانات المفتوحة XLSX؛ لا تمنح ترخيصًا لإعادة نشر الأخبار/الإعلانات أو الأدلة PDF خارج شروط الاستخدام العامة."
+    },
+    {
+      "url": "https://www.geosa.gov.sa/ar/controlAndcompliance/Pages/privacypolicy.aspx",
+      "quote": "تهدف هذه السياسة إلى توضيح كيفية تعامل الهيئة العامة للمساحة والمعلومات الجيومكانية مع البيانات الشخصية التي يتم جمعها من الأفراد والجهات المستفيدة",
+      "note": "HTTP 200 HTML 208,677 بايت (الإنجليزية HTTP 200 HTML 220,987 بايت). سياسة خصوصية/بيانات شخصية؛ لا تمنع أو تسمح بالحصد الآلي ولا تمنح ترخيص إعادة نشر."
+    },
+    {
+      "url": "https://geosa.gov.sa/ar/controlAndcompliance/Pages/organisation.aspx",
+      "quote": "HTTP 200 text/html; charset=utf-8; 204,195 bytes; 9 روابط PDF تحت /ar/controlAndcompliance/guidelines/؛ sample surveying-compliance.pdf HTTP 200 application/pdf 2,898,163 bytes",
+      "note": "صفحة التنظيمات الرسمية في البروفايل؛ مسارها وملفات PDF مسموحة في robots ولا توجد إعادة استضافة لها في الأرشيف (0 ملف geosa في assets)."
+    },
+    {
+      "url": "https://geosa.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 text/xml; 28,533 bytes",
+      "note": "خريطة الموقع الرسمية المذكورة في robots؛ مستخدمة للاكتشاف/التحقق فقط حسب البروفايل. مسارها مسموح."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت، البند 8 Acceptable use. مخالفة GLOBAL/SHARED مسجلة في تدقيق bawadir: geosa تظهر في لقطة بوادر (13 عنصرًا) وفي مسار /en/regulators/geosa (HTTP 200 41,102 بايت، data-pages=1). لا تحدد حكم geosa لوجود بروفايل رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 بايت، بلا Crawl-delay. مسارات /en/regulators و/en/regulators/geosa?... و/en/instruments/geosa-* مسموحة وفق longest-match؛ المخالفة شروطية لا robots."
+    },
+    {
+      "url": "https://open.data.gov.sa/ar/home",
+      "quote": "HTTP 200 text/html; 1,245 bytes",
+      "note": "مرشح ما قبل الفحص (منصة البيانات المفتوحة الوطنية)؛ لم يُستخدم في البروفايل أو أي سكربت لـ geosa، ولم يُعثر فيه على شروط API/بيانات مفتوحة خاصة بالهيئة."
+    }
+  ]
+}
