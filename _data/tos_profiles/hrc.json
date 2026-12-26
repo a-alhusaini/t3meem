@@ -1,0 +1,241 @@
+{
+  "id": "hrc",
+  "authority": "هيئة حقوق الإنسان",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت المصادر الرسمية لهيئة حقوق الإنسان (hrc) على hrc.gov.sa: بروفايل fetch_profiles/hrc.json (أخبار HTML وRSS وإستراتيجيات وسياسات ومركز المعرفة مع ترويسة Cookie: TSPD_101)، ومدخل hrc في authorities.json، وخلاصة hrc_rss في feeds.json، ومكوّن المجمّع المشترك bawadir.io (23 عنصر hrc في bawadir_window.json). robots.txt الرسمي يعيد HTTP 200 text/plain (67 bytes) بسياسة User-agent: * وDisallow فارغ وSitemap فقط، بلا أي Disallow ولا Crawl-delay، لذا فكل المسارات المستخدمة مسموحة وفق RFC 9309. صفحة شروط الاستخدام /website/terms-of-use لا تمنع الحصد/الزحف الآلي صراحةً، لكنها تحظر اعتراض التشغيل الصحيح وفرض حمل غير معقول، وتقصر الموقع على الاستخدام الشخصي، وتمنع البيع/الترخيص/التعديل/النسخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/الأعمال المشتقة للجمهور أو لأغراض تجارية دون موافقة مسبقة، مع استثناء الاقتباس للأغراض العلمية والبحثية ونشر الوعي بشرط الإحالة إلى الموقع. الأرشيف الحالي لا يعيد استضافة أي محتوى hrc (0 عنصر في circulars.json وmanual_items.json وfeeds_window.json)، فلا توجد إعادة نشر علنية حالية. المخاطر المتبقية: كوكي TSPD_101 المضمّنة في البروفايل منتهية وتعيد صفحة تحدّي F5 بحجم 5774/5791 بايت، والاعتماد على حل تحدّي F5 في متصفح ثم إعادة إرسال الكوكي عبر curl، وUser-Agent مزيف (Chrome 122) غير وصفي، وعدم فحص robots/Crawl-delay برمجيًا، وعدم كشف common.is_blocked_page لصفحتَي تحدّي TSPD و«Request Rejected»، وإمكانية TLS -k عبر insecure_fallback الحالي، وقيد إعادة النشر. وتُسجَّل مخالفة شروط bawadir.io (البند 8b) للحصد الآلي كمسألة GLOBAL/SHARED لا تحدد حكم hrc لوجود بروفايل رسمي مباشر.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/hrc.json — البروفايل الرسمي (html-with-headers: أخبار HTML + RSS + Strategies-Policies + knowledge-center/200 + PDFs مكتشفة)",
+      "strategy": "html-with-headers",
+      "urls": [
+        "https://hrc.gov.sa/website/news?lang=ar",
+        "https://hrc.gov.sa/website/news?lang=ar&page=1",
+        "https://hrc.gov.sa/website/news?lang=ar&page=25",
+        "https://hrc.gov.sa/website/ar/rss",
+        "https://hrc.gov.sa/website/en/rss",
+        "https://hrc.gov.sa/website/Strategies-Policies",
+        "https://hrc.gov.sa/website/knowledge-center/200",
+        "https://hrc.gov.sa/storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://hrc.gov.sa/robots.txt وhttps://www.hrc.gov.sa/robots.txt أعادا HTTP 200 text/plain (67 bytes) بعد تجاوز تحدي F5 بجلسة متصفح، والمحتوى: «User-agent: *\\r\\nDisallow:\\r\\n\\r\\nSitemap: https://hrc.gov.sa/sitemap.xml». Disallow فارغ أي لا مسار محظور، ولا توجد قاعدة Crawl-delay. وفق RFC 9309 longest-match فإن /website/news و/website/ar/rss و/website/en/rss و/website/Strategies-Policies و/website/knowledge-center/200 و/storage/...pdf كلها مسموحة لـ common.UA (Chrome 122) ولأي UA في البروفايل لأنها تطابق User-agent: *. تنبيه: robots.txt نفسه خلف F5؛ طلب curl عادي دون جلسة متصفح يعيد HTTP 200 text/html (5791 bytes) صفحة تحدّي bobcmn/TSPD لا robots.txt؛ وباستخدام كوكي TSPD_101 الصلاحية المضمّنة في البروفايل يعيد 5774/5791 بايت صفحة تحدٍّ لا محتوى. لم تُستخدم أي مسارات /api أو SharePoint _api أو _next/data أو Strapi أو search proxy. طلب مدى لملف PDF أعاد HTTP 206 application/pdf يبدأ بـ %PDF-1.5، وTLS متحقق (ssl_verify_result=0) دون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://hrc.gov.sa/website/terms-of-use",
+        "https://hrc.gov.sa/website/privacy-policy",
+        "https://hrc.gov.sa/website/open-data",
+        "https://hrc.gov.sa/website/Info-Rights"
+      ],
+      "terms_findings": "صفحة «شروط الاستخدام وإخلاء المسؤولية» /website/terms-of-use (HTTP 200، 222,324 bytes) تنص في «القيود على الاستخدام» على «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة»، ولا ترد فيها عبارة صريحة تمنع scraping/crawling/robots. كما تنص في «شروط الاستخدام» على أن الموقع «متاح لاستخدامك الشخصي»، وفي «حقوق الملكية»: «لا يجوز بيع خدمات الموقع ومواده أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة المسبقة من الإدارة العامة لتقنية المعلومات بالهيئة إلا للأغراض العلمية والبحثية ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع»، و«يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع». سياسة الخصوصية /website/privacy-policy (HTTP 200، 217,378 bytes) وسياسة حق الحصول على المعلومة /website/Info-Rights (HTTP 200، 201,792 bytes) لا تمنعان الحصد الآلي ولا تمنحان رخصة إعادة نشر؛ وسياسة البيانات المفتوحة /website/open-data (HTTP 200، 307,878 bytes) تتيح إعادة استخدام البيانات المفتوحة الإحصائية مع «الإشارة بوضوح إلى مصدر البيانات (هيئة حقوق الإنسان) مع وضع رابط بوابتها الإلكترونية» وعدم التحريف، ولا ترخص إعادة نشر الوثائق/التعاميم. تذييل الموقع يحمل «جميع الحقوق محفوظة لهيئة حقوق الانسان - المملكة العربية السعودية © 2026».",
+      "issues": [
+        "كوكي TSPD_101 المضمّنة في headers منتهية: الطلبات الحية بترويسات البروفايل مع common.UA تعيد HTTP 200 text/html بحجم 5774-5791 bytes (صفحة تحدّي F5 بها window.bobcmn و/TSPD/) لكل المسارات بدل المحتوى",
+        "البروفايل يعتمد على حل تحدّي JavaScript الخاص بـ F5/TSPD في Chromium/Playwright ثم إعادة إرسال كوكي الجلسة عبر curl؛ هذا تجاوز لتحدّي bot/WAF وليس وصولًا آليًا معتادًا، والكوكي مرتبطة بالجلسة/المتصفح (نفس الكوكي نجحت مع UA Chrome 131 وأعطت 245 bytes «Request Rejected» مع common.UA Chrome 122)",
+        "البروفايل يذكر 25 صفحة أخبار (page=1..25) دون تأخير أو حد معدل صريح، وإن كانت السكربتات الحالية لا تجلب إلا الصفحة الأساسية",
+        "common.UA متصفح Chrome 122 مزيف غير وصفي بلا هوية t3meem أو بريد تواصل",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay قبل الطلبات، وصفحة robots نفسها خلف F5 فلا يستطيع أي زاحف عادي قراءتها دون جلسة متصفح",
+        "common.insecure_fallback=True يسمح بالسقوط الصامت إلى curl -k عند أي خطأ شهادة؛ TLS الحالي متحقق دون -k",
+        "الشروط تقصر الاستفادة على الاستخدام الشخصي/العلمي والبحثي ونشر الوعي مع الإحالة، وتمنع النسخ/التحميل/إعادة النشر العلني دون موافقة مسبقة؛ أي إعادة استضافة PDF/HTML مستقبلية تعرض المشروع لخطر حقوق النشر"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/feeds.json (hrc_rss) + harvest_feeds.py — الخلاصة RSS الرسمية",
+      "strategy": "rss",
+      "urls": [
+        "https://hrc.gov.sa/website/ar/rss",
+        "https://hrc.gov.sa/website/en/rss"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200 text/plain 67 bytes، User-agent: * / Disallow فارغ، بلا Crawl-delay): /website/ar/rss و/website/en/rss مسارَان مسموحان وفق RFC 9309 لكلٍّ من common.UA وأي UA. الطلب الحي بكوكي متصفح صالح: /website/ar/rss و/website/en/rss أعادا HTTP 200 application/rss+xml (25,342 bytes لكلٍّ، RSS 2.0، 35 عنصرًا). الطلب الحي بترويسات البروفايل (كوكي منتهية) أعاد 5791 bytes text/html صفحة تحدٍّ؛ وharvest_feeds.py يستدعي common.fetch دون ترويسات البروفايل فيتلقى صفحة التحدي (5791 bytes) ويفسرها 0 عناصر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://hrc.gov.sa/website/terms-of-use",
+        "https://hrc.gov.sa/website/privacy-policy",
+        "https://hrc.gov.sa/website/open-data"
+      ],
+      "terms_findings": "الخلاصة RSS منشورة رسميًا للعامة (رابط RSS في تذييل الموقع وفي <link rel=alternate>) ولا يوجد في /website/terms-of-use بند يمنع قراءة الخلاصة أو الحصد الآلي، لكن قيود الاستخدام الشخصي/العلمي والبحثي مع الإحالة ومنع النسخ/إعادة النشر العلني دون موافقة مسبقة تبقى سارية على عناوين وروابط الخلاصة. محتوى RSS الحالي 35 عنصرًا ثابتًا تمثل صفحات تنقّل (الخدمات الإلكترونية، الأخبار، الفعاليات، البيانات المفتوحة، المكتبة القانونية...) بتاريخ Wed, 22 May 2024 17:00:38/39 +0300، وليست خلاصة أخبار/تعاميم؛ بعض روابطها تشير إلى www.hrc.gov.sa وe-services.hrc.gov.sa.",
+      "issues": [
+        "harvest_feeds.py لا يمرر ترويسات/كوكي البروفايل إلى common.fetch، لذا الطلبات الحية لـ hrc_rss تعيد صفحة تحدّي F5 (HTTP 200 text/html، 5791 bytes) وتُفسَّر 0 عناصر بدل RSS",
+        "RSS 2.0 رسمي لكنه قائمة صفحات تنقّل ثابتة (35 عنصرًا بتاريخ 2024-05-22) وليس خلاصة أخبار/تعاميم",
+        "_data/feeds_window.json الحالي يحتوي 50 عنصرًا كلها hrsd_news ولا يحتوي أي عنصر hrc، فلا توجد إعادة استضافة لمحتوى الخلاصة",
+        "harvest_feeds.py يستخدم common.UA المزيف ولا يفحص robots.txt أو Crawl-delay"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json (hrc) + inspect_websites.py / monitor.py / coverage_audit.py — قائمة الجهة والفحص الدوري",
+      "strategy": "html-section",
+      "urls": [
+        "https://hrc.gov.sa/",
+        "https://hrc.gov.sa/website",
+        "https://hrc.gov.sa/website/news",
+        "https://hrc.gov.sa/website/Strategies-Policies"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt (HTTP 200 text/plain 67 bytes، User-agent: * / Disallow فارغ، بلا Crawl-delay): / و/website و/website/news و/website/Strategies-Policies كلها مسموحة لـ common.UA وأي UA. الطلب الحي بـ HTML لايعمل عبر curl العادي لأن F5 يحوّل / و/website إلى 5774-byte JS challenge؛ وبمتصفح Chromium (تنفيذ التحدي) أو بكوكي متصفح صالح مع UA مطابق أعاد /website/news 200 text/html 220,593 bytes و/website/Strategies-Policies 200 252,183 bytes و/website/knowledge-center/200 200 199,422 bytes و/website/site-map 200 230,364 bytes. /sitemap.xml أعاد 200 text/xml 11,307 bytes (49 <loc>).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://hrc.gov.sa/website/terms-of-use",
+        "https://hrc.gov.sa/website/privacy-policy",
+        "https://hrc.gov.sa/website/open-data",
+        "https://hrc.gov.sa/website/Info-Rights"
+      ],
+      "terms_findings": "inspect_websites.py يقرأ authorities.json ثم يعتمد تلقائيًا على _data/fetch_profiles/hrc.json ويجلب مصادر fetch_urls بترويسات البروفايل (بما فيها كوكي TSPD المنتهية)، ويتبع حتى صفحتين داخليتين ذات صلة عبر select_discovery_links؛ لكن الصفحات المكتشفة تُجلب بدون ترويسات البروفايل (cm.fetch_page(durl, ...) بلا headers) فتتلقى تحدي F5. monitor.py يشغّل inspect_websites.py وharvest_feeds.py وwatch_indexes.py؛ coverage_audit.py لا يجلب موقع hrc مباشرة بل يقرأ sweep_log/inspection_state وbawadir_window. لا توجد مصادقة/تسجيل دخول/CAPTCHA؛ الصفحات عامة، والشروط تقيد إعادة النسخ/النشر العلني وتطلب الإسناد للاستعمال العلمي/البحثي، ولا يوجد بند يمنع زيارة الصفحات العامة آليًا صراحةً.",
+      "issues": [
+        "inspect_websites.py يجلب الصفحات المكتشفة (discovered) دون ترويسات البروفايل، فتفشل خلف F5 حتى لو كانت الكوكي محدثة",
+        "common.is_blocked_page لا يكشف صفحة تحدّي F5 (bobcmn/TSPD) ولا صفحة «Request Rejected» (245 bytes) لأن قائمة الأنماط لا تشملها، لذا قد تُسجَّل استجابة 200 بحجم 5774/5791 كفحص ناجح بلا روابط",
+        "preflight البروفايل في verify_site_profile.py يُثبت «live proof» زائفًا حاليًا: النسخة الحية أعادت 5791-byte challenge لكل المصادر ومع ذلك صار proven=true لأن RSS challenge احتوى feeds=1 وbody>200",
+        "الجدولة العامة threads=12 على مستوى جميع الجهات مع كاش TTL=900 ثانية وretries=1؛ طلبات hrc داخل جهة واحدة متسلسلة عبر common.fetch_page فالحمل خفيف",
+        "coverage_audit.py يعرض auth:hrc كفحص يدوي (sweep_log 2026-12-21) بلا سحب مباشر للموقع"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://hrc.gov.sa/website/news?lang=ar",
+        "https://hrc.gov.sa/website/ar/rss",
+        "https://hrc.gov.sa/website/Strategies-Policies",
+        "https://hrc.gov.sa/website/knowledge-center/200"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page يجلب مسارات hrc عبر curl -L --compressed مع -A UA (Chrome 122) وترويسات البروفايل؛ جميعها مسموحة في robots.txt (User-agent: * / Disallow فارغ بلا Crawl-delay). TLS متحقق (ssl_verify_result=0) دون tls_insecure في الفحص الحي، لكن insecure_fallback=True مفعّل افتراضيًا ويعيد المحاولة بـ curl -k عند أي خطأ شهادة. الطلبات الحية الحالية بترويسة البروفايل المنتهية تعيد صفحة تحدي F5 بحجم 5774-5791 bytes.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://hrc.gov.sa/website/terms-of-use",
+        "https://hrc.gov.sa/website/privacy-policy",
+        "https://hrc.gov.sa/website/open-data"
+      ],
+      "terms_findings": "common.py لا يقرأ robots.txt ولا يفرض Crawl-delay، ويستخدم User-Agent متصفح Chrome 122 مزيفًا غير وصفي، ويسمح بـ insecure_fallback=True (curl -k صامت عند فشل الشهادة)، ولا يميّز صفحة تحدي F5/TSPD أو صفحة Request Rejected عن المحتوى. الشروط تحظر «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«حملًا غير معقول»، وتقيد النسخ/إعادة النشر العلني؛ الوتيرة الحالية منخفضة (كاش 900 ثانية، retries=1، timeout 20-35 ثانية، طلبات متسلسلة للجهة) لكن تجاوز تحدي F5 بكوكي جلسة مُستخرجة من متصفح والتظاهر بمتصفح غير وصفي يبقيان مخاطرة على مستوى الشروط/السياسة.",
+      "issues": [
+        "User-Agent متصفح Chrome 122 مزيف غير وصفي بلا هوية t3meem أو بريد تواصل",
+        "لا فحص برمجي لـ robots.txt ولا التزام بـ Crawl-delay (السماح الحالي بسبب Disallow فارغ)",
+        "insecure_fallback=True يسمح بإنزال TLS غير آمن صامتًا عبر curl -k عند أي خطأ شهادة دون تسجيل/استثناء موثق",
+        "is_blocked_page لا يشمل أنماط F5/TSPD (bobcmn) ولا «Request Rejected»، ما يسمح بمرور صفحات التحدي كأنها استجابات ناجحة",
+        "لا يدعم common.py حل تحدّي JavaScript؛ نجاح الجلب يعتمد على كوكي TSPD بشري/متصفح تُلصق في البروفايل وتنتهي صلاحيتها"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json / coverage_audit.py (bawadir.io يعرض regulator hrc بـ23 عنصرًا)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/hrc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/hrc-f03568f35165"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4099 bytes نص مفكوك الضغط) بسياسة User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= وغيرها، وكتل لزواحف AI (OAI-SearchBot، PerplexityBot، GPTBot، ClaudeBot، anthropic-ai، Google-Extended، CCBot، Meta-ExternalAgent، Applebot-Extended)؛ مسار /en/regulators/hrc?... مسموح في robots ولا توجد Crawl-delay. الطلب الحي لصفحة regulator hrc أعاد HTTP 200 text/html (52,503 bytes HTML مفكوك الضغط) وصفحة instrument أعادت HTTP 200 text/html (15,236 bytes). لكن الشروط تمنع الحصد الآلي صراحةً رغم سماح robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط bawadir.io (HTTP 200 text/html، 23,827 bytes) البند 8 Acceptable use تنص صراحةً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» ويمنع الحصد الآلي صراحةً رغم أن robots.txt يسمح بالمسار، كما يمنع النسخ/إعادة النشر خارج الاستخدام الداخلي.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا (threads=8) وشروط bawadir البند 8(b) تمنع scrape/crawl/automated means؛ _data/bawadir_window.json يضم 23 عنصرًا بمعرّف regulator=hrc (كلها HRC · Press Release، ومصادرها 14 رابط hrc.gov.sa و9 روابط www.hrc.gov.sa)",
+        "coverage_audit.py يستهلك اللقطة ويعرض 3 عناصر hrc مستبعدة (نظام/لائحة/قرار أو دليل/ضوابط — ليست تعاميم) بينما بقية عناصر hrc البالغة 20 مصنفة other/أخبار",
+        "لا تُستخدم هذه المخالفة وحدها لتحديد حكم hrc لأن للجهة بروفايل/مكشطة رسمية مباشرة، لكنها مخالفة مشتركة يجب معالجتها على مستوى المشروع"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ hrc.gov.sa (وwww.hrc.gov.sa) يعيد HTTP 200 text/plain (67 bytes) بعد تجاوز تحدي F5: «User-agent: *\\r\\nDisallow:\\r\\n\\r\\nSitemap: https://hrc.gov.sa/sitemap.xml». Disallow فارغ أي لا مسار محظور ولا Crawl-delay؛ جميع المسارات المستخدمة (/website/news و/website/ar/rss و/website/en/rss و/website/Strategies-Policies و/website/knowledge-center/200 و/storage/...pdf) مسموحة وفق RFC 9309 لكلٍّ من common.UA وأي UA في البروفايل (تطابق User-agent: *).",
+    "تنبيه حي: robots.txt ومحتوى الموقع خلف جدار F5/TSPD يفرض تحدي JavaScript؛ طلب curl عادي دون جلسة متصفح يعيد HTTP 200 text/html (5791 bytes) يحتوي window.bobcmn و/TSPD/ بدل robots.txt أو المحتوى، وبعض الترويسات تعيد 245 bytes «Request Rejected». بالتالي robots.txt غير قابل للقراءة برمجيًا بزاحف عادي رغم أنه يسمح بكل المسارات.",
+    "صفحة الشروط الرسمية /website/terms-of-use (HTTP 200، 222,324 bytes) لا تمنع الحصد/الزحف الآلي بعبارة صريحة، لكنها تحظر «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة»، وتقصر الموقع على «استخدامك الشخصي»، وتمنع البيع/الترخيص/التأجير/التعديل/النسخ/الاستنساخ/إعادة الطبع/التحميل/الإعلان/النقل/التوزيع/العرض العلني/التحرير/إنشاء أعمال مشتقة للجمهور أو لأغراض تجارية دون موافقة مسبقة من الإدارة العامة لتقنية المعلومات، مع استثناء الاقتباس للأغراض العلمية والبحثية ونشر الوعي بشرط الإحالة إلى الموقع، وتمنع «منعاً باتاً أي تعديل لأي من محتويات الموقع».",
+    "سياسة الخصوصية /website/privacy-policy (HTTP 200، 217,378 bytes) وسياسة حق الحصول على المعلومة /website/Info-Rights (HTTP 200، 201,792 bytes) لا تمنعان الحصد الآلي ولا تمنحان رخصة إعادة نشر؛ سياسة البيانات المفتوحة /website/open-data (HTTP 200، 307,878 bytes) تتيح إعادة استخدام البيانات المفتوحة مع الإشارة إلى المصدر ورابط البوابة وعدم التحريف وعدم الإيحاء بتأييد الهيئة، وتخص البيانات المفتوحة/الإحصائية لا إعادة نشر الوثائق الرسمية PDF؛ إتفاقية مستوى الخدمة /website/service-agreement (200، 196,345 bytes) واستراتيجية أمن المعلومات /website/information-security-strategy (200، 189,345 bytes) لا تتضمنان منع حصد. التذييل: «جميع الحقوق محفوظة لهيئة حقوق الانسان - المملكة العربية السعودية © 2026».",
+    "البروفايل حاليًا معطّل فعليًا بسبب انتهاء كوكي TSPD_101: الطلبات الحية بترويسات _data/fetch_profiles/hrc.json مع common.UA تعيد HTTP 200 text/html 5774/5791 bytes صفحة تحدي F5 لكل المسارات (news/RSS/Strategies-Policies/knowledge-center)، ومع ذلك يخرج verify_site_profile.py --live بنجاح زائف (proven=true) لأن common.is_blocked_page لا يكشف تحدّي F5/RFP ولا RSS challenge فيه feeds=1.",
+    "باستخدام جلسة متصفح Chromium حديثة (UA Chrome 131) نجحت المصادر الحية: news?lang=ar 200 text/html 220,593 bytes (page=1 220,633 bytes، page=25 202,584 bytes)، /website/ar/rss و/en/rss 200 application/rss+xml 25,342 bytes، Strategies-Policies 200 252,183 bytes (9 روابط PDF مميزة تحت /storage/Strategies و/storage/RegionalInstruments)، knowledge-center/200 200 199,422 bytes، sitemap.xml 200 text/xml 11,307 bytes (49 loc)، ومثال PDF 206 application/pdf يبدأ %PDF-1.5. نفس كوكي المتصفح مع common.UA Chrome 122 أعاد 245 bytes «Request Rejected»، ما يدل على ارتباط الكوكي/الـWAF بالـUA/البصمة وعدم صلاحية UA المزيف المثبت.",
+    "الاعتماد على حل تحدّي F5/TSPD JavaScript في Chromium/Playwright مرة ثم لصق كوكي الجلسة في البروفايل وإرسالها عبر curl هو تجاوز لتحدّي bot/WAF وليس جلبًا آليًا عاديًا؛ يتطلب تحديثًا يدويًا عند كل انتهاء جلسة، ويتعارض محتملًا مع بند «اعتراض أو محاولة اعتراض التشغيل الصحيح» في الشروط، مع أن الصفحات المستهدفة عامة غير مسجلة ولا يوجد CAPTCHA/login/paywall bypass.",
+    "خلاصة _data/feeds.json (hrc_rss) الرسمية /website/ar/rss تعمل بكوكي متصفح (200 application/rss+xml، 25,342 bytes، RSS 2.0، 35 عنصرًا) لكنها قائمة صفحات تنقّل ثابتة كلها بتاريخ Wed, 22 May 2024 17:00:38/39 +0300 وليست أخبار/تعاميم، وبعض روابطها تشير إلى www.hrc.gov.sa وe-services.hrc.gov.sa؛ harvest_feeds.py لا يمرر كوكي/ترويسات البروفايل فيتلقى صفحة التحدي (5791 bytes) ويستخرج 0 عناصر.",
+    "الأرشيف الحالي لا يحتوي أي عنصر hrc: _data/circulars.json (50 عنصرًا) و_data/manual_items.json (29 عنصرًا) و_data/feeds_window.json (50 عنصرًا كلها hrsd_news) بلا أي ذكر لـ hrc.gov.sa أو هيئة حقوق الإنسان، ولا توجد مجلدات assets/html أو assets/pdf لـ hrc؛ لذا لا توجد حاليًا إعادة استضافة علنية لملفات PDF أو لقطات HTML من الموقع الرسمي.",
+    "السلوك والوتيرة: البروفايل يحدد 4 مصادر فقط، وinspect_websites.py يتبع حتى صفحتين داخليتين (بترويسات البروفايل للمصادر فقط ودونها للصفحات المكتشفة)، وharvest_feeds.py يقرأ feeds.json كاملًا (6 خلاصات منها hrc_rss)؛ الكاش TTL=900 ثانية، retries=1، timeout 20-35 ثانية، طلبات hrc متسلسلة داخل جهة واحدة (threads=12 على مستوى الجهات)؛ لا SharePoint _api ولا Strapi ولا _next/data ولا search proxy ولا تنزيل تلقائي لـ PDF (EXCLUDE_EXT)، ولا يوجد login/CAPTCHA bypass؛ لكن لا يوجد التزام برمجي بـ robots/Crawl-delay، وcommon.insecure_fallback=True يتيح curl -k صامتًا عند خطأ شهادة (TLS الحالي متحقق ssl_verify_result=0).",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io رغم أن شروط bawadir.io البند 8(b) تمنع صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يمنع copy/republish/redistribute خارج الاستخدام الداخلي؛ _data/bawadir_window.json يحتوي 23 عنصرًا بمعرّف regulator=hrc (Press Release) وcoverage_audit.py يعرض 3 منها مستبعدة. لا يحتوي _data/watch_state.json رفوف أي hrc (AGENCIES في watch_indexes.py لا تشمل hrc) ولا arbiter_items.json أي hrc. تُسجَّل مخالفة bawadir كمسألة مشتركة ولا تحدد حكم hrc لوجود مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [
+    "الاكتفاء بالربط إلى المصدر الرسمي مع الإسناد الصريح (هيئة حقوق الإنسان + رابط الصفحة/الوثيقة) وعدم إعادة نشر ملفات PDF أو لقطات HTML كاملة لـ hrc علنًا إلا ضمن استثناء الاقتباس العلمي/البحثي/نشر الوعي بشرط الإحالة أو بعد موافقة مسبقة من الإدارة العامة لتقنية المعلومات بالهيئة؛ أي سند مستقبلي يجب أن يكون رابطًا ومقتطفًا وصفيًا فقط.",
+    "التوقف عن الاعتماد على كوكي TSPD_101 منتهٍ/مُلصق يدويًا وعن حل تحدّي F5/TSPD في متصفح ثم إعادة إرساله عبر curl؛ استبدال ذلك بطلب رسمي من الهيئة للوصول/السماح أو الاعتماد على مصدر عام رسمي قابل للجلب دون تجاوز WAF، وعدم تحديث الكوكي يدويًا كحل دائم.",
+    "استبدال User-Agent المتصفح المزيف (Chrome 122) في common.py والبروفايل بوكيل وصفي مثل t3meem-archive/1.0 (+contact)، وتجنب التظاهر بمتصفح/بصمة غير حقيقية.",
+    "إضافة فحص برمجي لـ robots.txt واحترام Crawl-delay/تأخير مهذب قبل الطلبات في common.fetch_page، مع تسجيل نتيجة الفحص، وتوسيع كشف الحجب في common.is_blocked_page ليشمل F5/TSPD (bobcmn) و«Request Rejected» حتى لا تُعد صفحات التحدي نجاحًا.",
+    "تقييد insecure_fallback في common.py بحيث لا يُسمح بـ curl -k تلقائيًا إلا باستثناء موثق ومُسجّل؛ TLS الحالي لـ hrc يتحقق دون -k.",
+    "إصلاح inspect_websites.py ليمرر ترويسات البروفايل إلى الصفحات المكتشفة، وإصلاح harvest_feeds.py ليمرر ترويسات/كوكي البروفايل عند وجوده أو تعطيل hrc_rss حتى لا يُعامل تحدي F5 كخلاصة فارغة.",
+    "إيقاف/تعديل سحب bawadir.io الآلي في bawadir_probe.py التزامًا بالبند 8(b) من شروطه (GLOBAL/SHARED)، أو الحصول على إذن مناسب، وعدم الاعتماد على نسخ/إعادة نشر محتواه خارج الاستخدام الداخلي."
+  ],
+  "mitigations": [
+    "الإبقاء على الأرشيف الحالي خاليًا من إعادة استضافة أي PDF/HTML لـ hrc، والاكتفاء بالروابط الرسمية والبيانات الوصفية والعناوين المختصرة؛ لا توجد عناصر hrc في circulars.json أو manual_items.json أو feeds_window.json.",
+    "حفظ حقل source الرسمي ورابط الوثيقة في كل عنصر مستقبلي، وإضافة إشعار إسناد واضح لهيئة حقوق الإنسان مع رابط الصفحة الرسمية التزامًا بشرط «الاقتباس بشرط الإحالة إلى الموقع».",
+    "الاستفادة من سياسة البيانات المفتوحة للبيانات الإحصائية فقط ضمن حدودها (الإشارة إلى المصدر ورابط البوابة، عدم التحريف، عدم الإيحاء بتأييد الهيئة)، وعدم اعتبارها ترخيصًا لإعادة نشر الأخبار أو الأنظمة أو التعاميم PDF.",
+    "إبقاء الوتيرة منخفضة: كاش 900 ثانية، retries=1، طلبات متسلسلة للجهة، وعدم توسيع الترقيم إلى 25 صفحة دون تأخير وسقف واضح، وعدم إضافة تنزيل تلقائي لملفات PDF أثناء الفحص الدوري.",
+    "مراجعة دورية لـ /website/terms-of-use و/website/open-data وrobots.txt (عبر متصفح أو جلسة رسمية) وأي تحديث للشروط أو الكوكي، وتسجيل النتيجة في _data/sweep_log.json.",
+    "تجنب استخدام واجهات غير موثقة؛ البروفايل الحالي لا يستخدم SharePoint _api ولا Strapi ولا _next/data ولا search proxy، ويُفضّل البقاء على صفحات HTML/RSS الرسمية المعلنة."
+  ],
+  "evidence": [
+    {
+      "url": "https://hrc.gov.sa/robots.txt",
+      "quote": "User-agent: *\r\nDisallow:\r\n\r\nSitemap: https://hrc.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 67 bytes (وwww.hrc.gov.sa/robots.txt بالمثل) عند الجلب بجلسة متصفح صالحة وTLS متحقق ssl_verify_result=0؛ Disallow فارغ = لا مسار محظور ولا Crawl-delay. بدون جلسة متصفح يعيد F5 صفحة تحدٍّ HTTP 200 text/html 5791 bytes بدل robots.txt."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/terms-of-use",
+      "quote": "إن الموقع الإلكتروني الخاص بهيئة حقوق الإنسان وما يتضمنه من خدمات ومواقع أخرى متشعبة منه متاح لاستخدامك الشخصي، ويخضع دخولك واستخدامك لبنود وشروط الاستخدام وفقاً للأنظمة المعمول بها في المملكة العربية السعودية، وكذلك يعد وصولك ودخولك إلى الموقع وخدماته موافقة دون قيد أو شرط على بنود وشروط الاستخدام",
+      "note": "HTTP 200 text/html 222,324 bytes (مؤكَّد أيضًا بطلب curl بكوكي متصفح صالح)؛ «شروط الاستخدام وإخلاء المسؤولية» تقصر الموقع على الاستخدام الشخصي وتعتبر الدخول موافقة على البنود."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/terms-of-use",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لموقع الهيئة.\nالقيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لموقع الهيئة.",
+      "note": "HTTP 200 222,324 bytes؛ «القيود على الاستخدام»: يحظر اعتراض التشغيل الصحيح والحمل غير المعقول، ولا يذكر الحصد/الزحف الآلي صراحةً."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/terms-of-use",
+      "quote": "ما لم ينص على خلاف ذلك، لا يجوز بيع خدمات الموقع ومواده أو ترخيصها أو تأجيرها أو تعديلها أو نسخها أو استنساخها أو إعادة طبعها أو تحميلها أو الإعلان عنها أو نقلها أو توزيعها أو عرضها بصورة علنية أو تحريرها أو إنشاء أعمال مشتقة منها للجمهور أو لأغراض تجارية، دون الحصول على الموافقة المسبقة من الإدارة العامة لتقنية المعلومات بالهيئة إلا للأغراض العلمية والبحثية ونشر الوعي فيجوز الاقتباس بشرط الإحالة إلى الموقع.",
+      "note": "HTTP 200 222,324 bytes؛ «حقوق الملكية»: يمنع النسخ/التحميل/النشر العلني/الأغراض التجارية دون موافقة مسبقة، ويستثني الاقتباس العلمي/البحثي/نشر الوعي بشرط الإحالة. ويليها: «يمنع منعاً باتاً أي تعديل لأي من محتويات الموقع»."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/open-data",
+      "quote": "عدم تحريف البيانات المفتوحة أو تغيير محتواها أو مصدرها عند إعادة استخدامها.\nالإشارة بوضوح إلى مصدر البيانات (هيئة حقوق الإنسان) مع وضع رابط بوابتها الإلكترونية.\nعدم استخدام البيانات بطريقة تُوهم المستفيد بأن الهيئة تؤيد أو تعتمد أي نتائج أو تحليلات أو منتجات ناتجة عن إعادة استخدامها.",
+      "note": "HTTP 200 text/html 307,878 bytes؛ سياسة البيانات المفتوحة تتيح إعادة استخدام البيانات الإحصائية المفتوحة بشروط الإسناد وعدم التحريف، ولا ترخص إعادة نشر الوثائق/الأنظمة PDF."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/privacy-policy",
+      "quote": "وانطلاقاً من حرص هيئة حقوق الإنسان على بيانات ومعلومات المستفيدين، والتزامها بالحفاظ على سرية وخصوصية البيانات الشخصية بما يتوافق مع الأنظمة واللوائح ذات الصلة، تم إعداد سياسة الخصوصية لفهم كيفية التعامل مع البيانات الشخصية التي يتم جمعها",
+      "note": "HTTP 200 text/html 217,378 bytes (آخر تحديث 14/07/2026 — النسخة 2.0)؛ سياسة الخصوصية تشرح جمع البيانات والكوكيز ولا تمنع الحصد الآلي ولا تمنح رخصة إعادة نشر."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/Info-Rights",
+      "quote": "لكل فرد الحق في تقديم طلب ومعرفة المعلومات المتعلقة بأنشطة الهيئة، وله الحق في الاطلاع على المعلومات العامة – غير المحمية – مقابل رسوم مالية.",
+      "note": "HTTP 200 text/html 201,792 bytes؛ سياسة حق الحصول على المعلومة إطار لطلبات الوصول للمعلومات ولا تتضمن منعًا للحصد الآلي."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/ar/rss",
+      "quote": "<?xml version=\"1.0\" encoding=\"UTF-8\" ?>\n<rss version=\"2.0\" xmlns:atom=\"http://www.w3.org/2005/Atom\"",
+      "note": "HTTP 200 application/rss+xml 25,342 bytes؛ RSS 2.0 بـ35 عنصرًا ثابتًا كلها بتاريخ Wed, 22 May 2024 17:00:38/39 +0300 (صفحات تنقّل لا أخبار/تعاميم)؛ /website/en/rss يعيد 200 بنفس الحجم. harvest_feeds.py بلا كوكي يتلقى 5791-byte challenge و0 عناصر."
+    },
+    {
+      "url": "https://hrc.gov.sa/website/news?lang=ar",
+      "quote": "HTTP 200 text/html 220,593 bytes (page=1 220,633 bytes، page=25 202,584 bytes) بجلسة متصفح UA Chrome 131",
+      "note": "البروفايل نفسه بترويسة Cookie: TSPD_101 المنتهية يعيد HTTP 200 text/html 5791 bytes صفحة تحدّي F5 («window.bobcmn» و«/TSPD/»)؛ ونفس كوكي المتصفح الصالحة مع UA Chrome 122 أعادت 245 bytes «Request Rejected». الاستجابة السليمة تتطلب متصفحًا/جلسة مطابقة."
+    },
+    {
+      "url": "https://hrc.gov.sa/storage/Strategies/TffEIW10GY370DMx2kXT6Xmpq5GCkxGW5ruynn8L.pdf",
+      "quote": "%PDF-1.5",
+      "note": "طلب مدى (Range 0-200) أعاد HTTP 206 application/pdf 201 bytes؛ رابط PDF مكتشف في Strategies-Policies (252,183 bytes، 9 روابط PDF مميزة تحت /storage/Strategies و/storage/RegionalInstruments) ولا يوجد أي تنزيل أو إعادة استضافة له في الأرشيف."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 23,827 bytes؛ مخالفة GLOBAL/SHARED لباوادر (23 عنصر hrc في bawadir_window.json) ولا تحدد حكم hrc لوجود بروفايل رسمي مباشر."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin",
+      "note": "HTTP 200 text/plain 4099 bytes نص مفكوك الضغط؛ مسار /en/regulators/hrc مسموح في robots (الطلب الحي 200 text/html) لكنه ممنوع تعاقديًا في شروط bawadir البند 8(b)."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/hrc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "Human Rights Commission (HRC): latest circulars, regulations &amp; decisions | Bawadir",
+      "note": "HTTP 200 text/html (52,503 bytes HTML كامل)؛ _data/bawadir_window.json يضم 23 عنصرًا regulator=hrc كلها Press Release بمصادر hrc.gov.sa/www.hrc.gov.sa؛ coverage.json يعرض 3 منها مستبعدة (ليست تعاميم)."
+    }
+  ]
+}
