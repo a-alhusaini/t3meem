@@ -3,327 +3,281 @@
   "authority": "الهيئة العامة للغذاء والدواء",
   "audited": "2026-12-26",
   "verdict": "noncompliant",
-  "summary": "فُحص الزاحف الرسمي لموقع sfda.gov.sa (البروفايل + common/sources/inspect/monitor/coverage_audit/verify) ومجمّع arbiter الذي يحتوي عنصرَي SFDA: robots.txt يعيد HTTP 200 («User-agent: *\\nDisallow:» فارغ = السماح بالكل) بلا Crawl-delay وكل المسارات المستخدمة مسموحة. لكن الحكم noncompliant لأن سياسة الاستخدام الرسمية تمنع منعًا باتًا «نقل أو نسخ أو إنشاء روابط إلكترونية» لمحتوى البوابة أو عرضه في إطار إلا بموافقة/طلب مسبق، بينما المستودع يعيد نشر 4 ملفات PDF كاملة و3 لقطات HTML منسوخة من محتوى SFDA علنًا في assets/؛ كما أن البروفايل/الطبقة المشتركة تستخدمان User-Agent متصفح مزيفًا وترويسات كاملة لتجاوز WAF دون فحص robots/Crawl-delay برمجيًا.",
+  "summary": "فُحصت جميع مسارات sfda.gov.sa المستخدمة في البروفايل والسكربتات: robots.txt يعيد HTTP 200 (66 بايت) بسياسة «User-agent: * / Disallow:» بلا أي Disallow فعلي ولا Crawl-delay، وكل مسارات /ar/circulars و/ar/circulars/<id> و/sites/default/files/...pdf و/ar/rss.xml مسموحة وفق RFC 9309. لكن سياسة الاستخدام الرسمية تمنع صراحةً «نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها»، وتجعل البوابة «متاحة لاستخدامك الشخصي»، وتشترط «موافقة الهيئة … قبل إنشاء روابط إلكترونية»، والنسخة الإنجليزية من ضوابط الاستخدام تمنع النسخ/التوزيع بدون إذن كتابي مسبق. المشروع يعيد نشر 4 ملفات PDF كاملة (3.79MB) و3 لقطات HTML محفوظة علنًا في assets/ ويربطها من index.html، وهذا تعارض صريح مع منع النسخ/النشر. كما أن البروفايل يزوّر User-Agent (Chrome 126) وcommon.UA (Chrome 122)، ولا يفحص robots/config تأخير برمجيًا، مع سقوط TLS -k تلقائي غير مُفعّل حاليًا للموقع.",
   "components": [
     {
-      "name": "_data/fetch_profiles/sfda.json + docs/fetch/sfda.md — بروفايل صفحة التعاميم (Drupal HTML) مع ترويسات متصفح",
+      "name": "_data/fetch_profiles/sfda.json — البروفايل الرسمي (قائمة /ar/circulars مع ترقيم ?page=0..39 وروابط العقد وملفات PDF)",
       "strategy": "html-with-headers",
       "urls": [
         "https://www.sfda.gov.sa/ar/circulars",
+        "https://www.sfda.gov.sa/ar/circulars?page=0",
         "https://www.sfda.gov.sa/ar/circulars?page=1",
         "https://www.sfda.gov.sa/ar/circulars?page=39",
         "https://www.sfda.gov.sa/ar/circulars/21888",
+        "https://www.sfda.gov.sa/ar/circulars/9639",
         "https://www.sfda.gov.sa/ar/circulars/21751",
+        "https://www.sfda.gov.sa/ar/circulars/9668",
         "https://www.sfda.gov.sa/ar/circulars/20209",
-        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf"
+        "https://www.sfda.gov.sa/ar/circulars/20228",
+        "https://www.sfda.gov.sa/ar/circulars/17281",
+        "https://www.sfda.gov.sa/ar/circulars/19751",
+        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf",
+        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf",
+        "https://www.sfda.gov.sa/ar/rss.xml",
+        "https://www.sfda.gov.sa/sitemap.xml"
       ],
       "robots": "allowed",
-      "robots_evidence": "https://www.sfda.gov.sa/robots.txt (وhttps://sfda.gov.sa/robots.txt) أعاد HTTP 200 text/plain بحجم 66 bytes: «User-agent: *\\nDisallow:\\n\\nSitemap: https://sfda.gov.sa/sitemap.xml». قيمة Disallow فارغة = لا حظر على أي مسار، ولا يوجد Crawl-delay. وفق RFC 9309 longest-match فإن كل مسارات /ar/circulars و/ar/circulars/<id> و/sites/default/files/...pdf تطابق Allow الضمني للمجموعة * لكلٍّ من common.UA (Chrome 122) وUA البروفايل (Chrome 126). تحقق حي: ?page=39 أعاد 200 (75,393 bytes)، /ar/circulars/21751 أعاد 200 (61,353 bytes)، وملف PDF عيّنة أعاد 200 application/pdf (169,249 bytes). ملاحظة: UA المختصر «Mozilla/5.0» أعاد HTTP 200 بحجم 245 bytes «Request Rejected» من F5 WAF؛ UA الكامل يعمل.",
+      "robots_evidence": "جلب https://www.sfda.gov.sa/robots.txt (والمضيف sfda.gov.sa) أعاد HTTP 200 text/plain بحجم 66 بايت: «User-agent: *\\nDisallow:\\n\\nSitemap: https://sfda.gov.sa/sitemap.xml». لا توجد قاعدة Disallow ولا Crawl-delay؛ وفق RFC 9309 longest-match فإن Allow الضمني/عدم وجود Disallow يجعل كل المسارات المطلوبة (/ar/circulars، ?page=0..39، /ar/circulars/<id>، /sites/default/files/...pdf، /ar/rss.xml، /sitemap.xml) مسموحة لكلٍّ من common.UA وUA البروفايل (Chrome 126) وUA أربيتر. فحص حي: /ar/circulars أعاد 200 text/html 81,297 بايت، /ar/rss.xml 200 application/rss+xml 37,464 بايت، /sitemap.xml 200 application/xml 1,565 بايت (10 خرائط فرعية).",
       "crawl_delay_seconds": null,
       "terms_urls": [
         "https://www.sfda.gov.sa/ar/terms-of-use",
+        "https://www.sfda.gov.sa/en/terms-of-use",
         "https://www.sfda.gov.sa/ar/rules-of-use",
+        "https://www.sfda.gov.sa/en/rules-of-use",
         "https://www.sfda.gov.sa/ar/privacy-policy",
         "https://www.sfda.gov.sa/ar/open-data"
       ],
-      "terms_findings": "سياسة الاستخدام (HTTP 200، 61,434 bytes HTML، 5,887 نص، تاريخ المحتوى 2024-02-27 وآخر تحديث 26/07/2024) تنص: «باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار.» كما تنص: «يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للغذاء والدواء قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار». وتحت «القيود على الاستخدام» تمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية». لا يوجد منع صريح لكلمة scraping/crawling لكن منع النسخ/النقل/الربط يقيّد إعادة النشر. صفحة البيانات المفتوحة تصف البيانات المفتوحة بأنها متاحة للاستخدام الحر لكنها تخص مجموعات البيانات المفتوحة المنشورة عبر خدمتها لا تعاميم/PDF الموقع. ضوابط استخدام الهوية تؤكد «جميع حقوق الطبع محفوظة للهيئة العامة للغذاء والدواء» وإخلاء المسؤولية؛ سياسة الخصوصية تخص البيانات الشخصية فقط.",
+      "terms_findings": "سياسة الاستخدام (https://www.sfda.gov.sa/ar/terms-of-use، HTTP 200، 67,758 بايت، آخر تحديث 26/07/2024) تنص: «هذه البوابة … متاحة لاستخدامك الشخصي»، و«باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار»، و«يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للغذاء والدواء قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار»، وتحت القيود: «القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة» و«استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح». النسخة الإنجليزية تؤكد: «Except as described above, it is strictly forbidden to transfer copy or create links to the SFDA portal or any of its contents or to display any of them in any form» و«You must submit a specific request and obtain SFDA approval before creating links». صفحة ضوابط الاستخدام الإنجليزية (2024-07-26) تمنح ترخيص «internal business purposes only» وتمنع «Downloading, printing, copying, distributing or using the contents of any page in the site … without prior written consent». سياسة الخصوصية تخص البيانات الشخصية ولا تحظر الحصد؛ صفحة البيانات المفتوحة (73017 بايت) تصف بيانات مفتوحة للاستخدام الحر لكن التعاميم ليست ضمن قائمة البيانات المفتوحة.",
       "issues": [
-        "البروفايل يستخدم User-Agent متصفح مزيفًا (Chrome 126) مع Accept/Accept-Language صراحةً لتجاوز F5 WAF الذي يرفض UA المختصر بصفحة «Request Rejected» 245 bytes — غير وصفي ولا يذكر t3meem",
-        "لا يفحص البروفايل/الطبقة المشتركة robots.txt أو Crawl-delay برمجيًا (السماح الحالي ناتج عن robots متسامح لا عن فحص)",
-        "وثائق البروفايل تحث على تنزيل صفحات العقد وملفات PDF مباشرةً وتخزينها؛ سياسة الاستخدام تمنع نقل/نسخ المحتوى دون موافقة مسبقة",
-        "البروفايل يصف 40 صفحة ?page=0..39، بينما السكربتات الفعلية تجلب الصفحة الأولى فقط؛ أي توسيع تلقائي لاحق يزيد الحجم دون سياسة معدل",
-        "البروفايل يسرد 7 روابط PDF مباشرة على الصفحة الأولى تحت /sites/default/files/YYYY-MM/ دون تحقق من إذن إعادة النشر"
+        "سياسة الاستخدام تمنع صراحةً «نقل أو نسخ أو إنشاء روابط إلكترونية» للمحتوى؛ النسخ والروابط تحتاج موافقة خطية مسبقة",
+        "سياسة الاستخدام تجعل البوابة «متاحة لاستخدامك الشخصي» وضوابط الاستخدام الإنجليزية تقصر الترخيص على «internal business purposes only»",
+        "User-Agent المتصفح الكامل في ترويسات البروفايل (Chrome 126) وcommon.UA (Chrome 122) يزوّر متصفحًا بدل معرّف وصفي؛ ملاحظات البروفايل تذكر أن WAF يرفض UA المختصر Mozilla/5.0 بصفحة Request Rejected بحجم 245 بايت",
+        "لا احترام برمجي لـ robots.txt أو Crawl-delay؛ الوصف يطلب 40 صفحة (?page=0..39) بلا تأخير بين الطلبات",
+        "الخلاصة /ar/rss.xml (10 عناصر عامة) والـ sitemap مكتشفان في البروفايل لكن لا يُستخدمان في feeds.json/harvest_feeds.py"
       ],
-      "severity": "medium"
+      "severity": "high"
     },
     {
-      "name": "sources.py + monitor.py + coverage_audit.py + audit_gaps.py — الجلب المباشر لقائمة التعاميم عبر common.fetch",
-      "strategy": "html-listing",
+      "name": "sources.py (SFDA_URL + parse_sfda) + coverage_audit.py + monitor.py + audit_gaps.py — الجلب الدوري المباشر",
+      "strategy": "html-section",
       "urls": [
-        "https://www.sfda.gov.sa/ar/circulars"
+        "https://www.sfda.gov.sa/ar/circulars",
+        "https://www.sfda.gov.sa/ar/circulars/21888",
+        "https://www.sfda.gov.sa/ar/circulars/9639",
+        "https://www.sfda.gov.sa/ar/circulars/21751",
+        "https://www.sfda.gov.sa/ar/circulars/9668",
+        "https://www.sfda.gov.sa/ar/circulars/20209",
+        "https://www.sfda.gov.sa/ar/circulars/20228",
+        "https://www.sfda.gov.sa/ar/circulars/17281",
+        "https://www.sfda.gov.sa/ar/circulars/19751"
       ],
       "robots": "allowed",
-      "robots_evidence": "https://www.sfda.gov.sa/robots.txt HTTP 200 66 bytes: «User-agent: *\\nDisallow:\\n\\nSitemap: https://sfda.gov.sa/sitemap.xml»؛ لا Disallow ولا Crawl-delay؛ المسار /ar/circulars يطابق السماح الكامل للمجموعة *. اختبار حي عبر common.fetch_page (common.UA = Chrome 122 + Accept-Language + Upgrade-Insecure-Requests) أعاد HTTP 200 بحجم 77,532 bytes بلا WAF وبلا TLS غير متحقق (tls_insecure=false)؛ /ar/circulars?page=1 أعاد 200 (76,382 bytes).",
+      "robots_evidence": "نفس robots.txt: User-agent: * / Disallow: (فارغ)؛ /ar/circulars وجميع /ar/circulars/<nid> مسموحة بلا Disallow ولا Crawl-delay. الطلب الحي بـ common.UA (Chrome 122) أعاد HTTP 200 text/html 81,297 بايت، بينما UA المختصر «Mozilla/5.0» أعاد 200 بحجم 245 بايت بعنوان «Request Rejected» (WAF)؛ UA وصفي «t3meem-archive/1.0» أعاد 200 بعد إعادة المحاولة.",
       "crawl_delay_seconds": null,
       "terms_urls": [
         "https://www.sfda.gov.sa/ar/terms-of-use",
-        "https://www.sfda.gov.sa/ar/open-data"
+        "https://www.sfda.gov.sa/en/terms-of-use",
+        "https://www.sfda.gov.sa/en/rules-of-use"
       ],
-      "terms_findings": "سياسة الاستخدام تمنع «نقل أو نسخ أو إنشاء روابط إلكترونية ... لأي من محتوياتها» دون موافقة مسبقة، وتمنع «القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية». هذه السكربتات تجلب صفحة HTML واحدة (10 بطاقات) لكل تشغيل وتحلل العقد فقط دون تنزيل PDF، فالحجم منخفض؛ لكنها تستخدم common.UA المزيّف ولا تفحص robots/Crawl-delay، والفلترة تستبعد عناوين «حظر/قائمة الدول/المحظورة» وتُدرج «تعميم/آلية» وفق ملاحظات الجهة.",
+      "terms_findings": "الجلب الآلي لصفحة عامة لا يخالف بند «اعتراض التشغيل» بذاته، لكن سياسة الاستخدام تمنع «نقل أو نسخ أو إنشاء روابط إلكترونية» وتشترط موافقة مسبقة للروابط وعرض المحتوى، وتقيد الاستخدام بالاستخدام الشخصي/الداخلي. تعليمة monitor.py وaudit_gaps.py تنص على تنزيل PDF يدويًا بترويسات متصفح وReferer، وهذا يزيد خطر تجاوز WAF والنسخ غير المصرح.",
       "issues": [
-        "User-Agent متصفح مزيف عام (Chrome 122) غير وصفي ولا يتضمن جهة اتصال",
-        "لا تفحص common.fetch_page ملف robots.txt ولا تطبق Crawl-delay",
-        "monitor.py وcoverage_audit.py يعيدان جلب الصفحة نفسها في كل تشغيل مع كاش 900 ثانية فقط",
-        "استبعاد قرارات الحظر منطق عمل جيد لكن لا يعالج قيد حقوق النشر/النسخ"
+        "يستخدم common.UA المزوّر (Chrome/122.0) ولا يرسل UA وصفيًا يذكر t3meem",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا",
+        "monitor.py/audit_gaps.py يوصيان بتنزيل PDF بترويسات متصفح + Referer؛ تعليمة تلميح لتجاوز WAF",
+        "coverage_audit.py/monitor.py/audit_gaps.py يجلبون الصفحة الأولى فقط (?page=0) ولا يتبعون الترقيم الكامل 0..39"
       ],
       "severity": "medium"
     },
     {
-      "name": "inspect_websites.py + verify_site_profile.py (live_proof) — الفحص الدوري والإثبات الحي لـ SFDA",
-      "strategy": "html-section",
+      "name": "inspect_websites.py + verify_site_profile.py — الفحص الحي والإثبات",
+      "strategy": "html-with-headers",
       "urls": [
         "https://www.sfda.gov.sa/ar/circulars",
         "https://www.sfda.gov.sa/ar/circulars/21751",
         "https://www.sfda.gov.sa/ar/circulars/20228"
       ],
       "robots": "allowed",
-      "robots_evidence": "نفس robots.txt (HTTP 200 66 bytes، User-agent: * / Disallow فارغ / لا Crawl-delay). الصفحة المدرجة وأي صفحة عقد مكتشفة (/ar/circulars/<id>) مسموحة بالكامل. حالة الفحص المحفوظة (_data/inspection_state.json) تُظهر status=ok وhttp_status=200 وbytes=81,307 وtls_insecure=false مع 3 صفحات مفحوصة (القائمة + صفحتان داخليتان).",
+      "robots_evidence": "المصدر المفحوص (/ar/circulars) والصفحتان الداخليتان المتابعتان (/ar/circulars/21751 و/ar/circulars/20228) مطابقة لـ User-agent: * / Disallow: الفارغ؛ لا Disallow ولا Crawl-delay. robots.txt HTTP 200 66 بايت. حالة inspection_state.json: sfda status=ok، HTTP 200، 3/3 صفحات ناجحة، tls_insecure=false؛ إثبات verify_site_profile.py --live: proven=true، bytes=81297، tls_insecure=false.",
       "crawl_delay_seconds": null,
       "terms_urls": [
         "https://www.sfda.gov.sa/ar/terms-of-use",
         "https://www.sfda.gov.sa/ar/privacy-policy"
       ],
-      "terms_findings": "الفحص لا ينزّل PDFs (EXCLUDE_EXT يشمل .pdf) ولا يخزن محتوى، بل يزور القائمة ويتبع حتى صفحتين داخليتين (follow=2) ويحسب روابط مرشحة؛ الحجم صغير ومهذب. ومع ذلك يستخدم UA البروفايل المزيّف (Chrome 126 + Accept) ولا يفحص robots.txt/Crawl-delay، وسياسة الاستخدام تقيّد النسخ/النقل/الربط دون موافقة.",
+      "terms_findings": "الفحص الحي الحالي خفيف (3 صفحات HTML لكل دورة) ولا ينزّل PDF (EXCLUDE_EXT)، لكنه يستخدم ترويسات البروفايل ذات UA المزوّر ولا يفحص robots.txt/Crawl-delay؛ كما أن إنشاء روابط المصدر وعرض المحتوى مقيد بموافقة الهيئة المسبقة بموجب سياسة الاستخدام.",
       "issues": [
-        "يستخدم UA متصفح مزيفًا وترويسات متصفح كاملة لتجاوز WAF بدل معرّف وصفي",
-        "لا فحص برمجي لـ robots.txt أو Crawl-delay",
-        "verify_site_profile --live يستخدم force=True (يتجاوز الكاش) لكنه مصدر واحد فقط لـ SFDA؛ الحجم مقبول",
-        "follow=2 قد يجلب صفحات عقد إضافية غير ضرورية؛ يجب تحديد حد أدنى والاكتفاء بالقائمة"
+        "12 خيطًا عالميًا في monitor.py (لكن الطلبات متسلسلة لكل جهة) مع follow=2 قد يزور صفحتين إضافيتين",
+        "يعتمد common.fetch_page ذا UA المزوّر وسقوط TLS -k التلقائي ولا يفحص robots.txt",
+        "الفحص لا يغيّر حقيقة إعادة نشر المحتوى في assets/"
       ],
       "severity": "low"
     },
     {
-      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لجلب sfda.gov.sa",
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
       "strategy": "http-client",
       "urls": [
         "https://www.sfda.gov.sa/ar/circulars",
-        "https://www.sfda.gov.sa/ar/circulars/21751"
+        "https://www.sfda.gov.sa/ar/circulars/21751",
+        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf"
       ],
       "robots": "allowed",
-      "robots_evidence": "المسارات المستخدمة تحت www.sfda.gov.sa مسموحة في robots.txt (HTTP 200، User-agent: *، Disallow فارغ، لا Crawl-delay). الطلبات الحية عبر common.fetch_page نجحت بتحقق TLS سليم (tls_insecure=false)؛ لكن insecure_fallback=True يجعل أي خطأ شهادة يعيد المحاولة تلقائيًا بـ curl -k. UA=Chrome 122 مزيف، مع Accept-Language وUpgrade-Insecure-Requests؛ retries=1 وكاش 900 ثانية.",
+      "robots_evidence": "كل الطلبات تحت www.sfda.gov.sa تمر عبر common.fetch_page ومساراتها مسموحة بـ robots.txt (HTTP 200، Disallow فارغ، بلا Crawl-delay). UA الفعلي هو common.UA (Chrome/122.0) مع Accept-Language;ar,en;q=0.9 وUpgrade-Insecure-Requests: 1. الملف الحي: 200 text/html 81,297 بايت وtls_insecure=false.",
       "crawl_delay_seconds": null,
       "terms_urls": [
-        "https://www.sfda.gov.sa/ar/terms-of-use"
+        "https://www.sfda.gov.sa/ar/terms-of-use",
+        "https://www.sfda.gov.sa/en/terms-of-use"
       ],
-      "terms_findings": "سياسة الاستخدام تمنع اعتراض التشغيل والتحميل غير المعقول وتحمي المحتوى من النسخ/النقل دون موافقة. الطبقة المشتركة لا تخالف معدل الطلبات الحالي (طلب متسلسل/موقع، retry واحد، كاش 15 دقيقة)، لكن User-Agent المزيّف وغياب فحص robots/Crawl-delay وسقوط TLS -k التلقائي مخاطر يجب توثيقها وتقييدها.",
+      "terms_findings": "الطلبات الحالية فردية/مخبأة (TTL=900s، retries=1، timeout=30-35s) فلا تشكل حملاً غير معقول؛ لكن UA مزوّر بدل وصفي، وinsecure_fallback=True يعيد المحاولة بـ curl -k عند أي فشل شهادة (لم يُفعّل لـ sfda لأن tls_insecure=false)، ولا يوجد فحص لـ robots.txt/Crawl-delay.",
       "issues": [
-        "insecure_fallback=True يعيد المحاولة دائمًا بـ curl -k عند أي خطأ TLS دون تسجيل موافقة أو حد (لم يُفعّل حاليًا لـ SFDA لكنه سلوك افتراضي)",
-        "User-Agent متصفح مزيف (Chrome 122) غير وصفي",
-        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا",
-        "يخزن الاستجابات في كاش 900 ثانية فقط ويعيد المحاولة مرة واحدة؛ لا سياسة تأخير مهذب صريحة"
+        "common.UA ينتحل Chrome 122.0 بدل UA وصفي مع جهة اتصال",
+        "insecure_fallback=True يسقط تلقائيًا إلى curl -k عند فشل TLS بلا موافقة صريحة أو حدود",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay",
+        "إعادة المحاولة عند 5xx/transient بانتظار 1 ثانية فقط بلا backoff تصاعدي"
       ],
       "severity": "medium"
     },
     {
-      "name": "assets/pdf + assets/html + _data/circulars.json — إعادة استضافة نسخ كاملة من محتوى SFDA علنًا (4 PDF و3 HTML)",
-      "strategy": "archive-assets",
+      "name": "assets/pdf + assets/html — إعادة نشر كاملة لـ 4 PDFs و3 لقطات HTML من sfda.gov.sa",
+      "strategy": "archive-republish",
       "urls": [
         "https://www.sfda.gov.sa/ar/circulars",
-        "https://www.sfda.gov.sa/ar/circulars/20209",
         "https://www.sfda.gov.sa/ar/circulars/17281",
-        "https://www.sfda.gov.sa/ar/circulars/19751"
+        "https://www.sfda.gov.sa/ar/circulars/19751",
+        "https://www.sfda.gov.sa/ar/circulars/20209",
+        "https://www.sfda.gov.sa/ar/circulars/21888",
+        "https://www.sfda.gov.sa/ar/circulars/9639"
       ],
       "robots": "allowed",
-      "robots_evidence": "مصادر هذه العناصر الرسمية تحت www.sfda.gov.sa/ar/circulars مسموحة في robots.txt (HTTP 200، User-agent: *، Disallow فارغ، لا Crawl-delay). الحكم هنا ليس على robots بل على إعادة النشر العلني؛ الصفحات الرسمية حية: /ar/circulars/20209 أعاد 200 (61,353 bytes)، /ar/circulars/17281 أعاد 200 (61,467 bytes)، وعيّنة PDF أعادت 200 application/pdf (169,249 bytes).",
+      "robots_evidence": "مصادر النسخ (صفحات التعاميم وملفات PDF تحت /sites/default/files/) مسموحة في robots.txt (HTTP 200، Disallow فارغ، بلا Crawl-delay). عيّنة PDF حية: https://www.sfda.gov.sa/sites/default/files/2026-12/...%282%29_0.pdf أعادت HTTP 200 application/pdf بحجم 582,466 بايت (13 صفحة، %PDF-1.4).",
       "crawl_delay_seconds": null,
       "terms_urls": [
         "https://www.sfda.gov.sa/ar/terms-of-use",
-        "https://www.sfda.gov.sa/ar/rules-of-use",
-        "https://www.sfda.gov.sa/ar/open-data"
+        "https://www.sfda.gov.sa/en/terms-of-use",
+        "https://www.sfda.gov.sa/en/rules-of-use"
       ],
-      "terms_findings": "سياسة الاستخدام تنص صراحةً: «جميع حقوق الطبع محفوظة للهيئة العامة للغذاء والدواء» و«باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار.» وتشترط «تقديم طلب محدد، والحصول على موافقة الهيئة ... قبل إنشاء روابط إلكترونية لهذه البوابة». صفحة البيانات المفتوحة تسمح باستخدام حر للبيانات المفتوحة فقط، والتعاميم/ملفات PDF ليست ضمن مجموعات البيانات المفتوحة المدرجة. ضوابط استخدام الهوية تعيد تأكيد حقوق الطبع. لذلك فإن نسخ PDFs ولقطات HTML ونشرها في المستودع العلني يتعارض مع منع النسخ/النقل الصريح ما لم توجد موافقة خطية.",
+      "terms_findings": "سياسة الاستخدام تمنع «نقل أو نسخ … أي من محتوياتها»، والنسخة الإنجليزية تمنع «transfer copy or create links … or display any of them in any form» و«Downloading, printing, copying, distributing or using the contents of any page in the site … without prior written consent». إعادة استضافة PDF/HTML الكاملة علنًا في الأرشيف تتطلب إذنًا كتابيًا مسبقًا من الهيئة ولا يكفي فيها الإسناد.",
       "issues": [
-        "المستودع يتتبع وينشر ملفات كاملة: assets/pdf/sfda-ban-mechanism.pdf (582,466 bytes)، assets/pdf/sfda-circulars-17281.pdf (1,253,784 bytes)، assets/pdf/sfda-circulars-19751.pdf (215,875 bytes)، assets/pdf/sfda-tobacco-registration.pdf (1,740,012 bytes)",
-        "المستودع يتتبع وينشر لقطات HTML كاملة: assets/html/sfda-tobacco-registration.html (61,794 bytes)، assets/html/sfda-circulars-17281.html (28,643 bytes)، assets/html/sfda-circulars-19751.html (19,175 bytes)",
-        "هذه نسخ كاملة من محتوى الهيئة تُعرض علنًا عبر الموقع، وتعارض «يمنع منعاً باتاً نقل أو نسخ ... أي من محتوياتها» و«جميع حقوق الطبع محفوظة» دون موافقة مسبقة",
-        "حقل source يربط العناصر بالمصدر الرسمي (إسناد جيد)، لكن الإسناد وحده لا يلغي منع النسخ/النقل؛ كما أن سياسة الاستخدام تشترط موافقة قبل إنشاء الروابط",
-        "عنصر sfda-ban-mechanism يحمل source=صفحة القائمة /ar/circulars فقط بدل رابط العقدة/الملف المحدد",
-        "النسختان sfda-circulars-17281 وsfda-circulars-19751 محفوظتان من صفحة arbiter وتحتويان نفس المحتوى الرسمي؛ يجب حذف النسخ المحلية أو استبدالها بروابط"
+        "إعادة نشر 4 ملفات PDF كاملة (sfda-ban-mechanism.pdf 582,466؛ sfda-circulars-17281.pdf 1,253,784؛ sfda-circulars-19751.pdf 215,875؛ sfda-tobacco-registration.pdf 1,740,012 بايت) علنًا في المستودع/الموقع",
+        "إعادة نشر 3 لقطات HTML محفوظة (sfda-circulars-17281.html 28,643؛ sfda-circulars-19751.html 19,175؛ sfda-tobacco-registration.html 61,794 بايت) وربطها من index.html بعنواني «الأصل (PDF)» و«صفحة المصدر المحفوظة»",
+        "سياسة الاستخدام تمنع صراحةً النسخ/النقل وتشترط موافقة مسبقة للروابط؛ الإسناد ورابط المصدر موجودان لعناصر sfda لكنهما لا يجيزان النسخ",
+        "sfda-ban-mechanism يشير إلى صفحة القائمة العامة /ar/circulars بدل رابط العقدة المحدد"
       ],
       "severity": "high"
     },
     {
-      "name": "ملفات PDF تحت /sites/default/files/YYYY-MM/ — روابط البروفايل المكتشفة ومسار التنزيل اليدوي",
-      "strategy": "pdf-download",
-      "urls": [
-        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf",
-        "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf"
-      ],
-      "robots": "allowed",
-      "robots_evidence": "مسارات /sites/default/files/...pdf مسموحة في robots.txt (HTTP 200 66 bytes، User-agent: *، Disallow فارغ) ولا Crawl-delay. عيّنة الملف الأول أعادت HTTP 200 application/pdf بحجم 169,249 bytes عند الطلب بترويسة Referer=https://www.sfda.gov.sa/ar/circulars؛ البروفايل يوثق أن التنزيل يتطلب UA متصفح كاملًا + Referer.",
-      "crawl_delay_seconds": null,
-      "terms_urls": [
-        "https://www.sfda.gov.sa/ar/terms-of-use",
-        "https://www.sfda.gov.sa/ar/open-data"
-      ],
-      "terms_findings": "سياسة الاستخدام تمنع «نقل أو نسخ ... أي من محتوياتها» دون موافقة مسبقة وتحمي حقوق الطبع؛ صفحة البيانات المفتوحة لا تشمل التعاميم. لذلك تنزيل PDF للقراءة/الأرشفة الخاصة أو تحويله إلى أصل محلي منشور يحتاج تمييزًا: الإرشاد الحالي في docs/fetch وmonitor يطلب «download PDF with browser UA + Referer, add manual_item»، وقد نتج عنه نشر نسخ كاملة في assets/.",
-      "issues": [
-        "مسار التنزيل اليدوي الموثق يستخدم UA متصفح كامل + Referer لتجاوز WAF/التحقق",
-        "نتج عن هذا المسار نشر 4 ملفات PDF كاملة في assets/pdf/ (انظر مكوّن الأصول) بما يعارض منع النسخ/النقل",
-        "لا يوجد تحقق من إذن الهيئة قبل حفظ/إعادة نشر الملفات"
-      ],
-      "severity": "high"
-    },
-    {
-      "name": "rss.xml + sitemap.xml المكتشفة — غير مستخدمة في الحصْد الفعلي",
-      "strategy": "discovered-feed",
-      "urls": [
-        "https://www.sfda.gov.sa/ar/rss.xml",
-        "https://www.sfda.gov.sa/sitemap.xml"
-      ],
-      "robots": "allowed",
-      "robots_evidence": "كلا المسارين مسموح في robots.txt (User-agent: *، Disallow فارغ، لا Crawl-delay). فحص حي: /ar/rss.xml أعاد HTTP 200 application/rss+xml بحجم 37,464 bytes (RSS 2.0 عام مختلط)، و/sitemap.xml أعاد HTTP 200 application/xml بحجم 1,565 bytes (فهرس 10 خرائط فرعية sitemap.xml?page=1..10). لا يوجد مدخل sfda في _data/feeds.json ولا يستدعيه harvest_feeds.py.",
-      "crawl_delay_seconds": null,
-      "terms_urls": [
-        "https://www.sfda.gov.sa/ar/terms-of-use"
-      ],
-      "terms_findings": "الخلاصة وخريطة الموقع من محتوى الموقع وتخضعان لنفس سياسة الاستخدام (حقوق الطبع ومنع النسخ/النقل). لا شروط API منفصلة؛ لا توجد واجهة JSON رسمية للتعاميم (/ar/circulars.rss و/ar/circulars/feed أعادا 404 حيًا؛ البروفايل يوثق 404 لـ /jsonapi و/ar/jsonapi/node/circulars).",
-      "issues": [
-        "rss.xml خلاصة عامة تخلط الأدوية والأسئلة الشائعة ولا تصلح للتعاميم؛ غير مستخدمة",
-        "sitemap.xml فهرس Drupal عام وليس أسرع من قائمة التعاميم؛ غير مستخدم",
-        "أي استخدام مستقبلي للخلاصة يبقى خاضعًا لمنع النسخ/النقل"
-      ],
-      "severity": "low"
-    },
-    {
-      "name": "harvest_arbiter.py + sync_originals.py + update_arbiter_data.py — مجمّع law.arbiter.sa (عنصرا SFDA في _data/arbiter_items.json وcoverage)",
-      "strategy": "aggregator-snapshot",
+      "name": "arbiter — law.arbiter.sa (مجمّع مشترك؛ عنصرا sfda-circulars-17281 وsfda-circulars-19751 في arbiter_items/coverage)",
+      "strategy": "html-section",
       "urls": [
         "https://law.arbiter.sa/circulars",
-        "https://law.arbiter.sa/circular/sfda-circulars-17281",
-        "https://law.arbiter.sa/circular/sfda-circulars-19751"
+        "https://law.arbiter.sa/circulars?page=1",
+        "https://law.arbiter.sa/robots.txt"
       ],
       "robots": "allowed",
-      "robots_evidence": "https://law.arbiter.sa/robots.txt أعاد HTTP 200 text/plain بحجم 172 bytes: «User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /account\\nDisallow: /api/\\nSitemap: https://law.arbiter.sa/sitemap.xml\\nSitemap: https://law.arbiter.sa/sitemap-articles.xml»؛ لا Crawl-delay. مسارات /circulars و/circular/<slug> مطابقة لـ Allow: / ولا تبدأ بـ /admin أو /account أو /api/.",
+      "robots_evidence": "جلب https://law.arbiter.sa/robots.txt أعاد HTTP 200 text/plain بحجم 172 بايت: «User-agent: *\\nAllow: /\\nDisallow: /admin\\nDisallow: /account\\nDisallow: /api/\\nSitemap: https://law.arbiter.sa/sitemap.xml». مسار /circulars المطلوب يطابق Allow: / ولا يطابق أي Disallow؛ لا Crawl-delay.",
       "crawl_delay_seconds": null,
       "terms_urls": [
-        "https://law.arbiter.sa/terms",
-        "https://law.arbiter.sa/ar/terms",
-        "https://law.arbiter.sa/privacy"
+        "https://law.arbiter.sa/terms"
       ],
-      "terms_findings": "https://law.arbiter.sa/terms وhttps://law.arbiter.sa/ar/terms أعادا HTTP 404 (text/html ~5,978 bytes)؛ https://law.arbiter.sa/privacy أعاد HTTP 200 (26,773 bytes) ويناقش البيانات الشخصية ومساعد المنصة ولا يتضمن منعًا صريحًا للحصد أو إعادة التوزيع. لا توجد صفحة شروط استخدام منشورة يمكن الاستناد إليها؛ يتطلب الأمر توثيقًا/تواصلًا مع arbiter إذا استمر الاعتماد عليه. SFDA له زاحف رسمي مباشر، لذا لا يُستخدم arbiter كمصدر وحيد ولا يحدد وحده حكم sfda.",
+      "terms_findings": "لا توجد شروط استخدام متاحة: https://law.arbiter.sa/terms و/ar/terms أعادا HTTP 404 (5,978 و5,981 بايت). robots.txt يسمح بالمسارات المستخدمة. أربيتر مجمّع مشترك له تدقيق مستقل (id=arbiter)، ولا يُستخدم وحده لتحديد حكم sfda لأن للموقع الرسمي حاصدًا مباشرًا وحكمه قائم على شروط sfda نفسها.",
       "issues": [
-        "شروط استخدام arbiter غير متاحة (/terms 404) — غموض شروط إعادة الاستخدام",
-        "sync_originals.py يستخدم UA متصفح مزيفًا «Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/120 Safari/537.36» ويحفظ لقطة HTML وملف PDF محليًا (قائمة الخطر عامة/مجمّعة)",
-        "harvest_arbiter.py يزحف ~195 صفحة بـ ThreadPoolExecutor(8) — يخص تدقيق arbiter وليس حكم sfda؛ SFDA يملك مسارًا مباشرًا",
-        "_data/arbiter_items.json و_data/coverage.json يحتويان عنصرَي SFDA (sfda-circulars-17281 وsfda-circulars-19751) وأصلهما المحفوظ في assets/؛ أي إعادة نشر للنسخ تخضع لسياسة SFDA أعلاه"
+        "مجمّع مشترك يظهر فيه عنصران لـ sfda في _data/arbiter_items.json وcoverage.json؛ تدقيقه المستقل مطلوب",
+        "harvest_arbiter.py يستخدم ThreadPoolExecutor(8) لصفحات ?page=N وUA شبه وصفي «Mozilla/5.0 (X11; Linux x86_64) t3meem-archive/1.0» دون فحص robots",
+        "شروط استخدام أربيتر تعيد 404 فلا يمكن التحقق من قيود إعادة النشر"
       ],
       "severity": "low"
-    },
-    {
-      "name": "open.data.gov.sa — مشار إليه في تذييل SFDA فقط، غير مستخدم في أي سكربت",
-      "strategy": "not-applicable",
-      "urls": [
-        "https://open.data.gov.sa/ar/home"
-      ],
-      "robots": "allowed",
-      "robots_evidence": "https://open.data.gov.sa/robots.txt أعاد HTTP 200 text/plain بحجم 72 bytes مع UA متصفح: «User-agent: *\\nAllow: /\\n\\nSitemap: https://open.data.gov.sa/sitemap.xml»؛ بلا Crawl-delay (ملاحظة: UA curl الافتراضي يُرفض بـ Request Rejected). لا يستخدم أي سكربت/بروفايل هذا المضيف.",
-      "crawl_delay_seconds": null,
-      "terms_urls": [
-        "https://open.data.gov.sa/ar/home"
-      ],
-      "terms_findings": "الموقع تطبيق Angular؛ https://open.data.gov.sa/ar/home أعاد 200 (1,245 bytes هيكل تطبيق) و/ar/terms أعاد 200 (247 bytes هيكل تطبيق دون نص شروط ثابت). صفحة البيانات المفتوحة في SFDA تشير إليه كمنصة وطنية، لكنها لا تمنح ترخيصًا لتعاميم SFDA. غير مستخدم في الحصْد.",
-      "issues": [
-        "مشار إليه فقط في تذييل الموقع؛ لا جلب آلي له ولا تأثير على robots/حجم الطلبات",
-        "شروط المنصة غير قابلة للقراءة كنص ثابت عبر /ar/terms (هيكل تطبيق فقط)"
-      ],
-      "severity": "none"
     }
   ],
   "findings": [
-    "robots.txt على www.sfda.gov.sa وsfda.gov.sa يعيد HTTP 200 text/plain بحجم 66 bytes: «User-agent: *\\nDisallow:\\n\\nSitemap: https://sfda.gov.sa/sitemap.xml». Disallow فارغ = السماح بكل المسارات، ولا Crawl-delay؛ كل مسارات SFDA المستخدمة (القائمة، ?page=1..39، صفحات العقد /ar/circulars/<id>، ملفات /sites/default/files/...pdf، rss.xml، sitemap.xml) مسموحة وفق RFC 9309 longest-match لكلٍّ من common.UA وUA البروفايل. لا يوجد أي مسار محظور.",
-    "WAF الحقيقي مؤكد حيًا: UA المختصر «Mozilla/5.0» يعيد HTTP 200 بحجم 245 bytes «Request Rejected»، بينما UA متصفح كامل يعيد القائمة 81,297 bytes؛ common.fetch_page بـ UA Chrome 122 + Accept-Language يعمل أيضًا (200، 77,532 bytes) بلا TLS غير متحقق (tls_insecure=false).",
-    "سياسة الاستخدام الرسمية (https://www.sfda.gov.sa/ar/terms-of-use، HTTP 200، 61,434 bytes HTML، تاريخ المحتوى 2024-02-27 وآخر تحديث 26/07/2024) تنص صراحةً: «باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار.» وتشترط «تقديم طلب محدد، والحصول على موافقة الهيئة العامة للغذاء والدواء قبل إنشاء روابط إلكترونية لهذه البوابة». وتحمي «جميع حقوق الطبع».",
-    "المستودع يعيد نشر محتوى SFDA علنًا بشكل فعلي: 4 ملفات PDF كاملة (assets/pdf/sfda-ban-mechanism.pdf 582,466B؛ sfda-circulars-17281.pdf 1,253,784B؛ sfda-circulars-19751.pdf 215,875B؛ sfda-tobacco-registration.pdf 1,740,012B) و3 لقطات HTML كاملة (assets/html/sfda-tobacco-registration.html 61,794B؛ sfda-circulars-17281.html 28,643B؛ sfda-circulars-19751.html 19,175B). هذا تعارض مباشر مع منع النسخ/النقل الصريح في سياسة الاستخدام => noncompliant.",
-    "الإسناد موجود: كل عنصر SFDA في _data/circulars.json يحمل حقل source يشير إلى sfda.gov.sa (عدا sfda-ban-mechanism يشير لصفحة القائمة). لكن الإسناد لا يعالج منع النسخ/النقل، وسياسة الاستخدام تشترط موافقة مسبقة حتى لإنشاء الروابط الإلكترونية.",
-    "صفحة البيانات المفتوحة (200، 73,017 bytes HTML) تعرّف البيانات المفتوحة بأنها «تلك البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية» لكنها تخص مجموعات البيانات المنشورة عبر خدمة البيانات المفتوحة (قوائم منتجات/منشآت) ولا تشمل التعاميم أو PDFs الخاصة بها؛ ضوابط استخدام الهوية تؤكد حقوق الطبع وإخلاء المسؤولية؛ سياسة الخصوصية (آخر تحديث للسياسة 8 يناير 2025م) للبيانات الشخصية فقط ولا تتضمن حظر حصد.",
-    "لا يوجد منع صريح بكلمات scrape/crawl/robot في سياسة الاستخدام، لكن الحكم noncompliant يستند إلى منع النسخ/النقل/إعادة النشر الصريح مع قيام المشروع بإعادة نشر نسخ كاملة فعليًا.",
-    "السلوك التقني مهذب الحجم: monitor.py/coverage_audit.py/audit_gaps.py تجلب صفحة القائمة الأولى فقط (10 بطاقات)؛ inspect_websites.py يزور القائمة ويتبع حتى صفحتين داخليتين (follow=2) بلا تنزيل PDF (EXCLUDE_EXT)؛ verify_site_profile --live مصدر واحد؛ لا SharePoint _api ولا Next _next/data ولا Strapi ولا JSON API ولا بروكسي بحث؛ retries=1 وكاش 900 ثانية وطلب متسلسل لكل جهة ضمن 12 خيطًا عبر الجهات.",
-    "المشكلات التقنية العامة: User-Agent متصفح مزيف (common.UA Chrome 122؛ البروفايل Chrome 126) غير وصفي؛ البروفايل يرسل ترويسات متصفح كاملة لتجاوز WAF؛ لا فحص برمجي لـ robots.txt/Crawl-delay في common.py أو inspect_websites.py؛ common.fetch_page لديه سقوط تلقائي إلى curl -k (لم يُفعّل لـ SFDA لأن TLS سليم حيًا)؛ لا توجد سياسة تأخير صريحة.",
-    "RSS/Sitemap: /ar/rss.xml (200 application/rss+xml 37,464 bytes) عام ومختلط وغير مستخدم؛ /sitemap.xml (200 application/xml 1,565 bytes) فهرس 10 خرائط فرعية غير مستخدم؛ لا مدخل sfda في _data/feeds.json؛ /ar/circulars.rss و/ar/circulars/feed أعادا 404 حيًا.",
-    "المجمّعات: SFDA يظهر في لقطة arbiter (عنصران: sfda-circulars-17281 وsfda-circulars-19751) وفي _data/coverage.json؛ robots الخاص بـ law.arbiter.sa يسمح بالمسارات المستخدمة (200، 172 bytes، لا Crawl-delay) لكن /terms و/ar/terms أعادا 404 و/privacy 200 بلا منع حصد واضح. لا يظهر regulator=sfda في _data/bawadir_window.json (الوحيد ذكر swa لنص خبر عن SFDA)، وwatch_indexes.py يغطي sama/ia/moj/momah/hrsd فقط. لا يوجد انتهاك شروط مجمّع يحدد حكم sfda، خاصة أن SFDA يملك زاحفًا رسميًا مباشرًا."
+    "robots.txt الرسمي (www.sfda.gov.sa وsfda.gov.sa) يعيد HTTP 200 بحجم 66 بايت: User-agent: * / Disallow: فارغ، بلا Crawl-delay؛ جميع مسارات sfda المستخدمة مسموحة وفق RFC 9309.",
+    "سياسة الاستخدام الرسمية تمنع صراحةً «نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار»، وتقيد البوابة بالاستخدام الشخصي، وتشترط موافقة مسبقة قبل إنشاء الروابط.",
+    "النسخة الإنجليزية من ضوابط الاستخدام تمنح ترخيص «internal business purposes only» وتمنع «Downloading, printing, copying, distributing or using the contents of any page in the site … without prior written consent».",
+    "المشروع يعيد نشر 4 PDFs كاملة (3.79MB) و3 لقطات HTML علنًا في assets/ عبر index.html؛ هذا تعارض نشط مع منع النسخ/النشر ويستوجب حكم noncompliant.",
+    "الإسناد موجود: كل عنصر sfda يحمل اسم الجهة ورابط مصدر رسمي (باستثناء sfda-ban-mechanism الذي يشير إلى صفحة القائمة)، لكن الإسناد لا يجيز النسخ.",
+    "User-Agent مزوّر: البروفايل يرسل Chrome/126 وcommon.UA يرسل Chrome/122؛ UA المختصر Mozilla/5.0 يعيد 200 «Request Rejected» (245 بايت) بينما UA الوصفي t3meem-archive/1.0 نجح 200، أي لا حاجة لانتحال متصفح.",
+    "لا يوجد احترام برمجي لـ robots.txt/Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py؛ السقوط التلقائي إلى curl -k موجود في common.insecure_fallback لكنه غير مفعّل حاليًا لـ sfda (tls_insecure=false).",
+    "لا توجد واجهات داخلية غير موثقة مستخدمة: لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy؛ /ar/jsonapi و/circulars.rss و/circulars/feed أعادت 404، و/ar/rss.xml (200) غير مدرج في feeds.json ولا يستخدمه harvest_feeds.py.",
+    "السلوك الحالي منخفض الحجم: coverage_audit.py/monitor.py/audit_gaps.py يجلبون صفحة القائمة الأولى فقط مع كاش 900s وretries=1، لكن البروفايل يوصي بجلب ?page=0..39 بلا تأخير، وتوصيات monitor/audit_gaps بتنزيل PDF بترويسات متصفح + Referer تخاطر بتجاوز WAF.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا بينما شروط بوادر (https://bawadir.io/en/terms، HTTP 200 23,919 بايت) تمنع «scrape, crawl, or use any robot or automated means» و«copy, republish, redistribute … other than for your own internal use»؛ sfda لا تظهر كـ regulator في _data/bawadir_window.json (الإشارة الوحيدة خبر swa يذكر SFDA) لذا لا مكوّن بوادر لـ sfda، لكن المخالفة مشتركة على مستوى المشروع.",
+    "rufof لا يغطي sfda (لا ذكر في watch_state/coverage)؛ arbiter فقط يضم عنصرين sfda من المصدر الرسمي وله تدقيق مستقل."
   ],
   "required_changes": [
-    "إزالة النسخ الكاملة المنشورة علنًا من محتوى SFDA: حذف assets/pdf/sfda-*.pdf وassets/html/sfda-*.html وإزالة مساراتها من _data/circulars.json و_data/manual_items.json و_data/groups.json و_data/arbiter_items.json (مع إبقاء البيانات الوصفية ورابط المصدر الرسمي فقط)، أو الحصول على موافقة خطية مسبقة من الهيئة العامة للغذاء والدواء تسمح بالنسخ/النشر/إعادة التوزيع.",
-    "الامتناع عن إنشاء/نشر روابط إلكترونية لمحتوى SFDA إلا بعد «تقديم طلب محدد والحصول على موافقة الهيئة» وفق بند «استخدام الروابط إلى بوابة الهيئة»، أو الاكتفاء بالإسناد النصي/المعاينة بالصيغة التي تسمح بها الهيئة.",
-    "استبدال User-Agent المتصفح المزيف (Chrome 122/126) وترويسات تجاوز WAF بمعرّف وصفي (مثل t3meem-archive/1.0 مع بريد/رابط)، والتواصل مع الهيئة إذا رفض WAF المعرّف الوصفي بدل محاكاة متصفح كامل بصمت.",
-    "إضافة احترام robots.txt (RFC 9309) وCrawl-delay برمجيًا في common.fetch_page/inspect_websites.py قبل أي طلب، مع تسجيل نتيجة robots لكل مضيف.",
-    "تقييد سقوط TLS -k التلقائي في common.fetch_page (لا يُفعّل حاليًا لـ SFDA لأن الشهادة سليمة) وعدم استخدام curl -k دون توثيق سبب/موافقة.",
-    "إيقاف مسار التنزيل اليدوي الذي ينتهي بحفظ PDFs/HTML محليًا في assets/ (docs/fetch/sfda.md، monitor.py، audit_gaps.py) أو تحويله إلى حفظ البيانات الوصفية والرابط الرسمي فقط حتى موافقة الهيئة."
+    "إزالة إعادة النشر العامة لمحتوى sfda (4 ملفات PDF و3 لقطات HTML في assets/pdf وassets/html ومدخلاتها في _data/circulars.json/_data/manual_items.json/_data/arbiter_items.json) والاكتفاء بالبيانات الوصفية ورابط المصدر الرسمي، أو الحصول على موافقة كتابية مسبقة من الهيئة العامة للغذاء والدواء قبل النسخ/النشر.",
+    "الحصول على موافقة الهيئة المسبقة قبل إنشاء روابط إلكترونية لبوابتها/محتوياتها كما تشترط سياسة الاستخدام؛ وتوثيق أي إذن كتابي (قناة التواصل 19999@sfda.gov.sa) قبل الإبقاء على الروابط أو الأصول.",
+    "إزالة User-Agent المزوّر من البروفايل (Chrome 126) ومن common.py (Chrome 122) واستخدام معرّف وصفي مثل t3meem-archive/1.0 مع جهة اتصال، وعدم إرسال ترويسات مخصصة لتجاوز WAF.",
+    "إضافة احترام robots.txt وCrawl-delay برمجيًا في common.fetch_page وتأخير مهذب بين صفحات ?page=0..39، وتعطيل/تقييد السقوط التلقائي إلى curl -k (أو تسجيله واشتراط موافقة صريحة)."
   ],
   "mitigations": [
-    "الإبقاء على حجم الطلبات الحالي المنخفض (صفحة قائمة واحدة لكل تشغيل + حتى صفحتين داخليتين في الفحص، بلا تنزيل PDF تلقائي) مع الكاش 900 ثانية وretries=1 وطلب متسلسل لكل جهة.",
-    "عدم توسيع البروفايل لتجلب ?page=0..39 آليًا إلا بموافقة/حاجة موثقة، وإضافة تأخير مهذب وحد أقصى للصفحات المكتشفة.",
-    "الإبقاء على رابط المصدر الرسمي وإسناد الهيئة العامة للغذاء والدواء في كل بطاقة، وعدم الإيحاء برعاية رسمية أو استخدام تجاري.",
-    "حذف/استبدال الأصول المحفوظة حاليًا بروابط للمصدر الرسمي إلى أن تصدر موافقة كتابية من الهيئة، وتصحيح source للعنصر sfda-ban-mechanism ليشير لرابط العقدة المحدد.",
-    "مراقبة robots.txt لـ sfda.gov.sa دوريًا وتسجيل أي Crawl-delay أو Disallow مستقبلي؛ عدم الاعتماد على السماح الحالي كافتراضي دائم.",
-    "توثيق أن arbiter /terms يعيد 404 وأن /privacy لا يتضمن ترخيص إعادة توزيع، وتفضيل المصدر الرسمي SFDA وإسناده."
+    "الإبقاء على الإسناد الكامل (اسم الهيئة + رابط المصدر الرسمي) على كل عنصر، وتصحيح sfda-ban-mechanism ليشير إلى رابط العقدة بدل صفحة القائمة.",
+    "الحد من الطلبات إلى الحد الأدنى (صفحة القائمة فقط في الفحوص الدورية، كاش 900s، retries=1) وعدم جلب PDF تلقائيًا في inspect_websites.py.",
+    "استعمال UA وصفي وإيقاف الترويسات الانتحالية؛ UA t3meem-archive/1.0 أثبت عمله (HTTP 200 81,297 بايت).",
+    "مراقبة جدار F5/WAF والتراجع مع backoff عند أخطاء الاتصال/الرفض بدل تكرار الطلبات بسرعة.",
+    "إبقاء تصفية محتوى الجهة: إدراج «تعميم/آلية» واستبعاد قرارات الحظر، والامتناع عن أي استخدام تجاري.",
+    "أخذ تدقيق arbiter المستقل بالحسبان لمكوّن المجمّع، ومعالجة مخالفة بوادر المشتركة ضمن تدقيق id=bawadir."
   ],
   "evidence": [
     {
       "url": "https://www.sfda.gov.sa/robots.txt",
       "quote": "User-agent: *\nDisallow:\n\nSitemap: https://sfda.gov.sa/sitemap.xml",
-      "note": "HTTP 200 text/plain 66 bytes؛ نفس النتيجة على https://sfda.gov.sa/robots.txt. Disallow فارغ = السماح بالكل، لا Crawl-delay. UA المستخدم: Chrome 126 كامل."
+      "note": "HTTP 200 text/plain 66 bytes؛ لا Disallow فعلي ولا Crawl-delay. نفس الملف على https://sfda.gov.sa/robots.txt (200، 66 بايت)."
     },
     {
       "url": "https://www.sfda.gov.sa/ar/terms-of-use",
-      "quote": "باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار.",
-      "note": "HTTP 200 text/html 61,434 bytes (نص مستخرج 5,887 حرفًا)، صفحة «سياسة الإستخدام»، المحتوى بتاريخ 2024-02-27 وآخر تحديث 26/07/2024. منع صريح للنسخ/النقل/الربط/العرض في إطار دون الاستثناءات المذكورة."
+      "quote": "هذه البوابة الإلكترونية ... متاحة لاستخدامك الشخصي ... القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة ... يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للغذاء والدواء قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار ... باستثناء ما هو وارد أعلاه يمنع منعاً باتاً نقل أو نسخ أو إنشاء روابط إلكترونية ببوابة الهيئة العامة للغذاء والدواء أو أي من محتوياتها، أو عرض أي منها في إطار.",
+      "note": "HTTP 200 text/html 67,758 bytes، آخر تحديث 26/07/2024؛ الاقتباس يجمع عبارات متتالية من صفحة سياسة الاستخدام."
     },
     {
-      "url": "https://www.sfda.gov.sa/ar/terms-of-use",
-      "quote": "يجب عليك تقديم طلب محدد، والحصول على موافقة الهيئة العامة للغذاء والدواء قبل إنشاء روابط إلكترونية لهذه البوابة، أو عرض أي من محتوياتها في إطار، أو الاشتراك في أية نشاطات مماثلة.",
-      "note": "بند «استخدام الروابط إلى بوابة الهيئة العامة للغذاء والدواء» يشترط طلبًا وموافقة مسبقة للربط/العرض."
+      "url": "https://www.sfda.gov.sa/en/terms-of-use",
+      "quote": "You must submit a specific request and obtain SFDA approval before creating links to this portal, displaying any of its contents in a framework, or participating in any similar activities. ... Except as described above, it is strictly forbidden to transfer copy or create links to the SFDA portal or any of its contents or to display any of them in any form.",
+      "note": "HTTP 200 text/html 61,728 bytes؛ النسخة الإنجليزية تؤكد منع النقل/النسخ/الروابط."
     },
     {
-      "url": "https://www.sfda.gov.sa/ar/terms-of-use",
-      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للغذاء والدواء. القيام بأي إجراء يفرض حملاً غير معقول أو كبير بصورة غير مناسبة على البنية التحتية للبوابة.",
-      "note": "بندان ضمن «القيود على الاستخدام»؛ لا يوجد منع حرفي لكلمة scraping لكنهما يقيّدان الاعتراض والتحميل غير المعقول."
+      "url": "https://www.sfda.gov.sa/en/rules-of-use",
+      "quote": "Saudi Food and Drug Authority grants you a license to use this site for internal business purposes only. All content on this site, including text, graphics, images, data compilations, title lists and software, is the property of Saudi Food and Drug Authority and is protected by Saudi Arabian and international copyright laws. Downloading, printing, copying, distributing or using the contents of any page in the site in any manner inconsistent with the license granted above and without prior written consent from Saudi Food and Drug Authority is prohibited.",
+      "note": "HTTP 200 text/html 61,996 bytes، تاريخ الصفحة 2024-07-26؛ ترخيص الاستخدام الداخلي ومنع النسخ/التوزيع بلا إذن كتابي."
     },
     {
-      "url": "https://www.sfda.gov.sa/ar/terms-of-use",
-      "quote": "جميع حقوق الطبع محفوظة للهيئة العامة للغذاء والدواء",
-      "note": "بند «حقوق النشر والملكية الفكرية» + تذييل الموقع «جميع الحقوق محفوظة © الهيئة العامة للغذاء والدواء © 2026»."
+      "url": "https://www.sfda.gov.sa/ar/rules-of-use",
+      "quote": "جميع حقوق الطبع محفوظة للهيئة العامة للغذاء والدواء لعام 1439 - 2018 ... تخضع الصفحات وشاشات عرض هذه الصفحات وكذلك المعلومات والمواد الواردة في هذه الصفحات والشاشات لقوانين حقوق الملكية الفكرية، وتحتفظ الهيئة العامة للغذاء والدواء بحقوقها القانونية تجاه أي مخالفة لذلك.",
+      "note": "HTTP 200 text/html 65,617 bytes؛ النسخة العربية تؤكد حقوق النشر؛ النسخة الإنجليزية تضيف شرط الترخيص الداخلي."
+    },
+    {
+      "url": "https://www.sfda.gov.sa/ar/privacy-policy",
+      "quote": "سياسة الخصوصية ... نحن نحترم ونقدر خصوصية مستخدمي موقع الهيئة الالكتروني",
+      "note": "HTTP 200 text/html 76,851 bytes، آخر تحديث 8 يناير 2025؛ تعالج البيانات الشخصية ولا تتضمن منعًا للحصد الآلي."
     },
     {
       "url": "https://www.sfda.gov.sa/ar/open-data",
       "quote": "البيانات المفتوحة هي تلك البيانات التي يُمكن لأي فرد استخدامها بحرية ودون قيود تقنية أو مالية أو قانونية.",
-      "note": "HTTP 200 text/html 73,017 bytes؛ الصفحة تخص مجموعات البيانات المفتوحة (قوائم منتجات/منشآت) ولا تذكر التعاميم؛ ليست ترخيصًا لإعادة نشر PDFs/HTML التعاميم."
-    },
-    {
-      "url": "https://www.sfda.gov.sa/ar/rules-of-use",
-      "quote": "جميع حقوق الطبع محفوظة للهيئة العامة للغذاء والدواء لعام 1439 - 2018",
-      "note": "HTTP 200 text/html 65,617 bytes؛ «ضوابط استخدام هوية الهيئة الرسمية» تؤكد حقوق الملكية الفكرية وإخلاء المسؤولية ولا تمنح ترخيص نسخ/نشر."
-    },
-    {
-      "url": "https://www.sfda.gov.sa/ar/privacy-policy",
-      "quote": "آخر تحديث على سياسة الخصوصية تم بتاريخ 8 يناير 2025م.",
-      "note": "HTTP 200 text/html 76,851 bytes؛ سياسة الخصوصية تتناول البيانات الشخصية والكوكيز ولا تتضمن بند حصد/زحف."
+      "note": "HTTP 200 text/html 73,017 bytes (بعد إعادة محاولة بسبب SSL EOF عابر)؛ الصفحة تخص قوائم البيانات المفتوحة ولا تشمل التعاميم."
     },
     {
       "url": "https://www.sfda.gov.sa/ar/circulars",
-      "quote": "HTTP 200 text/html; charset=utf-8 81,297 bytes (UA Chrome 126); UA المختصر Mozilla/5.0 أعاد 200 بحجم 245 bytes «Request Rejected»",
-      "note": "تأكيد WAF حي. عبر common.fetch_page (UA Chrome 122 + Accept-Language) أعاد 200 بحجم 77,532 bytes وtls_insecure=false. ?page=39 أعاد 200 75,393 bytes بـ 7 بطاقات."
+      "quote": "<title>القرارات و التعاميم | الهيئة العامة للغذاء والدواء",
+      "note": "HTTP 200 text/html 81,297 bytes؛ نجح بـ common.UA (Chrome 122) وبـ t3meem-archive/1.0 وبـ curl/8.0؛ UA «Mozilla/5.0» أعاد HTTP 200 بحجم 245 bytes وعنوان Request Rejected. verify_site_profile.py --live: proven=true، 200، bytes=81297، tls_insecure=false، pdf_links=7."
     },
     {
-      "url": "https://www.sfda.gov.sa/ar/circulars/20209",
-      "quote": "عنوان العقد الرسمي 200 text/html 61,353 bytes؛ المصدر الرسمي للعنصر sfda-tobacco",
-      "note": "صفحة عقدة حية؛ /ar/circulars/17281 أعاد 200 61,467 bytes؛ /ar/circulars/21751 أعاد 200 61,353 bytes (من inspection_state)."
-    },
-    {
-      "url": "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%AA%D9%88%D9%82%D9%8A%D8%B9%20%D8%A5%D9%82%D8%B1%D8%A7%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%A8%D9%82%D8%A9%20%D9%84%D8%A5%D8%B1%D8%B3%D8%A7%D9%84%D9%8A%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A3%D8%AC%D9%87%D8%B2%D8%A9%20%D9%88%D8%A7%D9%84%D9%85%D8%B3%D8%AA%D9%84%D8%B2%D9%85%D8%A7%D8%AA%20%D8%A7%D9%84%D8%B7%D8%A8%D9%8A%D8%A9%20%28005%29%20%281%29.pdf",
-      "quote": "%PDF- ; HTTP 200 application/pdf 169,249 bytes",
-      "note": "عيّنة PDF من البروفايل تعمل بترويسة Referer=https://www.sfda.gov.sa/ar/circulars؛ تم تتبعه في git: assets/pdf/sfda-*.pdf وassets/html/sfda-*.html منشورة علنًا."
+      "url": "https://www.sfda.gov.sa/sites/default/files/2026-12/%D8%A2%D9%84%D9%8A%D8%A9%20%D8%A7%D9%84%D8%AD%D8%B8%D8%B1%20%D8%A7%D9%84%D9%85%D8%AD%D8%AF%D8%AB%D8%A9%20%28%D8%B9%D8%B1%D8%A8%D9%8A%29%20%282%29_0.pdf",
+      "quote": "%PDF-1.4 (13 pages)",
+      "note": "HTTP 200 application/pdf 582,466 bytes؛ عيّنة PDF رسمية مكتشفة في الصفحة. النسخة نفسها معاد نشرها في assets/pdf/sfda-ban-mechanism.pdf (582,466 بايت)."
     },
     {
       "url": "https://www.sfda.gov.sa/ar/rss.xml",
-      "quote": "HTTP 200 application/rss+xml 37,464 bytes؛ RSS 2.0 عام",
-      "note": "غير مستخدم في _data/feeds.json؛ /sitemap.xml أعاد 200 application/xml 1,565 bytes (10 sub-sitemaps)؛ /ar/circulars.rss و/ar/circulars/feed أعادا 404 (35,753 bytes)."
+      "quote": "application/rss+xml; charset=utf-8",
+      "note": "HTTP 200 37,464 bytes؛ خلاصة RSS عامة مكتشفة في البروفايل وغير مدرجة في _data/feeds.json، فلا يستخدمها harvest_feeds.py. /ar/circulars.rss و/ar/circulars/feed أعادتا HTTP 404 (35,753 bytes)."
     },
     {
-      "url": "https://www.sfda.gov.sa/ar/circulars",
-      "quote": "git ls-files: assets/pdf/sfda-ban-mechanism.pdf 582,466B؛ sfda-circulars-17281.pdf 1,253,784B؛ sfda-circulars-19751.pdf 215,875B؛ sfda-tobacco-registration.pdf 1,740,012B؛ assets/html/sfda-*.html 61,794/28,643/19,175B",
-      "note": "إثبات إعادة استضافة/نشر نسخ كاملة من محتوى SFDA في المستودع العلني (git cat-file -s HEAD:<path>). تتعارض مع منع النسخ/النقل في سياسة الاستخدام."
+      "url": "https://www.sfda.gov.sa/sitemap.xml",
+      "quote": "<sitemapindex xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">",
+      "note": "HTTP 200 application/xml 1,565 bytes؛ 10 خرائط فرعية (?page=1..10)؛ مكتشف في البروفايل وغير مستخدم في الحصد."
+    },
+    {
+      "url": "https://www.sfda.gov.sa/ar/circulars/17281",
+      "quote": "/assets/pdf/sfda-circulars-17281.pdf + /assets/html/sfda-circulars-17281.html",
+      "note": "العنصر sfda-circulars-17281 في _data/circulars.json وarbiter_items.json يعيد نشر PDF بحجم 1,253,784 bytes ولقطة HTML بحجم 28,643 bytes؛ index.html يعرض «الأصل (PDF)» و«صفحة المصدر المحفوظة»."
+    },
+    {
+      "url": "https://www.sfda.gov.sa/ar/circulars/20209",
+      "quote": "sfda-tobacco — /assets/pdf/sfda-tobacco-registration.pdf (1,740,012 bytes) و/assets/html/sfda-tobacco-registration.html (61,794 bytes)",
+      "note": "HTTP 200 text/html 61,353 bytes لصفحة العقدة الحية؛ العنصر المعاد نشره يحمل رابط المصدر الرسمي /ar/circulars/20209."
     },
     {
       "url": "https://law.arbiter.sa/robots.txt",
       "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml",
-      "note": "HTTP 200 text/plain 172 bytes؛ لا Crawl-delay. /terms و/ar/terms أعادا 404 (5,978 bytes)؛ /privacy أعاد 200 (26,773 bytes) بلا منع حصد واضح. عنصرا SFDA في _data/arbiter_items.json وcoverage."
+      "note": "HTTP 200 text/plain 172 bytes؛ لا Crawl-delay؛ /circulars مسموح. https://law.arbiter.sa/terms و/ar/terms أعادا 404 (5,978 و5,981 bytes)."
     },
     {
-      "url": "https://open.data.gov.sa/robots.txt",
-      "quote": "User-agent: *\nAllow: /\n\nSitemap: https://open.data.gov.sa/sitemap.xml",
-      "note": "HTTP 200 text/plain 72 bytes مع UA متصفح (curl الافتراضي يُرفض WAF)؛ /ar/terms أعاد 200 بحجم 247 bytes (هيكل Angular دون نص شروط). المضيف غير مستخدم في أي سكربت."
+      "url": "https://bawadir.io/en/terms",
+      "quote": "You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service",
+      "note": "HTTP 200 text/html 23,919 bytes؛ مخالفة مشتركة لـ bawadir_probe.py (GLOBAL/SHARED)، وليست مكوّن sfda لأن sfda لا يظهر كـ regulator في _data/bawadir_window.json."
     }
   ]
 }
