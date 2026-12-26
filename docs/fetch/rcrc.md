@@ -29,7 +29,7 @@
 
 ## الأدلة والفحص الحي (2026-12-26)
 - TLS: شهادة `www.rcrc.gov.sa` صالحة من DigiCert G5 حتى `2027-06-26`، مع HSTS؛ لا حاجة إلى `-k` أو سقوط TLS.
-- لا حاجة لترويسات خاصة: `curl -A 'Mozilla/5.0'` أو `cm.fetch_page` الافتراضي يكفي.
+- لا حاجة لترويسات خاصة: يكفي `cm.fetch_page` الافتراضي بوكيل t3meem الوصفي الصادق `t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` (الموقع يقبله ويعيد 200). **يُمنع انتحال متصفح (Mozilla/Chrome) في أي طلب.**
 - `GET https://www.rcrc.gov.sa/wp-json/wp/v2/posts?categories=70&per_page=100&page=1&_fields=id,date,link,title,excerpt` → `200`، `X-WP-Total: 572`، `X-WP-TotalPages: 6`، تواريخ من `2014-08-21` إلى `2026-12-26`.
 - `GET /publications/` → `200`، 17 صفحة، 196 إصدارًا عربيًا؛ صفحة تفاصيل مثل `/publications/land-subdivision-manual/` تحوي `article:published_time` ورابط PDF مباشر.
 - `GET /publications/feed/` → `200 application/rss+xml`، 10 عناصر، و`?paged=20` يعيد `200` بـ 6 عناصر.
@@ -44,6 +44,15 @@
 - قائمة `/publications/` لا تعرض تواريخ النشر؛ التاريخ في `article:published_time` بصفحة التفاصيل أو مجلد `YYYY/MM` للملف.
 - استبعاد التصنيف 1 (الإنجليزي) و`/en/` عند الحصد العربي، وتصفية الأخبار الصحفية والمشاريع والإنفوجرافيك.
 - خلاصة `/news-ar/feed/` خلاصة تعليقات وليست أخبارًا؛ الصحيح `/category/news-ar/feed/`.
+
+## الامتثال (link-only — إلزامي)
+- شروط الاستخدام الرسمية (آخر تعديل 01/07/2026) تمنح الزيارة والاستخدام **غير التجاري/الخاص فقط** وتحظر «نسخ المحتوى أو تعديله أو إعادة إنتاجه أو توزيعه دون الحصول على موافقتنا الخطية المسبقة». لذلك:
+  - **لا تنزيل ولا إعادة استضافة** لملفات `/static/app/uploads/**/*.pdf` أو HTML كامل أو صور أو نصوص أخبار؛ لا تُضف عناصر rcrc إلى `assets/pdf` أو `assets/html` إلا بعد إذن كتابي موثق من `info@rcrc.gov.sa`.
+  - السجل رسمي **link-only**: بيانات وصفية (عنوان/تاريخ/رابط) + رابط المصدر الرسمي + إسناد ظاهر للهيئة، دون تحريف أو نسبة لمصدر آخر.
+  - robots.txt يُفرض برمجيًا في `common.fetch_page` (RFC 9309، longest-match، Crawl-delay)؛ `/wp-admin/` هو الممنوع الوحيد وغير مستخدم. TLS متحقق دائمًا (بلا `-k`؛ لا حاجة له: شهادة DigiCert G5 صالحة حتى 2027-06-26).
+  - وتيرة هادئة: تأخير ~1–2 ثانية و1 طلب متزامن لـ `www.rcrc.gov.sa`؛ احترام `per_page=100` في REST؛ عدم تشغيل حصد كامل (572 منشورًا/196 إصدارًا/58 صفحة RSS) دفعة واحدة أو بالتوازي مع `monitor`/`harvest_feeds`.
+- لقطة بوادر (bawadir) لا تُعتمد وحدها لتغطية `auth:rcrc`؛ الأولوية للمصدر الرسمي. مخالفة شروط bawadir (البند 8(b)) مسألة GLOBAL/SHARED تُتابع في تدقيق `id=bawadir` (المضيف محظور في `_data/compliance_blocklist.json` و`bawadir_probe`/`cycle_runner` معطّلان) ولا تؤثر على حكم rcrc.
+- إعادة التدقيق إلزامية عند تغيير robots.txt أو شروط الاستخدام/الخصوصية، أو إضافة أي عنصر rcrc للأرشيف العام، أو استخدام API/خلاصة جديدة، أو تغيير إعدادات UA/TLS.
 
 ## أمر الإثبات
 ```bash
