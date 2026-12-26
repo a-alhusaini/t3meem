@@ -1,0 +1,48 @@
+{
+  "id": "kacst",
+  "authority": "مدينة الملك عبدالعزيز للعلوم والتقنية (KACST)",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي https://kacst.gov.sa/ واجهة Angular (SPA) لا تعيد محتوى في HTML (قوقعة 1725 بايت فقط)، ولا توجد صفحة تعاميم مستقلة ولا RSS/Atom. لكن الموقع ينشر كامل محتواه كملفات JSON ثابتة عامة تحت /assets/data/1/ دون أي ترويسات أو مفاتيح. الملف الأهم app_pages.json (3.5MB، 59 صفحة) يحتوي صفحة «اللوائح والأنظمة» (id=160948) مع 7 روابط PDF مباشرة تحت /docs/، وصفحة «منصة المنقولات» (id=161116) التي تضم التعميم الوحيد المنشور نصًّا («تعميم إلى جميع الدوائر والمؤسسات الحكومية...» حول بيع أصناف مرجعة). وnews_events.json (124 خبرًا) يعرض الأخبار المؤرخة عبر publish_date/publish_date_greg_ar. تُستخدم app_pages_routes.json لربط internal_name بمعرّف الصفحة، وsitemap.xml لمسارات الصفحات فقط.",
+  "listing": "https://kacst.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages.json",
+      "kind": "json-api",
+      "headers": [],
+      "note": "المصدر الأساسي: كل صفحات الموقع (59) ببنيتها الكاملة. صفحة 160948 (laws-regulations) تحتوي cards_list مع card_external_link لملفات PDF في /docs/ وname_ar/name_en/content_ar؛ وصفحة 161116 (transport-platform) تحتوي articles_list[id=160848] بنص التعميم. GET فقط (طلب HEAD يعيد 404)."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/news_events.json",
+      "kind": "json-api",
+      "headers": [],
+      "note": "قائمة الأخبار/الإعلانات الرسمية (124 عنصرًا) مع publish_date وpublish_date_greg_ar وpublish_date_hijri_ar وname_ar وcontent_ar وexternal_link/internal_link؛ لا تحتوي تعاميم حالياً لكنها القناة المحتملة لأي إعلان جديد."
+    },
+    {
+      "url": "https://kacst.gov.sa/assets/data/1/app_pages_routes.json",
+      "kind": "json-api",
+      "headers": [],
+      "note": "خريطة المسارات: 59 عنصرًا بحقول id وinternal_name وname_ar وname_en؛ تربط أسماء الصفحات (laws-regulations, latest-news, transport-platform...) بمعرّفاتها داخل app_pages.json."
+    },
+    {
+      "url": "https://kacst.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "خريطة الموقع الرسمية (~42KB) تسرد صفحات /ar/internal/* و/en/internal/* ومسارات techLicense فقط؛ لا تسرد ملفات PDF ولا الخلاصات."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://kacst.gov.sa/docs/KACST_Regulations.pdf",
+      "https://kacst.gov.sa/docs/LivingOrganisms_ResearchEthics.pdf",
+      "https://kacst.gov.sa/docs/ResearchEthics_ImplementingRegulations.pdf",
+      "https://kacst.gov.sa/docs/StemCellResearch_2026.pdf",
+      "https://kacst.gov.sa/docs/SamplesAbroad_2026.pdf",
+      "https://kacst.gov.sa/docs/LivingOrganisms_EmergencyResearch_2026.pdf",
+      "https://kacst.gov.sa/docs/LunarMonths_FirstDay.pdf"
+    ],
+    "feeds": [],
+    "notes": "الفحص الحي (GET): https://kacst.gov.sa/ يعيد 200 text/html بحجم 1725 بايت (قوقعة index Angular فيها <app-root></app-root> وmain-V5QF4NIG.js)، وكل المسارات الداخلية مثل /ar/internal/laws-regulations و/ar/internal/latest-news تعيد نفس القوقعة. robots.txt يمنع /api/ و/backend/ و/cms/ ويعلن Sitemap: https://kacst.gov.sa/sitemap.xml. كل من /feed و/rss.xml و/ar/rss.xml و/en/rss.xml و/sitemap_index.xml و/api يعيد 200 text/html بحجم 1725 (قوقعة SPA) أي لا توجد خلاصة ولا API حقيقي على تلك المسارات. ملفات JSON الثابتة تعمل بلا ترويسات: app_pages.json (200, application/json, 3512432 بايت، 59 صفحة)، news_events.json (200, application/json, 1153412 بايت، 124 عنصرًا)، app_pages_routes.json (200, application/json، 59 مسارًا)، app_settings.json (200). صفحة اللوائح 160948 تضم 7 بطاقات PDF كلها /docs/*.pdf وترد 200 application/pdf (أحجام 320KB–3.7MB)؛ وهذه أنظمة/لوائح/ضوابط وليست تعاميم مؤرخة. صفحة transport-platform 161116 تضم article 160848 بنص «تعميم إلى جميع الدوائر والمؤسسات الحكومية والمعاهد المهنية والصناعية» (إعلان بيع أصناف مرجعة) بنسخة عربية وإنجليزية. اتفاقية الاستخدام تذكر «قرارات وتعاميم» لكن لا يوجد قسم تعاميم مخصص في routes. TLS يتحقق بنجاح (HSTS مفعّل) بلا حاجة لـ -k، ولا يوجد WAF/403. طلب HEAD يعيد 404 فارغ بينما GET يعيد 200، فاستخدم GET فقط."
+  },
+  "limits": "لا يوجد قسم تعاميم رسمي ولا أرشيف مؤرخ للتعاميم ولا RSS/Atom؛ الموقع SPA لذلك HTML بلا محتوى ويجب قراءة JSON الثابت. app_pages.json كبير (~3.5MB) ويضم كل الصفحات لذا يلزم اختيار الصفحات بالمعرّف (160948 للوائح، 161116 للمنقولات) أو بالـ internal_name عبر app_pages_routes.json؛ ملفات اللوائح السبعة أنظمة/لوائح/ضوابط غير مؤرخة على الصفحة وليست تعاميم وفق معيار المشروع (تُستبعد إلا ما كان ضوابط/آليات تنفيذية). التعميم الوحيد المكتشف (منصة المنقولات) بلا تاريخ نشر صريح في الحقل. news_events.json أخبار فقط وليس تعاميم. روابط PDF تُستخرج من card_external_link وليس من مفاتيح url/link القياسية. لا حاجة لترويسات خاصة ولا لسقوط TLS؛ الطلبات يجب أن تكون GET."
+}
