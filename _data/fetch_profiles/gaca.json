@@ -1,0 +1,37 @@
+{
+  "id": "gaca",
+  "authority": "الهيئة العامة للطيران المدني",
+  "strategy": "html-section",
+  "summary": "قسم «التعاميم» الرسمي في صفحة الأنظمة واللوائح يستجيب لطلب GET بمعرّف Category=Circulars ويعيد صفحة HTML واحدة (~850KB) تحتوي جميع التعاميم الـ281 (280 ملف PDF فريدًا) موزعة على ستة أقسام فرعية: سلامة الطيران والاستدامة البيئية، النقل الجوي، حقوق المستفيد، الاقتصادية، الطيران العام، وتعليمات الحج والعمرة. الصفحة تعرض البطاقات كاملة في HTML وتضم أيضًا كائن JSON رسمي مضمّن في window.lawsData.SelectedCategory بحقول Title وItemUrl وFileUrl وFileType لكل تعميم، لذا يمكن الحصد بطلب واحد دون JavaScript أو ترويسات خاصة. تُضاف صفحة الإعلانات الهامة /ar/announcements لالتقاط الإعلانات والتعليمات المنشورة خارج قائمة التعاميم. لا توجد خلاصة RSS/Atom ولا واجهة JSON لقائمة التعاميم، وsitemap لا يسرد التعاميم.",
+  "listing": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://gaca.gov.sa/rules-and-regulations-category?searchKey=&Category=Circulars",
+      "kind": "section",
+      "headers": [],
+      "note": "الصفحة الرسمية لقسم التعاميم (Category=Circulars). تعيد HTTP 200 وHTML كاملًا (~850KB) فيه 281 بطاقة/عنصرًا و280 مسار PDF فريدًا. الأقسام الفرعية: تعاميم السلامة والاستدامة البيئية (13)، تعاميم النقل الجوي (241)، تعاميم تجربة وحقوق المستفيد (4)، التعاميم الاقتصادية (15)، تعاميم الطيران العام (2)، التعليمات والأطر الزمنية لنقل الحجاج والمعتمرين جوا (6). كل عنصر يحتوي العنوان ورابط PDF على /-/media/Files/PDF/LawsAndRegulation/... ورابط صفحة تفاصيل /rules-and-regulations-category/circulars/...، كما تتوفر البيانات نفسها منظمة داخل window.lawsData.SelectedCategory.SubCategories[].Files[] (ItemId, ItemName, Title, ItemUrl, FileUrl, FileType, Index)."
+    },
+    {
+      "url": "https://gaca.gov.sa/ar/announcements",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة «الإعلانات الهامة» الرسمية (HTTP 200، ~94KB) وتعرض 8 بطاقات إعلانات، منها 5 ملفات PDF فريدة (تعليمات الحج 1448/2027 والإطار الزمني للحج والعمرة وتعليمات المعتمرين) بروابط /-/media/Files/PDF/... مع رابط تفاصيل لكل إعلان. تُستخدم جنبًا إلى جنب مع صفحة التعاميم لأن بعض التعليمات الموسمية تُنشر هنا أيضًا."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Air-Transport-Facilitation-Circulars/al-ahsa-hail-airports-renaming-circular.pdf?as=0&hash=223C17F95B1A498C887D695782B00686",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Air-Transport-Facilitation-Circulars/283.pdf?as=0&hash=535762BD31F53BE88BAC597FF58224B0",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Aviation-Safety-and-Environmental-Sustainability/regulatory-circulars/Comply-with-the-General-Authority-of-Civil-Aviation-Regulation-Part-109-for-the-Safe-Transport-of-Da.pdf?as=0&hash=D585B5123EA6C110F09FFEC233CBBA12",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Circular-for-Airlines-to-view-the-new-passenger-rights.pdf?as=0&hash=D7B65F541BD90713495F3C935C618991",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/The-Settlement-Procedures-of-GACA-Service-Charges.pdf?as=0&hash=058F594D12FCE982F8B6666935178427",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/Other-Circulars/Cbotage-Circular.pdf?as=0&hash=82956EA7D2334CF639EDCAC99AE7927B",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/hajj-nd-umrah/hajj-air-transport-instructions-2027.pdf?as=0&hash=E51DD79CD3C330FBB3491A661482EFAF",
+      "https://gaca.gov.sa/-/media/Files/PDF/LawsAndRegulation/Circulars/hajj-nd-umrah/hajj-flight-operations-time-frame-2027-1448-ar.pdf?as=0&hash=A43A6862C1E17A0AFD4D08BC13EC2830"
+    ],
+    "feeds": [],
+    "notes": "أثبت الفحص الحي أن صفحة Category=Circulars تعيد 281 عنصرًا (280 مسار PDF فريدًا؛ يوجد تكرار واحد لملف Importance--Commitment-GACA-Regulations.pdf بحالتين/hashين) وروابط تفاصيل لكل تعميم مثل https://gaca.gov.sa/rules-and-regulations-category/circulars/air-transport-facilitations-circulars/283 . أمثلة من أحدث/أبرز العناصر: «(11599/5) اعتماد المسمى الجديد لمطاري الأحساء الدولي وحائل الدولي»، «(10236) تعليمات إصدار تصاريح الرحلات التجارية المنتظمة»، «(66294/4) إرسال بيانات المسافرين (APP/PNR/DCS/APIS) لجميع الرحلات إلى نظام تسجيل المسافرين»، «تعميم للناقلات الجوية للالتزام بلائحة حماية حقوق المسافرين الجديدة»، «تعليمات نقل الحجاج عبر الجو 1448هـ / 2027 م». ملفات PDF تعيد HTTP 200 بالنوع application/pdf (مثال 283.pdf بحجم 1,512,307 بايت و4 صفحات، وhajj-air-transport-instructions-2027.pdf بحجم 9,386,842 بايت). واجهات الموقع: GET https://gaca.gov.sa/LawsAndRegulations/GetSubCategories?category=Circulars يعيد JSON (application/json) بقائمة الأقسام الستة فقط بحقول Text/Value؛ وPOST https://gaca.gov.sa/LawsAndRegulations/GetCategoryItems بالحقول searchCriteria.Category وsearchCriteria.SubCategory وsearchCriteria.SearchKey يعيد HTML fragment (~593KB) وليس JSON. معامل SubCategory في طلب GET لصفحة القسم يُتجاهل ويعيد جميع الـ281، لكن ذلك غير ضار لأن الصفحة كاملة في طلب واحد. لا توجد خلاصة RSS/Atom: /rss و/ar/rss و/feed تعيد صفحة 404 بصيغة HTML مع HTTP 200، و/rss.xml و/atom.xml تعيدان 404 حقيقية. sitemap.xml الرسمي (المذكور في robots.txt) يضم 45 عنوان صفحة فقط ولا يسرد صفحة التعاميم أو ملفات PDF. صفحة /ar/announcements تعيد 200 وفيها 8 بطاقات إعلانات و5 PDFs فريدة. صفحة /ar/News تعيد 200 وتعرض 16 خبرًا حديثًا دون تعاميم جديدة."
+  },
+  "limits": "الحجم كبير (~850KB لصفحة التعاميم) ويُفضّل الحصد بطلب واحد مع تخزين مؤقت. لا توجد تواريخ نشر في بطاقات التعاميم أو في window.lawsData؛ بعض العناوين تحمل رقم التعميم/السنة الهجرية، وصفحة التفاصيل تعرض «تاريخ آخر تحديث لمحتوى الصفحة» فقط وليس تاريخ الإصدار، لذا يلزم استخراج التاريخ من ملف PDF عند الحاجة. بنية الموقع ASP.NET/Sitecore وتعيد بعض المسارات غير الموجودة صفحة 404 مع HTTP 200 (soft 404). شهادة TLS لا تكتمل سلسلتها في بيئة الفحص (curl الصارم يفشل برسالة unable to get local issuer certificate)؛ يعمل cm.fetch_page تلقائيًا بخيار -k كبديل (tls_insecure=true). لا حاجة لترويسات خاصة أو cookies؛ User-Agent متصفح عادي يكفي. معامل SubCategory في GET لا يفلتر الصفحة الخادمية (الفلترة الحقيقية عبر POST GetCategoryItems)، لكن GET بـ Category=Circulars يعيد كل التعاميم الستة أقسام مرة واحدة. ملف PDF مكرر واحد في قسم السلامة بنفس المسار مع hash مختلف، فيجب إزالة التكرار حسب المسار دون query. صفحة الأنظمة واللوائح تشمل أيضًا أنظمة/لوائح غير مصنفة كتعاميم (مثل Civil Aviation Law) وهي خارج نطاق هذا الملف."
+}
