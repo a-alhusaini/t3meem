@@ -1,0 +1,45 @@
+{
+  "id": "sjc",
+  "authority": "المجلس الأعلى للقضاء (SJC)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (www.scj.gov.sa) منصة ASP.NET ثابتة HTML تعمل دون JavaScript أو ترويسات خاصة وتعيد HTTP 200 مع TLS سليم. لا يوجد أرشيف تعاميم فعلي: تبويب «التعاميم» في الصفحة الرئيسية يعرض عنصرًا تجريبيًا واحدًا (تعميم1.1) ورابطه ArchivingFile يعيد 404، وكذلك بقية ملفات التبويبات. المتاح فعليًا هو قسم الأخبار/الإعلانات: الصفحة الرئيسية (تُحمّل الأخبار الحديثة عبر POST /Home/GetNewsList بـ categoryId=1/2/3) وأرشيف الأخبار /home/newsarchive مع ترقيم GET عبر /Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=N. لذلك الطريقة الأفضل هي حصد HTML للصفحة الرئيسية وقسم الأخبار/الإعلانات، ثم فحص يدوي لأي إعلان/قرار تنظيمي؛ لا توجد خلاصة RSS/Atom ولا JSON API ولا sitemap.",
+  "listing": "https://www.scj.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.scj.gov.sa/",
+      "kind": "listing",
+      "headers": [],
+      "note": "الصفحة الرئيسية الرسمية (HTTP 200، ~107KB): تحتوي تبويبات «القواعد واللوائح» و«التعاميم» و«المبادئ القضائية» و«المدونات القضائية» و«المحاكم/تشكيل المحاكم» مع روابط تحميل ArchivingFile، وتبويبات الأخبار (الأخبار/الأوامر الملكية/أخبار القضاة) التي تُملأ عبر POST /Home/GetNewsList. تبويب التعاميم فيه عنصر واحد تجريبي فقط ورابطه 404."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/newsarchive",
+      "kind": "section",
+      "headers": [],
+      "note": "أرشيف الأخبار والإعلانات الرسمي (HTTP 200، ~50KB): يعرض 20 خبرًا/إعلانًا مع التاريخ الهجري (مثل 05/05/1447 و21/01/1447) وروابط /home/newsdetails/<guid> ومرفقات /archivingfile/viewfile/... (المرفقات المفحوصة تعيد 404)."
+    },
+    {
+      "url": "https://www.scj.gov.sa/Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=2",
+      "kind": "section",
+      "headers": [],
+      "note": "نقطة ترقيم أرشيف الأخبار عبر GET (تعيد HTML جزئيًا ~50KB ببطاقات الأخبار والتواريخ الهجرية)، وتُستدعى من زر «إظهار المزيد» في /home/newsarchive. تدعم تصفية dateFrom/dateTo بصيغة هجرية (hijriDatePicker)."
+    },
+    {
+      "url": "https://www.scj.gov.sa/home/faq",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة الأسئلة المتكررة العامة (HTTP 200)؛ تُدرج للتحقق من سلامة الموقع وليست مصدر تعاميم."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.scj.gov.sa/ArchivingFile/ViewFile/hGfow8MYEXTKqqwgvvK7Kw==",
+      "https://www.scj.gov.sa/home/newsdetails/43ab355b-6142-4c18-9fb7-f670ecaccedc",
+      "https://www.scj.gov.sa/home/newsdetails/d423d3ac-87e8-4030-ad3e-f8ddddfc9cc7",
+      "https://www.scj.gov.sa/home/newsdetails/0927408b-10f8-4b62-ad25-75ddff292db1"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: الصفحة الرئيسية تعيد 200 (~107KB) بعنوان «الرئيسية - المجلس الأعلى للقضاء» بدون ترويسات (تعمل حتى بدون User-Agent) وTLS عادي دون -k. تبويبات الملفات في الرئيسية: cat-1-tab «القواعد واللوائح» (3 عناصر: 1gwfktNG00TgG54nEKvKUw==، 6osXygHWC6kSd24WkQA2Lg==، yE1vV1dhOQ11crt5CVsBtQ==)، cat-2-tab «التعاميم» (عنصر واحد تجريبي «تعميم1.1» ورابطه /ArchivingFile/ViewFile/hGfow8MYEXTKqqwgvvK7Kw==)، cat-3-tab «مبادئ قضائية 1.1/1.2»، cat-4-tab «مدونات قضائية 1.1/1.2»، cat-5-tab «المحاكم/تشكيل المحاكم». جميع روابط ArchivingFile المفحوصة أعادت 404 (حتى مع ملف كوكيز وReferer وتشفير URL)؛ الملف الوحيد العامل هو https://www.scj.gov.sa/Resources/65ce63ef-4602-4404-8de2-a6a7e55c52eb.pdf (2.3MB، 8 صفحات، يفتحه /home/informationdesc بتحويل 302) وعنوانه «تشكيل المحاكم». الأخبار الحديثة تُجلب بـ POST https://www.scj.gov.sa/Home/GetNewsList بالحقل categoryId: 1 = أخبار المجلس (6 عناصر، أحدثها «صدور الأمر الملكي لتشكيل المجلس الأعلى للقضاء» 05/05/1447 و«إعلان منافسة» 21/01/1447 و«الموافقة على تعديل معيار الدعاوى الكبيرة في محاكم الدرجة الأولى» 21/08/1446)، 2 = الأوامر الملكية (6 عناصر، ترقيات قضاة)، 3 = أخبار القضاة (6 عناصر، تسميات وتوجيهات). طلب GET لنفس المسار يعيد صفحة F5 «Request Rejected» رغم رمز 200، لذا يجب POST. أرشيف الأخبار /home/newsarchive يعيد 200 و20 عنصرًا من 1443-1444هـ (أحدثها 29/02/1444) مع ترقيم GET عبر /Home/NewsArchiveShowMore?dateFrom=&dateTo=&currentPage=N (الصفحة 2 و3 تعيدان 200 وأخبارًا أقدم). إضافي: /eservices/transcripts (قائمة المنقولات، 175KB، أحدث إعلان 28/01/1448) و/home/correspondance (نموذج مراسلة مع CAPTCHA) و/home/faq (200) و/home/login. فحوصات RSS/Atom/API/sitemap: robots.txt وsitemap.xml وsitemap_index.xml وfeed وrss.xml وar/rss.xml وapi كلها 404؛ /home/circulars و/home/announcements و/home/regulations و/circulars و/announcements و/regulations و/rules و/en كلها 404؛ http يحوّل 302 إلى https."
+  },
+  "limits": "لا يوجد على الموقع أرشيف تعاميم حقيقي أو روابط ملفات عاملة في تبويب «التعاميم» (عنصر تجريبي واحد ورابط ArchivingFile يعيد 404)، ولا توجد خلاصة RSS/Atom ولا واجهة JSON ولا sitemap (كلها 404). الأخبار الحديثة لا تظهر في HTML الثابت للرئيسية بل تُجلب بـ POST /Home/GetNewsList (categoryId=1/2/3)؛ طلب GET لنفس المسار ترفضه حماية F5 برسالة «Request Rejected» (مع رمز 200) لذلك يجب استخدام POST مع body: categoryId=<1|2|3>. أرشيف /home/newsarchive أقدم (ينتهي 1444هـ) والترقيم عبر GET /Home/NewsArchiveShowMore. جميع روابط المرفقات ArchivingFile/ViewFile (في الرئيسية والأخبار) تعيد 404 حاليًا فالملفات غير قابلة للتنزيل من الموقع. المحتوى أخبار/قرارات إدارية وأوامر ملكية أكثر منه تعاميم تنظيمية، فالتصفية الدلالية (تعميم/آلية/ضوابط/قاعدة) يدوية. TLS سليم ولا تحتاج ترويسات خاصة، والموقع يحجب الطلبات غير المتوقعة أحيانًا (F5) لكن GET العادي بـ User-Agent افتراضي أو Mozilla/5.0 يعمل."
+}
