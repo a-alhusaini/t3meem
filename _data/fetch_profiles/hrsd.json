@@ -1,0 +1,57 @@
+{
+  "id": "hrsd",
+  "authority": "وزارة الموارد البشرية والتنمية الاجتماعية",
+  "strategy": "json-api",
+  "summary": "أفضل طريقة للحصد الرسمي هي واجهة JSON الداخلية للموقع (Stelios Views عبر /api/proxy) لقسم «القرارات العامة» (ministerial-decisions) وصفحات «الإعلانات» (announcements). الصفحة HTML تعرض أول 12 عنصرًا فقط والترقيم يتم عبر JavaScript، بينما واجهة /api/proxy?path=/api/v1/stelios/view/decision/compiled&page=N&langcode=ar تعيد كل الدفعات (3 صفحات × 12/12/9 = 33 قرارًا) في JSON، وتتضمن كل بطاقة رابط القرار والعنوان والتاريخ الهجري/الميلادي والوسوم. تُستخدم صفحات HTML الرسمية كبديل/مرجع للتحقق. لا حاجة لترويسات خاصة ولا يوجد حجب TLS.",
+  "listing": "https://www.hrsd.gov.sa/media-center/news",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0&langcode=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الأولى من واجهة قرارات الوزير/القرارات العامة (12 عنصرًا). تُقرأ العناصر من commands[0].data.rows[0].rows[].content.content.slots، ورابط القرار داخل #markup للحقل title/link، والتاريخ في date.start_gregorian/start_hijri."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=1&langcode=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الثانية من قرارات الوزير (12 عنصرًا)."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/decision/compiled&page=2&langcode=ar",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الثالثة والأخيرة من قرارات الوزير (9 عناصر)؛ page=3 وما بعدها يعيد مصفوفة فارغة."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/api/proxy?path=/api/v1/stelios/view/announcement/compiled&page=0&langcode=ar&view_args=all",
+      "kind": "json-api",
+      "headers": [],
+      "note": "الصفحة الأولى من واجهة الإعلانات الرسمية (12 عنصرًا). تُكرر pages=0..6 (12/12/12/12/12/12/11 = 83 إعلانًا)؛ نفس بنية slots مع حقول title/date/tags/link."
+    },
+    {
+      "url": "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة HTML الرسمية لقسم القرارات العامة (تعرض أول 12 قرارًا فقط في HTML؛ الترقيم عبر JS يستدعي واجهة JSON أعلاه). صالحة كمرجع/بديل واستخراج روابط أولية."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/%D8%A5%D9%84%D8%BA%D8%A7%D8%A1-%D8%A7%D9%84%D9%82%D8%B1%D8%A7%D8%B1-%D8%A7%D9%84%D9%88%D8%B2%D8%A7%D8%B1%D9%8A-%D8%B1%D9%82%D9%85-134309",
+      "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/145268",
+      "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/05012024",
+      "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/405649",
+      "https://www.hrsd.gov.sa/knowledge-centre/decisions-and-regulations/ministerial-decisions/355624",
+      "https://www.hrsd.gov.sa/sites/default/files/2026-12/110550.pdf",
+      "https://www.hrsd.gov.sa/media-center/announcements/%D8%A7%D8%B3%D8%AA%D8%B7%D9%84%D8%A7%D8%B9-%D8%A7%D9%84%D9%84%D8%A7%D8%A6%D8%AD%D8%A9-%D8%A7%D9%84%D8%AA%D9%86%D9%81%D9%8A%D8%B0%D9%8A%D8%A9-%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86%D9%8A%D8%A7%D8%AA",
+      "https://www.hrsd.gov.sa/media-center/news/%D8%AA%D9%88%D8%B7%D9%8A%D9%86-16-%D9%85%D9%87%D9%86%D8%A9-%D9%81%D9%8A-%D9%82%D8%B7%D8%A7%D8%B9-%D8%A7%D9%84%D9%86%D9%82%D9%84-%D9%88%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9"
+    ],
+    "feeds": [
+      "https://www.hrsd.gov.sa/rss.xml"
+    ],
+    "notes": "الواجهة الحية /api/proxy?path=/api/v1/stelios/view/decision/compiled&page=0..2&langcode=ar تعيد HTTP 200 application/json بحجم ~130-155KB لكل صفحة، وفيها 33 قرارًا إجمالًا. أحدث قرار (2026-12-02): «إلغاء القرار الوزاري رقم (134309)...» مع PDF /sites/default/files/2026-12/110550.pdf؛ ومن الأمثلة «خطاب تعميم على الجهات الحكومية نسب التوطين في عقود التشغيل والصيانة 94175» و«قرار وزاري توطين عقود التشغيل والصيانة 35490» و«قرار تحديث بيانات ومواقع المنشآت 145268» (PDF /sites/default/files/2024-05/145268.pdf) و«قرار اعتماد القواعد والإجراءات المنظمة للتسوية الودية في الخلافات العمالية». قسم regulation-and-procedures يجمع الأنظمة/اللوائح/الأدلة/الإجراءات/المخالفات، وقسم media-center/announcements يعيد 83 إعلانًا عبر 7 صفحات (page=0..6). خلاصة RSS على /rss.xml تعمل (50 عنصرًا) لكن عناصرها روابطها تشير إلى http://backend-prod.backend.svc.cluster.local (رابط داخلي غير قابل للوصول) والعنوان يحمل رابط https://www.hrsd.gov.sa داخل HTML، وهي أخبار عامة وليست خاصة بالتعاميم. sitemap.xml هو فهرس Drupal من 2 صفحات urlset (~915KB/873KB) عام وغير مفيد مقارنة بالواجهة. مسارات /api/v2/mobile/decisions و/api/v1/stelios/view/decision/compiled المباشر تعيد صفحة 404 HTML؛ المسار الصحيح هو عبر /api/proxy."
+  },
+  "limits": "الواجهة /api/proxy غير موثقة رسميًا وقد تتغير بنيتها (Stelios AJAX commands/rows/slots)؛ يجب استخراج href من HTML المُهرَّب داخل #markup وليس من مفاتيح JSON مباشرة. صفحة HTML للقرارات تعرض أول 12 فقط والترقيم ديناميكي عبر JS، لذا لا يكفي جلب HTML وحده للحصول على كل الـ33 قرارًا. الملاحظات تطلب مراجعة الأخبار وقرارات الوزير المتعلقة بالتوطين والعمل، لذا يلزم تصفية العناصر حسب الكلمات المفتاحية (توطين/تعميم/عمل/عمالة/ضوابط) واستبعاد الإعلانات الخدمية غير ذات الصلة. خلاصة RSS عامة وروابطها الداخلية معطوبة (backend-prod)؛ لا توجد خلاصة خاصة بالتعاميم. TLS يعمل مباشرة دون الحاجة إلى insecure fallback ولا يلزم User-Agent خاص (يكفي المتصفح/الافتراضي مع Accept: application/json)."
+}
