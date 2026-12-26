@@ -1,0 +1,199 @@
+{
+  "id": "modon",
+  "authority": "الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت جميع مسارات مدن الحية: البروفايل _data/fetch_profiles/modon.json (خلاصتا RSS العربية والإنجليزية)، ومدخل modon في _data/authorities.json (https://www.modon.gov.sa/)، وملفات _data/feeds.json (لا خلاصة modon)، والسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt على www.modon.gov.sa (وmodon.gov.sa يحوّل إليه) يعيد HTTP 200 ويسمح بكل المسارات (Allow: /) بلا Crawl-delay، فلا يوجد أي مسار مستخدم ممنوع. لا توجد صفحة «الشروط والأحكام» عامة للموقع (المسارات /ar-SA/Terms-of-Use وTerms-and-Conditions وTerms-of-Service وCopyright وDisclaimer كلها HTTP 404)، ولا يرد في سياسة الاستخدام الآمن والخصوصية أو سياسة المشاركة الإلكترونية منع صريح للحصد/الزحف/الروبوتات؛ لكن سياسات الاستخدام والبيانات المفتوحة «شروط إعادة الاستخدام» تلزم بعدم تحريف البيانات أو مصدرها وبالإشارة إلى مدن كمصدر وباستخدام بحثي/علمي غير تجاري، وتذييل الموقع يعلن «جميع الحقوق محفوظة». لا يوجد حاليًا أي عنصر أو ملف من modon.gov.sa في الأرشيف (صفر إعادة استضافة). الحكم conditional بسبب: UA متصفح مزيف، سقوط TLS تلقائي إلى curl -k لأن سلسلة شهادة *.modon.gov.sa ناقصة (ssl_verify_result=20)، غياب فحص robots/Crawl-delay برمجيًا، وغياب شروط عامة صريحة لإعادة نشر محتوى الأخبار/RSS مع قيود إعادة الاستخدام المفتوحة. modon غير موجود في لقطات المجمّعات bawadir/arbiter/rufof.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/modon.json (fetch_urls) + inspect_websites.py + verify_site_profile.py — خلاصة RSS الرسمية العربية والإنجليزية",
+      "strategy": "rss",
+      "urls": [
+        "https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA",
+        "https://www.modon.gov.sa/en/api/Rss/RSSNews?language=en"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.modon.gov.sa/robots.txt و https://modon.gov.sa/robots.txt بـ common.UA أعاد HTTP 200 text/plain (166 bytes؛ modon.gov.sa يحوّل 301/200 إلى www.modon.gov.sa/robots.txt بنفس المحتوى). المحتوى: «User-agent: * / Allow: / / Sitemap: https://www.modon.gov.sa/sitemap.xml / # modon-nextjs-allow / User-agent: * / Allow: /_next/static/ / Allow: /_next/image / Allow: /favicon.ico». لا يوجد أي Disallow ولا Crawl-delay. وفق RFC 9309 longest-match تنطبق مجموعة User-agent: * على common.UA (Chrome/122) ولأي UA آخر؛ أطول قاعدة مطابقة للمسار /ar-SA/api/Rss/RSSNews و/en/api/Rss/RSSNews هي Allow: / (طول 1) ولا يطابق أي Disallow، لذا كلا المسارين مسموح. كلاهما أعاد HTTP 200 application/xml; charset=utf-8: العربي 452,348 bytes و105 عناصر، والإنجليزي 333,501 bytes و101 عنصر.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions",
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Terms-of-Reuse",
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Freedom-of-Information",
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Open-Data-Key-Principles",
+        "https://www.modon.gov.sa/en/Usage-Policies-and-Permissions/Terms-of-Reuse",
+        "https://www.modon.gov.sa/ar-SA/Privacy-Policy",
+        "https://www.modon.gov.sa/ar-SA/E-participation-policy"
+      ],
+      "terms_findings": "لا توجد صفحة شروط استخدام عامة للموقع: /ar-SA/Terms-of-Use و/ar-SA/Terms-and-Conditions و/ar-SA/Terms-of-Service كلها HTTP 404. الصفحات الرسمية الموجودة هي «سياسة الاستخدام الآمن والخصوصية» /ar-SA/Privacy-Policy (HTTP 200، 124,034 bytes، محدثة 2026-08-26) و«سياسة وصلاحيات الاستخدام» /ar-SA/Usage-Policies-and-Permissions (HTTP 200، 108,109 bytes، محدثة 2026-08-30، وتضم شروط إعادة الاستخدام وحرية المعلومات ومبادئ البيانات المفتوحة) و«سياسة المشاركة الإلكترونية» /ar-SA/E-participation-policy (HTTP 200، 107,082 bytes). لا يرد فيها منع صريح لـ scraping/crawling/robots/data mining: البحث في النص العربي والإنجليزي لم يجد سوى ذكر «التقنيات الآلية» لملفات تعريف الارتباط. «شروط إعادة الاستخدام» تنص: «يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها.» و«يجب ألا تُستخدم هذه البيانات في أغراض سياسية، أو لدعم نشاط غير مشروع أو إجرامي...» و«يجب عند استخدام هذه البيانات بصورتها الأولية الإشارة إلى أن مصدرها الهيئة السعودية للمدن الصناعية ومناطق التقنية \"مدن\".» ونسختها الإنجليزية: «When using such data in its original form, the user shall indicate that the source is the Saudi Authority for Industrial Cities and Technology Zones (Modon).» و«حرية المعلومات» تنص: «وأن يكون استخدام البيانات للأغراض البحثية والعلمية وليست لغرض تجاري، مع الاحتفاظ بحقوق الملكية للهيئة السعودية للمدن الصناعية ومناطق التقنية.» وتقول «مدن» إنها «غير مسؤولة عن أي ضرر أو سوء استخدام تتعرض له الجهات نتيجة استخدام هذه البيانات المنشورة بالبوابة الإلكترونية». مبادئ البيانات المفتوحة تقول إن البيانات «متاحة للجميع ولا تحتاج إلى تسجيل دخول» و«مجانية للجميع» و«بصيغة مقروءة آلياً تسمح بمعالجتها بشكل آلي» (CSV/XLS/JSON/XML). سياسة المشاركة الإلكترونية تمنع «نسخ أو توزيع أو استخدام أي محتوى يخضع لحماية حقوق الملكية الفكرية دون الحصول على إذن من صاحب الحق». تذييل الموقع يعلن «جميع الحقوق محفوظة الهيئة السعودية للمدن الصناعية ومناطق التقنية © 2026». هذه السياسات مؤطرة للبيانات المفتوحة/الخصوصية وليست شروط استخدام عامة صريحة لخلاصة الأخبار؛ لذا إعادة نشر نصوص أخبار/HTML كاملة علنًا تبقى محفوفة بمخاطر حقوق النشر وعدم وضوح النطاق.",
+      "issues": [
+        "لا توجد صفحة شروط استخدام عامة للموقع (المسارات المرشحة 404) والسياسات الموجودة مؤطرة للبيانات المفتوحة/الخصوصية؛ نطاق إعادة استخدام أخبار/RSS غير محدد صراحة",
+        "سياسات إعادة الاستخدام تشترط عدم تحريف البيانات/المصدر والإشارة إلى «مدن» واستخدامًا بحثيًا/علميًا غير تجاري مع الاحتفاظ بحقوق الملكية؛ أي إعادة نشر كاملة أو تجارية أو بلا إسناد قد تخالفها",
+        "User-Agent في common.UA متصفح Chrome/122 مزيف غير وصفي ولا يعرّف t3meem أو وسيلة تواصل، ولا يوجد UA مخصص في البروفايل (headers: [])",
+        "TLS: شهادة *.modon.gov.sa لا ترسل السلسلة الوسيطة (curl العادي يفشل بالخطأ 60/ssl_verify_result=20)، وcommon.fetch_page يسقط تلقائيًا إلى curl -k عبر insecure_fallback=True؛ verify_site_profile --live أعاد tls_insecure=true للمصدرين",
+        "common.fetch_page لا يفحص robots.txt ولا يطبق Crawl-delay برمجيًا رغم أن robots الحالي يسمح بكل المسارات المستخدمة",
+        "الخلاصة تعيد وصف كل خبر بصيغة CDATA/HTML؛ إعادة نشر الوصف الكامل علنًا قد تخالف إشعار حقوق النشر وسياسات إعادة الاستخدام"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json + probe_authorities.py + inspect_websites.py — الصفحة الرئيسية/قائمة الموقع (listing)",
+      "strategy": "html-listing",
+      "urls": [
+        "https://www.modon.gov.sa/",
+        "https://modon.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt على https://www.modon.gov.sa/robots.txt (HTTP 200 text/plain، 166 bytes، User-agent: *، Allow: /، بلا Disallow وبلا Crawl-delay). المسار / مسموح بقاعدة Allow: / ولا يطابق أي Disallow وفق RFC 9309 longest-match. https://modon.gov.sa/ و/robots.txt يحوّلان إلى www.modon.gov.sa (الروابط النهائية على www). الصفحة الرئيسية أعادت HTTP 200 text/html (287,774 bytes في جلب كامل؛ 200 أيضًا في probe/verify) مع TLS غير متحقق بدون -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.modon.gov.sa/ar-SA/Privacy-Policy",
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions",
+        "https://www.modon.gov.sa/ar-SA/E-participation-policy",
+        "https://www.modon.gov.sa/ar-SA/Beneficiary-Centralized-Policy"
+      ],
+      "terms_findings": "تذييل الصفحة الرئيسية يربط «سياسة الاستخدام الآمن و الخصوصية» (/Privacy-Policy) و«المشاركة الإلكترونية» (/E-Participation) و«سياسة مركز المستفيد» (/Beneficiary-Centralized-Policy) ورابط «سياسة وصلاحيات الاستخدام» (/Usage-Policies-and-Permissions)، ويعرض «جميع الحقوق محفوظة الهيئة السعودية للمدن الصناعية ومناطق التقنية © 2026». لا توجد صفحة شروط استخدام عامة مستقلة؛ سياسة الخصوصية تقول «ويعد استخدام موقع \"مدن\" الإلكتروني بمثابة موافقة من المستخدم على إشعار الخصوصية» وتذكر جمع عناوين IP ومعلومات الأجهزة لأغراض الأمان، ولا تمنع الحصد الآلي صراحة. سياسة مركزية المستفيد وسياسة المشاركة الإلكترونية لا تمنعان الوصول الآلي؛ الأخيرة تمنع القرصنة/الاحتيال وتوزيع البرامج الضارة ونسخ محتوى محمي دون إذن.",
+      "issues": [
+        "الصفحة الرئيسية تجلب بـ common.fetch_page الذي يسقط تلقائيًا إلى curl -k لهذا المضيف بسبب نقص السلسلة الوسيطة في الشهادة",
+        "User-Agent المتصفح المزيف وغياب فحص robots/Crawl-delay برمجيًا ينطبقان على جلب الصفحة الرئيسية أيضًا",
+        "لا يوجد حالياً أي عنصر من modon.gov.sa في الأرشيف؛ يجب إبقاء الاكتفاء بالروابط/الإسناد وعدم إعادة استضافة HTML/PDF"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/modon.json discovered + robots/sitemap/RSS-News/News — مسارات اكتشاف وروابط أخبار (لا تنزّلها السكربتات كملفات)",
+      "strategy": "discovered-links",
+      "urls": [
+        "https://www.modon.gov.sa/sitemap.xml",
+        "https://www.modon.gov.sa/ar-SA/RSS-News",
+        "https://www.modon.gov.sa/ar-SA/News",
+        "https://www.modon.gov.sa/ar-SA/News/News0226",
+        "https://www.modon.gov.sa/ar-SA/News/News0326",
+        "https://www.modon.gov.sa/ar-SA/News/News0426",
+        "https://www.modon.gov.sa/ar-SA/News/News0126",
+        "https://www.modon.gov.sa/ar-SA/News/News59",
+        "https://www.modon.gov.sa/ar-SA/News/News62",
+        "https://www.modon.gov.sa/ar-SA/News/News74",
+        "https://www.modon.gov.sa/ar-SA/News/News100"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "robots.txt على www.modon.gov.sa (HTTP 200، 166 bytes، User-agent: *، Allow: /، Sitemap: https://www.modon.gov.sa/sitemap.xml، بلا Disallow وبلا Crawl-delay) يعلن sitemap صراحة ويسمح بكل هذه المسارات وفق RFC 9309 longest-match. sitemap.xml أعاد HTTP 200 text/xml;charset=utf-8 (503,560 bytes، 999 رابط <loc>) ويشمل /Usage-Policies-and-Permissions و/Privacy-Policy و/E-Participation و/RSS-News و/News وصفحات الأخبار؛ /ar-SA/RSS-News أعاد HTTP 200 (101,786 bytes)، /ar-SA/News أعاد HTTP 200 (103,155 bytes)، وعيّنة /ar-SA/News/News0226 أعادت HTTP 200 (111,958 bytes).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions",
+        "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Terms-of-Reuse",
+        "https://www.modon.gov.sa/ar-SA/Privacy-Policy"
+      ],
+      "terms_findings": "روابط الأخبار وصفحاتها محتوى منشور على البوابة يشمل نصوصًا وصورًا؛ تنطبق عليها ملاحظات حقوق النشر في التذييل («جميع الحقوق محفوظة») وسياسة منع نسخ/توزيع المحتوى المحمي دون إذن، بينما لا توجد شروط عامة صريحة للحصد الآلي. البروفايل يوثّق أن /api/proxy (GraphQL داخلي) أعاد WAF «Request Rejected» و/sitecore/api/graph/edge أعاد 400، ولا يستخدم أي منهما في fetch_urls أو أي سكربت. السكربتات لا تنزّل صور/PDF من الأخبار وتعتمد على الخلاصة فقط.",
+      "issues": [
+        "قائمة discovered.circular_urls تشمل عناوين أخبار/إعلانات وليست تعاميم مخصصة؛ جلب صفحات الأخبار فرديًا قد يزيد الحجم دون حاجة",
+        "sitemap وRSS-News وNews وثّقت يدويًا في البروفايل/الروبوتات؛ ليست fetch_urls حالياً، وأي متابعة تلقائية عبر inspect_websites --follow قد تجلب حتى صفحتين إضافيتين فيجب إبقاء الوتيرة منخفضة",
+        "لا إعادة استضافة حالية لأي PDF/HTML من modon.gov.sa؛ يجب الاستمرار في الاكتفاء بالعنوان/التاريخ/مقتطف قصير ورابط المصدر مع إسناد «مدن»"
+      ],
+      "severity": "low"
+    }
+  ],
+  "findings": [
+    "جرد المسارات: البروفايل _data/fetch_profiles/modon.json يستخدم استراتيجية rss وفيه مصدران فقط في fetch_urls: https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA (أساسي؛ HTTP 200 application/xml؛ 452,348 bytes؛ 105 عناصر) وhttps://www.modon.gov.sa/en/api/Rss/RSSNews?language=en (بديل؛ HTTP 200 application/xml؛ 333,501 bytes؛ 101 عنصر). discovered.circular_urls يضم 8 روابط أخبار https://www.modon.gov.sa/ar-SA/News/NewsNNN، وdiscovered.feeds يضم نفس خلاصتي RSS، وdiscovered.notes يوثّق sitemap.xml و/RSS-News و/News ومحاولات /api/proxy (WAF) و/sitecore/api/graph/edge (400). _data/authorities.json يستخدم listing=https://www.modon.gov.sa/ (method=manual، notes=تعاميم المدن الصناعية)، وmodon.gov.sa يحوّل إلى www.modon.gov.sa. _data/feeds.json لا يحوي modon. لا يوجد أي سكربت يذكر modon بالاسم؛ inspect_websites.py وverify_site_profile.py يقرآن البروفايل ويجلبان fetch_urls عبر common.fetch_page؛ probe_authorities.py يجلب الصفحة الرئيسية؛ monitor.py يشغّل inspect_websites.py دوريًا؛ coverage_audit.py يعامل auth:modon كفحص يدوي بلا طلب شبكي خاص؛ harvest_feeds.py لا يلمس modon لغيابها من feeds.json.",
+    "لا استخدام لواجهات داخلية غير موثقة في أي مسار فعلي: لا SharePoint _api ولا Next.js _next/data ولا Strapi ولا GraphQL proxy في fetch_urls أو السكربتات. البروفايل يذكر فقط أن /api/proxy و/graphql/search رُفضا بـ WAF و/sitecore/api/graph/edge أعاد 400، ولم يعتمد عليهما. المضيف الفعلي الوحيد للجلب هو www.modon.gov.sa (modon.gov.sa مجرد تحويلة). لم يُعدّل أي سكربت أو بروفايل.",
+    "robots.txt: https://www.modon.gov.sa/robots.txt أعاد HTTP 200 text/plain (166 bytes) مع common.UA؛ المحتوى «User-agent: * / Allow: / / Sitemap: https://www.modon.gov.sa/sitemap.xml / # modon-nextjs-allow / User-agent: * / Allow: /_next/static/ / Allow: /_next/image / Allow: /favicon.ico». لا يوجد Disallow ولا Crawl-delay. https://modon.gov.sa/robots.txt يحوّل إلى www.modon.gov.sa/robots.txt بنفس المحتوى. وفق RFC 9309 longest-match فإن User-agent: * ينطبق على common.UA ولأي UA آخر، وكل المسارات المستخدمة (/, /ar-SA/api/Rss/RSSNews?language=ar-SA, /en/api/Rss/RSSNews?language=en, /ar-SA/News/NewsNNN, /ar-SA/RSS-News, /ar-SA/News, /sitemap.xml) مسموحة. لا يوجد 403/404/unreachable لـ robots.txt.",
+    "TLS: curl العادي (بدون -k) يفشل قبل HTTP بخطأ شهادة («curl failed to verify the legitimacy of the server»؛ ssl_verify_result=20) على robots وRSS والصفحة الرئيسية؛ openssl s_client يُظهر ورقة *.modon.gov.sa صادرة من DigiCert Global G2 TLS RSA SHA256 2020 CA1 دون شهادة وسيطة مرسلة و`Verify return code: 21 (unable to verify the first certificate)`. common.fetch_page يعيد المحاولة تلقائيًا بـ curl -k عند أخطاء SSL (insecure_fallback=True)، ولهذا يظهر tls_insecure=true في authority_probe.json وinspection_state.json وverify_site_profile --live. هذا ليس تجاوزًا لحجب/WAF لكنه تخطٍ صامت للتحقق من الشهادة ويحتاج ضبطًا صريحًا أو تثبيت السلسلة الوسيطة.",
+    "الشروط والسياسات: لا توجد صفحة Terms of Use/Terms and Conditions عامة (/ar-SA/Terms-of-Use, /Terms-and-Conditions, /Terms-of-Service, /Copyright, /Disclaimer كلها HTTP 404). الصفحات الرسمية: /ar-SA/Privacy-Policy («سياسة الاستخدام الآمن والخصوصية»، HTTP 200، 124,034 bytes، محدثة 2026-08-26)، /ar-SA/Usage-Policies-and-Permissions («سياسة وصلاحيات الاستخدام»، HTTP 200، 108,109 bytes، محدثة 2026-08-30، وتضم شروط إعادة الاستخدام وحرية المعلومات ومبادئ/قواعد البيانات المفتوحة)، /ar-SA/E-participation-policy (HTTP 200، 107,082 bytes)، /ar-SA/Beneficiary-Centralized-Policy (HTTP 200، 175,021 bytes). لا منع صريح لـ scraping/crawling/bots/data mining في أي منها؛ لكن «شروط إعادة الاستخدام» تمنع تحريف البيانات أو مصدرها وتوجب الإشارة إلى مدن كمصدر، و«حرية المعلومات» تقيد استخدام البيانات المفتوحة بالأغراض البحثية والعلمية غير التجارية مع الاحتفاظ بحقوق الملكية وتنفي مسؤولية مدن عن سوء الاستخدام، وتذييل الموقع يعلن جميع الحقوق محفوظة. نطاق هذه السياسات هو البيانات المفتوحة/الخصوصية ولا يحسم صراحة إعادة نشر نصوص أخبار/RSS.",
+    "سلوك الجالب: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» (متصفح مزيف غير وصفي بلا تعريف t3meem)؛ لا ترويسات مخصصة في البروفايل (headers: [])؛ الترويسات العامة Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1 فقط. لا توجد تجاوزات WAF/CAPTCHA/تسجيل دخول/paywall أو ترويسات خفية. common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay؛ الكاش TTL=900 ثانية، retries=1، timeout 20–35 ثانية، والجلب متسلسل لكل جهة (خيوط فقط عبر الجهات: inspect_websites افتراضي 12 وprobe_authorities 8 وverify_site_profile لمصدر واحد متسلسل). الوتيرة منخفضة ومهذبة: مصدران RSS فقط لكل فحص، مع محاولة TLS محققة ثم -k عند الفشل.",
+    "الأرشيف وإعادة النشر: _data/circulars.json و_data/manual_items.json و_data/coverage.json و_data/inspection_state.json لا تحوي أي عنصر أو ملف مصدره modon.gov.sa؛ sweep_log يقول «لا تعاميم داخل النافذة»، وcoverage يعامل auth:modon كفحص يدوي 2026-12-21 بحالة excluded. لا يوجد مجلد assets في هذه الشجرة ولا إعادة استضافة حالية لأي PDF/HTML أو حتى وصف RSS كامل. أي أرشفة مستقبلية يجب أن تكتفي بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد «الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)» وعدم إعادة استضافة الصور/HTML/PDF كاملة دون مراجعة/إذن.",
+    "المجمّعات: modon غير موجودة في _data/bawadir_window.json ولا _data/arbiter_items.json ولا _data/watch_state.json ولا _data/feeds.json، وليس لها bawadir_id أو coverage_source في authorities.json؛ لذلك لا تُدرج أي مكوّنات مجمّعة ولا توجد مخالفة مشتركة GLOBAL/SHARED تنطبق هنا.",
+    "التحقق الحي: شُغّل `verify_site_profile.py --repo . --id modon --live --json` دون تعديل أي ملف فنجح (PROFILES: total=1 passed=1 failed=0 live=True): الخلاصة العربية HTTP 200، 452,348 bytes، 105 عناصر/روابط، tls_insecure=true؛ الخلاصة الإنجليزية HTTP 200، 333,501 bytes، 101 عنصر، tls_insecure=true؛ وحالة البروفايل البنيوية سليمة."
+  ],
+  "required_changes": [
+    "استبدال User-Agent المزيف Chrome/122 في common.py (أو تمرير UA وصفي خاص بمدن عبر البروفايل) بوكيل واضح مثل t3meem-archive/1.0 (+contact/URL) وعدم انتحال متصفح.",
+    "جعل insecure_fallback صريحًا وقابلًا للضبط لكل مضيف بدل السقوط الصامت إلى curl -k، أو تثبيت السلسلة الوسيطة الصحيحة لشهادة *.modon.gov.sa؛ فمدن حاليًا يفشل تحقق TLS العادي (curl exit 60 / ssl_verify_result=20) ويعتمد على -k في كل طلب.",
+    "إضافة فحص robots.txt برمجيًا وفق RFC 9309 (مطابقة UA وlongest-match ومعالجة 4xx كسماح موثق) واحترام Crawl-delay إن وجد قبل الطلبات في common.fetch_page وكل مستهلكي البروفايل (inspect_websites.py وverify_site_profile.py وprobe_authorities.py)؛ والامتناع عن أي مسار غير مسموح.",
+    "إذا أُضيفت عناصر modon لاحقًا: عدم إعادة نشر HTML/PDF/صور/نصوص RSS الكاملة علنًا دون موافقة أو مراجعة قانونية؛ الاكتفاء بالعنوان والتاريخ ومقتطف قصير ورابط المصدر الرسمي وإسناد «الهيئة السعودية للمدن الصناعية ومناطق التقنية (مدن)» وحفظ إشعار «جميع الحقوق محفوظة»، مع مراعاة شروط إعادة الاستخدام (عدم تحريف البيانات/المصدر، الإسناد، الاستخدام البحثي/العلمي غير التجاري).",
+    "إبقاء الاستخدام على الخلاصات الرسمية العامة فقط (عدم استخدام /api/proxy أو /sitecore/api/graph/edge أو أي GraphQL/بحث داخلي)، وعدم توسيع الجلب إلى صفحات الأخبار الفردية أو الصور/PDF آليًا، والاكتفاء بمصدرين RSS مع الكاش والوتيرة المنخفضة.",
+    "مراجعة سياسات الموقع دوريًا (آخر تحديث للخصوصية 2026-08-26 وللسياسة 2026-08-30) ورصد ظهور صفحة شروط استخدام عامة أو تحديث يقيد الحصد الآلي أو إعادة النشر."
+  ],
+  "mitigations": [
+    "الوتيرة الحالية مهذبة: مصدران RSS فقط لكل فحص، كاش 900 ثانية، retries=1، timeouts 20–35 ثانية، ومعالجة متسلسلة لمدن؛ الإبقاء على ذلك وعدم رفع التكرار أو إضافة جلب صفحات أخبار فردية/ملفات.",
+    "لا يوجد حاليًا أي محتوى modon في الأرشيف (صفر عناصر/ملفات)، فلا توجد إعادة استضافة أو نشر فعلي؛ الاستمرار في الاكتفاء بالفهرسة/الروابط والإسناد إن أُضيفت عناصر مستقبلًا.",
+    "الاعتماد على الخلاصة الرسمية المنشورة على النطاق نفسه (/ar-SA/api/Rss/RSSNews و/en/api/Rss/RSSNews) والروابط العامة المسموحة في robots؛ عدم استخدام الواجهات الداخلية (GraphQL /api/proxy أو Sitecore edge) أو تجاوز WAF/CAPTCHA/تسجيل الدخول.",
+    "توثيق أن robots.txt يسمح بكل المسارات المستخدمة بلا Crawl-delay، ومراقبة تغيره مستقبلًا؛ عند إضافة فحص robots تلقائي سيبقى الوضع مسموحًا ما دامت القواعد كما هي.",
+    "عند الحاجة إلى إعادة استخدام أوسع أو أرشفة كاملة للأخبار/الوثائق، التواصل مع مدن (info@modon.gov.sa أو DPO@modon.gov.sa) وطلب توضيح/إذن كتابي، والالتزام بالإسناد وعدم التحريف وعدم الاستخدام التجاري وفق «شروط إعادة الاستخدام» و«حرية المعلومات».",
+    "استخدام النص العربي للسياسات كمرجع (سياسة الخصوصية تنص صراحة على أن العربية هي المعتمدة عند الاختلاف) واعتماد روابط المصدر الرسمية بدل الإطارات أو الإيحاء برعاية غير مصرح بها."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.modon.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nSitemap: https://www.modon.gov.sa/sitemap.xml\n# modon-nextjs-allow\nUser-agent: *\nAllow: /_next/static/\nAllow: /_next/image\nAllow: /favicon.ico",
+      "note": "HTTP 200 text/plain (166 bytes) مع common.UA؛ لا Disallow ولا Crawl-delay. https://modon.gov.sa/robots.txt يحوّل إلى نفس الملف على www.modon.gov.sa. كل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/api/Rss/RSSNews?language=ar-SA",
+      "quote": "<rss version=\"2.0\">\n  <channel>\n    <title>أخبار الموقع</title>\n    <link>https://www.modon.gov.sa/</link>\n    ...\n    <item>\n      <title>\"مدن\" تحصد جائزة محافظة المجمعة لريادة الأعمال في نسختها الخامسة عن مسار التمكين</title>\n      <link>https://www.modon.gov.sa/ar-SA/News/News0226</link>",
+      "note": "HTTP 200 application/xml; charset=utf-8 (452,348 bytes، 105 عناصر) عبر curl -k؛ tls_insecure=true في verify_site_profile --live. خلاصة رسمية على النطاق الرسمي، عنصرها الأول رابط خبر/إعلان وليس تعميمًا مخصصًا."
+    },
+    {
+      "url": "https://www.modon.gov.sa/en/api/Rss/RSSNews?language=en",
+      "quote": "<rss version=\"2.0\"> ... <title>MODON Attracts SAR 18 Billion in New Local Investments and SAR 12 Billion in Foreign Investments in 2025</title> ... <link>https://www.modon.gov.sa/en/News/News1</link>",
+      "note": "HTTP 200 application/xml; charset=utf-8 (333,501 bytes، 101 عنصر)؛ المصدر الثاني في fetch_urls؛ tls_insecure=true."
+    },
+    {
+      "url": "https://www.modon.gov.sa/",
+      "quote": "جميع الحقوق محفوظة الهيئة السعودية للمدن الصناعية ومناطق التقنية © 2026",
+      "note": "HTTP 200 text/html (~287KB)؛ الصفحة الرئيسية وlisting في authorities.json. تذييلها يربط /Privacy-Policy و/E-Participation و/Beneficiary-Centralized-Policy و/Usage-Policies-and-Permissions. الجلب يحتاج -k بسبب سلسلة الشهادة الناقصة."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Terms-of-Reuse",
+      "quote": "يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها. ... يجب ألا تُستخدم هذه البيانات في أغراض سياسية، أو لدعم نشاط غير مشروع أو إجرامي ... يجب عند استخدام هذه البيانات بصورتها الأولية الإشارة إلى أن مصدرها الهيئة السعودية للمدن الصناعية ومناطق التقنية \"مدن\".",
+      "note": "HTTP 200 text/html (95,168 bytes)؛ «شروط إعادة الاستخدام» ضمن سياسة وصلاحيات الاستخدام (محدثة 2026-08-30). النص الدقيق من الحقل Description: «يجب على المستخدم عدم تحريف هذه البيانات أو مصدرها.» و«يجب ألا تُستخدم هذه البيانات...» و«يجب عند استخدام هذه البيانات بصورتها الأولية الإشارة إلى أن مصدرها الهيئة السعودية للمدن الصناعية ومناطق التقنية \"مدن\".»"
+    },
+    {
+      "url": "https://www.modon.gov.sa/en/Usage-Policies-and-Permissions/Terms-of-Reuse",
+      "quote": "The user may not misrepresent such data or source thereof. ... When using such data in its original form, the user shall indicate that the source is the Saudi Authority for Industrial Cities and Technology Zones (Modon).",
+      "note": "HTTP 200 text/html (75,268 bytes)؛ النسخة الإنجليزية من شروط إعادة الاستخدام تؤكد الإسناد وعدم التحريف."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Freedom-of-Information",
+      "quote": "يكون مستخدم البيانات المفتوحة مسؤولاً عن إعادة استخدام البيانات في البوابة الإلكترونية لـ \"مدن\"، ولا يجب أن ينتج عن إعادة استخدام هذه البيانات أي أخطاء تتعلق بمحتوى البيانات ومصدرها وتاريخها، وأن يكون استخدام البيانات للأغراض البحثية والعلمية وليست لغرض تجاري، مع الاحتفاظ بحقوق الملكية للهيئة السعودية للمدن الصناعية ومناطق التقنية. ... \"مدن\" غير مسؤولة عن أي ضرر أو سوء استخدام تتعرض له الجهات نتيجة استخدام هذه البيانات المنشورة بالبوابة الإلكترونية.",
+      "note": "HTTP 200 text/html (96,777 bytes)؛ قيد الاستخدام البحثي/العلمي غير التجاري والإسناد وإخلاء مسؤولية مدن."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions/Open-Data-Key-Principles",
+      "quote": "نقوم بإتاحة البيانات وتوفيرها بصيغة مقروءة آلياً تسمح بمعالجتها بشكل آلي، بحيث يتم حفظها بصيغ الملفات شائعة الاستخدام مثل: CSV، أو XLS، أو JSON، أو XML. ... إمكانية الوصول للبيانات المفتوحة متاحة للجميع ولا تحتاج إلى تسجيل دخول. البيانات المفتوحة مجانية للجميع.",
+      "note": "HTTP 200 text/html (98,174 bytes)؛ يؤكد أن البيانات المفتوحة متاحة آليًا ومجانية وبلا تسجيل دخول، لكنه لا يمنح ترخيصًا صريحًا لأخبار/HTML الموقع."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Privacy-Policy",
+      "quote": "ويعد استخدام موقع \"مدن\" الإلكتروني بمثابة موافقة من المستخدم على إشعار الخصوصية الخاصة بالمستخدم في هذا الإشعار. ... بعض البيانات الشخصية ... يتم جمعها بشكل غير مباشر من خلال ملفات تعريف الارتباط (Cookies) وتقنيات التتبع الأخرى ... لأغراض الأمان: حماية أنظمتنا الرقمية والمادية من التهديدات الأمنية، واكتشاف محاولات الاحتيال، وتطبيق التدابير الأمنية السيبرانية.",
+      "note": "HTTP 200 text/html (124,034 bytes)، عنوان «سياسة الاستخدام الآمن والخصوصية»، محدثة 2026-08-26؛ لا منع صريح للحصد الآلي. تبين أيضاً أن العربية هي المرجع عند اختلاف الترجمات."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/E-participation-policy",
+      "quote": "عدم القرصنة أو الاحتيال: يجب على المستخدمين عدم القيام بالأنشطة المخالفة مثل القرصنة أو الاحتيال أو الاستخدام غير القانوني للمنصة الإلكترونية، كما يُحظر توزيع البرامج الضارة أو الفيروسات ... حقوق الملكية الفكرية: يجب على المستخدمين عدم نسخ أو توزيع أو استخدام أي محتوى يخضع لحماية حقوق الملكية الفكرية دون الحصول على إذن من صاحب الحق.",
+      "note": "HTTP 200 text/html (107,082 bytes)؛ يمنع القرصنة/الاحتيال والنسخ/التوزيع للمحتوى المحمي دون إذن، ولا يذكر scraping/crawling صراحة."
+    },
+    {
+      "url": "https://www.modon.gov.sa/sitemap.xml",
+      "quote": "<loc>https://www.modon.gov.sa/Usage-Policies-and-Permissions</loc> ... <loc>https://www.modon.gov.sa/Privacy-Policy</loc> ... <loc>https://www.modon.gov.sa/News</loc>",
+      "note": "HTTP 200 text/xml;charset=utf-8 (503,560 bytes، 999 رابط <loc>)؛ معلن في robots.txt ويضم صفحات السياسات والأخبار وليس مسارات تعاميم مخصصة."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Usage-Policies-and-Permissions",
+      "quote": "تتيح \"مدن\" لمستخدمي البوابة الاطلاع على البيانات المفتوحة، ولهم الحق في استخدام هذه البيانات على مسؤوليتهم الشخصية، وهذا الحق مكفول لكافة المستفيدين كما أنها تقدم مجانًا.",
+      "note": "HTTP 200 text/html (108,109 bytes)، عنوان «سياسة وصلاحيات الاستخدام»، محدثة 2026-08-30؛ الصفحة الأم التي تضم شروط إعادة الاستخدام وحرية المعلومات ومبادئ/قواعد البيانات المفتوحة."
+    },
+    {
+      "url": "https://www.modon.gov.sa/ar-SA/Terms-of-Use",
+      "quote": "HTTP 404 text/html size=98253",
+      "note": "لا توجد صفحة شروط استخدام عامة؛ نفس النتيجة 404 للمسارات /ar-SA/Terms-and-Conditions و/ar-SA/Terms-of-Service و/ar-SA/Copyright و/ar-SA/Disclaimer. (/Terms-and-requirements-of-factory-operating-license صفحة اشتراطات ترخيص مصنع وليست شروط استخدام الموقع)."
+    },
+    {
+      "url": "https://www.modon.gov.sa/robots.txt",
+      "quote": "curl failed to verify the legitimacy of the server and therefore could not establish a secure connection to it. ... http=000 ssl=20",
+      "note": "محاولة curl بدون -k على robots/RSS/الصفحة الرئيسية تفشل بخطأ شهادة؛ openssl s_client يعرض Verify return code: 21 (unable to verify the first certificate) لأن السلسلة الوسيطة DigiCert Global G2 غير مرسلة. common.fetch_page يعيد المحاولة بـ -k تلقائيًا (tls_insecure=true في verify/authority_probe/inspection_state)."
+    },
+    {
+      "url": "https://www.modon.gov.sa/api/Rss/RSSNews",
+      "quote": "HTTP 404 text/html size=98260",
+      "note": "بدون بادئة اللغة يعيد 404؛ المسار الفعّال فقط هو ذو بادئة اللغة /ar-SA/api/Rss/RSSNews?language=ar-SA أو /en/api/Rss/RSSNews?language=en كما هو في البروفايل."
+    }
+  ]
+}
