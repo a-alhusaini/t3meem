@@ -1,0 +1,57 @@
+{
+  "id": "bkc",
+  "authority": "لجنة الإفلاس (إيسار)",
+  "strategy": "json-api",
+  "summary": "موقع لجنة الإفلاس (bankruptcy.gov.sa) مبني على SharePoint ولا يوجد فيه قسم «تعاميم» منفصل ولا خلاصة RSS/Atom. أفضل طريقة للاكتشاف الرسمي هي واجهات JSON الرسمية: قائمة صفحات «أخبار اللجنة» عبر SharePoint REST (151 صفحة/خبرًا بحقول Title وArticleStartDate وFileRef وPublishingPageContent، وهي التي تشير إليها بوادر كمصدر إخباري/بيانات صحفية لـ bkc)، وواجهة الإعلانات الرسمية AnnouncementNewDataPagedAPI (3528 إعلانًا مع ترقيم صفحات وتاريخ وفلاتر بحث/نوع إجراء/تاريخ)، إضافة إلى قائمة «قرارات اللجنة» (8 قرارات تنظيمية) و«الوثائق النظامية» (23 صفحة قواعد ولوائح) عبر REST. صفحة الأخبار HTML تعمل أيضًا كاحتياط مباشر لأنها مُصيَّرة على الخادم. الموقع يحتاج TLS fallback (شهادة بلا سلسلة وسيطة كاملة) ولا يحتاج ترويسات أو مفاتيح.",
+  "listing": "https://bankruptcy.gov.sa/ar/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/_api/web/lists(guid'9ff96a20-bf77-45f1-a1f8-356facfeb904')/items?$orderby=Created%20desc&$top=50",
+      "kind": "api",
+      "headers": [],
+      "note": "المصدر الأساسي لاكتشاف الجديد: SharePoint REST لقائمة صفحات الأخبار (151 عنصرًا)؛ يعيد Id وTitle وArticleStartDate وCreated وSummary وPublishingPageContent وFileRef (مثل /ar/KnowledgeCenter/News/Pages/P147.aspx). استخدم $top/$skip للترقيم و$filter=Created ge datetime'YYYY-MM-DD' للتصفية الزمنية."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/eservices/api/AnnouncementNewDataPagedAPI?actionType=&page=1&pageSize=15",
+      "kind": "api",
+      "headers": [],
+      "note": "واجهة الإعلانات الرسمية (JSON): 3528 إعلانًا، 236 صفحة بحجم 15؛ الحقول AnnId, Id, ActionType, ActionTypeEn, CourtType, AnnouncementType, Header, Comment, PublishDate, debtorName, url, debtorIdentifier. تدعم search وactionType وfromdates/todates (MM/DD/YYYY) وpage/pageSize. معظمها إعلانات إجراءات إفلاس لمدينين محددين وتحتاج تصفية/استبعادًا وفق قواعد t3meem."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/_api/web/lists(guid'1ebe453f-c704-4340-88a3-6e8d0bcd9b8b')/items?$orderby=order0%20asc",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة «قرارات اللجنة» الرسمية عبر REST (8 قرارات نشطة، قائمة شبه ثابتة): الحقول Title, details, isActive, order0, Created, Modified؛ القرارات تنظيمية (قواعد الترخيص، السلوك المهني، لائحة المعلومات والوثائق، حد الدين الأدنى، معايير صغار المدينين) وتحتوي روابط صفحات الوثائق النظامية."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/BankruptcyLaw/StatutoryDocuments/_api/web/lists(guid'6cf069b8-42f0-407b-b4a3-313a00451eaf')/items?$orderby=Modified%20desc",
+      "kind": "api",
+      "headers": [],
+      "note": "قائمة صفحات «الوثائق النظامية» عبر REST (23 صفحة): القواعد المنظمة لإجراءات الإفلاس العابرة للحدود، قواعد أتعاب الأمناء والخبراء، قواعد الترخيص، قواعد السلوك المهني، لائحة المعلومات والوثائق وغيرها؛ الحقول Title, FileRef, Created, Modified, TargetLookupId."
+    },
+    {
+      "url": "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/default.aspx",
+      "kind": "section",
+      "headers": [],
+      "note": "احتياط HTML مباشر: صفحة «أخبار اللجنة» مُصيَّرة على الخادم (HTTP 200 ~240KB) وتعرض أحدث 50 خبرًا مع روابط /ar/KnowledgeCenter/News/Pages/P<id>.aspx وتواريخ بالعربية؛ لا تحتاج JavaScript أو ترويسات."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P147.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P146.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P145.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P144.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P143.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P142.aspx",
+      "https://bankruptcy.gov.sa/ar/KnowledgeCenter/News/Pages/P141.aspx",
+      "https://bankruptcy.gov.sa/ar/BankruptcyLaw/Decisions/Pages/default.aspx",
+      "https://bankruptcy.gov.sa/ar/BankruptcyLaw/StatutoryDocuments/Pages/default.aspx",
+      "https://bankruptcy.gov.sa/ar/BankruptcyLaw/SystemAndRegulations/Pages/default.aspx"
+    ],
+    "feeds": [],
+    "notes": "فُحص الموقع حيًّا (2026-12-26): الصفحة الرئيسية تعيد 302 إلى /ar/Pages/default.aspx ثم 200 (~157KB). لا توجد خلاصة RSS/Atom (/_layouts/15/RssFeed.aspx و?RSS=1 غير مدعومين فعليًا؛ الصفحة تعيد HTML فقط)، وsitemap.xml المعنون في robots.txt يعيد 404. صفحة الإعلانات /ar/Announcements/Pages/default.aspx قوقعة HTML فقط وتُحمَّل بياناتها من https://bankruptcy.gov.sa/eservices/api/AnnouncementNewDataPagedAPI عبر السكربت announcementsListDate.js؛ الواجهة تعيد 3528 سجلًا (الأحدث Id=10959 بتاريخ 2026-12-23 «إعلان إجراء التصفية الإدارية — فهد محمد علي جعفري»، ثم 10955 و10954 بتاريخ 2026-12-22). أخبار اللجنة: قائمة الصفحات REST تعيد 151 عنصرًا؛ الأحدث P147 (2026-12-22) «دعوة للانضمام إلى قائمة مقدمي خدمات بيع أصول التفليسة في إجراءات التصفية الإدارية»، ثم P146 (2026-12-02) وP145 (2026-11-18). قرارات اللجنة: 8 قرارات (الأحدث ترتيبًا order0=8 قرار رقم 0220/99 بتاريخ 1442/05/08هـ بتعديل لائحة المعلومات والوثائق). الوثائق النظامية: 23 صفحة وقواعد (HTTP 200 عبر REST، ~151KB). صفحة الأنظمة واللوائح تستخدم كذلك REST (BCSystem 231 سجلًا، BCRegulation 98) لكنها نصوص أنظمة وليست تعاميم/قرارات. الموقع SharePoint ويظهر ListId/PageListId في HTML ولا يحتاج ترويسات خاصة، لكن curl يفشل بخطأ شهادة SSL (rc 60) فيلزم insecure/TLS fallback أو -k. robots.txt يحجب /_api/ من الجذر فقط؛ مسارات REST الخاصة بالمواقع الفرعية مثل /ar/KnowledgeCenter/News/_api/ تعمل HTTP 200."
+  },
+  "limits": "لا يوجد قسم تعاميم منفصل ولا RSS/Atom ولا sitemap فعلي (sitemap.xml = 404 رغم إعلانه في robots.txt). القرارات التنظيمية القديمة (8 فقط، آخر تحديث 2022) لا تتغير كثيرًا؛ الجديد عادة أخبار/إعلانات. AnnouncementNewDataPagedAPI يعيد إعلانات إجراءات إفلاس فردية للمدينين (وليس تعاميم ملزمة) لذا يلزم تصفية/استبعاد حسب قواعد t3meem أو اعتباره مصدر إعلانات فقط. قائمة أخبار REST تعيد الحقول الكاملة بما فيها PublishingPageContent (استجابة ~350KB لأحدث 50) لذا يُفضّل $select=Id,Title,ArticleStartDate,Created,FileRef,Summary لتقليل الحجم. لا تعمل واجهات REST من جذر /ar/_api (تعيد 401) بل من مسار الموقع الفرعي (مثل /ar/KnowledgeCenter/News/_api و/ar/BankruptcyLaw/Decisions/_api). الشهادة تحتاج TLS fallback (common.fetch_page يتعامل معها تلقائيًا؛ tls_insecure=true). بعض صفحات SharePoint القديمة (/Announcements و/ar/_api/web/lists) تعيد 401/404؛ لا تستخدمها."
+}
