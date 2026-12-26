@@ -1,0 +1,164 @@
+{
+  "id": "weqaya",
+  "authority": "هيئة الصحة العامة (وقاية)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحصت مصادر هيئة الصحة العامة (وقاية) المباشرة في _data/fetch_profiles/weqaya.json و_data/authorities.json وdocs/fetch/weqaya.md، مع فحص حي لكل المسارات في 2026-12-26. robots.txt على www.pha.gov.sa (وpha.gov.sa المحوّل إليه) يعيد HTTP 200 ويحظر فقط /_layouts/ و/_vti_bin/ و/_catalogs/ بلا Crawl-delay. المسارات الفعلية في fetch_urls الثلاثة (News.aspx، EvidenceAndProcedures، sitemap.aspx) مسموحة، لكن البروفايل يوثّق ضمن discovered.feeds خلاصة SharePoint تحت /ar-sa/Media/News/_layouts/15/listfeed.aspx وهي محظورة بـ Disallow: /_layouts/ ولا يجلبها أي سكربت حالي. وجدت صفحة «سياسة الاستخدام» (شروط استخدام البوابة) وصفحة «سياسة الخصوصية»؛ الشروط لا تمنع الحصد الآلي ولا إعادة النشر صراحةً لكنها تمنع تعطيل البوابة أو الاعتراض أو الوصول غير المصرح به. لا يوجد عنصر weqaya مؤرشف حالياً (صفر في circulars.json وفي المجمّعات). الخطر المتبقي إداري: UA متصفح عام/مكرر (Mozilla/5.0 مع common.UA)، عدم فرض robots برمجياً، وجود مسار محظور موثّق في discovered، وسقوط TLS -k الصامت المتاح عالمياً في common.py وإن لم يُستخدم هنا لأن الشهادة سليمة. الحكم conditional مع توصيات واضحة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/weqaya.json + inspect_websites.py + verify_site_profile.py — أقسام HTML الثابتة الفعلية (fetch_urls)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.pha.gov.sa/ar-sa/Media/News/Pages/News.aspx",
+        "https://www.pha.gov.sa/ar-sa/EvidenceAndProcedures/Pages/default.aspx",
+        "https://www.pha.gov.sa/ar-sa/Pages/sitemap.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.pha.gov.sa/robots.txt أعاد HTTP 200 text/plain (وبعد التحويل من https://pha.gov.sa/robots.txt): «User-agent: *» ثم «Disallow: /_layouts/» و«Disallow: /_vti_bin/» و«Disallow: /_catalogs/» بلا Crawl-delay. وفق RFC 9309 longest-match لا تطابق أي من المسارات الثلاثة (/ar-sa/Media/News/Pages/News.aspx، /ar-sa/EvidenceAndProcedures/Pages/default.aspx، /ar-sa/Pages/sitemap.aspx) أي قاعدة Disallow، فهي مسموحة لكلٍّ من common.UA (Chrome 122) وترويسة البروفايل «User-Agent: Mozilla/5.0». الطلبات الحية: 200 بـ 85,215 / 94,277 / 102,410 bytes على الترتيب، وTLS سليم (ssl_verify_result=0).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx",
+        "https://www.pha.gov.sa/ar-sa/Pages/PrivacyPolicy.aspx",
+        "https://www.pha.gov.sa/ar-sa/OpenData/Pages/default.aspx",
+        "https://www.pha.gov.sa/ar-sa/Pages/AboutTheAuthority.aspx"
+      ],
+      "terms_findings": "صفحة «سياسة الاستخدام» (شروط استخدام البوابة، HTTP 200، 106,198 bytes) تنص: «عدم استخدام أي وسيلة أو برنامج أو إجراء قد يؤدي إلى تعطيل بوابة هيئة الصحة العامة»، و«الامتناع عن الوصول الغير مصرح به لبوابة الهيئة، وذلك باستخدام تعريف شخصي مزيفة أو محاولة انتحال شخصية أو سلطة القيام بأي إجراء نيابة عن شخص آخر»، و«أي محاولة لاختراق بوابة الهيئة يعتبر عملاً إجرامياً... محاولة فحص الشبكات أو العناوين المنطقية (IP)، أو عمليات الاستطلاع على الشبكة»، و«استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة». لا توجد عبارة صريحة تمنع الحصد/الزحف الآلي أو النسخ/إعادة النشر أو الاستخدام التجاري، ولا بند حقوق ملكية/ترخيص في الصفحة. «سياسة الخصوصية» (HTTP 200، 127,751 bytes) تخص البيانات الشخصية والإحصاءات ولا تحظر الحصد. صفحة البيانات المفتوحة (HTTP 200) تعرّف المنصة وتشجع المشاركة دون نص ترخيص ظاهر. صفحات محتملة أخرى (Terms.aspx، TermsOfUse.aspx، TermsAndConditions.aspx، Privacy.aspx، Disclaimer.aspx، Copyright.aspx) أعادت 404.",
+      "issues": [
+        "البروفايل يضيف ترويسة عامة «User-Agent: Mozilla/5.0» فوق common.UA (متصفح Chrome مزيف) بلا تعريف بالجهة/الغرض أو بريد اتصال",
+        "لا يوجد فحص برمجي لـ robots.txt أو Crawl-delay في common.py / inspect_websites.py / verify_site_profile.py",
+        "common.py يفعّل سقوط TLS غير آمن (curl -k) تلقائياً عند فشل الشهادة؛ لم يُستخدم هنا لأن شهادة *.pha.gov.sa سليمة (ssl_verify_result=0)",
+        "لا بند صريح في شروط الاستخدام يرخّص إعادة النشر؛ يجب الاكتفاء بالإشارة/الرابط الرسمي وعدم إعادة استضافة HTML/PDF"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/fetch_profiles/weqaya.json — discovered.feeds (خلاصة SharePoint تحت _layouts، غير مجلوبة فعلياً)",
+      "strategy": "rss",
+      "urls": [
+        "https://www.pha.gov.sa/ar-sa/Media/News/_layouts/15/listfeed.aspx?List=%7B68d37fc6-f059-4589-acff-1422f2e125b2%7D"
+      ],
+      "robots": "disallowed",
+      "robots_evidence": "robots.txt (HTTP 200) يحوي «Disallow: /_layouts/». مسار /ar-sa/Media/News/_layouts/15/listfeed.aspx يبدأ بـ /_layouts/ تحت /ar-sa/Media/News، فتطابق القاعدة البادئة وتُحظر وفق RFC 9309 لكلٍّ من common.UA و«Mozilla/5.0». الفحص الحي أعاد 200 text/xml (992 bytes، خلاصة RSS 2.0 فارغة بلا عناصر). لا يوجد أي سكربت في المستودع يجلب هذا الرابط (grep على listfeed/_layouts في scripts أعاد لا شيء)؛ verify_site_profile.py وinspect_websites.py يقرآن fetch_urls فقط ولا يستخدمان discovered.feeds، والبروفايل نفسه يذكر أنها لا تصلح للحصد. وجودها في البروفايل كـ discovered يبقى خطراً إن استخدمها منفّذ مستقبلي.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx"
+      ],
+      "terms_findings": "لا يلزم تقييم شروط إضافي: الرابط محظور بـ robots.txt ولا يُجلب حالياً. البروفايل وdocs/fetch/weqaya.md ينبّهان إلى أن robots.txt يمنع _layouts/_vti_bin/_catalogs، لكنهما يدرجان الرابط تحت discovered.feeds دون وسم منع صريح.",
+      "issues": [
+        "الرابط مدرج في discovered.feeds رغم أنه محظور بـ robots.txt (/_layouts/)",
+        "أي تنفيذ مستقبلي لقائمة discovered.feeds سيخالف robots.txt"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/authorities.json listing + redirect host pha.gov.sa — الترويسة الرسمية",
+      "strategy": "manual",
+      "urls": [
+        "https://pha.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://pha.gov.sa/robots.txt يعيد 200 بعد التحويل إلى https://www.pha.gov.sa/robots.txt بنفس القواعد (Disallow: /_layouts/ و/_vti_bin/ و/_catalogs/ فقط، بلا Crawl-delay). الصفحة https://pha.gov.sa/ تعيد 301 إلى https://www.pha.gov.sa/ ثم 302 إلى /ar-sa/Pages/default.aspx (HTTP 200)، ولا يطابق المسار «/» أي Disallow فهو مسموح لـ common.UA و«Mozilla/5.0».",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx"
+      ],
+      "terms_findings": "نفس شروط استخدام البوابة أعلاه؛ مجرد زيارة الصفحة الرئيسية/التحويل لا يخالف الشروط. الجهة مصنفة method=manual في _data/authorities.json ولا يوجد عنصر مؤرشف من هذا الموقع.",
+      "issues": [],
+      "severity": "none"
+    },
+    {
+      "name": "_data/fetch_profiles/weqaya.json — discovered.circular_urls (روابط المقالات والأدلة المكتشفة، مسموحة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.pha.gov.sa/ar-sa/Media/News/Pages/The-Minister-of-Health-launches-the-Infectious-Diseases-Unit.aspx",
+        "https://www.pha.gov.sa/ar-sa/Media/News/Pages/The-Minister-of-Health-inaugurates-the-National-Biobank-at-the-Public-Health-Authority.aspx",
+        "https://www.pha.gov.sa/ar-sa/Media/News/Pages/Scientific-symposium-of-physical-activity.aspx",
+        "https://www.pha.gov.sa/ar-sa/Media/News/Pages/The-Public-Health-Authority-(Prevention)-directs-communicable-disease-units-to-the-holy-sites.aspx",
+        "https://www.pha.gov.sa/ar-sa/EvidenceAndProcedures/Guidelines/Pages/Guidelines-for-healthy-and-safe-office-work-environments.aspx",
+        "https://www.pha.gov.sa/ar-sa/Diseases/Guidelines%20service/Pages/default.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الروابط أعلاه تحت /ar-sa/ ولا تبدأ بـ /_layouts/ أو /_vti_bin/ أو /_catalogs/، فلا تطابق أي Disallow في robots.txt (HTTP 200 بلا Crawl-delay)، فهي مسموحة وفق RFC 9309. البروفايل يذكرها ضمن discovered.circular_urls كعينات لاكتشاف الروابط من الأقسام المسموحة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx"
+      ],
+      "terms_findings": "جلب صفحات الأخبار/الأدلة العامة لا يخالف شروط الاستخدام ما دام لا يعطّل البوابة؛ الاستخدام التجاري/إعادة النشر لم يُرخّص صراحةً في الشروط، فيُكتفى برابط المصدر الرسمي والإسناد.",
+      "issues": [
+        "البروفايل يعلن هذه الروابط كعينات استكشاف ولم يُؤرشف منها شيء حتى الآن؛ أي إعادة استضافة لاحقة لمحتوى الأخبار/الأدلة تستلزم مراجعة حقوق النشر والإسناد"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "النطاق القديم weqaya.gov.sa (مهجور، لا يُستخدم)",
+      "strategy": "html-section",
+      "urls": [
+        "https://weqaya.gov.sa/"
+      ],
+      "robots": "unreachable",
+      "robots_evidence": "https://weqaya.gov.sa/robots.txt فشل DNS: curl exit 6 «Could not resolve host: weqaya.gov.sa» (HTTP 000)؛ getent hosts weqaya.gov.sa لا يعيد شيئاً. البروفايل وdocs/fetch/weqaya.md يذكران أن النطاق القديم لم يعد يُحلّ وأن الاعتماد على www.pha.gov.sa فقط، فلا طلب حي فعلي عليه.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [],
+      "terms_findings": "لا يمكن فحص الشروط لأن النطاق غير قابل للوصول (DNS). لا يوجد استخدام فعلي لهذا النطاق في البروفايل أو السكربتات.",
+      "issues": [
+        "لا يُستخدم النطاق القديم حالياً؛ لا تتطلب الإبقاء على استثنائه"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "المسارات الفعلية المستخدمة في fetch_urls الثلاثة مسموحة في robots.txt (HTTP 200؛ Disallow فقط لـ /_layouts/ و/_vti_bin/ و/_catalogs/) وبلا Crawl-delay.",
+    "مسارات SharePoint REST/_api/_vti_bin وsitemap.xml تعيد 404، و/_catalogs/masterpage/ يعيد 401؛ لا تستخدمها أي سكربتات weqaya.",
+    "البروفايل يوثّق رابط خلاصة SharePoint محظوراً في robots.txt تحت /_layouts/ ضمن discovered.feeds لكنه لا يُجلب فعلياً (الخلاصة فارغة أصلاً).",
+    "شروط استخدام البوابة (UsagePolicy.aspx) لا تمنع الحصد الآلي أو النسخ/إعادة النشر صراحةً؛ تمنع تعطيل البوابة أو الاعتراض أو الوصول غير المصرح به أو فحص الشبكات.",
+    "الخصوصية (PrivacyPolicy.aspx) تخص البيانات الشخصية؛ لم يوجد نص ترخيص إعادة نشر أو حقوق ملكية على البوابة.",
+    "لا يوجد عنصر weqaya مؤرشف في _data/circulars.json ولا في arbiter/bawadir/watch_state (0 نتائج)، فلا إعادة استضافة حالية.",
+    "البروفايل يستخدم ترويسة «User-Agent: Mozilla/5.0» فوق common.UA (متصفح Chrome) — UA غير وصفي.",
+    "لا يوجد فرض برمجي لـ robots.txt أو Crawl-delay؛ common.py يعيد المحاولة مرة ويخزّن مؤقتاً 900 ثانية، وأسوأ حالة 3 طلبات فقط لكل فحص، وسقوط TLS -k متاح لكنه لم يُفعّل هنا (ssl_verify_result=0).",
+    "لا تظهر weqaya في أي من لقطات المجمّعات (arbiter_items.json، bawadir_window.json) فلا توجد مخالفة مجمّعات ذات صلة."
+  ],
+  "required_changes": [
+    "عدم جلب /ar-sa/Media/News/_layouts/15/listfeed.aspx أو أي مسار يبدأ بـ /_layouts/ أو /_vti_bin/ أو /_catalogs/؛ وسم رابط الخلاصة في discovered.feeds بأنه disallowed/disabled أو إزالته.",
+    "إضافة فحص robots.txt واحترام Disallow وCrawl-delay برمجياً قبل الطلبات في inspect_websites.py/verify_site_profile.py/common.py.",
+    "استبدال ترويسة UA العامة/المتخفية بـ User-Agent وصفي للجهة مع جهة اتصال، وتجنّب إرسال ترويسة User-Agent مكررة."
+  ],
+  "mitigations": [
+    "الإبقاء على الوصول إلى الصفحات العامة الثلاث فقط بمعدل منخفض (3 طلبات، cache 900s، retry واحد) دون زحف شامل لكل الـ sitemap.",
+    "تعطيل سقوط TLS -k لنطاق weqaya أو تسجيله بوضوح لأن شهادة *.pha.gov.sa سليمة (ssl_verify_result=0).",
+    "عند أرشفة أي خبر/دليل لاحقاً: تخزين الرابط الرسمي والإسناد إلى هيئة الصحة العامة (وقاية) وعدم إعادة استضافة HTML/PDF كاملاً."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.pha.gov.sa/robots.txt",
+      "quote": "User-agent: *\n\nDisallow: /_layouts/\nDisallow: /_vti_bin/\nDisallow: /_catalogs/",
+      "note": "HTTP 200 text/plain بلا Crawl-delay؛ نفس القواعد على pha.gov.sa بعد التحويل إلى www.pha.gov.sa. فشل weqaya.gov.sa/robots.txt بـ DNS (curl exit 6)."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx",
+      "quote": "عدم استخدام أي وسيلة أو برنامج أو إجراء قد يؤدي إلى تعطيل بوابة هيئة الصحة العامة. ... الامتناع عن الوصول الغير مصرح به لبوابة الهيئة ... استخدام أية وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة.",
+      "note": "HTTP 200 (106,198 bytes)، العنوان «سياسة الاستخدام». لا يوجد منع صريح للحصد الآلي أو إعادة النشر."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Pages/UsagePolicy.aspx",
+      "quote": "أي محاولة لاختراق بوابة الهيئة يعتبر عملاً إجرامياً، ويقع تحت نظام مكافحة الجرائم المعلوماتية، ويشمل ذلك على سبيل المثال لا الحصر، محاولة فحص الشبكات أو العناوين المنطقية (IP)، أو عمليات الاستطلاع على الشبكة أو محاولة معرفة تفاصيل عن الأنظمة المستخدمة",
+      "note": "الاستطلاع/فحص الشبكات ممنوع؛ الحصد العادي للصفحات العامة بلا استطلاع لا يدخل تحته."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Pages/PrivacyPolicy.aspx",
+      "quote": "تضع هيئة الصحة العامة سرية معلومات مستخدمي وزوار بوابتها الإلكترونية على رأس أولوياتها ... تعتمد هيئة الصحة العامة على برنامج Google analytics لجمع معلومات حول كيفية الاستخدام لموقع الهيئة.",
+      "note": "HTTP 200 (127,751 bytes)؛ سياسة خصوصية للبيانات الشخصية ولا تحظر الحصد."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Media/News/_layouts/15/listfeed.aspx?List=%7B68d37fc6-f059-4589-acff-1422f2e125b2%7D",
+      "note": "HTTP 200 (992 bytes) RSS 2.0 فارغ بلا عناصر؛ المسار تحت /_layouts/ المحظور ولا يجلبـه أي سكربت."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Media/News/Pages/News.aspx",
+      "note": "HTTP 200 (85,215 bytes) للـ fetch_url الأول؛ /ar-sa/EvidenceAndProcedures/Pages/default.aspx 200 (94,277 bytes)؛ /ar-sa/Pages/sitemap.aspx 200 (102,410 bytes)؛ TLS ssl_verify_result=0."
+    },
+    {
+      "url": "https://www.pha.gov.sa/ar-sa/Pages/Terms.aspx",
+      "note": "HTTP 404 مع TermsOfUse.aspx وTermsAndConditions.aspx وDisclaimer.aspx وCopyright.aspx؛ الصفحتان الموجودتان هما UsagePolicy.aspx وPrivacyPolicy.aspx."
+    }
+  ]
+}
