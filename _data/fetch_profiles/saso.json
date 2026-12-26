@@ -1,0 +1,46 @@
+{
+  "id": "saso",
+  "authority": "الهيئة السعودية للمواصفات والمقاييس والجودة",
+  "strategy": "html-listing",
+  "summary": "الموقع الرسمي الرئيسي https://www.saso.gov.sa/ متاح ومستقر (HTTP 200) لكن صفحات الأنظمة واللوائح الفنية والأخبار الفرعية حاليًا قيد التطوير والصيانة (maintenance.html). الطريقة الأفضل عمليًا هي حصد HTML الصفحة الرئيسية مباشرة لاستخراج بطاقات الأخبار/الإعلانات الخمس المؤرخة وروابطها، مع مراقبة صفحات maintenance.html?page=laws وtechnical وnews لاكتشاف عودة القسم الرسمي للتعاميم واللوائح الفنية. لا توجد خلاصة RSS/Atom ولا sitemap ولا واجهة JSON API على النطاق الرئيسي للتعاميم، وTLS يعمل دون تخطي التحقق ولا تحتاج ترويسات خاصة.",
+  "listing": "https://www.saso.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.saso.gov.sa/",
+      "kind": "listing",
+      "headers": [],
+      "note": "الصفحة الرئيسية الرسمية (HTTP 200، ~64.8KB) وهي المصدر الحي الوحيد حاليًا؛ تحتوي على 5 بطاقات أخبار/إعلانات مؤرخة بروابط maintenance.html?page=news-N وقائمة التنقل التي تشير إلى قسم الأنظمة واللوائح (laws) واللوائح الفنية (technical) والأدلة الاسترشادية (guidelines)."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=laws",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة قسم الأنظمة والتنظيمات واللوائح الرسمية؛ حاليًا تعيد صفحة الصيانة (HTTP 200، ~24.3KB) بعنوان «الصفحة قيد التطوير والصيانة» — تُراقب دوريًا لاكتشاف عودة المحتوى."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=technical",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة اللوائح الفنية الرسمية؛ حاليًا صفحة الصيانة نفسها (~24.3KB) — تُراقب دوريًا لاكتشاف عودة المحتوى."
+    },
+    {
+      "url": "https://www.saso.gov.sa/maintenance.html?page=news",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة الأخبار الرسمية؛ حاليًا صفحة الصيانة نفسها (~24.3KB)، بينما بطاقات الأخبار الخمس تظهر في الصفحة الرئيسية."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.saso.gov.sa/maintenance.html?page=news-1",
+      "https://www.saso.gov.sa/maintenance.html?page=news-2",
+      "https://www.saso.gov.sa/maintenance.html?page=news-3",
+      "https://www.saso.gov.sa/maintenance.html?page=news-4",
+      "https://www.saso.gov.sa/maintenance.html?page=news-5"
+    ],
+    "feeds": [],
+    "notes": "فحص حي بتاريخ 2026-12-26: الصفحة الرئيسية أعادت HTTP 200 بحجم 64,837 بايت وعنوان «الصفحة الرئيسية» مع 84 رابطًا مستخرجًا و5 بطاقات أخبار/إعلانات مؤرخة (12 نوفمبر 2026، 22 نوفمبر 2026، 9 نوفمبر 2026، 14 أكتوبر 2026) وروابطها maintenance.html?page=news-1..5. جميع صفحات القسم (maintenance.html?page=laws|technical|guidelines|news|public|consultations|proposals) أعادت HTTP 200 بحجم 24,278 بايت بعنوان «الصفحة قيد التطوير والصيانة» دون أي ملفات PDF أو روابط تعاميم. ملف assets/js/main.js يحتوي خريطة NAMES لأسماء الصفحات المعتمدة فقط ولا يحتوي أي نقاط API. لا توجد <link rel=alternate> لـ RSS/Atom؛ و/rss.xml و/feed و/atom.xml و/sitemap.xml و/robots.txt و/api/regulations كلها 404، كما أن /ar/Pages/default.aspx و/en/Pages/default.aspx يعيدان توجيهًا إلى index.html، ومسارات SharePoint/ASP.NET القديمة (مثل /ar/Pages/laws.aspx) ترجع 404. نطاق e.saso.gov.sa هو بوابة الخدمات الإلكترونية (Angular) بواجهات /api خاصة بالخدمات والشهادات والمواصفات وليس للتعاميم/اللوائح الفنية. TLS صالح دون -k ويعمل مع أو بدون User-Agent (نفس الاستجابة 64,837 بايت)."
+  },
+  "limits": "الموقع الرسمي حاليًا في وضع إعادة بناء/صيانة: لا توجد صفحة تعاميم أو لوائح فنية منشورة ولا ملفات PDF ولا خلاصة RSS/Atom ولا sitemap ولا API للتعاميم؛ الصفحة الرئيسية تعرض فقط 5 بطاقات أخبار/إعلانات وروابطها تشير إلى صفحات صيانة. يجب إعادة فحص pages=laws وpages=technical دوريًا لاكتشاف استعادة المحتوى وتحديث البروفايل عندها. لا حاجة لترويسات خاصة أو TLS غير متحقق منه؛ الطلبات البسيطة تعمل عبر HTTPS. عناوين الأخبار/الإعلانات في الصفحة الرئيسية عربية وتواريخها بصيغة يوم-شهر-عربي-سنة."
+}
