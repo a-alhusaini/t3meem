@@ -1,38 +1,68 @@
-# الهيئة الملكية للجبيل وينبع (rcjy) — جلب الأنظمة واللوائح والإعلانات من HTML الرسمي
+# RCJY (rcjy) — الهيئة الملكية للجبيل وينبع
 
-## الطريقة الأفضل
-الموقع الرسمي <https://www.rcjy.gov.sa/> مبني على Liferay DXP ولا يحتوي على قسم مخصص للتعاميم ولا على خلاصة RSS/Atom ولا واجهة JSON عامة. أفضل طريقة رسمية مباشرة هي حصد:
+## Approach
 
-1. **قسم الأنظمة واللوائح** — <https://www.rcjy.gov.sa/rules-and-regulations>
-   يعيد HTML ثابتاً (HTTP 200 بحجم ~223KB) دون JavaScript، ويعرض بطاقة اللائحة (العنوان في `<h2>` + وسم «لوائح» + رابط PDF مباشر تحت `/documents/5272171/5276821/...pdf/<uuid>`).
-2. **البيانات الصحفية/الإعلانات** — <https://www.rcjy.gov.sa/news>
-   يعيد HTTP 200 بحجم ~242KB ويعرض روابط الأخبار بصيغة `/w/news/<slug>` لالتقاط الإعلانات المنشورة كأخبار.
-3. **البحث الرسمي عن «لائحة»** — <https://www.rcjy.gov.sa/search?q=%D9%84%D8%A7%D8%A6%D8%AD%D8%A9>
-   لأن قسم الأنظمة واللوائح يعرض بطاقة واحدة فقط، بينما فهرس البحث يكشف لوائح إضافية (مجلدات المعايير البيئية 2025 ولائحة الجزاءات البلدية 2024). كل نتيجة تحمل رابط `view_content.jsp?...assetEntryId=<id>...type=document` تقود إلى ملف PDF تحت `/documents/`.
+The official site `https://www.rcjy.gov.sa/ar/` is a Liferay portal that
+server-renders its sections as regular HTML (`GET`, HTTP 200, valid TLS,
+no special headers or cookies needed). The best official fetch method is
+`html-section` over two sections:
 
-يكفي `User-Agent` متصفح مع `Accept-Language: ar,en;q=0.9`، وTLS يعمل دون `-k`.
+1. **Regulations:** `https://www.rcjy.gov.sa/ar/rules-and-regulations`
+   (الأنظمة واللوائح) lists regulation cards with an `h2` title, a
+   `لوائح` tag, and a direct Liferay Documents PDF link.
+2. **Announcements / press releases:** `https://www.rcjy.gov.sa/ar/news`
+   (البيانات الصحفية) lists dated `.journal-content-article` cards with
+   `data-analytics-asset-title`, an English month-date string
+   (e.g. `Sep 9, 2026`), a `أخبار` tag, and `/ar/w/news/<slug>` detail links.
 
-## الأدلة والروابط المكتشفة
-- صفحة الأنظمة واللوائح أعادت HTTP 200 (~223KB) وفيها بطاقة:
-  - «لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي» (وسم «لوائح»، `assetEntryId=5276905` في البحث) ورابط PDF مباشر:
-    `/documents/5272171/5276821/لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي (1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da`
-- البحث عن «لائحة» أعاد 20 نتيجة في الصفحة الأولى ومنها 4 مستندات تنظيمية:
-  - «لائحة المعايير والاشتراطات البيئية بمدن الهيئة الملكية 2025 - المجلد الأول - الأحكام والمعايير» (`assetEntryId=5301675`) ورابطها الودي `/documents/d/rcjy-internet/-2025-pdf`.
-  - المجلد الثاني «التصاريح والتراخيص» (`assetEntryId=5301816`).
-  - المجلد الثالث «الغرامات والجزاءات» (`assetEntryId=5301931`).
-  - «لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي» (`assetEntryId=5276905`).
-- صفحة `/news` تعرض بيانات صحفية وروابط `/w/news/<slug>` (أحدثها مثل `the-rcjy-participates-in-the-world-defence-exhibition-2026`)، وصفحة `/media-center` تجمع روابط `/news` و`/versions` و`/media-library`.
-- `robots.txt` يسمح بـ `/documents/` ويشير إلى `sitemap.xml`، لكن `sitemap.xml` هو `sitemapindex` لـ62 خريطة صفحات (`p_l_id`/`layoutUuid`) ولا يسرد ملفات اللوائح.
-- لا توجد خلاصة RSS/Atom معلنة في الصفحات، و`/api/jsonws` يرجع 403، و`/o/headless-delivery/v1.0/sites...` يرجع 404/403.
+There is no useful RSS/Atom feed, no public JSON/Headless API, and the
+sitemap only lists static pages, so `html-section` is the most direct and
+reliable official method.
 
-## القيود
-- الخادم متذبذب: طلبات كثيرة تنتهي بمهلة اتصال و0 بايت ثم تنجح مباشرة عند إعادة المحاولة؛ استخدم 3-4 محاولات وعدة مصادر.
-- قسم الأنظمة واللوائح يعرض بطاقة واحدة فقط رغم وجود لوائح أخرى في فهرس البحث؛ استخدم صفحة البحث ثم استخرج روابط `/documents/` من صفحات النتائج.
-- لا يوجد قسم تعاميم مخصص ولا RSS/Atom ولا JSON API عام (jsonws/headless محجوبان).
-- صفحات القسم لا تحمل تاريخ نشر (تاريخ التعديل يظهر في نتائج البحث).
-- الاعتماد على HTML الثابت مع `User-Agent` متصفح و`Accept-Language` عربي؛ لا حاجة إلى `-k`.
+## Evidence / discovered links
 
-## أمر الإثبات
+Live check 2026-12-26:
+
+- `https://www.rcjy.gov.sa/ar/rules-and-regulations` — HTTP 200, ~221 KB,
+  one regulation card:
+  - Title: `لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي`
+  - Tag: `لوائح`
+  - PDF: `https://www.rcjy.gov.sa/documents/5272171/5276821/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%202024%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20(1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da`
+- `https://www.rcjy.gov.sa/ar/news` — HTTP 200, ~238 KB, 7 press-release
+  cards. Sample detail links:
+  - `https://www.rcjy.gov.sa/ar/w/news/the-rcjy-participates-in-the-world-defence-exhibition-2026` (Feb 12, 2026)
+  - `https://www.rcjy.gov.sa/ar/w/news/industrial-deals-multi-sector-milestones-shape-rcjy-q1-performance` (Apr 16, 2026)
+  - `https://www.rcjy.gov.sa/ar/w/news/fawzi-alsaeedi-appointed-ceo-of-jazan-city-for-primary-and-downstream-industries` (Sep 9, 2026)
+  - `https://www.rcjy.gov.sa/ar/w/news/international-conference-on-learning-cities-in-jubail-industrial-city` (Dec 16, 2025)
+- English mirrors `/en/rules-and-regulations` and `/en/news` also return 200.
+- `robots.txt` allows crawling (only `/c/`, `/delegate/`, `/group/` disallowed)
+  and declares `Sitemap: http://www.rcjy.gov.sa/sitemap.xml`.
+- `sitemap.xml` is a Liferay sitemapindex with 62 child sitemaps listing 88
+  static page URLs (including `/rules-and-regulations` and `/news`), but it
+  does **not** list dynamic news detail URLs or `/documents/...` file links.
+- No feeds: `/rss.xml`, `/news/rss`, `/atom.xml` return 404.
+- No public API: `/o/headless-delivery/v1.0/...` and `/api/jsonws` return 403.
+- TLS verified normally (`ssl_verify_result=0`, HSTS present); no custom
+  `User-Agent` or headers required.
+
+## Limits
+
+- No dedicated circulars section (`/ar/circulars` and `/ar/announcements`
+  return 404 or time out); regulations currently contain a single PDF.
+- `/ar/news` is a general press-release section (7 cards, no pagination
+  controls); filter cards by regulatory/circular keywords before adding.
+- Some static paths are slow and time out (e.g. `/ar/site-map`,
+  `/ar/consultations`, `/ar/versions`); the two profile URLs consistently
+  return 200, so use a 30–40s timeout and one retry.
+- Document links are relative under `/documents/...`, include the Arabic
+  filename followed by `.pdf/<uuid>`, and appear twice per card
+  (`تحميل` + `معاينة`). Join with `https://www.rcjy.gov.sa`, do not rely only
+  on links ending in `.pdf`, and deduplicate by the trailing UUID.
+- No insecure TLS fallback is needed; `insecure_fallback` remains available
+  in `common.fetch_page` as a last resort only.
+
+## Proof command
+
 ```bash
 python3 .opencode/skills/t3meem-expand/scripts/verify_site_profile.py --repo . --id rcjy --live
 ```
