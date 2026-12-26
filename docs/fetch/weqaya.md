@@ -15,7 +15,7 @@
 3. **فهرس الموقع الداخلي HTML:** <https://www.pha.gov.sa/ar-sa/Pages/sitemap.aspx>
    صفحة HTML (~98KB) تسرد الأخبار والأقسام والصفحات الثابتة لاكتشاف المسارات الجديدة (ليست `sitemap.xml`).
 
-الصفحات تعمل بلا ترويسات إلزامية (حتى بدون `User-Agent`)، ونستخدم `User-Agent: Mozilla/5.0` للاحتياط. شهادة TLS سليمة (`*.pha.gov.sa`، TLS 1.3) فلا حاجة لسقوط TLS غير المتحقق.
+الصفحات تعمل بلا ترويسات إلزامية، لكن الحصد الملتزم يستخدم ترويسة أمينة وصفية `User-Agent: t3meem-archive/1.0 (+https://github.com/a-alhusaini/t3meem)` — بلا انتحال متصفح وبلا إرسال ترويسة `User-Agent` مكررة (يفرضها `common.py` مع حذف ترويسات متصفح من أي overrides). شهادة TLS سليمة (`*.pha.gov.sa`، TLS 1.3، `ssl_verify_result=0`) فلا يُستخدم سقوط TLS (`-k`/`insecure_fallback`) لهذا النطاق إطلاقاً.
 
 ## الأدلة والروابط المكتشفة
 
@@ -30,15 +30,17 @@
 - **`robots.txt`** يمنع فقط `/_layouts/` و`/_vti_bin/` و`/_catalogs/`.
 - **مسارات التعاميم/الأنظمة غير موجودة:** `/ar-sa/Circulars` و`/ar-sa/Regulations/Pages/default.aspx` و`/ar-sa/Laws/Pages/default.aspx` و`/ar-sa/Media/Announcements/Pages/default.aspx` تعيد 404.
 - **واجهات API/REST غير متاحة:** `/ar-sa/_api/web` و`/ar-sa/_api/search/query` و`/ar-sa/_vti_bin/client.svc` و`/ar-sa/_vti_bin/ListData.svc` تعيد 404 أو 401.
-- **الخلاصات:** `/ar-sa/_layouts/15/RssGenerator.aspx` يعيد صفحة خطأ HTML («حدث خطأ غير متوقع»)، وخلاصة SharePoint
+- **الخلاصات (محظورة/معطلة):** `/ar-sa/_layouts/15/RssGenerator.aspx` يعيد صفحة خطأ HTML («حدث خطأ غير متوقع»)، وخلاصة SharePoint
   `https://www.pha.gov.sa/ar-sa/Media/News/_layouts/15/listfeed.aspx?List=%7B68d37fc6-f059-4589-acff-1422f2e125b2%7D`
-  تعيد RSS 2.0 فارغًا بقناة فقط بلا عناصر، فلا تصلح للحصد.
+  **محظورة بـ `Disallow: /_layouts/`** وأصلًا تعيد RSS 2.0 فارغًا بقناة فقط بلا عناصر؛ أُزيلت من `discovered.feeds`
+  (أصبح فارغًا) ولا يجوز جلبها ولا إعادة إدراجها في أي قائمة نشطة — كأي مسار يبدأ بـ `/_layouts/` أو `/_vti_bin/` أو `/_catalogs/`.
 - **بيانات سياق الصفحة:** صفحة الأخبار تحمل في `_spPageContextInfo` القيم `listId="{68d37fc6-f059-4589-acff-1422f2e125b2}"` و`webServerRelativeUrl="/ar-sa/Media/News"` و`listId` لقسم الأدلة `{e4e658c3-f8aa-4080-b014-f46f97b7ff2f}`.
 - **أدلة PDF رسمية:** توجد ملفات PDF إرشادية (خصوصًا أدلة الحج) تحت `/ar-sa/Healthportal/Documents/` و`/ar-sa/EvidenceAndProcedures/Documents/`، لكنها أدلة إرشادية وليست تعاميم دورية.
 - **النطاق القديم `weqaya.gov.sa`** لم يعد يُحلّ (فشل DNS)، لذا الاعتماد على `www.pha.gov.sa` فقط.
 
-## القيود
+## الامتثال والقيود
 
+- **الامتثال:** يُفرض `robots.txt` برمجيًا في `common.fetch_page` (RFC 9309 بمطابقة أطول، وسياسة غير متاحة = منع)، ويُحترم `Crawl-delay`/المعدل المهذب لكل مضيف، والنطاق غير مدرج في `_data/compliance_blocklist.json` (المسارات المستخدمة مسموحة والحصد يبقى نشطًا). الوصول مقتصر على الصفحات العامة الثلاث أعلاه بمعدل منخفض (cache 900s، retry واحد) دون زحف شامل لـ sitemap. عند أرشفة أي خبر/دليل لاحقًا: **رابط فقط (link-only)** — الرابط الرسمي والإسناد إلى هيئة الصحة العامة (وقاية)، دون إعادة استضافة HTML/PDF/صور كاملة ودون حقول `pdf/html/img`.
 - لا ينشر الموقع قائمة تعاميم/لوائح دورية مخصصة؛ المحتوى الرسمي المتاح هو الأخبار/الإعلانات والأدلة الإرشادية والإجراءات، لذا يلزم تصفية المحتوى نصيًا لاستخراج ما يخص التعاميم والتعليمات.
 - صفحة الأخبار تعرض 18 عنصرًا فقط بلا ترقيم ظاهر، وتعتمد على مكتبة SharePoint «الصفحات».
 - لا توجد خلاصة RSS/Atom عاملة ولا واجهة JSON/API عامة، و`sitemap.xml` غير موجود؛ `sitemap.aspx` فهرس HTML فقط.
