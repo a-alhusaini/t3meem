@@ -1,0 +1,50 @@
+{
+  "id": "dgda",
+  "authority": "هيئة تطوير بوابة الدرعية (DGDA)",
+  "strategy": "json-api",
+  "summary": "لا يوجد قسم منفصل باسم «التعاميم» أو خلاصة RSS/Atom على موقع dgda.gov.sa؛ الإعلانات الرسمية (نزع الملكية، التعويضات، إغلاق الطرق، تعديل مسمى الهيئة) والأخبار منشورة في «المركز الإعلامي» /ar/media-room. الموقع Next.js ويوفر واجهة JSON رسمية عامة على https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50 مع ترقيم بالمؤشر cursor (159 عنصرًا عربيًا، حد الصفحة 50). أفضل طريقة آلية هي استدعاء هذه الواجهة ثم تصفية العناوين بالكلمات المفتاحية (إعلان، نزع الملكية، تعويض، إغلاق، أمر ملكي، تعميم، لائحة) وبناء رابط كل مقال عبر /ar/media-room/{path}، مع صفحة HTML للمركز الإعلامي بديلًا احتياطيًا. كما تحتوي الصفحة الرئيسية على شريط إعلانات منسّق (DccAnnouncementsNewsTicker.announcementsList) داخل __NEXT_DATA__.",
+  "listing": "https://www.dgda.gov.sa/ar/",
+  "headers": [
+    "Accept: application/json",
+    "Accept-Language: ar,en;q=0.9",
+    "Referer: https://www.dgda.gov.sa/ar/media-room"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.dgda.gov.sa/api/news-articles?locale=ar&limit=50",
+      "kind": "json-api",
+      "headers": [
+        "Accept: application/json",
+        "Referer: https://www.dgda.gov.sa/ar/media-room"
+      ],
+      "note": "واجهة JSON الرسمية لقائمة المركز الإعلامي (GET عام بلا مصادقة). تعيد {articles, paginationInfo:{endCursor,hasNext}, total}؛ total=159 للعربية. الصفحة التالية عبر &cursor={endCursor} وlimit عملي بحد أقصى 50 (4 صفحات). حقول المقال: id، path، cardHeading، date، metadata.title/description، cardImage، articleCategoryLabels."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar/media-room",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة المركز الإعلامي الرسمية (HTTP 200، HTML ~268KB). تعرض أول 7 مقالات في SSR داخل __NEXT_DATA__.newsArticlesData (articles + paginationInfo + total) مع زر «تحميل المزيد» الذي يستدعي /api/news-articles. بديل HTML موثوق عند تعذر الواجهة."
+    },
+    {
+      "url": "https://www.dgda.gov.sa/ar",
+      "kind": "listing",
+      "headers": [],
+      "note": "الصفحة الرئيسية (HTTP 308 إلى /ar ثم 200). تحتوي قسم DccAnnouncementsNewsTicker.announcementsList داخل __NEXT_DATA__ لإعلانات حالية قصيرة (نقل مركز الخدمات، إغلاق طرق، تأجيل إخلاء العقارات) مع روابط للمقالات الكاملة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.dgda.gov.sa/ar/media-room/ro-renames-dgda-to-dda-2026",
+      "https://www.dgda.gov.sa/ar/media-room/an-important-announcement-regarding-the-postponement-of-the-expropriation",
+      "https://www.dgda.gov.sa/ar/media-room/compensation-begins-for-landowners-of-certain-areas-within-the-districts-of-alkhuzama-alnakheel-irqa",
+      "https://www.dgda.gov.sa/ar/media-room/announcement-on-the-start-of-expropriation-of-areas-within-the-districts-of-khozama-nakheel-irqah",
+      "https://www.dgda.gov.sa/ar/media-room/announcement-on-the-start-of-expropriation-within-alfaisaliyah-districts-in-diriyah-area",
+      "https://www.dgda.gov.sa/ar/media-room/road-closure",
+      "https://www.dgda.gov.sa/ar/media-room/public-notice-road-closures-near-diriyah-flagpole-roundabout",
+      "https://www.dgda.gov.sa/ar/media-room/important-announcement"
+    ],
+    "feeds": [],
+    "notes": "اكتُشفت واجهة /api/news-articles من ملف JS الرسمي 5519.86c8d3f02e2ab9ff.js (fetch(`/api/news-articles?...`)). جرّبت limit=100 فرجع 50 فقط مع hasNext=true، لذا استخدم cursor للصفحات التالية. sitemap.xml (HTTP 200، 19KB) يحوي 60 رابطًا فقط ولا يفصل أو يضم مقالات المركز الإعلامي؛ robots.txt يعلن Sitemap: undefined/sitemap.xml. مسارات /rss.xml و/feed و/ar/rss.xml و/atom.xml تعيد 404، وصفحات /ar/announcements و/ar/circulars تعيد 404. /api/graphql موجود لكن introspection معطل (403) وغير لازم. صفحة المقال الواحد تعيد __NEXT_DATA__.newsArticleData (heading/date/articleContent richText مع روابط PDF/خرائط) وrelatedNews. أمثلة: إعلان تأجيل الإخلاء 2024-04-03، بدء التعويضات 2024-01-13، نزع الملكية الخزامى/النخيل/عرقة 2021-06-25، نزع الملكية الفيصلية 2020-04-07، تعديل المسمى 2026-11-29 (أحدث أخبار)."
+  },
+  "limits": "لا يوجد قسم مستقل للتعاميم/اللوائح ولا حقول موحّدة لها؛ المركز الإعلامي يخلط الأخبار العامة بالإعلانات الرسمية، فيلزم تصفية العناوين/النصوص (إعلان، نزع الملكية، تعويض، إغلاق، أمر ملكي، تعميم، لائحة، قرار) واستبعاد الأخبار الترويجية. الواجهة تعيد path نسبيًا فقط (مثل ro-renames-dgda-to-dda-2026) فيجب تركيب الرابط https://www.dgda.gov.sa/ar/media-room/{path}؛ نص المقال الكامل ومرفقاته/روابطه في HTML صفحة المقال وليس في القائمة. لا توجد خلاصة RSS/Atom ولا sitemap للمقالات. حد limit الأقصى 50، وtotal=159 يتطلب 4 طلبات cursor. Cloudflare قد يرد 403 «Just a moment» عند الطلبات السريعة المتكررة دون User-Agent متصفح كامل أو عند فحص مسارات غير موجودة؛ استخدم User-Agent متصفح وReferer وفاصل زمني قصير. TLS يتحقق عاديًا دون حاجة إلى tls_insecure."
+}
