@@ -1,0 +1,257 @@
+{
+  "id": "sgs",
+  "authority": "هيئة المساحة الجيولوجية السعودية (SGS)",
+  "audited": "2026-12-26",
+  "verdict": "noncompliant",
+  "summary": "فُحصت مصادر هيئة المساحة الجيولوجية السعودية (sgs) الرسمية والحيّة في 2026-12-26: البروفايل _data/fetch_profiles/sgs.json (استراتيجية blocked بسبب Barracuda WAF)، docs/fetch/sgs.md، الإدراج _data/authorities.json (method=manual، listing=https://sgs.gov.sa/، bawadir_id=sgs)، وسكربتات common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py، إضافة إلى لقطة بوادر التي تضم regulator=sgs (7 عناصر). لا يوجد مدخل sgs في _data/feeds.json ولا عناصر/ملفات sgs مُعادة الاستضافة في الأرشيف. robots.txt يعيد HTTP 200 (430 بايت) وفيه «Disallow: /*?*page=» ضمن User-agent: * بلا Crawl-delay؛ مسارات الأساس /الاخبار/ و/الإعلانات/ و/ والتفاصيل /الاخبار/<slug>/ وsitemap.xml مسموحة، لكن البروفايل وdocs/fetch/sgs.md يوثّقان ويعتمدون ترقيم الخادم «?page=1..13» للأخبار و«?page=1..5» للإعلانات، وكل هذه الروابط محظورة وفق RFC 9309 longest-match لأن النمط /*?*page= أطول من Allow: /. كما أن «سياسة المحتوى» الرسمية (قسم سياسة الاستخدام الآمن) تمنع زيادة الحمل على الموقع وتقييد الوصول عند الانتهاك، وتنص على عدم نشر أدوات أُنشئت عبر استخراج/تنقيب/تجميع/تحليل بيانات لم يُقصد الكشف عنها، وتؤكد أن جميع المواد ملك للهيئة وحقوقها محفوظة. البروفايل يستخدم ترويسة منتحلة «Mozilla/5.0» وcommon.UA متصفح مزيف Chrome/122 بلا فحص robots/Crawl-delay برمجيًا. لذلك الحكم noncompliant بسبب مسارات الترقيم المحظورة الموصوفة كطريقة الجلب في البروفايل/الدليل (حتى مع كون الجلب الحالي محجوبًا مؤقتًا بـWAF)، مع تغييرات إلزامية بإزالة/منع ?page=، وإصلاح UA، وإضافة فرض robots، وعدم إعادة نشر المحتوى. مخالفة شروط بوادر المبلَّغ عنها هي GLOBAL/SHARED ولا تُستخدم وحدها لتعيين حكم sgs (يوجد بروفايل/فحص رسمي مباشر لـsgs).",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/sgs.json + docs/fetch/sgs.md + _data/authorities.json listing — البروفايل الرسمي (HTML أخبار/إعلانات/رئيسية + ترقيم ?page=)",
+      "strategy": "blocked (documented html-section fallback)",
+      "urls": [
+        "https://sgs.gov.sa/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/?page=1",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/?page=2",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/?page=1",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/?page=5",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B1%D8%A6%D9%8A%D8%A7%D8%AA-%D8%AD%D9%88%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D9%84%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A9-%D9%85%D9%87%D9%86%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A7-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D9%81%D9%8A-%D9%86%D9%88%D9%81%D9%85%D8%A8%D8%B1-2026/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9-%D8%AA%D8%B4%D8%A7%D8%B1%D9%83-%D9%81%D9%8A-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D8%B9%D8%A7%D9%84%D9%85%D9%8A-%D9%84%D9%86%D8%B8%D9%85-%D8%A7%D9%84%D9%85%D8%B9%D9%84%D9%88%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D8%BA%D8%B1%D8%A7%D9%81%D9%8A%D8%A9-%D8%A8%D8%AC%D8%A7%D9%85%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%84%D9%83-%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D8%B9%D8%B2%D9%8A%D8%B2/",
+        "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9-%D8%AA%D8%AD%D8%AA%D9%81%D9%8A-%D8%A8%D8%A7%D9%84%D9%8A%D9%88%D9%85-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A/",
+        "https://sgs.gov.sa/sitemap.xml",
+        "https://sgs.gov.sa/en/news/"
+      ],
+      "robots": "partial",
+      "robots_evidence": "https://sgs.gov.sa/robots.txt أعاد HTTP 200 text/plain 430 بايت (TLS ssl_verify_result=0) وفيه: User-agent: * / Allow: / / Disallow: /umbraco/ / /umbraco_client/ / /App_Data/ / /App_Plugins/ / /install/ / Disallow: /*?*page= / Disallow: /*?*sort= / Disallow: /*?*filter= / Sitemap: https://sgs.gov.sa/sitemap.xml. لا يوجد Crawl-delay. وفق RFC 9309 longest-match: / و/الاخبار/ و/الإعلانات/ وصفحات /الاخبار/<slug>/ و/en/news/ و/sitemap.xml تطابق Allow: / (طول 1) فقط وهي مسموحة؛ أما /الاخبار/?page=1 و?page=2 و/الإعلانات/?page=1 و?page=5 فتطابق Disallow: /*?*page= (طول 9 مع wildcard) وهي أطول من Allow: / ⇒ Disallowed لكل من common.UA وترويسة البروفايل Mozilla/5.0 وأي User-agent ضمن *. البروفايل (summary/limits/discovered.notes) وdocs/fetch/sgs.md يوثّقان ترقيم ?page=1..13 للأخبار و?page=1..5 للإعلانات كجزء من طريقة الجلب.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/",
+        "https://sgs.gov.sa/en/content-policy/",
+        "https://sgs.gov.sa/%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/",
+        "https://sgs.gov.sa/en/eservice-policy/",
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/"
+      ],
+      "terms_findings": "لا يوجد رابط/صفحة مستقلة باسم Terms of Use في التذييل؛ الروابط الرسمية هي سياسة المحتوى وسياسة الخصوصية واتفاقية مستوى الخدمات الإلكترونية (تسمّيها النسخة الإنجليزية SGS Terms & Conditions). سياسة المحتوى https://sgs.gov.sa/سياسة-المحتوى/ (HTTP 200، 155,895 بايت) تتضمن قسم «سياسة الاستخدام الأمن» وتنص حرفيًا: «يجب ألا يتعرض الموقع الالكتروني لهيئة المساحة الجيولوجية السعودية لأي خرق أو اتلاف أو زيادة الحمل على الموقع...» و«يوافق المستخدمين على عدم نشر أي أدوات يتم انشاؤها من خلال موقع هيئة المساحة الجيولوجية السعودية الالكتروني أو من خلال استخراج، أو تنقيب، أو تجميع أو تحليل للبيانات حيث انه لم يصمم أو يقصد الكشف عنها.» كما تنص: «جميع المواد المنشورة في بوابة هيئة المساحة الجيولوجية السعودية تخضع لحقوق الملكية الفكرية وهي ملك لهيئة المساحة الجيولوجية السعودية...» وتذييل الموقع «جميع الحقوق محفوظة لهيئة المساحة الجيولوجية السعودية © 2026». اتفاقية مستوى الخدمات الإلكترونية (العربية 157,581 بايت، الإنجليزية 131,006 بايت) تقول إن مجرد الحصول على أي خدمة موافقة ضمنية على الالتزام بأحكامها. لا يوجد منع صريح للزحف إلى الصفحات العامة، لكن بند منع زيادة الحمل/الخرق وبند استخراج/تنقيب/تجميع/تحليل البيانات غير المقصود الكشف عنها + الملكية الفكرية تجعل الحصد الآلي وإعادة النشر محفوفين بالخطر ويحتاجان إذنًا؛ بند الاستخراج مُقيّد بعبارة «حيث انه لم يصمم أو يقصد الكشف عنها» فالأخبار المنشورة علنًا قد لا تدخل حرفيًا في المنع لكنه غامض ويجب الالتزام بالحد الأدنى وعدم إنشاء أدوات/قواعد بيانات منشورة. سياسة الخصوصية لا تحظر الزحف.",
+      "issues": [
+        "البروفايل وdocs/fetch/sgs.md يعتمدان ترقيم الخادم ?page=1..13 للأخبار و?page=1..5 للإعلانات، وهو محظور صراحةً بـ Disallow: /*?*page= في robots.txt؛ أي تنفيذ لهذه الطريقة يخالف robots.txt",
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» وcommon.UA «Chrome/122» كلتاهما متصفح مزيف غير وصفي ولا يذكر t3meem/جهة الاتصال",
+        "لا يوجد فحص robots.txt وفق RFC 9309 ولا فرض Crawl-delay في common.py أو inspect_websites.py أو verify_site_profile.py أو probe_authorities.py",
+        "الموقع خلف Barracuda WAF يحجب الطلبات الآلية المتكررة بصفحة Validation request/CAPTCHA (HTTP 200، ~1021 بايت، error code 426)؛ البروفايل يعترف بذلك ويقترح تجاوز الحجب لاحقًا بترويسة مبسطة، وهو مؤشر على أن الوصول الآلي غير مرحب به",
+        "سياسة المحتوى تمنع زيادة الحمل والخرق وتنص على عدم نشر أدوات/نتائج استخراج أو تنقيب أو تجميع أو تحليل بيانات لم يُقصد الكشف عنها، وتؤكد حقوق الملكية الفكرية للهيئة؛ يجب الاكتفاء بالوصول المهذب والإسناد وعدم إعادة النشر دون إذن",
+        "الأرشيف الحالي لا يعيد استضافة أي عنصر/PDF/HTML من sgs.gov.sa، لكن أي حفظ أو نشر كامل مستقبلي قد يتعارض مع حقوق النشر"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://sgs.gov.sa/",
+        "https://sgs.gov.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المسارات التي تستدعيها الطبقة في هذا الموقع (الصفحة الرئيسية وrobots.txt) مسموحة وفق robots.txt الحي (HTTP 200، 430 بايت، Allow: / وبلا Crawl-delay). لكن الطبقة نفسها لا تقرأ robots.txt ولا تطبق RFC 9309؛ إن مُرّرت لها روابط ?page= من البروفايل/الدليل فستجلبها رغم حظرها بـ /*?*page=.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/"
+      ],
+      "terms_findings": "common.py لا يفحص الشروط/robots؛ يستخدم UA متصفح مزيف Chrome/122 وGET فقط، كاش TTL=900s، retries=1، وtimeout افتراضي 30-35s، مع insecure_fallback=True يسقط صامتًا إلى curl -k عند أي خطأ TLS. TLS على sgs.gov.sa سليم (ssl_verify_result=0) ولم يُستخدم -k في التدقيق الحي. لا تجاوز CAPTCHA/تسجيل دخول في common.py نفسه.",
+      "issues": [
+        "لا فحص robots.txt/Crawl-delay برمجيًا قبل الطلب",
+        "User-Agent افتراضي منتحل لمتصفح Chrome/122 بدل وكيل وصفي",
+        "السقوط الصامت إلى curl -k عبر insecure_fallback=True خطر مشترك (غير مفعّل هنا لأن TLS سليم)",
+        "الكاش وretries=1 مهذبان، لكن لا يوجد تأخير/حد معدل صريح لكل مضيف"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py + ci.sh — الفحص الدوري الآلي لصفحة الإدراج https://sgs.gov.sa/",
+      "strategy": "html-listing inspection (blocked profile)",
+      "urls": [
+        "https://sgs.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "وفق robots.txt الحي (HTTP 200، 430 بايت، Allow: /، بلا Crawl-delay) فإن المسار / مسموح. _profile_sources يعيد قائمة authorities.json فقط لأن strategy=blocked، فلا يجلب مسارات ?page= المحظورة.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/"
+      ],
+      "terms_findings": "الفحص يجلب الصفحة الرئيسية بترويسة common.UA (Chrome/122) دون فحص robots/Crawl-delay، ويكتشف صفحة الحجب عبر cm.is_blocked_page؛ سجل _data/inspection_state.json بتاريخ 2026-12-22 يظهر status=failed error=blocked_waf http_status=200. لا تجاوز CAPTCHA/WAF.",
+      "issues": [
+        "يعتمد UA مزيفًا ولا يفحص robots.txt برمجيًا",
+        "يفشل حاليًا بـblocked_waf (النتيجة متوقعة) ويحتاج متابعة يدوية؛ الحجم صغير (طلب واحد للصفحة الرئيسية لكل دورة، threads=12 على مستوى كل الجهات، كاش 900s)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل (strategy=blocked)",
+      "strategy": "live-proof",
+      "urls": [
+        "https://sgs.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "يجلب listing=https://sgs.gov.sa/ فقط وفق _sources لاستراتيجية blocked؛ المسار / مسموح في robots.txt (HTTP 200، 430 بايت، Allow: /، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/"
+      ],
+      "terms_findings": "الإثبات الحي لا يفحص robots.txt ولا Crawl-delay؛ يستخدم force=True وallow_stale=False بترويسة common.UA. لاستراتيجية blocked يعتبر النجاح عند فشل الجلب (blocked_waf) وهو ما يوثق الحجب لا طريقة الحصد.",
+      "issues": [
+        "لا فحص robots/Crawl-delay؛ UA مزيف",
+        "طلب واحد force=True فقط عند --live، فالحجم مهذب"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "probe_authorities.py — فحص إدراج الجهة وتخزين قدرة الجلب في authority_probe.json",
+      "strategy": "listing-probe",
+      "urls": [
+        "https://sgs.gov.sa/"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "يجلب listing=https://sgs.gov.sa/ بترويسة common.UA؛ / مسموح في robots.txt (HTTP 200، 430 بايت، Allow: /، بلا Crawl-delay).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/"
+      ],
+      "terms_findings": "_data/authority_probe.json يظهر لـsgs ok=false http_status=200 error=blocked_waf tls_insecure=false capability=fetch-failed؛ لا فحص robots/Crawl-delay وUA مزيف، لكن الجلب طلب واحد مخزّن ttl=3600.",
+      "issues": [
+        "لا فحص robots برمجيًا وUA مزيف",
+        "الحجم مهذب (طلب واحد ونتيجته مسجلة)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/sweep_log.json + _data/inspection_state.json + _data/bawadir_window.json — سجل التغطية والفحص اليدوي (لا طلب HTTP مباشر إلى sgs.gov.sa)",
+      "strategy": "snapshot-ledger",
+      "urls": [
+        "https://sgs.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري طلب HTTP إلى sgs.gov.sa لـ auth:sgs؛ يقرأ sweep_log.authorities.sgs (checked 2026-12-22، found=[]، «فُحص عبر لقطة بوادر...»)، وinspection_state (failed/blocked_waf)، ويستهلك عناصر regulator=sgs السبعة من _data/bawadir_window.json. الرابط https://sgs.gov.sa/ للعرض فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/",
+        "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/"
+      ],
+      "terms_findings": "لا جلب مباشر ولا إعادة استضافة لنص/PDF/HTML الرسمي؛ يظهر في docs/COVERAGE.md عنوان ووصف الإصدار الوحيد المستبعد (regulation) مع رابط بوادر، ومصدر كل عنصر من عناصر بوادر السبعة هو sgs.gov.sa. لا توجد عناصر sgs في _data/circulars.json أو _data/manual_items.json أو assets.",
+      "issues": [
+        "يعتمد على لقطة بوادر المشتركة لسجل sgs؛ راجع مخالفة شروط بوادر تحت GLOBAL/SHARED",
+        "سجل الفحص اليدوي قديم/يعتمد على blocked_waf ويحتاج تحديثًا عند توفر إذن/قناة رسمية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py + _data/bawadir_window.json (regulator=sgs يظهر بـ7 عناصر) — مجمّع بوادر",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/sgs?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/sgs-bdedda83c67a"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt أعاد HTTP 200 text/plain 283 بايت (أول 1500 حرف) مع User-agent: * / Allow: / وDisallow لمسارات /api/ وsignin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/*?*partial= و/*?*count=؛ مسار /en/regulators/sgs?from=...&to=...&sort=newest مسموح وفق longest-match ولا يوجد Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط بوادر https://bawadir.io/en/terms (HTTP 200، «Effective 29 August 2026») البند 8 «Acceptable use» تنص صراحةً: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.»",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يزحف آليًا إلى bawadir.io بما في ذلك regulator=sgs رغم منع البند 8(b) الصريح لـscraping/crawling/automated means",
+        "اللقطة _data/bawadir_window.json (وفيها 7 عناصر sgs) مثبتة في مستودع عام وتُشتق منها docs/COVERAGE.md؛ وهذا يلامس البند 8(a) نسخ/إعادة نشر المحتوى لغير الاستخدام الداخلي",
+        "هذه المخالفة تخص id=bawadir المشترك ولا تُستخدم وحدها لتعيين حكم sgs؛ التدقيق الرسمي لـsgs أعلاه مستقل"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المسارات: sgs.gov.sa هو المضيف الرسمي الوحيد المستخدم مباشرة. البروفايل يوثّق https://sgs.gov.sa/ و/الاخبار/ و/الإعلانات/ والتفاصيل /الاخبار/<slug>/ وترقيم ?page=1..13 و?page=1..5 وsitemap.xml و/en/news/. الإدراج _data/authorities.json method=manual listing=https://sgs.gov.sa/ bawadir_id=sgs. لا مدخل sgs في _data/feeds.json. لا يوجد RSS/Atom ولا JSON API ولا SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا PDF مستخدم (صفحة الخبر المفحوصة بلا روابط PDF). الموقع Umbraco HTML/Razor فقط.",
+    "robots.txt الحي https://sgs.gov.sa/robots.txt: HTTP 200 text/plain 430 بايت، TLS ssl_verify_result=0، بلا Crawl-delay. القواعد: User-agent: * / Allow: / / Disallow: /umbraco/ / /umbraco_client/ / /App_Data/ / /App_Plugins/ / /install/ / Disallow: /*?*page= / Disallow: /*?*sort= / Disallow: /*?*filter= / Sitemap: https://sgs.gov.sa/sitemap.xml. وفق RFC 9309 longest-match: / و/الاخبار/ و/الإعلانات/ وصفحات /الاخبار/<slug>/ و/en/news/ و/sitemap.xml مسموحة (Allow: / طول 1)، أما مسارات الترقيم ?page=1..13 و?page=1..5 فمحظورة (Disallow: /*?*page= طول 9 مع wildcard) ولا يوجد Allow أطول يطابقها. أي مسار robots-disallowed في البروفايل/الدليل يمنع حكم compliant.",
+    "فحوص حية (2026-12-26، GET، TLS متحقق، بلا -k): https://sgs.gov.sa/ → HTTP 200 176,228 بايت؛ /الاخبار/ → 200 184,838 بايت خام (9 روابط تفاصيل + روابط ?page=1..10 ظاهرة)؛ /الاخبار/?page=2 → 200 194,475 بايت (صفحة ثانية فعلية)؛ /الإعلانات/ → 200 191,946 بايت (9 بطاقات h4 + ?page=1..5)؛ صفحة الخبر التنظيمي 11/November/2026 → 200 163,922 بايت؛ /sitemap.xml → 200 application/xml 6,662 بايت و48 رابطًا لصفحات ثابتة فقط (بلا أخبار/إعلانات).",
+    "WAF حي: Barracuda/BNIS يرد بعد عدة طلبات متقاربة بصفحة «Validation request» (HTTP 200، 1,021 بايت، «Validation needed due to the detection of invalid input from this client IP address, error code : 426»، نموذج CAPTCHA). كما أن طلب robots.txt بترويسة «Mozilla/5.0» أعاد HTTP 404 HTML 721 بايت («The specified URL cannot be found.») وطلبه بـt3meem-archive/1.0 أعاد 200؛ السلوك غير ثابت ويعتمد على WAF/fingerprint. البروفايل يسجّل blocked_waf ويعترف أن تجاوز الحجب غير ممكن بـcurl وأن الحل مؤقتًا بوادر/السجل اليدوي.",
+    "الشروط/السياسات الرسمية: لا صفحة مستقلة Terms of Use في التذييل؛ التذييل يربط /سياسة-المحتوى/ و/سياسة-الخصوصية/ و/اتفاقية-مستوى-الخدمات-الإلكترونية/ (وتسمّي الإنجليزية /en/eservice-policy/ الرابط SGS Terms & Conditions). سياسة المحتوى (HTTP 200) تتضمن «سياسة الاستخدام الأمن»: منع أي خرق/اتلاف/زيادة الحمل، ومنع نشر أدوات أُنشئت أو تم استخراج/تنقيب/تجميع/تحليل بيانات لم يُصمم أو يُقصد الكشف عنها، وتؤكد أن جميع المواد ملك للهيئة وأن «جميع الحقوق محفوظة لهيئة المساحة الجيولوجية السعودية © 2026». اتفاقية مستوى الخدمات الإلكترونية (عربية وإنجليزية HTTP 200) تنص على الموافقة الضمنية عند الحصول على أي خدمة. لا منع صريح للزحف إلى الأخبار العامة، لكن البنود غامضة/مقيّدة وتستوجب الاكتفاء بالوصول المهذب والإسناد وعدم إعادة النشر.",
+    "سلوك السكربتات: بروفايل blocked يستخدم ترويسة منتحلة «User-Agent: Mozilla/5.0»؛ common.UA متصفح Chrome/122 مزيف؛ لا robots/Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/probe_authorities.py؛ inspect_websites/monitor/ci يجلبان listing في كل دورة مع كاش 900s وretries=1 وthreads=12 على مستوى الجهات (طلب واحد لـsgs) ويسجلان blocked_waf؛ verify/probe طلب واحد. insecure_fallback=True يسقط إلى curl -k لكنه لم يُفعّل (TLS سليم). لا تجاوز CAPTCHA/تسجيل دخول/paywall ولا واجهات داخلية.",
+    "حقوق النشر/إعادة النشر: لا توجد عناصر sgs في _data/circulars.json (50 عنصرًا) أو _data/manual_items.json (29 عنصرًا) ولا مجلد assets/ ولا ملفات PDF/HTML محفوظة محليًا. الموجود فقط 7 عناصر في _data/bawadir_window.json بعنوان/رابط بوادر/رابط مصدر sgs.gov.sa، وسجل تغطية auth:sgs. لذلك لا توجد إعادة استضافة حالية، ويجب الإبقاء على الربط والإسناد الرسمي وعدم نشر PDF/HTML كامل مستقبلًا دون إذن.",
+    "المجمّعات: sgs لا يظهر في _data/arbiter_items.json (0) ولا _data/watch_state.json (0) ولا _data/feeds.json (0)، لكنه يظهر في _data/bawadir_window.json regulator=sgs بـ7 عناصر (6 Press Release و1 Rules) وفي docs/coverage. شروط بوادر البند 8(b) تحظر scraping/crawling/robot/automated means و8(a) تحظر إعادة التوزيع خارج الاستخدام الداخلي — مخالفة GLOBAL/SHARED مسجلة في المكوّنات والفهارس ولا تُستخدم وحدها لتعيين حكم sgs."
+  ],
+  "required_changes": [
+    "إزالة/منع كل جلب للمسارات التي تطابق Disallow: /*?*page= (مثل /الاخبار/?page=1..13 و/الإعلانات/?page=1..5) وتصحيح _data/fetch_profiles/sgs.json وdocs/fetch/sgs.md لعدم وصف الترقيم كطريقة جلب مسموحة؛ الاكتفاء بالصفحة الأولى المسموحة أو طلب إذن كتابي من الهيئة للوصول إلى الصفحات المؤرشفة، ووسم روابط ?page= بأنها robots-disallowed.",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 (اختيار مجموعة UA، wildcards، longest-match) واحترام Crawl-delay (حاليًا null) برمجيًا في common.fetch_page أو قبل الجلب في inspect_websites.py وverify_site_profile.py وprobe_authorities.py، مع رفض/تسجيل أي مسار Disallowed وعدم تجاوز التحدي WAF/CAPTCHA.",
+    "استبدال ترويسة البروفايل «Mozilla/5.0» وcommon.UA (Chrome/122) بوكيل User-Agent وصفي صادق يذكر t3meem والغرض وجهة اتصال/رابط المشروع، وقبول نتيجة الحجب (blocked_waf) بدل تعليمات تجاوز/تبسيط الترويسة.",
+    "الالتزام بسياسة الاستخدام الآمن وسياسة المحتوى: عدم إثقال الموقع أو إجراء طلبات متكررة/متوازية، عدم استخراج/تنقيب/تجميع/نشر بيانات أو أدوات لم يُقصد الكشف عنها، وعدم إعادة نشر أو استضافة PDF/HTML كامل من sgs.gov.sa علنًا دون إذن كتابي؛ الاكتفاء بالعنوان/المقتطف القصير ورابط المصدر الرسمي والإسناد الصريح للهيئة وعدم التعديل.",
+    "تقصير/تعطيل السقوط الصامت إلى curl -k عبر insecure_fallback=True (أو قصره على مضيفين موثقين بشهادة ناقصة)؛ sgs.gov.sa يتحقق TLS عاديًا (ssl_verify_result=0) ولا يحتاجه.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن كتابي من bawadir.io (hello@bawadir.io) قبل أي زحف آلي وفق البند 8(b)، وحصر لقطة _data/bawadir_window.json والمخرجات المشتقة في الاستخدام الداخلي/إزالتها من المستودع العام وفق 8(a)، وفرض robots/Crawl-delay وUA وصفي."
+  ],
+  "mitigations": [
+    "استراتيجية sgs الحالية blocked والجلب الآلي محجوب فعليًا بـBarracuda WAF (blocked_waf)، فلا يحدث زحف فعلي لمسارات ?page= المحظورة الآن؛ يجب إبقاء ذلك ومنع أي تنفيذ مستقبلي للترقيم إلى حين إذن/قاعدة robots تسمح.",
+    "المسارات الفعلية التي تلمسها السكربتات حاليًا هي https://sgs.gov.sa/ (listing) فقط في inspect/probe/verify وrobots.txt في التدقيق، وكلها مسموحة في robots.txt ولا يوجد Crawl-delay.",
+    "حجم الطلبات الحالي مهذب: طلب واحد للصفحة الرئيسية لكل دورة مع كاش 900s وretries=1 وtimeout 20-35s، ولا تنزيل PDF/HTML ولا واجهات داخلية ولا تجاوز CAPTCHA أو تسجيل دخول، وTLS متحقق دون -k.",
+    "الأرشيف الحالي لا يحتوي أي عنصر أو أصل مُعاد استضافته لـsgs؛ الإبقاء على الروابط والبيانات الوصفية والإسناد فقط يزيل مخاطر إعادة النشر الحالية.",
+    "تحديث _data/sweep_log.json وdocs/fetch/sgs.md ليعكسا تحذير robots ?page= وسلوك WAF وعدم استخدام UA منتحل، والاعتماد على الفحص اليدوي المؤرخ إلى أن يُمنح إذن رسمي.",
+    "فصل مخالفة بوادر المشتركة (GLOBAL/SHARED) عن حكم sgs الرسمي مع تنفيذ تغييراتها في تدقيق id=bawadir."
+  ],
+  "evidence": [
+    {
+      "url": "https://sgs.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /umbraco/\nDisallow: /umbraco_client/\nDisallow: /App_Data/\nDisallow: /App_Plugins/\nDisallow: /install/\nDisallow: /*?*page=\nDisallow: /*?*sort=\nDisallow: /*?*filter=\nSitemap: https://sgs.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 430 بايت، TLS ssl_verify_result=0، بلا Crawl-delay. وفق RFC 9309 longest-match فـDisallow: /*?*page= (طول 9 مع wildcard) يحظر /الاخبار/?page=1 و?page=2 و/الإعلانات/?page=1 و?page=5، بينما Allow: / (طول 1) يسمح بالصفحات الأساسية والتفاصيل وsitemap."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D9%85%D8%AD%D8%AA%D9%88%D9%89/",
+      "quote": "سياسة الاستخدام الأمن: يجب ألا يتعرض الموقع الالكتروني لهيئة المساحة الجيولوجية السعودية لأي خرق أو اتلاف أو زيادة الحمل على الموقع... يوافق المستخدمين على عدم نشر أي أدوات يتم انشاؤها من خلال موقع هيئة المساحة الجيولوجية السعودية الالكتروني أو من خلال استخراج، أو تنقيب، أو تجميع أو تحليل للبيانات حيث انه لم يصمم أو يقصد الكشف عنها. ... جميع المواد المنشورة في بوابة هيئة المساحة الجيولوجية السعودية تخضع لحقوق الملكية الفكرية وهي ملك لهيئة المساحة الجيولوجية السعودية",
+      "note": "HTTP 200 text/html 155,895 بايت؛ سياسة المحتوى الرسمية المرتبطة من التذييل وتحتوي قسم سياسة الاستخدام الآمن وبند الملكية الفكرية؛ آخر تحديث 17/February/2026، وتذييل الصفحة «جميع الحقوق محفوظة لهيئة المساحة الجيولوجية السعودية © 2026»."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%A7%D8%AA%D9%81%D8%A7%D9%82%D9%8A%D8%A9-%D9%85%D8%B3%D8%AA%D9%88%D9%89-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%A5%D9%84%D9%83%D8%AA%D8%B1%D9%88%D9%86%D9%8A%D8%A9/",
+      "quote": "وتُعد هذه الاتفاقية بمثابة اتفاق صريح وواضح بين الهيئة وبين كل من يتعامل معها، سواء علم بالاتفاقية أو لم يعلم بها. ولذا يعدُّ مجرد الحصول على أي خدمة من الخدمات المشمولة بهذه الاتفاقية، موافقة ضمنية على الالتزام بأحكامها.",
+      "note": "HTTP 200 text/html 157,581 بايت؛ النسخة الإنجليزية /en/eservice-policy/ (HTTP 200، 131,006 بايت) معنونة «Service level Agreement for Electronic Services» ويرتبط بها التذييل الإنجليزي بعنوان «SGS Terms & Conditions». لا يوجد بند مستقل يسمح بالحصد الآلي."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%B3%D9%8A%D8%A7%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%B5%D9%88%D8%B5%D9%8A%D8%A9/",
+      "quote": "سياسة الخصوصية: تهمنا خصوصيتكم، وفي إشعار الخصوصية هذا نساعدكم على فهم ماهية المعلومات التي نجمعها ولماذا نعالجها.",
+      "note": "HTTP 200 text/html 163,630 بايت؛ سياسة الخصوصية مرتبطة من التذييل ولا تتضمن منعًا للزحف أو بندًا عن الحصد الآلي."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/",
+      "quote": "روابط الصفحة: href=\"?page=1\" … href=\"?page=10\"؛ 9 روابط تفاصيل /الاخبار/<slug>/ منها «هيئة المساحة الجيولوجية السعودية تدعو لإبداء المرئيات حول مشروع القواعد المنظمة لممارسة مهنة الاستشارات الجيولوجية».",
+      "note": "HTTP 200 text/html 184,838 بايت خام (156,370 بعد فك الترميزات)؛ الترقيم النسبي ?page=N يتحول إلى /الاخبار/?page=N وهو محظور بـDisallow: /*?*page=."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/?page=2",
+      "quote": "HTTP 200 text/html 194,475 بايت؛ 9 روابط تفاصيل؛ أولها «الجيولوجيا السعودية في أغسطس 2026م»",
+      "note": "صفحة الترقيم الثانية تعمل فعليًا لكنها مطابقة لـDisallow: /*?*page= في robots.txt؛ البروفايل يوثّق استخدام ?page=1..13 وdocs/fetch/sgs.md يوصي بها، وهذا أساس مخالفة robots."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%D8%A7%D8%AA/",
+      "quote": "HTTP 200 text/html 191,946 بايت؛ 9 بطاقات h4 وروابط ترقيم ?page=1..5",
+      "note": "صفحة الإعلانات الرسمية؛ الترقيم ?page=N محظور بـ/*?*page=. المسار الأساسي /الإعلانات/ نفسه مسموح."
+    },
+    {
+      "url": "https://sgs.gov.sa/%D8%A7%D9%84%D8%A7%D8%AE%D8%A8%D8%A7%D8%B1/%D9%87%D9%8A%D8%A6%D8%A9-%D8%A7%D9%84%D9%85%D8%B3%D8%A7%D8%AD%D8%A9-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%AA%D8%AF%D8%B9%D9%88-%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%A1-%D8%A7%D9%84%D9%85%D8%B1%D8%A6%D9%8A%D8%A7%D8%AA-%D8%AD%D9%88%D9%84-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D8%A7%D9%84%D9%82%D9%88%D8%A7%D8%B9%D8%AF-%D8%A7%D9%84%D9%85%D9%86%D8%B8%D9%85%D8%A9-%D9%84%D9%85%D9%85%D8%A7%D8%B1%D8%B3%D8%A9-%D9%85%D9%87%D9%86%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%B4%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D8%AC%D9%8A%D9%88%D9%84%D9%88%D8%AC%D9%8A%D8%A9/",
+      "quote": "HTTP 200 text/html 163,922 بايت؛ الصفحة تحتوي عبارتي «القواعد المنظمة» و«المرئيات»؛ لا روابط PDF مباشرة",
+      "note": "صفحة التفاصيل الرسمية الوحيدة المرشحة تنظيميًا في النافذة؛ مسارها /الاخبار/<slug>/ مسموح robots."
+    },
+    {
+      "url": "https://sgs.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml 6,662 بايت؛ 48 <loc> لصفحات ثابتة فقط (الأكاديمية، التقارير، السياسات، الخصوصية، المحتوى، اتفاقية مستوى الخدمة) ولا يسرد الأخبار أو الإعلانات",
+      "note": "معلن في robots.txt ومسموح؛ يعمل كفهرس ثابت فقط ولا يحل مشكلة صفحات ?page= المحظورة."
+    },
+    {
+      "url": "https://sgs.gov.sa/en/terms/",
+      "quote": "<title>Validation request</title> ... Validation needed due to the detection of invalid input from this client IP address, error code : 426 ... Number of attempts left : 5",
+      "note": "HTTP 200 text/html 1,021 بايت (صفحة تحدي Barracuda/CAPTCHA وليست شروطًا) بعد عدة طلبات متقاربة؛ كما أن طلب robots.txt بـUser-Agent: Mozilla/5.0 أعاد HTTP 404 صفحة 721 بايت «The specified URL cannot be found.». لا توجد صفحة /en/terms/ رسمية؛ الشروط الفعلية هي سياسة المحتوى/اتفاقية مستوى الخدمات/الخصوصية."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "Effective 29 August 2026 ... 8. Acceptable use ... You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html 7,741 بايت. سجل regulator=sgs يضم 7 عناصر في _data/bawadir_window.json ويستخدمه coverage_audit.py؛ المخالفة GLOBAL/SHARED مسجلة ولا تحدد وحدها حكم sgs."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 283 بايت (أول 1500 حرف)؛ مسار /en/regulators/sgs مسموح robots وبلا Crawl-delay، لكن شروط الخدمة تمنع الزحف الآلي."
+    }
+  ]
+}
