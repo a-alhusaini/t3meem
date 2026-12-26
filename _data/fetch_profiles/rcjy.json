@@ -1,0 +1,40 @@
+{
+  "id": "rcjy",
+  "authority": "الهيئة الملكية للجبيل وينبع (RCJY)",
+  "strategy": "html-section",
+  "summary": "الموقع الرسمي (Liferay DXP) لا يوفّر قسماً مخصصاً للتعاميم ولا خلاصة RSS/Atom ولا واجهة JSON متاحة؛ أفضل طريقة هي حصد قسم «الأنظمة واللوائح» الرسمي (/rules-and-regulations) الذي يعيد HTML ثابتاً فيه بطاقة لائحة ورابط PDF مباشر، مع صفحة البيانات الصحفية (/news) للإعلانات والأخبار، وصفحة البحث الرسمية (/search?q=لائحة) لاستكشاف اللوائح الإضافية (مجلدات المعايير البيئية 2025) التي لا تظهر في بطاقات القسم. الخادم متذبذب ويقطع الطلب أحياناً دون بايتات لذا يلزم إعادة المحاولة.",
+  "listing": "https://www.rcjy.gov.sa/rules-and-regulations",
+  "headers": [
+    "User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36",
+    "Accept-Language: ar,en;q=0.9"
+  ],
+  "fetch_urls": [
+    {
+      "url": "https://www.rcjy.gov.sa/rules-and-regulations",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم «الأنظمة واللوائح» الرسمي؛ HTML ثابت (HTTP 200 ~223KB) يعرض بطاقة اللائحة (h2 + وسم «لوائح» + رابط PDF مباشر تحت /documents/5272171/5276821/...pdf/<uuid>) دون JavaScript."
+    },
+    {
+      "url": "https://www.rcjy.gov.sa/news",
+      "kind": "section",
+      "headers": [],
+      "note": "صفحة البيانات الصحفية/الإعلانات الرسمية (HTTP 200 ~242KB) وتعرض روابط الأخبار بصيغة /w/news/<slug>؛ تُستخدم لالتقاط الإعلانات والتعاميم المنشورة كأخبار."
+    },
+    {
+      "url": "https://www.rcjy.gov.sa/search?q=%D9%84%D8%A7%D8%A6%D8%AD%D8%A9",
+      "kind": "listing",
+      "headers": [],
+      "note": "نتائج البحث الرسمية عن «لائحة» (20 نتيجة لكل صفحة)؛ تكشف لوائح إضافية غير معروضة في بطاقات قسم الأنظمة واللوائح مثل لوائح المعايير والاشتراطات البيئية 2025 (3 مجلدات) ولائحة الجزاءات البلدية 2024، وروابط النتائج (view_content.jsp?assetEntryId=...) تقود إلى ملفات PDF تحت /documents/."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.rcjy.gov.sa/documents/5272171/5276821/%D9%84%D8%A7%D8%A6%D8%AD%D8%A9%20%D8%A7%D9%84%D8%AC%D8%B2%D8%A7%D8%A1%D8%A7%D8%AA%20%D8%B9%D9%86%20%D8%A7%D9%84%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A9%20%D9%84%D9%85%D8%AF%D9%86%20%D8%A7%D9%84%D9%87%D9%8A%D8%A6%D8%A9%20%D8%A7%D9%84%D9%85%D9%84%D9%83%D9%8A%D8%A9%202024%20-%20%D9%86%D9%87%D8%A7%D8%A6%D9%8A%20(1).pdf/170b6134-efa1-32b8-293e-8ae1f25c01da",
+      "https://www.rcjy.gov.sa/documents/d/rcjy-internet/-2025-pdf"
+    ],
+    "feeds": [],
+    "notes": "صفحة /rules-and-regulations أعادت HTTP 200 بحجم ~223KB وفيها بطاقة واحدة: «لائحة الجزاءات عن المخالفات البلدية لمدن الهيئة الملكية 2024 - نهائي» بوسم «لوائح» ورابط PDF مباشر (وتظهر أيضاً في البحث بـ assetEntryId=5276905). البحث الرسمي عن «لائحة» أعاد 4 مستندات تنظيمية: مجلدات لائحة المعايير والاشتراطات البيئية بمدن الهيئة الملكية 2025 الثلاثة (assetEntryId 5301675 و5301816 و5301931) ولائحة الجزاءات البلدية 2024؛ صفحة نتيجة المستند تعيد رابطاً ودياً /documents/d/rcjy-internet/-2025-pdf. صفحة /news تعرض بيانات صحفية وروابط /w/news/<slug> (مثل the-rcjy-participates-in-the-world-defence-exhibition-2026). sitemap.xml هو sitemapindex لـ62 خريطة صفحات (p_l_id/layoutUuid) ولا يسرد ملفات اللوائح. /api/jsonws يرجع 403، و/o/headless-delivery/v1.0/sites... يرجع 404/403، ولا توجد خلاصة RSS/Atom معلنة في الصفحات. robots.txt يسمح بـ /documents/ ويشير إلى sitemap.xml. TLS يعمل دون -k."
+  },
+  "limits": "الخادم متذبذب: طلبات كثيرة تنتهي بمهلة اتصال و0 بايت ثم تنجح فوراً عند إعادة المحاولة (لذا استخدم 3-4 محاولات وعدة مصادر). قسم الأنظمة واللوائح يعرض بطاقة واحدة فقط رغم وجود لوائح أخرى في فهرس البحث؛ استخدم صفحة البحث لاستكمالها ثم استخرج روابط /documents/ من صفحات النتائج. لا يوجد قسم تعاميم مخصص ولا RSS/Atom ولا JSON API عام (jsonws/headless محجوبان 403/404). صفحات القسم لا تحمل تاريخ نشر (تاريخ التعديل يظهر في نتائج البحث). الاعتماد على HTML الثابت مع User-Agent متصفح وAccept-Language عربي؛ لا حاجة لـ -k."
+}
