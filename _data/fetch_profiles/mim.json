@@ -1,0 +1,52 @@
+{
+  "id": "mim",
+  "authority": "وزارة الصناعة والثروة المعدنية",
+  "strategy": "json-api",
+  "summary": "الموقع الرسمي الجديد (Next.js + Directus) لا يوفّر قسمًا مستقلًا للتعاميم ولا خلاصة RSS/Atom، لكنه يوفّر واجهة JSON رسمية مباشرة للأخبار والإعلانات على /api/news (locale=ar، 75 عنصرًا، حد أقصى مجرّب limit=100) تعيد العنوان العربي والتاريخ والمحتوى والتصنيف والـslug، وتُستخدم لالتقاط الإعلانات التنظيمية مثل «ضوابط ممارسة الأنشطة الصناعية خارج المواقع المخصصة». وتُضاف إليها صفحة اللوائح والتقارير الرسمية /ar/knowledge-legislation/regulations-reports (3 صفحات، 19 مستندًا/دليلًا/لائحة بروابط PDF على cdn.mim.gov.sa وبيانات JSON مضمّنة في HTML) وصفحة الأخبار HTML وsitemap.xml لاكتشاف الروابط. لا حاجة لترويسات خاصة أو TLS غير آمن.",
+  "listing": "https://mim.gov.sa/",
+  "headers": [],
+  "fetch_urls": [
+    {
+      "url": "https://www.mim.gov.sa/api/news?locale=ar&limit=100",
+      "kind": "json-api",
+      "headers": [],
+      "note": "واجهة JSON رسمية مباشرة تعيد جميع الأخبار/الإعلانات (75 عنصرًا في استجابة واحدة بحجم ~748KB؛ success=true وtotalCount=75 وtotalPages=1). الحقول: id، title، description، publishedDate، slug، content، category، categories[{id,value,name_ar,name_en}]، imageUrl. مع locale=ar تكون العناوين والمحتوى بالعربية؛ رابط الخبر يُبنى من slug: https://www.mim.gov.sa/ar/media-center/news/{slug}. تعمل بلا ترويسات أو User-Agent خاص."
+    },
+    {
+      "url": "https://www.mim.gov.sa/api/news?locale=ar&page=1",
+      "kind": "json-api",
+      "headers": [],
+      "note": "نفس الواجهة بالترقيم الافتراضي (9 عناصر في الصفحة، totalPages=9، totalCount=75)؛ تُستخدم كبديل إن لم يقبل الخادم limit الكبير. الصفحات: page=1..9 مع locale=ar."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports",
+      "kind": "section",
+      "headers": [],
+      "note": "قسم «اللوائح والتقارير» الرسمي: 19 مستندًا على 3 صفحات (?page=2 و?page=3) تشمل الأنظمة واللوائح التنفيذية والأدلة والتقارير السنوية، مع روابط PDF على cdn.mim.gov.sa وبيانات مضمّنة في HTML (id, title, titleAr, publishDate, sector, documentUrlAr, documentUrlEn, status). أحدثها 2026-12-16 (دليل إدارة الأزمات والدليل الإرشادي لإدارة استمرارية الأعمال)."
+    },
+    {
+      "url": "https://www.mim.gov.sa/ar/media-center/news",
+      "kind": "listing",
+      "headers": [],
+      "note": "صفحة الأخبار HTML الرسمية (10 صفحات عبر ?page=2..10؛ 75 خبرًا) مع ItemList بصيغة JSON-LD (name/item) وروابط /ar/media-center/news/<slug> وتواريخ. مفيدة لأدوات الفحص التي تستخرج روابط href وتعرض الإعلانات التنظيمية."
+    },
+    {
+      "url": "https://www.mim.gov.sa/sitemap.xml",
+      "kind": "sitemap",
+      "headers": [],
+      "note": "فهرس خرائط الموقع المعلن في robots.txt؛ يحيل إلى /ar/sitemap.xml و/en/sitemap.xml وكلاهما 208 روابط (بما فيها 75 خبرًا لكل لغة وصفحة اللوائح والتقارير) لاكتشاف الصفحات الجديدة."
+    }
+  ],
+  "discovered": {
+    "circular_urls": [
+      "https://www.mim.gov.sa/ar/media-center/news/industrial-activities-regulations-outside-industrial-sites",
+      "https://www.mim.gov.sa/ar/media-center/news/suspension-acceptance-silica-sands-exploration-licenses",
+      "https://www.mim.gov.sa/ar/media-center/news/saudi-ministry-extends-exploration-tender-prequalification-deadline",
+      "https://www.mim.gov.sa/ar/media-center/news/saudi-arabia-extends-window-of-application-submission-eep",
+      "https://www.mim.gov.sa/ar/knowledge-legislation/regulations-reports"
+    ],
+    "feeds": [],
+    "notes": "الفحص الحي (2026-12-26): الموقع https://mim.gov.sa/ يعيد 301 إلى https://www.mim.gov.sa/ar (Next.js App Router مع Directus CMS على mim-cms-directus.mim.gov.sa وهو غير قابل للحل العام DNS). لا يوجد قسم تعاميم منفصل: /ar/circulars و/en/circulars و/ar/announcements و/ar/knowledge-legislation/circulars و/ar/knowledge-legislation/decisions و/ar/knowledge-legislation/laws و/ar/media-center/announcements كلها 404. البحث /ar/search?q=تعميم يعيد totalResults=0. الواجهة الرسمية /api/news?locale=ar&limit=100 أعادت HTTP 200 application/json و748483 بايت و75 عنصرًا (أحدثها 2026-09-16)؛ منها الإعلان التنظيمي «وزارة الصناعة تعلن ضوابط ممارسة الأنشطة الصناعية خارج المواقع المخصصة» بتاريخ 2025-07-01 (slug: industrial-activities-regulations-outside-industrial-sites). كما أن /api/news?locale=ar&page=1 تعيد 9 عناصر وtotalPages=9؛ و/api/news بلا locale=ar تعيد العناوين بالإنجليزية. صفحة /ar/knowledge-legislation/regulations-reports أعادت HTTP 200 (~347KB) و19 مستندًا على 3 صفحات (بما فيها روابط cdn.mim.gov.sa/u/... وملفات PDF مباشرة مثل invLawAR.pdf وexecutiveregulationsAR.pdf). صفحة الأخبار HTML أعادت 200 (~450KB) و75 رابط خبر؛ sitemap.xml أعاد 200 application/xml كفهرس لـ /ar/sitemap.xml و/en/sitemap.xml (208 رابطًا لكل لغة). الخلاصات /rss.xml و/feed و/atom.xml و/ar/rss.xml و/en/rss.xml كلها 404 ولا توجد <link rel=alternate> للخلاصات. مسارات API أخرى (/api/regulations و/api/regulations-reports و/api/documents و/api/laws و/api/policies و/api/search و/api/services) كلها 404؛ واجهة /api/news فقط هي المتاحة. TLS سليم (شهادة *.mim.gov.sa من GoDaddy، tls_insecure=false) ولا توجد ترويسات إلزامية ولا WAF."
+  },
+  "limits": "الموقع لا ينشر تعاميم في قسم مخصّص؛ التعاميم/الضوابط التنظيمية تظهر ضمن الأخبار/الإعلانات (/api/news) أو مستندات اللوائح والتقارير، لذا يلزم تصنيف العناصر بالكلمات المفتاحية (تعميم/تعاميم/ضوابط/آليات/توجيه/تعليمات) واستبعاد الأخبار المؤسسية والفعاليات. واجهة /api/news تعيد 75 خبرًا فقط (الأحدث إلى 2026-09-16) ولا تحوي حقل URL صريحًا (يبني المستهلك الرابط من slug)؛ الترقيم الافتراضي 9 عناصر وlimit=100 مجرّب ويعيد الكل في صفحة واحدة. قسم اللوائح والتقارير لا يملك واجهة JSON منفصلة (البيانات مضمّنة في HTML على 3 صفحات ?page=2 و?page=3) وروابط الملفات على cdn.mim.gov.sa. لا توجد خلاصة RSS/Atom ولا sitemap أخبار منفصل (sitemap الموقع 208 روابط صغيرة). بعض الخدمات والتعاميم القطاعية تُنشر على منصات تابعة مثل taadeen.sa وindustry.sa وليست ضمن mim.gov.sa. لا حاجة لترويسات خاصة أو TLS fallback."
+}
