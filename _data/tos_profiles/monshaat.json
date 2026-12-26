@@ -1,0 +1,325 @@
+{
+  "id": "monshaat",
+  "authority": "الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع الهيئة العامة للمنشآت الصغيرة والمتوسطة (monshaat.gov.sa وwww.monshaat.gov.sa) عبر _data/fetch_profiles/monshaat.json و_data/authorities.json (method=manual) وdocs/fetch/monshaat.md والسكربتات المشتركة common.py وinspect_websites.py وverify_site_profile.py وmonitor.py وcoverage_audit.py وprobe_authorities.py. robots.txt على المضيفين يعيد HTTP 200 text/plain (2,027 بايت) بقاعدة User-agent: * وتحظر /core/ و/profiles/ و/search/ و/user/login وبعض الملفات/المسارات الإدارية فقط، بلا Crawl-delay؛ جميع المسارات المستخدمة فعلياً أو الموثقة (/ و/ar و/ar/regulations و/ar/news-posts-list و/ar/node/* و/jsonapi/node/regulate و/jsonapi/node/content_type_news و/sitemap.xml و/ar/sitemap-new و/sites/default/files/*.pdf) مسموحة وفق RFC 9309 longest-match. TLS صالح (ssl_verify_result=0) والمضيف يستجيب 200 لـ curl/8.5.0 وChrome/122 وt3meem-archive/1.0 بلا WAF أو ترويسات خاصة. شروط الاستخدام الرسمية (/ar/terms و/en/terms، آخر تحديث 9 أكتوبر 2026) تقول إن البوابة «متاحة لاستخدامك الشخصي» / «available for personal use»، وتمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول»، كما تنص على أنه «يمنع نقل أو نسخ أي من محتويات بوابة الهيئة ...» وتمنع تعديل المحتوى واستنساخ الرسومات/الصور دون موافقة خطية مسبقة. لا يوجد منع صريح بعبارة scraping/crawling/bots، وجميع مسارات robots مسموحة، والأرشيف الحالي لا يحوي أي عنصر أو ملف من monshaat (0 عناصر في circulars/manual_items ولا أصول محلية)، فلا توجد إعادة استضافة علنية قائمة. الحكم conditional بسبب: User-Agent متصفح مزيف (Chrome/122) غير وصفي، وغياب فحص robots/Crawl-delay برمجياً، وعدم وجود شروط API مستقلة لواجهة Drupal JSON:API الرسمية المستخدمة، وخطر حقوق النشر/منع النسخ والنقل إذا أُعيد نشر PDF/HTML كاملاً مستقبلاً، مع insecure_fallback عام غير مفعّل هنا. لا توجد مكوّنات arbiter/bawadir/rufof لهذه الجهة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/monshaat.json — fetch_urls الخمسة (JSON:API regulate + HTML regulations + JSON:API news + HTML news-posts-list + sitemap.xml)",
+      "strategy": "json-api",
+      "urls": [
+        "https://monshaat.gov.sa/",
+        "https://monshaat.gov.sa/jsonapi",
+        "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/regulations",
+        "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/news-posts-list",
+        "https://monshaat.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://monshaat.gov.sa/robots.txt وhttps://www.monshaat.gov.sa/robots.txt كلاهما HTTP 200 text/plain (2,027 بايت، بلا Last-Modified) بمجموعة User-agent: * فقط بلا Crawl-delay وبلا توجيه Sitemap. القواعد: Allow فقط لـ /core/*.css|js|gif|jpg|jpeg|png|svg$ أو ? و/profiles/*.css|js|صور؛ وDisallow لـ /core/ و/profiles/ و/README.md و/web.config و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/user/register و/user/password و/user/login و/user/logout و/media/oembed و/*/media/oembed وصيغ /index.php/* لها. وفق RFC 9309 longest-match: المسارات المستخدمة / و/ar/redirect/ و/jsonapi/node/regulate?... و/jsonapi/node/content_type_news?... و/ar/regulations و/ar/news-posts-list و/sitemap.xml (يحوّل 302/200 إلى /ar/sitemap.xml) لا تطابق أي Disallow؛ فقاعدة Allow الافتراضية (عدم وجود Disallow مطابق) تجعلها Allowed لكل UA مطابق لـ * بما فيه common.UA (Chrome/122) وأي وكيل آخر. الطلبات الحية 200: / → /ar HTML 164,570 بايت؛ /jsonapi → /ar/jsonapi application/vnd.api+json 143,087 بايت لكن data=[] (خلافاً لذكر البروفايل 1013 نوع مورد)؛ /jsonapi/node/regulate → /ar/jsonapi/node/regulate 104,469 بايت و18 عنصراً؛ /ar/regulations HTML 139,194 بايت؛ /jsonapi/node/content_type_news → /ar/jsonapi/node/content_type_news 1,601,562 بايت و49 عنصراً مع links.next إلى page[offset]=50؛ /ar/news-posts-list HTML 141,147 بايت؛ /sitemap.xml → /ar/sitemap.xml text/xml 255,602 بايت و1,145 <loc> منها 1,117 /ar/node. TLS ssl_verify_result=0، ولا WAF: جميع الطلبات 200 أيضاً مع curl/8.5.0 وt3meem-archive/1.0.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms",
+        "https://monshaat.gov.sa/en/terms",
+        "https://monshaat.gov.sa/ar/policy",
+        "https://monshaat.gov.sa/en/policy",
+        "https://monshaat.gov.sa/ar/node/495546",
+        "https://monshaat.gov.sa/en/node/495546",
+        "https://monshaat.gov.sa/ar/node/12267",
+        "https://monshaat.gov.sa/en/node/12267",
+        "https://monshaat.gov.sa/ar/node/12768"
+      ],
+      "terms_findings": "شروط الاستخدام الرسمية /ar/terms (HTTP 200 HTML 149,332 بايت، آخر تحديث 9 أكتوبر 2026) و/en/terms (Acceptable Use Policy، HTTP 200 HTML 138,184 بايت): «هذه البوابة الإلكترونية للهيئة العامة للمنشآت الصغيرة والمتوسطة ... متاحة لاستخدامك الشخصي» / «is available for personal use». وفي «القيود على الاستخدام» تمنع: «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية للبوابة» (الإنجليزية: «Using any means, program or procedure to interrupt or attempt to interrupt the proper operation of the portal» و«Taking any action that places an unreasonable, large, or inappropriately heavy load on the portal infrastructure»). وفي «استخدام الروابط» تنص: «... يمنع نقل أو نسخ أي من محتويات بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة أو إنشاء أي روابط إلكترونية خاصة بها أو عرض أي منها في إطار» (الإنجليزية: «Except as mentioned below, it is prohibited to transfer or copy any of the contents of Monsha’at portal, create links to it or display any of the links in a frame»)، مع السماح بوضع روابط للموقع في مواقع أخرى لا تتعارض أهدافها. وفي «حقوق الملكية»: «يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة. كما أن الرسومات والصور في هذه البوابة محمية بموجب حقوق النشر، ولا يجوز استنساخها أو استغلالها بأي طريقة كانت دون موافقة خطية مسبقة من الهيئة العامة للمنشآت الصغيرة والمتوسطة» (الإنجليزية: «You are strictly prohibited from changing any part of the portal. Moreover, graphics and photos in the portal are protected under copyrights and may not be copied or utilized in any way without the prior written consent of Monsha’at in Saudi Arabia»). لا يوجد نص صريح يمنع scraping/crawling/bots/data mining بعبارة مباشرة، لكن «الاستخدام الشخصي» ومنع «نقل أو نسخ أي من محتويات البوابة» يقيّدان إعادة النشر العلني أو الاستخدام التجاري الكامل. سياسة إخلاء المسؤولية /ar/node/495546 (HTTP 200 HTML 133,115 بايت، آخر تحديث 27 أكتوبر 2026) تنفي الضمانات والمسؤولية عن الاعتماد على المحتوى ولا تمنع الحصد. إشعار الخصوصية /ar/policy (HTTP 200 HTML 150,758 بايت) للبيانات الشخصية ولا يضيف منع حصد. سياسة استخدام البيانات المفتوحة /ar/node/12267 و/en/node/12267 (HTTP 200) تخص البيانات المفتوحة وتقول: «تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة وكذلك الشروط والالتزامات والقيود المفروضة على المستخدم»؛ ليست ترخيصاً للأخبار أو الأنظمة/اللوائح أو ملفات PDF. صفحة /ar/node/12768 (البيانات المفتوحة) تذكر واجهة Real Time API على pservices.monshaat.gov.sa لكنها غير مستخدمة في البروفايل أو أي سكربت. لا توجد شروط API مستقلة، وJSON:API هي واجهة Drupal الرسمية للقراءة على نفس المضيف وليست SharePoint _api أو _next/data أو Strapi أو search proxy.",
+      "issues": [
+        "User-Agent المستخدم من common.py هو متصفح مزيف «Mozilla/5.0 ... Chrome/122.0 Safari/537.36» غير وصفي ولا يذكر t3meem أو جهة اتصال؛ البروفايل لا يضيف ترويسة UA مخصصة",
+        "شروط الاستخدام تقصر البوابة على الاستخدام الشخصي وتمنع «نقل أو نسخ أي من محتويات البوابة» وتشترط موافقة خطية مسبقة لاستنساخ/استغلال الرسومات والصور؛ أي أرشفة علنية كاملة للنصوص/HTML/PDF مستقبلاً قد تتعارض معها",
+        "لا توجد شروط API مستقلة لواجهة JSON:API الرسمية؛ استخدامها المعتدل للقراءة مقبول مبدئياً لكن يجب عدم إعادة نشر المحتوى كاملاً أو الضغط عليها بطلبات كثيرة",
+        "لا يقوم البروفايل أو common.py/inspect_websites.py/verify_site_profile.py بفحص robots.txt أو فرض Crawl-delay برمجياً (السماح الحالي ناتج من عدم وجود Disallow مطابق فقط)",
+        "سردية البروفايل تذكر أن /jsonapi يعيد 1013 نوع مورد، بينما الفحص الحي أعاد /jsonapi → /ar/jsonapi بـ data=[] (143,087 بايت)؛ لا يؤثر على واجهتي regulate/news المستخدمتين لكنه وصف غير مطابق للواقع"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "_data/fetch_profiles/monshaat.json — discovered.circular_urls (ملفات PDF على www.monshaat.gov.sa وصفحات /ar/node) وdocs/fetch/monshaat.md — روابط فقط",
+      "strategy": "static-pdf",
+      "urls": [
+        "https://www.monshaat.gov.sa/sites/default/files/2026-01/Regulation%20of%20the%20Initiative%20for%20Refunding%20Government%20Fees_Revised_Revised_Version%202.0_0.pdf",
+        "https://www.monshaat.gov.sa/sites/default/files/2022-01/SMEs-reg.pdf",
+        "https://monshaat.gov.sa/ar/regulations",
+        "https://monshaat.gov.sa/ar/node/427326",
+        "https://monshaat.gov.sa/ar/node/536384",
+        "https://monshaat.gov.sa/ar/news-posts-list",
+        "https://monshaat.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.monshaat.gov.sa/robots.txt HTTP 200 text/plain (2,027 بايت) بنفس قواعد monshaat.gov.sa: User-agent: *، Disallow لـ /core/ و/profiles/ و/search/ والمسارات الإدارية فقط، بلا Crawl-delay. المسارات /sites/default/files/*.pdf و/ar/regulations و/ar/node/* و/ar/news-posts-list و/sitemap.xml لا تطابق أي Disallow وفق RFC 9309 longest-match فهي Allowed. الفحص الحي: ملفا PDF أعادا HTTP 200 application/pdf (204,575 و163,537 بايت، TLS ssl_verify_result=0) و/ar/node/427326 و/ar/node/536384 أعادا 200 HTML (110,934 و141,325 بايت). لا تنزّل السكربتات ملفات PDF آلياً (EXCLUDE_EXT في inspect_websites.py يشمل .pdf) وهذه الروابط في discovered فقط.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms",
+        "https://monshaat.gov.sa/en/terms",
+        "https://monshaat.gov.sa/ar/node/12267",
+        "https://monshaat.gov.sa/ar/node/495546"
+      ],
+      "terms_findings": "شروط الاستخدام تنص: «يمنع نقل أو نسخ أي من محتويات بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة...» و«البوابة ... متاحة لاستخدامك الشخصي» و«يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة... ولا يجوز استنساخها أو استغلالها بأي طريقة كانت دون موافقة خطية مسبقة». ملفات PDF للوائح والأنظمة وصفحات /ar/node مشمولة بهذه القيود (سياسة البيانات المفتوحة لا ترخصها). الأرشيف الحالي لا يحوي أي ملف أو عنصر monshaat، لذا لا توجد إعادة استضافة قائمة الآن، لكن حفظ/إعادة نشر PDF أو لقطات HTML كاملة علناً مستقبلاً قد يخالف منع النقل/النسخ والاستخدام الشخصي.",
+      "issues": [
+        "إعادة استضافة PDF كامل أو لقطة HTML/نص كامل علناً قد تخالف «يمنع نقل أو نسخ أي من محتويات البوابة» و«الاستخدام الشخصي» وقيود حقوق النشر",
+        "روابط PDF تحت المضيف www.monshaat.gov.sa وروابط الصفحات/jsonapi تحت monshaat.gov.sa؛ كلاهما مسموح robots.txt لكن يجب إبقاؤها روابط مصدر مع إسناد الجهة",
+        "لا توجد أصول/ملفات monshaat محلية في المستودع حالياً (لا assets/ ولا عناصر في circulars.json/manual_items.json)"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": ".opencode/skills/t3meem-expand/scripts/common.py — طبقة HTTP المشتركة (fetch_page/_curl_once) لجلب monshaat",
+      "strategy": "http-client",
+      "urls": [
+        "https://monshaat.gov.sa/robots.txt",
+        "https://monshaat.gov.sa/",
+        "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/regulations",
+        "https://monshaat.gov.sa/ar/news-posts-list",
+        "https://monshaat.gov.sa/sitemap.xml",
+        "https://monshaat.gov.sa/ar/terms",
+        "https://www.monshaat.gov.sa/sites/default/files/2022-01/SMEs-reg.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "common.fetch_page لا يقرأ robots.txt ولا يفرضه؛ يستخدم UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» مع ترويسات Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1، retries=1، timeout 30-35s، وكاش TTL=900 ثانية. هذا UA ضمن User-agent: * في robots.txt (HTTP 200، 2,027 بايت) وكل المسارات التي يجلبها مسموحة وفق RFC 9309 (لا Disallow مطابق لها، ولا Crawl-delay). TLS على monshaat.gov.sa وwww.monshaat.gov.sa صالح (ssl_verify_result=0) ولم يُرصد استخدام -k لهذا الموقع؛ insecure_fallback=True قد يسقط إلى curl -k فقط عند فشل شهادة ولم يحدث هنا.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms",
+        "https://monshaat.gov.sa/en/terms"
+      ],
+      "terms_findings": "الوصول المعتدل لصفحات JSON:API/HTML العامة لا يخالف منع اعتراض التشغيل أو التحميل غير المعقول في الشروط، لكن الطبقة لا تفحص robots.txt برمجياً ولا تلتزم بـ Crawl-delay، وتستخدم UA متصفح مزيف غير وصفي. الشروط تقصر الاستخدام على الاستخدام الشخصي وتمنع نقل/نسخ محتويات البوابة، لذا يجب أن يبقى أي حفظ/نشر لاحق link-only أو بإذن كتابي.",
+      "issues": [
+        "User-Agent متصفح مزيف (Chrome/122) بلا هوية t3meem أو جهة اتصال",
+        "غياب فحص robots.txt وتطبيق RFC 9309 longest-match وCrawl-delay برمجياً",
+        "insecure_fallback=True يتيح curl -k صامتاً عند أي خطأ TLS مستقبلاً (غير مفعّل لـ monshaat لأن الشهادة سليمة)",
+        "الكاش في /tmp فقط (TTL=900s) وليس إعادة نشر؛ لا حد معدل صريح لكل مضيف"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي لبروفايل monshaat",
+      "strategy": "json-api",
+      "urls": [
+        "https://monshaat.gov.sa/",
+        "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/regulations",
+        "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/news-posts-list",
+        "https://monshaat.gov.sa/sitemap.xml",
+        "https://monshaat.gov.sa/ar/node/13474"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "inspect_websites._profile_sources يقرأ fetch_urls الخمسة من البروفايل، و_inspect_authority يجلب المصدر الأول الناجح ثم بقية المصادر تسلسلياً عبر common.fetch_page، ثم يتبع حتى صفحتين داخليتين مكتشفتين (follow=2، هنا /ar/node/13474 و/ar/regulations في السجل الحالي). جميع هذه المسارات لا تطابق أي Disallow في robots.txt (HTTP 200، 2,027 بايت، User-agent: *، بلا Crawl-delay) فهي Allowed وفق RFC 9309. لا يوجد فحص robots برمجياً. السجل الحالي _data/inspection_state.json (checked 2026-12-22T01:55:19) status=ok، http_status=200، pages=[/ar، /ar/node/13474، /ar/regulations]، circular_links=0، new=[]، tls_insecure=false.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms",
+        "https://monshaat.gov.sa/en/terms"
+      ],
+      "terms_findings": "الفحص الدوري المعتدل (5 مصادر بروفايل + حتى صفحتين، طلبات متسلسلة لكل جهة، بلا تنزيل PDF لأن EXCLUDE_EXT) لا يلامس منع التحميل غير المعقول ولا يعترض التشغيل. لكنه لا يفحص robots.txt/Crawl-delay ويستخدم UA متصفح مزيف، ولا ينشر محتوى؛ أي إضافة عنصر لاحقاً يجب أن تلتزم بقيود النسخ/النقل والاستخدام الشخصي في الشروط.",
+      "issues": [
+        "لا يفحص robots.txt/Crawl-delay قبل الجلب",
+        "threads=12 على مستوى جميع الجهات في monitor.run مع follow=2؛ الطلبات لكل جهة متسلسلة لكن بلا فاصل زمني صريح",
+        "يرث UA المزيف common.UA وinsecure_fallback العام"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py --live — الإثبات الحي لمصادر بروفايل monshaat",
+      "strategy": "live-proof",
+      "urls": [
+        "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/regulations",
+        "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+        "https://monshaat.gov.sa/ar/news-posts-list",
+        "https://monshaat.gov.sa/sitemap.xml"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصادر الخمسة (sources[:6]) مسموحة في robots.txt (HTTP 200، User-agent: *، Disallow لـ /core/ و/profiles/ و/search/ فقط، بلا Crawl-delay) وفق RFC 9309. التشغيل الحي الفعلي أعاد: [OK ] monshaat (الهيئة العامة لمنشآت الصغيرة والمتوسطة (منشآت)) | http=200 bytes=104469 candidates=0 kw=0؛ PROFILES: total=1 passed=1 failed=0 live=True. لا يفحص robots برمجياً ويستخدم كاشاً مؤقتاً force=True.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms"
+      ],
+      "terms_findings": "5 طلبات GET فقط لكل إثبات ولا ينزّل PDF؛ الحمل خفيف ولا يخالف منع التحميل غير المعقول، لكنه يرث UA المزيف ولا يفحص robots/Crawl-delay.",
+      "issues": [
+        "لا فحص robots.txt برمجياً",
+        "force=True يتجاوز الكاش (5 طلبات فقط لكل إثبات، مقبول حجمياً)",
+        "يرث UA Chrome/122 المزيف من common.py"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "_data/authorities.json listing + probe_authorities.py + inspection_state.json/authority_probe.json — فحص الإدراج monshaat.gov.sa",
+      "strategy": "html-listing",
+      "urls": [
+        "https://monshaat.gov.sa/",
+        "https://monshaat.gov.sa/ar",
+        "https://monshaat.gov.sa/ar/sitemap-new"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://monshaat.gov.sa/robots.txt HTTP 200 text/plain 2,027 بايت (User-agent: *، لا Disallow لـ / أو /ar أو /ar/sitemap-new، ولا Crawl-delay). الفحص الحي: / → 200 النهائي /ar HTML 164,546-164,570 بايت؛ /ar/sitemap-new → 200 text/html 329,458 بايت (صفحة HTML وليست feed) وكلاهما Allowed وفق RFC 9309. authority_probe.json يسجل monshaat ok=true http_status=200 tls_insecure=false kw_hits=0 pdf_links=2 candidates=[] feeds=[https://monshaat.gov.sa/ar/sitemap-new] capability=page-no-circ؛ probe_authorities.py يجلب feeds المكتشفة للتحقق منها حتى بدون --update-feeds.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms",
+        "https://monshaat.gov.sa/en/terms"
+      ],
+      "terms_findings": "جلب الصفحة الرئيسية وفحص الإدراج المعتدل لا يخالف الشروط؛ لا CAPTCHA/تسجيل دخول/paywall ولا WAF. الصفحة الرئيسية تعرض روابط سياسة الاستخدام وإشعار الخصوصية وسياسة إخلاء المسؤولية. لكن probe/listing يستخدم UA متصفح مزيف ولا يفحص robots.",
+      "issues": [
+        "لا فحص robots.txt برمجياً",
+        "probe_authorities.py يجلب hint /ar/sitemap-new (HTML وليس feed) ضمن محاولة التحقق من الخلاصات؛ مسموح لكنه طلب إضافي غير ضروري",
+        "مدخل authorities.json method=manual ويعتمد على sweep_log/inspection_state للحداثة ولا يذكر أن للبروفايل مصادر آلية متعددة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "coverage_audit.py + _data/sweep_log.json + _data/coverage.json — سجل يدوي auth:monshaat بلا اتصال شبكي",
+      "strategy": "manual-ledger",
+      "urls": [
+        "https://monshaat.gov.sa/"
+      ],
+      "robots": "not-applicable",
+      "robots_evidence": "coverage_audit.py لا يجري أي طلب HTTP إلى monshaat.gov.sa/www.monshaat.gov.sa؛ يقرأ _data/sweep_log.json و_data/inspection_state.json و_data/coverage.json فقط. مدخل auth:monshaat في coverage.json (checked 2026-12-21، candidates=1، excluded=1، gaps=0) وsweep_log.authorities.monshaat (checked 2026-12-21، found=[]، notes «لا تعاميم داخل النافذة.») يطابق الفحص الآلي الناجح 2026-12-22. رابط الإدراج https://monshaat.gov.sa/ مسموح في robots.txt على أي حال.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://monshaat.gov.sa/ar/terms"
+      ],
+      "terms_findings": "لا ينفذ طلب شبكي ولا يعيد نشر محتوى؛ السجل اليدوي يؤكد عدم وجود عناصر monshaat في الأرشيف حالياً. لا يخالف أي بند.",
+      "issues": [
+        "لا مخالفة فعلية؛ السجل اليدوي لا يحمل رابط أي بند/تاريخ فحص شروط الاستخدام (يمكن إضافة تاريخ المراجعة)"
+      ],
+      "severity": "none"
+    }
+  ],
+  "findings": [
+    "النطاق والمضيفات: monshaat.gov.sa (صفحات HTML وJSON:API وsitemap) وwww.monshaat.gov.sa (ملفات PDF تحت /sites/default/files/). كلاهما يخدم نفس robots.txt (HTTP 200 text/plain 2,027 بايت). لا توجد مضيفات أخرى مستخدمة؛ pservices.monshaat.gov.sa مذكور في صفحة البيانات المفتوحة كواجهة Real Time API فقط ولا يستخدمه البروفايل أو أي سكربت. لا SharePoint _api ولا _next/data ولا Strapi ولا search proxy.",
+    "جرد المسارات الحية: / → 302/200 إلى /ar (164,570 بايت)؛ /jsonapi → /ar/jsonapi application/vnd.api+json 143,087 بايت (data=[]، بخلاف ذكر 1013 نوع مورد في summary)؛ /jsonapi/node/regulate?... → /ar/jsonapi/node/regulate 104,469 بايت و18 عنصراً (أحدثها 2026-11-26 برابط PDF)؛ /ar/regulations HTML 139,194 بايت و4 روابط PDF مباشرة مع ترقيم ?page=0/1؛ /jsonapi/node/content_type_news?... → /ar/jsonapi/node/content_type_news 1,601,562 بايت و49 عنصراً في الصفحة الأولى مع links.next إلى page[offset]=50&page[limit]=50؛ /ar/news-posts-list HTML 141,147 بايت؛ /sitemap.xml → /ar/sitemap.xml text/xml 255,602 بايت و1,145 <loc> منها 1,117 /ar/node؛ /ar/node/427326 و/ar/node/536384 و/ar/node/13474 صفحات HTML 200؛ /ar/sitemap-new HTML 329,458 بايت (hint من probe)؛ وملفا PDF /sites/default/files/2026-01/Regulation%20...%202.0_0.pdf (204,575 بايت) و/sites/default/files/2022-01/SMEs-reg.pdf (163,537 بايت) يعيدان 200 application/pdf.",
+    "لا خلاصات RSS/Atom صالحة ولا مدخل monshaat في _data/feeds.json (6 خلاصات لجهات أخرى فقط). حسب docs/fetch/monshaat.md: rss.xml و/ar/rss.xml يعيدان 500، و/feed و/atom.xml و/ar/feed و/api و/ar/circulars تعيد 404/500. لا يوجد قسم تعاميم منفصل.",
+    "robots.txt على monshaat.gov.sa وwww.monshaat.gov.sa: HTTP 200 text/plain 2,027 بايت، مجموعة User-agent: * فقط. Allow فقط لأنماط /core/*.css|js|صور و/profiles/*.css|js|صور؛ Disallow: /core/ و/profiles/ و/README.md و/web.config و/admin/ و/comment/reply/ و/filter/tips و/node/add/ و/search/ و/user/register و/user/password و/user/login و/user/logout و/media/oembed و/*/media/oembed وصيغ /index.php/* لها. لا توجد قاعدة Disallow تطابق أي مسار مستخدم (/، /ar، /jsonapi/*، /ar/regulations، /ar/news-posts-list، /ar/node/*، /sitemap.xml، /ar/sitemap-new، /sites/default/files/*.pdf) وفق RFC 9309 longest-match؛ جميعها Allowed لكل UA ضمن *. لا يوجد Crawl-delay ولا Sitemap directive.",
+    "التحقق الحي للتشغيل: TLS صالح ssl_verify_result=0 لجميع الطلبات بلا -k؛ لا WAF ولا ترويسات إلزامية: Chrome/122 وcurl/8.5.0 وt3meem-archive/1.0 أعادوا 200 لـ /robots.txt و/jsonapi/node/regulate و/ar/terms. لا CAPTCHA/تسجيل دخول/paywall ولا انتحال Googlebot.",
+    "شروط الاستخدام الرسمية موجودة في تذييل الموقع: https://monshaat.gov.sa/ar/terms (سياسة الاستخدام، HTTP 200 HTML 149,332 بايت، آخر تحديث 9 أكتوبر 2026) وhttps://monshaat.gov.sa/en/terms (Acceptable Use Policy، HTTP 200 HTML 138,184 بايت). تنص على أن البوابة «متاحة لاستخدامك الشخصي» / «available for personal use»، وتمنع «استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح للبوابة» و«القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية»، وتقول «يمنع نقل أو نسخ أي من محتويات بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة أو إنشاء أي روابط إلكترونية خاصة بها أو عرض أي منها في إطار»، وتسمح بوضع روابط للموقع في مواقع أخرى غير متعارضة.",
+    "بند «حقوق الملكية» في الشروط ينص: «يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة. كما أن الرسومات والصور في هذه البوابة محمية بموجب حقوق النشر، ولا يجوز استنساخها أو استغلالها بأي طريقة كانت دون موافقة خطية مسبقة من الهيئة». لا يرد منع صريح بكلمة scraping/crawling/bots/data mining، لكن بند الاستخدام الشخصي ومنع نقل/نسخ أي من محتويات البوابة يقيّدان إعادة النشر العلني الكامل أو الاستخدام التجاري.",
+    "صفحة سياسة إخلاء المسؤولية https://monshaat.gov.sa/ar/node/495546 (HTTP 200 HTML 133,115 بايت، آخر تحديث 27 أكتوبر 2026) و/en/node/495546 (HTTP 200 HTML 128,541 بايت) تنفي الضمانات والمسؤولية عن الاعتماد على المحتوى ولا تضيف حظر حصد. إشعار الخصوصية /ar/policy و/en/policy (HTTP 200) للبيانات الشخصية ولا يحظر الحصد. صفحة /ar/SLA (اتفاقية مستوى الخدمة) و/ar/node/12669 (سياسة الجودة) و/ar/node/339609 (سياسة سهولة الوصول) و/ar/eparticipation/alastratyjyt-walsyasat-walanzmt (فهرس السياسات) و/ar/node/12768 (البيانات المفتوحة) و/ar/node/13961 (يحوّل إلى /ar/node/8883 بوابة الموردين) كلها HTTP 200 وليست شروط استخدام للحصد.",
+    "سياسة استخدام البيانات المفتوحة /ar/node/12267 و/en/node/12267 (HTTP 200) تقول «تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة وكذلك الشروط والالتزامات والقيود المفروضة على المستخدم» وتتطلب صيغاً مقروءة آلياً وإتاحة مجانية؛ تخص البيانات المفتوحة وليست ترخيصاً للوائح/الأنظمة أو الأخبار أو ملفات PDF. صفحة /ar/node/12768 (البيانات المفتوحة) تذكر واجهة Real Time API على pservices.monshaat.gov.sa غير المستخدمة.",
+    "سلوك الجالب: common.UA = «Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0 Safari/537.36» متصفح مزيف غير وصفي ولا يذكر t3meem؛ البروفايل headers=[] فلا يضيف هوية. لا قراءة لـ robots.txt ولا تطبيق Crawl-delay برمجياً في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/probe_authorities.py. TLS يتحقق طبيعياً دون -k ولا WAF؛ insecure_fallback=True عام وغير مفعّل هنا. الوتيرة منخفضة: 5 مصادر بروفايل + حتى صفحتين مكتشفتين، كاش TTL=900s، retries=1، timeout 30-35s، معالجة مصادر الجهة تسلسلياً، EXCLUDE_EXT يمنع تنزيل PDF تلقائياً، monitor threads=12 على مستوى كل الجهات.",
+    "واجهتا JSON:API (/jsonapi/node/regulate و/jsonapi/node/content_type_news) هما واجهتا Drupal العامّتان للقراءة على نفس المضيف، وليستا SharePoint _api أو _next/data أو Strapi أو search proxy. لا توجد شروط API مستقلة؛ تسري شروط الاستخدام العامة. الاستخدام الحالي معتدل (طلب واحد لكل endpoint + اتباع links.next) لكن يجب تجنب الضغط أو إعادة نشر المحتوى كاملاً.",
+    "الأرشيف الحالي: لا يحوي _data/circulars.json (50 عنصراً) ولا _data/manual_items.json (29 عنصراً) أي عنصر مصدره monshaat.gov.sa/www.monshaat.gov.sa، ولا توجد أصول/ملفات محلية (assets غير موجود). البروفايل يحفظ روابط وبيانات وصفية فقط؛ لذلك لا توجد إعادة استضافة علنية قائمة الآن (لا أساس noncompliant)، لكن أي تنزيل ونشر علني لاحق لملفات PDF أو لقطات HTML/نصوص كاملة يتطلب مراعاة منع النقل/النسخ والاستخدام الشخصي.",
+    "المجمّعات: monshaat غير موجود في _data/bawadir_window.json (1,478 عنصرًا لمجموعة regulators لا تشمل monshaat)، ولا في _data/arbiter_items.json (21 عنصرًا لجهات أخرى)، ولا في _data/watch_state.json (sama/ia/moj/momah/hrsd فقط)؛ ذكر monshaat الوحيد في bawadir_window هو رابط خبر في saudieng.sa وليس عنصراً للجهة. لذلك لا توجد مكوّنات arbiter/bawadir/rufof ضمن هذا التدقيق ولا خرق GLOBAL/SHARED مرتبط بهذه الجهة."
+  ],
+  "required_changes": [
+    "استبدال common.UA المزيف (Chrome/122) بوكيل وصفي صادق مثل «t3meem-archive/1.0 (+رابط/بريد تواصل)» يوضح الغرض وجهة الاتصال، وعدم انتحال متصفح؛ المضيف لا يحجب الوكيل الصادق (t3meem-archive/1.0 أعاد 200).",
+    "إضافة قراءة robots.txt وتطبيق RFC 9309 longest-match وCrawl-delay برمجياً قبل كل طلب في common.fetch_page (ولكل مضيف)، واستعماله في inspect_websites.py وverify_site_profile.py وmonitor.py وprobe_authorities.py، مع تخطي أي مسار Disallowed وتسجيل ذلك.",
+    "الإبقاء على النشر link-only: عدم إعادة استضافة ملفات PDF كاملة أو لقطات HTML/نصوص كاملة علناً دون موافقة خطية مسبقة من الهيئة، والاكتفاء ببيانات وصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد «الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)» وعدم تعديل المحتوى أو الإيحاء برعاية رسمية، والالتزام بالاستخدام الشخصي غير التجاري وفق الشروط.",
+    "عدم استخدام الرسومات/الصور من الموقع إلا بموافقة خطية مسبقة، وعدم تعديل أي محتوى منسوخ؛ أي أرشفة كاملة مستقبلية تستلزم التواصل مع Info@monshaat.gov.sa لطلب إذن مكتوب وتوثيقه.",
+    "تقصير/تعطيل السقوط الصامت إلى curl -k في common.py لـ monshaat (الشهادة سليمة ssl_verify_result=0)، أو توثيقه وقصره على مضيفين بشهادة ناقصة معروفة.",
+    "إضافة حد معدل مهذب/فاصل زمني لكل مضيف والاكتفاء بالحقول اللازمة من JSON:API وعدم الزحف الكامل لـ sitemap.xml (1,145 رابطاً) أو لكل صفحات news (links.next) إلا عند الحاجة وفي حدود النافذة.",
+    "تصحيح وصف /jsonapi في البروفايل (يعيد data=[] بعد التحويل إلى /ar/jsonapi) وعدم الاعتماد على ذكر 1013 نوع مورد؛ واعتبار JSON:API واجهة عامة بلا شروط API مستقلة وتطبيق أخف استخدام ممكن."
+  ],
+  "mitigations": [
+    "الحجم الحالي منخفض: 5 مصادر للبروفايل فقط لكل دورة، طلب واحد لكل endpoint مع اتباع links.next عند الحاجة، كاش TTL=900 ثانية، retries=1، timeout 30-35s، ومعالجة مصادر الجهة تسلسلياً؛ لا تنزيل آلي لملفات PDF (EXCLUDE_EXT).",
+    "الإبقاء على التحقق الصارم من TLS دون -k (ssl_verify_result=0 في كل الفحوص)، وعدم تفعيل insecure_fallback لـ monshaat.",
+    "الاحتفاظ بالأرشيف الحالي link-only لـ monshaat (0 عناصر و0 أصول محلية) ومراجعة الشروط قبل أي إضافة: عدم نشر PDF/HTML كامل علناً؛ أي نشر مستقبلي يبقى مقتطفاً قصيراً + رابط المصدر + إسناد الجهة وبإذن كتابي إذا لزم.",
+    "إبراز إسناد «الهيئة العامة للمنشآت الصغيرة والمتوسطة (منشآت)» ورابط المصدر الرسمي (monshaat.gov.sa) في أي عرض مستقبلي، وعدم الإيحاء برعاية رسمية أو استخدام تجاري.",
+    "عدم استخدام/إعادة نشر بيانات pservices.monshaat.gov.sa Real Time API (غير مستخدمة أصلاً) إلا وفق سياسة البيانات المفتوحة وترخيصها؛ والاكتفاء حالياً بـ monshaat.gov.sa فقط.",
+    "مراجعة robots.txt (2,027 بايت، بلا Crawl-delay) وشروط الاستخدام (آخر تحديث 9 أكتوبر 2026) وسياسة إخلاء المسؤولية (27 أكتوبر 2026) وسياسة البيانات المفتوحة دورياً وتسجيل تاريخ المراجعة في _data/sweep_log.json، والاستمرار بلا أي اعتماد على arbiter/bawadir/rufof لهذه الجهة."
+  ],
+  "evidence": [
+    {
+      "url": "https://monshaat.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /core/*.css$\n...\nDisallow: /core/\nDisallow: /profiles/\n...\nDisallow: /search/\nDisallow: /user/login\nDisallow: /user/logout\nDisallow: /media/oembed\nDisallow: /*/media/oembed",
+      "note": "HTTP 200 text/plain 2,027 بايت على monshaat.gov.sa وwww.monshaat.gov.sa؛ بلا Crawl-delay وبلا Sitemap directive. لا قاعدة Disallow تطابق / أو /ar أو /jsonapi/* أو /ar/regulations أو /ar/news-posts-list أو /ar/node/* أو /sitemap.xml أو /ar/sitemap-new أو /sites/default/files/*.pdf؛ كلها Allowed وفق RFC 9309 longest-match لمجموعة *."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/terms",
+      "quote": "هذه البوابة الإلكترونية للهيئة العامة للمنشآت الصغيرة والمتوسطة بالمملكة العربية السعودية (التي يشار إليها هنا بعبارة\"بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة\" أو \"البوابة\") متاحة لاستخدامك الشخصي.",
+      "note": "HTTP 200 HTML 149,332 بايت، سياسة الاستخدام، آخر تحديث 9 أكتوبر 2026؛ تقصر البوابة على الاستخدام الشخصي. الإنجليزية /en/terms: «is available for personal use» (Acceptable Use Policy، HTTP 200 HTML 138,184 بايت)."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/terms",
+      "quote": "استخدام أي وسيلة أو برنامج أو إجراء لاعتراض أو محاولة اعتراض التشغيل الصحيح لبوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة. القيام بأي إجراء يفرض حملاً غير معقول أو كبير أو بصورة غير مناسبة على البنية التحتية لبوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة.",
+      "note": "قسم «القيود على الاستخدام»؛ الإنجليزية: «Using any means, program or procedure to interrupt or attempt to interrupt the proper operation of the portal» و«Taking any action that places an unreasonable, large, or inappropriately heavy load on the portal infrastructure». لا يذكر scraping/crawling/bots صراحةً."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/terms",
+      "quote": "استخدام الروابط إلى بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة باستثناء ما هو وارد أدناه، يمنع نقل أو نسخ أي من محتويات بوابة الهيئة العامة للمنشآت الصغيرة والمتوسطة أو إنشاء أي روابط إلكترونية خاصة بها أو عرض أي منها في إطار.",
+      "note": "قسم «استخدام الروابط»؛ يمنع نقل/نسخ أي من محتويات البوابة بينما يسمح بوضع روابط للموقع في مواقع أخرى غير متعارضة. الإنجليزية: «Except as mentioned below, it is prohibited to transfer or copy any of the contents of Monsha’at portal, create links to it or display any of the links in a frame»."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/terms",
+      "quote": "يمنع منعاً باتاً أي تعديل لأي من محتويات البوابة. كما أن الرسومات والصور في هذه البوابة محمية بموجب حقوق النشر، ولا يجوز استنساخها أو استغلالها بأي طريقة كانت دون موافقة خطية مسبقة من الهيئة العامة للمنشآت الصغيرة والمتوسطة بالمملكة العربية السعودية.",
+      "note": "قسم «حقوق الملكية»؛ الإنجليزية: «You are strictly prohibited from changing any part of the portal. Moreover, graphics and photos in the portal are protected under copyrights and may not be copied or utilized in any way without the prior written consent of Monsha’at in Saudi Arabia»."
+    },
+    {
+      "url": "https://monshaat.gov.sa/en/terms",
+      "quote": "The Small and Medium Enterprises General Authority (Monsha'at) website, hereinafter referred to as “Monsha’at portal” or “the portal”, is available for personal use. ... Using any means, program or procedure to interrupt or attempt to interrupt the proper operation of the portal. ... Taking any action that places an unreasonable, large, or inappropriately heavy load on the portal infrastructure.",
+      "note": "HTTP 200 HTML 138,184 بايت، Acceptable Use Policy (AUP)، latest changed date 9 October 2026؛ تأكيد إنجليزي للاستخدام الشخصي ومنع الاعتراض/التحميل غير المعقول."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/node/495546",
+      "quote": "تبذل الهيئة العامة للمنشآت الصغيرة والمتوسطة «منشآت» العناية اللازمة لضمان دقة المعلومات والخدمات المنشورة عبر موقعها الإلكتروني ... إلا أنها لا تقدم أي ضمان، صريحًا أو ضمنيًا، بشأن اكتمال تلك المعلومات أو دقتها أو ملاءمتها لأي غرض محدد.",
+      "note": "HTTP 200 HTML 133,115 بايت، سياسة إخلاء المسؤولية، آخر تحديث 27 أكتوبر 2026؛ /en/node/495546 HTTP 200 HTML 128,541 بايت. تنفي الضمانات والمسؤولية ولا تحظر الحصد."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/policy",
+      "quote": "تدرك الهيئة العامة للمنشآت الصغيرة والمتوسطة \"منشآت\" أهمية خصوصية وحماية بياناتك، وتضع سرية بيانات مستخدميها وزوارها على رأس قائمة الأولويات",
+      "note": "HTTP 200 HTML 150,758 بايت، إشعار الخصوصية؛ /en/policy HTTP 200 HTML 141,380 بايت. يخص البيانات الشخصية ولا يمنع الوصول الآلي أو إعادة النشر."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/node/12267",
+      "quote": "1.7. ترخيص البيانات المفتوحة في المملكة: تخضع البيانات المفتوحة لترخيص يحدد الأساس النظامي لاستخدام البيانات المفتوحة وكذلك الشروط والالتزامات والقيود المفروضة على المستخدم. ... 1.2. الصيغة المفتوحة وامكانية القراءة آلياً: إتاحة البيانات المفتوحة وتوفيرها بصيغة مقروءة آليّاً",
+      "note": "HTTP 200 HTML 139,741 بايت، سياسة استخدام البيانات المفتوحة (/en/node/12267 HTTP 200). تخص البيانات المفتوحة فقط وليست رخصة للوائح/الأنظمة أو الأخبار أو ملفات PDF."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/node/12768",
+      "quote": "رابط الاستعلام الآنية ( Real Time API ) : https://pservices.monshaat.gov.sa/BI/TaskService/OpenData/EnterprisesStatistics/{Year}/{Quarter}?paginationIndex={PageIndex}&recordsPerPage={PageSize}",
+      "note": "HTTP 200 HTML 157,182 بايت، صفحة البيانات المفتوحة؛ تذكر واجهة على pservices.monshaat.gov.sa غير مستخدمة في البروفايل أو أي سكربت. /en/node/12768 HTTP 200 HTML 143,709 بايت."
+    },
+    {
+      "url": "https://monshaat.gov.sa/jsonapi/node/regulate?sort=-created&page%5Blimit%5D=50",
+      "quote": "HTTP 200 application/vnd.api+json 104,469 bytes; data=18 elements; first title «اللوائح الجديدة لمبادرة استرداد الرسوم الحكومية المدفوعة للمنشآت الصغيرة والمتوسطة للأعوام المالية (2024–2028م)»; field_regulate_link.uri -> https://www.monshaat.gov.sa/sites/default/files/2026-01/Regulation%20of%20the%20Initiative%20for%20Refunding%20Government%20Fees_Revised_Revised_Version%202.0_0.pdf",
+      "note": "التحويل النهائي إلى /ar/jsonapi/node/regulate؛ /jsonapi/node/regulate بلا معاملات يعيد 104,431 بايت. TLS ssl_verify_result=0."
+    },
+    {
+      "url": "https://monshaat.gov.sa/jsonapi/node/content_type_news?sort=-created&page%5Blimit%5D=50",
+      "quote": "HTTP 200 application/vnd.api+json 1,601,562 bytes; data=49 elements; links.next=https://monshaat.gov.sa/ar/jsonapi/node/content_type_news?page%5Boffset%5D=50&page%5Blimit%5D=50&sort=-created; first title «مراكز دعم المنشآت تقدم خدماتها لأكثر من 4,800 مستفيد خلال نوفمبر» field_date=2026-12-22",
+      "note": "التحويل النهائي إلى /ar/jsonapi/...؛ الواجهة الرسمية لأخبار منشآت/الإعلانات. /jsonapi → /ar/jsonapi يعيد 200 application/vnd.api+json 143,087 بايت مع data=[] بخلاف ذكر 1013 نوع مورد في summary."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/regulations",
+      "quote": "HTTP 200 text/html; charset=UTF-8 139,194 bytes; 4 روابط PDF مباشرة تشمل SMEs-reg.pdf وRegulation%20of%20the%20Initiative%20for%20Refunding%20Government%20Fees...pdf; ترقيم ?page=0 و?page=1",
+      "note": "من fetch_urls؛ /ar/news-posts-list HTTP 200 HTML 141,147 بايت؛ /sitemap.xml → /ar/sitemap.xml HTTP 200 text/xml 255,602 بايت و1,145 <loc> منها 1,117 /ar/node."
+    },
+    {
+      "url": "https://www.monshaat.gov.sa/sites/default/files/2022-01/SMEs-reg.pdf",
+      "quote": "HTTP 200 application/pdf 163,537 bytes; %PDF-1.7",
+      "note": "مع Regulation%20of%20the%20Initiative...pdf HTTP 200 application/pdf 204,575 بايت؛ TLS ssl_verify_result=0. روابط discovered فقط ولا تنزل آلياً (EXCLUDE_EXT)."
+    },
+    {
+      "url": "https://monshaat.gov.sa/",
+      "quote": "HTTP 200 final=https://monshaat.gov.sa/ar text/html 164,570 bytes; UA Chrome/122, curl/8.5.0, t3meem-archive/1.0 -> 200 لـ /robots.txt و/jsonapi/node/regulate و/ar/terms; ssl_verify_result=0",
+      "note": "لا WAF ولا ترويسات مطلوبة ولا حاجة إلى -k. authority_probe.json: ok=true http_status=200 tls_insecure=false kw_hits=0 pdf_links=2 candidates=[] feeds=[https://monshaat.gov.sa/ar/sitemap-new] capability=page-no-circ؛ /ar/sitemap-new HTTP 200 HTML 329,458 بايت (ليس feed)."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/sitemap-new",
+      "quote": "HTTP 200 text/html; charset=UTF-8 329,458 bytes",
+      "note": "hint خلاصة في authority_probe.json وليس RSS/Atom؛ probe_authorities.py يجربه ضمن قائمة feeds المكتشفة. مسموح robots.txt."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/terms",
+      "quote": "inspection_state.monshaat: checked=2026-12-22T01:55:19 status=ok http_status=200 pages=[/ar, /ar/node/13474, /ar/regulations] circular_links=0 new=[] tls_insecure=false؛ sweep_log.authorities.monshaat: checked=2026-12-21 found=[] notes «لا تعاميم داخل النافذة.»؛ coverage auth:monshaat: candidates=1 archived=0 excluded=1 gaps=0",
+      "note": "docs/fetch/monshaat.md يؤكد لا قسم تعاميم ولا feeds؛ _data/circulars.json و_data/manual_items.json لا يحويان أي عنصر monshaat/www.monshaat؛ لا توجد أصول محلية (assets غير موجود)."
+    },
+    {
+      "url": "https://monshaat.gov.sa/",
+      "quote": "bawadir_window regulators لا تشمل monshaat؛ arbiter_items entities لا تشمل monshaat؛ watch_state يشمل sama/ia/moj/momah/hrsd فقط؛ 0 عناصر monshaat في circulars.json وmanual_items.json",
+      "note": "لا مكوّنات arbiter/bawadir/rufof لهذه الجهة ولا خرق GLOBAL/SHARED مرتبط بها؛ ذكر monshaat الوحيد في bawadir_window رابط خبر saudieng.sa."
+    },
+    {
+      "url": "https://monshaat.gov.sa/ar/SLA",
+      "quote": "HTTP 200 text/html 143,212 bytes — عنوان «اتفاقية مستوى الخدمة»؛ /ar/node/12768 عنوان «البيانات المفتوحة»؛ /ar/node/13961 يحوّل إلى /ar/node/8883 «بوابة الموردين»؛ /ar/node/339609 «سياسة سهولة الوصول»؛ /ar/node/12669 «سياسة الجودة»",
+      "note": "صفحات مرشحة من pre-scan تم فحصها حياً: ليست شروط استخدام للحصد؛ شروط الاستخدام الحقيقية هي /ar/terms و/en/terms وإخلاء المسؤولية /ar/node/495546."
+    }
+  ]
+}
