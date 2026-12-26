@@ -1,0 +1,257 @@
+{
+  "id": "socpa",
+  "authority": "الهيئة السعودية للمراجعين والمحاسبين (SOCPA)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص الموقع الرسمي socpa.org.sa وكل السكربتات التي تلمسه: robots.txt غير موجود ويعيد HTTP 404 بصفحة HTML (وفق RFC 9309 فإن 4xx تعني السماح بكل المسارات)، ولا توجد أي قاعدة Disallow ولا Crawl-delay، وكل المسارات المستخدمة (صفحة «تعاميم لمكاتب المحاسبة» و?page=2 و/Socpa/LQ/2028.aspx القديم المحوّل وروابط /CMSPages/GetFile.aspx?guid=...) مسموحة. شروط الاستخدام لا تتضمن منعًا صريحًا للحصد الآلي أو الزحف أو النسخ/إعادة النشر، لكن البند (01) يقصر استخدام خدمات الموقع ومحتوياته على «ما تم منح الأذن فيه» بموافقة الهيئة، والبند (07) يقرر أن جميع المحتويات ملك للهيئة ومحمية بالأنظمة مع عبارة «جميع الحقوق محفوظة © 2026»، وسياسة الخصوصية تخص البيانات الشخصية فقط ولا تحوي بند حصد. المخاطر الأساسية: الأرشيف العام يعيد استضافة 3 ملفات PDF كاملة مطابقة بايتًا ببايت للأصل الرسمي (مع وجود حقل source وإسناد للجهة)، واستخدام User-Agent متصفح Chrome مزيف، وعدم فحص robots.txt برمجيًا، وسقوط TLS اختياري إلى curl -k. كما أن parse_socpa يقرأ 22 صفًا قديمًا داخل تعليق HTML (إجمالي 32 بدل 10 صفوف حية). لا توجد endpoints داخلية أو API أو Strapi أو SharePoint _api أو تجاوز حماية. تسجيل مخالفة بوادر (8(b)/8(a)) مسألة GLOBAL/SHARED لا تحدد حكم socpa لأن له مكشطة رسمية مباشرة. الحكم conditional مع تغييرات موصى بها تشمل إزالة إعادة الاستضافة العلنية الكاملة للـPDF أو استئذان الهيئة، واستخدام UA وصفي، وفرض robots/Crawl-delay مستقبلًا.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/socpa.json + docs/fetch/socpa.md + _data/authorities.json (socpa) — صفحة التعاميم الرسمية وروابط GetFile",
+      "strategy": "html-listing",
+      "urls": [
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=2",
+        "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=431786d9-8024-4913-bb71-9a9a6785ef11",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=3488cd39-36bf-478d-bcd1-8b22cfcef8ff",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=06e60937-cc5b-4ac6-8004-35a04c52b433",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=e7b4dd4f-69f9-4657-aa1f-337e011b9e64",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=a1f436c7-6944-40f9-8f7e-e5d6e19891da",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=57af0945-5b3b-4bde-9276-ee14798a63a8",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=b1d4d4b4-660b-41bd-8c9f-165a3dbd37c0",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=08f9891d-4cb3-4d91-9951-2c1a89a81692",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=f87c89fb-8ca7-433e-a928-666b599267dc",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=f3a30941-0be9-44ec-bdd8-c013fc2f66ae"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://socpa.org.sa/robots.txt يعيد HTTP/1.1 404 Not Found وContent-Type: text/html; charset=utf-8 (73,105 بايت، عنوان «الصفحة غير موجودة - الهيئة السعودية للمراجعين والمحاسبين»)، وليس ملف robots؛ وwww.socpa.org.sa/robots.txt يعيد 301 إلى النطاق الأعلى ثم 404، وhttp://socpa.org.sa/robots.txt يعيد 302 إلى HTTPS. وفق RFC 9309 §2.3.1.3 فإن استجابة 4xx تعني عدم وجود قيود (السماح بكل المسارات). لا توجد أي قاعدة Disallow ولا Crawl-delay. طلبات القائمة الحية أعادت 200 HTML (92,470 بايت للصفحة الأساسية و92,873 لـ?page=2) مع TLS متحقق ssl_verify_result=0، وتعمل بـ common.UA وبـ t3meem-archive/1.0 وبـ curl/8.0.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx",
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx?lang=en-us",
+        "https://socpa.org.sa/Socpa/Pages/Privacy-Policy.aspx",
+        "https://socpa.org.sa/Socpa/Pages/Open-Data.aspx"
+      ],
+      "terms_findings": "صفحة «الاحكام والشروط» (HTTP 200، 86,918 بايت، آخر تعديل 17 يناير 2026) تقول في البند 01: «لا يمكن استخدام خدمات الموقع ومحتوياته في غير ما تم منح الأذن فيه الا بموافقة الهيئة.» وفي البند 07: «جميع المحتويات في الموقع الإلكتروني هي ملكية للهيئة ومحمية بموجب الأنظمة المتبعة في المملكة العربية السعودية.» والنسخة الإنجليزية: «The site services and contents shall be used for authorized purposes only, unless otherwise specifically agreed by SOCPA.» و«All contents of the website shall be a property of SOCPA and are protected by laws applicable in the KSA.» لا يوجد في الصفحتين العربية/الإنجليزية أي ذكر لـ robots/crawl/scrape/bot/automated أو منع صريح للنسخ أو إعادة النشر. صفحة الخصوصية (HTTP 200، 99,471 بايت) تخص البيانات الشخصية ولا تتضمن بند وصول آلي؛ ورابطا «تعليمات الاستخدام» و«سياسة إخلاء المسؤولية» في الفوتر يشيران إلى نفس صفحة الخصوصية. صفحة «إدارة البيانات» (HTTP 200، 75,394 بايت) لا تمنح ترخيص بيانات مفتوحة لملفات التعاميم وتكتفي بروابط طلبات البيانات.",
+      "issues": [
+        "الأرشيف العام يعيد استضافة 3 ملفات PDF كاملة منشورة للعموم بمطابقة SHA-256 للأصل الرسمي، بينما شروط الموقع تقصر الاستخدام على ما أذنت به الهيئة وتعلن ملكيتها للمحتويات",
+        "البروفايل لا يرسل ترويسات خاصة لكن common.UA وكيل متصفح Chrome/122 مزيف وغير وصفي ولا يذكر t3meem",
+        "لا يوجد أي فحص برمجي لـ robots.txt أو Crawl-delay في common.py أو inspect_websites.py أو coverage_audit.py",
+        "بعض حقول source في الأرشيف تشير إلى الرابط القديم /Socpa/LQ/2028.aspx (يحوّل 301) بدل رابط المصدر الرسمي الحديث أو رابط الملف المباشر",
+        "لا توجد خلاصة RSS/Atom ولا sitemap.xml (404) ولا JSON API؛ SiteMap.aspx صفحة HTML وليست خريطة XML"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "sources.py (SOCPA_URL/parse_socpa) + coverage_audit.py (_socpa_source) + monitor.py (عبر inspect_websites) — الكاشف والمحاسب الرسمي",
+      "strategy": "html-parser",
+      "urls": [
+        "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: استجابة 404 HTML بلا Disallow أو Crawl-delay؛ المسار القديم /Socpa/LQ/2028.aspx يعيد 301 إلى /Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx (HTTP 200)، وكلاهما مسموح وفق RFC 9309 (4xx = allow all). لا توجد حماية WAF ولا حاجة لترويسات.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx",
+        "https://socpa.org.sa/Socpa/Pages/Privacy-Policy.aspx"
+      ],
+      "terms_findings": "السكربتات تقرأ صفحة القائمة العامة وتستخرج الموضوع/الجهة/التاريخ الهجري/رابط GetFile فقط دون تسجيل دخول أو تجاوز؛ لا يوجد بند صريح يمنع القراءة الآلية أو الحصد في شروط الاستخدام، لكن بند الاستخدام المصرح به (01) وحقوق النشر (07) يبقيان واسعين ويستوجبان تقييد إعادة النشر الكامل.",
+      "issues": [
+        "parse_socpa لا يزيل تعليقات HTML قبل التحليل: أعاد 32 صفًا (منها 22 صفًا قديمًا من 1436 وما قبلها داخل تعليق HTML) بدل 10 صفوف حية؛ فلتر النافذة الزمنية يخفي القديم حاليًا لكن قد يسبب التباسًا مستقبلًا",
+        "coverage_audit.py يجلب الصفحة القديمة /Socpa/LQ/2028.aspx فقط (تحويل 301) ولا يتتبع ?page=2..N؛ البروفايل يذكر page=2 فقط",
+        "لا يفحص robots.txt أو Crawl-delay برمجيًا"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py + probe_authorities.py — طبقة HTTP والفحص الآلي",
+      "strategy": "http-client",
+      "urls": [
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=1",
+        "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx?page=2",
+        "https://socpa.org.sa/Socpa/LQ/2028.aspx",
+        "https://socpa.org.sa/Socpa/About-Socpa/Regulations.aspx",
+        "https://socpa.org.sa/Socpa/Media-Center.aspx"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل الروابط المذكورة على socpa.org.sa مسموحة لأن robots.txt يعيد 404 HTML بلا أي Disallow أو Crawl-delay؛ الصفحات الحية أعادت 200 HTML وTLS متحقق دون -k. الروابط الداخلية المكتشفة في inspection_state هي Regulations.aspx وMedia-Center.aspx (والقديم LQ/2028.aspx يحوّل).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx",
+        "https://socpa.org.sa/Socpa/Pages/Privacy-Policy.aspx"
+      ],
+      "terms_findings": "الطلبات عامة ومحدودة (صفحة القائمة + page=2 عند الفحص، واكتشاف رابطين داخليين كحد أقصى) بلا تسجيل دخول أو CAPTCHA أو تجاوز WAF؛ لا يرد في الشروط منع صريح للزحف الآلي. لكن common.UA متصفح Chrome مزيف، وfetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay، ولديه insecure_fallback=True يعيد المحاولة بـ curl -k عند أخطاء الشهادة رغم أن TLS لـ socpa سليم.",
+      "issues": [
+        "User-Agent مزيف (Chrome/122) في common.UA ولا يذكر t3meem أو وسيلة تواصل",
+        "insecure_fallback=True في common.fetch_page يسقط تلقائيًا إلى curl -k عند أي خطأ TLS (مخاطرة عامة، لم تُفعّل هنا لأن TLS متحقق)",
+        "غياب قراءة robots.txt/فرض Crawl-delay برمجيًا؛ السماح الحالي مبني على 404 فقط",
+        "لا توجد نقاط API داخلية أو _api أو _next/data أو Strapi أو search proxy ولا تجاوز حماية؛ الطلبات متسلسلة لكل جهة داخل inspect_websites (12 خيطًا إجماليًا للجهات) مع كاش 900 ثانية وretries=1"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "الأرشيف العام — assets/pdf وassets/html و_data/circulars.json + GitHub Pages (إعادة نشر PDFs)",
+      "strategy": "archive-republish",
+      "urls": [
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=431786d9-8024-4913-bb71-9a9a6785ef11",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=3488cd39-36bf-478d-bcd1-8b22cfcef8ff",
+        "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=06e60937-cc5b-4ac6-8004-35a04c52b433",
+        "https://a-alhusaini.github.io/t3meem/assets/pdf/socpa-ifrs-sme-third-edition.pdf",
+        "https://a-alhusaini.github.io/t3meem/assets/pdf/socpa-residency-fees-accounting.pdf",
+        "https://a-alhusaini.github.io/t3meem/assets/pdf/socpa-circulars-024-06e60937.pdf",
+        "https://a-alhusaini.github.io/t3meem/assets/html/socpa-circulars-024-06e60937.html"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "مسارات socpa.org.sa الأصلية مسموحة في robots (الذي يعيد 404) ولا علاقة لـ robots بإعادة النشر على GitHub Pages؛ المشكلة هنا حقوق/شروط وليست منع زحف.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx",
+        "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx?lang=en-us"
+      ],
+      "terms_findings": "شروط SOCPA تقول: «لا يمكن استخدام خدمات الموقع ومحتوياته في غير ما تم منح الأذن فيه الا بموافقة الهيئة» و«جميع المحتويات في الموقع الإلكتروني هي ملكية للهيئة ومحمية بموجب الأنظمة» مع «جميع الحقوق محفوظة للهيئة السعودية للمراجعين والمحاسبين © 2026» في الفوتر. لا يوجد بند صريح يقول «يمنع النسخ/إعادة النشر»، لذا ليس خرقًا صريحًا، لكن إعادة استضافة 3 PDFs كاملة للعموم مع «جميع الحقوق محفوظة» وقصر الاستخدام على المأذون تشكل خطر حقوق نشر واضحًا يتطلب إذنًا أو الاكتفاء بالروابط الرسمية.",
+      "issues": [
+        "ثلاثة ملفات PDF كاملة منشورة علنًا على GitHub Pages ومطابقة بايتًا ببايت للأصل الرسمي (SHA-256 متطابق: 6c4facc…، 819a163…، b9cbe98…)",
+        "لقطة HTML المحفوظة assets/html/socpa-circulars-024-06e60937.html هي لقطة صفحة law.arbiter.sa/circular/... وليست صفحة SOCPA، لكنها تعيد نشر صفحة مجمّع كاملة",
+        "الإسناد موجود (entity=الهيئة السعودية للمراجعين والمحاسبين وsource=رابط SOCPA) لكن عنصرين يشيران إلى /Socpa/LQ/2028.aspx القديم المحوّل بدل رابط GetFile الرسمي المباشر",
+        "لا يمنح الموقع ترخيص إعادة نشر مفتوحًا لملفات التعاميم؛ صفحة إدارة البيانات لا تحتوي ترخيص بيانات مفتوحة لهذه الملفات"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "harvest_arbiter.py + sync_originals.py + _data/arbiter_items.json — مجمّع مشترك (GLOBAL/SHARED؛ SOCPA يظهر بعنصر واحد)",
+      "strategy": "aggregator-shared",
+      "urls": [
+        "https://law.arbiter.sa/circulars",
+        "https://law.arbiter.sa/circular/socpa-circulars-024-06e60937",
+        "https://law.arbiter.sa/robots.txt"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://law.arbiter.sa/robots.txt يعيد HTTP 200 text/plain: User-agent: * / Allow: / / Disallow: /admin / Disallow: /account / Disallow: /api/ مع Sitemap؛ مسار /circulars و/circular/socpa-circulars-024-06e60937 مسموحان ولا يوجد Crawl-delay. المكوّن مشترك ولا يحدد حكم socpa.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://law.arbiter.sa/about",
+        "https://law.arbiter.sa/privacy",
+        "https://law.arbiter.sa/terms"
+      ],
+      "terms_findings": "https://law.arbiter.sa/about (HTTP 200) يصف المنصة بأنها «ناقلٌ للمنشور الرسمي مع تحسينات عرض وبحث... ونبقي المصدر الرسمي مرجعًا مرفقًا في كل صفحة»؛ /privacy (HTTP 200) لا يتضمن منعًا للحصد الآلي؛ /terms يعيد HTTP 404. لا يوجد بند صريح يمنع إعادة النشر، لكنه مكوّن GLOBAL/SHARED.",
+      "issues": [
+        "GLOBAL/SHARED: يُستخدم law.arbiter.sa لسند SOCPA واحد (socpa-circulars-024-06e60937) وتُحفظ لقطة HTML من صفحة arbiter داخل assets/html",
+        "المصدر الرسمي ما زال مذكورًا في حقل source، والأصل PDF نُزّل من رابط SOCPA الرسمي؛ لا يُعتمد هذا المكوّن وحده في الحكم"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + docs/COVERAGE.md — مجمّع مشترك (GLOBAL/SHARED؛ SOCPA يظهر بـ16 عنصرًا)",
+      "strategy": "aggregator-shared",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/socpa?from=2026-09-21&to=2026-12-22&sort=newest"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 بايت) بقاعدة User-agent: * / Allow: / مع Disallow لـ /api/ وsignin/verify/settings/digest/confirm/unsubscribe و/en/browse? و/*?*partial= و/*?*count=؛ مسارات /en/regulators و/en/regulators/socpa?... المستخدمة لا تطابق أي Disallow وفق longest-match ولا يوجد Crawl-delay. المخالفة هنا من شروط الخدمة لا من robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط بوادر (https://bawadir.io/en/terms، HTTP 200، 23,919 بايت، سارية 29 أغسطس 2026) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» سحب bawadir_probe.py الآلي ووجود 16 عنصرًا لـ regulator=socpa في اللقطة والملخص العام يخالف 8(b) و8(a).",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py وinspect_websites.py/coverage_audit.py يصلان آليًا إلى bawadir.io رغم منع البند 8(b) الصريح؛ واللقطة _data/bawadir_window.json وdocs/COVERAGE.md تتضمنان 16 عنصرًا لـ SOCPA (ومصادرها socpa.org.sa) مما يلامس 8(a)",
+        "هذه مخالفة مشتركة عالية الخطورة لا تحدد حكم socpa لأن له بروفايل ومكشطة رسمية مباشرة على socpa.org.sa"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt على socpa.org.sa يعيد HTTP 404 بصفحة HTML (73,105 بايت) وليس ملف robots؛ www يحوّل 301 إلى النطاق الأعلى وhttp يحوّل 302 إلى HTTPS. وفق RFC 9309 §2.3.1.3 فإن 4xx تعني عدم وجود قيود؛ لا توجد قواعد Disallow ولا Crawl-delay، ولا يوجد أي مسار مستخدم محظور.",
+    "شروط الاستخدام لا تمنع الحصد الآلي أو الزحف أو البوتات أو استخراج البيانات صراحةً، ولا تحوي بندًا صريحًا بعنوان «يمنع النسخ/إعادة النشر»؛ لكن البند 01 يقصر الاستخدام على ما أذنت به الهيئة والبند 07 يقرر ملكية المحتويات وحمايتها نظاميًا مع «جميع الحقوق محفوظة © 2026». صفحة الخصوصية للبيانات الشخصية فقط، وصفحة إدارة البيانات لا تمنح ترخيص بيانات مفتوحة.",
+    "الأرشيف العام يعيد استضافة 3 ملفات PDF كاملة لتعاميم SOCPA على GitHub Pages بمطابقة SHA-256 للأصل الرسمي (384,475 و240,255 و161,016 بايت)، مع إسناد للجهة وحقل source؛ هذا خطر حقوق نشر في ظل عبارة الحقوق المحفوظة وقصر الاستخدام على المأذون، وليس منعًا صريحًا.",
+    "يوجد في HEAD لقطة HTML واحدة لـ SOCPA لكنها لقطة صفحة law.arbiter.sa (مجمّع) وليست صفحة SOCPA، مع 3 PDFs رسمية. حقل source لعنصرين يشير إلى /Socpa/LQ/2028.aspx القديم (301) بدل رابط GetFile الرسمي المباشر.",
+    "سلوك الجلب: طلبات قليلة (قائمة + page=2 في البروفايل/الفحص، وطلب واحد للقائمة القديمة في coverage_audit)، كاش افتراضي 900 ثانية، retries=1، timeout 20–35 ثانية، وخيوط الفحص 12 على مستوى جميع الجهات مع تسلسل لكل جهة. لا يوجد SharePoint _api ولا _next/data ولا Strapi ولا search proxy ولا تجاوز CAPTCHA/تسجيل/جدار دفع ولا TTL/WAF غير مصرح به.",
+    "User-Agent غير وصفي: common.UA ينتحل Chrome/122 على Windows، والبروفايل بلا ترويسات؛ الخادم يقبل أيضًا t3meem-archive/1.0 وcurl/8.0 بنجاح HTTP 200، لذا يمكن استخدام وكيل وصفي.",
+    "common.fetch_page لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا، ويحتوي insecure_fallback=True الذي يعيد المحاولة بـ curl -k عند أخطاء شهادة؛ لم يُستخدم -k فعليًا لأن TLS لـ socpa يتحقق (ssl_verify_result=0، tls_insecure=false).",
+    "خلل تحليلي: sources.parse_socpa لا يزيل تعليقات HTML، فيستخرج 32 صفًا (10 حية + 22 صفًا قديمًا داخل تعليق HTML حتى 1436/08/24) بدل 10؛ فلتر نافذة coverage_audit يخفي القديم حاليًا لكنه يحتاج إزالة التعليقات.",
+    "لا توجد خلاصة RSS/Atom ولا سجل في _data/feeds.json ولا sitemap.xml (404) ولا JSON API؛ SiteMap.aspx صفحة HTML (200) وليست Sitemap XML ولم تُستخدم للجلب.",
+    "GLOBAL/SHARED — arbiter: يظهر SOCPA بعنصر واحد في _data/arbiter_items.json (_data/arbiter_items.json: socpa-circulars-024-06e60937)، و/terms يعيد 404 و/about و/privacy لا يمنعان الحصد؛ robots يسمح بالمسارات ولا Crawl-delay. لا يحدد الحكم.",
+    "GLOBAL/SHARED — بوادر: يظهر SOCPA بـ16 عنصرًا regulator=socpa في _data/bawadir_window.json (2026-09-21..2026-12-22) وفي docs/COVERAGE.md؛ bawadir_probe.py يستخدم وصولًا آليًا إلى bawadir.io رغم منع البند 8(b) من شروط بوادر، واللقطة المنشورة تلامس 8(a). مخالفة مشتركة عالية الخطورة لا تحدد حكم socpa لأن له مكشطة رسمية مباشرة."
+  ],
+  "required_changes": [
+    "إزالة أو إيقاف إعادة الاستضافة العلنية الكاملة لملفات PDF الثلاثة (assets/pdf/socpa-*.pdf) من الأرشيف المنشور على GitHub Pages، أو الحصول على إذن كتابي مسبق من الهيئة السعودية للمراجعين والمحاسبين؛ البديل الموصى به هو الاكتفاء ببيانات وصفية وروابط المصدر الرسمية /CMSPages/GetFile.aspx مع الإسناد.",
+    "تحديث حقل source للعنصرين socpa-ifrs-sme-third-edition وsocpa-residency-fees-accounting إلى الرابط الرسمي الحديث/المباشر (أو رابط القائمة الحديث) بدل /Socpa/LQ/2028.aspx القديم المحوّل.",
+    "استخدام User-Agent وصفي مثل t3meem-archive/1.0 (+contact) بدل متصفح Chrome مزيف، وتعطيل insecure_fallback (curl -k) لهذا الموقع أو قصره على سماح صريح لأن TLS متحقق.",
+    "إضافة قراءة robots.txt واحترام قواعد RFC 9309 وCrawl-delay برمجيًا في common.py/inspect_websites.py/coverage_audit.py؛ التعامل مع 4xx كسماح صريح فقط بعد تسجيل الحالة، والامتناع عن أي مسار يظهر لاحقًا كـ Disallow.",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py (وما يتبعه من عرض لقطة بوادر في docs/COVERAGE.md) عن الوصول الآلي إلى bawadir.io التزامًا بالبند 8(b) من شروطه، أو الحصول على إذن كتابي من hello@bawadir.io قبل أي سحب؛ هذه مسألة مشتركة لا تغيّر حكم socpa وحده."
+  ],
+  "mitigations": [
+    "إزالة تعليقات HTML قبل تمرير الصفحة إلى parse_socpa والاعتماد على الجدول الحي فقط، مع إضافة اختبار يضمن استخراج 10 صفوف بدل 32.",
+    "الإبقاء على معدل الطلبات المنخفض (طلب قائمة واحد + page=2 كحد أقصى) وعدم تشغيل تعدد خيوط على صفحات SOCPA، مع احترام الكاش 900 ثانية وretries=1.",
+    "الاحتفاظ برابط المصدر الرسمي وإسناد الجهة في كل سند، وإضافة رابط الملف الرسمي GetFile ورقم GUID في البيانات الوصفية لتمكين المستخدم من الرجوع للأصل.",
+    "مراجعة شروط الاستخدام دوريًا (آخر تحديث عربي 17 يناير 2026) وتوثيق أي إذن كتابي من الهيئة قبل أي إعادة نشر كاملة مستقبلية.",
+    "إذا ظهر robots.txt مستقبلًا أو تغيّرت الشروط، تحديث هذا الملف وتقليل الجلب فورًا؛ وعدم استخدام أي endpoint داخلي أو تجاوز حماية.",
+    "توثيق مسألة بوادر GLOBAL/SHARED في سجل المخالفات المشتركة وعدم استخدامها وحدها لتحديد حكم الجهات ذات المكشطة الرسمية."
+  ],
+  "evidence": [
+    {
+      "url": "https://socpa.org.sa/robots.txt",
+      "quote": "HTTP/1.1 404 Not Found\nContent-Type: text/html; charset=utf-8\n<title>الصفحة غير موجودة - الهيئة السعودية للمراجعين والمحاسبين</title>",
+      "note": "استجابة robots.txt الحية 404 HTML بحجم 73,105 بايت وليست text/plain؛ www.socpa.org.sa/robots.txt يعيد 301 إلى https://socpa.org.sa/robots.txt ثم 404، وhttp يعيد 302 إلى HTTPS. وفق RFC 9309 §2.3.1.3 تعني 4xx السماح بكل المسارات؛ لا توجد Disallow ولا Crawl-delay، ولا يوجد أي مسار مستخدم محظور."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/Licenses-and-Quality/Licensed-Accountants/Circulars-to-accounting-firms.aspx",
+      "quote": "<title>تعاميم لمكاتب المحاسبة - الهيئة السعودية للمراجعين والمحاسبين</title> — HTTP 200 text/html، 92,470 بايت، الصفحة الحية تعرض 10 صفوف (1448/07/11 إلى 1447/12/22) و?page=2 تعرض 10 صفوف (1447/11/17..)",
+      "note": "الرابط القديم https://socpa.org.sa/Socpa/LQ/2028.aspx يعيد 301 إلى هذه الصفحة. TLS متحقق دون -k (ssl_verify_result=0) والطلبات بـ common.UA وt3meem-archive/1.0 وcurl/8.0 كلها 200. الصفحة تحتوي 26 تعليق HTML منها 22 صفًا قديمًا معلّقًا يقرأها parse_socpa حاليًا."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx",
+      "quote": "01- شروط عامة: لا يمكن استخدام خدمات الموقع ومحتوياته في غير ما تم منح الأذن فيه الا بموافقة الهيئة. ... 07- حقوق النشر: جميع المحتويات في الموقع الإلكتروني هي ملكية للهيئة ومحمية بموجب الأنظمة المتبعة في المملكة العربية السعودية.",
+      "note": "HTTP 200 text/html، 86,918 بايت، «آخر تعديل على الصفحة 17 يناير 2026». لا يوجد أي ذكر لـ robots/crawl/scrape/bot/automated ولا منع صريح للنسخ أو إعادة النشر. الفوتر: «جميع الحقوق محفوظة للهيئة السعودية للمراجعين والمحاسبين © 2026»."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/Pages/Terms-and-Conditions.aspx?lang=en-us",
+      "quote": "General: The site services and contents shall be used for authorized purposes only, unless otherwise specifically agreed by SOCPA. ... Copyrights: All contents of the website shall be a property of SOCPA and are protected by laws applicable in the KSA.",
+      "note": "HTTP 200 text/html (103,456 بايت). النسخة الإنجليزية تكرر المعنى ذاته ولا تحتوي منعًا صريحًا للحصد الآلي أو إعادة النشر (Last Update On: 01 Jul 2021)."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/Pages/Privacy-Policy.aspx",
+      "quote": "السرية والخصوصية — HTTP 200 text/html (99,471 بايت). صفحة الخصوصية تحوي سياسة حماية البيانات الشخصية والكوكيز والتحليلات ولا تحوي أي بند حول الزحف أو الحصد الآلي أو robots.",
+      "note": "رابط «تعليمات الاستخدام» ورابط «سياسة إخلاء المسؤولية» في الفوتر يشيران إلى نفس صفحة Privacy-Policy.aspx. لا يوجد بند منع للوصول الآلي."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/Pages/Open-Data.aspx",
+      "quote": "إدارة البيانات — HTTP 200 text/html (75,394 بايت) يعرض روابط «البيانات المفتوحة» و«طلب الوصول إلى المعلومات العامة» و«طلب مشاركة البيانات» ولا يمنح ترخيص إعادة استخدام لملفات التعاميم.",
+      "note": "زر «البوابة الوطنية البيانات المفتوحة» في الفوتر يشير إلى https://open.data.gov.sa/ar/home وهو رابط خارجي غير مستخدم في أي سكربت حصد."
+    },
+    {
+      "url": "https://socpa.org.sa/CMSPages/GetFile.aspx?guid=431786d9-8024-4913-bb71-9a9a6785ef11",
+      "quote": "HTTP/1.1 200 OK\nContent-Type: application/pdf\n384,475 bytes — %PDF-1.7 (SHA-256 6c4facc98144c498cbd5b35ebfb31f9f88483c1de958c8c7099c634684afc40e)",
+      "note": "يعيد 200 application/pdf بعد التحويل إلى https://socpa.org.sa/SOCPA/files/43/431786d9-8024-4913-bb71-9a9a6785ef11.pdf. الملفان الآخران guid=3488cd39-36bf-478d-bcd1-8b22cfcef8ff (240,255 بايت، SHA-256 819a1634d80aaedf5b195be87aed93bf44c16ff62f76155e5bc7c2064c3b4de5) وguid=06e60937-cc5b-4ac6-8004-35a04c52b433 (161,016 بايت، SHA-256 b9cbe98f37e6c3df12280719d38d9c08154a24d43811fe2784539c7c020bb1ce)."
+    },
+    {
+      "url": "https://a-alhusaini.github.io/t3meem/assets/pdf/socpa-ifrs-sme-third-edition.pdf",
+      "quote": "HTTP/2 200\ncontent-type: application/pdf\ncontent-length: 384475 (SHA-256 6c4facc98144c498cbd5b35ebfb31f9f88483c1de958c8c7099c634684afc40e)",
+      "note": "الملف المعاد استضافته علنًا مطابق تمامًا لملف socpa.org.sa. وبالمثل /assets/pdf/socpa-residency-fees-accounting.pdf (240,255 بايت) و/assets/pdf/socpa-circulars-024-06e60937.pdf (161,016 بايت) مطابقان للأصل. _data/circulars.json يشير إلى هذه المسارات المحلية مع source رسمي."
+    },
+    {
+      "url": "https://a-alhusaini.github.io/t3meem/assets/html/socpa-circulars-024-06e60937.html",
+      "quote": "HTTP/2 200 text/html; content-length: 13165 — <title>تعميم بتاريخ 1448/05/08هـ — تعميم تقديم البيانات السنوية لعام 2025م رقم3 | الهيئة السعودية للمراجعين والمحاسبين</title>",
+      "note": "اللقطة المنشورة هي لقطة صفحة law.arbiter.sa/circular/socpa-circulars-024-06e60937 (تظهر فيها «خدمة مقدمة من شركة آربيتر» وروابط المصدر الرسمي والملف) وليست صفحة SOCPA مباشرة؛ محفوظة في assets/html/socpa-circulars-024-06e60937.html."
+    },
+    {
+      "url": "https://law.arbiter.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /account\nDisallow: /api/\nSitemap: https://law.arbiter.sa/sitemap.xml\nSitemap: https://law.arbiter.sa/sitemap-articles.xml",
+      "note": "HTTP 200 text/plain (172 بايت)، لا Crawl-delay. مسارات /circulars و/circular/socpa-circulars-024-06e60937 مسموحة. /terms يعيد 404 و/about و/privacy لا يمنعان الحصد الآلي. مكوّن GLOBAL/SHARED."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 text/html، 23,919 بايت، Effective 29 August 2026. bawadir_probe.py يستخدم وصولًا آليًا إلى bawadir.io رغم 8(b)، و_data/bawadir_window.json يضم 16 عنصرًا regulator=socpa وعرضها في docs/COVERAGE.md يلامس 8(a). مخالفة GLOBAL/SHARED عالية الخطورة لا تحدد حكم socpa."
+    },
+    {
+      "url": "https://socpa.org.sa/Socpa/SiteMap.aspx",
+      "quote": "HTTP/1.1 200 OK text/html; 106,449 bytes — <title>خريطة الموقع - الهيئة السعودية للمراجعين والمحاسبين</title>",
+      "note": "ليست Sitemap XML؛ https://socpa.org.sa/sitemap.xml يعيد HTTP 404 (73,099 بايت HTML). لا توجد خلاصة RSS/Atom في الصفحة ولا في _data/feeds.json ولا واجهة JSON API معلنة."
+    }
+  ]
+}
