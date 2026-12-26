@@ -1,0 +1,278 @@
+{
+  "id": "momah",
+  "authority": "وزارة البلديات والإسكان",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "فُحص موقع وزارة البلديات والإسكان (momah.gov.sa) والمكوّنات التي تلمسه: البروفايل الرسمي (الأنظمة واللوائح والإعلانات)، وinspect_websites.py/monitor.py، وverify_site_profile.py، وcommon.py، ومكوّنات المجمّعات التي تغطي momah (rufof.com عبر watch_indexes.py وbawadir.io عبر bawadir_probe.py). robots.txt يعيد HTTP 200 بسياسة User-agent: * وكل المسارات المستخدمة الرسمية (الصفحات، الترقيم pageNumber، PDFs تحت /sites/default/files/) مسموحة وفق RFC 9309 وبلا Crawl-delay. سياسة الاستخدام/شروط الاستخدام الرسمية عامة وصامتة بشأن الحصد الآلي وإعادة النشر، وسياسة البيانات المفتوحة تسمح بالاستخدام المجاني مع وجوب الإشارة إلى المصدر وعدم التحريف؛ ولا يوجد في الأرشيف الحالي أي سند momah (0 عنصر) فلا توجد إعادة استضافة حالية. الحكم conditional لأن المخاطر المدارة قائمة: User-Agent مزيف (Chrome 122)، غياب فحص robots/Crawl-delay برمجيًا، سقوط TLS -k التلقائي في common.py، غموض الشروط تجاه إعادة نشر PDF/HTML مستقبلًا، إضافةً إلى خرق GLOBAL/SHARED لشروط rufof.com (البند 6) وbawadir.io (البند 8(b)) بسبب watch_indexes.py/bawadir_probe.py مع أن robots يسمح بمساراتهما؛ لا تُستخدم مخالفتا المجمّعين وحدها لتحديد حكم momah لوجود مكشطة رسمية مباشرة.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/momah.json — البروفايل الرسمي (الأنظمة واللوائح + الإعلانات + PDFs)",
+      "strategy": "html-section",
+      "urls": [
+        "https://momah.gov.sa/",
+        "https://momah.gov.sa/ar",
+        "https://momah.gov.sa/ar/regulations",
+        "https://momah.gov.sa/ar/regulations?pageNumber=1",
+        "https://momah.gov.sa/ar/regulations?pageNumber=2",
+        "https://momah.gov.sa/ar/regulations?pageNumber=21",
+        "https://momah.gov.sa/ar/announcements",
+        "https://momah.gov.sa/ar/announcements?pageNumber=1",
+        "https://momah.gov.sa/ar/announcements?pageNumber=3",
+        "https://momah.gov.sa/ar/news",
+        "https://momah.gov.sa/sites/default/files/2023-03/qrar-dlyl-tghtyt-almbany_1.pdf",
+        "https://momah.gov.sa/sites/default/files/2026-08/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20v3%2009.01.25.pdf",
+        "https://momah.gov.sa/ar/announcements/frs-astthmaryt-lsyf-albaht-2021m"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://momah.gov.sa/robots.txt يعيد HTTP 200 text/plain (2047 بايت، last-modified Mon, 07 Dec 2026 13:04:42 GMT) بسياسة User-agent: * وقواعد Disallow محددة فقط لـ /core/ و/profiles/ و/README.md و/admin/ و/comment/reply/ و/node/add/ و/search/ و/user/* و/media/oembed و/index.php/... ولا يوجد Crawl-delay. وفق RFC 9309 longest-match: / و/ar و/ar/regulations و/ar/announcements و/ar/news ومسارات ?pageNumber=... لا تطابق أي Disallow فتسمح ضمنيًا؛ و/sites/default/files/...pdf مسموح لأن Disallow الوحيد تحت /sites هو /sites/README.txt؛ و/sitemap.xml مسموح. الوكيلان common.UA (Chrome 122) و«Mozilla/5.0» يقعان تحت User-agent: *. الطلبات الحية أعادت 200 HTML (~153KB للأنظمة، ~155KB للإعلانات)، وpageNumber=21 أعاد 200 مع 6 روابط PDF، والـPDF التجريبي أعاد HTTP 200 application/pdf بحجم 9,400,196 بايت يبدأ بـ %PDF-1.7 مع ssl_verify_result=0 بلا -k.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://momah.gov.sa/ar/node/14820",
+        "https://momah.gov.sa/en/node/14820",
+        "https://momah.gov.sa/ar/node/3445",
+        "https://momah.gov.sa/ar/node/3446",
+        "https://momah.gov.sa/ar/node/50",
+        "https://momah.gov.sa/ar/open-data",
+        "https://momah.gov.sa/ar/node/14819",
+        "https://momah.gov.sa/ar/surveys",
+        "https://momah.gov.sa/ar/node/3442",
+        "https://momah.gov.sa/ar/customer-charter",
+        "https://momah.gov.sa/ar/node/3443"
+      ],
+      "terms_findings": "صفحة «سياسة الاستخدام / شروط الاستخدام» https://momah.gov.sa/ar/node/14820 (HTTP 200، 142,211 بايت، آخر تحديث 09/09/2026 - 12:56، والنسخة الإنجليزية /en/node/14820 أعادت 200) عامة ولا تتضمن أي بند صريح يمنع الحصد/الزحف الآلي أو النسخ أو إعادة النشر؛ البند 4 يقول فقط «يجب على مستخدم البوابة الاطلاع على الشروط والاحكام الواجب اتباعها اثناء استخدام هذه البوابة» (English: «4. Terms of Use Users must review and adhere to the terms and conditions set for using this portal.»). «سياسة استخدام البيانات المفتوحة» https://momah.gov.sa/ar/node/3445 (HTTP 200، 141,778 بايت، آخر تحديث 27/09/2026) تتيح الاطلاع والاستخدام مجانًا وتشترط الإشارة إلى المصدر برابط البوابة وعدم تحريف البيانات وعدم استخدامها للإيحاء بأن المستخدم جهة رسمية؛ وهي تخص البيانات المفتوحة الإحصائية (PDF/XLS/CSV في /ar/open-data) ولا ترخص إعادة نشر جداول الأنظمة/الإعلانات أو PDFs. «سياسة حق الحصول على المعلومة» node/3446 و«اتفاقية مستوى الخدمة» node/3442 و«سهولة الوصول» node/14819 و«الاستبيانات» /ar/surveys و«ميثاق المستخدمين» /ar/customer-charter و«أمن المعلومات» node/3443 فُحصت (200) ولا تضيف منعًا للحصد الآلي. «إشعار الخصوصية» node/50 (HTTP 200، 156,136 بايت) يخص حماية البيانات الشخصية ولا يمنع قراءة الصفحات العامة. لم يُعثر على بند API أو منع bots أو تقييد صريح لإعادة التوزيع.",
+      "issues": [
+        "سياسة الاستخدام/شروط الاستخدام صامتة/غامضة تجاه الحصد الآلي وإعادة النشر؛ لا يوجد ترخيص صريح لإعادة نشر PDFs أو لقطات HTML كاملة",
+        "User-Agent غير وصفي/مزيف (Chrome 122 في common.UA) ولا يذكر t3meem، والبروفايل لا يضبط ترويسة UA خاصة",
+        "common.fetch_page وinspect_websites.py لا يقرآن robots.txt ولا يطبقان Crawl-delay برمجيًا (السماح الحالي متوافق صدفةً)",
+        "insecure_fallback=True في common.py قد يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة رغم أن momah يتحقق TLS حاليًا (ssl_verify_result=0)",
+        "الأرشيف الحالي لا يحتوي أي عنصر momah (0 في circulars/manual/arbiter) فلا إعادة استضافة حالية؛ أي إعادة استضافة كاملة مستقبلية تتطلب إذنًا أو اكتفاءً بالرابط والإسناد",
+        "المسارات غير الموثقة/JSON API غير مستخدمة: ?_format=json أعاد صفحة WAF «Request Rejected» (HTTP 200، 245 بايت) و/jsonapi أعاد 301 إلى /ar؛ لا SharePoint _api ولا _next/data ولا Strapi ولا search proxies"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "inspect_websites.py + monitor.py — الفحص الدوري الآلي (المصادر الرسمية + الروابط المكتشفة)",
+      "strategy": "html-section",
+      "urls": [
+        "https://momah.gov.sa/",
+        "https://momah.gov.sa/ar",
+        "https://momah.gov.sa/ar/regulations",
+        "https://momah.gov.sa/ar/announcements",
+        "https://momah.gov.sa/ar/regulations?pageNumber=1",
+        "https://momah.gov.sa/ar/news"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "نفس robots.txt: HTTP 200 text/plain 2047 بايت، User-agent: * بلا Disallow على /ar/regulations أو /ar/announcements أو /ar/news أو /ar/regulations?pageNumber=1 وبلا Crawl-delay. _inspect_authority يبدأ بمصدر البروفايل الأول (regulations) ثم يجلب announcements ثم يضيف حتى صفحتين مكتشفتين عبر select_discovery_links وهما حاليًا /ar/regulations?pageNumber=1 و/ar/news (كلاهما مسموح). سجل _data/inspection_state.json السابق (2026-12-22) يظهر 3 صفحات ناجحة (ar وregulations وannouncements) بلا tls_insecure.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://momah.gov.sa/ar/node/14820",
+        "https://momah.gov.sa/ar/node/3445",
+        "https://momah.gov.sa/ar/node/50"
+      ],
+      "terms_findings": "الفحص يقرأ صفحات HTML عامة فقط ولا يتجاوز تسجيل دخول أو CAPTCHA أو WAF؛ لا يوجد في السياسات المفحوصة منع صريح للحصد الآلي، لكن شروط إعادة استخدام البيانات المفتوحة (node/3445) تشترط الإسناد برابط البوابة وعدم التحريف وعدم الإيحاء بالصفة الرسمية، وسياسة الاستخدام صامتة بشأن إعادة النشر.",
+      "issues": [
+        "12 خيطًا على مستوى جميع الجهات، لكن الطلبات لكل جهة متسلسلة؛ momah نحو 4 طلبات HTML لكل دورة (مصدران + صفحتان مكتشفتان) مع كاش 900 ثانية وretries=1",
+        "EXCLUDE_EXT يستبعد .pdf فلا تُنزَّل ملفات PDF تلقائيًا أثناء الفحص (سلوك متحفظ)",
+        "لا فحص برمجي لـ robots.txt/Crawl-delay ويعتمد على common.UA المزيف",
+        "monitor.py يشغّل أيضًا watch_indexes.py الذي يجلب rufof.com (انظر مكوّن rufof)"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "verify_site_profile.py — الإثبات الحي للبروفايل",
+      "strategy": "html-section",
+      "urls": [
+        "https://momah.gov.sa/ar/regulations",
+        "https://momah.gov.sa/ar/announcements"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "المصدران المفحوصان في live_proof (/ar/regulations و/ar/announcements) مسموحان وفق User-agent: * بلا Disallow ولا Crawl-delay في robots.txt (HTTP 200). live_proof يستخدم force=True وكاشًا مؤقتًا ويجلب صفحتين HTML فقط دون PDFs.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://momah.gov.sa/ar/node/14820",
+        "https://momah.gov.sa/ar/node/3445"
+      ],
+      "terms_findings": "طلب صفحات HTML رسمية عامة للتحقق من البروفايل لا يخالف أي بند مانع (لا يوجد منع للحصد الآلي في node/14820)؛ يلزم فقط الالتزام بالإسناد وعدم الإيحاء بالصفة الرسمية عند أي إعادة استخدام.",
+      "issues": [
+        "يستخدم common.fetch_page وبالتالي UA مزيف وسقوط TLS -k المحتمل وغياب فحص robots",
+        "لا ينزّل PDFs ولا يستدعي نقاط API غير موثقة"
+      ],
+      "severity": "low"
+    },
+    {
+      "name": "common.py — طبقة HTTP المشتركة (fetch_page/_curl_once)",
+      "strategy": "http-client",
+      "urls": [
+        "https://momah.gov.sa/",
+        "https://momah.gov.sa/ar/regulations",
+        "https://momah.gov.sa/ar/announcements",
+        "https://momah.gov.sa/sites/default/files/2026-08/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20v3%2009.01.25.pdf"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "كل مسارات momah.gov.sa المطلوبة عبر common.fetch_page مسموحة في robots.txt (User-agent: * بلا Disallow مطابق ولا Crawl-delay)؛ UA المستخدم فعليًا هو Chrome/122 في common.UA ويقع تحت *. TLS على momah متحقق دون -k (ssl_verify_result=0 للصفحات والـPDF).",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://momah.gov.sa/ar/node/14820",
+        "https://momah.gov.sa/ar/node/3445"
+      ],
+      "terms_findings": "الطلبات الحالية خفيفة ومعقولة (كاش 900 ثانية، retries=1، timeout 20-35 ثانية، طلب متسلسل لكل جهة) ولا تخالف بند تحميل غير معقول؛ لكن UA مزيف، وinsecure_fallback=True يسقط إلى curl -k عند أي خطأ TLS، ولا يوجد فحص robots/Crawl-delay.",
+      "issues": [
+        "insecure_fallback=True يعيد المحاولة بـ curl -k تلقائيًا عند أخطاء الشهادة بلا تقييد خاص بالمضيف أو تسجيل",
+        "User-Agent غير وصفي/مزيف (Mozilla/5.0 ... Chrome/122.0 Safari/537.36) ولا يذكر t3meem أو جهة اتصال",
+        "لا يقرأ robots.txt ولا يطبق Crawl-delay برمجيًا",
+        "يحتفظ بـ Accept-Language وUpgrade-Insecure-Requests فقط ولا يرسل ترويسات انتحال إضافية"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "GLOBAL/SHARED — watch_indexes.py / monitor.py على rufof.com (فهرس momah في watch_state)",
+      "strategy": "aggregator-index",
+      "urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://rufof.com/robots.txt يعيد HTTP 200 text/plain (2071 بايت): User-Agent: * / Allow: / مع Disallow لـ /admin و/account و/api/ و/login و/register و/search و/documents و/create و/shelves، وبلا Crawl-delay. مسار فهرس الوزارة /التعاميم/الجهات/... مسموح (يطابقه Allow: / ولا يطابق أي Disallow). توجد مجموعة منفصلة تحظر / لبعض بوتات الذكاء الاصطناعي (ClaudeBot/GPTBot/CCBot/Google-Extended وغيرها)، لكن common.UA الحالي (Chrome 122) يقع تحت User-Agent: *. الطلب الحي للفهرس أعاد 308 ثم HTTP 200 HTML 235,696 بايت و204 عناصر في idx-agency.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85"
+      ],
+      "terms_findings": "شروط وأحكام رُفوف القانون (https://rufof.com/الشروط-والأحكام، HTTP 200 HTML 97,877 بايت، آخر تحديث أكتوبر 2026) البند 6 «ما لا يجوز»: «يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي.» والبند 7 «الملكية الفكرية»: «نصوص الأنظمة واللوائح والتعاميم والأحكام القضائية وثائق رسمية غير محمية. أما ما أنشأته رُفوف القانون — من ترتيب المحتوى وفهرسته، وصيغ النصوص السارية، وبطاقات التعديل، وربط المواد والإحالة إلى بعضها، وعرض وتنسيق وترتيب السوابق القضائية وفق تصانيف وملخصات وطريقة عرض من إنشاءنا، والمعجم، وواجهة الموقع وتصميمه وشعاره وعلامته التجارية — فمحمي لصالح رُفوف القانون، ولا يجوز استعماله أو نسخه أو توزيعه إلا بإذن مكتوب.» والبند 10 يجيز إيقاف الحساب فورًا في حالات السحب الآلي للمحتوى.",
+      "issues": [
+        "GLOBAL/SHARED: watch_indexes.py يسحب فهرس rufof.com آليًا لفهرس momah (204 عنصرًا في watch_state، 203 مفاتيح محفوظة) رغم أن البند 6 من شروط رفوف يمنع سحب المحتوى آليًا وإعادة نشره/بيعه صراحةً",
+        "robots يسمح بالمسار لكن الشروط تمنع الفعل تعاقديًا؛ لا يُستخدم ذلك وحده لتحديد حكم momah لوجود مكشطة رسمية مباشرة",
+        "rufof يحظر / لعدة بوتات ذكاء اصطناعي؛ أي تغيير مستقبلي لـ UA قد يغيّر المجموعة المطبقة"
+      ],
+      "severity": "high"
+    },
+    {
+      "name": "GLOBAL/SHARED — bawadir_probe.py / _data/bawadir_window.json على bawadir.io (regulator momrah)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/momrah?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/momrah-d7bf9d305be3"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://bawadir.io/robots.txt يعيد HTTP 200 text/plain; charset=utf-8 (4099 بايت): User-agent: * / Allow: / مع Disallow لـ /api/ و/en/signin و/en/verify و/en/settings و/en/digest و/en/browse? و/*?*partial= و/*?*count=، وبلا Crawl-delay. مسار /en/regulators/momrah?from=...&to=...&sort=newest لا يطابق /en/browse? ولا ../partial=/count= فهو مسموح، وكذلك /en/regulators و/en/instruments/.... الطلب الحي لصفحة momrah أعاد HTTP 200 HTML 86,741 بايت و50 مقالة في الصفحة 1 من 2.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة bawadir.io (https://bawadir.io/en/terms، HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 Acceptable use: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 ينص على أن تجميع الخدمة وملخصاتها وتصنيفاتها مملوكة لبوادر أو مرخّصيها بينما الوثائق الرسمية تبقى ملكًا لمصادرها.",
+      "issues": [
+        "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لـ 78 جهة منها momrah؛ لقطة _data/bawadir_window.json تضم 56 عنصر MOMRAH (52 Press Release، 1 Violation، 1 Regulations، 1 Technical Regulation، 1 Unclassified) بينما الشروط البند 8(b) تمنع scrape/crawl/automated means والبند 8(a) تمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي",
+        "لا يُستخدم هذا الخرق وحده لتحديد حكم momah لأن للموقع مكشطة رسمية مباشرة، لكنه مخالفة مشتركة يجب معالجتها على مستوى المشروع",
+        "بعض عناصر لقطة momrah تشير إلى balady.gov.sa كمصدر رسمي بديل؛ هذه روابط بيانات وصفية لا يجلبها bawadir_probe"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "robots.txt الرسمي لـ momah.gov.sa يعيد HTTP 200 text/plain (2047 بايت، آخر تعديل 7 ديسمبر 2026) بسياسة User-agent: * بلا Disallow على أي مسار مستخدم (/، /ar، /ar/regulations، /ar/announcements، /ar/news، ?pageNumber=...، /sites/default/files/*.pdf، /sitemap.xml) وبلا Crawl-delay؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 longest-match لكلٍّ من common.UA (Chrome 122) وأي وكيل يقع تحت *.",
+    "صفحة «سياسة الاستخدام/شروط الاستخدام» https://momah.gov.sa/ar/node/14820 (عربية وإنجليزية، HTTP 200) عامة وصامتة تمامًا بشأن الحصد الآلي/الزحف/الروبوتات وبشأن النسخ أو إعادة النشر أو التعديل أو الاستخدام التجاري؛ لا توجد فيها أي عبارة تمنع الحصد أو تمنح ترخيص إعادة نشر.",
+    "«سياسة استخدام البيانات المفتوحة» node/3445 تتيح استخدام البيانات المفتوحة مجانًا وتشترط الإشارة إلى المصدر برابط البوابة، وعدم تحريف البيانات، وعدم استخدامها لأغراض سياسية/غير نظامية، وعدم الإيحاء بأن المستخدم جهة رسمية؛ نطاقها البيانات المفتوحة الإحصائية وليس جداول الأنظمة/الإعلانات أو PDFs.",
+    "«إشعار الخصوصية» node/50 يخص البيانات الشخصية وحماية البيانات وفق نظام حماية البيانات الشخصية ولا يمنع قراءة الصفحات العامة؛ وبقية الصفحات المفحوصة (3442، 3443، 3446، 14819، /ar/open-data، /ar/surveys، /ar/customer-charter) أعادت HTTP 200 ولا تضيف قيد حصد.",
+    "المكشطة الرسمية تستخدم HTML العام فقط عبر البروفايل (الأنظمة واللوائح، الإعلانات) وتتبع حتى صفحتين داخليتين (/ar/regulations?pageNumber=1 و/ar/news)؛ لا تستخدم SharePoint _api ولا _next/data ولا Strapi ولا search proxies. اختبار ?_format=json أعاد صفحة WAF صغيرة «Request Rejected» (HTTP 200، 245 بايت) و/jsonapi أعاد 301 إلى /ar، وهما غير مستخدمين.",
+    "TLS على momah.gov.sa يتحقق بنجاح حاليًا (ssl_verify_result=0) للصفحات والـPDF (HTTP 200 application/pdf 9,400,196 بايت، %PDF-1.7)؛ لكن common.fetch_page يحتفظ بـ insecure_fallback=True الذي يسقط تلقائيًا إلى curl -k عند أي خطأ شهادة، وهو خطر عام يجب تقييده.",
+    "User-Agent المستخدم (common.UA) هو متصفح Chrome 122 مزيف غير وصفي ولا يذكر t3meem أو جهة اتصال، والبروفايل لا يضبط UA خاصًا؛ كما أن common.fetch_page وinspect_websites.py لا يقرآن robots.txt ولا يطبقان Crawl-delay برمجيًا.",
+    "السلوك خفيف ومهذب: نحو 4 طلبات HTML لـ momah لكل دورة فحص (مصدرا البروفايل + صفحتان مكتشفتان)، كاش 900 ثانية، retries=1، timeout 20-35 ثانية، 12 خيطًا على مستوى الجهات مع طلب متسلسل لكل جهة، وEXCLUDE_EXT يمنع تنزيل PDFs تلقائيًا؛ لا تجاوز TLS/WAF/CAPTCHA/login/paywall.",
+    "الأرشيف العام الحالي لا يحتوي أي عنصر منسوب إلى momah (0 عنصر في _data/circulars.json و_data/manual_items.json و_data/arbiter_items.json)، فلا توجد إعادة استضافة علنية حالية لملفات PDF أو لقطات HTML؛ أي إضافة مستقبلية يجب أن تحمل source الرسمي وإسناد «وزارة البلديات والإسكان» وعدم الإيحاء بالصفة الرسمية، والأفضل الاكتفاء بالرابط/مقتطف أو طلب إذن كتابي قبل إعادة الاستضافة الكاملة.",
+    "GLOBAL/SHARED: watch_indexes.py يجلب فهرس rufof.com لـ momah (204 عنصرًا في watch_state، والطلب الحي أعاد 200 HTML 235,696 بايت) رغم أن البند 6 من شروط رفوف يمنع «سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه»؛ robots يسمح بالمسار. يُسجَّل كمخالفة مشتركة ولا يُستخدم وحده لتحديد حكم momah.",
+    "GLOBAL/SHARED: bawadir_probe.py يسحب bawadir.io آليًا لكل الجهات ومنها momrah (56 عنصرًا في اللقطة؛ صفحة momrah الحية 200 HTML 86,741 بايت بـ50 مقالة وصفحتين) رغم أن البند 8(b) من شروط بوادر يمنع scrape/crawl/automated means والبند 8(a) يمنع النسخ/إعادة التوزيع خارج الاستخدام الداخلي؛ robots يسمح بالمسار. يُسجَّل كمخالفة مشتركة ولا يُستخدم وحده لتحديد حكم momah.",
+    "coverage_audit.py لا يجلب momah.gov.sa مباشرة؛ يقرأ _data/inspection_state.json (_data/tos...) و_data/bawadir_window.json و_data/watch_state.json فقط، لذا لا يضيف طلبات HTTP جديدة إلى الموقع."
+  ],
+  "required_changes": [],
+  "mitigations": [
+    "استبدال User-Agent المزيف (Chrome/122 في common.UA وعدم وجود ترويسة UA وصفي في البروفايل) بمعرّف وصفي يذكر t3meem والغرض وجهة اتصال، وعدم انتحال متصفح.",
+    "إضافة فحص برمجي لـ robots.txt في common.fetch_page (أو طبقة قبل الطلبات) يطبّق RFC 9309 longest-match وCrawl-delay قبل الجلب، مع تسجيل/تخطي أي مسار محظور؛ ومراقبة robots.txt دوريًا لأي تغيير مستقبلي.",
+    "تقييد insecure_fallback في common.py وتسجيل سبب أي استخدام لـ curl -k لكل مضيف بدل السقوط الصامت؛ والإبقاء على التحقق TLS مفعّلًا لـ momah.gov.sa (ناجح حاليًا).",
+    "الإبقاء على الحجم المنخفض والكاش (900 ثانية) وretries=1 وعدم تنزيل PDFs آليًا أثناء الفحص، وعدم إضافة SharePoint _api أو _next/data أو Strapi أو search proxies أو محاولات تجاوز WAF/CAPTCHA/login.",
+    "عند إضافة أي سند momah مستقبلًا: حفظ حقل source الرسمي ورابط الصفحة/PDF الأصلي وإسناد «وزارة البلديات والإسكان»، وعدم الإيحاء بأن t3meem جهة رسمية أو أن النشر مصرّح به؛ والاكتفاء بالرابط/مقتطف قصير أو الحصول على إذن كتابي مسبق قبل إعادة استضافة PDF/HTML كامل لأن الشروط صامتة/غامضة بشأن إعادة النشر.",
+    "الالتزام بشروط البيانات المفتوحة عند استخدام أي ملف من /ar/open-data: رابط المصدر، عدم التحريف، عدم الاستخدام لأغراض سياسية/غير نظامية، وعدم الإيحاء بالصفة الرسمية.",
+    "عدم توسيع الفهرسة إلى زحف شامل لـ /ar/regulations (21 صفحة) أو /ar/announcements (3 صفحات) أو كل PDFs دون حاجة؛ الاكتفاء بالمصادر المعلنة والتحقق الدوري الخفيف.",
+    "GLOBAL/SHARED: إيقاف سحب rufof.com في watch_indexes.py أو الحصول على إذن كتابي من رُفوف القانون، التزامًا بالبند 6 من شروطه الذي يمنع سحب المحتوى آليًا وإعادة نشره أو بيعه (مع مراعاة أن rufof يحظر / لبعض بوتات الذكاء الاصطناعي).",
+    "GLOBAL/SHARED: إيقاف bawadir_probe.py أو الحصول على إذن خطي من bawadir.io، وعدم نسخ/إعادة توزيع محتوى بوادر خارج الاستخدام الداخلي التزامًا بالبند 8(a)-(c) من شروطه، ومعالجة ذلك في تدقيق المجمّعات المستقل دون تعليق حكم momah عليه."
+  ],
+  "evidence": [
+    {
+      "url": "https://momah.gov.sa/robots.txt",
+      "quote": "User-agent: *\n# CSS, JS, Images\nAllow: /core/*.css$\nAllow: /core/*.css?\n...\n# Paths (clean URLs)\nDisallow: /admin/\nDisallow: /comment/reply/\nDisallow: /filter/tips\nDisallow: /node/add/\nDisallow: /search/\nDisallow: /user/register\nDisallow: /user/password\nDisallow: /user/login\nDisallow: /user/logout\nDisallow: /media/oembed\nDisallow: /*/media/oembed\n...\nSitemap: https://momah.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain 2047 بايت، last-modified Mon, 07 Dec 2026 13:04:42 GMT؛ لا Disallow على /ar/regulations أو /ar/announcements أو /ar/news أو /sites/default/files/...pdf ولا Crawl-delay؛ كل المسارات المستخدمة مسموحة وفق RFC 9309 تحت User-agent: *."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/node/14820",
+      "quote": "إن ميثاق شروط الاستخدام وعدم المسؤولية هذا يحتوي من جهة على التزامات الموقع تجاه زوارها ومسؤوليات هؤلاء الزوار تجاه الموقع من الجهة الأخرى ... 4. شروط الاستخدام: يجب على مستخدم البوابة الاطلاع على الشروط والاحكام الواجب اتباعها اثناء استخدام هذه البوابة.",
+      "note": "HTTP 200 HTML 142,211 بايت، آخر تحديث 09/09/2026 - 12:56؛ صفحة «سياسة الاستخدام/شروط الاستخدام» المرتبطة من الفوتر؛ لا توجد فيها عبارة تمنع الحصد الآلي أو النسخ أو إعادة النشر."
+    },
+    {
+      "url": "https://momah.gov.sa/en/node/14820",
+      "quote": "4. Terms of Use Users must review and adhere to the terms and conditions set for using this portal.",
+      "note": "HTTP 200 HTML 133,378 بايت؛ النسخة الإنجليزية تؤكد أن بند شروط الاستخدام مجرد إحالة عامة ولا يتضمن منع scraping أو تقييد إعادة توزيع."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/node/3445",
+      "quote": "تتيح الوزارة لمستخدمي البوابة الاطلاع على البيانات المفتوحة، كما أن لهم الحق في استخدام هذه البيانات على مسؤوليتهم الشخصية، وهذا الحق مكفول لكافة المستفيدين كما أنها تقدم مجانًا. ... تجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية الخاصة بوزارة البلديات والإسكان للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها. ... يجب على المستخدم عدم تحريف البيانات المفتوحة والمنشورة على البوابة الإلكترونية الخاصة بوزارة البلديات والإسكان ... لا يحق استخدام البيانات بطريقة توحي بأن المستخدم هو جهة رسمية، أو بأنه قد تم التصريح له بنشر تلك البيانات بشكل خاص.",
+      "note": "HTTP 200 HTML 141,778 بايت، آخر تحديث 27/09/2026؛ سياسة استخدام البيانات المفتوحة تتيح الاستخدام المجاني مع إلزام الإسناد وعدم التحريف وعدم الإيحاء بالصفة الرسمية؛ تخص البيانات المفتوحة الإحصائية."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/node/50",
+      "quote": "يتم تخزين بياناتك الشخصية بشكل آمن وذلك في خوادم الوزارة داخل المملكة أو مراكز بيانات تابعة للحكومة، ويتم الاحتفظ بالبيانات الشخصية للفترة الزمنية اللازمة بحسب نوع البيانات والغرض منها والمتطلبات النظامية، وسنقوم بعد ذلك بالتخلص من هذه البيانات بطريقة آمنة لايمكن من خلالها الاطلاع عليها أو استعادتها مرة أخرى.",
+      "note": "HTTP 200 HTML 156,136 بايت؛ «إشعار الخصوصية» يعالج البيانات الشخصية فقط ولا يتضمن أي حظر على الحصد الآلي للصفحات العامة."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/regulations",
+      "quote": "الأنظمة واللوائح | وزارة البلديات والإسكان",
+      "note": "HTTP 200 HTML 153,892 بايت، 10 روابط PDF مباشرة في الصفحة الأولى، و21 صفحة عبر pageNumber=1..21 (pageNumber=2 أعاد 200 بـ10 PDF، وpageNumber=21 أعاد 200 بـ6 PDF)؛ جدول بلا تواريخ ويخلط الاشتراطات والأدلة واللوائح والقرارات."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/announcements",
+      "quote": "الإعلانات | وزارة البلديات والإسكان",
+      "note": "HTTP 200 HTML 155,631 بايت، 12 رابط تفصيل إعلان في الصفحة الأولى و3 صفحات عبر pageNumber=1..3 (pageNumber=1/2/3 أعادت 200)؛ لا تحتوي PDFs وتغلب عليها مناقصات/تأهيل مسبق."
+    },
+    {
+      "url": "https://momah.gov.sa/sitemap.xml",
+      "quote": "<urlset",
+      "note": "HTTP 200 application/xml 334,820 بايت، 2424 عنوانًا في <loc> ولا يحتوي أي مسار /regulations أو /announcements؛ موثّق في البروفايل وغير مستخدم كفهرس للقسمين."
+    },
+    {
+      "url": "https://momah.gov.sa/sites/default/files/2026-08/%D8%AF%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7%20%D8%A7%D9%84%D8%B5%D8%AD%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D9%81%D9%86%D9%8A%D8%A9%20%D9%88%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%D8%A9%20v3%2009.01.25.pdf",
+      "quote": "%PDF-1.7",
+      "note": "HTTP 200 application/pdf 9,400,196 بايت مع ssl_verify_result=0 بدون -k؛ مثال على PDF رسمي مستخرج من /ar/regulations؛ الأرشيف الحالي لا يحفظه ولا يعيد نشره (0 عنصر momah)."
+    },
+    {
+      "url": "https://momah.gov.sa/ar/regulations?_format=json",
+      "quote": "<html><head><title>Request Rejected</title></head><body>The requested URL was rejected. Please consult with your administrator.<br><br>Your support ID is: 385594654168938075<br><br><a href='javascript:history.back();'>[Go Back]</a></body></html>",
+      "note": "مع Accept: application/json أعاد HTTP 200 text/html بحجم 245 بايت فقط (صفحة WAF)؛ السكربتات لا تستدعي JSON API ولا تتعامل مع هذا المسار."
+    },
+    {
+      "url": "https://rufof.com/robots.txt",
+      "quote": "User-Agent: *\nAllow: /\nDisallow: /admin\nDisallow: /admin/\nDisallow: /account\nDisallow: /account/\nDisallow: /api/\nDisallow: /login\nDisallow: /register\n...\nDisallow: /search\nDisallow: /documents\nDisallow: /create\nDisallow: /shelves",
+      "note": "HTTP 200 text/plain 2071 بايت؛ فهرس /التعاميم/الجهات/... مسموح وبلا Crawl-delay؛ توجد مجموعة لاحقة تحظر / لبعض بوتات الذكاء الاصطناعي لكن common.UA (Chrome 122) يقع تحت *."
+    },
+    {
+      "url": "https://rufof.com/%D8%A7%D9%84%D8%B4%D8%B1%D9%88%D8%B7-%D9%88%D8%A7%D9%84%D8%A3%D8%AD%D9%83%D8%A7%D9%85",
+      "quote": "6. ما لا يجوز — يلتزم المستخدم بعدم: سحب المحتوى آليًا (Scraping) أو نسخه بالجملة بأي وسيلة، أو إعادة نشره أو بيعه، أو بناء خدمة منافسة عليه، أو استعماله في تدريب نماذج الذكاء الاصطناعي. ... 7. الملكية الفكرية — نصوص الأنظمة واللوائح والتعاميم والأحكام القضائية وثائق رسمية غير محمية. أما ما أنشأته رُفوف القانون — من ترتيب المحتوى وفهرسته، وصيغ النصوص السارية، وبطاقات التعديل، وربط المواد والإحالة إلى بعضها، وعرض وتنسيق وترتيب السوابق القضائية وفق تصانيف وملخصات وطريقة عرض من إنشاءنا، والمعجم، وواجهة الموقع وتصميمه وشعاره وعلامته التجارية — فمحمي لصالح رُفوف القانون، ولا يجوز استعماله أو نسخه أو توزيعه إلا بإذن مكتوب.",
+      "note": "HTTP 200 HTML 97,877 بايت، آخر تحديث أكتوبر 2026؛ يمنع سحب المحتوى آليًا صراحةً؛ مخالفة GLOBAL/SHARED لـ watch_indexes.py ولا تحدد حكم momah."
+    },
+    {
+      "url": "https://rufof.com/%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%85%D9%8A%D9%85/%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA/%D9%88%D8%B2%D8%A7%D8%B1%D8%A9%20%D8%A7%D9%84%D8%A8%D9%84%D8%AF%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%A5%D8%B3%D9%83%D8%A7%D9%86",
+      "quote": "<ul id=\"idx-agency\"> ... 204 items in idx-agency ...</ul>",
+      "note": "الطلب الحي أعاد 308 ثم HTTP 200 HTML 235,696 بايت و204 عناصر في idx-agency؛ _data/watch_state.json يحفظ rufof.momah بـ count=204 و203 keys و checked=2026-12-22، أي أن momah فعليًا مغطى في هذا المجمّع."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\nDisallow: /ar/signin\n...\nDisallow: /en/browse?\nDisallow: /ar/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain; charset=utf-8 4099 بايت؛ مسار /en/regulators/momrah?from=...&to=...&sort=newest مسموح وبلا Crawl-delay."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "Effective 29 August 2026 ... 8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت؛ يمنع الحصد الآلي وإعادة التوزيع صراحةً؛ مخالفة GLOBAL/SHARED لـ bawadir_probe.py ولا تحدد حكم momah."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/momrah?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "MOMRAH · Press Release / MOMRAH · Regulations / MOMRAH · Technical Regulation",
+      "note": "HTTP 200 HTML 86,741 بايت، 50 مقالة في الصفحة 1 من 2؛ _data/bawadir_window.json (نافذة 2026-09-21..2026-12-22) يضم 56 عنصر regulator=momrah، أي أن momah فعليًا مغطى في لقطة بوادر."
+    }
+  ]
+}
