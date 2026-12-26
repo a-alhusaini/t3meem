@@ -1,0 +1,235 @@
+{
+  "id": "rcmc",
+  "authority": "الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (RCMC)",
+  "audited": "2026-12-26",
+  "verdict": "conditional",
+  "summary": "الحكم conditional لموقع rcmc.gov.sa: robots.txt يعيد HTTP 200 («User-agent: * / Allow: /» مع Disallow لـ /search و/en-us/search و/en-us/developed-districts-program وبلا Crawl-delay)، وكل المسارات المستخدمة فعليًا (/news وترقيمها و/الأخبار، /media-center/guidelines وملفات PDF المكتشفة، /e-services/tnc، /sitemap.xml، والإدراج /) مسموحة وفق RFC 9309 longest-match لكلٍّ من common.UA وUA البروفايل «Mozilla/5.0». الموقع HTML/XML ثابت بلا RSS/API/SharePoint/Next/Strapi، والجلب الرسمي خفيف (~6 صفحات HTML/XML لكل دورة، كاش 900s، بلا تنزيل PDF تلقائي) وTLS متحقق فعليًا (tls_insecure=false). المخاطر: سياسة الاستخدام الرسمية (عربي/إنجليزي) لا تمنع الحصد الآلي بعبارة صريحة لكنها تقصر الاستخدام على غير التجاري/الاستخدام الخاص وتمنع نسخ/تعديل/إعادة إنتاج/توزيع المحتوى دون موافقة خطية مسبقة مع جميع الحقوق محفوظة؛ والأرشيف لا يحوي حاليًا أي عنصر rcmc ولا يعيد استضافة PDF/HTML، لكن البروفايل يوثّق 10 روابط PDF؛ كما أن UA متصفح مزيف، ولا يوجد فحص برمجي لـ robots/Crawl-delay، وcommon.fetch_page يحتفظ بسقوط TLS صامت إلى -k (غير مستخدم هنا). يوجد أيضًا GLOBAL/SHARED: bawadir_probe.py يخالف شروط خدمة بوادر 8(b)/8(a) ويشمل rcmc في لقطته (14 عنصرًا)، لكنه لا يحدد حكم rcmc لأن للجهة حاصدًا رسميًا مباشرًا عبر بروفايلها.",
+  "components": [
+    {
+      "name": "_data/fetch_profiles/rcmc.json — البروفايل الرسمي (الأخبار + الأدلة الإرشادية + المنافسات والعقود + sitemap)",
+      "strategy": "html-section",
+      "urls": [
+        "https://www.rcmc.gov.sa/news",
+        "https://www.rcmc.gov.sa/news?page=1..23",
+        "https://www.rcmc.gov.sa/news/<slug>",
+        "https://www.rcmc.gov.sa/media-center/guidelines",
+        "https://www.rcmc.gov.sa/RCMC/media/RCMCGallery/Guides/*.pdf",
+        "https://www.rcmc.gov.sa/RCMC/media/RCMCGallery/files/*.pdf",
+        "https://www.rcmc.gov.sa/RCMC/media/RCMCGallery/PDF/*.pdf",
+        "https://www.rcmc.gov.sa/getattachment/<uuid>/*.pdf?lang=ar-SA",
+        "https://www.rcmc.gov.sa/e-services/tnc",
+        "https://www.rcmc.gov.sa/e-services/tnc?page=1..4",
+        "https://www.rcmc.gov.sa/e-services/tnc/<slug>",
+        "https://www.rcmc.gov.sa/sitemap.xml",
+        "https://www.rcmc.gov.sa/news/getnews"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "جلب https://www.rcmc.gov.sa/robots.txt حيًا يعيد HTTP 200 text/plain (161 بايت غير مضغوط، Content-Encoding gzip وContent-Length 139، Last-Modified Mon, 19 Oct 2026 18:58:50 GMT): «User-agent: *\\nAllow: /\\nDisallow: /search\\nDisallow: /en-us/search\\nDisallow: /en-us/developed-districts-program\\n\\nSitemap: https://www.rcmc.gov.sa/sitemap.xml». لا توجد قاعدة Crawl-delay. وفق RFC 9309 longest-match، المسارات المستخدمة فعليًا (/news، /news?page=1..23، /news/<slug>، /media-center/guidelines، /e-services/tnc، /sitemap.xml، ملفات PDF تحت /RCMC/media و/getattachment، ونقطة POST /news/getnews) تطابق Allow: / (طول 1) ولا تطابق أي Disallow، لذا فهي Allowed لكلٍّ من common.UA (Mozilla/5.0 Chrome/122) و«User-Agent: Mozilla/5.0» (كلاهما يطابق المجموعة *). المسارات المحظورة /search و/en-us/search و/en-us/developed-districts-program غير مستخدمة (اختُبرت حيًا وأعادت HTTP 500). TLS متحقق دون -k: ssl_verify_result=0، tls_insecure=false، شهادة CN=www.rcmc.gov.sa من Sectigo Public Server Authentication CA DV R36 صالحة 2026-02-26 إلى 2027-03-09. لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcmc.gov.sa/pages/terms-of-use",
+        "https://www.rcmc.gov.sa/en-us/pages/terms-of-use",
+        "https://www.rcmc.gov.sa/pages/privacy-policy",
+        "https://www.rcmc.gov.sa/pages/ohsp",
+        "https://www.rcmc.gov.sa/open-data/open-data-policy"
+      ],
+      "terms_findings": "صفحة «سياسة الاستخدام» العربية https://www.rcmc.gov.sa/pages/terms-of-use (HTTP 200 HTML 107,816 بايت، آخر تعديل 10/06/2026) والنسخة الإنجليزية «Terms of Use» https://www.rcmc.gov.sa/en-us/pages/terms-of-use (HTTP 200 HTML 90,104 بايت، آخر تعديل 15/09/2026) تحكمان الوصول والاستخدام. لا يوجد نص صريح يمنع scraping/crawling/bots/data mining أو يذكر «زحف/حصد/روبوت/وسيلة آلية»، لكن السياسة تقصر الاستخدام: «تمنح الهيئة المستخدمين الإذن بزيارة الموقع (بما في ذلك استخدام المحتويات) فقط للاستخدامات غير التجارية» (Access to and Use: «The Commission grants users permission to visit the website (including using its content) solely for non-commercial purposes»)، وتنص: «يمكن للمستخدم الاستفادة من محتوى الموقع لاستخدامه الخاص فقط؛ وليس لنسخ المحتوى، أو تعديله، أو إعادة إنتاجه، أو توزيعه دون الحصول على الموافقة الخطية المسبقة من الهيئة، كما يوافق المستخدم على عدم الاستفادة تجارياً من محتوى الموقع» (English: «The user may use website content solely for personal use; and not for copying, modifying, reproducing, or distributing content without prior written approval from the Commission. The user also agrees not to commercially exploit website content.»)، وتعلن: «جميع حقوق الطبع محفوظة للهيئة وتخضع الصفحات وشاشات عرض هذه الصفحات وكذلك المعلومات والمواد الواردة في هذه الصفحات والشاشات لأنظمة حقوق الملكية الفكرية، وتحتفظ الهيئة بحقوقها النظامية تجاه أي مخالفة لذلك». توجد أيضًا صياغة تقصر الاستثناء على الصحفيين والمراسلين لإعداد تقارير صحفية عن فعاليات الهيئة مع استخدام عادل وإقرار كافٍ بالغرض، وتمنع إنشاء إطارات حول الصفحات دون إذن كتابي مسبق. صفحة الخصوصية https://www.rcmc.gov.sa/pages/privacy-policy (HTTP 200 HTML 113,805 بايت) للبيانات الشخصية ولا تتضمن منع حصد آلي؛ صفحة سياسة السلامة والصحة المهنية https://www.rcmc.gov.sa/pages/ohsp (HTTP 200 HTML 91,120 بايت، آخر تعديل 12/09/2026) سياسة مهنية وليست شروط استخدام؛ وسياسة البيانات المفتوحة https://www.rcmc.gov.sa/open-data/open-data-policy (HTTP 200 HTML 96,555 بايت، آخر تعديل 10/06/2026) تخص البيانات المفتوحة (CSV/XLS) وتشترط عدم تحريف البيانات والإشارة إلى المصدر ورابط بوابة الهيئة، ولا ترخص أخبار/تعاميم/ملفات PDF.",
+      "issues": [
+        "سياسة الاستخدام لا تمنع الحصد الآلي صراحةً لكنها تقصر الزيارة واستخدام المحتوى على غير التجاري والاستخدام الخاص فقط وتمنع نسخ/تعديل/إعادة إنتاج/توزيع المحتوى دون موافقة خطية مسبقة مع جميع الحقوق محفوظة؛ لا يوجد ترخيص إعادة نشر علني لمحتوى rcmc",
+        "البروفايل يوثّق 10 روابط PDF (أدلة إرشادية) وملفات PDF ضمن discovered؛ إعادة استضافة PDF/HTML كاملة أو لقطات HTML علنًا قد تخالف بند النسخ/إعادة الإنتاج/التوزيع (الأرشيف حاليًا بلا عناصر rcmc وبلا مجلد assets/)",
+        "ترويسة البروفايل «User-Agent: Mozilla/5.0» وcommon.UA (Chrome/122) وكيل متصفح مزيف غير وصفي بدل معرّف t3meem مع جهة اتصال",
+        "لا يفحص common.fetch_page أو inspect_websites.py أو verify_site_profile.py ملف robots.txt برمجيًا ولا يطبق Crawl-delay؛ discovery الديناميكي (select_discovery_links) قد يتبع رابطًا محظورًا مثل /en-us/search أو /en-us/developed-districts-program أو /search لو ظهر مستقبلًا",
+        "نقطة POST الرسمية /news/getnews (تتطلب multipart/form-data) موثقة في البروفايل/الوثائق لكنها غير مستخدمة في fetch_urls (GET يعيد 500) ولا توجد شروط API منشورة لها؛ استخدامها مستقبلًا يتطلب وتيرة منخفضة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "common.py + inspect_websites.py + verify_site_profile.py + monitor.py — الإدراج الرسمي والفحص الدوري والإثبات الحي",
+      "strategy": "http-client",
+      "urls": [
+        "https://www.rcmc.gov.sa/",
+        "https://www.rcmc.gov.sa/news",
+        "https://www.rcmc.gov.sa/media-center/guidelines",
+        "https://www.rcmc.gov.sa/e-services/tnc",
+        "https://www.rcmc.gov.sa/sitemap.xml",
+        "https://www.rcmc.gov.sa/about-rcmc/organizational",
+        "https://www.rcmc.gov.sa/media-center",
+        "https://www.rcmc.gov.sa/news/getnews"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://www.rcmc.gov.sa/robots.txt (HTTP 200 text/plain 161 بايت غير مضغوط): User-agent: * / Allow: / مع Disallow فقط لـ /search و/en-us/search و/en-us/developed-districts-program وبلا Crawl-delay. مسار الإدراج https://www.rcmc.gov.sa/ ومصادر البروفايل الأربعة (/news، /media-center/guidelines، /e-services/tnc، /sitemap.xml) والصفحات المكتشفة (/about-rcmc/organizational، /media-center) كلها تطابق Allow: / وفق RFC 9309 longest-match. تشغيل حي لـ inspect_websites.py --only rcmc --force جلب 6 صفحات HTTP 200 جميعها tls_insecure=false (news 126,292؛ guidelines 103,637؛ tnc 124,324؛ sitemap.xml 45,481؛ about-rcmc/organizational 122,693؛ media-center 92,442 بايت) ولم يجلب أي مسار Disallowed. من المرشحين المكتشفين رابط «English» إلى https://www.rcmc.gov.sa/en-us/media-center/guidelines وهو مسموح (غير /en-us/search ولا /en-us/developed-districts-program). تحقق verify_site_profile.py --live جلب المصادر الأربعة HTTP 200 وtls_insecure=false. لا Crawl-delay.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://www.rcmc.gov.sa/pages/terms-of-use",
+        "https://www.rcmc.gov.sa/en-us/pages/terms-of-use",
+        "https://www.rcmc.gov.sa/pages/privacy-policy",
+        "https://www.rcmc.gov.sa/pages/ohsp"
+      ],
+      "terms_findings": "تنطبق سياسة الاستخدام العربية والإنجليزية (المذكورة في المكوّن الأول) على أي وصول للموقع؛ لا منع صريح للوصول الآلي لكن الاستخدام مقصور على غير التجاري والاستخدام الخاص ومنع النسخ/التعديل/إعادة الإنتاج/التوزيع دون موافقة خطية مسبقة. الطلبات الحالية HTML/XML عامة خفيفة: ~6 صفحات لكل دورة rcmc (4 مصادر بروفايل + حتى صفحتين داخليتين) بوتيرة متسلسلة لكل جهة، كاش 900 ثانية، retries=1، timeout 20–35 ثانية، وEXCLUDE_EXT يمنع تنزيل PDF تلقائيًا؛ فلا يلامس بند النسخ/إعادة النشر ما دام لا يخزن/ينشر المحتوى. لا CAPTCHA/login/paywall/WAF bypass أو ترويسات سرية أو نقاط API داخلية مستخدمة (POST /news/getnews غير مستدعى).",
+      "issues": [
+        "common.fetch_page يضبط insecure_fallback=True ويسقط صامتًا إلى curl -k عند أي خطأ TLS؛ لم يُستخدم فعليًا لـ rcmc لأن TLS متحقق (ssl_verify_result=0 وtls_insecure=false في كل الطلبات الحية) لكنه خطر سلوكي عام",
+        "common.UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/122.0 مع BROWSER_HEADERS (Accept-Language وUpgrade-Insecure-Requests) انتحال متصفح؛ وترويسة البروفايل «User-Agent: Mozilla/5.0» تلغيها للـ sources، بينما الصفحات المكتشفة تُجلب بدون ترويسات البروفايل فتستخدم common.UA",
+        "common.py/inspect_websites.py/verify_site_profile.py لا تقرأ robots.txt ولا تطبق Crawl-delay برمجيًا؛ الاعتماد على أن المسارات الحالية مسموحة صدفةً",
+        "inspect_websites.py يستخدم ThreadPoolExecutor(12) على مستوى الجهات وfollow=2، لكن الطلب لكل جهة متسلسل؛ rcmc ~6 صفحات/دورة مع كاش 900s وretries=1 وهو معدل مهذب",
+        "select_discovery_links ينتج مرشحين غير حقيقيين («English» و«تعرّف أكثر») في حالة الفحص الحالية؛ ليس مخالفة لكنه يشوّش INBOX ويتطلب مراجعة"
+      ],
+      "severity": "medium"
+    },
+    {
+      "name": "bawadir_probe.py + _data/bawadir_window.json + coverage_audit.py — مجمّع بوادر المشترك (GLOBAL/SHARED؛ rcmc يظهر في اللقطة بـ14 عنصرًا)",
+      "strategy": "aggregator-probe",
+      "urls": [
+        "https://bawadir.io/en/regulators",
+        "https://bawadir.io/en/regulators/rcmc?from=2026-09-21&to=2026-12-22&sort=newest",
+        "https://bawadir.io/en/instruments/rcmc-2968f64aeccc",
+        "https://bawadir.io/en/terms"
+      ],
+      "robots": "allowed",
+      "robots_evidence": "https://bawadir.io/robots.txt يعيد HTTP 200 text/plain (4,099 بايت غير مضغوط): مجموعة User-agent: * مع Allow: / وDisallow لـ /api/ و/en/signin و/ar/signin و/en/verify و/ar/verify و/en/settings و/ar/settings و/en/digest و/ar/digest و/en/confirm و/ar/confirm و/en/unsubscribe و/ar/unsubscribe و/en/browse? و/ar/browse? و/*?*partial= و/*?*count= (وتتكرر لمجموعات بوتات أخرى)، بلا Crawl-delay. وفق RFC 9309 longest-match فإن /en/regulators و/en/regulators/rcmc?from=2026-09-21&to=2026-12-22&sort=newest و/en/instruments/rcmc-2968f64aeccc مسموحة (Allow: / طول 1 ولا تطابق أي Disallow). الجلب الحي لـ /en/regulators/rcmc?from=2026-09-21&to=2026-12-22&sort=newest أعاد HTTP 200 text/html (41,769 بايت). الحظر هنا في شروط الخدمة لا في robots.",
+      "crawl_delay_seconds": null,
+      "terms_urls": [
+        "https://bawadir.io/en/terms"
+      ],
+      "terms_findings": "شروط خدمة بوادر https://bawadir.io/en/terms (HTTP 200 HTML 23,919 بايت، Effective 29 August 2026) البند 8 «Acceptable use» تنص حرفيًا: «You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.» والبند 9 «Intellectual property» يقرر ملكية بوادر للخدمة وتصميمها وبرمجياتها وتجميعها وملخصاتها وتصنيفاتها مع بقاء الوثائق الرسمية ملكًا لمصادرها. bawadir_probe.py يسحب /en/regulators ثم صفحات الجهات ومنها regulator=rcmc آليًا عبر common.fetch وThreadPoolExecutor(8)، وهذا يخالف 8(b) صراحةً؛ ولقطة _data/bawadir_window.json تضم 14 عنصرًا rcmc منشورة في المستودع وتلامس 8(a). هذه مخالفة GLOBAL/SHARED تُعالج في تدقيق bawadir المخصص ولا تُستخدم لتحديد حكم rcmc لأن للجهة حاصدًا رسميًا مباشرًا.",
+      "issues": [
+        "GLOBAL/SHARED: تعارض صريح مع شروط خدمة بوادر البند 8(b) (scrape/crawl/robot/automated means) — bawadir_probe.py يجلب bawadir.io/en/regulators و/en/regulators/<id> آليًا ومنها regulator=rcmc",
+        "لقطة _data/bawadir_window.json (1,478 عنصرًا للنافذة 2026-09-21..2026-12-22، منها 14 عنصرًا rcmc: 9 Press Release و4 Unclassified و1 Press Release·UQN) مثبتة في المستودع؛ النسخ/إعادة التوزيع خارج الاستخدام الداخلي تلامس 8(a) والبند 9",
+        "coverage_audit.py يقرأ اللقطة محليًا ويكتب auth:rcmc (candidates=1، excluded=1، gaps=0) وsweep_log يذكر 14 إصدارًا عبر لقطة بوادر؛ لا جلب HTTP مباشر إضافي لـ rcmc هنا",
+        "المكوّن لا يحدد حكم rcmc وفق قاعدة النطاق (يوجد حاصد رسمي مباشر للجهة)، وrobots يسمح بمساره"
+      ],
+      "severity": "high"
+    }
+  ],
+  "findings": [
+    "جرد المستندات/الإعداد: _data/authorities.json يحتوي id=rcmc (method=manual، listing=https://www.rcmc.gov.sa/، bawadir_id=rcmc، ملاحظة «أُضيف من مقارنة سجل بوادر (78 جهة) — يُفحص عبر لقطة بوادر والسجل اليدوي»). _data/fetch_profiles/rcmc.json وdocs/fetch/rcmc.md موجودان (verify_site_profile.py --live نجح: proven=true، 4 مصادر HTTP 200، tls_insecure=false). _data/feeds.json لا يحتوي أي خلاصة لـ rcmc (المدخلات hrsd/zatca/misa/hrc/rcrc فقط)، لذا harvest_feeds.py لا يجلب الموقع. لا توجد عناصر rcmc في _data/circulars.json أو _data/manual_items.json أو _data/overrides.json ولا مجلد assets/.",
+    "جرد الـendpoints الحية المستخدمة:\n(1) _data/fetch_profiles/rcmc.json fetch_urls (كلها GET عامة): https://www.rcmc.gov.sa/news (kind=listing، ترقيم ?page=1..23، 6 بطاقات/صفحة، 133 خبرًا/إعلانًا؛ الصفحة 23 فيها عنصر واحد والصفحة 24 بلا بطاقات)، https://www.rcmc.gov.sa/media-center/guidelines (kind=section، 10 روابط PDF مباشرة: 7 تحت /RCMC/media/RCMCGallery/{PDF,files,Guides}/ و3 تحت /getattachment/<uuid>/*.pdf?lang=ar-SA)، https://www.rcmc.gov.sa/e-services/tnc (kind=section، ترقيم ?page=1..4، 35 رابط عنصر /e-services/tnc/<slug>)، https://www.rcmc.gov.sa/sitemap.xml (kind=sitemap، HTTP 200 application/xml 45,481 بايت، 260 <loc>: 133 /news/ + 35 /e-services/tnc/ + صفحات ثابتة منها /pages/terms-of-use و/pages/privacy-policy و/pages/ohsp).\n(2) نقاط إضافية رسمية: POST https://www.rcmc.gov.sa/news/getnews (multipart/form-data بالحقول page/date/category/keyword) أعاد HTTP 200 text/html 2,089 بايت مع X-Total-Count: 133 وX-Current-Page: 1 وX-Page-Size: 6، لكنه غير مستخدم في fetch_urls/السكربتات؛ GET عليه يعيد HTTP 500 فارغ. صفحة البحث /search تعيد HTTP 500 وهي محظورة في robots.\n(3) common.py/inspect_websites.py/verify_site_profile.py/monitor.py: الإدراج https://www.rcmc.gov.sa/ (HTTP 200 HTML 100,214 بايت) ومصادر البروفايل الأربعة؛ inspect_websites.py يضيف حتى صفحتين داخليتين عبر select_discovery_links (الفحص الحي: /about-rcmc/organizational 122,693 بايت و/media-center 92,442 بايت) وكلها HTTP 200 tls_insecure=false.\n(4) روابط الأخبار /news/<slug> (عناصر القائمة الحالية تعيد HTTP 200 مثل central-management-office-1st-meeting 24,952 بايت؛ بعض روابط الفحص المسبق القديمة أعادت HTTP 500) وروابط TNC /e-services/tnc/<slug> وروابط PDF (عيّنة HEAD لاضاحي.pdf: HTTP 200 application/pdf Content-Length 7,239,611).\n(5) لا توجد RSS/Atom (/news/rss و/rss.xml يعيدان HTTP 500)، ولا JSON API، ولا SharePoint _api، ولا Next.js _next/data، ولا Strapi، ولا search proxy. لا توجد endpoints داخلية غير موثقة مستخدمة.",
+    "robots.txt الحي: https://www.rcmc.gov.sa/robots.txt يعيد HTTP 200 text/plain (161 بايت غير مضغوط، gzip Content-Length 139، Last-Modified Mon, 19 Oct 2026 18:58:50 GMT) بنص: User-agent: * / Allow: / / Disallow: /search / Disallow: /en-us/search / Disallow: /en-us/developed-districts-program / Sitemap: https://www.rcmc.gov.sa/sitemap.xml. لا Crawl-delay. وفق RFC 9309 longest-match، كل المسارات المستخدمة فعليًا (/، /news، /news?page=1..23، /news/<slug>، /media-center/guidelines، /media-center، /e-services/tnc، /sitemap.xml، /about-rcmc/organizational، ملفات PDF تحت /RCMC/media و/getattachment، /news/getnews) تطابق Allow: / (طول 1) ولا تطابق أي Disallow، فهي Allowed لكلٍّ من common.UA (Chrome/122) و«User-Agent: Mozilla/5.0»؛ المسارات الثلاثة المحظورة غير مستخدمة (وتعيد HTTP 500 حيًا). لا يوجد أي مسار Disallowed مستخدم ولا Crawl-delay. TLS سليم دون -k (ssl_verify_result=0، tls_insecure=false، CN=www.rcmc.gov.sa، Sectigo Public Server Authentication CA DV R36، صالح حتى 2027-03-09).",
+    "صفحات الشروط الرسمية والمرشحات المسبقة: تذييل الصفحة الرئيسية يربط «سياسة الاستخدام» (/pages/terms-of-use)، «الخصوصية وحماية البيانات» (/pages/privacy-policy)، و«سياسة السلامة والصحة المهنية» (/pages/ohsp) مع «جميع الحقوق محفوظة للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة 2026». المرشحات الثلاثة من نوع «شاهد المزيد -> /news/...» في الفحص المسبق هي صفحات أخبار وليست شروط استخدام (أعادت HTTP 500 عند الجلب الحي). /pages/terms-of-use هو فعليًا صفحة سياسة الاستخدام (HTTP 200 HTML 107,816 بايت، آخر تعديل 10/06/2026) والنسخة الإنجليزية /en-us/pages/terms-of-use (HTTP 200 HTML 90,104 بايت، آخر تعديل 15/09/2026)؛ /pages/privacy-policy صفحة خصوصية وحماية بيانات شخصية (HTTP 200 HTML 113,805 بايت، آخر تعديل 12/09/2026)؛ /pages/ohsp سياسة السلامة والصحة المهنية (HTTP 200 HTML 91,120 بايت، آخر تعديل 12/09/2026) وليست شروط استخدام؛ /open-data/open-data-policy سياسة البيانات المفتوحة (HTTP 200 HTML 96,555 بايت، آخر تعديل 10/06/2026) وتخص البيانات المفتوحة CSV/XLS وتشترط عدم التحريف والإشارة إلى المصدر ورابط البوابة. صفحة /open-data/open-data-request-api (HTTP 200) هي نموذج طلب واجهة برمجة تطبيقات للبيانات المفتوحة وليست واجهة API مستخدمة أو شروط API منشورة للأخبار/التعاميم.",
+    "بنود سياسة الاستخدام ذات الصلة (لا يوجد منع صريح لـ scraping/crawling/bots/data mining): «تمنح الهيئة المستخدمين الإذن بزيارة الموقع (بما في ذلك استخدام المحتويات) فقط للاستخدامات غير التجارية»؛ «يمكن للمستخدم الاستفادة من محتوى الموقع لاستخدامه الخاص فقط؛ وليس لنسخ المحتوى، أو تعديله، أو إعادة إنتاجه، أو توزيعه دون الحصول على الموافقة الخطية المسبقة من الهيئة، كما يوافق المستخدم على عدم الاستفادة تجارياً من محتوى الموقع»؛ «جميع حقوق الطبع محفوظة للهيئة وتخضع الصفحات وشاشات عرض هذه الصفحات وكذلك المعلومات والمواد الواردة في هذه الصفحات والشاشات لأنظمة حقوق الملكية الفكرية، وتحتفظ الهيئة بحقوقها النظامية تجاه أي مخالفة لذلك». النسخة الإنجليزية: «The Commission grants users permission to visit the website (including using its content) solely for non-commercial purposes»؛ «The user may use website content solely for personal use; and not for copying, modifying, reproducing, or distributing content without prior written approval from the Commission. The user also agrees not to commercially exploit website content.» وتوجد صياغة تمنع إنشاء إطارات حول الصفحات دون إذن كتابي مسبق، واستثناء للصحفيين لإعداد تقارير عن فعاليات الهيئة باستخدام عادل وإقرار كافٍ بالغرض. لا يوجد بند يمنح إذنًا للزحف الآلي أو إعادة النشر/الأرشفة العلنية.",
+    "سلوك السكربتات الحقيقي: common.fetch_page يجلب عبر curl -sS -L --compressed مع UA = Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/122.0 وترويسات BROWSER_HEADERS (Accept-Language: ar,en;q=0.9 وUpgrade-Insecure-Requests: 1)؛ وترويسة البروفايل «User-Agent: Mozilla/5.0» تلغي common.UA لمصادر البروفايل، بينما الصفحات المكتشفة تُجلب بـ common.UA. الوكيلان متصفحان مزيفان غير وصفيين ولا يذكران t3meem أو جهة اتصال. لا يوجد أي استدعاء لـ robots.txt أو Crawl-delay في common.py/inspect_websites.py/verify_site_profile.py/monitor.py/coverage_audit.py (بحث نصي: لا ذكر لـ robots/Crawl-delay). common.fetch_page يضبط insecure_fallback=True ويسقط تلقائيًا إلى curl -k على أخطاء TLS، لكن rcmc يجتاز TLS بنجاح (ssl_verify_result=0 وtls_insecure=false في التحقق الحي) فلا يُستخدم -k فعليًا. لا CAPTCHA/login/paywall/WAF bypass ولا كوكيز/ترويسات سرية ولا API داخلية؛ POST /news/getnews غير مستدعى. الوتيرة مهذبة: ~6 صفحات HTML/XML لكل دورة rcmc (4 مصادر بروفايل + حتى صفحتين مكتشفتين)، كاش 900s، retries=1، timeout 20–35s، طلب متسلسل لكل جهة داخل ThreadPoolExecutor(12) على مستوى الجهات فقط؛ verify_site_profile.py --live يجلب 4 مصادر فقط؛ EXCLUDE_EXT يمنع تنزيل PDF تلقائيًا.",
+    "إعادة النشر/حقوق النشر: لا يعيد الأرشيف حاليًا استضافة أي PDF أو HTML أو لقطة HTML من rcmc — _data/circulars.json و_data/manual_items.json و_data/overrides.json بلا عناصر rcmc (0 ذكر لـ rcmc.gov.sa)، ولا يوجد مجلد assets/ في المستودع. البروفايل يوثّق 10 روابط PDF وsitemap.xml 260 عنوانًا لكنها روابط/بيانات وصفية إلى الموقع الرسمي فقط، وكل عناصر بوادر الـ14 الخاصة بـ rcmc تحمل source إلى www.rcmc.gov.sa/news/...؛ لا يوجد عنصر منشور بلا إسناد رسمي. الخطر: أي أرشفة أو إعادة استضافة كاملة لـ PDF/HTML مستقبلًا تتطلب موافقة خطية مسبقة وفق سياسة الاستخدام وتمنع الاستفادة التجارية، ويجب الاكتفاء بالمقتطف/الوصف القصير ورابط المصدر الرسمي والإسناد أو الحصول على إذن كتابي.",
+    "GLOBAL/SHARED — مخالفة شروط بوادر: bawadir_probe.py يسحب https://bawadir.io/en/regulators ثم /en/regulators/<rid>?from=2026-09-21&to=2026-12-22&sort=newest آليًا عبر common.fetch وThreadPoolExecutor(8) ومنها regulator=rcmc؛ وشروط خدمة بوادر https://bawadir.io/en/terms (البند 8(b)) تحظر صراحةً «scrape, crawl, or use any robot or automated means to access the Service» والبند 8(a) يحظر النسخ/إعادة النشر/التوزيع خارج الاستخدام الداخلي. _data/bawadir_window.json (1,478 عنصرًا للنافذة 2026-09-21..2026-12-22) يضم 14 إصدارًا لـ rcmc (9 Press Release، 4 Unclassified، 1 Press Release·UQN) وكلها تشير إلى مصدرها الرسمي www.rcmc.gov.sa/news/...؛ و_data/coverage.json فيه auth:rcmc (candidates=1، excluded=1، gaps=0) وسجل sweep_log يذكر 14 إصدارًا عبر لقطة بوادر، وcoverage bawadir يضم مرشح rcmc-2968f64aeccc (excluded: دليل/ضوابط — ليس تعميمًا). هذه مخالفة للمجمّع المشترك تُسجَّل تحت findings ولا تُستخدم لتحديد حكم rcmc لأن للجهة حاصدًا رسميًا مباشرًا عبر _data/fetch_profiles/rcmc.json (تُعالج في تدقيق bawadir المخصص noncompliant).",
+    "arbiter وrufof لا يُستخدمان لـ rcmc: صفر ذكر لـ rcmc في _data/arbiter_items.json و_data/watch_state.json و_data/feeds.json؛ وwatch_indexes.py يغطي sama/ia/moj/momah/hrsd فقط؛ لذلك لم تُضف مكوّنات arbiter/rufof. المكوّن المجمّع الوحيد المضاف هو بوادر لأن rcmc يظهر فعلًا في لقطة bawadir_window وcoverage (14 عنصرًا + auth:rcmc).",
+    "بيانات الفحص المحفوظة/الحي: _data/inspection_state.json قبل إعادة الضبط (2026-12-22) لـ rcmc: status=ok، /، /about-rcmc/organizational، /news، tls_insecure=false؛ _data/authority_probe.json: ok=true، HTTP 200، 98,801 بايت، feeds=[https://www.rcmc.gov.sa/pages/sitemap]، hints=[api-hint] (إشارة سطحية بسبب كلمة api في HTML) وcapability=page-no-circ. تحقق verify_site_profile.py --live أعاد HTTP 200 للمصادر الأربعة (news 126,292؛ guidelines 103,637 مع 10 روابط PDF؛ tnc 124,324؛ sitemap.xml 45,481) وproven=true؛ inspect_websites.py --only rcmc أعاد 6 صفحات HTTP 200 tls_insecure=false مع مرشحين كاذبين («English» و«تعرّف أكثر») ولم يجلب أي مسار Disallowed."
+  ],
+  "required_changes": [
+    "استبدال «User-Agent: Mozilla/5.0» في _data/fetch_profiles/rcmc.json وUA common.UA الافتراضي (Chrome/122) وBROWSER_HEADERS بوكيل وصفي مثل «t3meem-archive/1.0 (+URL/contact)» وإزالة انتحال المتصفح.",
+    "إضافة قراءة robots.txt وتطبيق قواعدها وفق RFC 9309 (مطابقة UA + longest-match) واحترام Crawl-delay برمجيًا في common.fetch_page وinspect_websites.py وverify_site_profile.py وprobe_authorities.py، وتخطي/تسجيل أي مسار Disallowed مثل /search و/en-us/search و/en-us/developed-districts-program قبل الطلب.",
+    "جعل insecure_fallback في common.fetch_page صريحًا اختياريًا/مسجلًا لكل مضيف بدل السقوط الصامت إلى curl -k؛ لا حاجة لأي -k مع rcmc لأن TLS متحقق (tls_insecure=false).",
+    "قبل أي أرشفة أو إعادة استضافة علنية لملفات PDF أو لقطات HTML من rcmc: الاكتفاء بالبيانات الوصفية/مقتطف قصير مع رابط المصدر الرسمي وإسناد الهيئة، أو الحصول على موافقة خطية مسبقة من الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة (Care@rcmc.gov.sa) وفق سياسة الاستخدام؛ وعدم الاستفادة التجارية من المحتوى وعدم تعديله أو الإيحاء برعاية رسمية.",
+    "الامتناع عن استخدام POST /news/getnews آليًا ما لم يُضبط بمعدل منخفض جدًا وموثق (يكفي GET /news?page=N للاكتشاف)، وعدم اعتباره API عامًا مرخصًا لعدم وجود شروط API منشورة.",
+    "GLOBAL/SHARED (ليس أساس حكم rcmc): إيقاف bawadir_probe.py وعدم أي جلب آلي لـ bawadir.io حتى الحصول على إذن كتابي من hello@bawadir.io، وإزالة الاعتماد على لقطة _data/bawadir_window.json في coverage_audit.py/sweep_log لصالح المصدر الرسمي rcmc.gov.sa والسجل اليدوي، وعدم نسخ/إعادة نشر محتوى بوادر (المادة 8(a)/(b)).",
+    "تحسين select_discovery_links/circular_candidates لتفادي المرشحين الكاذبين («English»، «تعرّف أكثر») وتوثيق ذلك، مع الإبقاء على follow=2 أو تقليله."
+  ],
+  "mitigations": [
+    "الإبقاء على الوتيرة المنخفضة الحالية لـ rcmc (~6 صفحات HTML/XML لكل دورة: 4 مصادر بروفايل + حتى صفحتين داخليتين، كاش 900s، retries=1، timeout 20–35s، طلب متسلسل لكل جهة، بلا تنزيل PDF تلقائي بسبب EXCLUDE_EXT) وverify_site_profile.py --live على 4 مصادر فقط.",
+    "الاعتماد على الروابط الرسمية فقط في البيانات الوصفية/الفهرس (كل عناصر rcmc الـ14 في لقطة بوادر تحمل source إلى www.rcmc.gov.sa/news/...) والحفاظ على الإسناد ورابط المصدر في أي سجل مستقبلي، بلا تعديل محتوى أو إيحاء برعاية رسمية.",
+    "عدم إعادة استضافة PDF/HTML أو لقطات HTML كاملة علنًا دون موافقة كتابية مسبقة؛ حاليًا الأرشيف بلا أي عنصر rcmc وبلا مجلد assets/ فلا مخالفة إعادة نشر قائمة.",
+    "عدم تجاوز CAPTCHA/login/paywall/WAF أو استخدام كوكيز/ترويسات سرية أو APIs داخلية؛ الاكتفاء بـ GET العام لـ HTML/XML والتحقق من أن POST /news/getnews غير مستخدم.",
+    "توثيق أن TLS لـ rcmc سليم (ssl_verify_result=0، CN=www.rcmc.gov.sa، Sectigo DV R36 حتى 2027-03-09) وعدم استخدام -k، وتفضيل إصلاح/تثبيت السلسلة في المضيفين الآخرين بدل fallback صامت.",
+    "مراجعة سياسة الاستخدام دوريًا (آخر تعديل عربي 10/06/2026، إنجليزي 15/09/2026) وrobots.txt (Last-Modified 2026-10-19) وإعادة التدقيق عند أي تغيير أو قبل أي أرشفة/نشر جديد.",
+    "GLOBAL/SHARED: إيقاف الاعتماد على مجمّع بوادر للجهة وتوثيق أن مخالفة شروط بوادر تُعالج في تدقيق id=bawadir ولا تغيّر حكم rcmc."
+  ],
+  "evidence": [
+    {
+      "url": "https://www.rcmc.gov.sa/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /search\nDisallow: /en-us/search\nDisallow: /en-us/developed-districts-program\n\nSitemap: https://www.rcmc.gov.sa/sitemap.xml",
+      "note": "HTTP 200 text/plain، 161 بايت غير مضغوط (gzip Content-Length 139)، Last-Modified Mon, 19 Oct 2026 18:58:50 GMT. لا Crawl-delay. كل مسارات rcmc المستخدمة تطابق Allow: / وفق RFC 9309 longest-match؛ المسارات الثلاثة المحظورة غير مستخدمة وتعيد HTTP 500."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/pages/terms-of-use",
+      "quote": "تمنح الهيئة المستخدمين الإذن بزيارة الموقع (بما في ذلك استخدام المحتويات) فقط للاستخدامات غير التجارية.",
+      "note": "HTTP 200 HTML 107,816 بايت، «سياسة الاستخدام»، آخر تعديل 10/06/2026؛ لا يوجد نص يمنع الحصد/الزحف الآلي بعبارة صريحة لكن الاستخدام مقصور على غير التجاري."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/pages/terms-of-use",
+      "quote": "يمكن للمستخدم الاستفادة من محتوى الموقع لاستخدامه الخاص فقط؛ وليس لنسخ المحتوى، أو تعديله، أو إعادة إنتاجه، أو توزيعه دون الحصول على الموافقة الخطية المسبقة من الهيئة، كما يوافق المستخدم على عدم الاستفادة تجارياً من محتوى الموقع.",
+      "note": "سياسة الاستخدام (الأحكام العامة)؛ تقيد النسخ/التعديل/إعادة الإنتاج/التوزيع دون موافقة خطية مسبقة وتمنع الاستفادة التجارية."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/en-us/pages/terms-of-use",
+      "quote": "The Commission grants users permission to visit the website (including using its content) solely for non-commercial purposes. … The user may use website content solely for personal use; and not for copying, modifying, reproducing, or distributing content without prior written approval from the Commission. The user also agrees not to commercially exploit website content.",
+      "note": "HTTP 200 HTML 90,104 بايت، «Terms of Use»، Last modified 15/09/2026؛ النسخة الإنجليزية تؤكد قصر الاستخدام على الاستخدام الشخصي/غير التجاري ومنع النسخ/إعادة الإنتاج/التوزيع دون إذن كتابي مسبق."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/pages/terms-of-use",
+      "quote": "جميع حقوق الطبع محفوظة للهيئة وتخضع الصفحات وشاشات عرض هذه الصفحات وكذلك المعلومات والمواد الواردة في هذه الصفحات والشاشات لأنظمة حقوق الملكية الفكرية، وتحتفظ الهيئة بحقوقها النظامية تجاه أي مخالفة لذلك.",
+      "note": "بند أحكام عامة في سياسة الاستخدام؛ جميع الحقوق محفوظة للهيئة (وتذييل الموقع: جميع الحقوق محفوظة للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة 2026)."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/",
+      "quote": "سياسة الاستخدام / الخصوصية وحماية البيانات / سياسة السلامة والصحة المهنية — جميع الحقوق محفوظة للهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة 2026",
+      "note": "HTTP 200 HTML 100,214 بايت؛ التذييل يربط /pages/terms-of-use و/pages/privacy-policy و/pages/ohsp. TLS متحقق: ssl_verify_result=0، CN=www.rcmc.gov.sa، Sectigo Public Server Authentication CA DV R36، صالح 2026-02-26..2027-03-09."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/pages/privacy-policy",
+      "quote": "الخصوصية وحماية البيانات الشخصية … تلتزم الهيئة أيضا بالامتثال لجميع أنظمة ولوائح خصوصية البيانات المعمول بها، بما في ذلك نظام حماية البيانات الشخصية",
+      "note": "HTTP 200 HTML 113,805 بايت، آخر تعديل 12/09/2026؛ صفحة خصوصية للبيانات الشخصية ولا تتضمن منع حصد آلي."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/pages/ohsp",
+      "quote": "سياسة السلامة والصحة المهنية … تطمح الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة من خلال رؤيتها إلى تطوير وتعزيز واتباع ثقافة السلامة والصحة المهنية في جميع مواقعها.",
+      "note": "HTTP 200 HTML 91,120 بايت، آخر تعديل 12/09/2026؛ سياسة سلامة وصحة مهنية وليست شروط استخدام (مرشح الفحص المسبق)."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/open-data/open-data-policy",
+      "quote": "يجب الإشارة إلى مصدر المعلومات التي تم إعادة استخدامها عن طريق وضع رابط البوابة الإلكترونية للهيئة للمحافظة على الملكية الفكرية للبيانات ومصداقيتها وصحة مصدرها.",
+      "note": "HTTP 200 HTML 96,555 بايت، «سياسة البيانات المفتوحة»، آخر تعديل 10/06/2026؛ تخص البيانات المفتوحة (CSV/XLS) وتشترط عدم التحريف والإسناد ولا ترخص الأخبار/التعاميم/PDF."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/news",
+      "quote": "التواصل الاعلامي | الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة — 6 بطاقات/صفحة عبر ?page=1..23؛ الصفحة 23 فيها عنصر واحد والصفحة 24 بلا بطاقات",
+      "note": "HTTP 200 HTML 126,292 بايت؛ ?page=1..23 يعيد 133 عنصرًا/خبرًا. عناصر القائمة الحالية تفتح HTTP 200 (عيّنة /news/central-management-office-1st-meeting 24,952 بايت)."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/news/getnews",
+      "quote": "HTTP 200 text/html 2,089 بايت (POST multipart/form-data) — X-Total-Count: 133، X-Current-Page: 1، X-Page-Size: 6؛ GET HTTP 500 SIZE=0",
+      "note": "نقطة POST رسمية موثقة في البروفايل/الوثائق لكنها غير مستخدمة في fetch_urls؛ GET يعيد 500. مسارها مسموح في robots وفق Allow: /."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/media-center/guidelines",
+      "quote": "الأدلة الإرشادية — 10 روابط PDF فريدة (/RCMC/media/RCMCGallery/{PDF,files,Guides}/ و/getattachment/<uuid>/*.pdf?lang=ar-SA)",
+      "note": "HTTP 200 HTML 103,637 بايت (verify_site_profile --live: pdf_links=10). عيّنة HEAD لملف اضاحي.pdf: HTTP 200 application/pdf Content-Length 7,239,611؛ السكربتات لا تنزّل PDF تلقائيًا (EXCLUDE_EXT) ولا يوجد assets/."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/e-services/tnc",
+      "quote": "المنافسات والعقود — ترقيم ?page=1..4 وروابط /e-services/tnc/<slug>",
+      "note": "HTTP 200 HTML 124,324 بايت؛ الصفحة الأولى تضم 9 روابط عنصر فريدة وsitemap يضم 35 رابط /e-services/tnc/."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/sitemap.xml",
+      "quote": "HTTP 200 application/xml 45,481 بايت — 260 <loc>: 133 /news/ + 35 /e-services/tnc/ + صفحات ثابتة",
+      "note": "يتضمن /pages/terms-of-use و/pages/privacy-policy و/pages/ohsp و/open-data/open-data-policy؛ معلن في robots.txt ومستخدم كـ kind=sitemap في البروفايل."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/search?q=test",
+      "quote": "HTTP 500 SIZE=0",
+      "note": "مسارات robots المحظورة (/search، /en-us/search، /en-us/developed-districts-program) تعيد HTTP 500 حيًا وليست مستخدمة في أي سكربت/بروفايل."
+    },
+    {
+      "url": "https://www.rcmc.gov.sa/en-us/media-center/guidelines",
+      "quote": "HTTP 200 — رابط «English» المكتشف من /media-center/guidelines",
+      "note": "مسموح في robots (لا يطابق Disallow /en-us/search أو /en-us/developed-districts-program)؛ ظهر كمرشح كاذب في inspect_websites."
+    },
+    {
+      "url": "https://bawadir.io/robots.txt",
+      "quote": "User-agent: *\nAllow: /\nDisallow: /api/\nDisallow: /en/signin\n...\nDisallow: /en/browse?\nDisallow: /*?*partial=\nDisallow: /*?*count=",
+      "note": "HTTP 200 text/plain 4,099 بايت؛ لا Crawl-delay. مسارات /en/regulators و/en/regulators/rcmc?from=...&to=...&sort=newest و/en/instruments/rcmc-... مسموحة وفق RFC 9309 longest-match؛ /api/ و/en/browse? وpartial=/count= محظورة وغير مستخدمة."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "8. Acceptable use — You agree not to: (a) copy, republish, redistribute, sell, or sub-license the content other than for your own internal use; (b) scrape, crawl, or use any robot or automated means to access the Service; (c) use the Service or its content to train any machine-learning or AI model; (d) circumvent any access, security, or rate-limiting measure; or (e) use the Service unlawfully or in a way that harms its operation.",
+      "note": "HTTP 200 HTML 23,919 بايت، Effective 29 August 2026. GLOBAL/SHARED: bawadir_probe.py يخالف 8(b) ويشمل regulator=rcmc؛ ولقطة _data/bawadir_window.json (14 عنصر rcmc) تلامس 8(a)؛ لا تُستخدم لتحديد حكم rcmc."
+    },
+    {
+      "url": "https://bawadir.io/en/terms",
+      "quote": "9. Intellectual property — The Service, its design, software, compilation, summaries, and classifications are owned by Bawadir or its licensors and protected by applicable laws. The underlying official documents remain the property of their respective sources.",
+      "note": "البند 9؛ اللقطة تحوي حقول تطبيع/تصنيف بوادر (notation/action) بينما تبقى الوثائق الرسمية ملكًا لمصادرها."
+    },
+    {
+      "url": "https://bawadir.io/en/regulators/rcmc?from=2026-09-21&to=2026-12-22&sort=newest",
+      "quote": "HTTP 200 text/html 41,769 بايت — Published on November 16, 2026",
+      "note": "_data/bawadir_window.json (نافذة 2026-09-21..2026-12-22، 1,478 عنصرًا) يضم 14 إصدارًا لـ rcmc نوعها Press Release/Unclassified وكلها source إلى www.rcmc.gov.sa/news/...؛ coverage_audit/sweep_log يستندان إليها (auth:rcmc candidates=1، excluded=1، gaps=0)."
+    }
+  ]
+}
